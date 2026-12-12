@@ -17,7 +17,7 @@ class MapScreen extends StatefulWidget {
   State<MapScreen> createState() => _MapScreenState();
 }
 
-class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixin {
+class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixin, TickerProviderStateMixin {
   final _mapController = MapController();
   String _filter = 'all';
   MapPoint? _selected;
@@ -31,6 +31,7 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
   List<LatLng>? _routePath;
   double? _routeDistance;
   bool _locating = false;
+  AnimationController? _zoomAnim;
 
   @override
   bool get wantKeepAlive => _mapLoaded;
@@ -186,10 +187,33 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
     return m > 0 ? '${h}h${m}p' : '${h} giờ';
   }
 
+  void _animatedZoom(double targetZoom) {
+    _zoomAnim?.dispose();
+    final cam = _mapController.camera;
+    final startZoom = cam.zoom;
+    targetZoom = targetZoom.clamp(MapConfig.minZoom, MapConfig.maxZoom);
+    if (startZoom == targetZoom) return;
+
+    _zoomAnim = AnimationController(vsync: this, duration: const Duration(milliseconds: 250));
+    final tween = Tween<double>(begin: startZoom, end: targetZoom);
+    final animation = tween.animate(CurvedAnimation(parent: _zoomAnim!, curve: Curves.easeOut));
+    animation.addListener(() {
+      _mapController.move(cam.center, animation.value);
+    });
+    _zoomAnim!.forward();
+  }
+
+  @override
+  void dispose() {
+    _zoomAnim?.dispose();
+    super.dispose();
+  }
+
   void _activateMap() {
     if (_mapLoaded) return;
     setState(() => _mapLoaded = true);
     updateKeepAlive();
+    TileCacheService.preloadInitialTiles();
   }
 
   @override
@@ -223,6 +247,8 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
                   subdomains: const ['a', 'b', 'c'],
                   userAgentPackageName: 'com.lyson.go',
                   maxZoom: 19,
+                  keepBuffer: 5,
+                  panBuffer: 1,
                   tileProvider: TileCacheService.hasCache
                       ? CachedTileProvider()
                       : NetworkTileProvider(),
@@ -368,13 +394,11 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
                   _buildOfflineButton(),
                   const SizedBox(height: 8),
                   _zoomButton(Icons.add, () {
-                    final cam = _mapController.camera;
-                    _mapController.move(cam.center, cam.zoom + 1);
+                    _animatedZoom(_mapController.camera.zoom + 1);
                   }),
                   const SizedBox(height: 8),
                   _zoomButton(Icons.remove, () {
-                    final cam = _mapController.camera;
-                    _mapController.move(cam.center, cam.zoom - 1);
+                    _animatedZoom(_mapController.camera.zoom - 1);
                   }),
                   const SizedBox(height: 8),
                   _zoomButton(Icons.my_location, () {

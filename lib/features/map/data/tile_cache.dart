@@ -86,8 +86,8 @@ class TileCacheService {
     final client = http.Client();
 
     try {
-      for (int i = 0; i < toDownload.length; i += 3) {
-        final batch = toDownload.sublist(i, min(i + 3, toDownload.length));
+      for (int i = 0; i < toDownload.length; i += 6) {
+        final batch = toDownload.sublist(i, min(i + 6, toDownload.length));
         await Future.wait(batch.map((tile) async {
           final url = _tileUrl(tile.$3, tile.$1, tile.$2);
           try {
@@ -103,8 +103,8 @@ class TileCacheService {
           downloaded++;
         }));
         yield (downloaded / total, downloaded, total);
-        if (i + 3 < toDownload.length) {
-          await Future.delayed(const Duration(milliseconds: 200));
+        if (i + 6 < toDownload.length) {
+          await Future.delayed(const Duration(milliseconds: 100));
         }
       }
     } finally {
@@ -117,9 +117,37 @@ class TileCacheService {
     _isDownloading = false;
   }
 
+  static Future<void> preloadInitialTiles() async {
+    final tiles = <(int, int, int)>[];
+    for (int z = 12; z <= 14; z++) {
+      tiles.addAll(_tilesForBounds(15.355, 109.065, 15.410, 109.145, z));
+    }
+    final toDownload = tiles.where((t) => !hasTile(t.$1, t.$2, t.$3)).toList();
+    if (toDownload.isEmpty) return;
+    final client = http.Client();
+    try {
+      for (int i = 0; i < toDownload.length; i += 8) {
+        final batch = toDownload.sublist(i, min(i + 8, toDownload.length));
+        await Future.wait(batch.map((t) async {
+          final url = _tileUrl(t.$3, t.$1, t.$2);
+          try {
+            final resp = await client.get(
+              Uri.parse(url),
+            ).timeout(const Duration(seconds: 10));
+            if (resp.statusCode == 200 && resp.bodyBytes.isNotEmpty) {
+              _cache['${t.$3}/${t.$1}/${t.$2}'] = resp.bodyBytes;
+            }
+          } catch (_) {}
+        }));
+      }
+    } finally {
+      client.close();
+    }
+  }
+
   static Stream<(double, int, int)> preloadViewport() async* {
     final tiles = <(int, int, int)>[];
-    for (int z = 13; z <= 14; z++) {
+    for (int z = 13; z <= 15; z++) {
       tiles.addAll(_tilesForBounds(15.355, 109.065, 15.410, 109.145, z));
     }
     final toDownload = tiles.where((t) => !hasTile(t.$1, t.$2, t.$3)).toList();
@@ -131,8 +159,8 @@ class TileCacheService {
     int done = 0;
     final client = http.Client();
     try {
-      for (int i = 0; i < toDownload.length; i += 6) {
-        final batch = toDownload.sublist(i, min(i + 6, toDownload.length));
+      for (int i = 0; i < toDownload.length; i += 8) {
+        final batch = toDownload.sublist(i, min(i + 8, toDownload.length));
         await Future.wait(batch.map((t) async {
           final url = _tileUrl(t.$3, t.$1, t.$2);
           try {
@@ -164,4 +192,3 @@ class CachedTileProvider extends TileProvider {
     return NetworkImage(url);
   }
 }
-
