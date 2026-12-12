@@ -1,4 +1,3 @@
-import 'dart:html' as html;
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
@@ -6,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/services/location_service.dart';
 import '../data/map_data.dart';
 import '../data/osrm_router.dart';
 import '../data/road_network.dart';
@@ -114,12 +114,8 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
     });
 
     try {
-      final position = await html.window.navigator.geolocation
-          .getCurrentPosition(enableHighAccuracy: true, timeout: const Duration(seconds: 10));
-      final lat = position.coords?.latitude?.toDouble();
-      final lng = position.coords?.longitude?.toDouble();
-      if (lat != null && lng != null && mounted) {
-        final userPos = LatLng(lat, lng);
+      final userPos = await LocationService.getCurrentPosition();
+      if (userPos != null && mounted) {
 
         // OSRM routing (3 profiles song song)
         final results = await Future.wait([

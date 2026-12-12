@@ -67,7 +67,7 @@ class _TodayFerryCardState extends State<TodayFerryCard> {
     final h = diff.inHours;
     final m = diff.inMinutes % 60;
     if (h > 0) return '${h}h ${m}p';
-    return '${m} phút';
+    return '$m phút';
   }
 
   @override

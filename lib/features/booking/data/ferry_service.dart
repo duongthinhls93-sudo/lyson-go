@@ -1,9 +1,9 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:html' as html;
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
+import '../../../core/services/storage_service.dart';
 
 class FerryTrip {
   final String depart;
@@ -182,17 +182,17 @@ class FerryService {
     return '${vn.year}-${vn.month.toString().padLeft(2, '0')}-${vn.day.toString().padLeft(2, '0')}';
   }
 
-  static void _saveToLocalStorage(String jsonStr) {
+  static Future<void> _saveToLocalStorage(String jsonStr) async {
     try {
-      html.window.localStorage[_cacheKey] = jsonStr;
-      html.window.localStorage[_cacheDateKey] = _vnDateStr();
+      await StorageService.setString(_cacheKey, jsonStr);
+      await StorageService.setString(_cacheDateKey, _vnDateStr());
     } catch (_) {}
   }
 
-  static FerrySchedule? _loadFromLocalStorage() {
+  static Future<FerrySchedule?> _loadFromLocalStorage() async {
     try {
-      final cached = html.window.localStorage[_cacheKey];
-      final cachedDate = html.window.localStorage[_cacheDateKey];
+      final cached = StorageService.getString(_cacheKey);
+      final cachedDate = StorageService.getString(_cacheDateKey);
       if (cached != null && cachedDate == _vnDateStr()) {
         final json = jsonDecode(cached) as Map<String, dynamic>;
         return FerrySchedule.fromJson(json);
@@ -221,7 +221,7 @@ class FerryService {
         final json = jsonDecode(resp.body) as Map<String, dynamic>;
         _cache = FerrySchedule.fromJson(json);
         _cachedDate = today;
-        _saveToLocalStorage(resp.body);
+        await _saveToLocalStorage(resp.body);
         debugPrint('FerryService: đã tải lịch tàu từ remote');
         return _cache!;
       }
@@ -229,8 +229,8 @@ class FerryService {
       debugPrint('FerryService: remote fetch failed ($e)');
     }
 
-    // Try localStorage cache (works offline)
-    final localCached = _loadFromLocalStorage();
+    // Try local cache (works offline)
+    final localCached = await _loadFromLocalStorage();
     if (localCached != null) {
       _cache = localCached;
       _cachedDate = today;
@@ -244,7 +244,7 @@ class FerryService {
       final json = jsonDecode(raw) as Map<String, dynamic>;
       _cache = FerrySchedule.fromJson(json);
       _cachedDate = today;
-      _saveToLocalStorage(raw);
+      await _saveToLocalStorage(raw);
     } catch (e) {
       debugPrint('FerryService.load error: $e');
       _cache = FerrySchedule(

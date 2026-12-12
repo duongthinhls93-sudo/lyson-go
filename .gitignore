@@ -7,6 +7,6 @@ build/
 *.iml
 .idea/
 .vscode/
-*.lock
+ios/Podfile.lock
 .DS_Store
 .last_build_id

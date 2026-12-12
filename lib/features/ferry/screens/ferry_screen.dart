@@ -70,7 +70,7 @@ class _FerryScreenState extends State<FerryScreen> {
         final h = diff.inHours;
         final m = diff.inMinutes % 60;
         setState(() {
-          _countdown = h > 0 ? '${h}h ${m}p nữa' : '${m} phút nữa';
+          _countdown = h > 0 ? '${h}h ${m}p nữa' : '$m phút nữa';
         });
         return;
       }
