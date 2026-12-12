@@ -8,11 +8,11 @@ import 'package:http/http.dart' as http;
 class TileCacheService {
   static final Map<String, Uint8List> _cache = {};
   static bool _isDownloading = false;
-  static const _subdomains = ['a', 'b', 'c', 'd'];
+  static const _subdomains = ['a', 'b', 'c'];
 
   static String _tileUrl(int z, int x, int y) {
     final s = _subdomains[(x + y) % _subdomains.length];
-    return 'https://$s.basemaps.cartocdn.com/rastertiles/voyager/$z/$x/$y@2x.png';
+    return 'https://$s.tile.openstreetmap.org/$z/$x/$y.png';
   }
 
   static bool get isDownloading => _isDownloading;
@@ -164,3 +164,4 @@ class CachedTileProvider extends TileProvider {
     return NetworkImage(url);
   }
 }
+

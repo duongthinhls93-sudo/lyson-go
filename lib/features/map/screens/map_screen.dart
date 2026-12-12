@@ -22,8 +22,6 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
   int _downloadedCount = 0;
   int _downloadTotal = 0;
   bool _mapLoaded = false;
-  bool _preloading = false;
-  double _preloadProgress = 0;
 
   @override
   bool get wantKeepAlive => _mapLoaded;
@@ -89,20 +87,9 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
     }
   }
 
-  Future<void> _activateMap() async {
-    if (_mapLoaded || _preloading) return;
-    setState(() => _preloading = true);
-
-    await for (final (progress, _, _) in TileCacheService.preloadViewport()) {
-      if (!mounted) return;
-      setState(() => _preloadProgress = progress);
-    }
-
-    if (!mounted) return;
-    setState(() {
-      _preloading = false;
-      _mapLoaded = true;
-    });
+  void _activateMap() {
+    if (_mapLoaded) return;
+    setState(() => _mapLoaded = true);
     updateKeepAlive();
   }
 
@@ -130,11 +117,13 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
               ),
               children: [
                 TileLayer(
-                  urlTemplate: 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png',
-                  subdomains: const ['a', 'b', 'c', 'd'],
+                  urlTemplate: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+                  subdomains: const ['a', 'b', 'c'],
                   userAgentPackageName: 'com.lyson.go',
                   maxZoom: 19,
-                  tileProvider: CachedTileProvider(),
+                  tileProvider: TileCacheService.hasCache
+                      ? CachedTileProvider()
+                      : NetworkTileProvider(),
                 ),
                 MarkerLayer(
                   markers: _filteredPoints.map((point) {
@@ -349,53 +338,20 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 24),
-                if (_preloading) ...[
-                  SizedBox(
-                    width: double.infinity,
-                    child: Column(
-                      children: [
-                        const SizedBox(
-                          width: 32,
-                          height: 32,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 3,
-                            color: AppColors.teal,
-                          ),
-                        ),
-                        const SizedBox(height: 14),
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(4),
-                          child: LinearProgressIndicator(
-                            value: _preloadProgress,
-                            backgroundColor: AppColors.border,
-                            color: AppColors.teal,
-                            minHeight: 6,
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          'Đang tải bản đồ... ${(_preloadProgress * 100).toInt()}%',
-                          style: TextStyle(fontSize: 13, color: AppColors.muted),
-                        ),
-                      ],
-                    ),
+                SizedBox(
+                  width: double.infinity,
+                  height: 52,
+                  child: ElevatedButton.icon(
+                    onPressed: _activateMap,
+                    icon: const Icon(Icons.explore, size: 20),
+                    label: const Text('Mở bản đồ'),
                   ),
-                ] else ...[
-                  SizedBox(
-                    width: double.infinity,
-                    height: 52,
-                    child: ElevatedButton.icon(
-                      onPressed: _activateMap,
-                      icon: const Icon(Icons.explore, size: 20),
-                      label: const Text('Mở bản đồ'),
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  Text(
-                    'Bản đồ sẽ tải tile từ OpenStreetMap',
-                    style: TextStyle(fontSize: 12, color: AppColors.muted),
-                  ),
-                ],
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  'Bản đồ sẽ tải tile từ OpenStreetMap',
+                  style: TextStyle(fontSize: 12, color: AppColors.muted),
+                ),
               ],
             ),
           ),
