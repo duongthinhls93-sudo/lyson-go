@@ -8,7 +8,7 @@ class ShortcutGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final items = [
-      _Item(Icons.directions_boat_outlined, 'Vé tàu', () => context.go('/booking')),
+      _Item(Icons.directions_boat_outlined, 'Vé tàu', () => context.push('/ferry')),
       _Item(Icons.home_outlined, 'Lưu trú', () => context.go('/booking')),
       _Item(Icons.restaurant_outlined, 'Ăn uống', () => context.go('/booking')),
       _Item(Icons.terrain_outlined, 'Tour', () => context.go('/booking')),

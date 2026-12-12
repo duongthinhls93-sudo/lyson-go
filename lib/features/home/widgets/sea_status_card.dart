@@ -88,7 +88,7 @@ class _SeaStatusCardState extends State<SeaStatusCard> {
 
   Widget _buildOk(SeaStatus status) {
     return GestureDetector(
-      onTap: () => context.go('/booking'),
+      onTap: () => context.push('/ferry'),
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
@@ -146,7 +146,7 @@ class _SeaStatusCardState extends State<SeaStatusCard> {
 
   Widget _buildWarning(SeaStatus status) {
     return GestureDetector(
-      onTap: () => context.go('/booking'),
+      onTap: () => context.push('/ferry'),
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
@@ -242,7 +242,7 @@ class _SeaStatusCardState extends State<SeaStatusCard> {
             children: [
               Expanded(
                 child: OutlinedButton.icon(
-                  onPressed: () => context.go('/booking'),
+                  onPressed: () => context.push('/ferry'),
                   icon: const Icon(Icons.hotel, size: 16),
                   label: const Text('Gia hạn phòng'),
                   style: OutlinedButton.styleFrom(

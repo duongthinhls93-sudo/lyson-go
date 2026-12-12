@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:html' as html;
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
@@ -168,7 +169,10 @@ class FerryService {
   static String? _cachedDate;
 
   static const _remoteUrl =
-      'https://raw.githubusercontent.com/user/lyson_go/main/assets/data/ferries.json';
+      'https://raw.githubusercontent.com/duongthinhls93-sudo/lyson-go/main/assets/data/ferries.json';
+
+  static const _cacheKey = 'ferry_schedule_cache';
+  static const _cacheDateKey = 'ferry_schedule_cache_date';
 
   static DateTime _vnNow() =>
       DateTime.now().toUtc().add(const Duration(hours: 7));
@@ -176,6 +180,25 @@ class FerryService {
   static String _vnDateStr() {
     final vn = _vnNow();
     return '${vn.year}-${vn.month.toString().padLeft(2, '0')}-${vn.day.toString().padLeft(2, '0')}';
+  }
+
+  static void _saveToLocalStorage(String jsonStr) {
+    try {
+      html.window.localStorage[_cacheKey] = jsonStr;
+      html.window.localStorage[_cacheDateKey] = _vnDateStr();
+    } catch (_) {}
+  }
+
+  static FerrySchedule? _loadFromLocalStorage() {
+    try {
+      final cached = html.window.localStorage[_cacheKey];
+      final cachedDate = html.window.localStorage[_cacheDateKey];
+      if (cached != null && cachedDate == _vnDateStr()) {
+        final json = jsonDecode(cached) as Map<String, dynamic>;
+        return FerrySchedule.fromJson(json);
+      }
+    } catch (_) {}
+    return null;
   }
 
   static Future<FerrySchedule> load({bool forceRefresh = false}) async {
@@ -189,6 +212,7 @@ class FerryService {
       debugPrint('FerryService: ngày mới ($today), xoá cache cũ ($_cachedDate)');
     }
 
+    // Try remote first
     try {
       final resp = await http
           .get(Uri.parse(_remoteUrl))
@@ -197,18 +221,30 @@ class FerryService {
         final json = jsonDecode(resp.body) as Map<String, dynamic>;
         _cache = FerrySchedule.fromJson(json);
         _cachedDate = today;
+        _saveToLocalStorage(resp.body);
         debugPrint('FerryService: đã tải lịch tàu từ remote');
         return _cache!;
       }
     } catch (e) {
-      debugPrint('FerryService: remote fetch failed ($e), dùng asset');
+      debugPrint('FerryService: remote fetch failed ($e)');
     }
 
+    // Try localStorage cache (works offline)
+    final localCached = _loadFromLocalStorage();
+    if (localCached != null) {
+      _cache = localCached;
+      _cachedDate = today;
+      debugPrint('FerryService: dùng cache localStorage');
+      return _cache!;
+    }
+
+    // Fallback to bundled asset
     try {
       final raw = await rootBundle.loadString('assets/data/ferries.json');
       final json = jsonDecode(raw) as Map<String, dynamic>;
       _cache = FerrySchedule.fromJson(json);
       _cachedDate = today;
+      _saveToLocalStorage(raw);
     } catch (e) {
       debugPrint('FerryService.load error: $e');
       _cache = FerrySchedule(
