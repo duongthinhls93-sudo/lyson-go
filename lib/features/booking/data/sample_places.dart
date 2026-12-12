@@ -1,0 +1,354 @@
+class Place {
+  final String id;
+  final String name;
+  final String category; // 'stay', 'eat', 'tour', 'bike'
+  final String area;
+  final String address;
+  final String phone;
+  final String description;
+  final String tags;
+  final String priceRange;
+  final String hours;
+  final double rating;
+  final int reviewCount;
+  final String imageUrl;
+
+  const Place({
+    required this.id,
+    required this.name,
+    required this.category,
+    required this.area,
+    required this.address,
+    required this.phone,
+    required this.description,
+    required this.tags,
+    required this.priceRange,
+    required this.hours,
+    required this.rating,
+    required this.reviewCount,
+    required this.imageUrl,
+  });
+}
+
+const samplePlaces = [
+  // --- LƯU TRÚ ---
+  Place(
+    id: 'h1',
+    name: 'Homestay Cô Thuần',
+    category: 'stay',
+    area: 'An Vĩnh, Đảo Lớn',
+    address: 'Thôn Tây, An Vĩnh, Lý Sơn, Quảng Ngãi',
+    phone: '0379 647 871',
+    description:
+        'Homestay bình dân nổi tiếng nhất Lý Sơn. Chủ nhà nhiệt tình, '
+        'hỗ trợ đón cảng, mua vé tàu khứ hồi, cho thuê xe máy. '
+        'Vị trí gần cảng và chợ, tiện đi lại. Có bữa sáng.',
+    tags: 'Thân thiện · Đón cảng · Bữa sáng',
+    priceRange: '250.000đ / đêm',
+    hours: 'Nhận phòng từ 13:00',
+    rating: 4.9,
+    reviewCount: 25,
+    imageUrl: 'assets/images/h1.png',
+  ),
+  Place(
+    id: 'h2',
+    name: 'BeEcolodge',
+    category: 'stay',
+    area: 'An Bình, Đảo Bé',
+    address: 'Đảo Bé, An Bình, Lý Sơn, Quảng Ngãi',
+    phone: '0782 277 540',
+    description:
+        'Khu bungalow sinh thái nằm ngay sát biển Đảo Bé. '
+        'Các căn tách biệt, thoáng mát, có wifi và điều hòa. '
+        'Bếp phục vụ hải sản tươi. Thuận tiện đi lặn san hô, '
+        'thuyền thúng ngay trước nhà.',
+    tags: 'Bungalow sát biển · Lặn san hô',
+    priceRange: '400.000 – 600.000đ / đêm',
+    hours: 'Nhận phòng từ 14:00',
+    rating: 4.5,
+    reviewCount: 104,
+    imageUrl: 'assets/images/h2.png',
+  ),
+  Place(
+    id: 'h3',
+    name: 'Khách sạn Central Lý Sơn',
+    category: 'stay',
+    area: 'An Vĩnh, Đảo Lớn',
+    address: 'Thôn Đông, An Vĩnh, Lý Sơn, Quảng Ngãi',
+    phone: '[cần cập nhật]',
+    description:
+        'Khách sạn tiêu chuẩn tại trung tâm đảo Lớn. '
+        'Phòng có điều hòa, wifi, nước nóng, TV. '
+        'Gần chợ Lý Sơn và các quán ăn. Phù hợp gia đình.',
+    tags: 'Trung tâm · Tiện nghi · Gia đình',
+    priceRange: '[cần cập nhật]',
+    hours: 'Nhận phòng từ 14:00',
+    rating: 4.2,
+    reviewCount: 0,
+    imageUrl: 'assets/images/h3.png',
+  ),
+  Place(
+    id: 'h4',
+    name: 'Lý Sơn Pearl Hotel',
+    category: 'stay',
+    area: 'An Hải, Đảo Lớn',
+    address: 'An Hải, Lý Sơn, Quảng Ngãi',
+    phone: '[cần cập nhật]',
+    description:
+        'Khách sạn mới xây với view biển đẹp phía Nam đảo. '
+        'Phòng rộng, có ban công hướng biển, bể bơi. '
+        'Nhà hàng phục vụ hải sản và bữa sáng.',
+    tags: 'View biển · Bể bơi · Mới xây',
+    priceRange: '[cần cập nhật]',
+    hours: 'Nhận phòng từ 14:00',
+    rating: 4.3,
+    reviewCount: 0,
+    imageUrl: 'assets/images/h4.png',
+  ),
+  Place(
+    id: 'h5',
+    name: 'Homestay Đảo Bé - Nhà Lâm',
+    category: 'stay',
+    area: 'An Bình, Đảo Bé',
+    address: 'Đảo Bé, An Bình, Lý Sơn, Quảng Ngãi',
+    phone: '[cần cập nhật]',
+    description:
+        'Nhà dân cải tạo thành homestay trên Đảo Bé. '
+        'Phòng sạch sẽ, bữa tối hải sản do chủ nhà nấu. '
+        'Thích hợp trải nghiệm cuộc sống đảo nhỏ, yên tĩnh.',
+    tags: 'Đảo Bé · Hải sản nhà làm · Yên tĩnh',
+    priceRange: '[cần cập nhật]',
+    hours: 'Nhận phòng từ 13:00',
+    rating: 4.4,
+    reviewCount: 0,
+    imageUrl: 'assets/images/h5.png',
+  ),
+
+  // --- ĂN UỐNG ---
+  Place(
+    id: 'e1',
+    name: 'Nhà hàng Long Hiền',
+    category: 'eat',
+    area: 'An Vĩnh, Đảo Lớn',
+    address: 'Thôn Tây, An Vĩnh, Lý Sơn, Quảng Ngãi',
+    phone: '0393 917 145',
+    description:
+        'Quán hải sản bình dân được du khách đánh giá cao nhất Lý Sơn. '
+        'Hải sản tươi sống chọn tại chỗ, nổi tiếng với gỏi tỏi non, '
+        'cháo nhum, tôm sú biển, sò điệp nướng mỡ hành. '
+        'Không gian rộng, nên đặt bàn trước vì đông khách buổi tối.',
+    tags: 'Hải sản tươi · Gỏi tỏi non · Đánh giá cao',
+    priceRange: '55.000 – 120.000đ / món',
+    hours: '14:00 – 23:00',
+    rating: 4.3,
+    reviewCount: 87,
+    imageUrl: 'assets/images/e1.png',
+  ),
+  Place(
+    id: 'e2',
+    name: 'Quán Xuân Truyền',
+    category: 'eat',
+    area: 'An Hải, Đảo Lớn',
+    address: 'Thôn Tây, An Hải, Lý Sơn, Quảng Ngãi',
+    phone: '0961 292 148',
+    description:
+        'Quán nổi tiếng với gỏi tỏi Lý Sơn chính gốc. Nước chấm đặc biệt, '
+        'hải sản tươi, có view biển đẹp. Nhân viên phục vụ nhiệt tình, '
+        'giá cả phải chăng. Nên thử thêm gỏi rong biển và chả cuốn rau câu.',
+    tags: 'Gỏi tỏi Lý Sơn · View biển · Giá tốt',
+    priceRange: '30.000 – 150.000đ / món',
+    hours: '08:00 – 22:00',
+    rating: 4.4,
+    reviewCount: 62,
+    imageUrl: 'assets/images/e2.png',
+  ),
+  Place(
+    id: 'e3',
+    name: 'Quán ốc Chị Tư',
+    category: 'eat',
+    area: 'An Vĩnh, Đảo Lớn',
+    address: 'Gần chợ Lý Sơn, An Vĩnh, Lý Sơn',
+    phone: '[cần cập nhật]',
+    description:
+        'Quán ốc bình dân ngay gần chợ. Nổi tiếng với ốc hương nướng, '
+        'ốc nhảy xào sả ớt, nghêu hấp. Giá rẻ, phần lượng nhiều. '
+        'Đông khách buổi chiều tối.',
+    tags: 'Ốc hương · Bình dân · Gần chợ',
+    priceRange: '30.000 – 80.000đ / món',
+    hours: '15:00 – 22:00',
+    rating: 4.2,
+    reviewCount: 0,
+    imageUrl: 'assets/images/e3.png',
+  ),
+  Place(
+    id: 'e4',
+    name: 'Quán cơm Bà Hai',
+    category: 'eat',
+    area: 'An Vĩnh, Đảo Lớn',
+    address: 'Thôn Đông, An Vĩnh, Lý Sơn, Quảng Ngãi',
+    phone: '[cần cập nhật]',
+    description:
+        'Quán cơm bình dân cho bữa trưa nhanh gọn. '
+        'Nhiều món chọn sẵn: cá kho, canh chua, rau luộc, trứng chiên. '
+        'Giá bình dân, phù hợp khách du lịch tiết kiệm.',
+    tags: 'Cơm bình dân · Giá rẻ · Nhanh gọn',
+    priceRange: '25.000 – 40.000đ / suất',
+    hours: '10:00 – 14:00',
+    rating: 4.0,
+    reviewCount: 0,
+    imageUrl: 'assets/images/e4.png',
+  ),
+  Place(
+    id: 'e5',
+    name: 'Trà sữa & Sinh tố Đảo',
+    category: 'eat',
+    area: 'An Vĩnh, Đảo Lớn',
+    address: 'Gần UBND xã An Vĩnh, Lý Sơn',
+    phone: '[cần cập nhật]',
+    description:
+        'Quán nước giải khát phong cách trẻ trên đảo. '
+        'Sinh tố trái cây tươi, trà sữa, nước ép. '
+        'Nước mía tỏi Lý Sơn là đặc sản nên thử. Có wifi.',
+    tags: 'Sinh tố · Nước mía tỏi · Wifi',
+    priceRange: '15.000 – 35.000đ',
+    hours: '08:00 – 22:00',
+    rating: 4.1,
+    reviewCount: 0,
+    imageUrl: 'assets/images/e5.png',
+  ),
+
+  // --- TOUR ---
+  Place(
+    id: 't1',
+    name: 'Tour Đảo Bé nửa ngày',
+    category: 'tour',
+    area: 'Đảo Bé, An Bình',
+    address: 'Xuất phát từ cảng Bến Đình, Đảo Lớn',
+    phone: '',
+    description:
+        'Trải nghiệm không thể bỏ lỡ khi đến Lý Sơn. Đi cano ra Đảo Bé '
+        '(30 phút), ngồi thuyền thúng ngắm san hô với nước trong vắt. '
+        'Có thể lặn tự do hoặc lặn bình hơi có hướng dẫn viên. '
+        'Mùa đẹp nhất: tháng 4 – 8, biển lặng, nước trong.',
+    tags: 'Cano khứ hồi · Thuyền thúng · Lặn san hô',
+    priceRange: '60.000 – 300.000đ / người',
+    hours: 'Khởi hành 06:30 hoặc 07:00',
+    rating: 4.7,
+    reviewCount: 230,
+    imageUrl: 'assets/images/t1.png',
+  ),
+  Place(
+    id: 't2',
+    name: 'Lặn bình hơi ngắm san hô',
+    category: 'tour',
+    area: 'Đảo Bé, An Bình',
+    address: 'Đảo Bé, có hướng dẫn viên',
+    phone: '[cần cập nhật]',
+    description:
+        'Lặn bình hơi (scuba diving) với hướng dẫn viên chuyên nghiệp. '
+        'Không cần biết bơi, được trang bị đầy đủ. '
+        'Ngắm san hô, cá Nemo, nhum biển ở độ sâu 3-8m. '
+        'Chụp ảnh dưới nước có phụ thu.',
+    tags: 'Lặn bình hơi · Có hướng dẫn · Chụp ảnh',
+    priceRange: '250.000 – 400.000đ / người',
+    hours: 'Theo lịch cano ra Đảo Bé',
+    rating: 4.6,
+    reviewCount: 0,
+    imageUrl: 'assets/images/t2.png',
+  ),
+  Place(
+    id: 't3',
+    name: 'Tour vòng quanh Đảo Lớn',
+    category: 'tour',
+    area: 'An Vĩnh, Đảo Lớn',
+    address: 'Xuất phát từ cảng hoặc homestay',
+    phone: '[cần cập nhật]',
+    description:
+        'Tour tham quan các điểm nổi bật trên Đảo Lớn bằng xe điện '
+        'hoặc xe máy. Các điểm: Chùa Hang, Hang Câu, Đỉnh Thới Lới, '
+        'Cổng Tò Vò, Nhà trưng bày Hải đội Hoàng Sa, '
+        'ruộng tỏi (mùa tỏi tháng 10-3).',
+    tags: 'Vòng đảo · Xe điện · Nửa ngày',
+    priceRange: '50.000 – 150.000đ / người',
+    hours: '07:00 – 11:00 hoặc 14:00 – 17:00',
+    rating: 4.5,
+    reviewCount: 0,
+    imageUrl: 'assets/images/t3.png',
+  ),
+  Place(
+    id: 't4',
+    name: 'Câu cá & Ngắm hoàng hôn',
+    category: 'tour',
+    area: 'An Vĩnh, Đảo Lớn',
+    address: 'Xuất phát từ cảng Bến Đình',
+    phone: '[cần cập nhật]',
+    description:
+        'Lên thuyền câu cá quanh đảo vào buổi chiều. '
+        'Dụng cụ câu có sẵn, hướng dẫn viên chỉ cách câu. '
+        'Cá câu được có thể mang về nhờ nhà hàng chế biến. '
+        'Ngắm hoàng hôn trên biển cực đẹp.',
+    tags: 'Câu cá · Hoàng hôn · Trải nghiệm',
+    priceRange: '[cần cập nhật]',
+    hours: '15:00 – 18:00',
+    rating: 4.4,
+    reviewCount: 0,
+    imageUrl: 'assets/images/t4.png',
+  ),
+
+  // --- CHO THUÊ XE MÁY ---
+  Place(
+    id: 'v1',
+    name: 'Cho thuê xe Võ Gia',
+    category: 'bike',
+    area: 'An Vĩnh, Đảo Lớn',
+    address: 'Thôn Tân An, An Vĩnh, Lý Sơn, Quảng Ngãi',
+    phone: '0914 244 269',
+    description:
+        'Dịch vụ cho thuê xe máy uy tín nhất Lý Sơn. Xe số và xe ga đời mới, '
+        'bảo dưỡng thường xuyên. Giao xe tận cảng Bến Đình miễn phí. '
+        'Có nón bảo hiểm, bản đồ đảo đi kèm.',
+    tags: 'Giao tận cảng · Xe đời mới · Uy tín',
+    priceRange: '100.000 – 150.000đ / ngày',
+    hours: '05:30 – 22:00',
+    rating: 4.8,
+    reviewCount: 156,
+    imageUrl: 'assets/images/v1.png',
+  ),
+  Place(
+    id: 'v2',
+    name: 'Cho thuê xe Thanh Châu',
+    category: 'bike',
+    area: 'An Vĩnh, Đảo Lớn',
+    address: 'Thôn Tây, An Vĩnh, Lý Sơn, Quảng Ngãi',
+    phone: '0901 164 377',
+    description:
+        'Cho thuê xe máy giá rẻ gần cảng. Xe số Honda Wave, xe ga Vision, '
+        'Air Blade đầy đủ. Nhận xe và trả xe linh hoạt. '
+        'Hỗ trợ sửa xe miễn phí nếu hỏng trên đường.',
+    tags: 'Giá rẻ · Gần cảng · Sửa xe miễn phí',
+    priceRange: '80.000 – 150.000đ / ngày',
+    hours: '06:00 – 21:00',
+    rating: 4.6,
+    reviewCount: 89,
+    imageUrl: 'assets/images/v2.png',
+  ),
+  Place(
+    id: 'v3',
+    name: 'Xe điện tham quan đảo',
+    category: 'bike',
+    area: 'Cảng Bến Đình, Đảo Lớn',
+    address: 'Cảng Bến Đình, An Vĩnh, Lý Sơn, Quảng Ngãi',
+    phone: '0987 119 499',
+    description:
+        'Dịch vụ xe điện chở khách tham quan vòng quanh Đảo Lớn. '
+        'Phù hợp gia đình có trẻ nhỏ, người lớn tuổi hoặc nhóm bạn. '
+        'Tài xế kiêm hướng dẫn viên, dừng chụp ảnh tại các điểm đẹp. '
+        'Lộ trình: Cảng → Chùa Hang → Hang Câu → Đỉnh Thới Lới → Cổng Tò Vò.',
+    tags: 'Có tài xế · Vòng quanh đảo · Gia đình',
+    priceRange: '50.000 – 80.000đ / người',
+    hours: '07:00 – 17:00',
+    rating: 4.5,
+    reviewCount: 72,
+    imageUrl: 'assets/images/v3.png',
+  ),
+];
