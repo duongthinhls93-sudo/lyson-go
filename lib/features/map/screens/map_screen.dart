@@ -7,6 +7,7 @@ import 'package:latlong2/latlong.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../core/theme/app_theme.dart';
 import '../data/map_data.dart';
+import '../data/road_network.dart';
 import '../data/tile_cache.dart';
 
 class MapScreen extends StatefulWidget {
@@ -27,6 +28,8 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
   bool _mapLoaded = false;
   LatLng? _userLocation;
   MapPoint? _navigatingTo;
+  List<LatLng>? _routePath;
+  double? _routeDistance;
   bool _locating = false;
 
   @override
@@ -98,6 +101,8 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
       _locating = true;
       _navigatingTo = point;
       _selected = null;
+      _routePath = null;
+      _routeDistance = null;
     });
 
     try {
@@ -107,11 +112,18 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
       final lng = (position.coords?.longitude as num?)?.toDouble();
       if (lat != null && lng != null && mounted) {
         final userPos = LatLng(lat, lng);
+
+        final route = OfflineRouter.findRoute(userPos, point.position);
+
         setState(() {
           _userLocation = userPos;
+          _routePath = route?.$1;
+          _routeDistance = route?.$2;
           _locating = false;
         });
-        final bounds = LatLngBounds.fromPoints([userPos, point.position]);
+
+        final allPoints = _routePath ?? [userPos, point.position];
+        final bounds = LatLngBounds.fromPoints(allPoints);
         _mapController.fitCamera(
           CameraFit.bounds(bounds: bounds, padding: const EdgeInsets.all(80)),
         );
@@ -132,6 +144,8 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
     setState(() {
       _navigatingTo = null;
       _userLocation = null;
+      _routePath = null;
+      _routeDistance = null;
     });
     _mapController.move(MapConfig.center, MapConfig.defaultZoom);
   }
@@ -249,14 +263,15 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
                     );
                   }).toList(),
                 ),
-                if (_userLocation != null && _navigatingTo != null)
+                if (_routePath != null && _routePath!.length >= 2)
                   PolylineLayer(
                     polylines: [
                       Polyline(
-                        points: [_userLocation!, _navigatingTo!.position],
+                        points: _routePath!,
                         color: AppColors.teal,
-                        strokeWidth: 4,
-                        pattern: const StrokePattern.dotted(spacingFactor: 2),
+                        strokeWidth: 5,
+                        borderColor: AppColors.teal.withValues(alpha: 0.3),
+                        borderStrokeWidth: 2,
                       ),
                     ],
                   ),
@@ -706,7 +721,8 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
       );
     }
 
-    final dist = _distanceMeters(_userLocation!, point.position);
+    final dist = _routeDistance ?? _distanceMeters(_userLocation!, point.position);
+    final isRoadRoute = _routePath != null && _routePath!.length > 2;
     final walkTime = _formatTime(dist, 4.5);
     final bikeTime = _formatTime(dist, 20);
 
@@ -773,7 +789,7 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
                         _formatDistance(dist),
                         style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.teal),
                       ),
-                      Text('khoảng cách', style: TextStyle(fontSize: 11, color: AppColors.muted)),
+                      Text(isRoadRoute ? 'theo đường' : 'đường chim bay', style: TextStyle(fontSize: 11, color: AppColors.muted)),
                     ],
                   ),
                 ),
