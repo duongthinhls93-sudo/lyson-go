@@ -8,6 +8,12 @@ import 'package:http/http.dart' as http;
 class TileCacheService {
   static final Map<String, Uint8List> _cache = {};
   static bool _isDownloading = false;
+  static const _subdomains = ['a', 'b', 'c', 'd'];
+
+  static String _tileUrl(int z, int x, int y) {
+    final s = _subdomains[(x + y) % _subdomains.length];
+    return 'https://$s.basemaps.cartocdn.com/rastertiles/voyager/$z/$x/$y@2x.png';
+  }
 
   static bool get isDownloading => _isDownloading;
   static int get cachedCount => _cache.length;
@@ -83,11 +89,10 @@ class TileCacheService {
       for (int i = 0; i < toDownload.length; i += 3) {
         final batch = toDownload.sublist(i, min(i + 3, toDownload.length));
         await Future.wait(batch.map((tile) async {
-          final url = 'https://tile.openstreetmap.org/${tile.$3}/${tile.$1}/${tile.$2}.png';
+          final url = _tileUrl(tile.$3, tile.$1, tile.$2);
           try {
             final resp = await client.get(
               Uri.parse(url),
-              headers: {'User-Agent': 'LySonGo/1.0 (lyson-go-app)'},
             ).timeout(const Duration(seconds: 15));
             if (resp.statusCode == 200 && resp.bodyBytes.isNotEmpty) {
               _cache['${tile.$3}/${tile.$1}/${tile.$2}'] = resp.bodyBytes;
@@ -129,11 +134,11 @@ class TileCacheService {
       for (int i = 0; i < toDownload.length; i += 6) {
         final batch = toDownload.sublist(i, min(i + 6, toDownload.length));
         await Future.wait(batch.map((t) async {
-          final url = 'https://tile.openstreetmap.org/${t.$3}/${t.$1}/${t.$2}.png';
+          final url = _tileUrl(t.$3, t.$1, t.$2);
           try {
-            final resp = await client.get(Uri.parse(url), headers: {
-              'User-Agent': 'LySonGo/1.0',
-            }).timeout(const Duration(seconds: 10));
+            final resp = await client.get(
+              Uri.parse(url),
+            ).timeout(const Duration(seconds: 10));
             if (resp.statusCode == 200 && resp.bodyBytes.isNotEmpty) {
               _cache['${t.$3}/${t.$1}/${t.$2}'] = resp.bodyBytes;
             }
@@ -155,10 +160,7 @@ class CachedTileProvider extends TileProvider {
     if (cached != null) {
       return MemoryImage(cached);
     }
-    final url = options.urlTemplate!
-        .replaceAll('{z}', '${coordinates.z}')
-        .replaceAll('{x}', '${coordinates.x}')
-        .replaceAll('{y}', '${coordinates.y}');
+    final url = TileCacheService._tileUrl(coordinates.z, coordinates.x, coordinates.y);
     return NetworkImage(url);
   }
 }

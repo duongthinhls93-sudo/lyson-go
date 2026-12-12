@@ -130,7 +130,8 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
               ),
               children: [
                 TileLayer(
-                  urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                  urlTemplate: 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png',
+                  subdomains: const ['a', 'b', 'c', 'd'],
                   userAgentPackageName: 'com.lyson.go',
                   maxZoom: 19,
                   tileProvider: CachedTileProvider(),
