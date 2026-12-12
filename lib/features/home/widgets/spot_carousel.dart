@@ -12,7 +12,6 @@ class SpotCarousel extends StatelessWidget {
       sub: 'San hô, biển xanh',
       icon: Icons.scuba_diving,
       gradient: [Color(0xFF00B4D8), Color(0xFF0077B6)],
-      rating: 4.9,
       route: '/map',
     ),
     _Spot(
@@ -21,7 +20,6 @@ class SpotCarousel extends StatelessWidget {
       sub: 'Hoàng hôn, vòm đá',
       icon: Icons.landscape,
       gradient: [Color(0xFFFF8A65), Color(0xFFD84315)],
-      rating: 4.8,
       route: '/map',
     ),
     _Spot(
@@ -29,7 +27,6 @@ class SpotCarousel extends StatelessWidget {
       name: 'Homestay Cô Thuần',
       sub: 'Thân thiện, đón cảng',
       image: 'assets/images/h1.png',
-      rating: 4.9,
       route: '/place/h1',
     ),
     _Spot(
@@ -38,7 +35,6 @@ class SpotCarousel extends StatelessWidget {
       sub: 'Miệng núi lửa',
       icon: Icons.terrain,
       gradient: [Color(0xFF66BB6A), Color(0xFF2E7D32)],
-      rating: 4.7,
       route: '/map',
     ),
     _Spot(
@@ -46,7 +42,6 @@ class SpotCarousel extends StatelessWidget {
       name: 'NH Long Hiền',
       sub: 'Hải sản, gỏi tỏi non',
       image: 'assets/images/e1.png',
-      rating: 4.3,
       route: '/place/e1',
     ),
     _Spot(
@@ -54,7 +49,6 @@ class SpotCarousel extends StatelessWidget {
       name: 'Tour Đảo Bé',
       sub: 'Lặn san hô, cano',
       image: 'assets/images/t1.png',
-      rating: 4.7,
       route: '/place/t1',
     ),
     _Spot(
@@ -63,7 +57,6 @@ class SpotCarousel extends StatelessWidget {
       sub: 'Hang đá, tâm linh',
       icon: Icons.temple_buddhist,
       gradient: [Color(0xFFAB47BC), Color(0xFF6A1B9A)],
-      rating: 4.6,
       route: '/map',
     ),
     _Spot(
@@ -72,7 +65,6 @@ class SpotCarousel extends StatelessWidget {
       sub: 'Vách đá, nước trong',
       icon: Icons.water,
       gradient: [Color(0xFF26C6DA), Color(0xFF00838F)],
-      rating: 4.5,
       route: '/map',
     ),
   ];
@@ -134,16 +126,9 @@ class SpotCarousel extends StatelessWidget {
                                 BoxShadow(color: Colors.black.withValues(alpha: 0.1), blurRadius: 4),
                               ],
                             ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                const Icon(Icons.star_rounded, color: Color(0xFFFFA726), size: 13),
-                                const SizedBox(width: 3),
-                                Text(
-                                  spot.rating.toString(),
-                                  style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: Color(0xFF3D3210)),
-                                ),
-                              ],
+                            child: Text(
+                              'Mới',
+                              style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: AppColors.teal, letterSpacing: 0.3),
                             ),
                           ),
                         ),
@@ -217,7 +202,6 @@ class _Spot {
   final String? image;
   final IconData? icon;
   final List<Color>? gradient;
-  final double rating;
   final String route;
 
   const _Spot({
@@ -227,7 +211,6 @@ class _Spot {
     this.image,
     this.icon,
     this.gradient,
-    required this.rating,
     required this.route,
   });
 }

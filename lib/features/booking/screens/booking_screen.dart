@@ -18,7 +18,7 @@ class _BookingScreenState extends State<BookingScreen> {
   int _selectedDay = 0;
   String _routeFilter = 'all';
   String _areaFilter = 'all';
-  String _sortBy = 'rating';
+  String _sortBy = 'name';
   FerrySchedule? _schedule;
   bool _loading = true;
   Timer? _midnightTimer;
@@ -107,7 +107,7 @@ class _BookingScreenState extends State<BookingScreen> {
               onTap: () => setState(() {
                 _seg = s.$1;
                 _areaFilter = 'all';
-                _sortBy = 'rating';
+                _sortBy = 'name';
               }),
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 200),
@@ -539,8 +539,8 @@ class _BookingScreenState extends State<BookingScreen> {
     } else if (_areaFilter == 'dao_be') {
       places = places.where((p) => p.area.contains('Đảo Bé') || p.area.contains('An Bình')).toList();
     }
-    if (_sortBy == 'rating') {
-      places.sort((a, b) => b.rating.compareTo(a.rating));
+    if (_sortBy == 'name') {
+      places.sort((a, b) => a.name.compareTo(b.name));
     } else if (_sortBy == 'price_low') {
       places.sort((a, b) => a.priceRange.compareTo(b.priceRange));
     } else if (_sortBy == 'reviews') {
@@ -607,9 +607,7 @@ class _BookingScreenState extends State<BookingScreen> {
       children: [
         Icon(Icons.sort, size: 16, color: AppColors.muted),
         const SizedBox(width: 6),
-        _sortChip('Đánh giá', 'rating'),
-        const SizedBox(width: 6),
-        _sortChip('Nhiều review', 'reviews'),
+        _sortChip('Tên A-Z', 'name'),
         const SizedBox(width: 6),
         _sortChip('Giá thấp', 'price_low'),
       ],
@@ -682,19 +680,9 @@ class _BookingScreenState extends State<BookingScreen> {
                           color: Colors.white.withValues(alpha: 0.95),
                           borderRadius: BorderRadius.circular(8),
                         ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            const Icon(Icons.star_rounded, size: 14, color: Color(0xFFF5A623)),
-                            const SizedBox(width: 2),
-                            Text(
-                              '${p.rating}',
-                              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
-                            ),
-                            if (p.reviewCount > 0) ...[
-                              Text(' (${p.reviewCount})', style: TextStyle(fontSize: 11, color: AppColors.muted)),
-                            ],
-                          ],
+                        child: Text(
+                          'Mới',
+                          style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.teal, letterSpacing: 0.3),
                         ),
                       ),
                     ),

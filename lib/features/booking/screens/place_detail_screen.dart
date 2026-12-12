@@ -59,15 +59,10 @@ class PlaceDetailScreen extends StatelessWidget {
                   const SizedBox(height: 12),
                   Row(
                     children: [
-                      const Icon(Icons.star_rounded, size: 20, color: Color(0xFFF5A623)),
-                      const SizedBox(width: 4),
+                      Icon(Icons.rate_review_outlined, size: 18, color: AppColors.muted),
+                      const SizedBox(width: 6),
                       Text(
-                        '${place.rating}',
-                        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-                      ),
-                      const SizedBox(width: 4),
-                      Text(
-                        '(${place.reviewCount} đánh giá)',
+                        'Chưa có đánh giá',
                         style: TextStyle(fontSize: 14, color: AppColors.muted),
                       ),
                     ],

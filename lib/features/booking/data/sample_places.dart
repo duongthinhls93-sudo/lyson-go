@@ -9,7 +9,7 @@ class Place {
   final String tags;
   final String priceRange;
   final String hours;
-  final double rating;
+  final double? rating;
   final int reviewCount;
   final String imageUrl;
 
@@ -24,8 +24,8 @@ class Place {
     required this.tags,
     required this.priceRange,
     required this.hours,
-    required this.rating,
-    required this.reviewCount,
+    this.rating,
+    this.reviewCount = 0,
     required this.imageUrl,
   });
 }
@@ -46,8 +46,6 @@ const samplePlaces = [
     tags: 'Thân thiện · Đón cảng · Bữa sáng',
     priceRange: '250.000đ / đêm',
     hours: 'Nhận phòng từ 13:00',
-    rating: 4.9,
-    reviewCount: 25,
     imageUrl: 'assets/images/h1.png',
   ),
   Place(
@@ -65,8 +63,6 @@ const samplePlaces = [
     tags: 'Bungalow sát biển · Lặn san hô',
     priceRange: '400.000 – 600.000đ / đêm',
     hours: 'Nhận phòng từ 14:00',
-    rating: 4.5,
-    reviewCount: 104,
     imageUrl: 'assets/images/h2.png',
   ),
   Place(
@@ -83,8 +79,6 @@ const samplePlaces = [
     tags: 'Trung tâm · Tiện nghi · Gia đình',
     priceRange: '[cần cập nhật]',
     hours: 'Nhận phòng từ 14:00',
-    rating: 4.2,
-    reviewCount: 0,
     imageUrl: 'assets/images/h3.png',
   ),
   Place(
@@ -101,8 +95,6 @@ const samplePlaces = [
     tags: 'View biển · Bể bơi · Mới xây',
     priceRange: '[cần cập nhật]',
     hours: 'Nhận phòng từ 14:00',
-    rating: 4.3,
-    reviewCount: 0,
     imageUrl: 'assets/images/h4.png',
   ),
   Place(
@@ -119,8 +111,6 @@ const samplePlaces = [
     tags: 'Đảo Bé · Hải sản nhà làm · Yên tĩnh',
     priceRange: '[cần cập nhật]',
     hours: 'Nhận phòng từ 13:00',
-    rating: 4.4,
-    reviewCount: 0,
     imageUrl: 'assets/images/h5.png',
   ),
 
@@ -140,8 +130,6 @@ const samplePlaces = [
     tags: 'Hải sản tươi · Gỏi tỏi non · Đánh giá cao',
     priceRange: '55.000 – 120.000đ / món',
     hours: '14:00 – 23:00',
-    rating: 4.3,
-    reviewCount: 87,
     imageUrl: 'assets/images/e1.png',
   ),
   Place(
@@ -158,8 +146,6 @@ const samplePlaces = [
     tags: 'Gỏi tỏi Lý Sơn · View biển · Giá tốt',
     priceRange: '30.000 – 150.000đ / món',
     hours: '08:00 – 22:00',
-    rating: 4.4,
-    reviewCount: 62,
     imageUrl: 'assets/images/e2.png',
   ),
   Place(
@@ -176,8 +162,6 @@ const samplePlaces = [
     tags: 'Ốc hương · Bình dân · Gần chợ',
     priceRange: '30.000 – 80.000đ / món',
     hours: '15:00 – 22:00',
-    rating: 4.2,
-    reviewCount: 0,
     imageUrl: 'assets/images/e3.png',
   ),
   Place(
@@ -194,8 +178,6 @@ const samplePlaces = [
     tags: 'Cơm bình dân · Giá rẻ · Nhanh gọn',
     priceRange: '25.000 – 40.000đ / suất',
     hours: '10:00 – 14:00',
-    rating: 4.0,
-    reviewCount: 0,
     imageUrl: 'assets/images/e4.png',
   ),
   Place(
@@ -212,8 +194,6 @@ const samplePlaces = [
     tags: 'Sinh tố · Nước mía tỏi · Wifi',
     priceRange: '15.000 – 35.000đ',
     hours: '08:00 – 22:00',
-    rating: 4.1,
-    reviewCount: 0,
     imageUrl: 'assets/images/e5.png',
   ),
 
@@ -233,8 +213,6 @@ const samplePlaces = [
     tags: 'Cano khứ hồi · Thuyền thúng · Lặn san hô',
     priceRange: '60.000 – 300.000đ / người',
     hours: 'Khởi hành 06:30 hoặc 07:00',
-    rating: 4.7,
-    reviewCount: 230,
     imageUrl: 'assets/images/t1.png',
   ),
   Place(
@@ -252,8 +230,6 @@ const samplePlaces = [
     tags: 'Lặn bình hơi · Có hướng dẫn · Chụp ảnh',
     priceRange: '250.000 – 400.000đ / người',
     hours: 'Theo lịch cano ra Đảo Bé',
-    rating: 4.6,
-    reviewCount: 0,
     imageUrl: 'assets/images/t2.png',
   ),
   Place(
@@ -271,8 +247,6 @@ const samplePlaces = [
     tags: 'Vòng đảo · Xe điện · Nửa ngày',
     priceRange: '50.000 – 150.000đ / người',
     hours: '07:00 – 11:00 hoặc 14:00 – 17:00',
-    rating: 4.5,
-    reviewCount: 0,
     imageUrl: 'assets/images/t3.png',
   ),
   Place(
@@ -290,8 +264,6 @@ const samplePlaces = [
     tags: 'Câu cá · Hoàng hôn · Trải nghiệm',
     priceRange: '[cần cập nhật]',
     hours: '15:00 – 18:00',
-    rating: 4.4,
-    reviewCount: 0,
     imageUrl: 'assets/images/t4.png',
   ),
 
@@ -310,8 +282,6 @@ const samplePlaces = [
     tags: 'Giao tận cảng · Xe đời mới · Uy tín',
     priceRange: '100.000 – 150.000đ / ngày',
     hours: '05:30 – 22:00',
-    rating: 4.8,
-    reviewCount: 156,
     imageUrl: 'assets/images/v1.png',
   ),
   Place(
@@ -328,8 +298,6 @@ const samplePlaces = [
     tags: 'Giá rẻ · Gần cảng · Sửa xe miễn phí',
     priceRange: '80.000 – 150.000đ / ngày',
     hours: '06:00 – 21:00',
-    rating: 4.6,
-    reviewCount: 89,
     imageUrl: 'assets/images/v2.png',
   ),
   Place(
@@ -347,8 +315,6 @@ const samplePlaces = [
     tags: 'Có tài xế · Vòng quanh đảo · Gia đình',
     priceRange: '50.000 – 80.000đ / người',
     hours: '07:00 – 17:00',
-    rating: 4.5,
-    reviewCount: 72,
     imageUrl: 'assets/images/v3.png',
   ),
 ];
