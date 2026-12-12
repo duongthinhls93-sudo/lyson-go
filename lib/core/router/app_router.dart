@@ -14,6 +14,7 @@ import '../../features/auth/screens/login_screen.dart';
 import '../../features/admin/screens/admin_dashboard.dart';
 import '../../features/ferry/screens/ferry_screen.dart';
 import '../../features/home/screens/search_screen.dart';
+import '../../features/itinerary/screens/itinerary_detail_screen.dart';
 import '../widgets/app_shell.dart';
 
 final _rootNavigatorKey = GlobalKey<NavigatorState>();
@@ -79,6 +80,13 @@ final appRouter = GoRouter(
       parentNavigatorKey: _rootNavigatorKey,
       path: '/search',
       builder: (_, __) => const SearchScreen(),
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
+      path: '/itinerary/:id',
+      builder: (_, state) => ItineraryDetailScreen(
+        itineraryId: state.pathParameters['id']!,
+      ),
     ),
     GoRoute(
       parentNavigatorKey: _rootNavigatorKey,
