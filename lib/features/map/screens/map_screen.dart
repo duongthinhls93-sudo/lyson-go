@@ -1,3 +1,5 @@
+import 'dart:html' as html;
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:go_router/go_router.dart';
@@ -23,6 +25,9 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
   int _downloadedCount = 0;
   int _downloadTotal = 0;
   bool _mapLoaded = false;
+  LatLng? _userLocation;
+  MapPoint? _navigatingTo;
+  bool _locating = false;
 
   @override
   bool get wantKeepAlive => _mapLoaded;
@@ -88,20 +93,83 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
     }
   }
 
-  Future<void> _openDirections(MapPoint point) async {
+  Future<void> _startNavigation(MapPoint point) async {
+    setState(() {
+      _locating = true;
+      _navigatingTo = point;
+      _selected = null;
+    });
+
+    try {
+      final position = await html.window.navigator.geolocation
+          .getCurrentPosition(enableHighAccuracy: true, timeout: const Duration(seconds: 10));
+      final lat = (position.coords?.latitude as num?)?.toDouble();
+      final lng = (position.coords?.longitude as num?)?.toDouble();
+      if (lat != null && lng != null && mounted) {
+        final userPos = LatLng(lat, lng);
+        setState(() {
+          _userLocation = userPos;
+          _locating = false;
+        });
+        final bounds = LatLngBounds.fromPoints([userPos, point.position]);
+        _mapController.fitCamera(
+          CameraFit.bounds(bounds: bounds, padding: const EdgeInsets.all(80)),
+        );
+      }
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _locating = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Không lấy được vị trí. Vui lòng cho phép truy cập GPS.'),
+          backgroundColor: AppColors.red,
+        ),
+      );
+    }
+  }
+
+  void _stopNavigation() {
+    setState(() {
+      _navigatingTo = null;
+      _userLocation = null;
+    });
+    _mapController.move(MapConfig.center, MapConfig.defaultZoom);
+  }
+
+  Future<void> _openGoogleMaps(MapPoint point) async {
     final lat = point.position.latitude;
     final lng = point.position.longitude;
-    final name = Uri.encodeComponent(point.name);
-    final googleUrl = Uri.parse(
-      'https://www.google.com/maps/dir/?api=1&destination=$lat,$lng&destination_place_id=&travelmode=driving',
+    final url = Uri.parse(
+      'https://www.google.com/maps/dir/?api=1&destination=$lat,$lng&travelmode=driving',
     );
-    final geoUrl = Uri.parse('geo:$lat,$lng?q=$lat,$lng($name)');
+    await launchUrl(url, mode: LaunchMode.externalApplication);
+  }
 
-    if (await canLaunchUrl(geoUrl)) {
-      await launchUrl(geoUrl);
-    } else {
-      await launchUrl(googleUrl, mode: LaunchMode.externalApplication);
-    }
+  static double _distanceMeters(LatLng a, LatLng b) {
+    const r = 6371000.0;
+    final dLat = (b.latitude - a.latitude) * math.pi / 180;
+    final dLng = (b.longitude - a.longitude) * math.pi / 180;
+    final sinLat = math.sin(dLat / 2);
+    final sinLng = math.sin(dLng / 2);
+    final h = sinLat * sinLat +
+        math.cos(a.latitude * math.pi / 180) *
+            math.cos(b.latitude * math.pi / 180) *
+            sinLng * sinLng;
+    return 2 * r * math.asin(math.sqrt(h));
+  }
+
+  static String _formatDistance(double meters) {
+    if (meters < 1000) return '${meters.round()} m';
+    return '${(meters / 1000).toStringAsFixed(1)} km';
+  }
+
+  static String _formatTime(double meters, double speedKmh) {
+    final minutes = (meters / 1000 / speedKmh * 60).round();
+    if (minutes < 1) return '< 1 phút';
+    if (minutes < 60) return '$minutes phút';
+    final h = minutes ~/ 60;
+    final m = minutes % 60;
+    return m > 0 ? '${h}h${m}p' : '${h} giờ';
   }
 
   void _activateMap() {
@@ -130,7 +198,10 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
                 initialZoom: MapConfig.defaultZoom,
                 minZoom: MapConfig.minZoom,
                 maxZoom: MapConfig.maxZoom,
-                onTap: (_, __) => setState(() => _selected = null),
+                onTap: (_, __) => setState(() {
+                  _selected = null;
+                  if (_navigatingTo == null) return;
+                }),
               ),
               children: [
                 TileLayer(
@@ -178,6 +249,41 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
                     );
                   }).toList(),
                 ),
+                if (_userLocation != null && _navigatingTo != null)
+                  PolylineLayer(
+                    polylines: [
+                      Polyline(
+                        points: [_userLocation!, _navigatingTo!.position],
+                        color: AppColors.teal,
+                        strokeWidth: 4,
+                        pattern: const StrokePattern.dotted(spacingFactor: 2),
+                      ),
+                    ],
+                  ),
+                if (_userLocation != null)
+                  MarkerLayer(
+                    markers: [
+                      Marker(
+                        point: _userLocation!,
+                        width: 28,
+                        height: 28,
+                        child: Container(
+                          decoration: BoxDecoration(
+                            color: Colors.blue,
+                            shape: BoxShape.circle,
+                            border: Border.all(color: Colors.white, width: 3),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.blue.withValues(alpha: 0.4),
+                                blurRadius: 10,
+                                spreadRadius: 3,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
               ],
             ),
 
@@ -241,7 +347,7 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
             // Zoom + offline controls
             Positioned(
               right: 16,
-              bottom: _selected != null ? 200 : 24,
+              bottom: _selected != null ? 200 : (_navigatingTo != null ? 180 : 24),
               child: Column(
                 children: [
                   _buildOfflineButton(),
@@ -268,7 +374,7 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
               Positioned(
                 left: 16,
                 right: 72,
-                bottom: _selected != null ? 200 : 24,
+                bottom: _selected != null ? 200 : (_navigatingTo != null ? 180 : 24),
                 child: Container(
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
@@ -311,12 +417,21 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
               ),
 
             // Detail card
-            if (_selected != null)
+            if (_selected != null && _navigatingTo == null)
               Positioned(
                 left: 16,
                 right: 16,
                 bottom: 16,
                 child: _buildDetailCard(_selected!),
+              ),
+
+            // Navigation panel
+            if (_navigatingTo != null)
+              Positioned(
+                left: 16,
+                right: 16,
+                bottom: 16,
+                child: _buildNavigationPanel(),
               ),
           ],
         ),
@@ -515,6 +630,209 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
     );
   }
 
+  Widget _buildNavigationPanel() {
+    final point = _navigatingTo!;
+    final color = _colorFor(point.category);
+
+    if (_locating) {
+      return Container(
+        padding: const EdgeInsets.all(20),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          boxShadow: [
+            BoxShadow(color: Colors.black.withValues(alpha: 0.12), blurRadius: 12, offset: const Offset(0, -2)),
+          ],
+        ),
+        child: Row(
+          children: [
+            const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2.5, color: AppColors.teal)),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Text('Đang xác định vị trí...', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
+                  const SizedBox(height: 2),
+                  Text(point.name, style: TextStyle(fontSize: 13, color: AppColors.muted)),
+                ],
+              ),
+            ),
+            GestureDetector(
+              onTap: _stopNavigation,
+              child: const Icon(Icons.close, size: 22, color: AppColors.muted),
+            ),
+          ],
+        ),
+      );
+    }
+
+    if (_userLocation == null) {
+      return Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          boxShadow: [
+            BoxShadow(color: Colors.black.withValues(alpha: 0.12), blurRadius: 12, offset: const Offset(0, -2)),
+          ],
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text('Không lấy được vị trí GPS', style: TextStyle(fontSize: 14, color: AppColors.muted)),
+            const SizedBox(height: 10),
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: () => _openGoogleMaps(point),
+                    icon: const Icon(Icons.map_outlined, size: 18),
+                    label: const Text('Google Maps'),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: ElevatedButton(
+                    onPressed: _stopNavigation,
+                    child: const Text('Đóng'),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      );
+    }
+
+    final dist = _distanceMeters(_userLocation!, point.position);
+    final walkTime = _formatTime(dist, 4.5);
+    final bikeTime = _formatTime(dist, 20);
+
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          BoxShadow(color: Colors.black.withValues(alpha: 0.12), blurRadius: 12, offset: const Offset(0, -2)),
+        ],
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 36,
+                height: 36,
+                decoration: BoxDecoration(
+                  color: color.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Icon(_iconFor(point.category), color: color, size: 20),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  point.name,
+                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                ),
+              ),
+              GestureDetector(
+                onTap: _stopNavigation,
+                child: Container(
+                  width: 32,
+                  height: 32,
+                  decoration: BoxDecoration(
+                    color: AppColors.border,
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: const Icon(Icons.close, size: 18, color: AppColors.muted),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: AppColors.ground,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    children: [
+                      Icon(Icons.straighten, size: 20, color: AppColors.teal),
+                      const SizedBox(height: 4),
+                      Text(
+                        _formatDistance(dist),
+                        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.teal),
+                      ),
+                      Text('khoảng cách', style: TextStyle(fontSize: 11, color: AppColors.muted)),
+                    ],
+                  ),
+                ),
+                Container(width: 1, height: 40, color: AppColors.border),
+                Expanded(
+                  child: Column(
+                    children: [
+                      const Icon(Icons.directions_walk, size: 20, color: AppColors.green),
+                      const SizedBox(height: 4),
+                      Text(
+                        walkTime,
+                        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.green),
+                      ),
+                      Text('đi bộ', style: TextStyle(fontSize: 11, color: AppColors.muted)),
+                    ],
+                  ),
+                ),
+                Container(width: 1, height: 40, color: AppColors.border),
+                Expanded(
+                  child: Column(
+                    children: [
+                      const Icon(Icons.two_wheeler, size: 20, color: Color(0xFFE67E22)),
+                      const SizedBox(height: 4),
+                      Text(
+                        bikeTime,
+                        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: Color(0xFFE67E22)),
+                      ),
+                      Text('xe máy', style: TextStyle(fontSize: 11, color: AppColors.muted)),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              Expanded(
+                child: OutlinedButton.icon(
+                  onPressed: () => _openGoogleMaps(point),
+                  icon: const Icon(Icons.map_outlined, size: 18),
+                  label: const Text('Google Maps'),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: ElevatedButton.icon(
+                  onPressed: () => _startNavigation(point),
+                  icon: const Icon(Icons.my_location, size: 18),
+                  label: const Text('Cập nhật'),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildDetailCard(MapPoint point) {
     final color = _colorFor(point.category);
     final catLabel = categoryInfo[point.category]?.label ?? '';
@@ -590,8 +908,8 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
               ],
               Expanded(
                 child: OutlinedButton.icon(
-                  onPressed: () => _openDirections(point),
-                  icon: const Icon(Icons.directions, size: 18),
+                  onPressed: () => _startNavigation(point),
+                  icon: const Icon(Icons.navigation_outlined, size: 18),
                   label: const Text('Chỉ đường'),
                 ),
               ),
