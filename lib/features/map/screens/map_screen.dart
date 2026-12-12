@@ -13,7 +13,7 @@ class MapScreen extends StatefulWidget {
   State<MapScreen> createState() => _MapScreenState();
 }
 
-class _MapScreenState extends State<MapScreen> {
+class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixin {
   final _mapController = MapController();
   String _filter = 'all';
   MapPoint? _selected;
@@ -21,6 +21,10 @@ class _MapScreenState extends State<MapScreen> {
   double _downloadProgress = 0;
   int _downloadedCount = 0;
   int _downloadTotal = 0;
+  bool _mapLoaded = false;
+
+  @override
+  bool get wantKeepAlive => _mapLoaded;
 
   List<MapPoint> get _filteredPoints {
     if (_filter == 'all') return mapPoints;
@@ -83,8 +87,21 @@ class _MapScreenState extends State<MapScreen> {
     }
   }
 
+  void _activateMap() {
+    if (!_mapLoaded) {
+      setState(() => _mapLoaded = true);
+      updateKeepAlive();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    super.build(context);
+
+    if (!_mapLoaded) {
+      return _buildPlaceholder();
+    }
+
     return Scaffold(
       backgroundColor: AppColors.ground,
       body: SafeArea(
@@ -283,6 +300,59 @@ class _MapScreenState extends State<MapScreen> {
                 child: _buildDetailCard(_selected!),
               ),
           ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildPlaceholder() {
+    return Scaffold(
+      backgroundColor: AppColors.ground,
+      body: SafeArea(
+        child: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(40),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Container(
+                  width: 80,
+                  height: 80,
+                  decoration: BoxDecoration(
+                    color: AppColors.teal.withValues(alpha: 0.1),
+                    borderRadius: BorderRadius.circular(24),
+                  ),
+                  child: const Icon(Icons.map_outlined, size: 40, color: AppColors.teal),
+                ),
+                const SizedBox(height: 20),
+                const Text(
+                  'Bản đồ đảo Lý Sơn',
+                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  '14 địa điểm · Tham quan, ăn uống, lưu trú, tour',
+                  style: TextStyle(fontSize: 14, color: AppColors.muted),
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 24),
+                SizedBox(
+                  width: double.infinity,
+                  height: 52,
+                  child: ElevatedButton.icon(
+                    onPressed: _activateMap,
+                    icon: const Icon(Icons.explore, size: 20),
+                    label: const Text('Mở bản đồ'),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  'Bản đồ sẽ tải tile từ OpenStreetMap',
+                  style: TextStyle(fontSize: 12, color: AppColors.muted),
+                ),
+              ],
+            ),
+          ),
         ),
       ),
     );
