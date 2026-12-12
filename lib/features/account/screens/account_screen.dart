@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../auth/data/auth_service.dart';
+import '../../handbook/screens/handbook_screen.dart';
 
 class AccountScreen extends StatefulWidget {
   const AccountScreen({super.key});
@@ -229,11 +230,13 @@ class _AccountScreenState extends State<AccountScreen> {
             _menuItem(Icons.favorite_border, 'Địa điểm đã lưu'),
             _divider(),
           ],
-          _menuItem(Icons.menu_book, 'Cẩm nang an toàn biển đảo'),
+          _menuItemTap(Icons.menu_book, 'Cẩm nang an toàn biển đảo', () {
+            Navigator.push(context, MaterialPageRoute(builder: (_) => const HandbookScreen()));
+          }),
           _divider(),
           _menuItem(Icons.language, 'Ngôn ngữ: Tiếng Việt / English'),
           _divider(),
-          _menuItem(Icons.info_outline, 'Về Lý Sơn Go'),
+          _menuItemTap(Icons.info_outline, 'Về Lý Sơn Go', () => _showAbout(context)),
         ],
       ),
     );
@@ -248,6 +251,53 @@ class _AccountScreenState extends State<AccountScreen> {
           const SizedBox(width: 12),
           Expanded(child: Text(text, style: const TextStyle(fontSize: 15))),
           Icon(Icons.chevron_right, color: AppColors.muted, size: 20),
+        ],
+      ),
+    );
+  }
+
+  Widget _menuItemTap(IconData icon, String text, VoidCallback onTap) {
+    return GestureDetector(
+      onTap: onTap,
+      behavior: HitTestBehavior.opaque,
+      child: _menuItem(icon, text),
+    );
+  }
+
+  void _showAbout(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        title: const Row(
+          children: [
+            Text('LS', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: AppColors.teal)),
+            SizedBox(width: 8),
+            Text('Lý Sơn Go', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+          ],
+        ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('Phiên bản 1.0.0 (MVP)', style: TextStyle(fontSize: 14, color: AppColors.muted)),
+            const SizedBox(height: 10),
+            const Text(
+              'App du lịch dành riêng cho đảo Lý Sơn. Gom tàu cao tốc, homestay, ăn uống, tour, bản đồ offline vào một ứng dụng.',
+              style: TextStyle(fontSize: 14, height: 1.5),
+            ),
+            const SizedBox(height: 10),
+            Text(
+              'Được xây dựng bởi người dân Lý Sơn, với tình yêu dành cho hòn đảo.',
+              style: TextStyle(fontSize: 13, color: AppColors.muted, fontStyle: FontStyle.italic),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Đóng'),
+          ),
         ],
       ),
     );
