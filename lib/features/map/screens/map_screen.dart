@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:go_router/go_router.dart';
 import 'package:latlong2/latlong.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../../../core/theme/app_theme.dart';
 import '../data/map_data.dart';
 import '../data/tile_cache.dart';
@@ -84,6 +85,22 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
           backgroundColor: AppColors.green,
         ),
       );
+    }
+  }
+
+  Future<void> _openDirections(MapPoint point) async {
+    final lat = point.position.latitude;
+    final lng = point.position.longitude;
+    final name = Uri.encodeComponent(point.name);
+    final googleUrl = Uri.parse(
+      'https://www.google.com/maps/dir/?api=1&destination=$lat,$lng&destination_place_id=&travelmode=driving',
+    );
+    final geoUrl = Uri.parse('geo:$lat,$lng?q=$lat,$lng($name)');
+
+    if (await canLaunchUrl(geoUrl)) {
+      await launchUrl(geoUrl);
+    } else {
+      await launchUrl(googleUrl, mode: LaunchMode.externalApplication);
     }
   }
 
@@ -572,9 +589,10 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
                 const SizedBox(width: 8),
               ],
               Expanded(
-                child: OutlinedButton(
-                  onPressed: () {},
-                  child: const Text('Chỉ đường'),
+                child: OutlinedButton.icon(
+                  onPressed: () => _openDirections(point),
+                  icon: const Icon(Icons.directions, size: 18),
+                  label: const Text('Chỉ đường'),
                 ),
               ),
             ],
