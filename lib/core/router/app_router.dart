@@ -13,6 +13,7 @@ import '../../features/chat/screens/chat_screen.dart';
 import '../../features/auth/screens/login_screen.dart';
 import '../../features/admin/screens/admin_dashboard.dart';
 import '../../features/ferry/screens/ferry_screen.dart';
+import '../../features/home/screens/search_screen.dart';
 import '../widgets/app_shell.dart';
 
 final _rootNavigatorKey = GlobalKey<NavigatorState>();
@@ -73,6 +74,11 @@ final appRouter = GoRouter(
       parentNavigatorKey: _rootNavigatorKey,
       path: '/ferry',
       builder: (_, __) => const FerryScreen(),
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
+      path: '/search',
+      builder: (_, __) => const SearchScreen(),
     ),
     GoRoute(
       parentNavigatorKey: _rootNavigatorKey,
