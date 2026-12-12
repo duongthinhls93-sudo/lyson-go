@@ -51,20 +51,29 @@ class _ItineraryScreenState extends State<ItineraryScreen> with SingleTickerProv
               children: [
                 const Text(
                   'Lịch trình',
-                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700),
+                  style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800, letterSpacing: -0.5),
                 ),
                 GestureDetector(
                   onTap: () => context.push('/chat'),
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                     decoration: BoxDecoration(
-                      color: AppColors.dark,
-                      borderRadius: BorderRadius.circular(10),
+                      gradient: const LinearGradient(
+                        colors: [Color(0xFF161B19), Color(0xFF243330)],
+                      ),
+                      borderRadius: BorderRadius.circular(12),
+                      boxShadow: [
+                        BoxShadow(
+                          color: const Color(0xFF1C2321).withValues(alpha: 0.2),
+                          blurRadius: 8,
+                          offset: const Offset(0, 2),
+                        ),
+                      ],
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(Icons.auto_awesome, size: 16, color: const Color(0xFF9FD3D8)),
+                        Icon(Icons.auto_awesome, size: 15, color: const Color(0xFF9FD3D8)),
                         const SizedBox(width: 6),
                         const Text(
                           'Hỏi AI',
@@ -98,8 +107,8 @@ class _ItineraryScreenState extends State<ItineraryScreen> with SingleTickerProv
       margin: const EdgeInsets.symmetric(horizontal: 16),
       decoration: BoxDecoration(
         color: Colors.white,
-        border: Border.all(color: AppColors.border),
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(14),
+        boxShadow: AppShadows.soft,
       ),
       child: TabBar(
         controller: _tabController,
@@ -203,8 +212,8 @@ class _ItineraryScreenState extends State<ItineraryScreen> with SingleTickerProv
         margin: const EdgeInsets.only(bottom: 12),
         decoration: BoxDecoration(
           color: Colors.white,
-          border: Border.all(color: AppColors.border),
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(18),
+          boxShadow: AppShadows.card,
         ),
         child: Column(
           children: [
@@ -335,10 +344,21 @@ class _ItineraryScreenState extends State<ItineraryScreen> with SingleTickerProv
     return GestureDetector(
       onTap: () => context.push('/chat'),
       child: Container(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(18),
         decoration: BoxDecoration(
-          color: AppColors.dark,
-          borderRadius: BorderRadius.circular(16),
+          gradient: const LinearGradient(
+            colors: [Color(0xFF161B19), Color(0xFF243330)],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          ),
+          borderRadius: BorderRadius.circular(18),
+          boxShadow: [
+            BoxShadow(
+              color: const Color(0xFF1C2321).withValues(alpha: 0.2),
+              blurRadius: 16,
+              offset: const Offset(0, 6),
+            ),
+          ],
         ),
         child: Row(
           children: [

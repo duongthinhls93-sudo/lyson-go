@@ -93,7 +93,8 @@ class _SeaStatusCardState extends State<SeaStatusCard> {
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: AppColors.greenBg,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(18),
+          boxShadow: AppShadows.soft,
         ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,

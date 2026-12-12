@@ -4,11 +4,14 @@ import 'package:google_fonts/google_fonts.dart';
 class AppColors {
   static const teal = Color(0xFF0B6E78);
   static const tealDark = Color(0xFF08525A);
-  static const ground = Color(0xFFF7F5F0);
+  static const tealLight = Color(0xFFD7E9EA);
+  static const ground = Color(0xFFF8F6F1);
   static const surface = Colors.white;
-  static const text = Color(0xFF1C2321);
-  static const muted = Color(0xFF5B6461);
-  static const border = Color(0xFFE4E0D6);
+  static const text = Color(0xFF1A1F1E);
+  static const textSecondary = Color(0xFF3D4543);
+  static const muted = Color(0xFF6B7572);
+  static const border = Color(0xFFE8E4DB);
+  static const borderLight = Color(0xFFF0EDE6);
   static const green = Color(0xFF2F7D4F);
   static const greenBg = Color(0xFFE6F2EA);
   static const greenText = Color(0xFF3E5246);
@@ -17,9 +20,62 @@ class AppColors {
   static const redText = Color(0xFF8A2C08);
   static const gold = Color(0xFF5E4E1E);
   static const goldBg = Color(0xFFF1E7C8);
-  static const dark = Color(0xFF1C2321);
+  static const dark = Color(0xFF161B19);
   static const mapBg = Color(0xFFCFE6EA);
   static const placeholder = Color(0xFFD7E9EA);
+}
+
+class AppShadows {
+  static final card = [
+    BoxShadow(
+      color: const Color(0xFF1C2321).withValues(alpha: 0.04),
+      blurRadius: 12,
+      offset: const Offset(0, 2),
+    ),
+    BoxShadow(
+      color: const Color(0xFF1C2321).withValues(alpha: 0.02),
+      blurRadius: 4,
+      offset: const Offset(0, 1),
+    ),
+  ];
+  static final cardHover = [
+    BoxShadow(
+      color: const Color(0xFF1C2321).withValues(alpha: 0.08),
+      blurRadius: 20,
+      offset: const Offset(0, 4),
+    ),
+    BoxShadow(
+      color: const Color(0xFF1C2321).withValues(alpha: 0.03),
+      blurRadius: 6,
+      offset: const Offset(0, 2),
+    ),
+  ];
+  static final soft = [
+    BoxShadow(
+      color: const Color(0xFF1C2321).withValues(alpha: 0.03),
+      blurRadius: 8,
+      offset: const Offset(0, 1),
+    ),
+  ];
+  static final elevated = [
+    BoxShadow(
+      color: const Color(0xFF0B6E78).withValues(alpha: 0.12),
+      blurRadius: 16,
+      offset: const Offset(0, 4),
+    ),
+    BoxShadow(
+      color: const Color(0xFF1C2321).withValues(alpha: 0.04),
+      blurRadius: 4,
+      offset: const Offset(0, 1),
+    ),
+  ];
+  static final nav = [
+    BoxShadow(
+      color: const Color(0xFF1C2321).withValues(alpha: 0.06),
+      blurRadius: 20,
+      offset: const Offset(0, -4),
+    ),
+  ];
 }
 
 class AppTheme {
@@ -45,14 +101,14 @@ class AppTheme {
           fontSize: 20,
           fontWeight: FontWeight.w700,
           color: AppColors.text,
+          letterSpacing: -0.3,
         ),
       ),
       cardTheme: CardThemeData(
         color: AppColors.surface,
         elevation: 0,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-          side: const BorderSide(color: AppColors.border),
+          borderRadius: BorderRadius.circular(18),
         ),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
@@ -60,12 +116,14 @@ class AppTheme {
           backgroundColor: AppColors.teal,
           foregroundColor: Colors.white,
           minimumSize: const Size(double.infinity, 52),
+          elevation: 0,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(14),
           ),
           textStyle: GoogleFonts.beVietnamPro(
-            fontSize: 16,
-            fontWeight: FontWeight.w700,
+            fontSize: 15,
+            fontWeight: FontWeight.w600,
+            letterSpacing: 0.2,
           ),
         ),
       ),
@@ -74,9 +132,9 @@ class AppTheme {
           foregroundColor: AppColors.teal,
           minimumSize: const Size(double.infinity, 44),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(12),
           ),
-          side: const BorderSide(color: AppColors.teal),
+          side: const BorderSide(color: AppColors.teal, width: 1.5),
           textStyle: GoogleFonts.beVietnamPro(
             fontSize: 14,
             fontWeight: FontWeight.w600,
@@ -88,15 +146,15 @@ class AppTheme {
         fillColor: AppColors.surface,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: AppColors.border),
+          borderSide: BorderSide.none,
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: AppColors.border),
+          borderSide: BorderSide.none,
         ),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       ),
-      dividerColor: AppColors.border,
+      dividerColor: AppColors.borderLight,
     );
   }
 }

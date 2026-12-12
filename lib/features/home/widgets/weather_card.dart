@@ -14,16 +14,24 @@ class WeatherCard extends StatelessWidget {
     final season = _getSeason(month);
 
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: isDay
-              ? [const Color(0xFF0B6E78), const Color(0xFF1A9CAA)]
-              : [const Color(0xFF1C2321), const Color(0xFF2D4A4F)],
+              ? [const Color(0xFF074E56), const Color(0xFF0B6E78), const Color(0xFF1A9CAA)]
+              : [const Color(0xFF0E1412), const Color(0xFF1C2321), const Color(0xFF2D4A4F)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
+          stops: isDay ? [0, 0.5, 1] : [0, 0.4, 1],
         ),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: [
+          BoxShadow(
+            color: (isDay ? const Color(0xFF0B6E78) : const Color(0xFF1C2321)).withValues(alpha: 0.25),
+            blurRadius: 20,
+            offset: const Offset(0, 6),
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

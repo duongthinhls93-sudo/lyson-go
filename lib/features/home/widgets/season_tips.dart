@@ -14,14 +14,21 @@ class SeasonTips extends StatelessWidget {
       children: [
         Row(
           children: [
-            Text(tips.title, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
-            const SizedBox(width: 6),
-            Text(tips.emoji, style: const TextStyle(fontSize: 18)),
+            Container(
+              width: 3,
+              height: 18,
+              decoration: BoxDecoration(
+                color: AppColors.teal,
+                borderRadius: BorderRadius.circular(2),
+              ),
+            ),
+            const SizedBox(width: 8),
+            Text(tips.title, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700, letterSpacing: -0.3)),
           ],
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: 12),
         SizedBox(
-          height: 100,
+          height: 108,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             itemCount: tips.items.length,
@@ -29,23 +36,27 @@ class SeasonTips extends StatelessWidget {
             itemBuilder: (_, i) {
               final item = tips.items[i];
               return Container(
-                width: 200,
-                padding: const EdgeInsets.all(12),
+                width: 210,
+                padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
                   color: Colors.white,
-                  border: Border.all(color: AppColors.border),
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(16),
+                  boxShadow: AppShadows.soft,
                 ),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Container(
-                      width: 32, height: 32,
+                      width: 34, height: 34,
                       decoration: BoxDecoration(
-                        color: item.color.withValues(alpha: 0.1),
-                        borderRadius: BorderRadius.circular(8),
+                        gradient: LinearGradient(
+                          colors: [item.color.withValues(alpha: 0.15), item.color.withValues(alpha: 0.05)],
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                        ),
+                        borderRadius: BorderRadius.circular(10),
                       ),
-                      child: Icon(item.icon, size: 16, color: item.color),
+                      child: Icon(item.icon, size: 17, color: item.color),
                     ),
                     const SizedBox(width: 10),
                     Expanded(
@@ -53,11 +64,11 @@ class SeasonTips extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(item.title, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
-                          const SizedBox(height: 2),
+                          const SizedBox(height: 3),
                           Expanded(
                             child: Text(
                               item.desc,
-                              style: TextStyle(fontSize: 11, color: AppColors.muted),
+                              style: TextStyle(fontSize: 11, color: AppColors.muted, height: 1.3),
                               maxLines: 3,
                               overflow: TextOverflow.ellipsis,
                             ),

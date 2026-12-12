@@ -63,11 +63,12 @@ class _BookingScreenState extends State<BookingScreen> {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
+      bottom: false,
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 24, 16, 24),
+        padding: const EdgeInsets.fromLTRB(16, 24, 16, 100),
         children: [
-          const Text('Đặt chỗ', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700)),
-          const SizedBox(height: 14),
+          const Text('Đặt chỗ', style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800, letterSpacing: -0.5)),
+          const SizedBox(height: 16),
           _buildSegments(),
           const SizedBox(height: 14),
           if (_seg == 'tau') _buildFerries(),
@@ -88,32 +89,46 @@ class _BookingScreenState extends State<BookingScreen> {
       ('tour', 'Tour', _countForCategory('tour')),
       ('bike', 'Xe máy', _countForCategory('bike')),
     ];
-    return Wrap(
-      spacing: 8,
-      children: segs.map((s) {
-        final active = s.$1 == _seg;
-        final count = s.$3;
-        final label = count != null ? '${s.$2} ($count)' : s.$2;
-        return ChoiceChip(
-          label: Text(label),
-          selected: active,
-          onSelected: (_) => setState(() {
-            _seg = s.$1;
-            _areaFilter = 'all';
-            _sortBy = 'rating';
-          }),
-          selectedColor: AppColors.teal,
-          labelStyle: TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.w600,
-            color: active ? Colors.white : AppColors.text,
-          ),
-          backgroundColor: Colors.white,
-          side: active ? BorderSide.none : const BorderSide(color: AppColors.border),
-          showCheckmark: false,
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-        );
-      }).toList(),
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Container(
+        padding: const EdgeInsets.all(4),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(14),
+          boxShadow: AppShadows.soft,
+        ),
+        child: Row(
+          children: segs.map((s) {
+            final active = s.$1 == _seg;
+            final count = s.$3;
+            final label = count != null ? '${s.$2} $count' : s.$2;
+            return GestureDetector(
+              onTap: () => setState(() {
+                _seg = s.$1;
+                _areaFilter = 'all';
+                _sortBy = 'rating';
+              }),
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 200),
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+                decoration: BoxDecoration(
+                  color: active ? AppColors.teal : Colors.transparent,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Text(
+                  label,
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: active ? Colors.white : AppColors.muted,
+                  ),
+                ),
+              ),
+            );
+          }).toList(),
+        ),
+      ),
     );
   }
 
@@ -273,11 +288,11 @@ class _BookingScreenState extends State<BookingScreen> {
       child: Opacity(
         opacity: opacity,
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
           decoration: BoxDecoration(
             color: Colors.white,
-            border: Border.all(color: AppColors.border),
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(16),
+            boxShadow: AppShadows.soft,
           ),
           child: Column(
             children: [
@@ -636,8 +651,8 @@ class _BookingScreenState extends State<BookingScreen> {
         child: Container(
           decoration: BoxDecoration(
             color: Colors.white,
-            border: Border.all(color: AppColors.border),
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(18),
+            boxShadow: AppShadows.card,
           ),
           clipBehavior: Clip.antiAlias,
           child: Column(

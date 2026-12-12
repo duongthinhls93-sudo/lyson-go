@@ -8,12 +8,12 @@ class ShortcutGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final items = [
-      _Item(Icons.directions_boat_outlined, 'Vé tàu', () => context.push('/ferry')),
-      _Item(Icons.home_outlined, 'Lưu trú', () => context.go('/booking')),
-      _Item(Icons.restaurant_outlined, 'Ăn uống', () => context.go('/booking')),
-      _Item(Icons.terrain_outlined, 'Tour', () => context.go('/booking')),
-      _Item(Icons.map_outlined, 'Bản đồ', () => context.go('/map')),
-      _Item(Icons.calendar_today_outlined, 'Lịch trình', () => context.go('/itinerary')),
+      _Item(Icons.directions_boat_rounded, 'Vé tàu', const Color(0xFF0B6E78), const Color(0xFF0E8A96), () => context.push('/ferry')),
+      _Item(Icons.home_rounded, 'Lưu trú', const Color(0xFF6A1B9A), const Color(0xFF9C4DCC), () => context.go('/booking')),
+      _Item(Icons.restaurant_rounded, 'Ăn uống', const Color(0xFFE65100), const Color(0xFFFF8A50), () => context.go('/booking')),
+      _Item(Icons.terrain_rounded, 'Tour', const Color(0xFF2E7D32), const Color(0xFF4CAF50), () => context.go('/booking')),
+      _Item(Icons.map_rounded, 'Bản đồ', const Color(0xFF1565C0), const Color(0xFF42A5F5), () => context.go('/map')),
+      _Item(Icons.calendar_today_rounded, 'Lịch trình', const Color(0xFF5E4E1E), const Color(0xFF8D7B3E), () => context.go('/itinerary')),
     ];
 
     return GridView.count(
@@ -24,23 +24,34 @@ class ShortcutGrid extends StatelessWidget {
       crossAxisSpacing: 10,
       childAspectRatio: 1.05,
       children: items.map((item) {
-        return Material(
-          color: Colors.white,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
-            side: const BorderSide(color: AppColors.border),
-          ),
-          child: InkWell(
-            onTap: item.onTap,
-            borderRadius: BorderRadius.circular(14),
+        return GestureDetector(
+          onTap: item.onTap,
+          child: Container(
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(16),
+              boxShadow: AppShadows.soft,
+            ),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(item.icon, color: AppColors.teal, size: 26),
+                Container(
+                  width: 42,
+                  height: 42,
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [item.color1.withValues(alpha: 0.12), item.color2.withValues(alpha: 0.06)],
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                    ),
+                    borderRadius: BorderRadius.circular(13),
+                  ),
+                  child: Icon(item.icon, color: item.color1, size: 22),
+                ),
                 const SizedBox(height: 8),
                 Text(
                   item.label,
-                  style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+                  style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, letterSpacing: -0.1),
                 ),
               ],
             ),
@@ -54,6 +65,8 @@ class ShortcutGrid extends StatelessWidget {
 class _Item {
   final IconData icon;
   final String label;
+  final Color color1;
+  final Color color2;
   final VoidCallback onTap;
-  _Item(this.icon, this.label, this.onTap);
+  _Item(this.icon, this.label, this.color1, this.color2, this.onTap);
 }

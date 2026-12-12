@@ -106,21 +106,29 @@ class _TodayFerryCardState extends State<TodayFerryCard> {
     return GestureDetector(
       onTap: () => context.push('/ferry'),
       child: Container(
-        padding: const EdgeInsets.all(14),
+        padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: Colors.white,
-          border: Border.all(color: AppColors.border),
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(18),
+          boxShadow: AppShadows.card,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               children: [
-                Icon(Icons.directions_boat, size: 18, color: AppColors.teal),
-                const SizedBox(width: 8),
+                Container(
+                  width: 30,
+                  height: 30,
+                  decoration: BoxDecoration(
+                    color: AppColors.teal.withValues(alpha: 0.08),
+                    borderRadius: BorderRadius.circular(9),
+                  ),
+                  child: const Icon(Icons.directions_boat_rounded, size: 16, color: AppColors.teal),
+                ),
+                const SizedBox(width: 10),
                 const Expanded(
-                  child: Text('Tàu hôm nay', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+                  child: Text('Tàu hôm nay', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, letterSpacing: -0.2)),
                 ),
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),

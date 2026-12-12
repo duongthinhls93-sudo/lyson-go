@@ -33,8 +33,9 @@ class _AccountScreenState extends State<AccountScreen> {
   Widget build(BuildContext context) {
     final auth = AuthService.instance;
     return SafeArea(
+      bottom: false,
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 24, 16, 24),
+        padding: const EdgeInsets.fromLTRB(16, 24, 16, 100),
         children: [
           _buildProfileHeader(auth),
           const SizedBox(height: 16),
@@ -62,105 +63,176 @@ class _AccountScreenState extends State<AccountScreen> {
     if (!auth.isLoggedIn) {
       return GestureDetector(
         onTap: () => context.push('/login'),
-        child: Row(
-          children: [
-            Container(
-              width: 56,
-              height: 56,
-              decoration: BoxDecoration(
-                color: AppColors.placeholder,
-                borderRadius: BorderRadius.circular(28),
-              ),
-              alignment: Alignment.center,
-              child: const Icon(Icons.person_outline, color: AppColors.teal, size: 28),
-            ),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text('Khách', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
-                  const SizedBox(height: 2),
-                  Text(
-                    'Nhấn để đăng nhập',
-                    style: TextStyle(fontSize: 13, color: AppColors.teal, fontWeight: FontWeight.w500),
+        child: Container(
+          padding: const EdgeInsets.all(18),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(20),
+            boxShadow: AppShadows.card,
+          ),
+          child: Row(
+            children: [
+              Container(
+                width: 54,
+                height: 54,
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [AppColors.teal.withValues(alpha: 0.15), AppColors.teal.withValues(alpha: 0.05)],
                   ),
-                ],
+                  borderRadius: BorderRadius.circular(18),
+                ),
+                alignment: Alignment.center,
+                child: const Icon(Icons.person_outline_rounded, color: AppColors.teal, size: 26),
               ),
-            ),
-            Icon(Icons.arrow_forward_ios, color: AppColors.muted, size: 16),
-          ],
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text('Khách', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
+                    const SizedBox(height: 2),
+                    Text(
+                      'Nhấn để đăng nhập',
+                      style: TextStyle(fontSize: 13, color: AppColors.teal, fontWeight: FontWeight.w500),
+                    ),
+                  ],
+                ),
+              ),
+              Container(
+                width: 32,
+                height: 32,
+                decoration: BoxDecoration(
+                  color: AppColors.teal.withValues(alpha: 0.08),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: const Icon(Icons.arrow_forward_ios_rounded, color: AppColors.teal, size: 14),
+              ),
+            ],
+          ),
         ),
       );
     }
 
     final user = auth.user!;
-    return Row(
-      children: [
-        Container(
-          width: 56,
-          height: 56,
-          decoration: BoxDecoration(
-            color: auth.isAdmin ? AppColors.teal : AppColors.green,
-            borderRadius: BorderRadius.circular(28),
-          ),
-          alignment: Alignment.center,
-          child: Text(
-            user.initials,
-            style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: Colors.white),
-          ),
-        ),
-        const SizedBox(width: 14),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(user.name, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
-              const SizedBox(height: 2),
-              Row(
-                children: [
-                  if (auth.isAdmin)
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                      decoration: BoxDecoration(
-                        color: AppColors.teal.withValues(alpha: 0.1),
-                        borderRadius: BorderRadius.circular(6),
-                      ),
-                      child: const Text(
-                        'Admin',
-                        style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.teal),
-                      ),
-                    ),
-                  if (auth.isAdmin) const SizedBox(width: 6),
-                  Text(user.phone, style: TextStyle(fontSize: 13, color: AppColors.muted)),
-                ],
+    return Container(
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: AppShadows.card,
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 54,
+            height: 54,
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: auth.isAdmin
+                  ? [AppColors.teal, const Color(0xFF0E8A96)]
+                  : [AppColors.green, const Color(0xFF4CAF50)],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
               ),
-            ],
+              borderRadius: BorderRadius.circular(18),
+              boxShadow: [
+                BoxShadow(
+                  color: (auth.isAdmin ? AppColors.teal : AppColors.green).withValues(alpha: 0.3),
+                  blurRadius: 10,
+                  offset: const Offset(0, 3),
+                ),
+              ],
+            ),
+            alignment: Alignment.center,
+            child: Text(
+              user.initials,
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: Colors.white),
+            ),
           ),
-        ),
-      ],
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(user.name, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
+                const SizedBox(height: 4),
+                Row(
+                  children: [
+                    if (auth.isAdmin)
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                        decoration: BoxDecoration(
+                          color: AppColors.teal.withValues(alpha: 0.1),
+                          borderRadius: BorderRadius.circular(6),
+                        ),
+                        child: const Text(
+                          'Admin',
+                          style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: AppColors.teal, letterSpacing: 0.5),
+                        ),
+                      ),
+                    if (auth.isAdmin) const SizedBox(width: 6),
+                    Text(user.phone, style: TextStyle(fontSize: 13, color: AppColors.muted)),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 
   Widget _buildPointsCard() {
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: AppColors.goldBg,
-        borderRadius: BorderRadius.circular(16),
+        gradient: const LinearGradient(
+          colors: [Color(0xFFFFF8E7), Color(0xFFFEF0D0)],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        borderRadius: BorderRadius.circular(18),
+        boxShadow: [
+          BoxShadow(
+            color: const Color(0xFFD4A843).withValues(alpha: 0.15),
+            blurRadius: 12,
+            offset: const Offset(0, 3),
+          ),
+        ],
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+          Row(
             children: [
-              Text('Điểm thưởng', style: TextStyle(fontSize: 13, color: AppColors.gold)),
-              const SizedBox(height: 2),
-              Text('0 Tỏi xu', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: const Color(0xFF3D3210))),
+              Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: AppColors.gold.withValues(alpha: 0.15),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Icon(Icons.stars_rounded, color: AppColors.gold, size: 22),
+              ),
+              const SizedBox(width: 12),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('Điểm thưởng', style: TextStyle(fontSize: 12, color: AppColors.gold, fontWeight: FontWeight.w500)),
+                  const SizedBox(height: 2),
+                  Text('0 Tỏi xu', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: const Color(0xFF3D3210))),
+                ],
+              ),
             ],
           ),
-          Text('Đổi ưu đãi ›', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.gold)),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+            decoration: BoxDecoration(
+              color: AppColors.gold.withValues(alpha: 0.15),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Text('Đổi ưu đãi', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.gold)),
+          ),
         ],
       ),
     );
@@ -170,14 +242,21 @@ class _AccountScreenState extends State<AccountScreen> {
     return GestureDetector(
       onTap: () => context.push('/admin'),
       child: Container(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(18),
         decoration: BoxDecoration(
           gradient: const LinearGradient(
-            colors: [AppColors.teal, Color(0xFF0A5A63)],
+            colors: [AppColors.teal, Color(0xFF085A63), Color(0xFF064950)],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
           ),
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(18),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.teal.withValues(alpha: 0.3),
+              blurRadius: 14,
+              offset: const Offset(0, 5),
+            ),
+          ],
         ),
         child: Row(
           children: [
@@ -185,11 +264,11 @@ class _AccountScreenState extends State<AccountScreen> {
               width: 44,
               height: 44,
               decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.2),
-                borderRadius: BorderRadius.circular(12),
+                color: Colors.white.withValues(alpha: 0.15),
+                borderRadius: BorderRadius.circular(14),
               ),
               alignment: Alignment.center,
-              child: const Icon(Icons.admin_panel_settings, color: Colors.white, size: 24),
+              child: const Icon(Icons.admin_panel_settings_rounded, color: Colors.white, size: 22),
             ),
             const SizedBox(width: 14),
             const Expanded(
@@ -198,9 +277,9 @@ class _AccountScreenState extends State<AccountScreen> {
                 children: [
                   Text(
                     'Bảng quản trị',
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Colors.white),
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Colors.white, letterSpacing: -0.2),
                   ),
-                  SizedBox(height: 2),
+                  SizedBox(height: 3),
                   Text(
                     'Quản lý địa điểm, lịch tàu, đánh giá',
                     style: TextStyle(fontSize: 13, color: Colors.white70),
@@ -208,7 +287,15 @@ class _AccountScreenState extends State<AccountScreen> {
                 ],
               ),
             ),
-            const Icon(Icons.arrow_forward_ios, color: Colors.white70, size: 16),
+            Container(
+              width: 30,
+              height: 30,
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.1),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: const Icon(Icons.arrow_forward_ios_rounded, color: Colors.white70, size: 14),
+            ),
           ],
         ),
       ),
@@ -219,24 +306,24 @@ class _AccountScreenState extends State<AccountScreen> {
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
-        border: Border.all(color: AppColors.border),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(18),
+        boxShadow: AppShadows.card,
       ),
       child: Column(
         children: [
           if (auth.isLoggedIn) ...[
-            _menuItem(Icons.receipt_long, 'Đơn đặt chỗ'),
+            _menuItem(Icons.receipt_long_rounded, 'Đơn đặt chỗ'),
             _divider(),
-            _menuItem(Icons.favorite_border, 'Địa điểm đã lưu'),
+            _menuItem(Icons.favorite_border_rounded, 'Địa điểm đã lưu'),
             _divider(),
           ],
-          _menuItemTap(Icons.menu_book, 'Cẩm nang an toàn biển đảo', () {
+          _menuItemTap(Icons.menu_book_rounded, 'Cẩm nang an toàn biển đảo', () {
             Navigator.push(context, MaterialPageRoute(builder: (_) => const HandbookScreen()));
           }),
           _divider(),
-          _menuItem(Icons.language, 'Ngôn ngữ: Tiếng Việt / English'),
+          _menuItem(Icons.language_rounded, 'Ngôn ngữ: Tiếng Việt / English'),
           _divider(),
-          _menuItemTap(Icons.info_outline, 'Về Lý Sơn Go', () => _showAbout(context)),
+          _menuItemTap(Icons.info_outline_rounded, 'Về Lý Sơn Go', () => _showAbout(context)),
         ],
       ),
     );
@@ -244,13 +331,21 @@ class _AccountScreenState extends State<AccountScreen> {
 
   Widget _menuItem(IconData icon, String text) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
       child: Row(
         children: [
-          Icon(icon, color: AppColors.muted, size: 20),
+          Container(
+            width: 34,
+            height: 34,
+            decoration: BoxDecoration(
+              color: AppColors.teal.withValues(alpha: 0.08),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Icon(icon, color: AppColors.teal, size: 18),
+          ),
           const SizedBox(width: 12),
-          Expanded(child: Text(text, style: const TextStyle(fontSize: 15))),
-          Icon(Icons.chevron_right, color: AppColors.muted, size: 20),
+          Expanded(child: Text(text, style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w500))),
+          Icon(Icons.chevron_right_rounded, color: AppColors.muted.withValues(alpha: 0.5), size: 18),
         ],
       ),
     );
@@ -268,25 +363,45 @@ class _AccountScreenState extends State<AccountScreen> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: const Row(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        title: Row(
           children: [
-            Text('LS', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: AppColors.teal)),
-            SizedBox(width: 8),
-            Text('Lý Sơn Go', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+            Container(
+              width: 36,
+              height: 36,
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(
+                  colors: [AppColors.teal, Color(0xFF0E8A96)],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              alignment: Alignment.center,
+              child: const Text('LS', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: Colors.white)),
+            ),
+            const SizedBox(width: 10),
+            const Text('Lý Sơn Go', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
           ],
         ),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Phiên bản 1.0.0 (MVP)', style: TextStyle(fontSize: 14, color: AppColors.muted)),
-            const SizedBox(height: 10),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              decoration: BoxDecoration(
+                color: AppColors.teal.withValues(alpha: 0.08),
+                borderRadius: BorderRadius.circular(6),
+              ),
+              child: Text('v1.0.0 MVP', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.teal)),
+            ),
+            const SizedBox(height: 12),
             const Text(
               'App du lịch dành riêng cho đảo Lý Sơn. Gom tàu cao tốc, homestay, ăn uống, tour, bản đồ offline vào một ứng dụng.',
               style: TextStyle(fontSize: 14, height: 1.5),
             ),
-            const SizedBox(height: 10),
+            const SizedBox(height: 12),
             Text(
               'Được xây dựng bởi người dân Lý Sơn, với tình yêu dành cho hòn đảo.',
               style: TextStyle(fontSize: 13, color: AppColors.muted, fontStyle: FontStyle.italic),
@@ -296,7 +411,8 @@ class _AccountScreenState extends State<AccountScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Đóng'),
+            style: TextButton.styleFrom(foregroundColor: AppColors.teal),
+            child: const Text('Đóng', style: TextStyle(fontWeight: FontWeight.w600)),
           ),
         ],
       ),
@@ -308,15 +424,29 @@ class _AccountScreenState extends State<AccountScreen> {
   }
 
   Widget _buildSosButton(BuildContext context) {
-    return SizedBox(
+    return Container(
       height: 52,
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          colors: [Color(0xFFD32F2F), Color(0xFFB71C1C)],
+        ),
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          BoxShadow(
+            color: const Color(0xFFD32F2F).withValues(alpha: 0.3),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
       child: ElevatedButton(
         onPressed: () => _showSosDialog(context),
         style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.red,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+          backgroundColor: Colors.transparent,
+          shadowColor: Colors.transparent,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         ),
-        child: const Text('SOS · Gọi cứu hộ và gửi vị trí'),
+        child: const Text('SOS · Gọi cứu hộ và gửi vị trí', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, letterSpacing: 0.3)),
       ),
     );
   }
