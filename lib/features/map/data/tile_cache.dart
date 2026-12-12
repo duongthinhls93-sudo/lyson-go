@@ -111,6 +111,41 @@ class TileCacheService {
   static void cancelDownload() {
     _isDownloading = false;
   }
+
+  static Stream<(double, int, int)> preloadViewport() async* {
+    final tiles = <(int, int, int)>[];
+    for (int z = 13; z <= 14; z++) {
+      tiles.addAll(_tilesForBounds(15.355, 109.065, 15.410, 109.145, z));
+    }
+    final toDownload = tiles.where((t) => !hasTile(t.$1, t.$2, t.$3)).toList();
+    if (toDownload.isEmpty) {
+      yield (1.0, 0, 0);
+      return;
+    }
+    final total = toDownload.length;
+    int done = 0;
+    final client = http.Client();
+    try {
+      for (int i = 0; i < toDownload.length; i += 6) {
+        final batch = toDownload.sublist(i, min(i + 6, toDownload.length));
+        await Future.wait(batch.map((t) async {
+          final url = 'https://tile.openstreetmap.org/${t.$3}/${t.$1}/${t.$2}.png';
+          try {
+            final resp = await client.get(Uri.parse(url), headers: {
+              'User-Agent': 'LySonGo/1.0',
+            }).timeout(const Duration(seconds: 10));
+            if (resp.statusCode == 200 && resp.bodyBytes.isNotEmpty) {
+              _cache['${t.$3}/${t.$1}/${t.$2}'] = resp.bodyBytes;
+            }
+          } catch (_) {}
+          done++;
+        }));
+        yield (done / total, done, total);
+      }
+    } finally {
+      client.close();
+    }
+  }
 }
 
 class CachedTileProvider extends TileProvider {

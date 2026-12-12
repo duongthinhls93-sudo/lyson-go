@@ -22,6 +22,8 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
   int _downloadedCount = 0;
   int _downloadTotal = 0;
   bool _mapLoaded = false;
+  bool _preloading = false;
+  double _preloadProgress = 0;
 
   @override
   bool get wantKeepAlive => _mapLoaded;
@@ -87,11 +89,21 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
     }
   }
 
-  void _activateMap() {
-    if (!_mapLoaded) {
-      setState(() => _mapLoaded = true);
-      updateKeepAlive();
+  Future<void> _activateMap() async {
+    if (_mapLoaded || _preloading) return;
+    setState(() => _preloading = true);
+
+    await for (final (progress, _, _) in TileCacheService.preloadViewport()) {
+      if (!mounted) return;
+      setState(() => _preloadProgress = progress);
     }
+
+    if (!mounted) return;
+    setState(() {
+      _preloading = false;
+      _mapLoaded = true;
+    });
+    updateKeepAlive();
   }
 
   @override
@@ -336,20 +348,53 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 24),
-                SizedBox(
-                  width: double.infinity,
-                  height: 52,
-                  child: ElevatedButton.icon(
-                    onPressed: _activateMap,
-                    icon: const Icon(Icons.explore, size: 20),
-                    label: const Text('Mở bản đồ'),
+                if (_preloading) ...[
+                  SizedBox(
+                    width: double.infinity,
+                    child: Column(
+                      children: [
+                        const SizedBox(
+                          width: 32,
+                          height: 32,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 3,
+                            color: AppColors.teal,
+                          ),
+                        ),
+                        const SizedBox(height: 14),
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(4),
+                          child: LinearProgressIndicator(
+                            value: _preloadProgress,
+                            backgroundColor: AppColors.border,
+                            color: AppColors.teal,
+                            minHeight: 6,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          'Đang tải bản đồ... ${(_preloadProgress * 100).toInt()}%',
+                          style: TextStyle(fontSize: 13, color: AppColors.muted),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  'Bản đồ sẽ tải tile từ OpenStreetMap',
-                  style: TextStyle(fontSize: 12, color: AppColors.muted),
-                ),
+                ] else ...[
+                  SizedBox(
+                    width: double.infinity,
+                    height: 52,
+                    child: ElevatedButton.icon(
+                      onPressed: _activateMap,
+                      icon: const Icon(Icons.explore, size: 20),
+                      label: const Text('Mở bản đồ'),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    'Bản đồ sẽ tải tile từ OpenStreetMap',
+                    style: TextStyle(fontSize: 12, color: AppColors.muted),
+                  ),
+                ],
               ],
             ),
           ),
