@@ -17,6 +17,8 @@ class _BookingScreenState extends State<BookingScreen> {
   String _seg = 'tau';
   int _selectedDay = 0;
   String _routeFilter = 'all';
+  String _areaFilter = 'all';
+  String _sortBy = 'rating';
   FerrySchedule? _schedule;
   bool _loading = true;
   Timer? _midnightTimer;
@@ -56,6 +58,8 @@ class _BookingScreenState extends State<BookingScreen> {
     }
   }
 
+  int _countForCategory(String cat) => samplePlaces.where((p) => p.category == cat).length;
+
   @override
   Widget build(BuildContext context) {
     return SafeArea(
@@ -67,10 +71,10 @@ class _BookingScreenState extends State<BookingScreen> {
           _buildSegments(),
           const SizedBox(height: 14),
           if (_seg == 'tau') _buildFerries(),
-          if (_seg == 'stay') _buildPlaceCards('stay'),
-          if (_seg == 'eat') _buildPlaceCards('eat'),
-          if (_seg == 'tour') _buildPlaceCards('tour'),
-          if (_seg == 'bike') _buildPlaceCards('bike'),
+          if (_seg == 'stay') _buildPlaceSection('stay'),
+          if (_seg == 'eat') _buildPlaceSection('eat'),
+          if (_seg == 'tour') _buildPlaceSection('tour'),
+          if (_seg == 'bike') _buildPlaceSection('bike'),
         ],
       ),
     );
@@ -78,20 +82,26 @@ class _BookingScreenState extends State<BookingScreen> {
 
   Widget _buildSegments() {
     final segs = [
-      ('tau', 'Tàu'),
-      ('stay', 'Lưu trú'),
-      ('eat', 'Ăn uống'),
-      ('tour', 'Tour'),
-      ('bike', 'Xe máy'),
+      ('tau', 'Tàu', null),
+      ('stay', 'Lưu trú', _countForCategory('stay')),
+      ('eat', 'Ăn uống', _countForCategory('eat')),
+      ('tour', 'Tour', _countForCategory('tour')),
+      ('bike', 'Xe máy', _countForCategory('bike')),
     ];
     return Wrap(
       spacing: 8,
       children: segs.map((s) {
         final active = s.$1 == _seg;
+        final count = s.$3;
+        final label = count != null ? '${s.$2} ($count)' : s.$2;
         return ChoiceChip(
-          label: Text(s.$2),
+          label: Text(label),
           selected: active,
-          onSelected: (_) => setState(() => _seg = s.$1),
+          onSelected: (_) => setState(() {
+            _seg = s.$1;
+            _areaFilter = 'all';
+            _sortBy = 'rating';
+          }),
           selectedColor: AppColors.teal,
           labelStyle: TextStyle(
             fontSize: 14,
@@ -507,97 +517,283 @@ class _BookingScreenState extends State<BookingScreen> {
     );
   }
 
-  Widget _buildPlaceCards(String category) {
-    final places = samplePlaces.where((p) => p.category == category).toList()
-      ..sort((a, b) => b.rating.compareTo(a.rating));
+  List<Place> _filteredPlaces(String category) {
+    var places = samplePlaces.where((p) => p.category == category).toList();
+    if (_areaFilter == 'dao_lon') {
+      places = places.where((p) => p.area.contains('Đảo Lớn') || p.area.contains('An Vĩnh') || p.area.contains('An Hải') || p.area.contains('Bến Đình')).toList();
+    } else if (_areaFilter == 'dao_be') {
+      places = places.where((p) => p.area.contains('Đảo Bé') || p.area.contains('An Bình')).toList();
+    }
+    if (_sortBy == 'rating') {
+      places.sort((a, b) => b.rating.compareTo(a.rating));
+    } else if (_sortBy == 'price_low') {
+      places.sort((a, b) => a.priceRange.compareTo(b.priceRange));
+    } else if (_sortBy == 'reviews') {
+      places.sort((a, b) => b.reviewCount.compareTo(a.reviewCount));
+    }
+    return places;
+  }
+
+  Widget _buildPlaceSection(String category) {
+    final places = _filteredPlaces(category);
     return Column(
-      children: places.map((p) => Padding(
-        padding: const EdgeInsets.only(bottom: 12),
-        child: GestureDetector(
-          onTap: () => context.push('/place/${p.id}'),
-          child: Container(
-            decoration: BoxDecoration(
-              color: Colors.white,
-              border: Border.all(color: AppColors.border),
-              borderRadius: BorderRadius.circular(16),
-            ),
-            clipBehavior: Clip.antiAlias,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SizedBox(
-                  height: 160,
-                  width: double.infinity,
-                  child: Image.asset(
-                    p.imageUrl,
-                    fit: BoxFit.cover,
-                    errorBuilder: (_, __, ___) => Container(
-                      color: AppColors.placeholder,
-                      alignment: Alignment.center,
-                      child: Icon(Icons.image, color: AppColors.muted, size: 40),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _buildAreaFilter(),
+        const SizedBox(height: 8),
+        _buildSortChips(),
+        const SizedBox(height: 12),
+        if (places.isEmpty)
+          Padding(
+            padding: const EdgeInsets.all(20),
+            child: Center(child: Text('Không có kết quả', style: TextStyle(color: AppColors.muted))),
+          )
+        else
+          ...places.map((p) => _buildPlaceCard(p)),
+      ],
+    );
+  }
+
+  Widget _buildAreaFilter() {
+    return Row(
+      children: [
+        Icon(Icons.location_on_outlined, size: 16, color: AppColors.muted),
+        const SizedBox(width: 6),
+        _areaChip('Tất cả', 'all'),
+        const SizedBox(width: 6),
+        _areaChip('Đảo Lớn', 'dao_lon'),
+        const SizedBox(width: 6),
+        _areaChip('Đảo Bé', 'dao_be'),
+      ],
+    );
+  }
+
+  Widget _areaChip(String label, String value) {
+    final active = _areaFilter == value;
+    return GestureDetector(
+      onTap: () => setState(() => _areaFilter = value),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+        decoration: BoxDecoration(
+          color: active ? AppColors.teal.withValues(alpha: 0.1) : Colors.transparent,
+          border: Border.all(color: active ? AppColors.teal : AppColors.border),
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Text(
+          label,
+          style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: active ? AppColors.teal : AppColors.muted),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSortChips() {
+    return Row(
+      children: [
+        Icon(Icons.sort, size: 16, color: AppColors.muted),
+        const SizedBox(width: 6),
+        _sortChip('Đánh giá', 'rating'),
+        const SizedBox(width: 6),
+        _sortChip('Nhiều review', 'reviews'),
+        const SizedBox(width: 6),
+        _sortChip('Giá thấp', 'price_low'),
+      ],
+    );
+  }
+
+  Widget _sortChip(String label, String value) {
+    final active = _sortBy == value;
+    return GestureDetector(
+      onTap: () => setState(() => _sortBy = value),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+        decoration: BoxDecoration(
+          color: active ? AppColors.teal.withValues(alpha: 0.1) : Colors.transparent,
+          borderRadius: BorderRadius.circular(6),
+        ),
+        child: Text(
+          label,
+          style: TextStyle(fontSize: 11, fontWeight: active ? FontWeight.w600 : FontWeight.w400, color: active ? AppColors.teal : AppColors.muted),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildPlaceCard(Place p) {
+    final hasPhone = p.phone.isNotEmpty && !p.phone.startsWith('[');
+    final actionLabel = switch (p.category) {
+      'stay' => 'Đặt phòng',
+      'eat' => 'Đặt bàn',
+      'tour' => 'Đặt tour',
+      'bike' => 'Thuê xe',
+      _ => 'Liên hệ',
+    };
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: GestureDetector(
+        onTap: () => context.push('/place/${p.id}'),
+        child: Container(
+          decoration: BoxDecoration(
+            color: Colors.white,
+            border: Border.all(color: AppColors.border),
+            borderRadius: BorderRadius.circular(16),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(
+                height: 160,
+                width: double.infinity,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    Image.asset(
+                      p.imageUrl,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, __, ___) => Container(
+                        color: AppColors.placeholder,
+                        alignment: Alignment.center,
+                        child: Icon(_categoryIcon(p.category), color: AppColors.muted, size: 40),
+                      ),
                     ),
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Text(p.name, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
-                          ),
-                          Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              const Icon(Icons.star_rounded, size: 16, color: Color(0xFFF5A623)),
-                              const SizedBox(width: 2),
-                              Text(
-                                '${p.rating}',
-                                style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
-                              ),
-                              Text(
-                                ' (${p.reviewCount})',
-                                style: TextStyle(fontSize: 12, color: AppColors.muted),
-                              ),
+                    Positioned(
+                      top: 10,
+                      right: 10,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: 0.95),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(Icons.star_rounded, size: 14, color: Color(0xFFF5A623)),
+                            const SizedBox(width: 2),
+                            Text(
+                              '${p.rating}',
+                              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+                            ),
+                            if (p.reviewCount > 0) ...[
+                              Text(' (${p.reviewCount})', style: TextStyle(fontSize: 11, color: AppColors.muted)),
                             ],
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 4),
-                      Row(
-                        children: [
-                          Icon(Icons.location_on_outlined, size: 14, color: AppColors.muted),
-                          const SizedBox(width: 3),
-                          Text(p.area, style: TextStyle(fontSize: 13, color: AppColors.muted)),
-                        ],
-                      ),
-                      const SizedBox(height: 6),
-                      Text(p.tags, style: TextStyle(fontSize: 13, color: AppColors.teal, fontWeight: FontWeight.w500)),
-                      const SizedBox(height: 6),
-                      Row(
-                        children: [
-                          Text(
-                            p.priceRange,
-                            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
-                          ),
-                          const Spacer(),
-                          if (p.phone.isNotEmpty) ...[
-                            Icon(Icons.phone_outlined, size: 14, color: AppColors.teal),
-                            const SizedBox(width: 3),
-                            Text(p.phone, style: TextStyle(fontSize: 12, color: AppColors.teal)),
                           ],
-                        ],
+                        ),
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
-              ],
-            ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(p.name, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+                    const SizedBox(height: 4),
+                    Row(
+                      children: [
+                        Icon(Icons.location_on_outlined, size: 14, color: AppColors.muted),
+                        const SizedBox(width: 3),
+                        Expanded(child: Text(p.area, style: TextStyle(fontSize: 13, color: AppColors.muted))),
+                      ],
+                    ),
+                    const SizedBox(height: 6),
+                    Text(p.tags, style: TextStyle(fontSize: 13, color: AppColors.teal, fontWeight: FontWeight.w500)),
+                    const SizedBox(height: 8),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            p.priceRange.startsWith('[') ? 'Chưa cập nhật giá' : p.priceRange,
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w700,
+                              color: p.priceRange.startsWith('[') ? AppColors.muted : AppColors.text,
+                            ),
+                          ),
+                        ),
+                        if (hasPhone) ...[
+                          _quickActionButton(
+                            icon: Icons.chat_outlined,
+                            label: actionLabel,
+                            onTap: () => _openZalo(p.phone),
+                          ),
+                          const SizedBox(width: 6),
+                          _quickActionButton(
+                            icon: Icons.phone_outlined,
+                            label: 'Gọi',
+                            onTap: () => _makeCall(p.phone),
+                            outlined: true,
+                          ),
+                        ],
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
         ),
-      )).toList(),
+      ),
     );
+  }
+
+  IconData _categoryIcon(String cat) {
+    return switch (cat) {
+      'stay' => Icons.hotel_outlined,
+      'eat' => Icons.restaurant_outlined,
+      'tour' => Icons.sailing_outlined,
+      'bike' => Icons.two_wheeler_outlined,
+      _ => Icons.place_outlined,
+    };
+  }
+
+  Widget _quickActionButton({
+    required IconData icon,
+    required String label,
+    required VoidCallback onTap,
+    bool outlined = false,
+  }) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+        decoration: BoxDecoration(
+          color: outlined ? Colors.transparent : AppColors.teal,
+          border: Border.all(color: AppColors.teal),
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: 14, color: outlined ? AppColors.teal : Colors.white),
+            const SizedBox(width: 4),
+            Text(
+              label,
+              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: outlined ? AppColors.teal : Colors.white),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _openZalo(String phone) async {
+    final cleaned = phone.replaceAll(RegExp(r'\s+'), '');
+    final uri = Uri.parse('https://zalo.me/$cleaned');
+    if (await canLaunchUrl(uri)) {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    }
+  }
+
+  Future<void> _makeCall(String phone) async {
+    final cleaned = phone.replaceAll(RegExp(r'\s+'), '');
+    final uri = Uri(scheme: 'tel', path: cleaned);
+    if (await canLaunchUrl(uri)) {
+      await launchUrl(uri);
+    }
   }
 }
