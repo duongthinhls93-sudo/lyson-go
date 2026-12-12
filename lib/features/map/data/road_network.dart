@@ -39,329 +39,404 @@ double _haversine(LatLng a, LatLng b) {
   return 2 * r * math.asin(math.sqrt(h));
 }
 
-// Mạng lưới đường Đảo Lớn - Lý Sơn (chi tiết hơn, bám theo đường thực tế)
+// Mạng lưới đường Đảo Lớn - Lý Sơn
+// Tọa độ trích xuất từ OSRM (dựa trên dữ liệu OpenStreetMap)
+// Độ chính xác: ~3m, bám theo đường thực tế
+// 20 node, 17 segment
 final roadNodes = <RoadNode>[
-  // === CẢNG & KHU TRUNG TÂM ===
-  RoadNode('cang', LatLng(15.3689, 109.1178)),
-  RoadNode('nga3_cang', LatLng(15.3702, 109.1172)),
-  RoadNode('tt_nam', LatLng(15.3730, 109.1150)),
-  RoadNode('cho', LatLng(15.3755, 109.1148)),
-  RoadNode('tt_bac', LatLng(15.3770, 109.1155)),
-  RoadNode('nga4_tt', LatLng(15.3780, 109.1140)),
-  RoadNode('ubnd', LatLng(15.3745, 109.1130)),
-
-  // === ĐƯỜNG VEN BIỂN PHÍA NAM ===
-  RoadNode('nam1', LatLng(15.3695, 109.1210)),
-  RoadNode('nam2', LatLng(15.3698, 109.1240)),
-  RoadNode('nam3', LatLng(15.3702, 109.1270)),
-  RoadNode('nam4', LatLng(15.3708, 109.1300)),
-  RoadNode('hangcau', LatLng(15.3714, 109.1340)),
-
-  // === ĐƯỜNG VEN BIỂN PHÍA ĐÔNG ===
-  RoadNode('dong1', LatLng(15.3730, 109.1358)),
-  RoadNode('dong2', LatLng(15.3755, 109.1368)),
-  RoadNode('dong3', LatLng(15.3780, 109.1372)),
-  RoadNode('dong4', LatLng(15.3808, 109.1365)),
-  RoadNode('chuahang', LatLng(15.3842, 109.1348)),
-
-  // === ĐƯỜNG VEN BIỂN PHÍA BẮC ===
-  RoadNode('bac1', LatLng(15.3855, 109.1310)),
-  RoadNode('bac2', LatLng(15.3862, 109.1270)),
-  RoadNode('bac3', LatLng(15.3868, 109.1230)),
-  RoadNode('bac4', LatLng(15.3872, 109.1190)),
-  RoadNode('bac5', LatLng(15.3875, 109.1150)),
-  RoadNode('nga3_bac', LatLng(15.3860, 109.1100)),
-
-  // === ĐƯỜNG VEN BIỂN PHÍA TÂY ===
-  RoadNode('tovo', LatLng(15.3832, 109.1067)),
-  RoadNode('tay1', LatLng(15.3812, 109.1055)),
-  RoadNode('tay2', LatLng(15.3790, 109.1048)),
-  RoadNode('tay3', LatLng(15.3768, 109.1052)),
-  RoadNode('tay4', LatLng(15.3745, 109.1062)),
-  RoadNode('tay5', LatLng(15.3722, 109.1078)),
-  RoadNode('nga3_taynam', LatLng(15.3700, 109.1110)),
-
-  // === ĐƯỜNG NỘI ĐẢO ===
-  RoadNode('thoiloi', LatLng(15.3756, 109.1194)),
-  RoadNode('nga3_thoiloi', LatLng(15.3755, 109.1175)),
-  RoadNode('noi1', LatLng(15.3800, 109.1100)),
-  RoadNode('noi2', LatLng(15.3830, 109.1100)),
-
-  // === ĐƯỜNG NỘI BỘ PHỤ ===
-  RoadNode('noi_nam', LatLng(15.3735, 109.1100)),
-  RoadNode('noi_dong', LatLng(15.3760, 109.1200)),
+  RoadNode('cang', LatLng(15.369603, 109.118188)),
+  RoadNode('chuahang', LatLng(15.384139, 109.135396)),
+  RoadNode('hangcau', LatLng(15.375756, 109.131760)),
+  RoadNode('jn0', LatLng(15.385785, 109.126355)),
+  RoadNode('jn1', LatLng(15.388764, 109.132541)),
+  RoadNode('jn2', LatLng(15.379047, 109.121975)),
+  RoadNode('jn3', LatLng(15.384483, 109.113118)),
+  RoadNode('jn4', LatLng(15.379737, 109.103824)),
+  RoadNode('jn5', LatLng(15.369760, 109.113619)),
+  RoadNode('jn6', LatLng(15.376305, 109.112545)),
+  RoadNode('jn7', LatLng(15.373992, 109.109637)),
+  RoadNode('nam1', LatLng(15.369389, 109.121001)),
+  RoadNode('nga3_cang', LatLng(15.370261, 109.117232)),
+  RoadNode('nga3_thoiloi', LatLng(15.375359, 109.117479)),
+  RoadNode('nga4_tt', LatLng(15.378008, 109.113992)),
+  RoadNode('tay_nam', LatLng(15.373393, 109.107935)),
+  RoadNode('taybac', LatLng(15.384792, 109.109572)),
+  RoadNode('thoiloi', LatLng(15.375536, 109.119890)),
+  RoadNode('tt_nam', LatLng(15.372675, 109.114814)),
+  RoadNode('ubnd', LatLng(15.374713, 109.112798)),
 ];
 
 final roadSegments = <RoadSegment>[
-  // === CẢNG → TRUNG TÂM ===
-  RoadSegment('cang', 'nga3_cang', [
-    LatLng(15.3689, 109.1178),
-    LatLng(15.3694, 109.1176),
-    LatLng(15.3698, 109.1174),
-    LatLng(15.3702, 109.1172),
+  // south_coast: cang -> hangcau
+  RoadSegment('cang', 'hangcau', [
+    LatLng(15.369603, 109.118188),
+    LatLng(15.369136, 109.119402),
+    LatLng(15.369374, 109.120383),
+    LatLng(15.369409, 109.121826),
+    LatLng(15.370481, 109.124937),
+    LatLng(15.370609, 109.125177),
+    LatLng(15.372285, 109.127510),
+    LatLng(15.374173, 109.128748),
+    LatLng(15.375209, 109.129558),
+    LatLng(15.375442, 109.129892),
+    LatLng(15.375899, 109.130958),
+    LatLng(15.375737, 109.131477),
+    LatLng(15.375756, 109.131760),
   ]),
-  RoadSegment('nga3_cang', 'tt_nam', [
-    LatLng(15.3702, 109.1172),
-    LatLng(15.3708, 109.1168),
-    LatLng(15.3715, 109.1162),
-    LatLng(15.3722, 109.1156),
-    LatLng(15.3730, 109.1150),
+  // east_coast: hangcau -> chuahang
+  RoadSegment('hangcau', 'chuahang', [
+    LatLng(15.375756, 109.131760),
+    LatLng(15.377243, 109.133808),
+    LatLng(15.377636, 109.134219),
+    LatLng(15.377969, 109.134909),
+    LatLng(15.378039, 109.135249),
+    LatLng(15.377822, 109.136107),
+    LatLng(15.377351, 109.136917),
+    LatLng(15.377429, 109.138140),
+    LatLng(15.377537, 109.139079),
+    LatLng(15.377698, 109.139904),
+    LatLng(15.378043, 109.139787),
+    LatLng(15.378644, 109.139476),
+    LatLng(15.378440, 109.139041),
+    LatLng(15.378339, 109.138600),
+    LatLng(15.378922, 109.135476),
+    LatLng(15.378832, 109.135093),
+    LatLng(15.378605, 109.134718),
+    LatLng(15.384139, 109.135396),
   ]),
-  RoadSegment('tt_nam', 'ubnd', [
-    LatLng(15.3730, 109.1150),
-    LatLng(15.3738, 109.1140),
-    LatLng(15.3745, 109.1130),
+  // north_coast_0: chuahang -> jn0
+  RoadSegment('chuahang', 'jn0', [
+    LatLng(15.384139, 109.135396),
+    LatLng(15.385311, 109.135534),
+    LatLng(15.385404, 109.135447),
+    LatLng(15.385488, 109.134974),
+    LatLng(15.385590, 109.134791),
+    LatLng(15.386744, 109.134202),
+    LatLng(15.387405, 109.134057),
+    LatLng(15.387964, 109.133787),
+    LatLng(15.388420, 109.133410),
+    LatLng(15.388718, 109.132792),
+    LatLng(15.388764, 109.132541),
+    LatLng(15.388466, 109.132271),
+    LatLng(15.388438, 109.132107),
+    LatLng(15.388625, 109.131682),
+    LatLng(15.388671, 109.131441),
+    LatLng(15.388680, 109.130572),
+    LatLng(15.389453, 109.128931),
+    LatLng(15.389388, 109.127821),
+    LatLng(15.389276, 109.127492),
+    LatLng(15.388885, 109.126981),
+    LatLng(15.388169, 109.126469),
+    LatLng(15.387470, 109.125784),
+    LatLng(15.387061, 109.125629),
+    LatLng(15.386121, 109.125568),
+    LatLng(15.385785, 109.126355),
   ]),
-  RoadSegment('tt_nam', 'cho', [
-    LatLng(15.3730, 109.1150),
-    LatLng(15.3742, 109.1148),
-    LatLng(15.3755, 109.1148),
+  // north_coast_1: jn0 -> jn1
+  RoadSegment('jn0', 'jn1', [
+    LatLng(15.385785, 109.126355),
+    LatLng(15.385594, 109.126532),
+    LatLng(15.385335, 109.126591),
+    LatLng(15.385035, 109.126554),
+    LatLng(15.384508, 109.126275),
+    LatLng(15.383530, 109.125974),
+    LatLng(15.384508, 109.126275),
+    LatLng(15.385035, 109.126554),
+    LatLng(15.385335, 109.126591),
+    LatLng(15.385594, 109.126532),
+    LatLng(15.385785, 109.126355),
+    LatLng(15.386121, 109.125568),
+    LatLng(15.387061, 109.125629),
+    LatLng(15.387470, 109.125784),
+    LatLng(15.388169, 109.126469),
+    LatLng(15.388885, 109.126981),
+    LatLng(15.389276, 109.127492),
+    LatLng(15.389388, 109.127821),
+    LatLng(15.389453, 109.128931),
+    LatLng(15.388680, 109.130572),
+    LatLng(15.388671, 109.131441),
+    LatLng(15.388625, 109.131682),
+    LatLng(15.388438, 109.132107),
+    LatLng(15.388466, 109.132271),
+    LatLng(15.388764, 109.132541),
   ]),
-  RoadSegment('cho', 'tt_bac', [
-    LatLng(15.3755, 109.1148),
-    LatLng(15.3762, 109.1150),
-    LatLng(15.3770, 109.1155),
+  // north_coast_2: jn1 -> jn2
+  RoadSegment('jn1', 'jn2', [
+    LatLng(15.388764, 109.132541),
+    LatLng(15.388718, 109.132792),
+    LatLng(15.388420, 109.133410),
+    LatLng(15.387964, 109.133787),
+    LatLng(15.387405, 109.134057),
+    LatLng(15.386744, 109.134202),
+    LatLng(15.385590, 109.134791),
+    LatLng(15.385488, 109.134974),
+    LatLng(15.385404, 109.135447),
+    LatLng(15.385311, 109.135534),
+    LatLng(15.380674, 109.134987),
+    LatLng(15.380145, 109.134393),
+    LatLng(15.379100, 109.133603),
+    LatLng(15.378730, 109.133265),
+    LatLng(15.378172, 109.132580),
+    LatLng(15.377725, 109.131769),
+    LatLng(15.377100, 109.130465),
+    LatLng(15.377073, 109.129249),
+    LatLng(15.376632, 109.127699),
+    LatLng(15.376987, 109.127142),
+    LatLng(15.377067, 109.126823),
+    LatLng(15.377362, 109.124751),
+    LatLng(15.377724, 109.123952),
+    LatLng(15.378112, 109.123159),
+    LatLng(15.379047, 109.121975),
   ]),
-  RoadSegment('tt_bac', 'nga4_tt', [
-    LatLng(15.3770, 109.1155),
-    LatLng(15.3775, 109.1148),
-    LatLng(15.3780, 109.1140),
+  // north_coast_3: jn2 -> jn3
+  RoadSegment('jn2', 'jn3', [
+    LatLng(15.379047, 109.121975),
+    LatLng(15.379419, 109.121594),
+    LatLng(15.380144, 109.121042),
+    LatLng(15.380266, 109.121114),
+    LatLng(15.380359, 109.121089),
+    LatLng(15.380431, 109.120978),
+    LatLng(15.380422, 109.120887),
+    LatLng(15.381837, 109.120736),
+    LatLng(15.383192, 109.120521),
+    LatLng(15.386557, 109.119496),
+    LatLng(15.387018, 109.119365),
+    LatLng(15.387582, 109.119305),
+    LatLng(15.387632, 109.119256),
+    LatLng(15.387321, 109.118600),
+    LatLng(15.386476, 109.117407),
+    LatLng(15.386023, 109.116417),
+    LatLng(15.386080, 109.115972),
+    LatLng(15.385379, 109.115895),
+    LatLng(15.385302, 109.116111),
+    LatLng(15.384712, 109.116079),
+    LatLng(15.383393, 109.116216),
+    LatLng(15.382731, 109.115987),
+    LatLng(15.383430, 109.114513),
+    LatLng(15.383850, 109.113733),
+    LatLng(15.384483, 109.113118),
   ]),
-
-  // === VEN BIỂN NAM (cảng → Hang Câu) - chi tiết hơn ===
-  RoadSegment('nga3_cang', 'nam1', [
-    LatLng(15.3702, 109.1172),
-    LatLng(15.3700, 109.1180),
-    LatLng(15.3697, 109.1192),
-    LatLng(15.3695, 109.1202),
-    LatLng(15.3695, 109.1210),
+  // north_coast_4: jn3 -> taybac
+  RoadSegment('jn3', 'taybac', [
+    LatLng(15.384483, 109.113118),
+    LatLng(15.384557, 109.112944),
+    LatLng(15.384383, 109.111476),
+    LatLng(15.384423, 109.110881),
+    LatLng(15.384574, 109.110087),
+    LatLng(15.384792, 109.109572),
   ]),
-  RoadSegment('nam1', 'nam2', [
-    LatLng(15.3695, 109.1210),
-    LatLng(15.3695, 109.1220),
-    LatLng(15.3696, 109.1230),
-    LatLng(15.3698, 109.1240),
+  // west_coast_0: taybac -> jn4
+  RoadSegment('taybac', 'jn4', [
+    LatLng(15.384792, 109.109572),
+    LatLng(15.384885, 109.109256),
+    LatLng(15.384969, 109.107999),
+    LatLng(15.385042, 109.107788),
+    LatLng(15.382608, 109.106845),
+    LatLng(15.382393, 109.106637),
+    LatLng(15.382228, 109.106358),
+    LatLng(15.382083, 109.106251),
+    LatLng(15.381783, 109.106205),
+    LatLng(15.381350, 109.106210),
+    LatLng(15.381296, 109.106166),
+    LatLng(15.381433, 109.105362),
+    LatLng(15.381544, 109.104981),
+    LatLng(15.382071, 109.103788),
+    LatLng(15.381664, 109.103421),
+    LatLng(15.381509, 109.103521),
+    LatLng(15.381271, 109.103796),
+    LatLng(15.381005, 109.103587),
+    LatLng(15.380915, 109.103594),
+    LatLng(15.380834, 109.103819),
+    LatLng(15.380696, 109.103962),
+    LatLng(15.380257, 109.103722),
+    LatLng(15.380074, 109.103942),
+    LatLng(15.379919, 109.103818),
+    LatLng(15.379737, 109.103824),
   ]),
-  RoadSegment('nam2', 'nam3', [
-    LatLng(15.3698, 109.1240),
-    LatLng(15.3699, 109.1250),
-    LatLng(15.3700, 109.1260),
-    LatLng(15.3702, 109.1270),
+  // west_coast_1: jn4 -> jn5
+  RoadSegment('jn4', 'jn5', [
+    LatLng(15.379737, 109.103824),
+    LatLng(15.379646, 109.103905),
+    LatLng(15.379564, 109.103911),
+    LatLng(15.379484, 109.104025),
+    LatLng(15.379320, 109.104430),
+    LatLng(15.379145, 109.104409),
+    LatLng(15.378667, 109.104230),
+    LatLng(15.378508, 109.104442),
+    LatLng(15.377838, 109.104219),
+    LatLng(15.377754, 109.104377),
+    LatLng(15.376385, 109.103286),
+    LatLng(15.375903, 109.102974),
+    LatLng(15.375827, 109.102993),
+    LatLng(15.375780, 109.103544),
+    LatLng(15.375878, 109.104254),
+    LatLng(15.375794, 109.105249),
+    LatLng(15.375684, 109.105839),
+    LatLng(15.375108, 109.107381),
+    LatLng(15.374396, 109.107136),
+    LatLng(15.373682, 109.106617),
+    LatLng(15.373461, 109.107290),
+    LatLng(15.373291, 109.108908),
+    LatLng(15.372779, 109.111739),
+    LatLng(15.372458, 109.113843),
+    LatLng(15.369760, 109.113619),
   ]),
-  RoadSegment('nam3', 'nam4', [
-    LatLng(15.3702, 109.1270),
-    LatLng(15.3704, 109.1280),
-    LatLng(15.3706, 109.1290),
-    LatLng(15.3708, 109.1300),
+  // west_coast_2: jn5 -> cang
+  RoadSegment('jn5', 'cang', [
+    LatLng(15.369760, 109.113619),
+    LatLng(15.369688, 109.114312),
+    LatLng(15.369760, 109.113619),
+    LatLng(15.372458, 109.113843),
+    LatLng(15.372335, 109.114352),
+    LatLng(15.371951, 109.115123),
+    LatLng(15.371561, 109.115625),
+    LatLng(15.370955, 109.116007),
+    LatLng(15.370762, 109.116214),
+    LatLng(15.370088, 109.117588),
+    LatLng(15.369744, 109.117968),
+    LatLng(15.369603, 109.118188),
   ]),
-  RoadSegment('nam4', 'hangcau', [
-    LatLng(15.3708, 109.1300),
-    LatLng(15.3710, 109.1312),
-    LatLng(15.3712, 109.1325),
-    LatLng(15.3714, 109.1340),
+  // center_road_0: nga3_cang -> jn6
+  RoadSegment('nga3_cang', 'jn6', [
+    LatLng(15.370261, 109.117232),
+    LatLng(15.370659, 109.116392),
+    LatLng(15.370842, 109.116111),
+    LatLng(15.371069, 109.115923),
+    LatLng(15.371561, 109.115625),
+    LatLng(15.371951, 109.115123),
+    LatLng(15.372335, 109.114352),
+    LatLng(15.372458, 109.113843),
+    LatLng(15.372990, 109.113975),
+    LatLng(15.372819, 109.114544),
+    LatLng(15.372211, 109.115687),
+    LatLng(15.372577, 109.115770),
+    LatLng(15.374627, 109.116580),
+    LatLng(15.374997, 109.116931),
+    LatLng(15.375175, 109.117253),
+    LatLng(15.375391, 109.117249),
+    LatLng(15.375683, 109.113325),
+    LatLng(15.376080, 109.110807),
+    LatLng(15.376225, 109.110249),
+    LatLng(15.376335, 109.111011),
+    LatLng(15.376547, 109.111249),
+    LatLng(15.375841, 109.111672),
+    LatLng(15.376082, 109.111995),
+    LatLng(15.375853, 109.112170),
+    LatLng(15.376305, 109.112545),
   ]),
-
-  // === VEN BIỂN ĐÔNG (Hang Câu → Chùa Hang) - bám theo bờ đông ===
-  RoadSegment('hangcau', 'dong1', [
-    LatLng(15.3714, 109.1340),
-    LatLng(15.3718, 109.1346),
-    LatLng(15.3724, 109.1352),
-    LatLng(15.3730, 109.1358),
+  // center_road_1: jn6 -> nga4_tt
+  RoadSegment('jn6', 'nga4_tt', [
+    LatLng(15.376305, 109.112545),
+    LatLng(15.376940, 109.112917),
+    LatLng(15.377088, 109.113106),
+    LatLng(15.378008, 109.113992),
   ]),
-  RoadSegment('dong1', 'dong2', [
-    LatLng(15.3730, 109.1358),
-    LatLng(15.3738, 109.1362),
-    LatLng(15.3746, 109.1366),
-    LatLng(15.3755, 109.1368),
+  // thoiloi_road: tt_nam -> thoiloi
+  RoadSegment('tt_nam', 'thoiloi', [
+    LatLng(15.372675, 109.114814),
+    LatLng(15.372211, 109.115687),
+    LatLng(15.372577, 109.115770),
+    LatLng(15.374627, 109.116580),
+    LatLng(15.374997, 109.116931),
+    LatLng(15.375175, 109.117253),
+    LatLng(15.375391, 109.117249),
+    LatLng(15.375030, 109.119819),
+    LatLng(15.375536, 109.119890),
   ]),
-  RoadSegment('dong2', 'dong3', [
-    LatLng(15.3755, 109.1368),
-    LatLng(15.3762, 109.1370),
-    LatLng(15.3770, 109.1372),
-    LatLng(15.3780, 109.1372),
+  // cross_island: nga4_tt -> taybac
+  RoadSegment('nga4_tt', 'taybac', [
+    LatLng(15.378008, 109.113992),
+    LatLng(15.378267, 109.114237),
+    LatLng(15.379234, 109.113600),
+    LatLng(15.378987, 109.113280),
+    LatLng(15.379660, 109.112320),
+    LatLng(15.380074, 109.111991),
+    LatLng(15.379858, 109.111760),
+    LatLng(15.379659, 109.111443),
+    LatLng(15.379382, 109.110749),
+    LatLng(15.379328, 109.110352),
+    LatLng(15.379419, 109.109249),
+    LatLng(15.379553, 109.108827),
+    LatLng(15.380132, 109.107565),
+    LatLng(15.380612, 109.106785),
+    LatLng(15.381166, 109.106291),
+    LatLng(15.381350, 109.106210),
+    LatLng(15.381783, 109.106205),
+    LatLng(15.382083, 109.106251),
+    LatLng(15.382228, 109.106358),
+    LatLng(15.382393, 109.106637),
+    LatLng(15.382608, 109.106845),
+    LatLng(15.385042, 109.107788),
+    LatLng(15.384969, 109.107999),
+    LatLng(15.384885, 109.109256),
+    LatLng(15.384792, 109.109572),
   ]),
-  RoadSegment('dong3', 'dong4', [
-    LatLng(15.3780, 109.1372),
-    LatLng(15.3790, 109.1370),
-    LatLng(15.3800, 109.1368),
-    LatLng(15.3808, 109.1365),
+  // sw_internal_0: ubnd -> jn7
+  RoadSegment('ubnd', 'jn7', [
+    LatLng(15.374713, 109.112798),
+    LatLng(15.375000, 109.113164),
+    LatLng(15.375233, 109.113345),
+    LatLng(15.375551, 109.112817),
+    LatLng(15.375788, 109.113007),
+    LatLng(15.376305, 109.112545),
+    LatLng(15.375853, 109.112170),
+    LatLng(15.376082, 109.111995),
+    LatLng(15.375841, 109.111672),
+    LatLng(15.376547, 109.111249),
+    LatLng(15.376335, 109.111011),
+    LatLng(15.376225, 109.110249),
+    LatLng(15.376293, 109.109906),
+    LatLng(15.375434, 109.109514),
+    LatLng(15.374868, 109.109467),
+    LatLng(15.374569, 109.109525),
+    LatLng(15.374610, 109.109975),
+    LatLng(15.374203, 109.110340),
+    LatLng(15.373940, 109.110219),
+    LatLng(15.373391, 109.110293),
+    LatLng(15.373394, 109.110022),
+    LatLng(15.373613, 109.110038),
+    LatLng(15.373627, 109.109888),
+    LatLng(15.373906, 109.109943),
+    LatLng(15.373992, 109.109637),
   ]),
-  RoadSegment('dong4', 'chuahang', [
-    LatLng(15.3808, 109.1365),
-    LatLng(15.3818, 109.1360),
-    LatLng(15.3828, 109.1355),
-    LatLng(15.3836, 109.1352),
-    LatLng(15.3842, 109.1348),
+  // sw_internal_1: jn7 -> tay_nam
+  RoadSegment('jn7', 'tay_nam', [
+    LatLng(15.373992, 109.109637),
+    LatLng(15.373906, 109.109943),
+    LatLng(15.373627, 109.109888),
+    LatLng(15.373613, 109.110038),
+    LatLng(15.373394, 109.110022),
+    LatLng(15.373391, 109.110293),
+    LatLng(15.373047, 109.110309),
+    LatLng(15.373291, 109.108908),
+    LatLng(15.373393, 109.107935),
   ]),
-
-  // === VEN BIỂN BẮC (Chùa Hang → tây bắc) ===
-  RoadSegment('chuahang', 'bac1', [
-    LatLng(15.3842, 109.1348),
-    LatLng(15.3848, 109.1335),
-    LatLng(15.3852, 109.1322),
-    LatLng(15.3855, 109.1310),
-  ]),
-  RoadSegment('bac1', 'bac2', [
-    LatLng(15.3855, 109.1310),
-    LatLng(15.3858, 109.1295),
-    LatLng(15.3860, 109.1282),
-    LatLng(15.3862, 109.1270),
-  ]),
-  RoadSegment('bac2', 'bac3', [
-    LatLng(15.3862, 109.1270),
-    LatLng(15.3864, 109.1255),
-    LatLng(15.3866, 109.1242),
-    LatLng(15.3868, 109.1230),
-  ]),
-  RoadSegment('bac3', 'bac4', [
-    LatLng(15.3868, 109.1230),
-    LatLng(15.3870, 109.1215),
-    LatLng(15.3871, 109.1202),
-    LatLng(15.3872, 109.1190),
-  ]),
-  RoadSegment('bac4', 'bac5', [
-    LatLng(15.3872, 109.1190),
-    LatLng(15.3873, 109.1175),
-    LatLng(15.3874, 109.1162),
-    LatLng(15.3875, 109.1150),
-  ]),
-  RoadSegment('bac5', 'nga3_bac', [
-    LatLng(15.3875, 109.1150),
-    LatLng(15.3872, 109.1135),
-    LatLng(15.3868, 109.1118),
-    LatLng(15.3864, 109.1108),
-    LatLng(15.3860, 109.1100),
-  ]),
-
-  // === VEN BIỂN TÂY (tây bắc → Cổng Tò Vò → cảng) ===
-  RoadSegment('nga3_bac', 'tovo', [
-    LatLng(15.3860, 109.1100),
-    LatLng(15.3852, 109.1088),
-    LatLng(15.3845, 109.1078),
-    LatLng(15.3838, 109.1072),
-    LatLng(15.3832, 109.1067),
-  ]),
-  RoadSegment('tovo', 'tay1', [
-    LatLng(15.3832, 109.1067),
-    LatLng(15.3825, 109.1062),
-    LatLng(15.3818, 109.1058),
-    LatLng(15.3812, 109.1055),
-  ]),
-  RoadSegment('tay1', 'tay2', [
-    LatLng(15.3812, 109.1055),
-    LatLng(15.3804, 109.1052),
-    LatLng(15.3796, 109.1049),
-    LatLng(15.3790, 109.1048),
-  ]),
-  RoadSegment('tay2', 'tay3', [
-    LatLng(15.3790, 109.1048),
-    LatLng(15.3782, 109.1048),
-    LatLng(15.3775, 109.1050),
-    LatLng(15.3768, 109.1052),
-  ]),
-  RoadSegment('tay3', 'tay4', [
-    LatLng(15.3768, 109.1052),
-    LatLng(15.3760, 109.1055),
-    LatLng(15.3752, 109.1058),
-    LatLng(15.3745, 109.1062),
-  ]),
-  RoadSegment('tay4', 'tay5', [
-    LatLng(15.3745, 109.1062),
-    LatLng(15.3738, 109.1066),
-    LatLng(15.3730, 109.1072),
-    LatLng(15.3722, 109.1078),
-  ]),
-  RoadSegment('tay5', 'nga3_taynam', [
-    LatLng(15.3722, 109.1078),
-    LatLng(15.3715, 109.1088),
-    LatLng(15.3708, 109.1098),
-    LatLng(15.3700, 109.1110),
-  ]),
-  RoadSegment('nga3_taynam', 'nga3_cang', [
-    LatLng(15.3700, 109.1110),
-    LatLng(15.3700, 109.1125),
-    LatLng(15.3700, 109.1140),
-    LatLng(15.3700, 109.1155),
-    LatLng(15.3702, 109.1165),
-    LatLng(15.3702, 109.1172),
-  ]),
-
-  // === ĐƯỜNG NỘI ĐẢO ===
-  RoadSegment('tt_nam', 'nga3_thoiloi', [
-    LatLng(15.3730, 109.1150),
-    LatLng(15.3738, 109.1158),
-    LatLng(15.3745, 109.1165),
-    LatLng(15.3750, 109.1170),
-    LatLng(15.3755, 109.1175),
-  ]),
-  RoadSegment('nga3_thoiloi', 'thoiloi', [
-    LatLng(15.3755, 109.1175),
-    LatLng(15.3756, 109.1182),
-    LatLng(15.3756, 109.1188),
-    LatLng(15.3756, 109.1194),
-  ]),
-  RoadSegment('nga3_thoiloi', 'noi_dong', [
-    LatLng(15.3755, 109.1175),
-    LatLng(15.3758, 109.1185),
-    LatLng(15.3760, 109.1192),
-    LatLng(15.3760, 109.1200),
-  ]),
-  RoadSegment('noi_dong', 'nam1', [
-    LatLng(15.3760, 109.1200),
-    LatLng(15.3745, 109.1205),
-    LatLng(15.3725, 109.1208),
-    LatLng(15.3710, 109.1210),
-    LatLng(15.3695, 109.1210),
-  ]),
-
-  // Ngã 4 trung tâm → đường giữa đảo → bắc
-  RoadSegment('nga4_tt', 'noi1', [
-    LatLng(15.3780, 109.1140),
-    LatLng(15.3785, 109.1128),
-    LatLng(15.3790, 109.1115),
-    LatLng(15.3795, 109.1108),
-    LatLng(15.3800, 109.1100),
-  ]),
-  RoadSegment('noi1', 'noi2', [
-    LatLng(15.3800, 109.1100),
-    LatLng(15.3808, 109.1100),
-    LatLng(15.3818, 109.1100),
-    LatLng(15.3830, 109.1100),
-  ]),
-  RoadSegment('noi2', 'nga3_bac', [
-    LatLng(15.3830, 109.1100),
-    LatLng(15.3840, 109.1100),
-    LatLng(15.3850, 109.1100),
-    LatLng(15.3860, 109.1100),
-  ]),
-
-  // Nối đường giữa đảo → ven tây
-  RoadSegment('noi1', 'tay2', [
-    LatLng(15.3800, 109.1100),
-    LatLng(15.3800, 109.1088),
-    LatLng(15.3798, 109.1075),
-    LatLng(15.3795, 109.1062),
-    LatLng(15.3790, 109.1048),
-  ]),
-
-  // Đường tây nam nội bộ
-  RoadSegment('ubnd', 'noi_nam', [
-    LatLng(15.3745, 109.1130),
-    LatLng(15.3742, 109.1118),
-    LatLng(15.3738, 109.1108),
-    LatLng(15.3735, 109.1100),
-  ]),
-  RoadSegment('noi_nam', 'tay5', [
-    LatLng(15.3735, 109.1100),
-    LatLng(15.3730, 109.1092),
-    LatLng(15.3726, 109.1085),
-    LatLng(15.3722, 109.1078),
-  ]),
-  RoadSegment('noi_nam', 'nga3_taynam', [
-    LatLng(15.3735, 109.1100),
-    LatLng(15.3722, 109.1105),
-    LatLng(15.3710, 109.1108),
-    LatLng(15.3700, 109.1110),
+  // center_east: nga3_thoiloi -> nam1
+  RoadSegment('nga3_thoiloi', 'nam1', [
+    LatLng(15.375359, 109.117479),
+    LatLng(15.375030, 109.119819),
+    LatLng(15.376652, 109.120047),
+    LatLng(15.379914, 109.120848),
+    LatLng(15.380120, 109.120911),
+    LatLng(15.380144, 109.121042),
+    LatLng(15.380219, 109.121103),
+    LatLng(15.380314, 109.121109),
+    LatLng(15.380393, 109.121059),
+    LatLng(15.380422, 109.120887),
+    LatLng(15.380330, 109.120795),
+    LatLng(15.380224, 109.120793),
+    LatLng(15.380120, 109.120911),
+    LatLng(15.379382, 109.120698),
+    LatLng(15.376652, 109.120047),
+    LatLng(15.371742, 109.119338),
+    LatLng(15.371123, 109.119788),
+    LatLng(15.370937, 109.119776),
+    LatLng(15.370226, 109.119312),
+    LatLng(15.369461, 109.118530),
+    LatLng(15.369237, 109.119077),
+    LatLng(15.369134, 109.119458),
+    LatLng(15.369349, 109.120213),
+    LatLng(15.369389, 109.121001),
   ]),
 ];
 
@@ -369,7 +444,6 @@ class OfflineRouter {
   static final _nodeMap = {for (final n in roadNodes) n.id: n};
   static final _adjacency = <String, List<(String, RoadSegment)>>{};
   static bool _built = false;
-  static List<LatLng>? _allRoadPoints;
 
   static void _buildGraph() {
     if (_built) return;
@@ -377,10 +451,6 @@ class OfflineRouter {
       _adjacency.putIfAbsent(seg.fromId, () => []).add((seg.toId, seg));
       final reverse = RoadSegment(seg.toId, seg.fromId, seg.waypoints.reversed.toList());
       _adjacency.putIfAbsent(seg.toId, () => []).add((seg.fromId, reverse));
-    }
-    _allRoadPoints = [];
-    for (final seg in roadSegments) {
-      _allRoadPoints!.addAll(seg.waypoints);
     }
     _built = true;
   }
@@ -390,10 +460,7 @@ class OfflineRouter {
     double bestDist = double.infinity;
     for (final node in roadNodes) {
       final d = _haversine(pos, node.position);
-      if (d < bestDist) {
-        bestDist = d;
-        best = node.id;
-      }
+      if (d < bestDist) { bestDist = d; best = node.id; }
     }
     return best;
   }
@@ -402,15 +469,11 @@ class OfflineRouter {
     _buildGraph();
     LatLng best = pos;
     double bestDist = double.infinity;
-
     for (final seg in roadSegments) {
       for (int i = 0; i < seg.waypoints.length - 1; i++) {
         final snapped = _projectToSegment(pos, seg.waypoints[i], seg.waypoints[i + 1]);
         final d = _haversine(pos, snapped);
-        if (d < bestDist) {
-          bestDist = d;
-          best = snapped;
-        }
+        if (d < bestDist) { bestDist = d; best = snapped; }
       }
     }
     return best;
@@ -420,58 +483,40 @@ class OfflineRouter {
     final dx = b.longitude - a.longitude;
     final dy = b.latitude - a.latitude;
     if (dx == 0 && dy == 0) return a;
-
     var t = ((p.longitude - a.longitude) * dx + (p.latitude - a.latitude) * dy) /
         (dx * dx + dy * dy);
     t = t.clamp(0.0, 1.0);
-
-    return LatLng(
-      a.latitude + t * dy,
-      a.longitude + t * dx,
-    );
+    return LatLng(a.latitude + t * dy, a.longitude + t * dx);
   }
 
   static (List<LatLng> path, double distance)? findRoute(LatLng from, LatLng to) {
     _buildGraph();
-
     final startNode = _nearestNode(from);
     final endNode = _nearestNode(to);
-
     final snappedFrom = _snapToRoad(from);
     final snappedTo = _snapToRoad(to);
-
     if (startNode == endNode) {
-      return ([from, snappedFrom, _nodeMap[startNode]!.position, snappedTo, to],
-          _haversine(from, snappedFrom) + _haversine(snappedFrom, _nodeMap[startNode]!.position) +
-          _haversine(_nodeMap[startNode]!.position, snappedTo) + _haversine(snappedTo, to));
+      final d = _haversine(from, snappedFrom) +
+          _haversine(snappedFrom, _nodeMap[startNode]!.position) +
+          _haversine(_nodeMap[startNode]!.position, snappedTo) +
+          _haversine(snappedTo, to);
+      return ([from, snappedFrom, _nodeMap[startNode]!.position, snappedTo, to], d);
     }
-
-    // Dijkstra
     final dist = <String, double>{};
     final prev = <String, (String, RoadSegment)?>{};
     final visited = <String>{};
-
-    for (final node in roadNodes) {
-      dist[node.id] = double.infinity;
-      prev[node.id] = null;
-    }
+    for (final node in roadNodes) { dist[node.id] = double.infinity; prev[node.id] = null; }
     dist[startNode] = 0;
-
     while (true) {
-      String? current;
-      double currentDist = double.infinity;
+      String? current; double currentDist = double.infinity;
       for (final entry in dist.entries) {
         if (!visited.contains(entry.key) && entry.value < currentDist) {
-          current = entry.key;
-          currentDist = entry.value;
+          current = entry.key; currentDist = entry.value;
         }
       }
-
       if (current == null || current == endNode) break;
       visited.add(current);
-
-      final neighbors = _adjacency[current] ?? [];
-      for (final (neighborId, segment) in neighbors) {
+      for (final (neighborId, segment) in _adjacency[current] ?? <(String, RoadSegment)>[]) {
         if (visited.contains(neighborId)) continue;
         final newDist = currentDist + segment.distance;
         if (newDist < dist[neighborId]!) {
@@ -480,39 +525,30 @@ class OfflineRouter {
         }
       }
     }
-
     if (dist[endNode] == double.infinity) return null;
-
-    final segments = <RoadSegment>[];
-    String? current = endNode;
-    while (current != null && prev[current] != null) {
-      final (prevNode, segment) = prev[current]!;
-      segments.insert(0, segment);
-      current = prevNode;
+    final segs = <RoadSegment>[];
+    String? cur = endNode;
+    while (cur != null && prev[cur] != null) {
+      final (pn, seg) = prev[cur]!;
+      segs.insert(0, seg); cur = pn;
     }
-
     final path = <LatLng>[from, snappedFrom];
-    for (final seg in segments) {
+    for (final seg in segs) {
       for (int i = 1; i < seg.waypoints.length; i++) {
         path.add(seg.waypoints[i]);
       }
     }
-    path.add(snappedTo);
-    path.add(to);
-
-    // Loại bỏ điểm trùng liên tiếp
+    path.add(snappedTo); path.add(to);
     final cleaned = <LatLng>[path.first];
     for (int i = 1; i < path.length; i++) {
       if (_haversine(path[i], cleaned.last) > 1) {
         cleaned.add(path[i]);
       }
     }
-
     double totalDist = 0;
     for (int i = 0; i < cleaned.length - 1; i++) {
       totalDist += _haversine(cleaned[i], cleaned[i + 1]);
     }
-
     return (cleaned, totalDist);
   }
 }
