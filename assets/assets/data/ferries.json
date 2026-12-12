@@ -1,0 +1,164 @@
+{
+  "source": "cangsaky.com.vn",
+  "scraped_at": "2026-12-12T08:00:00.000Z",
+  "sea_status": {
+    "level": "ok",
+    "message": "Biển êm, tàu chạy bình thường",
+    "detail": "Sóng 0.5–1m, gió Đông Bắc cấp 3–4. Điều kiện tốt cho tàu cao tốc.",
+    "updated_at": "2026-12-12T07:00:00.000Z",
+    "suspended_until": null,
+    "resume_estimate": null
+  },
+  "port_contacts": {
+    "sa_ky": {
+      "name": "Cảng Sa Kỳ",
+      "phone": "02553842568",
+      "zalo": "02553842568"
+    },
+    "ly_son": {
+      "name": "Cảng Lý Sơn",
+      "phone": "02553862018",
+      "zalo": "02553862018"
+    }
+  },
+  "days": [
+    {
+      "date": "2026-12-12",
+      "display": "12/12/2026",
+      "ferries": [
+        {
+          "depart": "08:00",
+          "arrive": "08:35",
+          "from": "Sa Kỳ",
+          "to": "Lý Sơn",
+          "boat": "An Vĩnh Express 01",
+          "duration": "35 phút",
+          "price": "180.000đ",
+          "seats": 195
+        },
+        {
+          "depart": "08:00",
+          "arrive": "08:45",
+          "from": "Lý Sơn",
+          "to": "Sa Kỳ",
+          "boat": "Super Biển Đông",
+          "duration": "45 phút",
+          "price": "180.000đ",
+          "seats": 139
+        },
+        {
+          "depart": "15:00",
+          "arrive": "15:45",
+          "from": "Sa Kỳ",
+          "to": "Lý Sơn",
+          "boat": "Super Biển Đông",
+          "duration": "45 phút",
+          "price": "180.000đ",
+          "seats": 136
+        },
+        {
+          "depart": "15:00",
+          "arrive": "15:45",
+          "from": "Lý Sơn",
+          "to": "Sa Kỳ",
+          "boat": "Super 2 Biển Đông",
+          "duration": "45 phút",
+          "price": "180.000đ",
+          "seats": 146
+        }
+      ]
+    },
+    {
+      "date": "2026-12-13",
+      "display": "13/12/2026",
+      "ferries": [
+        {
+          "depart": "08:00",
+          "arrive": "08:45",
+          "from": "Sa Kỳ",
+          "to": "Lý Sơn",
+          "boat": "Super Biển Đông",
+          "duration": "45 phút",
+          "price": "180.000đ",
+          "seats": 120
+        },
+        {
+          "depart": "08:00",
+          "arrive": "08:45",
+          "from": "Lý Sơn",
+          "to": "Sa Kỳ",
+          "boat": "Siêu Tốc Hòa Bình",
+          "duration": "45 phút",
+          "price": "180.000đ",
+          "seats": 105
+        },
+        {
+          "depart": "15:00",
+          "arrive": "15:45",
+          "from": "Sa Kỳ",
+          "to": "Lý Sơn",
+          "boat": "Siêu Tốc Hòa Bình",
+          "duration": "45 phút",
+          "price": "180.000đ",
+          "seats": 98
+        },
+        {
+          "depart": "15:00",
+          "arrive": "15:35",
+          "from": "Lý Sơn",
+          "to": "Sa Kỳ",
+          "boat": "An Vĩnh Express 01",
+          "duration": "35 phút",
+          "price": "180.000đ",
+          "seats": 143
+        }
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "display": "14/12/2026",
+      "ferries": [
+        {
+          "depart": "08:00",
+          "arrive": "08:45",
+          "from": "Sa Kỳ",
+          "to": "Lý Sơn",
+          "boat": "Super 2 Biển Đông",
+          "duration": "45 phút",
+          "price": "180.000đ",
+          "seats": 150
+        },
+        {
+          "depart": "08:00",
+          "arrive": "08:45",
+          "from": "Lý Sơn",
+          "to": "Sa Kỳ",
+          "boat": "Super Biển Đông",
+          "duration": "45 phút",
+          "price": "180.000đ",
+          "seats": 110
+        },
+        {
+          "depart": "15:00",
+          "arrive": "15:45",
+          "from": "Sa Kỳ",
+          "to": "Lý Sơn",
+          "boat": "Super Biển Đông",
+          "duration": "45 phút",
+          "price": "180.000đ",
+          "seats": 88
+        },
+        {
+          "depart": "15:00",
+          "arrive": "15:45",
+          "from": "Lý Sơn",
+          "to": "Sa Kỳ",
+          "boat": "Siêu Tốc Hòa Bình",
+          "duration": "45 phút",
+          "price": "180.000đ",
+          "seats": 76
+        }
+      ]
+    }
+  ]
+}
