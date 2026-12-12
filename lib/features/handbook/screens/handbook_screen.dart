@@ -43,19 +43,17 @@ class HandbookScreen extends StatelessWidget {
               colors: [Color(0xFF0B6E78), Color(0xFF085A62)],
             ),
           ),
-          child: Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                const SizedBox(height: 30),
-                Icon(Icons.menu_book, color: Colors.white.withValues(alpha: 0.3), size: 56),
-                const SizedBox(height: 8),
-                Text(
-                  'Mọi thứ cần biết trước khi ra đảo',
-                  style: TextStyle(fontSize: 13, color: Colors.white.withValues(alpha: 0.8)),
-                ),
-              ],
-            ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              Icon(Icons.menu_book, color: Colors.white.withValues(alpha: 0.3), size: 56),
+              const SizedBox(height: 4),
+              Text(
+                'Mọi thứ cần biết trước khi ra đảo',
+                style: TextStyle(fontSize: 13, color: Colors.white.withValues(alpha: 0.8)),
+              ),
+              const SizedBox(height: 48),
+            ],
           ),
         ),
         title: const Text(

@@ -1,6 +1,4 @@
-import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../auth/data/auth_service.dart';
@@ -264,9 +262,9 @@ class _AdminDashboardState extends State<AdminDashboard> {
   }
 
   void _showUpdateSeaStatus(BuildContext context) {
-    var selectedLevel = _schedule?.seaStatus?.level ?? SeaLevel.ok;
-    final msgCtrl = TextEditingController(text: _schedule?.seaStatus?.message ?? '');
-    final detailCtrl = TextEditingController(text: _schedule?.seaStatus?.detail ?? '');
+    var selectedLevel = _schedule?.seaStatus.level ?? SeaLevel.ok;
+    final msgCtrl = TextEditingController(text: _schedule?.seaStatus.message ?? '');
+    final detailCtrl = TextEditingController(text: _schedule?.seaStatus.detail ?? '');
 
     showModalBottomSheet(
       context: context,

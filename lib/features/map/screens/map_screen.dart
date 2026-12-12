@@ -108,8 +108,8 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
     try {
       final position = await html.window.navigator.geolocation
           .getCurrentPosition(enableHighAccuracy: true, timeout: const Duration(seconds: 10));
-      final lat = (position.coords?.latitude as num?)?.toDouble();
-      final lng = (position.coords?.longitude as num?)?.toDouble();
+      final lat = position.coords?.latitude?.toDouble();
+      final lng = position.coords?.longitude?.toDouble();
       if (lat != null && lng != null && mounted) {
         final userPos = LatLng(lat, lng);
 
