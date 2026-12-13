@@ -5,7 +5,9 @@ import 'core/services/storage_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await StorageService.init();
+  try {
+    await StorageService.init();
+  } catch (_) {}
   runApp(const LySonGoApp());
 }
 

@@ -10,12 +10,20 @@ class StorageService {
   static String? getString(String key) => _prefs?.getString(key);
 
   static Future<bool> setString(String key, String value) async {
-    await init();
-    return _prefs!.setString(key, value);
+    try {
+      await init();
+      return _prefs!.setString(key, value);
+    } catch (_) {
+      return false;
+    }
   }
 
   static Future<bool> remove(String key) async {
-    await init();
-    return _prefs!.remove(key);
+    try {
+      await init();
+      return _prefs!.remove(key);
+    } catch (_) {
+      return false;
+    }
   }
 }
