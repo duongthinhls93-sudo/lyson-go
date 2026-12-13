@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../booking/screens/booking_screen.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/theme/app_theme.dart';
 
@@ -9,9 +10,9 @@ class ShortcutGrid extends StatelessWidget {
   Widget build(BuildContext context) {
     final items = [
       _Item(Icons.directions_boat_rounded, 'Vé tàu', const Color(0xFF0B6E78), const Color(0xFF0E8A96), () => context.push('/ferry')),
-      _Item(Icons.home_rounded, 'Lưu trú', const Color(0xFF6A1B9A), const Color(0xFF9C4DCC), () => context.go('/booking')),
-      _Item(Icons.restaurant_rounded, 'Ăn uống', const Color(0xFFE65100), const Color(0xFFFF8A50), () => context.go('/booking')),
-      _Item(Icons.terrain_rounded, 'Tour', const Color(0xFF2E7D32), const Color(0xFF4CAF50), () => context.go('/booking')),
+      _Item(Icons.home_rounded, 'Lưu trú', const Color(0xFF6A1B9A), const Color(0xFF9C4DCC), () => BookingScreen.open(context, 'stay')),
+      _Item(Icons.restaurant_rounded, 'Ăn uống', const Color(0xFFE65100), const Color(0xFFFF8A50), () => BookingScreen.open(context, 'eat')),
+      _Item(Icons.terrain_rounded, 'Tour', const Color(0xFF2E7D32), const Color(0xFF4CAF50), () => BookingScreen.open(context, 'tour')),
       _Item(Icons.map_rounded, 'Bản đồ', const Color(0xFF1565C0), const Color(0xFF42A5F5), () => context.go('/map')),
       _Item(Icons.calendar_today_rounded, 'Lịch trình', const Color(0xFF5E4E1E), const Color(0xFF8D7B3E), () => context.go('/itinerary')),
     ];

@@ -21,7 +21,7 @@ const knowledgeBase = [
         '• Chiều: 15:00 (45 phút)\n\n'
         'Giá vé: 180.000đ/lượt. Có mặt tại cảng trước 1 giờ.\n\n'
         'Lịch có thể thay đổi theo thời tiết — kiểm tra lại với cảng Sa Kỳ trước khi đi.',
-    route: '/booking',
+    route: '/booking?seg=tau',
     followUps: ['Biển động thì sao?', 'Mua vé ở đâu?'],
   ),
   KnowledgeEntry(
@@ -108,7 +108,7 @@ const knowledgeBase = [
         '2. Quán Xuân Truyền — gỏi tỏi Lý Sơn, view biển (★4.4, 30–150k/món)\n\n'
         'Món nên thử: gỏi tỏi non, cháo nhum, tôm sú biển, sò điệp nướng.\n'
         'Giá hải sản niêm yết trong app — kiểm tra trước khi gọi.',
-    route: '/booking',
+    route: '/booking?seg=eat',
     followUps: ['Đặc sản gì phải thử?', 'Giá hải sản bao nhiêu?'],
   ),
   KnowledgeEntry(
@@ -131,7 +131,7 @@ const knowledgeBase = [
         '2. BeEcolodge — ★4.5, 400–600k/đêm, Đảo Bé\n'
         '   Bungalow sát biển, lặn san hô trước nhà\n\n'
         'Nên đặt trước, nhất là dịp lễ 30/4 và hè.',
-    route: '/booking',
+    route: '/booking?seg=stay',
     followUps: ['Đảo Lớn hay Đảo Bé?', 'Giá phòng bao nhiêu?'],
   ),
 
@@ -144,7 +144,7 @@ const knowledgeBase = [
         '3. Xe điện tham quan — 50–80k/người, có tài xế\n\n'
         'Lý Sơn không có Grab. Xe máy là cách đi lại chính.\n'
         'Đảo nhỏ, vòng quanh Đảo Lớn chỉ mất 30–40 phút.',
-    route: '/booking',
+    route: '/booking?seg=bike',
     followUps: ['Có cần bằng lái không?', 'Đổ xăng ở đâu?'],
   ),
 

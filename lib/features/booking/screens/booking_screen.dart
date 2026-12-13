@@ -9,6 +9,14 @@ import '../data/sample_places.dart';
 class BookingScreen extends StatefulWidget {
   const BookingScreen({super.key});
 
+  /// Mục cần mở khi vào tab Đặt chỗ từ nơi khác: tau, stay, eat, tour, bike.
+  static final requestedSegment = ValueNotifier<String?>(null);
+
+  static void open(BuildContext context, String segment) {
+    requestedSegment.value = segment;
+    context.go('/booking');
+  }
+
   @override
   State<BookingScreen> createState() => _BookingScreenState();
 }
@@ -28,10 +36,28 @@ class _BookingScreenState extends State<BookingScreen> {
     super.initState();
     _loadSchedule();
     _scheduleMidnightRefresh();
+    BookingScreen.requestedSegment.addListener(_applyRequestedSegment);
+    _applyRequestedSegment();
+  }
+
+  void _applyRequestedSegment() {
+    final seg = BookingScreen.requestedSegment.value;
+    if (seg == null) return;
+    BookingScreen.requestedSegment.value = null;
+    _selectSeg(seg);
+  }
+
+  void _selectSeg(String seg) {
+    setState(() {
+      _seg = seg;
+      _areaFilter = 'all';
+      _sortBy = 'name';
+    });
   }
 
   @override
   void dispose() {
+    BookingScreen.requestedSegment.removeListener(_applyRequestedSegment);
     _midnightTimer?.cancel();
     super.dispose();
   }
@@ -104,11 +130,7 @@ class _BookingScreenState extends State<BookingScreen> {
             final count = s.$3;
             final label = count != null ? '${s.$2} $count' : s.$2;
             return GestureDetector(
-              onTap: () => setState(() {
-                _seg = s.$1;
-                _areaFilter = 'all';
-                _sortBy = 'name';
-              }),
+              onTap: () => _selectSeg(s.$1),
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 200),
                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),

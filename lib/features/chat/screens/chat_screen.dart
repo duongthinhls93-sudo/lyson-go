@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../../booking/screens/booking_screen.dart';
 import '../../../core/theme/app_theme.dart';
 import '../data/chat_service.dart';
 import '../data/chat_knowledge.dart';
@@ -63,6 +64,16 @@ class _ChatScreenState extends State<ChatScreen> {
         );
       }
     });
+  }
+
+  void _openRoute(String route) {
+    final uri = Uri.parse(route);
+    final seg = uri.queryParameters['seg'];
+    if (uri.path == '/booking' && seg != null) {
+      BookingScreen.open(context, seg);
+    } else {
+      context.go(route);
+    }
   }
 
   @override
@@ -247,7 +258,7 @@ class _ChatScreenState extends State<ChatScreen> {
             Padding(
               padding: const EdgeInsets.only(left: 36),
               child: GestureDetector(
-                onTap: () => context.go(msg.route!),
+                onTap: () => _openRoute(msg.route!),
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                   decoration: BoxDecoration(
