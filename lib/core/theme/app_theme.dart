@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class AppColors {
   static const teal = Color(0xFF0B6E78);
@@ -88,16 +87,18 @@ class AppTheme {
         surface: AppColors.ground,
       ),
       scaffoldBackgroundColor: AppColors.ground,
-      textTheme: GoogleFonts.beVietnamProTextTheme(base.textTheme).apply(
+      textTheme: base.textTheme.apply(
+        fontFamily: 'BeVietnamPro',
         bodyColor: AppColors.text,
         displayColor: AppColors.text,
       ),
-      appBarTheme: AppBarTheme(
+      appBarTheme: const AppBarTheme(
         backgroundColor: AppColors.ground,
         foregroundColor: AppColors.text,
         elevation: 0,
         scrolledUnderElevation: 0,
-        titleTextStyle: GoogleFonts.beVietnamPro(
+        titleTextStyle: TextStyle(
+          fontFamily: 'BeVietnamPro',
           fontSize: 20,
           fontWeight: FontWeight.w700,
           color: AppColors.text,
@@ -120,7 +121,8 @@ class AppTheme {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
           ),
-          textStyle: GoogleFonts.beVietnamPro(
+          textStyle: const TextStyle(
+            fontFamily: 'BeVietnamPro',
             fontSize: 15,
             fontWeight: FontWeight.w600,
             letterSpacing: 0.2,
@@ -135,7 +137,8 @@ class AppTheme {
             borderRadius: BorderRadius.circular(12),
           ),
           side: const BorderSide(color: AppColors.teal, width: 1.5),
-          textStyle: GoogleFonts.beVietnamPro(
+          textStyle: const TextStyle(
+            fontFamily: 'BeVietnamPro',
             fontSize: 14,
             fontWeight: FontWeight.w600,
           ),
