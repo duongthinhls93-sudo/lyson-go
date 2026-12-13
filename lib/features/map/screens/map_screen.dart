@@ -22,23 +22,16 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
   final _mapController = MapController();
   String _filter = 'all';
   MapPoint? _selected;
-  bool _downloading = false;
-  double _downloadProgress = 0;
-  int _downloadedCount = 0;
-  int _downloadTotal = 0;
-  bool _mapLoaded = false;
   LatLng? _userLocation;
   MapPoint? _navigatingTo;
   List<LatLng>? _routePath;
   double? _routeDistance;
   bool _locating = false;
   AnimationController? _zoomAnim;
-  double? _walkDuration;
-  double? _bikeDuration;
   bool _isOsrmRoute = false;
 
   @override
-  bool get wantKeepAlive => _mapLoaded;
+  bool get wantKeepAlive => true;
 
   List<MapPoint> get _filteredPoints {
     if (_filter == 'all') return mapPoints;
@@ -74,31 +67,16 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
     _mapController.move(point.position, _mapController.camera.zoom);
   }
 
-  Future<void> _startDownload() async {
-    if (_downloading) return;
-    setState(() {
-      _downloading = true;
-      _downloadProgress = 0;
-      _downloadedCount = 0;
-      _downloadTotal = TileCacheService.countTilesToDownload();
-    });
-    await for (final (progress, downloaded, total) in TileCacheService.downloadRegion()) {
-      if (!mounted) return;
-      setState(() {
-        _downloadProgress = progress;
-        _downloadedCount = downloaded;
-        _downloadTotal = total;
-      });
-    }
-    if (mounted) {
-      setState(() => _downloading = false);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Đã tải ${TileCacheService.cachedCount} tile (${TileCacheService.cachedSizeMB} MB)'),
-          backgroundColor: AppColors.green,
-        ),
-      );
-    }
+  static final _islandFit = CameraFit.bounds(
+    bounds: MapConfig.islandBounds,
+    padding: const EdgeInsets.fromLTRB(16, 130, 16, 40),
+  );
+
+  void _fitRoute(LatLng from, LatLng to) {
+    final bounds = LatLngBounds.fromPoints(_routePath ?? [from, to]);
+    _mapController.fitCamera(
+      CameraFit.bounds(bounds: bounds, padding: const EdgeInsets.all(80)),
+    );
   }
 
   Future<void> _startNavigation(MapPoint point) async {
@@ -108,56 +86,31 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
       _selected = null;
       _routePath = null;
       _routeDistance = null;
-      _walkDuration = null;
-      _bikeDuration = null;
       _isOsrmRoute = false;
     });
 
     try {
       final userPos = await LocationService.getCurrentPosition();
       if (userPos != null && mounted) {
+        // Hiện ngay đường đi offline, không phải chờ mạng.
+        final offlineRoute = OfflineRouter.findRoute(userPos, point.position);
+        setState(() {
+          _userLocation = userPos;
+          _routePath = offlineRoute?.$1;
+          _routeDistance = offlineRoute?.$2;
+          _locating = false;
+        });
+        _fitRoute(userPos, point.position);
 
-        // OSRM routing (3 profiles song song)
-        final results = await Future.wait([
-          OsrmRouter.findRoute(userPos, point.position, profile: RouteProfile.driving),
-          OsrmRouter.findRoute(userPos, point.position, profile: RouteProfile.walking),
-          OsrmRouter.findRoute(userPos, point.position, profile: RouteProfile.cycling),
-        ]);
-
-        final driveRoute = results[0];
-        final walkRoute = results[1];
-        final bikeRoute = results[2];
-
-        if (driveRoute != null && mounted) {
+        // Có mạng thì thay bằng đường chính xác từ OSRM.
+        final online = await OsrmRouter.findRoute(userPos, point.position);
+        if (online != null && mounted && _navigatingTo?.id == point.id) {
           setState(() {
-            _userLocation = userPos;
-            _routePath = driveRoute.path;
-            _routeDistance = driveRoute.distanceMeters;
-            _walkDuration = walkRoute?.durationSeconds;
-            _bikeDuration = bikeRoute?.durationSeconds;
+            _routePath = online.path;
+            _routeDistance = online.distanceMeters;
             _isOsrmRoute = true;
-            _locating = false;
           });
-        } else {
-          // Fallback: offline Dijkstra
-          final offlineRoute = OfflineRouter.findRoute(userPos, point.position);
-          if (mounted) {
-            setState(() {
-              _userLocation = userPos;
-              _routePath = offlineRoute?.$1;
-              _routeDistance = offlineRoute?.$2;
-              _isOsrmRoute = false;
-              _locating = false;
-            });
-          }
-        }
-
-        if (mounted) {
-          final allPoints = _routePath ?? [userPos, point.position];
-          final bounds = LatLngBounds.fromPoints(allPoints);
-          _mapController.fitCamera(
-            CameraFit.bounds(bounds: bounds, padding: const EdgeInsets.all(80)),
-          );
+          _fitRoute(userPos, point.position);
         }
       }
     } catch (e) {
@@ -178,11 +131,9 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
       _userLocation = null;
       _routePath = null;
       _routeDistance = null;
-      _walkDuration = null;
-      _bikeDuration = null;
       _isOsrmRoute = false;
     });
-    _mapController.move(MapConfig.center, MapConfig.defaultZoom);
+    _mapController.fitCamera(_islandFit);
   }
 
   Future<void> _openGoogleMaps(MapPoint point) async {
@@ -218,7 +169,7 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
     if (minutes < 60) return '$minutes phút';
     final h = minutes ~/ 60;
     final m = minutes % 60;
-    return m > 0 ? '${h}h${m}p' : '${h} giờ';
+    return m > 0 ? '${h}h${m}p' : '$h giờ';
   }
 
   void _animatedZoom(double targetZoom) {
@@ -243,20 +194,9 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
     super.dispose();
   }
 
-  void _activateMap() {
-    if (_mapLoaded) return;
-    setState(() => _mapLoaded = true);
-    updateKeepAlive();
-    TileCacheService.preloadInitialTiles();
-  }
-
   @override
   Widget build(BuildContext context) {
     super.build(context);
-
-    if (!_mapLoaded) {
-      return _buildPlaceholder();
-    }
 
     return Scaffold(
       backgroundColor: AppColors.ground,
@@ -266,10 +206,13 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
             FlutterMap(
               mapController: _mapController,
               options: MapOptions(
-                initialCenter: MapConfig.center,
-                initialZoom: MapConfig.defaultZoom,
+                initialCameraFit: _islandFit,
+                backgroundColor: const Color(0xFFAAD3DF),
                 minZoom: MapConfig.minZoom,
                 maxZoom: MapConfig.maxZoom,
+                cameraConstraint: CameraConstraint.containCenter(
+                  bounds: MapConfig.bounds,
+                ),
                 onTap: (_, __) => setState(() {
                   _selected = null;
                   if (_navigatingTo == null) return;
@@ -277,15 +220,18 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
               ),
               children: [
                 TileLayer(
-                  urlTemplate: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
-                  subdomains: const ['a', 'b', 'c'],
+                  urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
                   userAgentPackageName: 'com.lyson.go',
-                  maxZoom: 19,
-                  keepBuffer: 5,
-                  panBuffer: 1,
-                  tileProvider: TileCacheService.hasCache
-                      ? CachedTileProvider()
-                      : NetworkTileProvider(),
+                  maxNativeZoom: OfflineTiles.maxZoom,
+                  keepBuffer: 3,
+                  tileProvider: IslandTileProvider(),
+                ),
+                // Zoom sâu (17+) lấy tile nét từ mạng; mất mạng thì lớp dưới vẫn hiện.
+                TileLayer(
+                  urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                  userAgentPackageName: 'com.lyson.go',
+                  minZoom: OfflineTiles.maxZoom + 1,
+                  tileProvider: NetworkTileProvider(silenceExceptions: true),
                 ),
                 const SimpleAttributionWidget(
                   source: Text('OpenStreetMap'),
@@ -383,7 +329,6 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
                           style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
                         ),
                         const Spacer(),
-                        if (TileCacheService.hasCache)
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                             margin: const EdgeInsets.only(right: 6),
@@ -429,8 +374,6 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
               bottom: _selected != null ? 200 : (_navigatingTo != null ? 180 : 24),
               child: Column(
                 children: [
-                  _buildOfflineButton(),
-                  const SizedBox(height: 8),
                   _zoomButton(Icons.add, () {
                     _animatedZoom(_mapController.camera.zoom + 1);
                   }),
@@ -440,58 +383,11 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
                   }),
                   const SizedBox(height: 8),
                   _zoomButton(Icons.my_location, () {
-                    _mapController.move(MapConfig.center, MapConfig.defaultZoom);
+                    _mapController.fitCamera(_islandFit);
                   }),
                 ],
               ),
             ),
-
-            // Download progress banner
-            if (_downloading)
-              Positioned(
-                left: 16,
-                right: 72,
-                bottom: _selected != null ? 200 : (_navigatingTo != null ? 180 : 24),
-                child: Container(
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(12),
-                    boxShadow: [
-                      BoxShadow(color: Colors.black.withValues(alpha: 0.1), blurRadius: 8, offset: const Offset(0, 2)),
-                    ],
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Row(
-                        children: [
-                          const SizedBox(
-                            width: 16, height: 16,
-                            child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.teal),
-                          ),
-                          const SizedBox(width: 8),
-                          Text(
-                            'Đang tải: $_downloadedCount / $_downloadTotal',
-                            style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 6),
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(4),
-                        child: LinearProgressIndicator(
-                          value: _downloadProgress,
-                          backgroundColor: AppColors.border,
-                          color: AppColors.teal,
-                          minHeight: 6,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
 
             // Detail card
             if (_selected != null && _navigatingTo == null)
@@ -511,59 +407,6 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
                 child: _buildNavigationPanel(),
               ),
           ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildPlaceholder() {
-    return Scaffold(
-      backgroundColor: AppColors.ground,
-      body: SafeArea(
-        child: Center(
-          child: Padding(
-            padding: const EdgeInsets.all(40),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Container(
-                  width: 80,
-                  height: 80,
-                  decoration: BoxDecoration(
-                    color: AppColors.teal.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(24),
-                  ),
-                  child: const Icon(Icons.map_outlined, size: 40, color: AppColors.teal),
-                ),
-                const SizedBox(height: 20),
-                const Text(
-                  'Bản đồ đảo Lý Sơn',
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  '14 địa điểm · Tham quan, ăn uống, lưu trú, tour',
-                  style: TextStyle(fontSize: 14, color: AppColors.muted),
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 24),
-                SizedBox(
-                  width: double.infinity,
-                  height: 52,
-                  child: ElevatedButton.icon(
-                    onPressed: _activateMap,
-                    icon: const Icon(Icons.explore, size: 20),
-                    label: const Text('Mở bản đồ'),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  'Bản đồ sẽ tải tile từ OpenStreetMap',
-                  style: TextStyle(fontSize: 12, color: AppColors.muted),
-                ),
-              ],
-            ),
-          ),
         ),
       ),
     );
@@ -629,58 +472,6 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
             ),
           );
         }).toList(),
-      ),
-    );
-  }
-
-  Widget _buildOfflineButton() {
-    if (_downloading) {
-      return Container(
-        width: 44,
-        height: 44,
-        decoration: BoxDecoration(
-          color: AppColors.teal,
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: const Center(
-          child: SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white)),
-        ),
-      );
-    }
-    if (TileCacheService.hasCache) {
-      return GestureDetector(
-        onTap: () {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text('Offline: ${TileCacheService.cachedCount} tile (${TileCacheService.cachedSizeMB} MB)'),
-              backgroundColor: AppColors.green,
-            ),
-          );
-        },
-        child: Container(
-          width: 44,
-          height: 44,
-          decoration: BoxDecoration(
-            color: AppColors.green,
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: const Icon(Icons.offline_pin, size: 22, color: Colors.white),
-        ),
-      );
-    }
-    return GestureDetector(
-      onTap: _startDownload,
-      child: Container(
-        width: 44,
-        height: 44,
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(12),
-          boxShadow: [
-            BoxShadow(color: Colors.black.withValues(alpha: 0.1), blurRadius: 6, offset: const Offset(0, 2)),
-          ],
-        ),
-        child: const Icon(Icons.cloud_download_outlined, size: 22, color: AppColors.teal),
       ),
     );
   }
@@ -785,12 +576,8 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
 
     final dist = _routeDistance ?? _distanceMeters(_userLocation!, point.position);
     final isRoadRoute = _routePath != null && _routePath!.length > 2;
-    final walkTime = _walkDuration != null
-        ? OsrmRouter.formatDuration(_walkDuration!)
-        : _formatTime(dist, 4.5);
-    final bikeTime = _bikeDuration != null
-        ? OsrmRouter.formatDuration(_bikeDuration!)
-        : _formatTime(dist, 20);
+    final walkTime = _formatTime(dist, 4.5);
+    final bikeTime = _formatTime(dist, 20);
 
     return Container(
       padding: const EdgeInsets.all(16),

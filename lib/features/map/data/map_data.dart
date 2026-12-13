@@ -25,6 +25,12 @@ class MapConfig {
   static const minZoom = 12.0;
   static const maxZoom = 18.0;
 
+  // Đường bờ đảo Lý Sơn đo từ tile OSM.
+  static final islandBounds = LatLngBounds(
+    LatLng(15.369, 109.092),
+    LatLng(15.393, 109.148),
+  );
+
   static final bounds = LatLngBounds(
     LatLng(15.355, 109.065),
     LatLng(15.410, 109.145),

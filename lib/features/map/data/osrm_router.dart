@@ -3,8 +3,6 @@ import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:latlong2/latlong.dart';
 
-enum RouteProfile { driving, walking, cycling }
-
 class RouteResult {
   final List<LatLng> path;
   final double distanceMeters;
@@ -22,29 +20,18 @@ class RouteResult {
 class OsrmRouter {
   static const _baseUrl = 'https://router.project-osrm.org';
 
-  static String _profileStr(RouteProfile profile) {
-    switch (profile) {
-      case RouteProfile.driving:
-        return 'driving';
-      case RouteProfile.walking:
-        return 'foot';
-      case RouteProfile.cycling:
-        return 'bike';
-    }
-  }
-
+  // Máy chủ OSRM công cộng chỉ có profile ô tô; thời gian đi bộ/xe máy
+  // được ước tính từ quãng đường ở màn hình bản đồ.
   static Future<RouteResult?> findRoute(
     LatLng from,
-    LatLng to, {
-    RouteProfile profile = RouteProfile.driving,
-  }) async {
-    final profileStr = _profileStr(profile);
+    LatLng to,
+  ) async {
     final coords = '${from.longitude},${from.latitude};${to.longitude},${to.latitude}';
-    final url = '$_baseUrl/route/v1/$profileStr/$coords'
+    final url = '$_baseUrl/route/v1/driving/$coords'
         '?overview=full&geometries=geojson&steps=false';
 
     try {
-      final resp = await http.get(Uri.parse(url)).timeout(const Duration(seconds: 8));
+      final resp = await http.get(Uri.parse(url)).timeout(const Duration(seconds: 6));
 
       if (resp.statusCode != 200) return null;
 
@@ -73,14 +60,5 @@ class OsrmRouter {
       debugPrint('OSRM routing failed: $e');
       return null;
     }
-  }
-
-  static String formatDuration(double seconds) {
-    final minutes = (seconds / 60).round();
-    if (minutes < 1) return '< 1 phút';
-    if (minutes < 60) return '$minutes phút';
-    final h = minutes ~/ 60;
-    final m = minutes % 60;
-    return m > 0 ? '${h}h${m}p' : '$h giờ';
   }
 }

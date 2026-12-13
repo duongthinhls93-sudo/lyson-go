@@ -67,6 +67,41 @@ flutter:
   assets:
     - assets/data/
     - assets/images/
+    # Tile bản đồ đảo (zoom 12-16), © OpenStreetMap contributors
+    - assets/tiles/12/3288/
+    - assets/tiles/12/3289/
+    - assets/tiles/13/6577/
+    - assets/tiles/13/6578/
+    - assets/tiles/13/6579/
+    - assets/tiles/14/13155/
+    - assets/tiles/14/13156/
+    - assets/tiles/14/13157/
+    - assets/tiles/14/13158/
+    - assets/tiles/14/13159/
+    - assets/tiles/15/26311/
+    - assets/tiles/15/26312/
+    - assets/tiles/15/26313/
+    - assets/tiles/15/26314/
+    - assets/tiles/15/26315/
+    - assets/tiles/15/26316/
+    - assets/tiles/15/26317/
+    - assets/tiles/15/26318/
+    - assets/tiles/16/52622/
+    - assets/tiles/16/52623/
+    - assets/tiles/16/52624/
+    - assets/tiles/16/52625/
+    - assets/tiles/16/52626/
+    - assets/tiles/16/52627/
+    - assets/tiles/16/52628/
+    - assets/tiles/16/52629/
+    - assets/tiles/16/52630/
+    - assets/tiles/16/52631/
+    - assets/tiles/16/52632/
+    - assets/tiles/16/52633/
+    - assets/tiles/16/52634/
+    - assets/tiles/16/52635/
+    - assets/tiles/16/52636/
+    - assets/tiles/16/52637/
 
   fonts:
     - family: BeVietnamPro
