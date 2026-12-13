@@ -8,6 +8,7 @@ class TileCacheService {
   static final Map<String, Uint8List> _cache = {};
   static bool _isDownloading = false;
   static const _subdomains = ['a', 'b', 'c'];
+  static const userAgent = 'LySonGo/1.0 (lyson-go tourism app; github.com/duongthinhls93-sudo/lyson-go)';
 
   static String _tileUrl(int z, int x, int y) {
     final s = _subdomains[(x + y) % _subdomains.length];
@@ -52,10 +53,10 @@ class TileCacheService {
     return tiles;
   }
 
-  static int countTilesToDownload({int minZoom = 12, int maxZoom = 17}) {
+  static int countTilesToDownload({int minZoom = 12, int maxZoom = 16}) {
     int count = 0;
     for (int z = minZoom; z <= maxZoom; z++) {
-      final tiles = _tilesForBounds(15.35, 109.05, 15.42, 109.15, z);
+      final tiles = _tilesForBounds(15.355, 109.065, 15.410, 109.145, z);
       count += tiles.where((t) => !hasTile(t.$1, t.$2, t.$3)).length;
     }
     return count;
@@ -63,14 +64,14 @@ class TileCacheService {
 
   static Stream<(double progress, int downloaded, int total)> downloadRegion({
     int minZoom = 12,
-    int maxZoom = 17,
+    int maxZoom = 16,
   }) async* {
     if (_isDownloading) return;
     _isDownloading = true;
 
     final allTiles = <(int, int, int)>[];
     for (int z = minZoom; z <= maxZoom; z++) {
-      allTiles.addAll(_tilesForBounds(15.35, 109.05, 15.42, 109.15, z));
+      allTiles.addAll(_tilesForBounds(15.355, 109.065, 15.410, 109.145, z));
     }
 
     final toDownload = allTiles.where((t) => !hasTile(t.$1, t.$2, t.$3)).toList();
@@ -83,15 +84,18 @@ class TileCacheService {
 
     int downloaded = 0;
     final client = http.Client();
+    final headers = {'User-Agent': userAgent};
 
     try {
-      for (int i = 0; i < toDownload.length; i += 6) {
-        final batch = toDownload.sublist(i, min(i + 6, toDownload.length));
+      for (int i = 0; i < toDownload.length; i += 2) {
+        if (!_isDownloading) break;
+        final batch = toDownload.sublist(i, min(i + 2, toDownload.length));
         await Future.wait(batch.map((tile) async {
           final url = _tileUrl(tile.$3, tile.$1, tile.$2);
           try {
             final resp = await client.get(
               Uri.parse(url),
+              headers: headers,
             ).timeout(const Duration(seconds: 15));
             if (resp.statusCode == 200 && resp.bodyBytes.isNotEmpty) {
               _cache['${tile.$3}/${tile.$1}/${tile.$2}'] = resp.bodyBytes;
@@ -102,8 +106,8 @@ class TileCacheService {
           downloaded++;
         }));
         yield (downloaded / total, downloaded, total);
-        if (i + 6 < toDownload.length) {
-          await Future.delayed(const Duration(milliseconds: 100));
+        if (i + 2 < toDownload.length) {
+          await Future.delayed(const Duration(milliseconds: 500));
         }
       }
     } finally {
@@ -124,20 +128,25 @@ class TileCacheService {
     final toDownload = tiles.where((t) => !hasTile(t.$1, t.$2, t.$3)).toList();
     if (toDownload.isEmpty) return;
     final client = http.Client();
+    final headers = {'User-Agent': userAgent};
     try {
-      for (int i = 0; i < toDownload.length; i += 8) {
-        final batch = toDownload.sublist(i, min(i + 8, toDownload.length));
+      for (int i = 0; i < toDownload.length; i += 2) {
+        final batch = toDownload.sublist(i, min(i + 2, toDownload.length));
         await Future.wait(batch.map((t) async {
           final url = _tileUrl(t.$3, t.$1, t.$2);
           try {
             final resp = await client.get(
               Uri.parse(url),
+              headers: headers,
             ).timeout(const Duration(seconds: 10));
             if (resp.statusCode == 200 && resp.bodyBytes.isNotEmpty) {
               _cache['${t.$3}/${t.$1}/${t.$2}'] = resp.bodyBytes;
             }
           } catch (_) {}
         }));
+        if (i + 2 < toDownload.length) {
+          await Future.delayed(const Duration(milliseconds: 500));
+        }
       }
     } finally {
       client.close();
@@ -157,14 +166,16 @@ class TileCacheService {
     final total = toDownload.length;
     int done = 0;
     final client = http.Client();
+    final headers = {'User-Agent': userAgent};
     try {
-      for (int i = 0; i < toDownload.length; i += 8) {
-        final batch = toDownload.sublist(i, min(i + 8, toDownload.length));
+      for (int i = 0; i < toDownload.length; i += 2) {
+        final batch = toDownload.sublist(i, min(i + 2, toDownload.length));
         await Future.wait(batch.map((t) async {
           final url = _tileUrl(t.$3, t.$1, t.$2);
           try {
             final resp = await client.get(
               Uri.parse(url),
+              headers: headers,
             ).timeout(const Duration(seconds: 10));
             if (resp.statusCode == 200 && resp.bodyBytes.isNotEmpty) {
               _cache['${t.$3}/${t.$1}/${t.$2}'] = resp.bodyBytes;
@@ -173,6 +184,9 @@ class TileCacheService {
           done++;
         }));
         yield (done / total, done, total);
+        if (i + 2 < toDownload.length) {
+          await Future.delayed(const Duration(milliseconds: 500));
+        }
       }
     } finally {
       client.close();
@@ -188,6 +202,19 @@ class CachedTileProvider extends TileProvider {
       return MemoryImage(cached);
     }
     final url = TileCacheService._tileUrl(coordinates.z, coordinates.x, coordinates.y);
+    _fetchAndCache(coordinates.x, coordinates.y, coordinates.z, url);
     return NetworkImage(url);
+  }
+
+  void _fetchAndCache(int x, int y, int z, String url) async {
+    try {
+      final resp = await http.get(
+        Uri.parse(url),
+        headers: {'User-Agent': TileCacheService.userAgent},
+      ).timeout(const Duration(seconds: 10));
+      if (resp.statusCode == 200 && resp.bodyBytes.isNotEmpty) {
+        TileCacheService._cache['$z/$x/$y'] = resp.bodyBytes;
+      }
+    } catch (_) {}
   }
 }

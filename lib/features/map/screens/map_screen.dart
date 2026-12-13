@@ -287,6 +287,10 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
                       ? CachedTileProvider()
                       : NetworkTileProvider(),
                 ),
+                const SimpleAttributionWidget(
+                  source: Text('OpenStreetMap'),
+                  onTap: null,
+                ),
                 MarkerLayer(
                   markers: _filteredPoints.map((point) {
                     final isSelected = _selected?.id == point.id;
