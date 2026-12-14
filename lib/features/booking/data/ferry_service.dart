@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
+import '../../../core/services/firebase_rest.dart';
 import '../../../core/services/storage_service.dart';
 
 class FerryTrip {
@@ -109,6 +110,17 @@ class SeaStatus {
 
   bool get isOk => level == SeaLevel.ok;
   bool get isSuspended => level == SeaLevel.suspended;
+
+  DateTime? get updatedTime => DateTime.tryParse(updatedAt);
+
+  Map<String, dynamic> toJson() => {
+        'level': level.name,
+        'message': message,
+        'detail': detail,
+        'updated_at': updatedAt,
+        'suspended_until': suspendedUntil,
+        'resume_estimate': resumeEstimate,
+      };
 }
 
 class PortContact {
@@ -143,6 +155,15 @@ class FerrySchedule {
     this.lySonPort,
     required this.days,
   });
+
+  FerrySchedule withSeaStatus(SeaStatus sea) => FerrySchedule(
+        source: source,
+        scrapedAt: scrapedAt,
+        seaStatus: sea,
+        saKyPort: saKyPort,
+        lySonPort: lySonPort,
+        days: days,
+      );
 
   factory FerrySchedule.fromJson(Map<String, dynamic> json) {
     final contacts = json['port_contacts'] as Map<String, dynamic>?;
@@ -201,7 +222,57 @@ class FerryService {
     return null;
   }
 
+  /// Trạng thái biển do admin đăng trên Firestore (status/sea).
+  static SeaStatus? _adminSea;
+  static DateTime? _adminSeaFetchedAt;
+  static const _adminSeaKey = 'admin_sea_status';
+
+  static Future<void> _refreshAdminSea({bool force = false}) async {
+    final last = _adminSeaFetchedAt;
+    if (!force && last != null && DateTime.now().difference(last) < const Duration(minutes: 2)) {
+      return;
+    }
+    final doc = await FirestoreRest.getDoc('status/sea');
+    if (doc != null) {
+      _adminSea = SeaStatus.fromJson(doc);
+      _adminSeaFetchedAt = DateTime.now();
+      StorageService.setString(_adminSeaKey, jsonEncode(_adminSea!.toJson()));
+    } else if (_adminSea == null) {
+      final saved = StorageService.getString(_adminSeaKey);
+      if (saved != null) {
+        try {
+          _adminSea = SeaStatus.fromJson(jsonDecode(saved) as Map<String, dynamic>);
+        } catch (_) {}
+      }
+    }
+  }
+
+  /// Dùng bản tin của admin nếu nó mới hơn trạng thái lấy từ cảng.
+  static FerrySchedule _withLatestSea(FerrySchedule schedule) {
+    final admin = _adminSea;
+    final adminTime = admin?.updatedTime;
+    if (admin == null || adminTime == null) return schedule;
+    final portTime = schedule.seaStatus.updatedTime;
+    if (portTime != null && !adminTime.isAfter(portTime)) return schedule;
+    return schedule.withSeaStatus(admin);
+  }
+
+  /// Gọi sau khi admin vừa đăng bản tin, để app hiện ngay không phải chờ.
+  static void setAdminSea(SeaStatus sea) {
+    _adminSea = sea;
+    _adminSeaFetchedAt = DateTime.now();
+    StorageService.setString(_adminSeaKey, jsonEncode(sea.toJson()));
+  }
+
   static Future<FerrySchedule> load({bool forceRefresh = false}) async {
+    final results = await Future.wait([
+      _loadSchedule(forceRefresh: forceRefresh),
+      _refreshAdminSea(force: forceRefresh),
+    ]);
+    return _withLatestSea(results[0] as FerrySchedule);
+  }
+
+  static Future<FerrySchedule> _loadSchedule({bool forceRefresh = false}) async {
     final today = _vnDateStr();
 
     if (!forceRefresh && _cache != null && _cachedDate == today) {

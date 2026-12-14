@@ -11,7 +11,6 @@ import '../../features/detail/screens/tour_detail_screen.dart';
 import '../../features/booking/screens/place_detail_screen.dart';
 import '../../features/chat/screens/chat_screen.dart';
 import '../../features/auth/screens/login_screen.dart';
-import '../../features/auth/data/auth_service.dart';
 import '../../features/admin/screens/admin_dashboard.dart';
 import '../../features/ferry/screens/ferry_screen.dart';
 import '../../features/home/screens/search_screen.dart';
@@ -108,10 +107,6 @@ final appRouter = GoRouter(
     GoRoute(
       parentNavigatorKey: _rootNavigatorKey,
       path: '/admin',
-      redirect: (context, state) {
-        if (!AuthService.instance.isAdmin) return '/account';
-        return null;
-      },
       builder: (_, __) => const AdminDashboard(),
     ),
   ],

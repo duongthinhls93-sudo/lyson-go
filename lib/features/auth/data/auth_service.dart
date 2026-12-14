@@ -25,8 +25,6 @@ class AuthService extends ChangeNotifier {
   static AuthService get instance => _instance;
   AuthService._();
 
-  static const adminPhones = ['0123456789'];
-
   AppUser? _user;
   AppUser? get user => _user;
   bool get isLoggedIn => _user != null;
@@ -42,8 +40,8 @@ class AuthService extends ChangeNotifier {
     await Future.delayed(const Duration(seconds: 1));
     if (otp.length != 4) return false;
 
-    final role = adminPhones.contains(phone) ? UserRole.admin : UserRole.user;
-    final name = role == UserRole.admin ? 'Quản trị viên' : 'Khách $phone';
+    const role = UserRole.user;
+    final name = 'Khách $phone';
 
     _user = AppUser(phone: phone, name: name, role: role);
     notifyListeners();

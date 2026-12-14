@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../../../core/services/firebase_rest.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../auth/data/auth_service.dart';
 import '../../handbook/screens/handbook_screen.dart';
@@ -43,7 +44,7 @@ class _AccountScreenState extends State<AccountScreen> {
             _buildPointsCard(),
             const SizedBox(height: 16),
           ],
-          if (auth.isAdmin) ...[
+          if (AdminAuth.instance.isSignedIn) ...[
             _buildAdminCard(context),
             const SizedBox(height: 16),
           ],
@@ -53,6 +54,20 @@ class _AccountScreenState extends State<AccountScreen> {
           if (auth.isLoggedIn) ...[
             const SizedBox(height: 12),
             _buildLogoutButton(auth),
+          ],
+          if (!AdminAuth.instance.isSignedIn) ...[
+            const SizedBox(height: 8),
+            Center(
+              child: TextButton(
+                onPressed: () => context.push('/admin').then((_) {
+                  if (mounted) setState(() {});
+                }),
+                child: Text(
+                  'Dành cho quản trị viên',
+                  style: TextStyle(fontSize: 12, color: AppColors.muted),
+                ),
+              ),
+            ),
           ],
         ],
       ),
