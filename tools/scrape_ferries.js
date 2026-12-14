@@ -9,12 +9,7 @@ const fs = require('fs');
 const path = require('path');
 
 async function scrape() {
-  let pw;
-  try {
-    pw = require('playwright');
-  } catch {
-    pw = require('/opt/node-tools/node_modules/playwright');
-  }
+  const pw = require('playwright');
 
   const browser = await pw.chromium.launch({ headless: true });
   const page = await browser.newPage({ viewport: { width: 1200, height: 900 } });
@@ -110,8 +105,52 @@ async function scrape() {
 
   await browser.close();
 
+  // Bỏ chuyến thiếu thông tin chính
+  for (const day of result.days) {
+    day.ferries = day.ferries.filter(f => /^\d{1,2}:\d{2}$/.test(f.depart) && f.from && f.to);
+  }
+
+  const total = result.days.reduce((s, d) => s + d.ferries.length, 0);
+  if (result.days.length === 0 || total === 0) {
+    // Trang cảng có thể đã đổi giao diện: giữ dữ liệu cũ, báo lỗi để chủ repo biết
+    throw new Error('Không lấy được chuyến tàu nào — giữ nguyên dữ liệu cũ');
+  }
+
   const outPath = path.join(__dirname, '..', 'assets', 'data', 'ferries.json');
-  fs.writeFileSync(outPath, JSON.stringify(result, null, 2), 'utf8');
+  let previous = {};
+  try {
+    previous = JSON.parse(fs.readFileSync(outPath, 'utf8'));
+  } catch {}
+
+  const todayIso = dates[0] ? dates[0].split('/').reverse().join('-') : '';
+  const today = result.days.find(d => d.date === todayIso);
+  const hasTripsToday = !!today && today.ferries.length > 0;
+
+  const output = {
+    source: result.source,
+    scraped_at: result.scraped_at,
+    sea_status: hasTripsToday
+      ? {
+          level: 'ok',
+          message: 'Tàu chạy theo lịch cảng Sa Kỳ',
+          detail: 'Lịch lấy tự động từ cangsaky.com.vn. Khi biển động, cần kiểm tra lại với cảng Sa Kỳ.',
+          updated_at: result.scraped_at,
+          suspended_until: null,
+          resume_estimate: null,
+        }
+      : {
+          level: 'warning',
+          message: 'Chưa thấy chuyến tàu hôm nay trên trang cảng',
+          detail: 'Có thể tàu tạm dừng hoặc cảng chưa đăng lịch. Cần kiểm tra lại với cảng Sa Kỳ.',
+          updated_at: result.scraped_at,
+          suspended_until: null,
+          resume_estimate: null,
+        },
+    port_contacts: previous.port_contacts || {},
+    days: result.days,
+  };
+
+  fs.writeFileSync(outPath, JSON.stringify(output, null, 2) + '\n', 'utf8');
   console.log(`\nSaved to ${outPath}`);
   console.log(`Total: ${result.days.reduce((s, d) => s + d.ferries.length, 0)} trips across ${result.days.length} days`);
 }

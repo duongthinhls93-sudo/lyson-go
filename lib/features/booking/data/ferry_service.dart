@@ -247,11 +247,13 @@ class FerryService {
     }
   }
 
-  /// Dùng bản tin của admin nếu nó mới hơn trạng thái lấy từ cảng.
+  /// Bản tin Cảnh báo/Tạm dừng của admin luôn được ưu tiên cho tới khi admin gỡ;
+  /// bản tin "Biển êm" chỉ dùng khi mới hơn dữ liệu tự động từ cảng.
   static FerrySchedule _withLatestSea(FerrySchedule schedule) {
     final admin = _adminSea;
     final adminTime = admin?.updatedTime;
     if (admin == null || adminTime == null) return schedule;
+    if (!admin.isOk) return schedule.withSeaStatus(admin);
     final portTime = schedule.seaStatus.updatedTime;
     if (portTime != null && !adminTime.isAfter(portTime)) return schedule;
     return schedule.withSeaStatus(admin);
