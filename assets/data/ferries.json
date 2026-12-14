@@ -1,11 +1,11 @@
 {
   "source": "cangsaky.com.vn",
-  "scraped_at": "2026-12-14T13:59:44.905Z",
+  "scraped_at": "2026-12-14T14:04:54.816Z",
   "sea_status": {
     "level": "ok",
     "message": "Tàu chạy theo lịch cảng Sa Kỳ",
     "detail": "Lịch lấy tự động từ cangsaky.com.vn. Khi biển động, cần kiểm tra lại với cảng Sa Kỳ.",
-    "updated_at": "2026-12-14T13:59:44.905Z",
+    "updated_at": "2026-12-14T14:04:54.816Z",
     "suspended_until": null,
     "resume_estimate": null
   },
