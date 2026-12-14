@@ -12,13 +12,35 @@ async function scrape() {
   const pw = require('playwright');
 
   const browser = await pw.chromium.launch({ headless: true });
-  const page = await browser.newPage({ viewport: { width: 1200, height: 900 } });
-
-  console.log('Loading cangsaky.com.vn...');
-  await page.goto('https://cangsaky.com.vn/', {
-    waitUntil: 'networkidle',
-    timeout: 30000,
+  const page = await browser.newPage({
+    viewport: { width: 1200, height: 900 },
+    locale: 'vi-VN',
+    timezoneId: 'Asia/Ho_Chi_Minh',
+    userAgent:
+      'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
   });
+
+  // Trang cảng đôi khi phản hồi chậm từ máy chủ ở nước ngoài: thử tối đa 3 lần,
+  // chỉ chờ tới khi có lịch ngày (span.cal-video-49) thay vì chờ mạng im hẳn.
+  let loaded = false;
+  for (let attempt = 1; attempt <= 3 && !loaded; attempt++) {
+    try {
+      console.log(`Loading cangsaky.com.vn (lần ${attempt})...`);
+      await page.goto('https://cangsaky.com.vn/', {
+        waitUntil: 'domcontentloaded',
+        timeout: 90000,
+      });
+      await page.waitForSelector('span.cal-video-49', { timeout: 60000 });
+      loaded = true;
+    } catch (e) {
+      console.log(`  Lỗi tải trang: ${e.message.split('\n')[0]}`);
+      if (attempt < 3) await page.waitForTimeout(15000 * attempt);
+    }
+  }
+  if (!loaded) {
+    await browser.close();
+    throw new Error('Không tải được cangsaky.com.vn sau 3 lần thử');
+  }
   await page.waitForTimeout(2000);
 
   // Build 3-day date list starting from today (Vietnam time UTC+7)
