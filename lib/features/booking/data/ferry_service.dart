@@ -128,7 +128,8 @@ class PortContact {
   final String phone;
   final String zalo;
 
-  const PortContact({required this.name, required this.phone, required this.zalo});
+  const PortContact(
+      {required this.name, required this.phone, required this.zalo});
 
   factory PortContact.fromJson(Map<String, dynamic> json) {
     return PortContact(
@@ -170,7 +171,8 @@ class FerrySchedule {
     return FerrySchedule(
       source: json['source'] as String? ?? '',
       scrapedAt: json['scraped_at'] as String? ?? '',
-      seaStatus: SeaStatus.fromJson(json['sea_status'] as Map<String, dynamic>?),
+      seaStatus:
+          SeaStatus.fromJson(json['sea_status'] as Map<String, dynamic>?),
       saKyPort: contacts?['sa_ky'] != null
           ? PortContact.fromJson(contacts!['sa_ky'] as Map<String, dynamic>)
           : null,
@@ -187,13 +189,17 @@ class FerrySchedule {
 
 class FerryService {
   static FerrySchedule? _cache;
-  static String? _cachedDate;
+  static DateTime? _fetchedAt;
+  static Future<FerrySchedule>? _inflight;
+
+  /// Lịch trên máy chủ được cập nhật 2 giờ một lần; app kiểm tra lại
+  /// sau mỗi khoảng này khi đang mở.
+  static const refreshEvery = Duration(minutes: 30);
 
   static const _remoteUrl =
       'https://raw.githubusercontent.com/duongthinhls93-sudo/lyson-go/main/assets/data/ferries.json';
 
   static const _cacheKey = 'ferry_schedule_cache';
-  static const _cacheDateKey = 'ferry_schedule_cache_date';
 
   static DateTime _vnNow() =>
       DateTime.now().toUtc().add(const Duration(hours: 7));
@@ -203,23 +209,34 @@ class FerryService {
     return '${vn.year}-${vn.month.toString().padLeft(2, '0')}-${vn.day.toString().padLeft(2, '0')}';
   }
 
-  static Future<void> _saveToLocalStorage(String jsonStr) async {
-    try {
-      await StorageService.setString(_cacheKey, jsonStr);
-      await StorageService.setString(_cacheDateKey, _vnDateStr());
-    } catch (_) {}
+  /// Chỉ giữ hôm nay và các ngày sau (ngày dạng yyyy-mm-dd so sánh được theo chữ).
+  static FerrySchedule _fromToday(FerrySchedule s) {
+    final today = _vnDateStr();
+    final days = s.days.where((d) => d.date.compareTo(today) >= 0).toList();
+    if (days.length == s.days.length) return s;
+    return FerrySchedule(
+      source: s.source,
+      scrapedAt: s.scrapedAt,
+      seaStatus: s.seaStatus,
+      saKyPort: s.saKyPort,
+      lySonPort: s.lySonPort,
+      days: days,
+    );
   }
 
-  static Future<FerrySchedule?> _loadFromLocalStorage() async {
+  static FerrySchedule? _parse(String raw) {
     try {
-      final cached = StorageService.getString(_cacheKey);
-      final cachedDate = StorageService.getString(_cacheDateKey);
-      if (cached != null && cachedDate == _vnDateStr()) {
-        final json = jsonDecode(cached) as Map<String, dynamic>;
-        return FerrySchedule.fromJson(json);
-      }
-    } catch (_) {}
-    return null;
+      return FerrySchedule.fromJson(jsonDecode(raw) as Map<String, dynamic>);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Chọn bản lấy gần nhất (scraped_at dạng ISO nên so sánh được theo chữ).
+  static FerrySchedule? _newer(FerrySchedule? a, FerrySchedule? b) {
+    if (a == null) return b;
+    if (b == null) return a;
+    return b.scrapedAt.compareTo(a.scrapedAt) > 0 ? b : a;
   }
 
   /// Trạng thái biển do admin đăng trên Firestore (status/sea).
@@ -229,7 +246,9 @@ class FerryService {
 
   static Future<void> _refreshAdminSea({bool force = false}) async {
     final last = _adminSeaFetchedAt;
-    if (!force && last != null && DateTime.now().difference(last) < const Duration(minutes: 2)) {
+    if (!force &&
+        last != null &&
+        DateTime.now().difference(last) < const Duration(minutes: 2)) {
       return;
     }
     final doc = await FirestoreRest.getDoc('status/sea');
@@ -241,7 +260,8 @@ class FerryService {
       final saved = StorageService.getString(_adminSeaKey);
       if (saved != null) {
         try {
-          _adminSea = SeaStatus.fromJson(jsonDecode(saved) as Map<String, dynamic>);
+          _adminSea =
+              SeaStatus.fromJson(jsonDecode(saved) as Map<String, dynamic>);
         } catch (_) {}
       }
     }
@@ -266,74 +286,81 @@ class FerryService {
     StorageService.setString(_adminSeaKey, jsonEncode(sea.toJson()));
   }
 
+  /// Lấy lịch tàu. Dùng bản trong bộ nhớ nếu vừa tải chưa quá [refreshEvery].
   static Future<FerrySchedule> load({bool forceRefresh = false}) async {
     final results = await Future.wait([
       _loadSchedule(forceRefresh: forceRefresh),
       _refreshAdminSea(force: forceRefresh),
     ]);
-    return _withLatestSea(results[0] as FerrySchedule);
+    return _withLatestSea(_fromToday(results[0] as FerrySchedule));
   }
 
-  static Future<FerrySchedule> _loadSchedule({bool forceRefresh = false}) async {
-    final today = _vnDateStr();
+  static Future<FerrySchedule> _loadSchedule({bool forceRefresh = false}) {
+    final last = _fetchedAt;
+    final fresh = last != null &&
+        DateTime.now().difference(last) < refreshEvery &&
+        _vnDateStr() == _dateOf(last);
+    if (!forceRefresh && _cache != null && fresh) return Future.value(_cache!);
+    // Nhiều thẻ cùng hỏi một lúc thì chỉ tải một lần.
+    return _inflight ??= _fetch().whenComplete(() => _inflight = null);
+  }
 
-    if (!forceRefresh && _cache != null && _cachedDate == today) {
-      return _cache!;
-    }
+  static String _dateOf(DateTime t) {
+    final vn = t.toUtc().add(const Duration(hours: 7));
+    return '${vn.year}-${vn.month.toString().padLeft(2, '0')}-${vn.day.toString().padLeft(2, '0')}';
+  }
 
-    if (_cachedDate != null && _cachedDate != today) {
-      debugPrint('FerryService: ngày mới ($today), xoá cache cũ ($_cachedDate)');
-    }
-
-    // Try remote first
+  static Future<FerrySchedule> _fetch() async {
+    FerrySchedule? remote;
     try {
       final resp = await http
-          .get(Uri.parse(_remoteUrl))
+          .get(Uri.parse(
+              '$_remoteUrl?t=${DateTime.now().millisecondsSinceEpoch ~/ 600000}'))
           .timeout(const Duration(seconds: 8));
       if (resp.statusCode == 200) {
-        final json = jsonDecode(resp.body) as Map<String, dynamic>;
-        _cache = FerrySchedule.fromJson(json);
-        _cachedDate = today;
-        await _saveToLocalStorage(resp.body);
-        debugPrint('FerryService: đã tải lịch tàu từ remote');
-        return _cache!;
+        remote = _parse(utf8.decode(resp.bodyBytes));
+        if (remote != null) {
+          try {
+            await StorageService.setString(
+                _cacheKey, utf8.decode(resp.bodyBytes));
+          } catch (_) {}
+        }
       }
     } catch (e) {
       debugPrint('FerryService: remote fetch failed ($e)');
     }
 
-    // Try local cache (works offline)
-    final localCached = await _loadFromLocalStorage();
-    if (localCached != null) {
-      _cache = localCached;
-      _cachedDate = today;
-      debugPrint('FerryService: dùng cache localStorage');
-      return _cache!;
+    var best = _newer(_cache, remote);
+    if (remote == null) {
+      // Offline: dùng bản đã lưu trên máy hoặc bản đóng gói trong app, lấy bản mới hơn.
+      final saved = StorageService.getString(_cacheKey);
+      best = _newer(best, saved == null ? null : _parse(saved));
+      try {
+        best = _newer(best,
+            _parse(await rootBundle.loadString('assets/data/ferries.json')));
+      } catch (e) {
+        debugPrint('FerryService.load error: $e');
+      }
     }
 
-    // Fallback to bundled asset
-    try {
-      final raw = await rootBundle.loadString('assets/data/ferries.json');
-      final json = jsonDecode(raw) as Map<String, dynamic>;
-      _cache = FerrySchedule.fromJson(json);
-      _cachedDate = today;
-      await _saveToLocalStorage(raw);
-    } catch (e) {
-      debugPrint('FerryService.load error: $e');
-      _cache = FerrySchedule(
-        source: '',
-        scrapedAt: '',
-        seaStatus: const SeaStatus(level: SeaLevel.ok, message: 'Chưa có dữ liệu', detail: '', updatedAt: ''),
-        days: [],
-      );
-      _cachedDate = today;
-    }
+    _cache = best ??
+        const FerrySchedule(
+          source: '',
+          scrapedAt: '',
+          seaStatus: SeaStatus(
+              level: SeaLevel.ok,
+              message: 'Chưa có dữ liệu',
+              detail: '',
+              updatedAt: ''),
+          days: [],
+        );
+    // Chỉ đánh dấu "vừa tải" khi tải mạng thành công, để lần sau thử lại sớm.
+    _fetchedAt = remote != null ? DateTime.now() : null;
     return _cache!;
   }
 
   static void clearCache() {
-    _cache = null;
-    _cachedDate = null;
+    _fetchedAt = null;
   }
 
   static Duration timeUntilMidnight() {

@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../booking/data/ferry_service.dart';
+import '../../../core/services/app_refresh.dart';
 
 class SeaStatusCard extends StatefulWidget {
   const SeaStatusCard({super.key});
@@ -19,6 +20,13 @@ class _SeaStatusCardState extends State<SeaStatusCard> {
   void initState() {
     super.initState();
     _load();
+    AppRefresh.instance.tick.addListener(_load);
+  }
+
+  @override
+  void dispose() {
+    AppRefresh.instance.tick.removeListener(_load);
+    super.dispose();
   }
 
   Future<void> _load() async {

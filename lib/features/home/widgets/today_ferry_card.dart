@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../booking/data/ferry_service.dart';
+import '../../../core/services/app_refresh.dart';
 
 class TodayFerryCard extends StatefulWidget {
   const TodayFerryCard({super.key});
@@ -20,6 +21,7 @@ class _TodayFerryCardState extends State<TodayFerryCard> {
   void initState() {
     super.initState();
     _load();
+    AppRefresh.instance.tick.addListener(_load);
     _timer = Timer.periodic(const Duration(seconds: 30), (_) {
       if (mounted) setState(() {});
     });
@@ -27,6 +29,7 @@ class _TodayFerryCardState extends State<TodayFerryCard> {
 
   @override
   void dispose() {
+    AppRefresh.instance.tick.removeListener(_load);
     _timer?.cancel();
     super.dispose();
   }

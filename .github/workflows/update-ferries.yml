@@ -1,14 +1,11 @@
 name: Update Ferry Schedule
 
-# Lấy lịch tàu từ cangsaky.com.vn 4 lần mỗi ngày (giờ Việt Nam):
-# 00:15 · 05:15 · 11:15 · 17:15. Nếu không lấy được chuyến nào,
-# chương trình báo lỗi và GIỮ NGUYÊN dữ liệu cũ.
+# Lấy lịch tàu hôm nay + 2 ngày tới từ cangsaky.com.vn, 2 giờ một lần
+# (giờ Việt Nam: 00:15, 02:15, 04:15, ... 22:15). Nếu không lấy được chuyến
+# nào, chương trình báo lỗi và GIỮ NGUYÊN dữ liệu cũ.
 on:
   schedule:
-    - cron: '15 17 * * *'  # 00:15 ICT
-    - cron: '15 22 * * *'  # 05:15 ICT
-    - cron: '15 4 * * *'   # 11:15 ICT
-    - cron: '15 10 * * *'  # 17:15 ICT
+    - cron: '15 1-23/2 * * *'  # giờ UTC lẻ = giờ chẵn Việt Nam (UTC+7)
   workflow_dispatch:
 
 permissions:

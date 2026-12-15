@@ -3,6 +3,7 @@ import 'core/theme/app_theme.dart';
 import 'core/router/app_router.dart';
 import 'core/services/storage_service.dart';
 import 'core/services/firebase_rest.dart';
+import 'core/services/app_refresh.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -10,6 +11,7 @@ void main() async {
     await StorageService.init();
     await AdminAuth.instance.restore();
   } catch (_) {}
+  AppRefresh.instance.start();
   runApp(const LySonGoApp());
 }
 

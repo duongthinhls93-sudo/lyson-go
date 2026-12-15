@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../booking/data/ferry_service.dart';
+import '../../../core/services/app_refresh.dart';
 
 class FerryScreen extends StatefulWidget {
   const FerryScreen({super.key});
@@ -16,7 +17,6 @@ class _FerryScreenState extends State<FerryScreen> {
   String _routeFilter = 'all';
   FerrySchedule? _schedule;
   bool _loading = true;
-  Timer? _midnightTimer;
   Timer? _countdownTimer;
   String _countdown = '';
   bool _showTips = false;
@@ -31,19 +31,28 @@ class _FerryScreenState extends State<FerryScreen> {
 
   @override
   void dispose() {
-    _midnightTimer?.cancel();
+    AppRefresh.instance.tick.removeListener(_refreshSilently);
     _countdownTimer?.cancel();
     super.dispose();
   }
 
   void _scheduleMidnightRefresh() {
-    _midnightTimer?.cancel();
-    final wait = FerryService.timeUntilMidnight() + const Duration(seconds: 30);
-    _midnightTimer = Timer(wait, () {
-      FerryService.clearCache();
-      _loadSchedule();
-      _scheduleMidnightRefresh();
+    // Làm mới định kỳ, khi quay lại app và lúc qua ngày: do AppRefresh báo.
+    AppRefresh.instance.tick.addListener(_refreshSilently);
+  }
+
+  Future<void> _refreshSilently() async {
+    final schedule = await FerryService.load();
+    if (!mounted) return;
+    final keepDate = (_schedule != null && _selectedDay < _schedule!.days.length)
+        ? _schedule!.days[_selectedDay].date
+        : null;
+    final idx = schedule.days.indexWhere((d) => d.date == keepDate);
+    setState(() {
+      _schedule = schedule;
+      _selectedDay = idx < 0 ? 0 : idx;
     });
+    _updateCountdown();
   }
 
   void _startCountdown() {

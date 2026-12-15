@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../data/weather_service.dart';
+import '../../../core/services/app_refresh.dart';
 
 class WeatherCard extends StatefulWidget {
   const WeatherCard({super.key});
@@ -16,9 +17,17 @@ class _WeatherCardState extends State<WeatherCard> {
   void initState() {
     super.initState();
     _load();
+    AppRefresh.instance.tick.addListener(_load);
+  }
+
+  @override
+  void dispose() {
+    AppRefresh.instance.tick.removeListener(_load);
+    super.dispose();
   }
 
   Future<void> _load() async {
+    if (!mounted) return;
     setState(() => _loading = true);
     final r = await WeatherService.load();
     if (mounted) {
