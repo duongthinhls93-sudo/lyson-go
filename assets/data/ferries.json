@@ -1,11 +1,11 @@
 {
   "source": "cangsaky.com.vn",
-  "scraped_at": "2026-12-16T09:30:08.798Z",
+  "scraped_at": "2026-12-16T20:16:34.867Z",
   "sea_status": {
-    "level": "warning",
-    "message": "Chưa thấy chuyến tàu hôm nay trên trang cảng",
-    "detail": "Có thể tàu tạm dừng hoặc cảng chưa đăng lịch. Cần kiểm tra lại với cảng Sa Kỳ.",
-    "updated_at": "2026-12-16T09:30:08.798Z",
+    "level": "ok",
+    "message": "Tàu chạy theo lịch cảng Sa Kỳ",
+    "detail": "Lịch lấy tự động từ cangsaky.com.vn. Khi biển động, cần kiểm tra lại với cảng Sa Kỳ.",
+    "updated_at": "2026-12-16T20:16:34.867Z",
     "suspended_until": null,
     "resume_estimate": null
   },
@@ -23,53 +23,48 @@
   },
   "days": [
     {
-      "date": "2026-12-16",
-      "display": "16/12/2026",
-      "ferries": []
-    },
-    {
       "date": "2026-12-17",
       "display": "17/12/2026",
       "ferries": [
         {
           "depart": "08:00",
-          "arrive": "08:45",
+          "arrive": "08:35",
           "from": "Sa Kỳ",
           "to": "Lý Sơn",
-          "boat": "An Vĩnh Express",
-          "duration": "45 phút",
+          "boat": "An Vĩnh Express 01",
+          "duration": "35 phút",
           "price": "180.000đ",
-          "seats": 40
+          "seats": 131
         },
         {
           "depart": "08:00",
           "arrive": "08:45",
           "from": "Lý Sơn",
           "to": "Sa Kỳ",
-          "boat": "Siêu Tốc Hòa Bình",
+          "boat": "Super Biển Đông",
           "duration": "45 phút",
           "price": "180.000đ",
-          "seats": 2
+          "seats": 46
         },
         {
           "depart": "15:00",
           "arrive": "15:45",
           "from": "Sa Kỳ",
           "to": "Lý Sơn",
-          "boat": "Siêu Tốc Hòa Bình",
+          "boat": "Super Biển Đông",
           "duration": "45 phút",
           "price": "180.000đ",
-          "seats": 0
+          "seats": 114
         },
         {
           "depart": "15:00",
-          "arrive": "15:35",
+          "arrive": "15:45",
           "from": "Lý Sơn",
           "to": "Sa Kỳ",
-          "boat": "An Vĩnh Express 01",
-          "duration": "35 phút",
+          "boat": "An Vĩnh Express",
+          "duration": "45 phút",
           "price": "180.000đ",
-          "seats": 105
+          "seats": 111
         }
       ]
     },
@@ -95,7 +90,7 @@
           "boat": "An Vĩnh Express 01",
           "duration": "35 phút",
           "price": "180.000đ",
-          "seats": 190
+          "seats": 187
         },
         {
           "depart": "15:00",
@@ -105,7 +100,7 @@
           "boat": "An Vĩnh Express 01",
           "duration": "35 phút",
           "price": "180.000đ",
-          "seats": 189
+          "seats": 188
         },
         {
           "depart": "15:00",
@@ -116,6 +111,52 @@
           "duration": "45 phút",
           "price": "180.000đ",
           "seats": 137
+        }
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "display": "19/12/2026",
+      "ferries": [
+        {
+          "depart": "08:00",
+          "arrive": "08:45",
+          "from": "Sa Kỳ",
+          "to": "Lý Sơn",
+          "boat": "Super Biển Đông",
+          "duration": "45 phút",
+          "price": "180.000đ",
+          "seats": 139
+        },
+        {
+          "depart": "08:00",
+          "arrive": "08:45",
+          "from": "Lý Sơn",
+          "to": "Sa Kỳ",
+          "boat": "An Vĩnh Express",
+          "duration": "45 phút",
+          "price": "180.000đ",
+          "seats": 145
+        },
+        {
+          "depart": "15:00",
+          "arrive": "15:45",
+          "from": "Sa Kỳ",
+          "to": "Lý Sơn",
+          "boat": "An Vĩnh Express",
+          "duration": "45 phút",
+          "price": "180.000đ",
+          "seats": 137
+        },
+        {
+          "depart": "15:00",
+          "arrive": "15:45",
+          "from": "Lý Sơn",
+          "to": "Sa Kỳ",
+          "boat": "Siêu Tốc Hòa Bình",
+          "duration": "45 phút",
+          "price": "180.000đ",
+          "seats": 149
         }
       ]
     }
