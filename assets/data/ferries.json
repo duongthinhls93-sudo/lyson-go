@@ -1,11 +1,11 @@
 {
   "source": "cangsaky.com.vn",
-  "scraped_at": "2026-12-17T01:46:58.580Z",
+  "scraped_at": "2026-12-17T09:40:59.176Z",
   "sea_status": {
     "level": "ok",
     "message": "Tàu chạy theo lịch cảng Sa Kỳ",
     "detail": "Lịch lấy tự động từ cangsaky.com.vn. Khi biển động, cần kiểm tra lại với cảng Sa Kỳ.",
-    "updated_at": "2026-12-17T01:46:58.580Z",
+    "updated_at": "2026-12-17T09:40:59.176Z",
     "suspended_until": null,
     "resume_estimate": null
   },
@@ -54,7 +54,7 @@
           "boat": "Super Biển Đông",
           "duration": "45 phút",
           "price": "180.000đ",
-          "seats": 100
+          "seats": 30
         },
         {
           "depart": "15:00",
@@ -64,7 +64,7 @@
           "boat": "An Vĩnh Express",
           "duration": "45 phút",
           "price": "180.000đ",
-          "seats": 80
+          "seats": 14
         }
       ]
     },
@@ -80,7 +80,7 @@
           "boat": "An Vĩnh Express",
           "duration": "45 phút",
           "price": "180.000đ",
-          "seats": 146
+          "seats": 120
         },
         {
           "depart": "08:00",
@@ -90,7 +90,7 @@
           "boat": "An Vĩnh Express 01",
           "duration": "35 phút",
           "price": "180.000đ",
-          "seats": 179
+          "seats": 105
         },
         {
           "depart": "15:00",
@@ -100,7 +100,7 @@
           "boat": "An Vĩnh Express 01",
           "duration": "35 phút",
           "price": "180.000đ",
-          "seats": 163
+          "seats": 153
         },
         {
           "depart": "15:00",
@@ -110,7 +110,7 @@
           "boat": "Super Biển Đông",
           "duration": "45 phút",
           "price": "180.000đ",
-          "seats": 135
+          "seats": 120
         }
       ]
     },
@@ -136,7 +136,7 @@
           "boat": "An Vĩnh Express",
           "duration": "45 phút",
           "price": "180.000đ",
-          "seats": 145
+          "seats": 142
         },
         {
           "depart": "15:00",
@@ -146,7 +146,7 @@
           "boat": "An Vĩnh Express",
           "duration": "45 phút",
           "price": "180.000đ",
-          "seats": 137
+          "seats": 144
         },
         {
           "depart": "15:00",
@@ -156,7 +156,7 @@
           "boat": "Siêu Tốc Hòa Bình",
           "duration": "45 phút",
           "price": "180.000đ",
-          "seats": 149
+          "seats": 146
         }
       ]
     }
