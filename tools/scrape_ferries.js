@@ -41,7 +41,19 @@ async function scrape() {
     await browser.close();
     throw new Error('Không tải được cangsaky.com.vn sau 3 lần thử');
   }
-  await page.waitForTimeout(2000);
+  await page.waitForTimeout(3000);
+
+  // Cảng hay đăng thông báo dạng ảnh trong cửa sổ bật lên (vd. "Không xuất tàu").
+  // Ghi lại link ảnh để app cho xem, rồi đóng cửa sổ để không che lịch.
+  const noticeImages = await page.evaluate(() => {
+    const imgs = [...document.querySelectorAll('#modal_popup.in img, .modal.in img')]
+      .map(i => i.src)
+      .filter(src => /^https:\/\/cangsaky\.com\.vn\//.test(src));
+    document.querySelectorAll('.modal, .modal-backdrop').forEach(el => el.remove());
+    document.body.classList.remove('modal-open');
+    return [...new Set(imgs)];
+  });
+  if (noticeImages.length) console.log(`Thông báo của cảng: ${noticeImages.join(', ')}`);
 
   // Build 3-day date list starting from today (Vietnam time UTC+7)
   const dates = [];
@@ -83,11 +95,14 @@ async function scrape() {
   };
 
   for (const dateStr of dates) {
-    const span = await page.$(`span.cal-video-49[data-href="${dateStr}"]`);
-    if (span) {
-      await span.click();
-      await page.waitForTimeout(2500);
-    }
+    // Bấm bằng JavaScript để nút gọi hotline hay cửa sổ quảng cáo không che mất.
+    const clicked = await page.evaluate(d => {
+      const el = document.querySelector(`span.cal-video-49[data-href="${d}"]`);
+      if (!el) return false;
+      el.click();
+      return true;
+    }, dateStr);
+    if (clicked) await page.waitForTimeout(3000);
 
     const ferries = await page.evaluate(() => {
       const cards = document.querySelectorAll('#tlm-list-video-49 .trip-card');
@@ -125,6 +140,7 @@ async function scrape() {
     console.log(`  ${dateStr}: ${ferries.length} trips`);
   }
 
+  const hasTripList = await page.$('#tlm-list-video-49') !== null;
   await browser.close();
 
   // Bỏ chuyến thiếu thông tin chính
@@ -133,7 +149,7 @@ async function scrape() {
   }
 
   const total = result.days.reduce((s, d) => s + d.ferries.length, 0);
-  if (result.days.length === 0 || total === 0) {
+  if (result.days.length === 0 || (total === 0 && !hasTripList)) {
     // Trang cảng có thể đã đổi giao diện: giữ dữ liệu cũ, báo lỗi để chủ repo biết
     throw new Error('Không lấy được chuyến tàu nào — giữ nguyên dữ liệu cũ');
   }
@@ -147,27 +163,43 @@ async function scrape() {
   const todayIso = dates[0] ? dates[0].split('/').reverse().join('-') : '';
   const today = result.days.find(d => d.date === todayIso);
   const hasTripsToday = !!today && today.ferries.length > 0;
+  const noticeNote = noticeImages.length ? ' Cảng có đăng thông báo, bấm để xem.' : '';
+
+  const base = {
+    updated_at: result.scraped_at,
+    suspended_until: null,
+    resume_estimate: null,
+    notice_image: noticeImages[0] || null,
+  };
+  let seaStatus;
+  if (hasTripsToday) {
+    seaStatus = {
+      level: 'ok',
+      message: 'Tàu chạy theo lịch cảng Sa Kỳ',
+      detail: 'Lịch lấy tự động từ cangsaky.com.vn. Khi biển động, cần kiểm tra lại với cảng Sa Kỳ.' + noticeNote,
+      ...base,
+    };
+  } else if (total === 0) {
+    // Trang cảng tải bình thường nhưng không có chuyến nào trong 3 ngày.
+    seaStatus = {
+      level: 'suspended',
+      message: 'Trang cảng không có chuyến tàu nào',
+      detail: `Trang cangsaky.com.vn không đăng chuyến tàu nào từ ${result.days[0].display} đến ${result.days[result.days.length - 1].display}. Tàu có thể đang tạm dừng. Cần kiểm tra lại với cảng Sa Kỳ.` + noticeNote,
+      ...base,
+    };
+  } else {
+    seaStatus = {
+      level: 'warning',
+      message: 'Hôm nay trang cảng chưa có chuyến tàu',
+      detail: 'Có thể tàu tạm dừng hoặc cảng chưa đăng lịch. Cần kiểm tra lại với cảng Sa Kỳ.' + noticeNote,
+      ...base,
+    };
+  }
 
   const output = {
     source: result.source,
     scraped_at: result.scraped_at,
-    sea_status: hasTripsToday
-      ? {
-          level: 'ok',
-          message: 'Tàu chạy theo lịch cảng Sa Kỳ',
-          detail: 'Lịch lấy tự động từ cangsaky.com.vn. Khi biển động, cần kiểm tra lại với cảng Sa Kỳ.',
-          updated_at: result.scraped_at,
-          suspended_until: null,
-          resume_estimate: null,
-        }
-      : {
-          level: 'warning',
-          message: 'Chưa thấy chuyến tàu hôm nay trên trang cảng',
-          detail: 'Có thể tàu tạm dừng hoặc cảng chưa đăng lịch. Cần kiểm tra lại với cảng Sa Kỳ.',
-          updated_at: result.scraped_at,
-          suspended_until: null,
-          resume_estimate: null,
-        },
+    sea_status: seaStatus,
     port_contacts: previous.port_contacts || {},
     days: result.days,
   };
