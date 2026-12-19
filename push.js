@@ -1,0 +1,102 @@
+// Cầu nối giữa app Flutter (web) và Firebase Cloud Messaging.
+// App gọi window.lysonPush.status() / enable() / disable().
+(function () {
+  const base = new URL(document.baseURI);
+  const swUrl = new URL('firebase-messaging-sw.js', base).pathname;
+  // Phạm vi riêng để không đụng service worker của Flutter.
+  const swScope = new URL('firebase-cloud-messaging-push-scope', base).pathname;
+
+  function supported() {
+    return (
+      'serviceWorker' in navigator &&
+      'PushManager' in window &&
+      'Notification' in window &&
+      window.isSecureContext &&
+      typeof firebase !== 'undefined'
+    );
+  }
+
+  function errText(e) {
+    if (!e) return 'unknown';
+    if (typeof e.code === 'string') return e.code;
+    return e.message || e.name || String(e);
+  }
+
+  let messaging = null;
+  function getMessaging() {
+    if (!messaging) {
+      if (!firebase.apps.length) firebase.initializeApp(self.LYSON_FIREBASE_CONFIG);
+      messaging = firebase.messaging();
+      messaging.onMessage((payload) => {
+        // App đang mở: tự hiện thông báo và báo app tải lại lịch tàu.
+        const n = payload.notification || {};
+        registration().then((reg) =>
+          reg.showNotification(n.title || 'Lý Sơn Go', {
+            body: n.body || '',
+            icon: new URL('icons/Icon-192.png', base).href,
+            tag: 'ferry-status',
+          })
+        ).catch(() => {});
+        if (typeof window.lysonOnPush === 'function') window.lysonOnPush();
+      });
+    }
+    return messaging;
+  }
+
+  async function registration() {
+    const reg = await navigator.serviceWorker.register(swUrl, { scope: swScope });
+    if (!reg.active) {
+      const sw = reg.installing || reg.waiting;
+      if (sw) {
+        await new Promise((resolve) => {
+          sw.addEventListener('statechange', () => sw.state === 'activated' && resolve());
+          setTimeout(resolve, 10000);
+        });
+      }
+    }
+    return reg;
+  }
+
+  async function token() {
+    const reg = await registration();
+    return getMessaging().getToken({ serviceWorkerRegistration: reg });
+  }
+
+  window.lysonPush = {
+    /** 'unsupported' | 'default' | 'granted' | 'denied' */
+    status: function () {
+      return supported() ? Notification.permission : 'unsupported';
+    },
+    /** Xin quyền rồi lấy mã nhận thông báo. Trả về mã, hoặc 'error:<lý do>'. */
+    enable: async function () {
+      if (!supported()) return 'error:unsupported';
+      try {
+        const perm = await Notification.requestPermission();
+        if (perm !== 'granted') return 'error:' + perm;
+        const t = await token();
+        return t || 'error:no-token';
+      } catch (e) {
+        return 'error:' + errText(e);
+      }
+    },
+    /** Lấy lại mã (mã có thể đổi theo thời gian). Chỉ chạy khi đã được cho phép. */
+    refresh: async function () {
+      if (!supported() || Notification.permission !== 'granted') return '';
+      try {
+        return (await token()) || '';
+      } catch (e) {
+        return '';
+      }
+    },
+    disable: async function () {
+      if (!supported()) return 'ok';
+      try {
+        await registration();
+        await getMessaging().deleteToken();
+        return 'ok';
+      } catch (e) {
+        return 'error:' + errText(e);
+      }
+    },
+  };
+})();
