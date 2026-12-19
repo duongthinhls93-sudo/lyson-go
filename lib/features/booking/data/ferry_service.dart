@@ -46,20 +46,32 @@ class FerryDay {
   final String display;
   final List<FerryTrip> ferries;
 
+  /// Cảng Sa Kỳ thông báo không xuất tàu ngày này (đọc từ ảnh thông báo trên cangsaky.com.vn).
+  final bool suspended;
+  final String? note;
+
   const FerryDay({
     required this.date,
     required this.display,
     required this.ferries,
+    this.suspended = false,
+    this.note,
   });
 
   factory FerryDay.fromJson(Map<String, dynamic> json) {
+    final suspended = json['suspended'] == true;
     return FerryDay(
       date: json['date'] as String? ?? '',
       display: json['display'] as String? ?? '',
-      ferries: (json['ferries'] as List<dynamic>?)
-              ?.map((e) => FerryTrip.fromJson(e as Map<String, dynamic>))
-              .toList() ??
-          [],
+      // Ngày bị cấm tàu: không hiện chuyến nào, kể cả khi trang cảng còn để lịch cũ.
+      ferries: suspended
+          ? const []
+          : (json['ferries'] as List<dynamic>?)
+                  ?.map((e) => FerryTrip.fromJson(e as Map<String, dynamic>))
+                  .toList() ??
+              [],
+      suspended: suspended,
+      note: json['note'] as String?,
     );
   }
 }

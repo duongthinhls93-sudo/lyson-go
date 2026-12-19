@@ -3,6 +3,8 @@ name: Update Ferry Schedule
 # Lấy lịch tàu hôm nay + 2 ngày tới từ cangsaky.com.vn, 2 giờ một lần
 # (giờ Việt Nam: 00:15, 02:15, 04:15, ... 22:15). Nếu không lấy được chuyến
 # nào, chương trình báo lỗi và GIỮ NGUYÊN dữ liệu cũ.
+# Ảnh thông báo của cảng (vd. "KHÔNG XUẤT TÀU") được đọc bằng OCR; lệnh cấm tàu
+# được nhớ cho tới khi cảng thông báo chạy lại hoặc đăng chuyến tàu trở lại.
 on:
   schedule:
     - cron: '15 1-23/2 * * *'  # giờ UTC lẻ = giờ chẵn Việt Nam (UTC+7)
@@ -30,6 +32,14 @@ jobs:
         run: |
           npm install --no-save --no-package-lock playwright
           npx playwright install --with-deps chromium
+
+      - name: Install OCR (đọc chữ trong ảnh thông báo của cảng)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-vie
+
+      - name: Test notice reader
+        run: node --test tools/port_notice.test.js
 
       - name: Scrape ferry schedule
         run: node tools/scrape_ferries.js

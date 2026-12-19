@@ -93,7 +93,16 @@ class _TodayFerryCardState extends State<TodayFerryCard> {
               Icon(Icons.directions_boat, size: 20, color: AppColors.muted),
               const SizedBox(width: 10),
               Expanded(
-                child: Text('Chưa có lịch tàu hôm nay', style: TextStyle(fontSize: 14, color: AppColors.muted)),
+                child: Text(
+                  today?.suspended == true
+                      ? 'Hôm nay không xuất tàu theo thông báo của cảng'
+                      : 'Chưa có lịch tàu hôm nay',
+                  style: TextStyle(
+                    fontSize: 14,
+                    color: today?.suspended == true ? AppColors.red : AppColors.muted,
+                    fontWeight: today?.suspended == true ? FontWeight.w600 : FontWeight.w400,
+                  ),
+                ),
               ),
               Icon(Icons.chevron_right, size: 18, color: AppColors.muted),
             ],

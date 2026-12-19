@@ -1,15 +1,33 @@
 {
   "source": "cangsaky.com.vn",
-  "scraped_at": "2026-12-19T22:26:44.489Z",
+  "scraped_at": "2026-12-19T22:39:56.194Z",
   "sea_status": {
-    "level": "suspended",
-    "message": "Trang cảng không có chuyến tàu nào",
-    "detail": "Trang cangsaky.com.vn không đăng chuyến tàu nào từ 20/12/2026 đến 22/12/2026. Tàu có thể đang tạm dừng. Cần kiểm tra lại với cảng Sa Kỳ. Cảng có đăng thông báo, bấm để xem.",
-    "updated_at": "2026-12-19T22:26:44.489Z",
+    "updated_at": "2026-12-19T22:39:56.194Z",
     "suspended_until": null,
-    "resume_estimate": null,
-    "notice_image": "https://cangsaky.com.vn/uploads/banners/e6c3f437-2bd1-4060-9c2f-c5f2bc3df824.png"
+    "resume_estimate": "Khi cảng có thông báo mới",
+    "notice_image": "https://cangsaky.com.vn/uploads/banners/e6c3f437-2bd1-4060-9c2f-c5f2bc3df824.png",
+    "level": "suspended",
+    "message": "Cảng thông báo không xuất tàu",
+    "detail": "Cảng Sa Kỳ thông báo không xuất tàu từ ngày 20/12/2026, cho đến khi có thông báo mới. Cần kiểm tra lại với cảng Sa Kỳ trước khi đi. Bấm \"Xem thông báo của cảng Sa Kỳ\" để xem bản gốc."
   },
+  "port_ban": {
+    "image": "https://cangsaky.com.vn/uploads/banners/e6c3f437-2bd1-4060-9c2f-c5f2bc3df824.png",
+    "text": "—=— —=—=—=—=—-\n\n—m= ===—=..-\n= —\n“\n\n= ⁄ X25 : = ——=\n\n\\ “THÔNG BÁO\nTuyến Sa Kỳ - Lý Sơn\nNgày 20/12/2026\n\nKHÔNG XUẤT TÀU\n\nCho đến khi có thông báo mới.\n\nKính mong Quý hành khách, doanh nghiệp và các đơn vị liên quan\nquan tâm, theo dõi các thông báo tiếp theo.\n",
+    "kind": "ban",
+    "from": "2026-12-20",
+    "until": null,
+    "untilFurtherNotice": true,
+    "summary": "Cảng Sa Kỳ thông báo không xuất tàu từ ngày 20/12/2026, cho đến khi có thông báo mới",
+    "first_seen": "2026-12-19T22:39:56.194Z",
+    "last_seen": "2026-12-19T22:39:56.194Z"
+  },
+  "port_notices": [
+    {
+      "image": "https://cangsaky.com.vn/uploads/banners/e6c3f437-2bd1-4060-9c2f-c5f2bc3df824.png",
+      "text": "—=— —=—=—=—=—-\n\n—m= ===—=..-\n= —\n“\n\n= ⁄ X25 : = ——=\n\n\\ “THÔNG BÁO\nTuyến Sa Kỳ - Lý Sơn\nNgày 20/12/2026\n\nKHÔNG XUẤT TÀU\n\nCho đến khi có thông báo mới.\n\nKính mong Quý hành khách, doanh nghiệp và các đơn vị liên quan\nquan tâm, theo dõi các thông báo tiếp theo.\n",
+      "kind": "ban"
+    }
+  ],
   "port_contacts": {
     "sa_ky": {
       "name": "Cảng Sa Kỳ",
@@ -26,17 +44,23 @@
     {
       "date": "2026-12-20",
       "display": "20/12/2026",
-      "ferries": []
+      "ferries": [],
+      "suspended": true,
+      "note": "Không xuất tàu theo thông báo của cảng Sa Kỳ"
     },
     {
       "date": "2026-12-21",
       "display": "21/12/2026",
-      "ferries": []
+      "ferries": [],
+      "suspended": true,
+      "note": "Không xuất tàu theo thông báo của cảng Sa Kỳ"
     },
     {
       "date": "2026-12-22",
       "display": "22/12/2026",
-      "ferries": []
+      "ferries": [],
+      "suspended": true,
+      "note": "Không xuất tàu theo thông báo của cảng Sa Kỳ"
     }
   ]
 }

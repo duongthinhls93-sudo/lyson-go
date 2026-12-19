@@ -4,6 +4,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../booking/data/ferry_service.dart';
 import '../widgets/port_notice_button.dart';
+import '../widgets/suspended_day_notice.dart';
 import '../../../core/services/app_refresh.dart';
 
 class FerryScreen extends StatefulWidget {
@@ -436,7 +437,7 @@ class _FerryScreenState extends State<FerryScreen> {
                     style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: active ? Colors.white : AppColors.text),
                   ),
                   Text(
-                    '${days[i].ferries.length} chuyến',
+                    days[i].suspended ? 'Không xuất tàu' : '${days[i].ferries.length} chuyến',
                     style: TextStyle(fontSize: 11, color: active ? Colors.white70 : AppColors.muted),
                   ),
                 ],
@@ -489,6 +490,7 @@ class _FerryScreenState extends State<FerryScreen> {
 
     final days = _schedule!.days;
     final currentDay = days[_selectedDay.clamp(0, days.length - 1)];
+    if (currentDay.suspended) return SuspendedDayNotice(day: currentDay);
     var ferries = currentDay.ferries;
     if (_routeFilter == 'sk_ls') {
       ferries = ferries.where((f) => f.from == 'Sa Kỳ').toList();

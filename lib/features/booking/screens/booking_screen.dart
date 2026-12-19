@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../core/theme/app_theme.dart';
 import '../data/ferry_service.dart';
 import '../../../core/services/app_refresh.dart';
+import '../../ferry/widgets/suspended_day_notice.dart';
 import '../data/sample_places.dart';
 
 class BookingScreen extends StatefulWidget {
@@ -269,7 +270,7 @@ class _BookingScreenState extends State<BookingScreen> {
                         ),
                       ),
                       Text(
-                        '${days[i].ferries.length} chuyến',
+                        days[i].suspended ? 'Không xuất tàu' : '${days[i].ferries.length} chuyến',
                         style: TextStyle(fontSize: 11, color: active ? Colors.white70 : AppColors.muted),
                       ),
                     ],
@@ -290,7 +291,9 @@ class _BookingScreenState extends State<BookingScreen> {
           ],
         ),
         const SizedBox(height: 12),
-        if (ferries.isEmpty)
+        if (currentDay.suspended)
+          SuspendedDayNotice(day: currentDay)
+        else if (ferries.isEmpty)
           Container(
             padding: const EdgeInsets.all(20),
             alignment: Alignment.center,
