@@ -72,15 +72,19 @@ class FirestoreRest {
     }
   }
 
+  /// Ghi tài liệu. idToken = null: ghi không đăng nhập (chỉ được khi quy tắc bảo mật cho phép,
+  /// ví dụ mã nhận thông báo đẩy trong push_tokens).
   static Future<void> setDoc(
-      String path, Map<String, dynamic> data, String idToken) async {
+      String path, Map<String, dynamic> data, String? idToken) async {
     final http.Response resp;
     try {
       resp = await http
           .patch(
-            Uri.parse(_docUrl(path)),
+            Uri.parse(idToken == null
+                ? '${_docUrl(path)}?key=${FirebaseConfig.apiKey}'
+                : _docUrl(path)),
             headers: {
-              'Authorization': 'Bearer $idToken',
+              if (idToken != null) 'Authorization': 'Bearer $idToken',
               'Content-Type': 'application/json',
             },
             body: jsonEncode({'fields': encodeFields(data)}),
@@ -91,6 +95,18 @@ class FirestoreRest {
     }
     if (resp.statusCode != 200) {
       throw FirebaseRestException(_errorCode(resp.body));
+    }
+  }
+
+  /// Xoá tài liệu không cần đăng nhập (nếu quy tắc bảo mật cho phép).
+  static Future<bool> deleteDocPublic(String path) async {
+    try {
+      final resp = await http
+          .delete(Uri.parse('${_docUrl(path)}?key=${FirebaseConfig.apiKey}'))
+          .timeout(const Duration(seconds: 8));
+      return resp.statusCode == 200;
+    } catch (_) {
+      return false;
     }
   }
 

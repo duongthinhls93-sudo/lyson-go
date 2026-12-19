@@ -4,6 +4,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../booking/data/ferry_service.dart';
 import '../widgets/port_notice_button.dart';
+import '../../../core/services/push/push_opt_in_card.dart';
 import '../widgets/suspended_day_notice.dart';
 import '../../../core/services/app_refresh.dart';
 
@@ -179,6 +180,7 @@ class _FerryScreenState extends State<FerryScreen> {
                 children: [
                   _buildSeaStatus(),
                   PortNoticeButton(url: _schedule?.seaStatus.noticeImage),
+                  const PushOptInCard(),
                   const SizedBox(height: 14),
                   _buildNextFerry(),
                   const SizedBox(height: 14),

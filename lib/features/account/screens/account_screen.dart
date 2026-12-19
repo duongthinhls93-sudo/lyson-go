@@ -5,6 +5,7 @@ import '../../../core/services/firebase_rest.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../auth/data/auth_service.dart';
 import '../../handbook/screens/handbook_screen.dart';
+import '../../../core/services/push/push_opt_in_card.dart';
 
 class AccountScreen extends StatefulWidget {
   const AccountScreen({super.key});
@@ -48,6 +49,8 @@ class _AccountScreenState extends State<AccountScreen> {
             _buildAdminCard(context),
             const SizedBox(height: 16),
           ],
+          const PushOptInCard(),
+          const SizedBox(height: 16),
           _buildMenuCard(auth),
           const SizedBox(height: 16),
           _buildSosButton(context),
