@@ -1,11 +1,11 @@
 {
   "source": "cangsaky.com.vn",
-  "scraped_at": "2026-12-19T06:09:06.338Z",
+  "scraped_at": "2026-12-19T13:11:34.156Z",
   "sea_status": {
     "level": "ok",
     "message": "Tàu chạy theo lịch cảng Sa Kỳ",
     "detail": "Lịch lấy tự động từ cangsaky.com.vn. Khi biển động, cần kiểm tra lại với cảng Sa Kỳ.",
-    "updated_at": "2026-12-19T06:09:06.338Z",
+    "updated_at": "2026-12-19T13:11:34.156Z",
     "suspended_until": null,
     "resume_estimate": null
   },
@@ -54,7 +54,7 @@
           "boat": "An Vĩnh Express",
           "duration": "45 phút",
           "price": "180.000đ",
-          "seats": 52
+          "seats": 41
         },
         {
           "depart": "15:00",
