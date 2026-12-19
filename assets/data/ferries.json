@@ -1,11 +1,11 @@
 {
   "source": "cangsaky.com.vn",
-  "scraped_at": "2026-12-19T22:19:45.680Z",
+  "scraped_at": "2026-12-19T22:26:44.489Z",
   "sea_status": {
     "level": "suspended",
     "message": "Trang cảng không có chuyến tàu nào",
     "detail": "Trang cangsaky.com.vn không đăng chuyến tàu nào từ 20/12/2026 đến 22/12/2026. Tàu có thể đang tạm dừng. Cần kiểm tra lại với cảng Sa Kỳ. Cảng có đăng thông báo, bấm để xem.",
-    "updated_at": "2026-12-19T22:19:45.680Z",
+    "updated_at": "2026-12-19T22:26:44.489Z",
     "suspended_until": null,
     "resume_estimate": null,
     "notice_image": "https://cangsaky.com.vn/uploads/banners/e6c3f437-2bd1-4060-9c2f-c5f2bc3df824.png"
