@@ -54,7 +54,7 @@ class _TodayFerryCardState extends State<TodayFerryCard> {
     for (final f in day.ferries) {
       final parts = f.depart.split(':');
       if (parts.length < 2) continue;
-      final dt = DateTime(now.year, now.month, now.day, int.parse(parts[0]), int.parse(parts[1]));
+      final dt = DateTime.utc(now.year, now.month, now.day, int.parse(parts[0]), int.parse(parts[1]));
       if (dt.isAfter(now)) return f;
     }
     return null;
@@ -64,7 +64,7 @@ class _TodayFerryCardState extends State<TodayFerryCard> {
     final now = DateTime.now().toUtc().add(const Duration(hours: 7));
     final parts = f.depart.split(':');
     if (parts.length < 2) return '';
-    final dt = DateTime(now.year, now.month, now.day, int.parse(parts[0]), int.parse(parts[1]));
+    final dt = DateTime.utc(now.year, now.month, now.day, int.parse(parts[0]), int.parse(parts[1]));
     final diff = dt.difference(now);
     if (diff.isNegative) return 'Đã khởi hành';
     final h = diff.inHours;

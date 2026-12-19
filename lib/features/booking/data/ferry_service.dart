@@ -74,6 +74,9 @@ class SeaStatus {
   final String? suspendedUntil;
   final String? resumeEstimate;
 
+  /// Link ảnh thông báo cảng đăng trên cangsaky.com.vn (nếu có).
+  final String? noticeImage;
+
   const SeaStatus({
     required this.level,
     required this.message,
@@ -81,6 +84,7 @@ class SeaStatus {
     required this.updatedAt,
     this.suspendedUntil,
     this.resumeEstimate,
+    this.noticeImage,
   });
 
   factory SeaStatus.fromJson(Map<String, dynamic>? json) {
@@ -105,6 +109,7 @@ class SeaStatus {
       updatedAt: json['updated_at'] as String? ?? '',
       suspendedUntil: json['suspended_until'] as String?,
       resumeEstimate: json['resume_estimate'] as String?,
+      noticeImage: json['notice_image'] as String?,
     );
   }
 
@@ -120,6 +125,7 @@ class SeaStatus {
         'updated_at': updatedAt,
         'suspended_until': suspendedUntil,
         'resume_estimate': resumeEstimate,
+        if (noticeImage != null) 'notice_image': noticeImage,
       };
 }
 

@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../booking/data/ferry_service.dart';
+import '../../ferry/widgets/port_notice_button.dart';
 import '../../../core/services/app_refresh.dart';
 
 class SeaStatusCard extends StatefulWidget {
@@ -61,8 +62,8 @@ class _SeaStatusCardState extends State<SeaStatusCard> {
     final updatedAt = DateTime.tryParse(raw);
     if (updatedAt == null) return '';
     final diff = DateTime.now().toUtc().difference(updatedAt);
-    if (diff.isNegative) return 'vừa cập nhật';
-    if (diff.inMinutes < 2) return 'vừa cập nhật';
+    if (diff.isNegative) return 'vừa xong';
+    if (diff.inMinutes < 2) return 'vừa xong';
     if (diff.inMinutes < 60) return '${diff.inMinutes} phút trước';
     if (diff.inHours < 24) return '${diff.inHours} giờ trước';
     return '${diff.inDays} ngày trước';
@@ -85,13 +86,16 @@ class _SeaStatusCardState extends State<SeaStatusCard> {
     final status = _schedule?.seaStatus ??
         const SeaStatus(level: SeaLevel.ok, message: 'Chưa có dữ liệu', detail: '', updatedAt: '');
 
-    if (status.isSuspended) {
-      return _buildSuspended(status);
-    }
-    if (status.level == SeaLevel.warning) {
-      return _buildWarning(status);
-    }
-    return _buildOk(status);
+    final card = status.isSuspended
+        ? _buildSuspended(status)
+        : status.level == SeaLevel.warning
+            ? _buildWarning(status)
+            : _buildOk(status);
+    if (status.noticeImage == null) return card;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [card, PortNoticeButton(url: status.noticeImage)],
+    );
   }
 
   Widget _buildOk(SeaStatus status) {

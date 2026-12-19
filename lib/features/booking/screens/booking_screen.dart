@@ -167,7 +167,7 @@ class _BookingScreenState extends State<BookingScreen> {
     final day = _schedule!.days[index];
     final dt = DateTime.tryParse(day.date);
     if (dt == null) return day.display;
-    final now = DateTime.now();
+    final now = DateTime.now().toUtc().add(const Duration(hours: 7));
     final today = DateTime(now.year, now.month, now.day);
     if (dt.isAtSameMomentAs(today)) return 'Hôm nay';
     final tomorrow = today.add(const Duration(days: 1));
@@ -307,8 +307,9 @@ class _BookingScreenState extends State<BookingScreen> {
     if (dt == null) return false;
     final parts = f.depart.split(':');
     if (parts.length < 2) return false;
-    final departTime = DateTime(dt.year, dt.month, dt.day, int.parse(parts[0]), int.parse(parts[1]));
-    return DateTime.now().isAfter(departTime);
+    final departTime = DateTime.utc(dt.year, dt.month, dt.day, int.parse(parts[0]), int.parse(parts[1]));
+    // Giờ tàu là giờ Việt Nam: so với giờ Việt Nam hiện tại, dù máy đặt múi giờ nào.
+    return DateTime.now().toUtc().add(const Duration(hours: 7)).isAfter(departTime);
   }
 
   Widget _buildFerryCard(FerryTrip f, {bool departed = false}) {

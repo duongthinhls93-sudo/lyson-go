@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../booking/data/ferry_service.dart';
+import '../widgets/port_notice_button.dart';
 import '../../../core/services/app_refresh.dart';
 
 class FerryScreen extends StatefulWidget {
@@ -73,7 +74,7 @@ class _FerryScreenState extends State<FerryScreen> {
       for (final f in day.ferries) {
         final parts = f.depart.split(':');
         if (parts.length < 2) continue;
-        final departTime = DateTime(now.year, now.month, now.day, int.parse(parts[0]), int.parse(parts[1]));
+        final departTime = DateTime.utc(now.year, now.month, now.day, int.parse(parts[0]), int.parse(parts[1]));
         final diff = departTime.difference(now);
         if (diff.isNegative) continue;
         final h = diff.inHours;
@@ -109,7 +110,7 @@ class _FerryScreenState extends State<FerryScreen> {
       for (final f in day.ferries) {
         final parts = f.depart.split(':');
         if (parts.length < 2) continue;
-        final departTime = DateTime(now.year, now.month, now.day, int.parse(parts[0]), int.parse(parts[1]));
+        final departTime = DateTime.utc(now.year, now.month, now.day, int.parse(parts[0]), int.parse(parts[1]));
         if (departTime.isAfter(now)) return f;
       }
     }
@@ -121,8 +122,9 @@ class _FerryScreenState extends State<FerryScreen> {
     if (dt == null) return false;
     final parts = f.depart.split(':');
     if (parts.length < 2) return false;
-    final departTime = DateTime(dt.year, dt.month, dt.day, int.parse(parts[0]), int.parse(parts[1]));
-    return DateTime.now().isAfter(departTime);
+    final departTime = DateTime.utc(dt.year, dt.month, dt.day, int.parse(parts[0]), int.parse(parts[1]));
+    // Giờ tàu là giờ Việt Nam: so với giờ Việt Nam hiện tại, dù máy đặt múi giờ nào.
+    return DateTime.now().toUtc().add(const Duration(hours: 7)).isAfter(departTime);
   }
 
   String _dayLabel(int index) {
@@ -130,7 +132,7 @@ class _FerryScreenState extends State<FerryScreen> {
     final day = _schedule!.days[index];
     final dt = DateTime.tryParse(day.date);
     if (dt == null) return day.display;
-    final now = DateTime.now();
+    final now = DateTime.now().toUtc().add(const Duration(hours: 7));
     final today = DateTime(now.year, now.month, now.day);
     if (dt.isAtSameMomentAs(today)) return 'Hôm nay';
     final tomorrow = today.add(const Duration(days: 1));
@@ -175,6 +177,7 @@ class _FerryScreenState extends State<FerryScreen> {
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
                 children: [
                   _buildSeaStatus(),
+                  PortNoticeButton(url: _schedule?.seaStatus.noticeImage),
                   const SizedBox(height: 14),
                   _buildNextFerry(),
                   const SizedBox(height: 14),
