@@ -1,30 +1,30 @@
 {
   "source": "cangsaky.com.vn",
-  "scraped_at": "2026-12-20T16:06:23.000Z",
+  "scraped_at": "2026-12-20T20:34:40.977Z",
   "sea_status": {
-    "updated_at": "2026-12-20T16:06:23.000Z",
+    "updated_at": "2026-12-20T20:34:40.977Z",
     "suspended_until": null,
     "resume_estimate": "Khi cảng có thông báo mới",
-    "notice_image": "https://cangsaky.com.vn/uploads/banners/e6c3f437-2bd1-4060-9c2f-c5f2bc3df824.png",
+    "notice_image": "https://cangsaky.com.vn/uploads/banners/0fac3c17-81e8-4912-96d0-32841a9809ea.png",
     "level": "suspended",
     "message": "Cảng thông báo không xuất tàu",
-    "detail": "Cảng Sa Kỳ thông báo không xuất tàu từ ngày 20/12/2026, cho đến khi có thông báo mới. Cần kiểm tra lại với cảng Sa Kỳ trước khi đi. Bấm \"Xem thông báo của cảng Sa Kỳ\" để xem bản gốc."
+    "detail": "Cảng Sa Kỳ thông báo không xuất tàu từ ngày 21/12/2026, cho đến khi có thông báo mới. Cần kiểm tra lại với cảng Sa Kỳ trước khi đi. Bấm \"Xem thông báo của cảng Sa Kỳ\" để xem bản gốc."
   },
   "port_ban": {
-    "image": "https://cangsaky.com.vn/uploads/banners/e6c3f437-2bd1-4060-9c2f-c5f2bc3df824.png",
-    "text": "—m= ===—=..-\n= —\n“\n\n\\ “THÔNG BÁO\nTuyến Sa Kỳ - Lý Sơn\nNgày 20/12/2026\n\nKHÔNG XUẤT TÀU\n\nCho đến khi có thông báo mới.\n\nKính mong Quý hành khách, doanh nghiệp và các đơn vị liên quan\nquan tâm, theo dõi các thông báo tiếp theo.\n",
+    "image": "https://cangsaky.com.vn/uploads/banners/0fac3c17-81e8-4912-96d0-32841a9809ea.png",
+    "text": "In\n.— TVẺ Vến. \"8\nTL)\n\n:\n\n“co\n\nờ bà.\n~\n\nTuyến Sa Kỳ - Lý Sơn\nNgày 21/12/2026\n\nKHÔNG XUẤT TÀU\n\nCho đến khi có ng báo mới.\n\nKính mong Quý hành khách, doanh nghiệp và các đơn vị liên quan\nquan tâm, theo dõi các thông báo tiếp theo.\n",
     "kind": "ban",
-    "from": "2026-12-20",
+    "from": "2026-12-21",
     "until": null,
     "untilFurtherNotice": true,
-    "summary": "Cảng Sa Kỳ thông báo không xuất tàu từ ngày 20/12/2026, cho đến khi có thông báo mới",
-    "first_seen": "2026-12-19T22:39:56.194Z",
-    "last_seen": "2026-12-20T16:06:23.000Z"
+    "summary": "Cảng Sa Kỳ thông báo không xuất tàu từ ngày 21/12/2026, cho đến khi có thông báo mới",
+    "first_seen": "2026-12-20T20:34:40.977Z",
+    "last_seen": "2026-12-20T20:34:40.977Z"
   },
   "port_notices": [
     {
-      "image": "https://cangsaky.com.vn/uploads/banners/e6c3f437-2bd1-4060-9c2f-c5f2bc3df824.png",
-      "text": "—m= ===—=..-\n= —\n“\n\n\\ “THÔNG BÁO\nTuyến Sa Kỳ - Lý Sơn\nNgày 20/12/2026\n\nKHÔNG XUẤT TÀU\n\nCho đến khi có thông báo mới.\n\nKính mong Quý hành khách, doanh nghiệp và các đơn vị liên quan\nquan tâm, theo dõi các thông báo tiếp theo.\n",
+      "image": "https://cangsaky.com.vn/uploads/banners/0fac3c17-81e8-4912-96d0-32841a9809ea.png",
+      "text": "In\n.— TVẺ Vến. \"8\nTL)\n\n:\n\n“co\n\nờ bà.\n~\n\nTuyến Sa Kỳ - Lý Sơn\nNgày 21/12/2026\n\nKHÔNG XUẤT TÀU\n\nCho đến khi có ng báo mới.\n\nKính mong Quý hành khách, doanh nghiệp và các đơn vị liên quan\nquan tâm, theo dõi các thông báo tiếp theo.\n",
       "kind": "ban"
     }
   ],
@@ -42,13 +42,6 @@
   },
   "days": [
     {
-      "date": "2026-12-20",
-      "display": "20/12/2026",
-      "ferries": [],
-      "suspended": true,
-      "note": "Không xuất tàu theo thông báo của cảng Sa Kỳ"
-    },
-    {
       "date": "2026-12-21",
       "display": "21/12/2026",
       "ferries": [],
@@ -59,6 +52,54 @@
       "date": "2026-12-22",
       "display": "22/12/2026",
       "ferries": [],
+      "suspended": true,
+      "note": "Không xuất tàu theo thông báo của cảng Sa Kỳ"
+    },
+    {
+      "date": "2026-12-23",
+      "display": "23/12/2026",
+      "ferries": [
+        {
+          "depart": "08:00",
+          "arrive": "08:45",
+          "from": "Sa Kỳ",
+          "to": "Lý Sơn",
+          "boat": "An Vĩnh Express",
+          "duration": "45 phút",
+          "price": "180.000đ",
+          "seats": 139
+        },
+        {
+          "depart": "08:00",
+          "arrive": "08:35",
+          "from": "Lý Sơn",
+          "to": "Sa Kỳ",
+          "boat": "An Vĩnh Express 01",
+          "duration": "35 phút",
+          "price": "180.000đ",
+          "seats": 197
+        },
+        {
+          "depart": "15:00",
+          "arrive": "15:35",
+          "from": "Sa Kỳ",
+          "to": "Lý Sơn",
+          "boat": "An Vĩnh Express 01",
+          "duration": "35 phút",
+          "price": "180.000đ",
+          "seats": 192
+        },
+        {
+          "depart": "15:00",
+          "arrive": "15:45",
+          "from": "Lý Sơn",
+          "to": "Sa Kỳ",
+          "boat": "Super 2 Biển Đông",
+          "duration": "45 phút",
+          "price": "180.000đ",
+          "seats": 150
+        }
+      ],
       "suspended": true,
       "note": "Không xuất tàu theo thông báo của cảng Sa Kỳ"
     }
