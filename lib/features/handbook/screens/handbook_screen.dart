@@ -58,7 +58,7 @@ class HandbookScreen extends StatelessWidget {
         ),
         title: const Text(
           'Cẩm nang Lý Sơn',
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: Colors.white),
         ),
       ),
     );

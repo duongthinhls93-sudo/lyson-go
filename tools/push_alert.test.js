@@ -86,5 +86,5 @@ test('nội dung gửi tới FCM', () => {
   const m = buildMessage({ title: 'T', body: 'B', kind: 'ban' }, { token: 'abc' }).message;
   assert.equal(m.token, 'abc');
   assert.equal(m.notification.title, 'T');
-  assert.equal(m.webpush.fcm_options.link, 'https://duongthinhls93-sudo.github.io/lyson-go/ferry');
+  assert.equal(m.webpush.fcm_options.link, 'https://duongthinhls93-sudo.github.io/lyson-go/#/ferry');
 });

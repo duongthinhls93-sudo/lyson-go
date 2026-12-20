@@ -28,7 +28,7 @@ const knowledgeBase = [
     keywords: ['biển động', 'tạm dừng', 'hoãn', 'hủy chuyến', 'sóng'],
     answer: 'Khi biển động (gió cấp 6+), tàu tạm dừng. App sẽ cảnh báo ngay khi có thông tin.\n\n'
         'Nếu bị kẹt lại đảo:\n'
-        '• Gia hạn phòng — hầu hết homestay hỗ trợ giá tốt\n'
+        '• Hỏi homestay đang ở về việc ở thêm đêm\n'
         '• Liên hệ homestay hoặc dùng nút SOS trong app\n'
         '• Thường biển lặng lại trong 1–2 ngày',
     followUps: ['Lịch tàu hôm nay', 'SOS liên hệ ai?'],

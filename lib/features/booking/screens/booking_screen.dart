@@ -497,7 +497,7 @@ class _BookingScreenState extends State<BookingScreen> {
                 child: OutlinedButton.icon(
                   onPressed: () => setState(() => _seg = 'stay'),
                   icon: const Icon(Icons.hotel, size: 16),
-                  label: const Text('Gia hạn phòng'),
+                  label: const Text('Tìm chỗ ở'),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: AppColors.red,
                     side: const BorderSide(color: AppColors.red),

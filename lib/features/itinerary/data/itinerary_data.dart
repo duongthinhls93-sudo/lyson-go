@@ -58,7 +58,7 @@ final sampleItineraries = <ItineraryTemplate>[
     themeLabel: 'Tiết kiệm',
     days: 1,
     nights: 0,
-    estimatedCost: '~800.000đ/người',
+    estimatedCost: 'Khoảng 800.000đ/người',
     bestFor: 'Khách ít thời gian, đi từ Quảng Ngãi',
     dayStops: [
       [
@@ -148,7 +148,7 @@ final sampleItineraries = <ItineraryTemplate>[
     themeLabel: 'Phổ biến nhất',
     days: 2,
     nights: 1,
-    estimatedCost: '~1.500.000đ/người',
+    estimatedCost: 'Khoảng 1.500.000đ/người',
     bestFor: 'Nhóm bạn, cặp đôi, khách lần đầu',
     dayStops: [
       [
@@ -290,7 +290,7 @@ final sampleItineraries = <ItineraryTemplate>[
     themeLabel: 'Tâm linh',
     days: 2,
     nights: 1,
-    estimatedCost: '~1.200.000đ/người',
+    estimatedCost: 'Khoảng 1.200.000đ/người',
     bestFor: 'Người lớn tuổi, gia đình, quan tâm lịch sử',
     dayStops: [
       [
@@ -428,7 +428,7 @@ final sampleItineraries = <ItineraryTemplate>[
     themeLabel: 'Trải nghiệm sâu',
     days: 3,
     nights: 2,
-    estimatedCost: '~2.500.000đ/người',
+    estimatedCost: 'Khoảng 2.500.000đ/người',
     bestFor: 'Khách muốn trải nghiệm đầy đủ, nhóm bạn',
     dayStops: [
       [
@@ -619,7 +619,7 @@ final sampleItineraries = <ItineraryTemplate>[
     themeLabel: 'Gia đình',
     days: 2,
     nights: 1,
-    estimatedCost: '~1.800.000đ/người lớn',
+    estimatedCost: 'Khoảng 1.800.000đ/người lớn',
     bestFor: 'Gia đình có trẻ nhỏ, người lớn tuổi',
     dayStops: [
       [

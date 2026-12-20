@@ -621,7 +621,7 @@ class _FerryScreenState extends State<FerryScreen> {
           address: 'Xã Bình Châu, Bình Sơn, Quảng Ngãi',
           phone: _schedule?.saKyPort?.phone ?? '0255 384 2568',
           tips: [
-            'Cách TP Quảng Ngãi ~20km, đi xe khoảng 30 phút',
+            'Cách TP Quảng Ngãi khoảng 20 km, đi xe khoảng 30 phút',
             'Có bãi giữ xe máy ngay cảng (10.000đ/ngày)',
             'Phòng vé mở lúc 6:00, nên đến sớm 30 phút',
             'Quầy bán đồ ăn sáng và nước ngay cảng',

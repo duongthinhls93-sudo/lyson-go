@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../booking/data/ferry_service.dart';
+import '../../booking/screens/booking_screen.dart';
 import '../../ferry/widgets/port_notice_button.dart';
 import '../../../core/services/app_refresh.dart';
 
@@ -246,18 +247,13 @@ class _SeaStatusCardState extends State<SeaStatusCard> {
             ],
           ),
           const SizedBox(height: 12),
-          Text(
-            'Homestay đối tác hỗ trợ:',
-            style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.redText),
-          ),
-          const SizedBox(height: 6),
           Row(
             children: [
               Expanded(
                 child: OutlinedButton.icon(
-                  onPressed: () => context.push('/ferry'),
+                  onPressed: () => BookingScreen.open(context, 'stay'),
                   icon: const Icon(Icons.hotel, size: 16),
-                  label: const Text('Gia hạn phòng'),
+                  label: const Text('Tìm chỗ ở'),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: AppColors.red,
                     side: const BorderSide(color: AppColors.red),

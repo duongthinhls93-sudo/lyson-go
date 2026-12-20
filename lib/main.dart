@@ -13,7 +13,8 @@ void main() async {
     await AdminAuth.instance.restore();
   } catch (_) {}
   AppRefresh.instance.start();
-  PushService.instance.init();
+  // Sau khung hình đầu: script thông báo đẩy (tải 'defer') chắc chắn đã sẵn sàng.
+  WidgetsBinding.instance.addPostFrameCallback((_) => PushService.instance.init());
   runApp(const LySonGoApp());
 }
 

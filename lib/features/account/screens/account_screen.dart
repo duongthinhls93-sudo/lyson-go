@@ -339,8 +339,6 @@ class _AccountScreenState extends State<AccountScreen> {
             Navigator.push(context, MaterialPageRoute(builder: (_) => const HandbookScreen()));
           }),
           _divider(),
-          _menuItem(Icons.language_rounded, 'Ngôn ngữ: Tiếng Việt / English'),
-          _divider(),
           _menuItemTap(Icons.info_outline_rounded, 'Về Lý Sơn Go', () => _showAbout(context)),
         ],
       ),

@@ -88,7 +88,7 @@ function buildMessage(alert, target) {
       data: { type: 'ferry_status', kind: alert.kind },
       webpush: {
         notification: { icon: `${APP_URL}icons/Icon-192.png`, tag: 'ferry-status', renotify: true },
-        fcm_options: { link: `${APP_URL}ferry` },
+        fcm_options: { link: `${APP_URL}#/ferry` },
       },
       android: { priority: 'high', notification: { tag: 'ferry-status' } },
       apns: { payload: { aps: { sound: 'default' } } },

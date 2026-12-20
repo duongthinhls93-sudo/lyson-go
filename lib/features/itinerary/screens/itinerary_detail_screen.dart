@@ -324,7 +324,7 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
                   ],
                   const SizedBox(height: 4),
                   Text(
-                    '~${stop.durationMinutes} phút',
+                    'khoảng ${stop.durationMinutes} phút',
                     style: TextStyle(fontSize: 11, color: AppColors.muted),
                   ),
                 ],
