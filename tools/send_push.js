@@ -96,11 +96,11 @@ function buildMessage(alert, target) {
   };
 }
 
-async function send(token, alert, target) {
+async function send(token, alert, target, validateOnly = false) {
   const resp = await fetch(`https://fcm.googleapis.com/v1/projects/${PROJECT}/messages:send`, {
     method: 'POST',
     headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify(buildMessage(alert, target)),
+    body: JSON.stringify({ ...buildMessage(alert, target), validate_only: validateOnly }),
   });
   if (resp.ok) return 'ok';
   const body = await resp.json().catch(() => ({}));
@@ -116,6 +116,33 @@ async function send(token, alert, target) {
 async function main() {
   const args = process.argv.slice(2);
   const dryRun = args.includes('--dry-run');
+  const check = args.includes('--check');
+  const test = args.includes('--test');
+
+  if (check || test) {
+    // --check: thử quyền gửi mà KHÔNG gửi thật. --test: gửi thật một thông báo thử.
+    const raw = process.env.FIREBASE_SERVICE_ACCOUNT;
+    if (!raw) throw new Error('Chưa có FIREBASE_SERVICE_ACCOUNT trong GitHub Secrets');
+    const sa = JSON.parse(raw);
+    console.log(`Khoá thuộc dự án: ${sa.project_id}`);
+    const token = await accessToken(sa);
+    console.log('Lấy quyền gửi: OK');
+    const devices = await listTokens(token);
+    console.log(`Số máy đã bật thông báo: ${devices.length}`);
+    const sample = {
+      kind: 'test',
+      title: 'Thử thông báo Lý Sơn Go',
+      body: 'Nếu bạn thấy tin này, thông báo tàu đã hoạt động.',
+    };
+    console.log(`Kiểm tra gửi theo chủ đề (không gửi thật): ${await send(token, sample, { topic: TOPIC }, true)}`);
+    if (test) {
+      let ok = 0;
+      for (const d of devices) if ((await send(token, sample, { token: d.token })) === 'ok') ok++;
+      console.log(`Đã gửi thông báo thử tới ${ok}/${devices.length} máy.`);
+    }
+    return;
+  }
+
   const [prevPath, nextPath] = args.filter(a => !a.startsWith('--'));
   const alert = decideAlert(readJson(prevPath), readJson(nextPath), vnToday());
   if (!alert) {
@@ -161,7 +188,8 @@ if (require.main === module) {
   main().catch(err => {
     // Lỗi gửi thông báo không được làm hỏng việc cập nhật lịch tàu.
     console.error('Gửi thông báo lỗi:', err.message);
-    process.exitCode = 0;
+    // Chế độ kiểm tra thì báo lỗi rõ; khi chạy thường không làm hỏng việc cập nhật lịch.
+    process.exitCode = process.argv.includes('--check') || process.argv.includes('--test') ? 1 : 0;
   });
 }
 

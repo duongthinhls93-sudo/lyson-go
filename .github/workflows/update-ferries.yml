@@ -9,6 +9,12 @@ on:
   schedule:
     - cron: '15 1-23/2 * * *'  # giờ UTC lẻ = giờ chẵn Việt Nam (UTC+7)
   workflow_dispatch:
+    inputs:
+      push_check:
+        description: 'Kiểm tra thông báo đẩy: none = chạy bình thường, check = thử quyền (không gửi), test = gửi thông báo thử tới các máy đã bật'
+        type: choice
+        options: [none, check, test]
+        default: none
 
 permissions:
   contents: write
@@ -64,3 +70,9 @@ jobs:
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
         run: node tools/send_push.js "$RUNNER_TEMP/ferries_prev.json" assets/data/ferries.json
+
+      - name: Check push setup (chỉ khi chạy tay với push_check)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.push_check != 'none' }}
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: node tools/send_push.js --${{ inputs.push_check }}
