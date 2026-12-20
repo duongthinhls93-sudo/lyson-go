@@ -84,15 +84,11 @@ class _LoginScreenState extends State<LoginScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox(height: 16),
-              Container(
-                width: 64,
-                height: 64,
-                decoration: BoxDecoration(
-                  color: AppColors.placeholder,
-                  borderRadius: BorderRadius.circular(32),
-                ),
-                alignment: Alignment.center,
-                child: Icon(Icons.person_outline, color: AppColors.teal, size: 32),
+              Image.asset(
+                'assets/brand/logo.webp',
+                width: 96,
+                height: 96,
+                semanticLabel: 'Logo Lý Sơn Go',
               ),
               const SizedBox(height: 20),
               const Text(

@@ -382,19 +382,11 @@ class _AccountScreenState extends State<AccountScreen> {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: Row(
           children: [
-            Container(
-              width: 36,
-              height: 36,
-              decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [AppColors.teal, Color(0xFF0E8A96)],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              alignment: Alignment.center,
-              child: const Text('LS', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: Colors.white)),
+            Image.asset(
+              'assets/brand/logo.webp',
+              width: 44,
+              height: 44,
+              semanticLabel: 'Logo Lý Sơn Go',
             ),
             const SizedBox(width: 10),
             const Text('Lý Sơn Go', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),

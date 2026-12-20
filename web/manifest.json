@@ -1,11 +1,11 @@
 {
-    "name": "lyson_go",
-    "short_name": "lyson_go",
+    "name": "Lý Sơn Go",
+    "short_name": "Lý Sơn Go",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#FFFFFF",
+    "theme_color": "#0B6E78",
+    "description": "Lịch tàu Sa Kỳ – Lý Sơn, bản đồ đảo, chỗ ở, ăn uống và lịch trình du lịch Lý Sơn.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

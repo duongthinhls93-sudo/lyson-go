@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="vi">
 <head>
   <!--
     If you are serving your web app in a path other than the root, change the
@@ -18,21 +18,66 @@
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lý Sơn Go: lịch tàu Sa Kỳ – Lý Sơn, bản đồ đảo, chỗ ở, ăn uống và lịch trình du lịch Lý Sơn.">
+  <meta name="theme-color" content="#FFFFFF">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="lyson_go">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Lý Sơn Go">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
-  <title>lyson_go</title>
+  <title>Lý Sơn Go</title>
   <link rel="manifest" href="manifest.json">
+
+  <!-- Màn hình chờ: hiện ngay khi trang mở, tự ẩn khi app vẽ xong khung hình đầu -->
+  <style>
+    html, body { margin: 0; background: #FFFFFF; }
+    #splash {
+      position: fixed; inset: 0; z-index: 9999;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: #FFFFFF;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      transition: opacity .35s ease;
+    }
+    #splash.hide { opacity: 0; pointer-events: none; }
+    #splash img { width: min(64vw, 280px); height: auto; }
+    #splash .bar {
+      position: relative; overflow: hidden;
+      width: min(40vw, 160px); height: 4px; margin-top: 28px;
+      border-radius: 2px; background: #D7E9EA;
+    }
+    #splash .bar::after {
+      content: ""; position: absolute; top: 0; bottom: 0; left: -40%; width: 40%;
+      border-radius: 2px; background: #0B6E78;
+      animation: splash-slide 1.2s ease-in-out infinite;
+    }
+    #splash p { margin: 14px 0 0; font-size: 15px; color: #4F5856; }
+    @keyframes splash-slide { to { left: 100%; } }
+    @media (prefers-reduced-motion: reduce) {
+      #splash .bar::after { animation: none; left: 0; width: 100%; opacity: .5; }
+      #splash { transition: none; }
+    }
+  </style>
 </head>
 <body>
+  <div id="splash" role="status" aria-live="polite">
+    <img src="icons/splash.webp" width="280" height="280" alt="Lý Sơn Go">
+    <div class="bar" aria-hidden="true"></div>
+    <p>Đang tải…</p>
+  </div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var s = document.getElementById('splash');
+      if (!s) return;
+      s.classList.add('hide');
+      setTimeout(function () { s.remove(); }, 400);
+    });
+  </script>
   <script src="firebase/config.js" defer></script>
   <script src="firebase/firebase-app-compat.js" defer></script>
   <script src="firebase/firebase-messaging-compat.js" defer></script>
