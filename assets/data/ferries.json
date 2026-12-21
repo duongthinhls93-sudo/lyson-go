@@ -1,8 +1,8 @@
 {
   "source": "cangsaky.com.vn",
-  "scraped_at": "2026-12-20T20:34:40.977Z",
+  "scraped_at": "2026-12-21T00:31:09.664Z",
   "sea_status": {
-    "updated_at": "2026-12-20T20:34:40.977Z",
+    "updated_at": "2026-12-21T00:31:09.664Z",
     "suspended_until": null,
     "resume_estimate": "Khi cảng có thông báo mới",
     "notice_image": "https://cangsaky.com.vn/uploads/banners/0fac3c17-81e8-4912-96d0-32841a9809ea.png",
@@ -19,7 +19,7 @@
     "untilFurtherNotice": true,
     "summary": "Cảng Sa Kỳ thông báo không xuất tàu từ ngày 21/12/2026, cho đến khi có thông báo mới",
     "first_seen": "2026-12-20T20:34:40.977Z",
-    "last_seen": "2026-12-20T20:34:40.977Z"
+    "last_seen": "2026-12-21T00:31:09.664Z"
   },
   "port_notices": [
     {
