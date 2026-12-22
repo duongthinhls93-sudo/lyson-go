@@ -40,9 +40,8 @@ class _ChatScreenState extends State<ChatScreen> {
     });
     _scrollToBottom();
 
-    Future.delayed(const Duration(milliseconds: 700), () {
+    _chatService.getResponse(text.trim()).then((response) {
       if (!mounted) return;
-      final response = _chatService.getResponse(text.trim());
       setState(() {
         _isTyping = false;
         _messages.add(response);
@@ -69,10 +68,13 @@ class _ChatScreenState extends State<ChatScreen> {
   void _openRoute(String route) {
     final uri = Uri.parse(route);
     final seg = uri.queryParameters['seg'];
+    const tabs = ['/home', '/map', '/booking', '/itinerary', '/account'];
     if (uri.path == '/booking' && seg != null) {
       BookingScreen.open(context, seg);
-    } else {
+    } else if (tabs.contains(uri.path)) {
       context.go(route);
+    } else {
+      context.push(route);
     }
   }
 
@@ -178,7 +180,7 @@ class _ChatScreenState extends State<ChatScreen> {
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
-                  'Trả lời dựa trên dữ liệu thật trong app, không bịa thông tin.',
+                  'Trả lời tự động từ dữ liệu trong app. Lịch tàu lấy từ cảng Sa Kỳ, cần kiểm tra lại với cảng trước khi đi.',
                   style: TextStyle(fontSize: 12, color: AppColors.text, height: 1.4),
                 ),
               ),

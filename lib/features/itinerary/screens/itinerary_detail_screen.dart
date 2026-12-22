@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import '../../../core/theme/app_theme.dart';
 import '../data/itinerary_data.dart';
 
@@ -76,20 +77,11 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
               children: [
                 const SizedBox(height: 40),
                 Icon(_themeIcon(it.theme), color: Colors.white.withValues(alpha: 0.3), size: 64),
-                const SizedBox(height: 8),
-                Text(
-                  it.durationLabel,
-                  style: TextStyle(
-                    fontSize: 16,
-                    color: Colors.white.withValues(alpha: 0.9),
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
               ],
             ),
           ),
         ),
-        title: Text(it.name, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+        title: Text(it.name, style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w700)),
       ),
     );
   }
@@ -224,8 +216,8 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
             child: Padding(
               padding: const EdgeInsets.only(top: 10),
               child: Text(
-                stop.time,
-                style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.teal),
+                stop.isFerry ? 'Theo lịch cảng' : stop.time,
+                style: TextStyle(fontSize: stop.isFerry ? 11 : 13, fontWeight: FontWeight.w700, color: AppColors.teal),
               ),
             ),
           ),
@@ -447,7 +439,8 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
             const SizedBox(width: 10),
             Expanded(
               child: Text(
-                'Chi phí ước tính ${it.estimatedCost}. Giá thực tế phụ thuộc mùa, loại phòng và dịch vụ chọn.',
+                'Giờ trong lịch trình, kể cả giờ tàu, chỉ để tham khảo. Xem lịch tàu thật và kiểm tra lại với cảng Sa Kỳ trước khi đi. '
+                'Chi phí ước tính ${it.estimatedCost}, thay đổi theo mùa và dịch vụ chọn.',
                 style: TextStyle(fontSize: 12, color: AppColors.teal, height: 1.3),
               ),
             ),
@@ -482,19 +475,12 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
               child: SizedBox(
                 height: 48,
                 child: ElevatedButton(
-                  onPressed: () {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('Tính năng lưu lịch trình sẽ có trong phiên bản tiếp theo'),
-                        duration: Duration(seconds: 2),
-                      ),
-                    );
-                  },
+                  onPressed: () => context.push('/ferry'),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.teal,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                   ),
-                  child: const Text('Lưu lịch trình'),
+                  child: const Text('Xem lịch tàu'),
                 ),
               ),
             ),

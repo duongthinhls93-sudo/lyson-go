@@ -1,0 +1,138 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lyson_go/core/data/contacts.dart';
+import 'package:lyson_go/core/utils/vi_text.dart';
+import 'package:lyson_go/features/booking/data/ferry_service.dart';
+import 'package:lyson_go/features/booking/data/sample_places.dart';
+import 'package:lyson_go/features/chat/data/chat_knowledge.dart';
+import 'package:lyson_go/features/chat/data/chat_service.dart';
+import 'package:lyson_go/features/home/screens/search_screen.dart';
+import 'package:lyson_go/features/map/data/map_data.dart';
+import 'package:lyson_go/features/map/data/tile_cache.dart';
+
+FerrySchedule _schedule({required String level, bool suspended = false}) => FerrySchedule.fromJson({
+      'sea_status': {
+        'level': level,
+        'message': level == 'ok' ? 'Biển êm' : 'Cảng thông báo không xuất tàu',
+        'detail': '',
+        'updated_at': '2026-12-22T00:00:00Z',
+      },
+      'days': [
+        {
+          'date': '2026-12-22',
+          'display': '22/12/2026',
+          'suspended': suspended,
+          'ferries': [
+            {'depart': '10:30', 'from': 'Sa Kỳ', 'to': 'Lý Sơn'},
+            {'depart': '07:15', 'from': 'Sa Kỳ', 'to': 'Lý Sơn'},
+          ],
+        },
+      ],
+    });
+
+final _clock = RegExp(r'\d{1,2}:\d{2}');
+
+void main() {
+  group('trợ lý chat', () {
+    test('cảng cấm tàu thì không đưa giờ tàu nào', () async {
+      final chat = ChatService(loadFerry: () async => _schedule(level: 'suspended', suspended: true));
+      for (final q in ['Hôm nay có tàu không?', 'Lịch tàu hôm nay', 'lich tau', 'tau chay khong', 'Mua vé ở đâu?']) {
+        final a = (await chat.getResponse(q)).text;
+        expect(a, contains('không xuất tàu'), reason: q);
+        expect(a, isNot(matches(_clock)), reason: q);
+        expect(a, contains(PortInfo.saKyPhoneLabel), reason: q);
+      }
+    });
+
+    test('admin báo tạm dừng thì cũng không đưa giờ, dù lịch ngày còn chuyến', () {
+      expect(ferryAnswer(_schedule(level: 'suspended')), isNot(matches(_clock)));
+    });
+
+    test('dữ liệu đang đóng gói: câu trả lời luôn kèm số cảng', () {
+      final j = jsonDecode(File('assets/data/ferries.json').readAsStringSync()) as Map<String, dynamic>;
+      expect(ferryAnswer(FerrySchedule.fromJson(j)), contains(PortInfo.saKyPhoneLabel));
+    });
+
+    test('tàu chạy thì đọc đúng giờ trong lịch', () {
+      final a = ferryAnswer(_schedule(level: 'ok'));
+      expect(a, contains('Từ Sa Kỳ: 07:15, 10:30'));
+      expect(a, contains('kiểm tra lại với cảng'));
+    });
+
+    test('không tải được lịch thì nói rõ, không đoán', () async {
+      final chat = ChatService(loadFerry: () async => throw Exception('mất mạng'));
+      final a = (await chat.getResponse('lịch tàu')).text;
+      expect(a, contains('chưa tải được'));
+      expect(a, isNot(matches(_clock)));
+    });
+
+    test('không viết cứng giờ, điểm sao hay số điện thoại', () {
+      for (final e in knowledgeBase) {
+        expect(e.answer, isNot(matches(_clock)), reason: e.answer);
+        expect(e.answer, isNot(contains('★')));
+        expect(e.answer, isNot(matches(RegExp(r'0\d{2,3}[ .]?\d{3}'))));
+      }
+    });
+
+    test('hiểu đúng ý câu hỏi, có dấu và không dấu', () {
+      LiveTopic? topic(String q) => ChatService.findEntry(q)?.live;
+      expect(topic('Tôi muốn thuê xe máy'), LiveTopic.bike);
+      expect(topic('toi muon thue xe may'), LiveTopic.bike);
+      expect(topic('ăn gì ngon'), LiveTopic.eat);
+      expect(topic('hai san'), LiveTopic.eat);
+      expect(topic('Tour Đảo Bé'), LiveTopic.tour);
+      expect(topic('homestay ở Đảo Bé'), LiveTopic.stay);
+      expect(topic('có người bị đuối nước'), LiveTopic.emergency);
+      expect(topic('tau chay luc may gio'), LiveTopic.ferry);
+      expect(ChatService.findEntry('trời mưa đi đâu')!.answer, contains('mưa'));
+      expect(ChatService.findEntry('asdf'), isNull);
+    });
+
+    test('mọi câu gợi ý đều có câu trả lời', () {
+      final all = {...defaultSuggestions, for (final e in knowledgeBase) ...e.followUps};
+      for (final q in all) {
+        expect(ChatService.findEntry(q), isNotNull, reason: q);
+      }
+    });
+  });
+
+  test('số cảng trong lịch tàu khớp số cảng công bố', () {
+    final j = jsonDecode(File('assets/data/ferries.json').readAsStringSync()) as Map<String, dynamic>;
+    final s = FerrySchedule.fromJson(j);
+    expect(s.saKyPort!.phone, PortInfo.saKyPhone);
+    expect(s.lySonPort!.phone, PortInfo.benDinhPhone);
+    expect(portContacts.map((c) => c.dial), [PortInfo.saKyPhone, PortInfo.benDinhPhone]);
+  });
+
+  test('xếp giá theo số, nơi chưa có giá nằm cuối', () {
+    final tours = samplePlaces.where((p) => p.category == 'tour').toList()..sort(comparePrice);
+    expect(tours.map((p) => p.minPrice), [50000, 60000, 250000, null]);
+  });
+
+  test('tìm kiếm không dấu và tìm được điểm đến', () {
+    expect(foldVi('Hải Sản ĐẢO'), 'hai san dao');
+    expect(searchPlaces('hai san'), isNotEmpty);
+    expect(searchPlaces('Hải sản').length, searchPlaces('hai san').length);
+    expect(searchSights('chua hang').single.name, 'Chùa Hang');
+    expect(searchSights(''), isEmpty);
+  });
+
+  test('gói bản đồ offline đủ ô, gồm cả Đảo Bé', () {
+    final be = mapPoints.firstWhere((p) => p.id == 'sight_daobe').position;
+    expect(MapConfig.bounds.contains(be), isTrue);
+    var n = 0;
+    for (var z = OfflineTiles.minZoom; z <= OfflineTiles.maxZoom; z++) {
+      final x0 = 3288 << (z - 12), y0 = 1869 << (z - 12), k = 1 << (z - 12);
+      for (var x = x0; x < x0 + 2 * k; x++) {
+        for (var y = y0; y < y0 + 4 * k; y++) {
+          if (!OfflineTiles.contains(z, x, y)) continue;
+          n++;
+          expect(File(OfflineTiles.assetPath(z, x, y)).existsSync(), isTrue, reason: '$z/$x/$y');
+        }
+      }
+    }
+    expect(n, greaterThan(200));
+  });
+}

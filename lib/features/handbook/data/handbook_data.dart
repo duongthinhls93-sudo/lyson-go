@@ -36,20 +36,6 @@ class LySonEvent {
   });
 }
 
-class EmergencyContact {
-  final String name;
-  final String phone;
-  final String description;
-  final String icon;
-
-  const EmergencyContact({
-    required this.name,
-    required this.phone,
-    required this.description,
-    required this.icon,
-  });
-}
-
 final handbookSections = <HandbookSection>[
   HandbookSection(
     id: 'prepare',
@@ -202,7 +188,7 @@ final handbookSections = <HandbookSection>[
       ),
       HandbookItem(
         title: 'Y tế',
-        content: 'Trung tâm Y tế huyện Lý Sơn trên Đảo Lớn, xử lý được cấp cứu cơ bản. Ca nặng sẽ chuyển về đất liền bằng tàu hoặc trực thăng.',
+        content: 'Trung tâm Y tế Quân dân y Lý Sơn nằm trên Đảo Lớn, xử lý được cấp cứu cơ bản. Ca nặng sẽ chuyển về đất liền bằng tàu hoặc trực thăng.',
       ),
       HandbookItem(
         title: 'Nhà vệ sinh công cộng',
@@ -256,44 +242,5 @@ final lySonEvents = <LySonEvent>[
     time: 'Tháng 12–2',
     description: 'Tàu cao tốc có thể tạm dừng nhiều ngày liên tiếp. Chỉ nên đi nếu linh hoạt về lịch trình. Cảnh đẹp hoang sơ, trải nghiệm cuộc sống đảo thật.',
     category: 'weather',
-  ),
-];
-
-final emergencyContacts = <EmergencyContact>[
-  EmergencyContact(
-    name: 'Công an',
-    phone: '113',
-    description: 'Công an huyện Lý Sơn',
-    icon: 'police',
-  ),
-  EmergencyContact(
-    name: 'Cấp cứu',
-    phone: '115',
-    description: 'Xe cấp cứu, sơ cứu khẩn',
-    icon: 'medical',
-  ),
-  EmergencyContact(
-    name: 'Trung tâm Y tế Lý Sơn',
-    phone: '02553862115',
-    description: 'Khám chữa bệnh, cấp cứu trên đảo',
-    icon: 'hospital',
-  ),
-  EmergencyContact(
-    name: 'Cứu nạn hàng hải',
-    phone: '02553822026',
-    description: 'Cứu hộ trên biển, tai nạn tàu thuyền',
-    icon: 'boat',
-  ),
-  EmergencyContact(
-    name: 'Đồn Biên phòng Lý Sơn',
-    phone: '02553862164',
-    description: 'An ninh biên giới, hỗ trợ trên biển',
-    icon: 'shield',
-  ),
-  EmergencyContact(
-    name: 'Cảng vụ Sa Kỳ',
-    phone: '02553842037',
-    description: 'Lịch tàu, tình trạng cảng, vé tàu',
-    icon: 'port',
   ),
 ];

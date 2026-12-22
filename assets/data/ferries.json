@@ -31,13 +31,13 @@
   "port_contacts": {
     "sa_ky": {
       "name": "Cảng Sa Kỳ",
-      "phone": "02553842568",
-      "zalo": "02553842568"
+      "phone": "02553626431",
+      "zalo": "02553626431"
     },
     "ly_son": {
-      "name": "Cảng Lý Sơn",
-      "phone": "02553862018",
-      "zalo": "02553862018"
+      "name": "Cảng Bến Đình (Lý Sơn)",
+      "phone": "02553879999",
+      "zalo": "02553879999"
     }
   },
   "days": [

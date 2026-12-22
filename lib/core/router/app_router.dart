@@ -5,9 +5,6 @@ import '../../features/map/screens/map_screen.dart';
 import '../../features/booking/screens/booking_screen.dart';
 import '../../features/itinerary/screens/itinerary_screen.dart';
 import '../../features/account/screens/account_screen.dart';
-import '../../features/detail/screens/homestay_detail_screen.dart';
-import '../../features/detail/screens/food_detail_screen.dart';
-import '../../features/detail/screens/tour_detail_screen.dart';
 import '../../features/booking/screens/place_detail_screen.dart';
 import '../../features/chat/screens/chat_screen.dart';
 import '../../features/auth/screens/login_screen.dart';
@@ -24,6 +21,22 @@ final _rootNavigatorKey = GlobalKey<NavigatorState>();
 final appRouter = GoRouter(
   navigatorKey: _rootNavigatorKey,
   initialLocation: '/home',
+  errorBuilder: (context, _) => Scaffold(
+    body: Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Text('Không tìm thấy trang này', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+          const SizedBox(height: 16),
+          ElevatedButton(
+            onPressed: () => context.go('/home'),
+            style: ElevatedButton.styleFrom(minimumSize: const Size(160, 48)),
+            child: const Text('Về Trang chủ'),
+          ),
+        ],
+      ),
+    ),
+  ),
   routes: [
     StatefulShellRoute.indexedStack(
       builder: (context, state, shell) => AppShell(navigationShell: shell),
@@ -44,27 +57,6 @@ final appRouter = GoRouter(
           GoRoute(path: '/account', builder: (_, __) => const AccountScreen()),
         ]),
       ],
-    ),
-    GoRoute(
-      parentNavigatorKey: _rootNavigatorKey,
-      path: '/homestay/:id',
-      builder: (_, state) => HomestayDetailScreen(
-        id: state.pathParameters['id']!,
-      ),
-    ),
-    GoRoute(
-      parentNavigatorKey: _rootNavigatorKey,
-      path: '/food/:id',
-      builder: (_, state) => FoodDetailScreen(
-        id: state.pathParameters['id']!,
-      ),
-    ),
-    GoRoute(
-      parentNavigatorKey: _rootNavigatorKey,
-      path: '/tour/:id',
-      builder: (_, state) => TourDetailScreen(
-        id: state.pathParameters['id']!,
-      ),
     ),
     GoRoute(
       parentNavigatorKey: _rootNavigatorKey,

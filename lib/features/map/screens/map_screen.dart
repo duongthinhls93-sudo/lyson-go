@@ -454,10 +454,12 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
       ('bike', 'Xe', Icons.two_wheeler_outlined),
       ('service', 'Dịch vụ', Icons.place_outlined),
     ];
+    // Nhóm chưa có điểm nào thì không hiện nút lọc.
+    final shown = filters.where((f) => f.$1 == 'all' || mapPoints.any((p) => p.category == f.$1));
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       child: Row(
-        children: filters.map((f) {
+        children: shown.map((f) {
           final active = f.$1 == _filter;
           return Padding(
             padding: const EdgeInsets.only(right: 8),
@@ -815,9 +817,12 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
               ],
               Expanded(
                 child: OutlinedButton.icon(
-                  onPressed: () => _startNavigation(point),
+                  // Đảo Bé phải đi tàu: chỉ đường tới cảng, không vẽ đường qua biển.
+                  onPressed: () => _startNavigation(
+                    point.needsBoat ? mapPoints.firstWhere((p) => p.id == 'sight_cang') : point,
+                  ),
                   icon: const Icon(Icons.navigation_outlined, size: 18),
-                  label: const Text('Chỉ đường'),
+                  label: Text(point.needsBoat ? 'Ra cảng' : 'Chỉ đường'),
                 ),
               ),
             ],

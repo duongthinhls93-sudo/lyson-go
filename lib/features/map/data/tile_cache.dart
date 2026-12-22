@@ -5,10 +5,11 @@ import 'package:flutter_map/flutter_map.dart';
 /// Tile OSM của đảo (zoom 12–16) được đóng gói sẵn trong assets/tiles,
 /// tải một lần lúc build nên app dùng được không cần mạng.
 class OfflineTiles {
-  static const south = 15.355;
-  static const west = 109.065;
-  static const north = 15.410;
-  static const east = 109.145;
+  /// Các vùng đã đóng gói: (nam, tây, bắc, đông).
+  static const areas = [
+    (15.355, 109.065, 15.410, 109.145), // Đảo Lớn
+    (15.420, 109.070, 15.437, 109.092), // Đảo Bé
+  ];
   static const minZoom = 12;
   static const maxZoom = 16;
 
@@ -21,10 +22,13 @@ class OfflineTiles {
 
   static bool contains(int z, int x, int y) {
     if (z < minZoom || z > maxZoom) return false;
-    return x >= _x(west, z) &&
-        x <= _x(east, z) &&
-        y >= _y(north, z) &&
-        y <= _y(south, z);
+    return areas.any((a) {
+      final (south, west, north, east) = a;
+      return x >= _x(west, z) &&
+          x <= _x(east, z) &&
+          y >= _y(north, z) &&
+          y <= _y(south, z);
+    });
   }
 
   static String assetPath(int z, int x, int y) => 'assets/tiles/$z/$x/$y.png';

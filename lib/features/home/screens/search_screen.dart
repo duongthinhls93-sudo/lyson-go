@@ -1,7 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/utils/vi_text.dart';
 import '../../booking/data/sample_places.dart';
+import '../../sights/data/sights.dart';
+
+List<Sight> searchSights(String q) =>
+    sights.where((s) => matchesVi('${s.name} ${s.sub}', q)).toList();
+
+/// Nơi khớp tên hoặc đặc điểm xếp trước, khớp trong phần mô tả xếp sau.
+List<Place> searchPlaces(String q) {
+  bool main(Place p) => matchesVi('${p.name} ${p.tags}', q);
+  final all = samplePlaces.where((p) => main(p) || matchesVi('${p.area} ${p.description}', q));
+  return [...all.where(main), ...all.where((p) => !main(p))];
+}
 
 class SearchScreen extends StatefulWidget {
   const SearchScreen({super.key});
@@ -13,6 +25,7 @@ class SearchScreen extends StatefulWidget {
 class _SearchScreenState extends State<SearchScreen> {
   final _controller = TextEditingController();
   List<Place> _results = [];
+  List<Sight> _sights = [];
 
   @override
   void dispose() {
@@ -21,19 +34,16 @@ class _SearchScreenState extends State<SearchScreen> {
   }
 
   void _search(String query) {
-    if (query.trim().isEmpty) {
-      setState(() => _results = []);
-      return;
-    }
-    final q = query.toLowerCase();
     setState(() {
-      _results = samplePlaces.where((p) {
-        return p.name.toLowerCase().contains(q) ||
-            p.tags.toLowerCase().contains(q) ||
-            p.area.toLowerCase().contains(q) ||
-            p.category.toLowerCase().contains(q) ||
-            p.description.toLowerCase().contains(q);
-      }).toList();
+      _sights = searchSights(query);
+      _results = searchPlaces(query);
+    });
+  }
+
+  void _showCategory(String cat) {
+    setState(() {
+      _sights = [];
+      _results = samplePlaces.where((p) => p.category == cat).toList();
     });
   }
 
@@ -72,7 +82,7 @@ class _SearchScreenState extends State<SearchScreen> {
               autofocus: true,
               onChanged: _search,
               decoration: InputDecoration(
-                hintText: 'Tìm homestay, quán ăn, tour, xe máy...',
+                hintText: 'Tìm điểm đến, quán ăn, homestay...',
                 prefixIcon: const Icon(Icons.search),
                 suffixIcon: _controller.text.isNotEmpty
                     ? IconButton(
@@ -88,7 +98,7 @@ class _SearchScreenState extends State<SearchScreen> {
           ),
           if (_controller.text.isEmpty)
             Expanded(child: _buildSuggestions())
-          else if (_results.isEmpty)
+          else if (_results.isEmpty && _sights.isEmpty)
             Expanded(
               child: Center(
                 child: Column(
@@ -105,9 +115,11 @@ class _SearchScreenState extends State<SearchScreen> {
             Expanded(
               child: ListView.separated(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
-                itemCount: _results.length,
+                itemCount: _sights.length + _results.length,
                 separatorBuilder: (_, __) => const Divider(height: 1),
-                itemBuilder: (_, i) => _buildResultItem(_results[i]),
+                itemBuilder: (_, i) => i < _sights.length
+                    ? _buildSightItem(_sights[i])
+                    : _buildResultItem(_results[i - _sights.length]),
               ),
             ),
         ],
@@ -116,7 +128,7 @@ class _SearchScreenState extends State<SearchScreen> {
   }
 
   Widget _buildSuggestions() {
-    final popular = ['Homestay', 'Hải sản', 'Tour Đảo Bé', 'Xe máy', 'Gỏi tỏi', 'Lặn san hô'];
+    final popular = ['Chùa Hang', 'Homestay', 'Hải sản', 'Tour Đảo Bé', 'Xe máy', 'Gỏi tỏi', 'Lặn san hô'];
     return Padding(
       padding: const EdgeInsets.all(16),
       child: Column(
@@ -171,8 +183,32 @@ class _SearchScreenState extends State<SearchScreen> {
       trailing: Icon(Icons.chevron_right, size: 18, color: AppColors.muted),
       onTap: () {
         _controller.text = label;
-        _search(cat);
+        _showCategory(cat);
       },
+    );
+  }
+
+  Widget _buildSightItem(Sight s) {
+    return ListTile(
+      contentPadding: const EdgeInsets.symmetric(vertical: 6),
+      leading: Container(
+        width: 56, height: 56,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(10),
+          color: AppColors.placeholder,
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: s.thumb == null
+            ? const Icon(Icons.landscape_outlined, color: AppColors.muted)
+            : Image.asset(s.thumb!, fit: BoxFit.cover),
+      ),
+      title: Text(s.name, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+      subtitle: Text(
+        'Điểm đến · ${s.area}',
+        style: const TextStyle(fontSize: 12, color: AppColors.muted),
+        overflow: TextOverflow.ellipsis,
+      ),
+      onTap: () => context.push('/sight/${s.id}'),
     );
   }
 
@@ -206,9 +242,6 @@ class _SearchScreenState extends State<SearchScreen> {
               style: TextStyle(fontSize: 11, color: AppColors.teal, fontWeight: FontWeight.w500),
             ),
           ),
-          const SizedBox(width: 6),
-          Icon(Icons.star_rounded, size: 12, color: const Color(0xFFF5A623)),
-          Text(' ${p.rating}', style: const TextStyle(fontSize: 12)),
           const SizedBox(width: 6),
           Expanded(
             child: Text(p.area, style: TextStyle(fontSize: 12, color: AppColors.muted), overflow: TextOverflow.ellipsis),

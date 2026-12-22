@@ -69,14 +69,14 @@ class PlaceDetailScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 16),
                   _infoRow(Icons.location_on_outlined, place.address),
-                  if (place.phone.isNotEmpty) ...[
+                  if (place.hasPhone) ...[
                     const SizedBox(height: 10),
                     _infoRow(Icons.phone_outlined, place.phone),
                   ],
                   const SizedBox(height: 10),
                   _infoRow(Icons.access_time_outlined, place.hours),
                   const SizedBox(height: 10),
-                  _infoRow(Icons.payments_outlined, place.priceRange),
+                  _infoRow(Icons.payments_outlined, place.hasPrice ? place.priceRange : 'Chưa cập nhật giá'),
                   const SizedBox(height: 20),
                   Container(
                     padding: const EdgeInsets.all(16),
@@ -111,7 +111,7 @@ class PlaceDetailScreen extends StatelessWidget {
                     )).toList(),
                   ),
                   const SizedBox(height: 24),
-                  if (place.phone.isNotEmpty) ...[
+                  if (place.hasPhone) ...[
                     SizedBox(
                       width: double.infinity,
                       child: ElevatedButton.icon(
@@ -139,19 +139,19 @@ class PlaceDetailScreen extends StatelessWidget {
                         ),
                       ),
                     ),
-                  ] else ...[
-                    SizedBox(
+                  ] else
+                    Container(
                       width: double.infinity,
-                      child: ElevatedButton(
-                        onPressed: () {},
-                        style: ElevatedButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(vertical: 14),
-                          textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-                        ),
-                        child: Text(_actionLabel(place.category)),
+                      padding: const EdgeInsets.all(14),
+                      decoration: BoxDecoration(
+                        color: AppColors.teal.withValues(alpha: 0.06),
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      child: const Text(
+                        'Chưa có số liên hệ đã xác nhận. Thông tin đang được bổ sung.',
+                        style: TextStyle(fontSize: 14, height: 1.4),
                       ),
                     ),
-                  ],
                   const SizedBox(height: 40),
                 ],
               ),

@@ -14,6 +14,9 @@ class ItineraryStop {
     this.tip,
     this.durationMinutes = 60,
   });
+
+  /// Chuyến tàu Sa Kỳ – Lý Sơn: giờ thật theo lịch cảng, không theo lịch trình mẫu.
+  bool get isFerry => name.startsWith('Tàu Sa Kỳ') || name.startsWith('Tàu Lý Sơn');
 }
 
 class ItineraryTemplate {
@@ -210,7 +213,7 @@ final sampleItineraries = <ItineraryTemplate>[
         ItineraryStop(
           time: '06:00',
           name: 'Bình minh tại cảng',
-          description: 'Điểm ngắm bình minh đẹp nhất đảo',
+          description: 'Ngắm bình minh trên biển',
           category: 'sightseeing',
           durationMinutes: 30,
         ),

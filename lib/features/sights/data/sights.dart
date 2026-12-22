@@ -146,7 +146,6 @@ const sights = <Sight>[
     sources: [
       SightSource('Wikipedia: Cổng Tò Vò (Lý Sơn)', 'https://vi.wikipedia.org/wiki/C%E1%BB%95ng_T%C3%B2_V%C3%B2_(L%C3%BD_S%C6%A1n)'),
     ],
-    mapPointId: 'sight_tovo',
   ),
   Sight(
     id: 'sight_chuahang',

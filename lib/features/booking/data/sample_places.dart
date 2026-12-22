@@ -28,6 +28,24 @@ class Place {
     this.reviewCount = 0,
     required this.imageUrl,
   });
+
+  /// Thông tin còn thiếu được ghi dạng "[cần cập nhật]".
+  bool get hasPhone => phone.isNotEmpty && !phone.startsWith('[');
+  bool get hasPrice => priceRange.isNotEmpty && !priceRange.startsWith('[');
+
+  /// Giá thấp nhất trong khoảng giá, tính bằng đồng. Null nếu chưa có giá.
+  int? get minPrice {
+    if (!hasPrice) return null;
+    final m = RegExp(r'\d[\d.]*').firstMatch(priceRange);
+    return m == null ? null : int.tryParse(m[0]!.replaceAll('.', ''));
+  }
+}
+
+/// Xếp giá thấp trước; nơi chưa có giá nằm cuối.
+int comparePrice(Place a, Place b) {
+  final x = a.minPrice, y = b.minPrice;
+  if (x == null || y == null) return (x == null ? 1 : 0) - (y == null ? 1 : 0);
+  return x.compareTo(y);
 }
 
 const samplePlaces = [
@@ -40,7 +58,7 @@ const samplePlaces = [
     address: 'Thôn Tây, An Vĩnh, Lý Sơn, Quảng Ngãi',
     phone: '0379 647 871',
     description:
-        'Homestay bình dân nổi tiếng nhất Lý Sơn. Chủ nhà nhiệt tình, '
+        'Homestay bình dân trên Đảo Lớn. Chủ nhà nhiệt tình, '
         'hỗ trợ đón cảng, mua vé tàu khứ hồi, cho thuê xe máy. '
         'Vị trí gần cảng và chợ, tiện đi lại. Có bữa sáng.',
     tags: 'Thân thiện · Đón cảng · Bữa sáng',
@@ -123,11 +141,11 @@ const samplePlaces = [
     address: 'Thôn Tây, An Vĩnh, Lý Sơn, Quảng Ngãi',
     phone: '0393 917 145',
     description:
-        'Quán hải sản bình dân được du khách đánh giá cao nhất Lý Sơn. '
-        'Hải sản tươi sống chọn tại chỗ, nổi tiếng với gỏi tỏi non, '
+        'Quán hải sản bình dân. '
+        'Hải sản tươi sống chọn tại chỗ, có gỏi tỏi non, '
         'cháo nhum, tôm sú biển, sò điệp nướng mỡ hành. '
         'Không gian rộng, nên đặt bàn trước vì đông khách buổi tối.',
-    tags: 'Hải sản tươi · Gỏi tỏi non · Đánh giá cao',
+    tags: 'Hải sản tươi · Gỏi tỏi non · Món nướng',
     priceRange: '55.000 – 120.000đ / món',
     hours: '14:00 – 23:00',
     imageUrl: 'assets/images/e1.png',
@@ -140,7 +158,7 @@ const samplePlaces = [
     address: 'Thôn Tây, An Hải, Lý Sơn, Quảng Ngãi',
     phone: '0961 292 148',
     description:
-        'Quán nổi tiếng với gỏi tỏi Lý Sơn chính gốc. Nước chấm đặc biệt, '
+        'Quán có gỏi tỏi Lý Sơn, '
         'hải sản tươi, có view biển đẹp. Nhân viên phục vụ nhiệt tình, '
         'giá cả phải chăng. Nên thử thêm gỏi rong biển và chả cuốn rau câu.',
     tags: 'Gỏi tỏi Lý Sơn · View biển · Giá tốt',
@@ -156,7 +174,7 @@ const samplePlaces = [
     address: 'Gần chợ Lý Sơn, An Vĩnh, Lý Sơn',
     phone: '[cần cập nhật]',
     description:
-        'Quán ốc bình dân ngay gần chợ. Nổi tiếng với ốc hương nướng, '
+        'Quán ốc bình dân ngay gần chợ. Có ốc hương nướng, '
         'ốc nhảy xào sả ớt, nghêu hấp. Giá rẻ, phần lượng nhiều. '
         'Đông khách buổi chiều tối.',
     tags: 'Ốc hương · Bình dân · Gần chợ',
@@ -206,7 +224,7 @@ const samplePlaces = [
     address: 'Xuất phát từ cảng Bến Đình, Đảo Lớn',
     phone: '',
     description:
-        'Trải nghiệm không thể bỏ lỡ khi đến Lý Sơn. Đi cano ra Đảo Bé '
+        'Đi cano ra Đảo Bé '
         '(30 phút), ngồi thuyền thúng ngắm san hô với nước trong vắt. '
         'Có thể lặn tự do hoặc lặn bình hơi có hướng dẫn viên. '
         'Mùa đẹp nhất: tháng 4 – 8, biển lặng, nước trong.',
@@ -276,10 +294,10 @@ const samplePlaces = [
     address: 'Thôn Tân An, An Vĩnh, Lý Sơn, Quảng Ngãi',
     phone: '0914 244 269',
     description:
-        'Dịch vụ cho thuê xe máy uy tín nhất Lý Sơn. Xe số và xe ga đời mới, '
+        'Cho thuê xe máy. Xe số và xe ga đời mới, '
         'bảo dưỡng thường xuyên. Giao xe tận cảng Bến Đình miễn phí. '
         'Có nón bảo hiểm, bản đồ đảo đi kèm.',
-    tags: 'Giao tận cảng · Xe đời mới · Uy tín',
+    tags: 'Giao tận cảng · Xe đời mới · Có nón bảo hiểm',
     priceRange: '100.000 – 150.000đ / ngày',
     hours: '05:30 – 22:00',
     imageUrl: 'assets/images/v1.png',

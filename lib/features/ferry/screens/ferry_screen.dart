@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../../../core/data/contacts.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../booking/data/ferry_service.dart';
 import '../widgets/port_notice_button.dart';
@@ -243,7 +244,7 @@ class _FerryScreenState extends State<FerryScreen> {
                 Expanded(
                   child: OutlinedButton.icon(
                     onPressed: () async {
-                      final phone = _schedule?.saKyPort?.phone ?? '02553842568';
+                      final phone = _schedule?.saKyPort?.phone ?? PortInfo.saKyPhone;
                       final uri = Uri(scheme: 'tel', path: phone);
                       if (await canLaunchUrl(uri)) await launchUrl(uri);
                     },
@@ -261,7 +262,7 @@ class _FerryScreenState extends State<FerryScreen> {
                 Expanded(
                   child: OutlinedButton.icon(
                     onPressed: () async {
-                      final phone = _schedule?.lySonPort?.phone ?? '02553862018';
+                      final phone = _schedule?.lySonPort?.phone ?? PortInfo.benDinhPhone;
                       final uri = Uri(scheme: 'tel', path: phone);
                       if (await canLaunchUrl(uri)) await launchUrl(uri);
                     },
@@ -593,9 +594,9 @@ class _FerryScreenState extends State<FerryScreen> {
                         child: Text('Đã xuất cảng', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.muted)),
                       )
                     : ElevatedButton.icon(
-                        onPressed: () => _bookFerry(f),
+                        onPressed: () => _bookFerry(),
                         icon: const Icon(Icons.chat_outlined, size: 16),
-                        label: const Text('Đặt vé qua Zalo'),
+                        label: const Text('Hỏi vé qua Zalo cảng'),
                         style: ElevatedButton.styleFrom(
                           minimumSize: Size.zero,
                           padding: const EdgeInsets.symmetric(vertical: 10),
@@ -618,24 +619,21 @@ class _FerryScreenState extends State<FerryScreen> {
         const SizedBox(height: 10),
         _buildPortCard(
           name: 'Cảng Sa Kỳ',
-          address: 'Xã Bình Châu, Bình Sơn, Quảng Ngãi',
-          phone: _schedule?.saKyPort?.phone ?? '0255 384 2568',
+          address: PortInfo.saKyAddress,
+          phone: _schedule?.saKyPort?.phone ?? PortInfo.saKyPhone,
           tips: [
             'Cách TP Quảng Ngãi khoảng 20 km, đi xe khoảng 30 phút',
-            'Có bãi giữ xe máy ngay cảng (10.000đ/ngày)',
-            'Phòng vé mở lúc 6:00, nên đến sớm 30 phút',
-            'Quầy bán đồ ăn sáng và nước ngay cảng',
+            'Gọi cảng để hỏi giờ mở phòng vé và chỗ gửi xe',
           ],
         ),
         const SizedBox(height: 10),
         _buildPortCard(
-          name: 'Cảng Lý Sơn',
-          address: 'Thôn Đông, An Vĩnh, Lý Sơn, Quảng Ngãi',
-          phone: _schedule?.lySonPort?.phone ?? '0255 386 2018',
+          name: 'Cảng Bến Đình (Lý Sơn)',
+          address: PortInfo.benDinhAddress,
+          phone: _schedule?.lySonPort?.phone ?? PortInfo.benDinhPhone,
           tips: [
             'Ngay trung tâm đảo Lớn, đi bộ được đến các homestay',
             'Nhiều xe ôm và thuê xe máy ngay cổng cảng',
-            'Phòng vé mở lúc 6:30',
             'Nhớ giữ vé để xuất trình khi cần',
           ],
         ),
@@ -757,17 +755,17 @@ class _FerryScreenState extends State<FerryScreen> {
           _buildTipItem(
             icon: Icons.access_time,
             title: 'Đến sớm 30 phút',
-            desc: 'Cổng lên tàu đóng 15 phút trước giờ khởi hành. Nên đến sớm để làm thủ tục.',
+            desc: 'Đến sớm để làm thủ tục lên tàu. Dịp lễ và mùa hè nên đến sớm hơn.',
           ),
           _buildTipItem(
             icon: Icons.confirmation_number_outlined,
             title: 'Mua vé',
-            desc: 'Mua tại quầy cảng hoặc đặt qua Zalo. Mùa cao điểm (hè, lễ) nên đặt trước 1-2 ngày.',
+            desc: 'Mua tại phòng vé hoặc hỏi qua Zalo của cảng. Mùa cao điểm (hè, lễ) nên đặt trước.',
           ),
           _buildTipItem(
             icon: Icons.luggage_outlined,
             title: 'Hành lý',
-            desc: 'Miễn phí 20kg/người. Hành lý cồng kềnh hoặc quá nặng tính phí thêm.',
+            desc: 'Hỏi phòng vé về mức hành lý miễn phí, nhất là khi mang đồ cồng kềnh.',
           ),
           _buildTipItem(
             icon: Icons.sick_outlined,
@@ -777,7 +775,7 @@ class _FerryScreenState extends State<FerryScreen> {
           _buildTipItem(
             icon: Icons.child_care,
             title: 'Trẻ em',
-            desc: 'Trẻ dưới 6 tuổi miễn phí (ngồi chung). Từ 6-11 tuổi mua nửa vé.',
+            desc: 'Hỏi phòng vé về giá vé trẻ em và giấy tờ cần mang theo.',
           ),
           _buildTipItem(
             icon: Icons.cloud_outlined,
@@ -787,7 +785,7 @@ class _FerryScreenState extends State<FerryScreen> {
           _buildTipItem(
             icon: Icons.directions_car_outlined,
             title: 'Gửi xe',
-            desc: 'Bãi giữ xe máy ngay cảng Sa Kỳ. Giá 10.000-15.000đ/ngày. Giữ phiếu cẩn thận.',
+            desc: 'Hỏi rõ giá gửi xe theo ngày trước khi gửi và giữ phiếu cẩn thận.',
           ),
         ],
       ],
@@ -836,17 +834,12 @@ class _FerryScreenState extends State<FerryScreen> {
     );
   }
 
-  Future<void> _bookFerry(FerryTrip f) async {
-    final port = f.from == 'Sa Kỳ' ? _schedule?.saKyPort : _schedule?.lySonPort;
-    final phone = port?.zalo ?? '02553842568';
-    final cleanPhone = phone.replaceAll(RegExp(r'[\s\-]'), '');
-    final url = Uri.parse('https://zalo.me/$cleanPhone');
-    if (await canLaunchUrl(url)) {
-      await launchUrl(url, mode: LaunchMode.externalApplication);
-    } else {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Gọi cảng: $phone')));
-      }
+  Future<void> _bookFerry() async {
+    final ok = await launchUrl(Uri.parse(PortInfo.zaloUrl), mode: LaunchMode.externalApplication);
+    if (!ok && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Không mở được Zalo. Gọi cảng Sa Kỳ: ${PortInfo.saKyPhoneLabel}')),
+      );
     }
   }
 }

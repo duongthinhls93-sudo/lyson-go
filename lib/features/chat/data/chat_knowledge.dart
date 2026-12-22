@@ -1,12 +1,27 @@
+/// Nội dung cho trợ lý chat.
+///
+/// Chỉ ghi điều có nguồn trong app (điểm đến, danh sách cơ sở, lịch cảng) hoặc
+/// lời khuyên chung. Lịch tàu, cơ sở và số khẩn cấp KHÔNG viết cứng ở đây mà
+/// lấy từ dữ liệu thật, xem [LiveTopic].
+enum LiveTopic { ferry, stay, eat, tour, bike, emergency, sight }
+
 class KnowledgeEntry {
   final List<String> keywords;
   final String answer;
+
+  /// Nếu có, câu trả lời được tạo từ dữ liệu trong app thay cho [answer].
+  final LiveTopic? live;
+
+  /// Id điểm đến khi [live] là [LiveTopic.sight].
+  final String? sightId;
   final String? route;
   final List<String> followUps;
 
   const KnowledgeEntry({
     required this.keywords,
-    required this.answer,
+    this.answer = '',
+    this.live,
+    this.sightId,
     this.route,
     this.followUps = const [],
   });
@@ -15,261 +30,195 @@ class KnowledgeEntry {
 const knowledgeBase = [
   // --- LỊCH TÀU ---
   KnowledgeEntry(
-    keywords: ['tàu', 'lịch tàu', 'giờ tàu', 'vé tàu', 'Sa Kỳ', 'cảng', 'cao tốc', 'khởi hành', 'tau', 'lich tau', 've tau', 'sa ky'],
-    answer: 'Tàu cao tốc Sa Kỳ – Lý Sơn chạy mỗi ngày, thường 2 chuyến:\n\n'
-        '• Sáng: 08:00 (45 phút)\n'
-        '• Chiều: 15:00 (45 phút)\n\n'
-        'Giá vé: 180.000đ/lượt. Có mặt tại cảng trước 1 giờ.\n\n'
-        'Lịch có thể thay đổi theo thời tiết — kiểm tra lại với cảng Sa Kỳ trước khi đi.',
-    route: '/booking?seg=tau',
-    followUps: ['Biển động thì sao?', 'Mua vé ở đâu?'],
+    keywords: [
+      'tàu', 'lịch tàu', 'giờ tàu', 'vé tàu', 'giá vé tàu', 'có tàu không', 'tàu chạy',
+      'Sa Kỳ', 'cảng', 'cao tốc', 'khởi hành', 'mua vé', 'đi tàu', 'cấm tàu',
+      'biển động', 'tạm dừng', 'hoãn', 'hủy chuyến', 'sóng',
+    ],
+    live: LiveTopic.ferry,
+    route: '/ferry',
+    followUps: ['Kẹt lại đảo thì sao?', 'Thuê xe máy ở đâu?'],
   ),
   KnowledgeEntry(
-    keywords: ['biển động', 'tạm dừng', 'hoãn', 'hủy chuyến', 'sóng'],
-    answer: 'Khi biển động (gió cấp 6+), tàu tạm dừng. App sẽ cảnh báo ngay khi có thông tin.\n\n'
-        'Nếu bị kẹt lại đảo:\n'
-        '• Hỏi homestay đang ở về việc ở thêm đêm\n'
-        '• Liên hệ homestay hoặc dùng nút SOS trong app\n'
-        '• Thường biển lặng lại trong 1–2 ngày',
-    followUps: ['Lịch tàu hôm nay', 'SOS liên hệ ai?'],
+    keywords: ['kẹt lại đảo', 'kẹt lại', 'kẹt đảo', 'bị kẹt', 'mắc kẹt'],
+    answer: 'Nếu tàu tạm dừng và bạn chưa về được:\n\n'
+        '• Hỏi nơi đang ở về việc ở thêm đêm\n'
+        '• Gọi cảng để hỏi đổi hoặc trả vé\n'
+        '• Bật "Báo khi tàu ngừng chạy" ở tab Tài khoản để nhận tin mới\n'
+        '• Không thuê tàu cá hoặc ca nô nhỏ để vượt biển',
+    route: '/ferry',
+    followUps: ['Lịch tàu hôm nay', 'Số khẩn cấp'],
   ),
 
   // --- THAM QUAN ---
   KnowledgeEntry(
-    keywords: ['đi đâu', 'tham quan', 'chơi gì', 'nên đi', 'điểm đẹp', 'check-in', 'chụp ảnh', 'di dau', 'tham quan', 'choi gi', 'nen di'],
-    answer: 'Top điểm tham quan Lý Sơn:\n\n'
-        '1. Đảo Bé — bãi cát trắng, lặn san hô (nửa ngày)\n'
-        '2. Chùa Hang — ngôi chùa trong hang đá núi lửa\n'
-        '3. Đỉnh Thới Lới — miệng núi lửa, view toàn đảo\n'
-        '4. Cổng Tò Vò — vòm đá tự nhiên, ngắm hoàng hôn\n'
-        '5. Hang Câu — hang đá ven biển, nước trong\n\n'
-        'Nên dành ít nhất 2 ngày 1 đêm để khám phá.',
-    route: '/map',
-    followUps: ['Tour Đảo Bé bao nhiêu?', 'Chiều mưa đi đâu?'],
+    keywords: ['đi đâu', 'tham quan', 'chơi gì', 'nên đi', 'điểm đẹp', 'check in', 'chụp ảnh', 'điểm đến'],
+    answer: 'Các điểm đến nổi bật ở Lý Sơn:\n\n'
+        '• Đảo Bé: biển trong, bãi cát nhỏ giữa ghềnh đá\n'
+        '• Cổng Tò Vò: vòm đá núi lửa sát biển, ngắm hoàng hôn\n'
+        '• Chùa Hang: chùa nằm trong hang đá\n'
+        '• Đỉnh Thới Lới: miệng núi lửa cao nhất đảo\n'
+        '• Hang Câu: hang đá ven biển\n'
+        '• Ruộng tỏi: hình ảnh quen thuộc của đảo\n\n'
+        'Xem ảnh và mô tả từng điểm ở Trang chủ.',
+    route: '/home',
+    followUps: ['Chùa Hang', 'Đỉnh Thới Lới', 'Tour Đảo Bé'],
   ),
   KnowledgeEntry(
-    keywords: ['Chùa Hang', 'chùa'],
-    answer: 'Chùa Hang nằm trong hang đá núi lửa sát biển, cách trung tâm khoảng 3 km.\n\n'
-        '• Miễn phí tham quan\n'
-        '• Có mái che nên đi được cả ngày mưa\n'
-        '• Nên đi buổi sáng, kết hợp với Hang Câu gần đó\n'
-        '• Đường đi dễ, xe máy tới được',
-    route: '/map',
-    followUps: ['Hang Câu ở đâu?', 'Thuê xe máy ở đâu?'],
+    keywords: ['Chùa Hang'],
+    live: LiveTopic.sight,
+    sightId: 'sight_chuahang',
+    route: '/sight/sight_chuahang',
+    followUps: ['Hang Câu', 'Thuê xe máy ở đâu?'],
   ),
   KnowledgeEntry(
-    keywords: ['Thới Lới', 'đỉnh', 'núi lửa', 'miệng'],
-    answer: 'Đỉnh Thới Lới — điểm cao nhất Lý Sơn (169m), là miệng núi lửa đã tắt.\n\n'
-        '• View toàn cảnh đảo, rất đẹp\n'
-        '• Có cột cờ Tổ quốc\n'
-        '• Nên đi lúc 15:00–16:30 để tránh nắng và ngắm hoàng hôn\n'
-        '• Đường lên dốc, nên đi xe máy',
-    route: '/map',
-    followUps: ['Cổng Tò Vò ở đâu?', 'Thuê xe máy ở đâu?'],
+    keywords: ['Thới Lới', 'đỉnh Thới Lới', 'núi lửa'],
+    live: LiveTopic.sight,
+    sightId: 'sight_thoiloi',
+    route: '/sight/sight_thoiloi',
+    followUps: ['Cổng Tò Vò', 'Thuê xe máy ở đâu?'],
   ),
   KnowledgeEntry(
-    keywords: ['Tò Vò', 'cổng', 'hoàng hôn'],
-    answer: 'Cổng Tò Vò — vòm đá tự nhiên hình thành từ dung nham núi lửa.\n\n'
-        '• Điểm ngắm hoàng hôn đẹp nhất Lý Sơn\n'
-        '• Nên đến trước 17:00 để chọn góc chụp\n'
-        '• Miễn phí, có bãi đỗ xe\n'
-        '• Kết hợp Đỉnh Thới Lới gần đó',
-    route: '/map',
+    keywords: ['Tò Vò', 'cổng Tò Vò', 'hoàng hôn'],
+    live: LiveTopic.sight,
+    sightId: 'sight_tovo',
+    route: '/sight/sight_tovo',
+    followUps: ['Đi đâu trên đảo?'],
   ),
   KnowledgeEntry(
     keywords: ['Hang Câu'],
-    answer: 'Hang Câu — hang đá lớn ven biển dưới chân núi Thới Lới.\n\n'
-        '• Nước trong xanh, phong cảnh hoang sơ\n'
-        '• Nên đi buổi sáng khi thủy triều rút\n'
-        '• Gần Chùa Hang, đi chung một lộ trình\n'
-        '• Cẩn thận đá trơn khi xuống sát biển',
-    route: '/map',
+    live: LiveTopic.sight,
+    sightId: 'sight_hangcau',
+    route: '/sight/sight_hangcau',
+    followUps: ['Chùa Hang'],
+  ),
+  KnowledgeEntry(
+    keywords: ['Đảo Bé', 'An Bình'],
+    live: LiveTopic.sight,
+    sightId: 'sight_daobe',
+    route: '/sight/sight_daobe',
+    followUps: ['Tour Đảo Bé', 'Lịch tàu hôm nay'],
   ),
 
-  // --- ĐẢO BÉ / TOUR ---
+  // --- CƠ SỞ (lấy từ danh sách trong app) ---
   KnowledgeEntry(
-    keywords: ['Đảo Bé', 'tour', 'lặn', 'san hô', 'cano', 'thuyền thúng'],
-    answer: 'Tour Đảo Bé nửa ngày — trải nghiệm không thể bỏ lỡ!\n\n'
-        '• Giá: 60.000 – 300.000đ/người\n'
-        '• Khởi hành: 06:30 hoặc 07:00\n'
-        '• Gồm: cano khứ hồi + thuyền thúng + lặn san hô\n'
-        '• Thời gian: 4–5 giờ\n'
-        '• Mùa đẹp nhất: tháng 4 – 8\n\n'
-        'Mang kem chống nắng, kính bơi. Không chạm vào san hô.',
-    route: '/place/t1',
-    followUps: ['Đặt tour ở đâu?', 'Mùa nào đẹp nhất?'],
+    keywords: ['tour', 'tour Đảo Bé', 'đặt tour', 'lặn', 'san hô', 'cano', 'ca nô', 'thuyền thúng', 'câu cá'],
+    live: LiveTopic.tour,
+    route: '/booking?seg=tour',
+    followUps: ['Đảo Bé', 'Mùa nào đẹp nhất?'],
   ),
-
-  // --- ĂN UỐNG ---
   KnowledgeEntry(
-    keywords: ['ăn', 'quán', 'hải sản', 'nhà hàng', 'ăn gì', 'quán nào', 'ngon', 'an gi', 'hai san', 'nha hang', 'quan an'],
-    answer: 'Gợi ý quán ăn trên đảo:\n\n'
-        '1. Nhà hàng Long Hiền — hải sản tươi, gỏi tỏi non (★4.3, 55–120k/món)\n'
-        '2. Quán Xuân Truyền — gỏi tỏi Lý Sơn, view biển (★4.4, 30–150k/món)\n\n'
-        'Món nên thử: gỏi tỏi non, cháo nhum, tôm sú biển, sò điệp nướng.\n'
-        'Giá hải sản niêm yết trong app — kiểm tra trước khi gọi.',
+    keywords: ['ăn', 'ăn gì', 'ăn uống', 'quán', 'quán ăn', 'quán nào', 'hải sản', 'nhà hàng', 'gỏi tỏi', 'món ngon'],
+    live: LiveTopic.eat,
     route: '/booking?seg=eat',
-    followUps: ['Đặc sản gì phải thử?', 'Giá hải sản bao nhiêu?'],
+    followUps: ['Đặc sản nào nên mua?', 'Thuê xe máy ở đâu?'],
   ),
   KnowledgeEntry(
-    keywords: ['tỏi', 'đặc sản', 'mua', 'quà', 'hành', 'mang về'],
-    answer: 'Đặc sản Lý Sơn nên mua:\n\n'
-        '• Tỏi một nhánh — đặc biệt chỉ Lý Sơn có, 150–300k/kg\n'
-        '• Hành tím Lý Sơn — ngọt, thơm hơn hành thường\n'
-        '• Rong biển khô — nấu canh hoặc gỏi\n'
-        '• Nước mắm nhĩ — đặc sản địa phương\n\n'
-        'Mua tại chợ An Vĩnh hoặc đặt giao về nhà qua app.',
-    followUps: ['Chợ ở đâu?', 'Có giao hàng không?'],
-  ),
-
-  // --- LƯU TRÚ ---
-  KnowledgeEntry(
-    keywords: ['homestay', 'phòng', 'nghỉ', 'khách sạn', 'lưu trú', 'ở đâu', 'ngủ', 'book phòng', 'phong', 'khach san', 'luu tru', 'o dau'],
-    answer: 'Chỗ ở gợi ý:\n\n'
-        '1. Homestay Cô Thuần — ★4.9, 250k/đêm, Đảo Lớn\n'
-        '   Thân thiện, đón cảng, có bữa sáng\n\n'
-        '2. BeEcolodge — ★4.5, 400–600k/đêm, Đảo Bé\n'
-        '   Bungalow sát biển, lặn san hô trước nhà\n\n'
-        'Nên đặt trước, nhất là dịp lễ 30/4 và hè.',
+    keywords: ['homestay', 'phòng', 'đặt phòng', 'giá phòng', 'nghỉ', 'khách sạn', 'lưu trú', 'chỗ ở', 'ngủ', 'ở lại'],
+    live: LiveTopic.stay,
     route: '/booking?seg=stay',
-    followUps: ['Đảo Lớn hay Đảo Bé?', 'Giá phòng bao nhiêu?'],
+    followUps: ['Thuê xe máy ở đâu?', 'Lần đầu đến Lý Sơn'],
   ),
-
-  // --- THUÊ XE ---
   KnowledgeEntry(
-    keywords: ['xe máy', 'thuê xe', 'xe điện', 'di chuyển', 'đi lại', 'xe', 'grab', 'xe may', 'thue xe', 'di chuyen'],
-    answer: 'Thuê xe trên đảo:\n\n'
-        '1. Xe Võ Gia — ★4.8, 100–150k/ngày, giao tận cảng\n'
-        '2. Xe Thanh Châu — ★4.6, 80–150k/ngày, gần cảng\n'
-        '3. Xe điện tham quan — 50–80k/người, có tài xế\n\n'
-        'Lý Sơn không có Grab. Xe máy là cách đi lại chính.\n'
-        'Đảo nhỏ, vòng quanh Đảo Lớn chỉ mất 30–40 phút.',
+    keywords: ['xe máy', 'thuê xe', 'thuê xe máy', 'xe điện', 'di chuyển', 'đi lại'],
+    live: LiveTopic.bike,
     route: '/booking?seg=bike',
-    followUps: ['Có cần bằng lái không?', 'Đổ xăng ở đâu?'],
+    followUps: ['Đỉnh Thới Lới', 'Đổ xăng ở đâu?'],
+  ),
+  KnowledgeEntry(
+    keywords: ['tỏi', 'đặc sản', 'quà', 'mua quà', 'hành tím', 'mang về'],
+    answer: 'Tỏi là đặc sản nổi tiếng nhất của đảo. Tỏi cô đơn là loại củ chỉ có một tép.\n\n'
+        'Khi mua:\n'
+        '• Hỏi rõ giá theo kg trước\n'
+        '• Hỏi nguồn gốc, vì tỏi Lý Sơn đã được bảo hộ chỉ dẫn địa lý',
+    route: '/sight/sight_toi',
+    followUps: ['Quán ăn trên đảo', 'Đi đâu trên đảo?'],
   ),
 
   // --- THỜI TIẾT ---
   KnowledgeEntry(
-    keywords: ['mưa', 'thời tiết', 'nắng', 'gió', 'mùa', 'tháng mấy', 'khi nào', 'mua', 'thoi tiet', 'nang', 'gio'],
-    answer: 'Thời tiết Lý Sơn:\n\n'
-        '• Mùa đẹp: tháng 3 – 8 (biển lặng, nắng đẹp)\n'
-        '• Mùa mưa: tháng 9 – 2 (có thể biển động)\n'
-        '• Nhiệt độ: 25–32°C quanh năm\n\n'
-        'Mưa trên đảo thường tạnh nhanh (1–2 giờ).\n'
-        'Mang kem chống nắng SPF50+, mũ rộng vành.',
-    followUps: ['Chiều mưa đi đâu?', 'Biển động thì sao?'],
+    keywords: ['mưa', 'thời tiết', 'nắng', 'gió', 'mùa nào', 'mùa đẹp', 'tháng mấy', 'khi nào đi'],
+    answer: 'Biển thường êm hơn vào khoảng tháng 4 đến tháng 8. '
+        'Cuối năm và đầu năm hay có biển động, tàu có thể dừng nhiều ngày.\n\n'
+        'Thời tiết hiện tại (nhiệt độ, gió, sóng) có ở đầu Trang chủ.',
+    route: '/home',
+    followUps: ['Lịch tàu hôm nay', 'Trời mưa đi đâu?'],
   ),
   KnowledgeEntry(
-    keywords: ['chiều mưa', 'mưa đi đâu', 'trời mưa'],
-    answer: 'Chiều mưa trên đảo, bạn có thể:\n\n'
-        '1. Chùa Hang — hang đá có mái che, cách trung tâm 3 km\n'
-        '2. Nhà trưng bày Hải đội Hoàng Sa — trong nhà, miễn phí\n'
-        '3. Cà phê view biển — ngắm mưa, thư giãn\n'
-        '4. Ăn hải sản — quán có mái che, trải nghiệm ngày mưa\n\n'
-        'Mưa thường tạnh sau 1–2 giờ, sau đó có thể ra Cổng Tò Vò ngắm hoàng hôn.',
-    followUps: ['Quán cà phê nào đẹp?', 'Lịch tàu có ảnh hưởng?'],
+    keywords: ['trời mưa', 'chiều mưa', 'mưa đi đâu', 'trời mưa đi đâu', 'chiều mưa đi đâu'],
+    answer: 'Khi trời mưa, bạn có thể:\n\n'
+        '• Ghé Chùa Hang, phần thờ nằm trong hang đá\n'
+        '• Ngồi quán ăn hoặc quán nước\n\n'
+        'Đường và đá ướt rất trơn: đi xe chậm, tránh ghềnh đá sát biển.',
+    followUps: ['Chùa Hang', 'Quán ăn trên đảo'],
   ),
 
   // --- MẸO DU LỊCH ---
   KnowledgeEntry(
-    keywords: ['mẹo', 'lần đầu', 'chuẩn bị', 'mang gì', 'lưu ý', 'kinh nghiệm', 'tips', 'meo', 'lan dau', 'chuan bi', 'kinh nghiem'],
-    answer: 'Mẹo cho người lần đầu đến Lý Sơn:\n\n'
-        '1. Mua vé tàu trước 2–3 ngày, nhất là dịp lễ\n'
-        '2. Có mặt tại cảng Sa Kỳ trước 1 giờ\n'
-        '3. Mang kem chống nắng, kính bơi, dép chống trơn\n'
-        '4. Thuê xe máy ngay khi tới — giao tận cảng\n'
-        '5. Đổi tiền mặt sẵn — ATM trên đảo ít\n'
-        '6. Tải app Lý Sơn Go để xem bản đồ offline\n'
-        '7. Dành ít nhất 2 ngày 1 đêm\n'
-        '8. Thử gỏi tỏi và hải sản tươi!',
-    followUps: ['Thuê xe ở đâu?', 'Nên ở homestay nào?'],
+    keywords: ['mẹo', 'lần đầu', 'lần đầu đến Lý Sơn', 'chuẩn bị', 'mang gì', 'lưu ý', 'kinh nghiệm', 'cẩm nang'],
+    answer: 'Cho người lần đầu đến Lý Sơn:\n\n'
+        '• Kiểm tra lịch tàu ngay trước ngày đi, biển động là tàu dừng\n'
+        '• Mang giấy tờ tùy thân để mua vé tàu\n'
+        '• Mang đủ tiền mặt\n'
+        '• Mang kem chống nắng, mũ, giày bám tốt\n'
+        '• Người dễ say sóng nên chuẩn bị thuốc\n\n'
+        'Cẩm nang trong app có hướng dẫn chi tiết hơn.',
+    route: '/handbook',
+    followUps: ['Lịch tàu hôm nay', 'Đi mấy ngày là đủ?'],
   ),
-
-  // --- LỊCH TRÌNH ---
   KnowledgeEntry(
-    keywords: ['bao lâu', 'mấy ngày', 'lịch trình', 'nên ở', 'kế hoạch'],
-    answer: 'Lịch trình gợi ý 2 ngày 1 đêm:\n\n'
-        'Ngày 1:\n'
-        '• 08:00 – Tàu Sa Kỳ → Lý Sơn\n'
-        '• 09:00 – Nhận xe, gửi đồ homestay\n'
-        '• 10:00 – Chùa Hang + Hang Câu\n'
-        '• 12:00 – Ăn trưa hải sản\n'
-        '• 15:30 – Đỉnh Thới Lới\n'
-        '• 17:30 – Hoàng hôn ở Cổng Tò Vò\n\n'
-        'Ngày 2:\n'
-        '• 06:30 – Tour Đảo Bé (nửa ngày)\n'
-        '• 11:30 – Ăn trưa\n'
-        '• 13:00 – Mua tỏi, đặc sản\n'
-        '• 15:00 – Tàu về Sa Kỳ',
+    keywords: ['bao lâu', 'mấy ngày', 'đi mấy ngày', 'lịch trình', 'kế hoạch', '2 ngày 1 đêm', '3 ngày'],
+    answer: 'App có lịch trình mẫu 1 ngày, 2 ngày 1 đêm và 3 ngày 2 đêm.\n\n'
+        'Giờ trong lịch trình chỉ để tham khảo. Giờ tàu thật xem ở mục Lịch tàu.',
     route: '/itinerary',
-    followUps: ['Nếu có 3 ngày thì sao?', 'Tour Đảo Bé bao nhiêu?'],
+    followUps: ['Lịch tàu hôm nay', 'Đi đâu trên đảo?'],
+  ),
+  KnowledgeEntry(
+    keywords: ['giá', 'bao nhiêu tiền', 'chi phí', 'ngân sách', 'tốn bao nhiêu'],
+    answer: 'Bạn muốn hỏi giá mục nào? Mình có giá tham khảo của một số nơi ở, quán ăn, tour và xe. '
+        'Giá có thể thay đổi, nên hỏi lại trước khi đặt.',
+    followUps: ['Giá phòng', 'Thuê xe máy', 'Tour Đảo Bé', 'Giá vé tàu'],
+  ),
+  KnowledgeEntry(
+    keywords: ['Lý Sơn ở đâu', 'giới thiệu', 'bao xa', 'dân số', 'thuộc tỉnh nào'],
+    answer: 'Lý Sơn là đặc khu thuộc tỉnh Quảng Ngãi, gồm Đảo Lớn và Đảo Bé. '
+        'Đảo hình thành từ núi lửa, nổi tiếng với cây tỏi.\n\n'
+        'Từ đất liền, khách đi tàu cao tốc tại cảng Sa Kỳ.',
+    route: '/home',
+    followUps: ['Lịch tàu hôm nay', 'Lần đầu đến Lý Sơn'],
   ),
 
-  // --- GIÁ CẢ ---
+  // --- KHẨN CẤP ---
   KnowledgeEntry(
-    keywords: ['giá', 'bao nhiêu', 'tiền', 'chi phí', 'ngân sách', 'budget', 'tốn'],
-    answer: 'Chi phí tham khảo cho 2 ngày 1 đêm:\n\n'
-        '• Vé tàu: 360.000đ (khứ hồi)\n'
-        '• Homestay: 250–600k/đêm\n'
-        '• Thuê xe: 100–150k/ngày\n'
-        '• Ăn uống: 150–300k/ngày\n'
-        '• Tour Đảo Bé: 60–300k\n\n'
-        'Tổng: khoảng 1 – 1.5 triệu/người (tiết kiệm)\n'
-        'Giá trong app luôn niêm yết minh bạch.',
-    followUps: ['Thuê xe ở đâu rẻ?', 'Quán nào giá tốt?'],
-  ),
-
-  // --- TỔNG QUAN ---
-  KnowledgeEntry(
-    keywords: ['Lý Sơn', 'ở đâu', 'thuộc', 'cách', 'bao xa', 'giới thiệu'],
-    answer: 'Lý Sơn — huyện đảo thuộc tỉnh Quảng Ngãi, cách đất liền 15 hải lý.\n\n'
-        '• Gồm Đảo Lớn và Đảo Bé\n'
-        '• Hình thành từ núi lửa, có địa chất độc đáo\n'
-        '• Nổi tiếng với tỏi một nhánh và hải sản\n'
-        '• Di tích Hải đội Hoàng Sa\n'
-        '• Dân số khoảng 22.000 người\n\n'
-        'Từ TP.HCM: bay đến Chu Lai (1h15) hoặc Đà Nẵng, rồi xe đến cảng Sa Kỳ.',
-    followUps: ['Đi tàu mất bao lâu?', 'Mẹo cho người lần đầu'],
-  ),
-
-  // --- SOS ---
-  KnowledgeEntry(
-    keywords: ['SOS', 'cấp cứu', 'bệnh viện', 'công an', 'khẩn cấp', 'giúp'],
-    answer: 'Liên hệ khẩn cấp trên đảo:\n\n'
-        '• Trạm y tế Lý Sơn: 0255 3862 115\n'
-        '• Công an huyện: 0255 3862 113\n'
-        '• Đồn biên phòng: 0255 3862 118\n'
-        '• Cảng vụ Sa Kỳ: 0255 3845 999\n\n'
-        'Dùng nút SOS trong tab Tài khoản để gọi nhanh.',
+    keywords: [
+      'SOS', 'cấp cứu', 'bệnh viện', 'trạm y tế', 'công an', 'khẩn cấp', 'số khẩn cấp', 'cứu',
+      'tai nạn', 'đuối nước', 'hỏa hoạn', 'bị cháy', 'cháy nhà', 'mất tích',
+    ],
+    live: LiveTopic.emergency,
     route: '/account',
   ),
 
-  // --- XĂNG ---
+  // --- XĂNG, ATM ---
   KnowledgeEntry(
     keywords: ['xăng', 'đổ xăng', 'cây xăng'],
-    answer: 'Trên Đảo Lớn có vài cây xăng nhỏ, chủ yếu ở khu An Vĩnh gần cảng.\n\n'
-        '• Giá xăng trên đảo cao hơn đất liền khoảng 2–3k/lít\n'
-        '• Đảo nhỏ, đổ đầy bình đi cả ngày được\n'
-        '• Hỏi homestay nếu không tìm thấy cây xăng',
+    answer: 'Mình chưa có vị trí cây xăng đã xác nhận. Bạn hỏi nơi thuê xe hoặc nơi ở, '
+        'và đổ đủ xăng trước khi đi vòng đảo.',
+    followUps: ['Thuê xe máy ở đâu?'],
   ),
-
-  // --- ATM ---
   KnowledgeEntry(
     keywords: ['ATM', 'rút tiền', 'ngân hàng', 'tiền mặt'],
-    answer: 'ATM trên đảo rất ít và hay hết tiền:\n\n'
-        '• Có 1–2 cây ATM Agribank ở An Vĩnh\n'
-        '• Nên đổi tiền mặt sẵn trước khi ra đảo\n'
-        '• Nhiều chỗ chưa nhận chuyển khoản\n'
-        '• Mang đủ tiền mặt cho cả chuyến',
-    followUps: ['Chi phí khoảng bao nhiêu?'],
+    answer: 'Trên đảo ít cây ATM và có lúc hết tiền. Nên mang đủ tiền mặt cho cả chuyến, '
+        'nhất là khi sang Đảo Bé.',
+    route: '/handbook',
+    followUps: ['Lần đầu đến Lý Sơn'],
   ),
 ];
 
 const defaultSuggestions = [
-  'Lần đầu đến Lý Sơn',
-  'Quán hải sản nào ngon?',
   'Lịch tàu hôm nay',
-  'Tour Đảo Bé bao nhiêu?',
+  'Lần đầu đến Lý Sơn',
+  'Quán ăn trên đảo',
+  'Tour Đảo Bé',
   'Thuê xe máy ở đâu?',
-  'Chiều mưa đi đâu?',
+  'Đi đâu trên đảo?',
 ];

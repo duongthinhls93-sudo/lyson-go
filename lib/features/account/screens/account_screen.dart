@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../core/services/firebase_rest.dart';
+import '../../../core/data/contacts.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../auth/data/auth_service.dart';
 import '../../handbook/screens/handbook_screen.dart';
@@ -454,7 +455,7 @@ class _AccountScreenState extends State<AccountScreen> {
           shadowColor: Colors.transparent,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         ),
-        child: const Text('SOS · Gọi cứu hộ và gửi vị trí', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, letterSpacing: 0.3)),
+        child: const Text('SOS · Gọi số khẩn cấp', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, letterSpacing: 0.3)),
       ),
     );
   }
@@ -491,13 +492,14 @@ class _AccountScreenState extends State<AccountScreen> {
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            _sosOption(ctx, 'Công an', '113', Icons.local_police),
-            const SizedBox(height: 10),
-            _sosOption(ctx, 'Cấp cứu', '115', Icons.medical_services),
-            const SizedBox(height: 10),
-            _sosOption(ctx, 'Trạm y tế Lý Sơn', '02553862115', Icons.local_hospital),
-            const SizedBox(height: 10),
-            _sosOption(ctx, 'Cứu nạn biển', '02553822026', Icons.sailing),
+            for (final c in nationalEmergency) ...[
+              _sosOption(ctx, c.name, c.phone, c.icon),
+              const SizedBox(height: 10),
+            ],
+            const Text(
+              'Nói rõ bạn đang ở đảo Lý Sơn, tỉnh Quảng Ngãi, và mốc dễ nhận ra gần đó.',
+              style: TextStyle(fontSize: 13, color: AppColors.muted, height: 1.4),
+            ),
           ],
         ),
         actions: [

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../../../core/data/contacts.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../booking/data/ferry_service.dart';
 import '../../booking/screens/booking_screen.dart';
@@ -265,7 +266,7 @@ class _SeaStatusCardState extends State<SeaStatusCard> {
               Expanded(
                 child: OutlinedButton.icon(
                   onPressed: () async {
-                    final phone = _schedule?.saKyPort?.phone ?? '02553842568';
+                    final phone = _schedule?.saKyPort?.phone ?? PortInfo.saKyPhone;
                     final uri = Uri(scheme: 'tel', path: phone);
                     if (await canLaunchUrl(uri)) {
                       await launchUrl(uri);

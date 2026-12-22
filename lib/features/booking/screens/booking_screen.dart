@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../../../core/data/contacts.dart';
 import '../../../core/theme/app_theme.dart';
 import '../data/ferry_service.dart';
 import '../../../core/services/app_refresh.dart';
@@ -400,9 +401,9 @@ class _BookingScreenState extends State<BookingScreen> {
                       child: Text('Đã xuất cảng', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.muted)),
                     )
                   : ElevatedButton.icon(
-                      onPressed: () => _bookFerry(f),
+                      onPressed: () => _bookFerry(),
                       icon: const Icon(Icons.chat_outlined, size: 16),
-                      label: const Text('Đặt vé qua Zalo'),
+                      label: const Text('Hỏi vé qua Zalo cảng'),
                       style: ElevatedButton.styleFrom(
                         minimumSize: Size.zero,
                         padding: const EdgeInsets.symmetric(vertical: 10),
@@ -439,19 +440,12 @@ class _BookingScreenState extends State<BookingScreen> {
     );
   }
 
-  Future<void> _bookFerry(FerryTrip f) async {
-    final port = f.from == 'Sa Kỳ' ? _schedule?.saKyPort : _schedule?.lySonPort;
-    final phone = port?.zalo ?? '02553842568';
-    final cleanPhone = phone.replaceAll(RegExp(r'[\s\-]'), '');
-    final url = Uri.parse('https://zalo.me/$cleanPhone');
-    if (await canLaunchUrl(url)) {
-      await launchUrl(url, mode: LaunchMode.externalApplication);
-    } else {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Gọi cảng: $phone')),
-        );
-      }
+  Future<void> _bookFerry() async {
+    final ok = await launchUrl(Uri.parse(PortInfo.zaloUrl), mode: LaunchMode.externalApplication);
+    if (!ok && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Không mở được Zalo. Gọi cảng Sa Kỳ: ${PortInfo.saKyPhoneLabel}')),
+      );
     }
   }
 
@@ -510,7 +504,7 @@ class _BookingScreenState extends State<BookingScreen> {
               Expanded(
                 child: OutlinedButton.icon(
                   onPressed: () async {
-                    final phone = _schedule?.saKyPort?.phone ?? '02553842568';
+                    final phone = _schedule?.saKyPort?.phone ?? PortInfo.saKyPhone;
                     final uri = Uri(scheme: 'tel', path: phone);
                     if (await canLaunchUrl(uri)) {
                       await launchUrl(uri);
@@ -576,7 +570,7 @@ class _BookingScreenState extends State<BookingScreen> {
     if (_sortBy == 'name') {
       places.sort((a, b) => a.name.compareTo(b.name));
     } else if (_sortBy == 'price_low') {
-      places.sort((a, b) => a.priceRange.compareTo(b.priceRange));
+      places.sort(comparePrice);
     } else if (_sortBy == 'reviews') {
       places.sort((a, b) => b.reviewCount.compareTo(a.reviewCount));
     }
@@ -667,7 +661,6 @@ class _BookingScreenState extends State<BookingScreen> {
   }
 
   Widget _buildPlaceCard(Place p) {
-    final hasPhone = p.phone.isNotEmpty && !p.phone.startsWith('[');
     final actionLabel = switch (p.category) {
       'stay' => 'Đặt phòng',
       'eat' => 'Đặt bàn',
@@ -705,21 +698,6 @@ class _BookingScreenState extends State<BookingScreen> {
                         child: Icon(_categoryIcon(p.category), color: AppColors.muted, size: 40),
                       ),
                     ),
-                    Positioned(
-                      top: 10,
-                      right: 10,
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                        decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: 0.95),
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Text(
-                          'Mới',
-                          style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.teal, letterSpacing: 0.3),
-                        ),
-                      ),
-                    ),
                   ],
                 ),
               ),
@@ -744,15 +722,15 @@ class _BookingScreenState extends State<BookingScreen> {
                       children: [
                         Expanded(
                           child: Text(
-                            p.priceRange.startsWith('[') ? 'Chưa cập nhật giá' : p.priceRange,
+                            p.hasPrice ? p.priceRange : 'Chưa cập nhật giá',
                             style: TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.w700,
-                              color: p.priceRange.startsWith('[') ? AppColors.muted : AppColors.text,
+                              color: p.hasPrice ? AppColors.text : AppColors.muted,
                             ),
                           ),
                         ),
-                        if (hasPhone) ...[
+                        if (p.hasPhone) ...[
                           _quickActionButton(
                             icon: Icons.chat_outlined,
                             label: actionLabel,

@@ -421,7 +421,7 @@ class _ItineraryScreenState extends State<ItineraryScreen> with SingleTickerProv
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    'Lưu lịch trình mẫu hoặc tạo lịch trình\nriêng với trợ lý AI',
+                    'Xem lịch trình mẫu hoặc hỏi trợ lý\nđể chuẩn bị chuyến đi',
                     style: TextStyle(fontSize: 14, color: AppColors.muted, height: 1.4),
                     textAlign: TextAlign.center,
                   ),

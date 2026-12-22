@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../../../core/data/contacts.dart';
 import '../../../core/theme/app_theme.dart';
 import '../data/handbook_data.dart';
 
@@ -242,16 +243,20 @@ class HandbookScreen extends StatelessWidget {
             style: TextStyle(fontSize: 12, color: AppColors.muted),
           ),
           const SizedBox(height: 12),
-          ...emergencyContacts.map((contact) => _buildEmergencyItem(contact)),
+          ...[...nationalEmergency, ...portContacts].map(_buildEmergencyItem),
+          const Text(
+            localEmergencyNote,
+            style: TextStyle(fontSize: 12, color: AppColors.muted, height: 1.4),
+          ),
         ],
       ),
     );
   }
 
-  Widget _buildEmergencyItem(EmergencyContact contact) {
+  Widget _buildEmergencyItem(PhoneContact contact) {
     return Builder(
       builder: (context) => GestureDetector(
-        onTap: () => _callPhone(context, contact.phone),
+        onTap: () => _callPhone(context, contact.dial),
         child: Container(
           margin: const EdgeInsets.only(bottom: 8),
           padding: const EdgeInsets.all(12),
@@ -270,7 +275,7 @@ class HandbookScreen extends StatelessWidget {
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Icon(
-                  _emergencyIcon(contact.icon),
+                  contact.icon,
                   color: AppColors.red,
                   size: 20,
                 ),
@@ -374,18 +379,6 @@ class HandbookScreen extends StatelessWidget {
       case 'tourism': return 'Du lịch';
       case 'weather': return 'Thời tiết';
       default: return 'Khác';
-    }
-  }
-
-  IconData _emergencyIcon(String icon) {
-    switch (icon) {
-      case 'police': return Icons.local_police;
-      case 'medical': return Icons.medical_services;
-      case 'hospital': return Icons.local_hospital;
-      case 'boat': return Icons.sailing;
-      case 'shield': return Icons.shield;
-      case 'port': return Icons.anchor;
-      default: return Icons.phone;
     }
   }
 }
