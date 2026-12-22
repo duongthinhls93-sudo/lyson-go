@@ -22,7 +22,8 @@ class LocationService {
     return Geolocator.getCurrentPosition(
       locationSettings: const LocationSettings(
         accuracy: LocationAccuracy.high,
-        timeLimit: Duration(seconds: 10),
+        // Không có mạng hỗ trợ, GPS cần lâu hơn để bắt vệ tinh.
+        timeLimit: Duration(seconds: 30),
       ),
     );
   }

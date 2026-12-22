@@ -11,7 +11,6 @@ import '../data/map_data.dart';
 import '../data/map_focus.dart';
 import '../data/map_points.dart';
 import '../../sights/data/sights.dart';
-import '../data/osrm_router.dart';
 import '../data/road_network.dart';
 import '../data/tile_cache.dart';
 import '../../../core/services/favorites.dart';
@@ -39,7 +38,9 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
   List<LatLng>? _routePath;
   double? _routeDistance;
   bool _locating = false;
-  bool _isOsrmRoute = false;
+
+  /// Sai số vị trí GPS, mét.
+  double _accuracy = 0;
 
   @override
   bool get wantKeepAlive => true;
@@ -111,7 +112,8 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
   void _fitRoute(LatLng from, LatLng to) {
     final bounds = LatLngBounds.fromPoints(_routePath ?? [from, to]);
     _mapController.fitCamera(
-      CameraFit.bounds(bounds: bounds, padding: const EdgeInsets.all(80)),
+      // Chừa chỗ cho ô tìm kiếm ở trên và bảng thông tin ở dưới.
+      CameraFit.bounds(bounds: bounds, padding: const EdgeInsets.fromLTRB(45, 150, 45, 330), maxZoom: 17),
     );
   }
 
@@ -122,43 +124,41 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
       _selected = null;
       _routePath = null;
       _routeDistance = null;
-      _isOsrmRoute = false;
     });
 
     try {
-      final userPos = await LocationService.getCurrentPosition();
-      if (userPos != null && mounted) {
-        // Hiện ngay đường đi offline, không phải chờ mạng.
-        final offlineRoute = OfflineRouter.findRoute(userPos, point.position);
-        setState(() {
-          _userLocation = userPos;
-          _routePath = offlineRoute?.$1;
-          _routeDistance = offlineRoute?.$2;
-          _locating = false;
-        });
-        _fitRoute(userPos, point.position);
-
-        // Có mạng thì thay bằng đường chính xác từ OSRM.
-        final online = await OsrmRouter.findRoute(userPos, point.position);
-        if (online != null && mounted && _navigatingTo?.id == point.id) {
-          setState(() {
-            _routePath = online.path;
-            _routeDistance = online.distanceMeters;
-            _isOsrmRoute = true;
-          });
-          _fitRoute(userPos, point.position);
-        }
-      }
+      final pos = await LocationService.getPosition();
+      // Khách có thể đã đóng hoặc chọn điểm khác trong lúc chờ.
+      if (!mounted || _navigatingTo?.id != point.id) return;
+      if (pos == null) return _locationFailed();
+      final here = LatLng(pos.latitude, pos.longitude);
+      // Đường tính ngay trong máy nên có mạng hay không cũng như nhau.
+      final route = OfflineRouter.findRoute(here, point.position);
+      setState(() {
+        _userLocation = here;
+        _accuracy = pos.accuracy;
+        _routePath = route?.$1;
+        _routeDistance = route?.$2;
+        _locating = false;
+      });
+      _fitRoute(here, point.position);
     } catch (e) {
-      if (!mounted) return;
-      setState(() => _locating = false);
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Không lấy được vị trí. Vui lòng cho phép truy cập GPS.'),
-          backgroundColor: AppColors.red,
-        ),
-      );
+      if (mounted) _locationFailed();
     }
+  }
+
+  void _locationFailed() {
+    setState(() {
+      _locating = false;
+      _userLocation = null;
+    });
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Chưa bắt được vị trí. Bạn bật định vị, cho phép app dùng vị trí, '
+            'ra chỗ thoáng rồi thử lại.'),
+        backgroundColor: AppColors.red,
+      ),
+    );
   }
 
   void _stopNavigation() {
@@ -167,7 +167,6 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
       _userLocation = null;
       _routePath = null;
       _routeDistance = null;
-      _isOsrmRoute = false;
     });
     _mapController.fitCamera(_islandFit);
   }
@@ -252,7 +251,6 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
       _navigatingTo = null;
       _routePath = null;
       _routeDistance = null;
-      _isOsrmRoute = false;
       _selected = point;
     });
     _mapController.move(point.position, math.max(_mapController.camera.zoom, 15.5), offset: const Offset(0, -90));
@@ -878,7 +876,6 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
     }
 
     final dist = _routeDistance ?? _distanceMeters(_userLocation!, point.position);
-    final isRoadRoute = _routePath != null && _routePath!.length > 2;
     final walkTime = _formatTime(dist, 4.5);
     final bikeTime = _formatTime(dist, 20);
 
@@ -928,61 +925,76 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
             ],
           ),
           const SizedBox(height: 14),
-          Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              color: AppColors.ground,
-              borderRadius: BorderRadius.circular(12),
+          if (_routePath == null)
+            Text(
+              'Không có đường bộ từ chỗ bạn tới đây (cách ${_formatDistance(dist)} đường chim bay). '
+              'Bạn cần đi tàu hoặc ca nô, tới đảo rồi bấm Cập nhật.',
+              style: const TextStyle(fontSize: 14, height: 1.45, color: AppColors.textSecondary),
+            )
+          else
+            Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: AppColors.ground,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      children: [
+                        Icon(LucideIcons.ruler, size: 20, color: AppColors.teal),
+                        const SizedBox(height: 4),
+                        Text(
+                          _formatDistance(dist),
+                          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.teal),
+                        ),
+                        Text(
+                          'theo đường',
+                          style: TextStyle(fontSize: 11, color: AppColors.muted),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Container(width: 1, height: 40, color: AppColors.border),
+                  Expanded(
+                    child: Column(
+                      children: [
+                        const Icon(LucideIcons.footprints, size: 20, color: AppColors.green),
+                        const SizedBox(height: 4),
+                        Text(
+                          walkTime,
+                          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.green),
+                        ),
+                        Text('đi bộ', style: TextStyle(fontSize: 11, color: AppColors.muted)),
+                      ],
+                    ),
+                  ),
+                  Container(width: 1, height: 40, color: AppColors.border),
+                  Expanded(
+                    child: Column(
+                      children: [
+                        const Icon(LucideIcons.motorbike, size: 20, color: AppColors.teal),
+                        const SizedBox(height: 4),
+                        Text(
+                          bikeTime,
+                          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.teal),
+                        ),
+                        Text('xe máy', style: TextStyle(fontSize: 11, color: AppColors.muted)),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    children: [
-                      Icon(LucideIcons.ruler, size: 20, color: AppColors.teal),
-                      const SizedBox(height: 4),
-                      Text(
-                        _formatDistance(dist),
-                        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.teal),
-                      ),
-                      Text(
-                        _isOsrmRoute ? 'theo đường thực' : (isRoadRoute ? 'theo đường' : 'đường chim bay'),
-                        style: TextStyle(fontSize: 11, color: AppColors.muted),
-                      ),
-                    ],
-                  ),
-                ),
-                Container(width: 1, height: 40, color: AppColors.border),
-                Expanded(
-                  child: Column(
-                    children: [
-                      const Icon(LucideIcons.footprints, size: 20, color: AppColors.green),
-                      const SizedBox(height: 4),
-                      Text(
-                        walkTime,
-                        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.green),
-                      ),
-                      Text('đi bộ', style: TextStyle(fontSize: 11, color: AppColors.muted)),
-                    ],
-                  ),
-                ),
-                Container(width: 1, height: 40, color: AppColors.border),
-                Expanded(
-                  child: Column(
-                    children: [
-                      const Icon(LucideIcons.motorbike, size: 20, color: AppColors.teal),
-                      const SizedBox(height: 4),
-                      Text(
-                        bikeTime,
-                        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.teal),
-                      ),
-                      Text('xe máy', style: TextStyle(fontSize: 11, color: AppColors.muted)),
-                    ],
-                  ),
-                ),
-              ],
+          if (_accuracy > 80) ...[
+            const SizedBox(height: 10),
+            Text(
+              'Vị trí của bạn có thể lệch khoảng ${_formatDistance(_accuracy)}. '
+              'Ra chỗ thoáng rồi bấm Cập nhật để đường đi đúng hơn.',
+              style: const TextStyle(fontSize: 13, height: 1.4, color: AppColors.redText),
             ),
-          ),
+          ],
           const SizedBox(height: 12),
           Row(
             children: [
