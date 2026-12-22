@@ -1,16 +1,26 @@
 {
   "source": "cangsaky.com.vn",
-  "scraped_at": "2026-12-22T07:30:55.500Z",
+  "scraped_at": "2026-12-22T08:35:47.339Z",
   "sea_status": {
-    "updated_at": "2026-12-22T07:30:55.500Z",
+    "updated_at": "2026-12-22T08:35:47.339Z",
     "suspended_until": null,
-    "resume_estimate": null,
+    "resume_estimate": "Từ ngày 23/12/2026",
     "notice_image": "https://cangsaky.com.vn/uploads/banners/0a15d127-58de-4d3e-9639-f68fb691b0ae.png",
-    "level": "warning",
-    "message": "Hôm nay trang cảng chưa có chuyến tàu",
-    "detail": "Có thể tàu tạm dừng hoặc cảng chưa đăng lịch. Cần kiểm tra lại với cảng Sa Kỳ. Bấm \"Xem thông báo của cảng Sa Kỳ\" để xem bản gốc."
+    "level": "suspended",
+    "message": "Hôm nay chưa xuất tàu",
+    "detail": "Cảng Sa Kỳ dự kiến tàu chạy trở lại từ ngày 23/12/2026. Cần kiểm tra lại với cảng Sa Kỳ trước khi đi. Bấm \"Xem thông báo của cảng Sa Kỳ\" để xem bản gốc."
   },
   "port_ban": null,
+  "port_resume": {
+    "image": "https://cangsaky.com.vn/uploads/banners/0a15d127-58de-4d3e-9639-f68fb691b0ae.png",
+    "text": "4 Ñ#TnönGø BÁO =\n` Sa Kỳ - Lý Sơn\n\nDự kiến tàu hoạt động trở lại vào\n\nngày 23/12/2026\n\nKính mong Quý hành khách, doanh nghiệp và các đơn vị liên quan\nquan tâm, theo dõi các thông báo tiếp theo.\n",
+    "kind": "resume",
+    "from": "2026-12-23",
+    "until": null,
+    "untilFurtherNotice": true,
+    "summary": "Cảng Sa Kỳ dự kiến tàu chạy trở lại từ ngày 23/12/2026",
+    "expected": true
+  },
   "port_notices": [
     {
       "image": "https://cangsaky.com.vn/uploads/banners/0a15d127-58de-4d3e-9639-f68fb691b0ae.png",
@@ -18,6 +28,11 @@
       "kind": "resume"
     }
   ],
+  "notified": {
+    "group": "stop",
+    "key": "ban|2026-12-22|",
+    "at": "2026-12-21T23:33:44Z"
+  },
   "port_contacts": {
     "sa_ky": {
       "name": "Cảng Sa Kỳ",
@@ -34,7 +49,9 @@
     {
       "date": "2026-12-22",
       "display": "22/12/2026",
-      "ferries": []
+      "ferries": [],
+      "suspended": true,
+      "note": "Cảng Sa Kỳ dự kiến tàu chạy trở lại từ ngày 23/12/2026"
     },
     {
       "date": "2026-12-23",
@@ -48,7 +65,7 @@
           "boat": "An Vĩnh Express 01",
           "duration": "35 phút",
           "price": "180.000đ",
-          "seats": 100
+          "seats": 87
         },
         {
           "depart": "09:00",
@@ -68,7 +85,7 @@
           "boat": "An Vĩnh Express 01",
           "duration": "35 phút",
           "price": "180.000đ",
-          "seats": 156
+          "seats": 139
         },
         {
           "depart": "15:00",
@@ -94,7 +111,7 @@
           "boat": "Super 2 Biển Đông",
           "duration": "45 phút",
           "price": "180.000đ",
-          "seats": 148
+          "seats": 146
         },
         {
           "depart": "08:00",
@@ -124,7 +141,7 @@
           "boat": "Siêu Tốc Hòa Bình",
           "duration": "45 phút",
           "price": "180.000đ",
-          "seats": 145
+          "seats": 143
         }
       ]
     }

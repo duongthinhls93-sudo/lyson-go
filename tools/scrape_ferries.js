@@ -7,7 +7,8 @@
 
 const fs = require('fs');
 const path = require('path');
-const { analyzeNotice, banCovers, decideBan, ocrImage, fmt } = require('./port_notice');
+const { ocrImage } = require('./port_notice');
+const { buildStatus } = require('./port_status');
 
 const outPath = path.join(__dirname, '..', 'assets', 'data', 'ferries.json');
 
@@ -57,7 +58,8 @@ async function scrape() {
   // Cảng hay đăng thông báo dạng ảnh trong cửa sổ bật lên (vd. "Không xuất tàu").
   // Ghi lại link ảnh để app cho xem, rồi đóng cửa sổ để không che lịch.
   const noticeImages = await page.evaluate(() => {
-    const imgs = [...document.querySelectorAll('#modal_popup.in img, .modal.in img')]
+    // #modal_popup có sẵn trong trang ngay cả khi cửa sổ chưa kịp bật lên.
+    const imgs = [...document.querySelectorAll('#modal_popup img, .modal.in img')]
       .map(i => i.src)
       .filter(src => /^https:\/\/cangsaky\.com\.vn\//.test(src));
     document.querySelectorAll('.modal, .modal-backdrop').forEach(el => el.remove());
@@ -69,7 +71,7 @@ async function scrape() {
   // Đọc chữ trong ảnh thông báo (OCR). Ảnh đã đọc lần trước thì dùng lại kết quả.
   const previous = readPrevious();
   const known = {};
-  for (const n of previous.port_notices || []) known[n.image] = n.text;
+  for (const n of previous.port_notices || []) if (n.text != null) known[n.image] = n.text;
   const noticeTexts = [];
   for (const url of noticeImages) {
     let text = known[url];
@@ -81,7 +83,7 @@ async function scrape() {
         console.log(`  Không tải được ảnh thông báo: ${e.message.split('\n')[0]}`);
       }
     }
-    noticeTexts.push({ image: url, text: text || null });
+    noticeTexts.push({ image: url, text: text ?? null });
     if (text) console.log(`  Chữ trong thông báo: ${text.replace(/\s+/g, ' ').trim().slice(0, 200)}`);
   }
 
@@ -185,102 +187,27 @@ async function scrape() {
   }
 
   const todayIso = dates[0] ? dates[0].split('/').reverse().join('-') : '';
-  const today = result.days.find(d => d.date === todayIso);
-  const hasTripsToday = !!today && today.ferries.length > 0;
-
-  // ---- Thông báo của cảng: cấm tàu / chạy lại ----
-  const notices = noticeTexts.map(n => ({
-    ...n,
-    ...(n.text ? analyzeNotice(n.text, todayIso) : { kind: 'unread' }),
-  }));
-  const shownBan = notices.find(n => n.kind === 'ban');
-  const shownResume = notices.find(n => n.kind === 'resume');
-
-  const prevBan = previous.port_ban && previous.port_ban.kind === 'ban' ? previous.port_ban : null;
-  const { ban, source: banSource } = decideBan({
-    shownBan, shownResume, prevBan, hasTripsToday, todayIso, now: result.scraped_at,
+  const status = buildStatus({
+    days: result.days, notices: noticeTexts, previous, todayIso, now: result.scraped_at,
   });
-  if (ban) console.log(`Lệnh cấm tàu (${banSource === 'shown' ? 'đang đăng' : 'đã nhớ'}): ${ban.summary}`);
-  else if (prevBan) console.log('Lệnh cấm tàu trước đó đã hết hiệu lực.');
-
-  for (const day of result.days) {
-    if (banCovers(ban, day.date, todayIso)) {
-      day.suspended = true;
-      day.note = 'Không xuất tàu theo thông báo của cảng Sa Kỳ';
-    }
-  }
-
-  const noticeImage = (ban && ban.image) || (shownResume && shownResume.image) || noticeImages[0] || null;
-  const noticeNote = noticeImage ? ' Bấm "Xem thông báo của cảng Sa Kỳ" để xem bản gốc.' : '';
-  const base = {
-    updated_at: result.scraped_at,
-    suspended_until: null,
-    resume_estimate: null,
-    notice_image: noticeImage,
-  };
-  let seaStatus;
-  if (ban && banCovers(ban, todayIso, todayIso)) {
-    seaStatus = {
-      ...base,
-      level: 'suspended',
-      message: 'Cảng thông báo không xuất tàu',
-      detail:
-        `${ban.summary}.` +
-        (banSource === 'remembered' ? ' Cảng đã gỡ ảnh thông báo nhưng chưa đăng lại chuyến tàu nào.' : '') +
-        ' Cần kiểm tra lại với cảng Sa Kỳ trước khi đi.' +
-        noticeNote,
-      suspended_until: ban.until || null,
-      resume_estimate: ban.until
-        ? `Sau ngày ${fmt(ban.until)}`
-        : ban.untilFurtherNotice
-          ? 'Khi cảng có thông báo mới'
-          : null,
-    };
-  } else if (ban) {
-    seaStatus = {
-      ...base,
-      level: 'warning',
-      message: `Cảng thông báo không xuất tàu từ ${fmt(ban.from)}`,
-      detail: `${ban.summary}. Cần kiểm tra lại với cảng Sa Kỳ.` + noticeNote,
-      suspended_until: ban.until || null,
-    };
-  } else if (hasTripsToday) {
-    seaStatus = {
-      ...base,
-      level: 'ok',
-      message: 'Tàu chạy theo lịch cảng Sa Kỳ',
-      detail:
-        (shownResume ? `${shownResume.summary}. ` : '') +
-        'Lịch lấy tự động từ cangsaky.com.vn. Khi biển động, cần kiểm tra lại với cảng Sa Kỳ.' +
-        noticeNote,
-    };
-  } else if (total === 0) {
-    // Trang cảng tải bình thường nhưng không có chuyến nào trong 3 ngày.
-    seaStatus = {
-      ...base,
-      level: 'suspended',
-      message: 'Trang cảng không có chuyến tàu nào',
-      detail:
-        `Trang cangsaky.com.vn không đăng chuyến tàu nào từ ${result.days[0].display} đến ${result.days[result.days.length - 1].display}. Tàu có thể đang tạm dừng. Cần kiểm tra lại với cảng Sa Kỳ.` +
-        noticeNote,
-    };
-  } else {
-    seaStatus = {
-      ...base,
-      level: 'warning',
-      message: 'Hôm nay trang cảng chưa có chuyến tàu',
-      detail: 'Có thể tàu tạm dừng hoặc cảng chưa đăng lịch. Cần kiểm tra lại với cảng Sa Kỳ.' + noticeNote,
-    };
+  if (status.port_ban) {
+    console.log(`Lệnh cấm tàu (${status.banSource === 'shown' ? 'đang đăng' : 'đã nhớ'}): ${status.port_ban.summary}`);
+  } else if (status.port_resume) {
+    console.log(`Thông báo chạy lại: ${status.port_resume.summary}`);
+  } else if (previous.port_ban) {
+    console.log('Lệnh cấm tàu trước đó đã hết hiệu lực.');
   }
 
   const output = {
     source: result.source,
     scraped_at: result.scraped_at,
-    sea_status: seaStatus,
-    port_ban: ban,
-    port_notices: notices.map(({ image, text, kind }) => ({ image, text, kind })),
+    sea_status: status.sea_status,
+    port_ban: status.port_ban,
+    port_resume: status.port_resume,
+    port_notices: status.port_notices,
+    notified: previous.notified || null, // tin đã báo gần nhất, xem push_alert.js
     port_contacts: previous.port_contacts || {},
-    days: result.days,
+    days: status.days,
   };
 
   fs.writeFileSync(outPath, JSON.stringify(output, null, 2) + '\n', 'utf8');

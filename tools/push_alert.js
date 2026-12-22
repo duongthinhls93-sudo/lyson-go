@@ -1,20 +1,34 @@
-// Quyết định có gửi thông báo đẩy hay không, dựa trên lịch tàu cũ và mới.
-// Chỉ gửi khi trạng thái THAY ĐỔI, để người dùng không bị báo lặp lại:
-// - Cảng đăng thông báo cấm tàu mới (hoặc đổi ngày cấm).
-// - Trang cảng hết sạch chuyến tàu (khi không đọc được thông báo).
-// - Tàu chạy lại sau khi bị cấm/hết chuyến.
+// Quyết định có gửi thông báo đẩy hay không.
+//
+// So trạng thái tàu bây giờ với TIN ĐÃ BÁO gần nhất (ferries.json → notified),
+// không so với lần lấy lịch trước. Nhờ vậy:
+// - Mỗi tin chỉ báo một lần, dù kiểm tra 10 phút một lần.
+// - Gửi lỗi thì lần kiểm tra sau gửi lại, không mất tin.
+// - Tàu chạy lại sau nhiều bước trung gian vẫn được báo.
 
-/** Trạng thái rút gọn của một bản lịch tàu. */
-function stateOf(schedule) {
-  if (!schedule || !schedule.sea_status) return { kind: 'unknown', key: 'unknown' };
+/** Trước giờ này (giờ Việt Nam) cảng còn có thể đăng lệnh cấm cho hôm nay. */
+const MORNING_NOTICE_HOUR = 6;
+
+/**
+ * Trạng thái rút gọn của một bản lịch tàu.
+ * group: 'stop' = đang/sắp ngừng, 'run' = chạy/sắp chạy lại, null = chưa rõ.
+ */
+function stateOf(schedule, todayIso) {
+  if (!schedule || !schedule.sea_status) return { kind: 'unknown', group: null, key: null };
   const ban = schedule.port_ban;
   if (ban && ban.kind === 'ban') {
-    return { kind: 'ban', key: ['ban', ban.image || '', ban.from || '', ban.until || ''].join('|') };
+    // Theo ngày cấm, không theo link ảnh: cảng đăng lại cùng nội dung thì không báo lặp.
+    const id = ban.from || ban.until ? `${ban.from || ''}|${ban.until || ''}` : ban.image || '';
+    return { kind: 'ban', group: 'stop', key: `ban|${id}` };
   }
   const level = schedule.sea_status.level;
-  if (level === 'suspended') return { kind: 'no_trips', key: 'no_trips' };
-  if (level === 'ok') return { kind: 'ok', key: 'ok' };
-  return { kind: 'other', key: 'other' };
+  if (level === 'ok') return { kind: 'ok', group: 'run', key: 'ok' };
+  const resume = schedule.port_resume;
+  if (resume && (!resume.from || !todayIso || resume.from >= todayIso)) {
+    return { kind: 'resume_notice', group: 'run', key: `resume|${resume.from || resume.image || ''}` };
+  }
+  if (level === 'suspended') return { kind: 'no_trips', group: 'stop', key: 'no_trips' };
+  return { kind: 'other', group: null, key: null };
 }
 
 function todayTrips(schedule, todayIso) {
@@ -25,39 +39,75 @@ function todayTrips(schedule, todayIso) {
 }
 
 /**
- * @returns {{title:string, body:string, kind:string}|null}
+ * @param {{group:string,key:string}|null} notified  tin đã báo gần nhất
+ * @param {object} next  lịch tàu mới
+ * @param {string} todayIso
+ * @param {number} vnHour  giờ Việt Nam hiện tại (0–23)
+ * @returns {{alert:{title:string,body:string,kind:string}|null, notified:object|null}}
+ *   notified: trạng thái cần ghi lại (sau khi gửi xong, nếu có alert).
  */
-function decideAlert(prev, next, todayIso) {
-  const a = stateOf(prev);
-  const b = stateOf(next);
-  if (a.key === b.key || b.kind === 'unknown') return null;
+function decideAlert(notified, next, todayIso, vnHour) {
+  const s = stateOf(next, todayIso);
+  const keep = { alert: null, notified };
+  if (!s.key || (notified && notified.key === s.key)) return keep;
+  const mark = { group: s.group, key: s.key };
   const check = ' Cần kiểm tra lại với cảng Sa Kỳ.';
 
-  if (b.kind === 'ban') {
+  if (s.kind === 'ban') {
     const ban = next.port_ban;
     const startsLater = next.sea_status.level !== 'suspended';
     return {
-      kind: 'ban',
-      title: startsLater ? 'Tàu Sa Kỳ – Lý Sơn sắp ngừng chạy' : 'Tàu Sa Kỳ – Lý Sơn: không xuất tàu',
-      body: `${ban.summary}.${check}`,
+      notified: mark,
+      alert: {
+        kind: 'ban',
+        title: startsLater ? 'Tàu Sa Kỳ – Lý Sơn sắp ngừng chạy' : 'Tàu Sa Kỳ – Lý Sơn: không xuất tàu',
+        body: `${ban.summary}.${check}`,
+      },
     };
   }
-  if (b.kind === 'no_trips' && a.kind === 'ok') {
+
+  if (s.kind === 'no_trips') {
+    // Đã báo ngừng rồi thì "không có chuyến" không phải tin mới.
+    if (!notified || notified.key !== 'ok') return keep;
     return {
-      kind: 'no_trips',
-      title: 'Trang cảng không có chuyến tàu nào',
-      body: `Tàu Sa Kỳ – Lý Sơn có thể đang tạm dừng.${check}`,
+      notified: mark,
+      alert: {
+        kind: 'no_trips',
+        title: 'Trang cảng không có chuyến tàu nào',
+        body: `Tàu Sa Kỳ – Lý Sơn có thể đang tạm dừng.${check}`,
+      },
     };
   }
-  if (b.kind === 'ok' && (a.kind === 'ban' || a.kind === 'no_trips')) {
-    const trips = todayTrips(next, todayIso);
+
+  if (s.kind === 'resume_notice') {
+    if (!notified || notified.key === 'ok') return keep;
+    const expected = next.port_resume.expected;
     return {
+      notified: mark,
+      alert: {
+        kind: 'resume',
+        title: expected ? 'Tàu Sa Kỳ – Lý Sơn dự kiến chạy lại' : 'Tàu Sa Kỳ – Lý Sơn sắp chạy lại',
+        body: `${next.port_resume.summary}.${check}`,
+      },
+    };
+  }
+
+  // Hôm nay có chuyến trở lại.
+  if (!notified) return { alert: null, notified: mark };
+  const resume = next.port_resume;
+  const confirmed = !!resume && !resume.expected;
+  // Mới chỉ thấy lịch chuyến (hoặc "dự kiến"): sáng sớm cảng vẫn có thể cấm tàu,
+  // nên chờ hết giờ cảng hay cập nhật rồi mới báo là chạy lại.
+  if (!confirmed && vnHour < MORNING_NOTICE_HOUR) return keep;
+  const trips = todayTrips(next, todayIso);
+  return {
+    notified: mark,
+    alert: {
       kind: 'resume',
       title: 'Tàu Sa Kỳ – Lý Sơn chạy lại',
       body: `Trang cảng đã có chuyến tàu trở lại.${trips ? ' ' + trips : ''}${check}`,
-    };
-  }
-  return null;
+    },
+  };
 }
 
-module.exports = { decideAlert, stateOf };
+module.exports = { decideAlert, stateOf, MORNING_NOTICE_HOUR };

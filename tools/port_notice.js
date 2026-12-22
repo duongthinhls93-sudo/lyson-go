@@ -31,10 +31,21 @@ const BAN_PATTERNS = [
   /khong (chay|khai thac|hoat dong|van chuyen)( tau)?/,
 ];
 
+// Lệnh cấm nói thẳng: luôn thắng, kể cả khi cùng ảnh có nhắc chuyện chạy lại
+// (vd. "KHÔNG XUẤT TÀU ... khi tàu hoạt động trở lại cảng sẽ thông báo").
+// Báo nhầm là có tàu nguy hiểm hơn báo nhầm là chưa có tàu.
+const STRONG_BAN_PATTERNS = [
+  /khong (duoc )?xuat (tau|ben)/,
+  /cam (tau|xuat ben|ra khoi)/,
+  /chua (the )?(xuat|hoat dong|chay|khai thac)/,
+];
+
 // Cụm từ báo tàu chạy lại: ưu tiên hơn BAN (vd. "sau thời gian tạm dừng, tàu hoạt động trở lại").
 const RESUME_PATTERNS = [
-  /(hoat dong|chay|khai thac|xuat ben|van tai) (tau )?tro lai/,
+  /(hoat dong|chay|khai thac|xuat ben|van tai) (tau )?(tro )?lai/,
   /xuat tau (tro )?lai/,
+  /xuat (tau|ben) binh thuong/,
+  /tiep tuc (xuat|hoat dong|chay|khai thac|van chuyen)/,
   /cho phep (tau )?(xuat ben|hoat dong|chay)/,
   /(hoat dong|chay|khai thac) binh thuong/,
 ];
@@ -59,14 +70,15 @@ function fmt(iso) {
  * @param {string} text  chữ đọc được từ ảnh thông báo
  * @param {string} todayIso  hôm nay theo giờ Việt Nam, dạng yyyy-mm-dd
  * @returns {{kind:'ban'|'resume'|'other', from:string|null, until:string|null,
- *            untilFurtherNotice:boolean, summary:string}}
+ *            untilFurtherNotice:boolean, summary:string, expected?:boolean}}
  */
 function analyzeNotice(text, todayIso) {
   const p = plain(text);
   const year = Number((todayIso || '').slice(0, 4)) || new Date().getFullYear();
 
-  const isResume = RESUME_PATTERNS.some(r => r.test(p));
-  const isBan = !isResume && BAN_PATTERNS.some(r => r.test(p));
+  const strongBan = STRONG_BAN_PATTERNS.some(r => r.test(p));
+  const isResume = !strongBan && RESUME_PATTERNS.some(r => r.test(p));
+  const isBan = strongBan || (!isResume && BAN_PATTERNS.some(r => r.test(p)));
   const kind = isResume ? 'resume' : isBan ? 'ban' : 'other';
 
   // "đến (hết) ngày 22/12/2026" = ngày kết thúc; ngày còn lại đầu tiên = ngày bắt đầu.
@@ -83,6 +95,11 @@ function analyzeNotice(text, todayIso) {
     }
   }
 
+  // Ngày ghi ngay sau chữ "trở lại" là ngày chạy lại, không phải ngày đầu tiên trong ảnh.
+  const back = p.match(/\blai\b[^0-9]{0,40}?(\d{1,2})\s*[/.-]\s*(\d{1,2})(?:\s*[/.-]\s*(\d{4}))?/);
+  if (isResume && back) from = toIso(back[1], back[2], back[3], year) || from;
+  const expected = isResume && /du kien/.test(p);
+
   const untilFurtherNotice = /(co |den khi co |cho den khi co )?thong bao moi|thong bao tiep theo/.test(p) && !until;
 
   let summary = '';
@@ -92,10 +109,10 @@ function analyzeNotice(text, todayIso) {
     if (until) summary += ` đến hết ngày ${fmt(until)}`;
     else if (untilFurtherNotice) summary += ', cho đến khi có thông báo mới';
   } else if (kind === 'resume') {
-    summary = 'Cảng Sa Kỳ thông báo tàu chạy trở lại';
+    summary = expected ? 'Cảng Sa Kỳ dự kiến tàu chạy trở lại' : 'Cảng Sa Kỳ thông báo tàu chạy trở lại';
     if (from) summary += ` từ ngày ${fmt(from)}`;
   }
-  return { kind, from, until, untilFurtherNotice, summary };
+  return { kind, from, until, untilFurtherNotice, summary, ...(isResume ? { expected } : {}) };
 }
 
 /** Thông báo cấm tàu có áp dụng cho ngày dayIso không. */
@@ -114,8 +131,18 @@ function banCovers(notice, dayIso, todayIso) {
  *   (thông báo ghi "cho đến khi có thông báo mới").
  * - Gỡ lệnh cấm khi: cảng đăng thông báo chạy lại, hôm nay có chuyến tàu trở lại,
  *   hoặc đã qua ngày kết thúc ghi trong thông báo.
+ * - Còn ảnh thông báo chưa đọc được thì chưa gỡ lệnh cấm chỉ vì thấy lịch chuyến.
+ * - Trang đăng cả ảnh cấm lẫn ảnh chạy lại: tin nào áp dụng muộn hơn thì theo.
  */
-function decideBan({ shownBan, shownResume, prevBan, hasTripsToday, todayIso, now }) {
+function decideBan({ shownBan, shownResume, prevBan, hasTripsToday, hasUnread, todayIso, now }) {
+  const resume = shownResume || null;
+  const resumeWins =
+    !!resume &&
+    (!shownBan ||
+      (resume.from && shownBan.from
+        ? resume.from > shownBan.from
+        : !!prevBan && prevBan.image === shownBan.image));
+  if (resumeWins) return { ban: null, resume, source: '' };
   if (shownBan) {
     return {
       ban: {
@@ -123,13 +150,15 @@ function decideBan({ shownBan, shownResume, prevBan, hasTripsToday, todayIso, no
         first_seen: prevBan && prevBan.image === shownBan.image ? prevBan.first_seen : now,
         last_seen: now,
       },
+      resume: null,
       source: 'shown',
     };
   }
-  if (prevBan && !shownResume && !hasTripsToday && !(prevBan.until && prevBan.until < todayIso)) {
-    return { ban: prevBan, source: 'remembered' };
+  const ended = !!prevBan && !!prevBan.until && prevBan.until < todayIso;
+  if (prevBan && !ended && (!hasTripsToday || hasUnread)) {
+    return { ban: prevBan, resume: null, source: 'remembered' };
   }
-  return { ban: null, source: '' };
+  return { ban: null, resume: null, source: '' };
 }
 
 /** Đọc chữ trong ảnh. Trả về null nếu máy chưa cài Tesseract hoặc đọc lỗi. */

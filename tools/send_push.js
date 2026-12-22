@@ -1,30 +1,16 @@
 #!/usr/bin/env node
-// Gửi thông báo đẩy khi trạng thái tàu đổi (gọi sau scrape_ferries.js).
+// Gửi thông báo đẩy tới các máy đã bật. watch_port.js gọi sendAlert() khi có tin mới.
 //
-// Cách dùng: node tools/send_push.js <ferries.json cũ> <ferries.json mới>
+// Chạy tay: node tools/send_push.js --check | --test
 // Cần biến môi trường FIREBASE_SERVICE_ACCOUNT = nội dung file khoá tài khoản dịch vụ
 // Firebase (lưu trong GitHub Secrets, KHÔNG để trong code). Thiếu thì chỉ in ra và bỏ qua.
-// Thêm --dry-run để chỉ in nội dung sẽ gửi.
+// --check: thử quyền gửi mà KHÔNG gửi thật. --test: gửi thật một thông báo thử.
 
-const fs = require('fs');
 const crypto = require('crypto');
-const { decideAlert } = require('./push_alert');
 
 const PROJECT = 'lyson-go';
 const APP_URL = 'https://duongthinhls93-sudo.github.io/lyson-go/';
 const TOPIC = 'ferry_alerts';
-
-function readJson(p) {
-  try {
-    return JSON.parse(fs.readFileSync(p, 'utf8'));
-  } catch {
-    return null;
-  }
-}
-
-function vnToday() {
-  return new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
-}
 
 const b64url = buf =>
   Buffer.from(buf).toString('base64').replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
@@ -87,6 +73,8 @@ function buildMessage(alert, target) {
       notification: { title: alert.title, body: alert.body },
       data: { type: 'ferry_status', kind: alert.kind },
       webpush: {
+        // Urgency high: máy đang ngủ lúc sáng sớm vẫn nhận ngay. Tin cũ quá 12 giờ thì bỏ.
+        headers: { Urgency: 'high', TTL: '43200' },
         notification: { icon: `${APP_URL}icons/Icon-192.png`, tag: 'ferry-status', renotify: true },
         fcm_options: { link: `${APP_URL}#/ferry` },
       },
@@ -113,84 +101,72 @@ async function send(token, alert, target, validateOnly = false) {
   return status;
 }
 
-async function main() {
-  const args = process.argv.slice(2);
-  const dryRun = args.includes('--dry-run');
-  const check = args.includes('--check');
-  const test = args.includes('--test');
-
-  if (check || test) {
-    // --check: thử quyền gửi mà KHÔNG gửi thật. --test: gửi thật một thông báo thử.
-    const raw = process.env.FIREBASE_SERVICE_ACCOUNT;
-    if (!raw) throw new Error('Chưa có FIREBASE_SERVICE_ACCOUNT trong GitHub Secrets');
-    const sa = JSON.parse(raw);
-    console.log(`Khoá thuộc dự án: ${sa.project_id}`);
-    const token = await accessToken(sa);
-    console.log('Lấy quyền gửi: OK');
-    const devices = await listTokens(token);
-    console.log(`Số máy đã bật thông báo: ${devices.length}`);
-    const sample = {
-      kind: 'test',
-      title: 'Thử thông báo Lý Sơn Go',
-      body: 'Nếu bạn thấy tin này, thông báo tàu đã hoạt động.',
-    };
-    console.log(`Kiểm tra gửi theo chủ đề (không gửi thật): ${await send(token, sample, { topic: TOPIC }, true)}`);
-    if (test) {
-      let ok = 0;
-      for (const d of devices) if ((await send(token, sample, { token: d.token })) === 'ok') ok++;
-      console.log(`Đã gửi thông báo thử tới ${ok}/${devices.length} máy.`);
-    }
-    return;
-  }
-
-  const [prevPath, nextPath] = args.filter(a => !a.startsWith('--'));
-  const alert = decideAlert(readJson(prevPath), readJson(nextPath), vnToday());
-  if (!alert) {
-    console.log('Trạng thái tàu không đổi: không gửi thông báo.');
-    return;
-  }
-  console.log(`Thông báo: ${alert.title} — ${alert.body}`);
-  if (dryRun) return;
-
+/**
+ * Gửi một tin tới mọi máy đã bật thông báo.
+ * @returns {Promise<boolean>} true nếu đã gửi xong; false hoặc lỗi thì lần sau gửi lại.
+ */
+async function sendAlert(alert) {
   const raw = process.env.FIREBASE_SERVICE_ACCOUNT;
   if (!raw) {
-    console.log('Chưa cấu hình FIREBASE_SERVICE_ACCOUNT trong GitHub Secrets: bỏ qua gửi.');
-    return;
+    console.log('Chưa cấu hình FIREBASE_SERVICE_ACCOUNT trong GitHub Secrets: chưa gửi.');
+    return false;
   }
-  const sa = JSON.parse(raw);
-  const token = await accessToken(sa);
-
+  const token = await accessToken(JSON.parse(raw));
+  const devices = await listTokens(token);
   // Gửi theo chủ đề (cho app Android sau này) và tới từng máy đã đăng ký trên web.
   console.log(`Gửi theo chủ đề ${TOPIC}: ${await send(token, alert, { topic: TOPIC })}`);
-  const devices = await listTokens(token);
   let ok = 0;
   let removed = 0;
   let failed = 0;
   for (let i = 0; i < devices.length; i += 10) {
     await Promise.all(
       devices.slice(i, i + 10).map(async d => {
-        const r = await send(token, alert, { token: d.token });
+        const r = await send(token, alert, { token: d.token }).catch(e => e.message);
         if (r === 'ok') ok++;
         else if (r === 'gone') {
           removed++;
           await fetch(`https://firestore.googleapis.com/v1/${d.doc}`, {
             method: 'DELETE',
             headers: { Authorization: `Bearer ${token}` },
-          });
+          }).catch(() => {});
         } else failed++;
       })
     );
   }
   console.log(`Đã gửi tới ${ok}/${devices.length} máy, xoá ${removed} mã hết hạn, lỗi ${failed}.`);
+  // Có máy nhận được thì coi là đã báo, để những máy đó không bị báo lặp.
+  return ok > 0 || failed === 0;
+}
+
+async function main() {
+  const test = process.argv.includes('--test');
+  if (!test && !process.argv.includes('--check')) throw new Error('Dùng --check hoặc --test');
+  const raw = process.env.FIREBASE_SERVICE_ACCOUNT;
+  if (!raw) throw new Error('Chưa có FIREBASE_SERVICE_ACCOUNT trong GitHub Secrets');
+  const sa = JSON.parse(raw);
+  console.log(`Khoá thuộc dự án: ${sa.project_id}`);
+  const token = await accessToken(sa);
+  console.log('Lấy quyền gửi: OK');
+  const devices = await listTokens(token);
+  console.log(`Số máy đã bật thông báo: ${devices.length}`);
+  const sample = {
+    kind: 'test',
+    title: 'Thử thông báo Lý Sơn Go',
+    body: 'Nếu bạn thấy tin này, thông báo tàu đã hoạt động.',
+  };
+  console.log(`Kiểm tra gửi theo chủ đề (không gửi thật): ${await send(token, sample, { topic: TOPIC }, true)}`);
+  if (test) {
+    let ok = 0;
+    for (const d of devices) if ((await send(token, sample, { token: d.token })) === 'ok') ok++;
+    console.log(`Đã gửi thông báo thử tới ${ok}/${devices.length} máy.`);
+  }
 }
 
 if (require.main === module) {
   main().catch(err => {
-    // Lỗi gửi thông báo không được làm hỏng việc cập nhật lịch tàu.
     console.error('Gửi thông báo lỗi:', err.message);
-    // Chế độ kiểm tra thì báo lỗi rõ; khi chạy thường không làm hỏng việc cập nhật lịch.
-    process.exitCode = process.argv.includes('--check') || process.argv.includes('--test') ? 1 : 0;
+    process.exitCode = 1;
   });
 }
 
-module.exports = { signJwt, buildMessage };
+module.exports = { signJwt, buildMessage, sendAlert };

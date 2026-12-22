@@ -1,13 +1,18 @@
 name: Update Ferry Schedule
 
-# Lấy lịch tàu hôm nay + 2 ngày tới từ cangsaky.com.vn, 2 giờ một lần
-# (giờ Việt Nam: 00:15, 02:15, 04:15, ... 22:15). Nếu không lấy được chuyến
-# nào, chương trình báo lỗi và GIỮ NGUYÊN dữ liệu cũ.
-# Ảnh thông báo của cảng (vd. "KHÔNG XUẤT TÀU") được đọc bằng OCR; lệnh cấm tàu
-# được nhớ cho tới khi cảng thông báo chạy lại hoặc đăng chuyến tàu trở lại.
+# Lấy lịch tàu hôm nay + 2 ngày tới từ cangsaky.com.vn và gửi thông báo đẩy khi
+# cảng báo không xuất tàu hoặc chạy lại.
+#
+# - Cả ngày: hẹn 2 giờ một lần (GitHub có thể chạy trễ hoặc bỏ lượt).
+# - Sáng sớm (giờ Việt Nam): cảng hay đăng tin khoảng 4–6 giờ. Hẹn nhiều mốc từ 2 giờ;
+#   chỉ cần một mốc chạy được là lượt đó ở lại canh, 10 phút kiểm tra một lần, tới 7:00.
+#
+# Không lấy được lịch thì GIỮ NGUYÊN dữ liệu cũ. Xem tools/watch_port.js.
 on:
   schedule:
-    - cron: '15 1-23/2 * * *'  # giờ UTC lẻ = giờ chẵn Việt Nam (UTC+7)
+    # Giờ UTC = giờ Việt Nam trừ 7.
+    - cron: '15 1-17/2 * * *'           # 8:15 sáng tới 0:15, mỗi 2 giờ
+    - cron: '3,18,33,48 19-22 * * *'    # 2:03 tới 5:48 sáng, mỗi 15 phút
   workflow_dispatch:
     inputs:
       push_check:
@@ -26,7 +31,7 @@ concurrency:
 jobs:
   scrape:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
 
@@ -45,31 +50,17 @@ jobs:
           sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-vie
 
       - name: Test notice reader and push rules
-        run: node --test tools/port_notice.test.js tools/push_alert.test.js
+        run: node --test tools/*.test.js
 
-      - name: Keep previous schedule (để so sánh, gửi thông báo khi trạng thái đổi)
-        run: cp assets/data/ferries.json "$RUNNER_TEMP/ferries_prev.json"
-
-      - name: Scrape ferry schedule
-        run: node tools/scrape_ferries.js
-
-      - name: Commit updated data
+      - name: Check the port page, publish data, send alerts
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          # Chạy tay thì kiểm tra một lần; chạy theo hẹn thì canh nếu đang sáng sớm.
+          WATCH: ${{ github.event_name == 'schedule' && '--watch' || '' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add assets/data/ferries.json
-          if git diff --cached --quiet; then
-            echo "No changes to commit"
-          else
-            git commit -m "chore: update ferry schedule $(date -u +%Y-%m-%dT%H:%MZ)"
-            git pull --rebase origin main
-            git push origin HEAD:main
-          fi
-
-      - name: Send push notification if ferry status changed
-        env:
-          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-        run: node tools/send_push.js "$RUNNER_TEMP/ferries_prev.json" assets/data/ferries.json
+          node tools/watch_port.js $WATCH
 
       - name: Check push setup (chỉ khi chạy tay với push_check)
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.push_check != 'none' }}

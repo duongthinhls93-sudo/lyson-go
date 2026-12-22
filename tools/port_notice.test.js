@@ -75,3 +75,28 @@ test('nhớ lệnh cấm khi cảng gỡ ảnh mà chưa có chuyến', () => {
   assert.equal(again.source, 'shown');
   assert.equal(again.ban.first_seen, 't0');
 });
+
+test('các cách ghi "chạy lại" và "dự kiến"', () => {
+  for (const t of ['Tàu xuất bến bình thường từ ngày 23/12/2026', 'Tuyến tiếp tục hoạt động từ 23/12/2026', 'Tàu chạy lại ngày 23/12/2026']) {
+    const n = analyzeNotice(t, '2026-12-22');
+    assert.equal(n.kind, 'resume', t);
+    assert.equal(n.from, '2026-12-23', t);
+    assert.equal(n.expected, false, t);
+  }
+  assert.equal(analyzeNotice('Ngày 22/12/2026. Dự kiến tàu hoạt động trở lại vào ngày 24/12/2026', '2026-12-22').from, '2026-12-24');
+});
+
+test('ảnh nói "không xuất tàu" thì luôn là cấm, dù có nhắc chuyện chạy lại', () => {
+  for (const t of [
+    'Ngày 23/12/2026 KHÔNG XUẤT TÀU. Khi tàu hoạt động trở lại cảng sẽ thông báo',
+    'Tàu chưa hoạt động trở lại trong ngày 23/12/2026',
+  ]) assert.equal(analyzeNotice(t, '2026-12-22').kind, 'ban', t);
+});
+
+test('trang đăng cả ảnh cấm cũ và ảnh chạy lại: theo tin áp dụng muộn hơn', () => {
+  const ban = d => ({ ...analyzeNotice(`Ngày ${d}/12/2026 KHÔNG XUẤT TÀU`, '2026-12-22'), image: 'b' });
+  const res = d => ({ ...analyzeNotice(`Tàu hoạt động trở lại từ ngày ${d}/12/2026`, '2026-12-22'), image: 'r' });
+  const base = { prevBan: null, hasTripsToday: false, todayIso: '2026-12-22', now: 't' };
+  assert.equal(decideBan({ ...base, shownBan: ban(22), shownResume: res(23) }).ban, null);
+  assert.equal(decideBan({ ...base, shownBan: ban(24), shownResume: res(23) }).ban.from, '2026-12-24');
+});

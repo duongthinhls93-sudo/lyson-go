@@ -4,65 +4,137 @@ const assert = require('node:assert');
 const crypto = require('crypto');
 const { decideAlert } = require('./push_alert');
 const { signJwt, buildMessage } = require('./send_push');
+const { buildStatus } = require('./port_status');
+const { nextWait } = require('./watch_port');
 
-const ok = {
-  sea_status: { level: 'ok' },
-  port_ban: null,
-  days: [
-    {
-      date: '2026-12-23',
-      ferries: [
-        { depart: '15:00', from: 'Sa Kỳ', to: 'Lý Sơn' },
-        { depart: '08:00', from: 'Sa Kỳ', to: 'Lý Sơn' },
-        { depart: '08:00', from: 'Lý Sơn', to: 'Sa Kỳ' },
-      ],
-    },
-  ],
-};
-const ban = {
-  sea_status: { level: 'suspended' },
-  port_ban: {
-    kind: 'ban',
-    image: 'https://cangsaky.com.vn/uploads/banners/a.png',
-    from: '2026-12-20',
-    until: null,
-    summary: 'Cảng Sa Kỳ thông báo không xuất tàu từ ngày 20/12/2026, cho đến khi có thông báo mới',
-  },
-  days: [],
-};
-const noTrips = { sea_status: { level: 'suspended' }, port_ban: null, days: [] };
+const trips = [
+  { depart: '15:00', from: 'Sa Kỳ', to: 'Lý Sơn' },
+  { depart: '08:00', from: 'Sa Kỳ', to: 'Lý Sơn' },
+  { depart: '08:00', from: 'Lý Sơn', to: 'Sa Kỳ' },
+];
+const day = (d, ferries = []) => ({ date: `2026-12-${d}`, display: `${d}/12/2026`, ferries });
+const notice = (image, text) => ({ image, text });
+const BAN = d => `THÔNG BÁO Tuyến Sa Kỳ - Lý Sơn Ngày ${d}/12/2026 KHÔNG XUẤT TÀU Cho đến khi có thông báo mới.`;
+// Chữ OCR từ ảnh thật cảng đăng chiều 22/12/2026.
+const REAL_RESUME =
+  '4 Ñ#TnönGø BÁO =\n` Sa Kỳ - Lý Sơn\n\nDự kiến tàu hoạt động trở lại vào\n\nngày 23/12/2026\n\n' +
+  'Kính mong Quý hành khách, doanh nghiệp và các đơn vị liên quan\nquan tâm, theo dõi các thông báo tiếp theo.\n';
 
-test('cảng đăng lệnh cấm mới: gửi', () => {
-  const a = decideAlert(ok, ban, '2026-12-20');
-  assert.equal(a.kind, 'ban');
-  assert.equal(a.title, 'Tàu Sa Kỳ – Lý Sơn: không xuất tàu');
-  assert.match(a.body, /không xuất tàu từ ngày 20\/12\/2026.*Cần kiểm tra lại với cảng Sa Kỳ/);
+/** Chạy lần lượt các lần kiểm tra như thật, trả về danh sách tin đã gửi. */
+function replay(steps, notified = { group: 'run', key: 'ok' }) {
+  let prev = {};
+  const out = [];
+  for (const { d, hour = 9, notices = [], days, fail } of steps) {
+    const s = buildStatus({ days, notices, previous: prev, todayIso: `2026-12-${d}`, now: `t${d}` });
+    prev = s;
+    const r = decideAlert(notified, s, `2026-12-${d}`, hour);
+    if (r.alert) out.push({ d, hour, ...r.alert });
+    if (!(r.alert && fail)) notified = r.notified;
+  }
+  return out;
+}
+
+test('chuỗi thật 21–23/12: báo cấm từng ngày, báo dự kiến chạy lại, rồi báo có tàu', () => {
+  const sent = replay([
+    { d: 21, hour: 5, notices: [notice('a', BAN(21))], days: [day(21), day(22), day(23, trips)] },
+    { d: 21, hour: 16, notices: [notice('a', BAN(21))], days: [day(21), day(22), day(23, trips)] },
+    { d: 22, hour: 6, notices: [notice('b', BAN(22))], days: [day(22), day(23, trips), day(24, trips)] },
+    { d: 22, hour: 14, notices: [notice('c', REAL_RESUME)], days: [day(22), day(23, trips), day(24, trips)] },
+    { d: 22, hour: 20, notices: [notice('c', REAL_RESUME)], days: [day(22), day(23, trips), day(24, trips)] },
+    { d: 23, hour: 4, notices: [notice('c', REAL_RESUME)], days: [day(23, trips), day(24, trips)] },
+    { d: 23, hour: 6, notices: [notice('c', REAL_RESUME)], days: [day(23, trips), day(24, trips)] },
+    { d: 23, hour: 9, notices: [notice('c', REAL_RESUME)], days: [day(23, trips), day(24, trips)] },
+  ]);
+  assert.deepEqual(sent.map(a => [a.d, a.hour, a.title]), [
+    [21, 5, 'Tàu Sa Kỳ – Lý Sơn: không xuất tàu'],
+    [22, 6, 'Tàu Sa Kỳ – Lý Sơn: không xuất tàu'],
+    [22, 14, 'Tàu Sa Kỳ – Lý Sơn dự kiến chạy lại'],
+    [23, 6, 'Tàu Sa Kỳ – Lý Sơn chạy lại'],
+  ]);
+  assert.match(sent[2].body, /dự kiến tàu chạy trở lại từ ngày 23\/12\/2026.*Cần kiểm tra lại với cảng Sa Kỳ/);
+  assert.match(sent[3].body, /Sa Kỳ → Lý Sơn hôm nay: 08:00, 15:00\./);
 });
 
-test('lệnh cấm vẫn như cũ: không gửi lại', () => {
-  assert.equal(decideAlert(ban, { ...ban }, '2026-12-21'), null);
+test('dự kiến chạy lại nhưng 5 giờ sáng cảng cấm tiếp: báo cấm, không báo có tàu', () => {
+  const sent = replay(
+    [
+      { d: 23, hour: 4, notices: [notice('c', REAL_RESUME)], days: [day(23, trips)] },
+      { d: 23, hour: 5, notices: [notice('d', BAN(23))], days: [day(23, trips)] },
+      { d: 23, hour: 6, notices: [notice('d', BAN(23))], days: [day(23, trips)] },
+    ],
+    { group: 'run', key: 'resume|2026-12-23' }
+  );
+  assert.deepEqual(sent.map(a => [a.hour, a.kind]), [[5, 'ban']]);
+});
+
+test('cảng thông báo chắc chắn chạy lại hôm nay: báo ngay, không chờ 6 giờ', () => {
+  const sent = replay(
+    [{ d: 23, hour: 5, notices: [notice('e', 'Tàu hoạt động trở lại từ ngày 23/12/2026')], days: [day(23, trips)] }],
+    { group: 'stop', key: 'ban|2026-12-22|' }
+  );
+  assert.deepEqual(sent.map(a => a.kind), ['resume']);
+});
+
+test('gửi lỗi thì lần sau gửi lại', () => {
+  const step = { d: 21, notices: [notice('a', BAN(21))], days: [day(21)] };
+  assert.equal(replay([{ ...step, fail: true }, step, step]).length, 2);
+});
+
+test('cảng đăng lại cùng nội dung bằng ảnh khác: không báo lặp', () => {
+  const days = [day(21)];
+  assert.equal(replay([{ d: 21, notices: [notice('a', BAN(21))], days }, { d: 21, notices: [notice('z', BAN(21))], days }]).length, 1);
+});
+
+test('ảnh mới chưa đọc được: giữ lệnh cấm, không báo chạy lại', () => {
+  const sent = replay([
+    { d: 22, notices: [notice('b', BAN(22))], days: [day(22), day(23, trips)] },
+    { d: 23, notices: [notice('x', null)], days: [day(23, trips)] },
+  ]);
+  assert.deepEqual(sent.map(a => a.kind), ['ban']);
 });
 
 test('lệnh cấm bắt đầu ngày sau: báo "sắp ngừng chạy"', () => {
-  const later = { ...ban, sea_status: { level: 'warning' } };
-  assert.equal(decideAlert(ok, later, '2026-12-19').title, 'Tàu Sa Kỳ – Lý Sơn sắp ngừng chạy');
+  const sent = replay([{ d: 20, notices: [notice('a', BAN(21))], days: [day(20, trips), day(21)] }]);
+  assert.equal(sent[0].title, 'Tàu Sa Kỳ – Lý Sơn sắp ngừng chạy');
 });
 
-test('tàu chạy lại: gửi kèm giờ tàu hôm nay', () => {
-  const a = decideAlert(ban, ok, '2026-12-23');
-  assert.equal(a.kind, 'resume');
-  assert.match(a.body, /Sa Kỳ → Lý Sơn hôm nay: 08:00, 15:00\./);
+test('hết chuyến mà không có ảnh thông báo: báo một lần, có tàu lại thì báo', () => {
+  const none = { d: 20, days: [day(20), day(21)] };
+  const sent = replay([none, none, { d: 21, days: [day(21, trips)] }]);
+  assert.deepEqual(sent.map(a => a.kind), ['no_trips', 'resume']);
 });
 
-test('hết chuyến (không có ảnh thông báo): gửi; lần sau không lặp', () => {
-  assert.equal(decideAlert(ok, noTrips, '2026-12-20').kind, 'no_trips');
-  assert.equal(decideAlert(noTrips, noTrips, '2026-12-20'), null);
+test('ngày thường không gửi gì; tháng sau ảnh "chạy lại" cũ còn treo cũng không báo', () => {
+  const old = [notice('c', REAL_RESUME)];
+  assert.deepEqual(replay([
+    { d: 26, notices: old, days: [day(26, trips)] },
+    { d: 27, notices: old, days: [day(27), day(28, trips)] },
+    { d: 28, notices: old, days: [day(28, trips)] },
+  ]), []);
 });
 
-test('cảnh báo thường (chưa có chuyến hôm nay) không gửi', () => {
-  const warn = { sea_status: { level: 'warning' }, port_ban: null, days: [] };
-  assert.equal(decideAlert(ok, warn, '2026-12-20'), null);
-  assert.equal(decideAlert(warn, ok, '2026-12-20'), null);
+test('hôm nay còn chờ: app hiện "chưa xuất tàu" và ngày dự kiến', () => {
+  const s = buildStatus({
+    days: [day(22), day(23, trips)], notices: [notice('c', REAL_RESUME)],
+    previous: {}, todayIso: '2026-12-22', now: 't',
+  });
+  assert.equal(s.sea_status.level, 'suspended');
+  assert.equal(s.sea_status.resume_estimate, 'Từ ngày 23/12/2026');
+  assert.equal(s.days[0].suspended, true);
+  assert.equal(s.days[1].suspended, undefined);
+});
+
+test('canh sáng sớm: lượt bắt đầu bất kỳ lúc nào từ 2 giờ đều phủ hết 4–6 giờ', () => {
+  for (let start = 2 * 60; start <= 5 * 60 + 48; start += 7) {
+    const checks = [start];
+    for (let t = start; nextWait(t) != null; ) checks.push((t += nextWait(t)));
+    const inBusy = checks.filter(t => t >= Math.max(240, start) && t <= 360);
+    for (let i = 1; i < inBusy.length; i++) assert.ok(inBusy[i] - inBusy[i - 1] <= 10);
+    if (start < 230) assert.ok(inBusy[0] <= 250, `bắt đầu ${start}`);
+    assert.ok(checks.at(-1) >= 7 * 60 && checks.length < 30);
+  }
+  assert.equal(nextWait(8 * 60), null);
+  assert.equal(nextWait(60), null);
 });
 
 test('JWT ký đúng bằng khoá tài khoản dịch vụ', () => {
@@ -86,5 +158,6 @@ test('nội dung gửi tới FCM', () => {
   const m = buildMessage({ title: 'T', body: 'B', kind: 'ban' }, { token: 'abc' }).message;
   assert.equal(m.token, 'abc');
   assert.equal(m.notification.title, 'T');
+  assert.equal(m.webpush.headers.Urgency, 'high');
   assert.equal(m.webpush.fcm_options.link, 'https://duongthinhls93-sudo.github.io/lyson-go/#/ferry');
 });
