@@ -8,9 +8,5 @@ if (!window._flutter) {
 }
 _flutter.buildConfig = {"engineRevision":"82bd5b7209295a5b7ff8cae0df96e7870171e3a5","builds":[{"compileTarget":"dart2js","renderer":"html","mainJsPath":"main.dart.js"}]};
 
-
-_flutter.loader.load({
-  serviceWorkerSettings: {
-    serviceWorkerVersion: "1984520296"
-  }
-});
+// Không dùng bộ lưu sẵn của Flutter, xem offline_sw.js.
+_flutter.loader.load();
