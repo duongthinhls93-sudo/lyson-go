@@ -1,0 +1,40 @@
+name: Collect Destination Photos
+
+# Thu thập ảnh có giấy phép tự do (Wikimedia Commons) và bài Wikipedia tham khảo
+# cho các điểm đến Lý Sơn. Kết quả lưu ở nhánh "research" (không đụng tới app);
+# ảnh chỉ được đưa vào app sau khi đã duyệt, kèm tên tác giả + giấy phép.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Collect
+        run: node tools/collect_destinations.js "$RUNNER_TEMP/destinations_research.json"
+
+      - name: Save to research branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin research || true
+          if git rev-parse --verify -q origin/research >/dev/null; then
+            git checkout -B research origin/research
+          else
+            git checkout --orphan research
+            git rm -rf --quiet . || true
+          fi
+          cp "$RUNNER_TEMP/destinations_research.json" destinations_research.json
+          git add destinations_research.json
+          git commit -m "research: destination photos $(date -u +%Y-%m-%dT%H:%MZ)" || echo "Không có gì mới"
+          git push origin research
