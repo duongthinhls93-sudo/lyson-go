@@ -21,7 +21,7 @@ jobs:
           node-version: '20'
 
       - name: Collect
-        run: node tools/collect_destinations.js "$RUNNER_TEMP/destinations_research.json"
+        run: node tools/collect_destinations.js "$RUNNER_TEMP/research"
 
       - name: Save to research branch
         run: |
@@ -34,7 +34,8 @@ jobs:
             git checkout --orphan research
             git rm -rf --quiet . || true
           fi
-          cp "$RUNNER_TEMP/destinations_research.json" destinations_research.json
-          git add destinations_research.json
+          rm -rf thumbs
+          cp -r "$RUNNER_TEMP/research/." .
+          git add -A destinations_research.json thumbs
           git commit -m "research: destination photos $(date -u +%Y-%m-%dT%H:%MZ)" || echo "Không có gì mới"
           git push origin research

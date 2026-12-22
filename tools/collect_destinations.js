@@ -3,7 +3,10 @@
 // (Wikipedia) cho các điểm đến ở Lý Sơn. Kết quả chỉ là "ứng viên": người
 // (hoặc AI) duyệt lại rồi mới đưa ảnh vào app, kèm tên tác giả và giấy phép.
 //
-//   node tools/collect_destinations.js [output.json]
+//   node tools/collect_destinations.js [thư-mục-kết-quả]
+//
+// Ghi destinations_research.json và thumbs/*.jpg (ảnh xem trước 960px của các
+// ảnh có liên quan tới Lý Sơn) vào thư mục kết quả.
 //
 // Hỏi chậm (1 yêu cầu/giây) theo quy định của Wikimedia.
 
@@ -65,7 +68,9 @@ async function catMembers(cat, type) {
 const strip = (h) => String(h || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 
 async function main() {
-  const outFile = process.argv[2] || 'destinations_research.json';
+  const outDir = process.argv[2] || 'research_out';
+  fs.mkdirSync(`${outDir}/thumbs`, { recursive: true });
+  const outFile = `${outDir}/destinations_research.json`;
   const files = new Map(); // title -> {cats:Set, queries:Set}
   const add = (t, k, v) => { if (!files.has(t)) files.set(t, { cats: new Set(), queries: new Set() }); files.get(t)[k].add(v); };
 
@@ -149,6 +154,31 @@ async function main() {
       });
     }
   }
+
+  // 5) Tải ảnh xem trước của các ảnh liên quan tới Lý Sơn để duyệt
+  const related = /l[ýy] s[ơo]n|ly son|thới lới|tò vò|an bình|đảo bé/i;
+  let n = 0;
+  for (const p of photos) {
+    const text = `${p.title} ${p.description} ${p.commons_categories.join(' ')}`;
+    if (!p.free || !/^image\//.test(p.mime || '') || !(p.found_in.length || related.test(text))) continue;
+    if (!p.thumb) continue;
+    const file = `thumbs/${String(n).padStart(3, '0')}.jpg`;
+    for (let i = 0; i < 5; i++) {
+      const wait = last + 1500 - Date.now();
+      if (wait > 0) await sleep(wait);
+      last = Date.now();
+      try {
+        const r = await fetch(p.thumb, { headers: { 'User-Agent': UA } });
+        if (r.status === 429 || r.status >= 500) { await sleep(5000 * (i + 1)); continue; }
+        if (!r.ok) break;
+        fs.writeFileSync(`${outDir}/${file}`, Buffer.from(await r.arrayBuffer()));
+        p.local_thumb = file;
+        n++;
+        break;
+      } catch (e) { await sleep(3000); }
+    }
+  }
+  console.error(`Đã tải ${n} ảnh xem trước.`);
 
   const free = photos.filter((p) => p.free);
   const out = {
