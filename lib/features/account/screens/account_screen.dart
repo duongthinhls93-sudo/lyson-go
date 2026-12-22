@@ -8,6 +8,7 @@ import '../../../core/data/contacts.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../auth/data/auth_service.dart';
 import '../../handbook/screens/handbook_screen.dart';
+import '../../../core/services/offline/offline_card.dart';
 import '../../../core/services/push/push_opt_in_card.dart';
 import '../../../core/widgets/pressable.dart';
 
@@ -54,6 +55,7 @@ class _AccountScreenState extends State<AccountScreen> {
             const SizedBox(height: 16),
           ],
           const PushOptInCard(),
+          const OfflineCard(),
           const SizedBox(height: 16),
           _buildMenuCard(auth),
           const SizedBox(height: 16),

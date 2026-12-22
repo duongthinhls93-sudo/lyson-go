@@ -251,7 +251,8 @@ class _PlayerState extends State<_Player> {
               if (s.status == GuideStatus.error) ...[
                 const SizedBox(height: 12),
                 const Text(
-                  'Chưa phát được bài này. Bạn kiểm tra mạng rồi bấm nghe lại, hoặc đọc lời bên dưới.',
+                  'Chưa phát được bài này. Bạn kiểm tra mạng rồi bấm nghe lại, hoặc đọc lời bên dưới. '
+                  'Lần sau, bạn tải sẵn bài về máy ở trang Nghe thuyết minh.',
                   textAlign: TextAlign.center,
                   style: TextStyle(fontSize: 14, height: 1.45, color: AppColors.redText),
                 ),

@@ -92,6 +92,32 @@ void main() {
     }
   });
 
+  testWidgets('Thẻ tàu dùng tin cũ thì nói rõ giờ lấy tin', (tester) async {
+    _narrow(tester);
+    FerrySchedule at(String iso) {
+      final s = _schedule(stopped: false);
+      return FerrySchedule(
+          source: s.source,
+          scrapedAt: iso,
+          seaStatus: s.seaStatus,
+          saKyPort: s.saKyPort,
+          lySonPort: s.lySonPort,
+          days: s.days);
+    }
+
+    final hm = _noon.subtract(const Duration(hours: 7));
+    String before(int hours) => '${hm.subtract(Duration(hours: hours)).toIso8601String().split('Z').first}Z';
+    await tester.pumpWidget(_app(FerryHomeCardView(schedule: at(before(2)), now: _noon)));
+    expect(find.text('Hôm nay có tàu ra đảo'), findsOneWidget);
+    expect(find.textContaining('Tin lấy lúc'), findsNothing);
+    await tester.pumpWidget(_app(FerryHomeCardView(schedule: at(before(20)), now: _noon), scale: 2));
+    expect(find.text('Hôm nay có tàu ra đảo'), findsNothing);
+    expect(find.text('Hôm nay có lịch tàu'), findsOneWidget);
+    expect(find.textContaining('ngày 21/12, có thể đã thay đổi'), findsOneWidget);
+    expect(find.text('Cần kiểm tra lại với cảng'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   group('Lịch tàu trong Đặt chỗ', () {
     test('mở sẵn ngày có chuyến gần nhất', () {
       expect(defaultDay(_schedule().days, _noon), 1);

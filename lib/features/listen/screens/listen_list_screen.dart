@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
+import '../../../core/services/offline/offline_card.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/icon_tile.dart';
 import '../../../core/widgets/pressable.dart';
@@ -29,6 +30,7 @@ class ListenListScreen extends StatelessWidget {
             icon: const Icon(LucideIcons.scanQrCode, size: 20),
             label: const Text('Quét mã QR'),
           ),
+          const OfflineCard(),
           const SizedBox(height: 20),
           for (final g in audioGuides) _GuideRow(guide: g),
         ],

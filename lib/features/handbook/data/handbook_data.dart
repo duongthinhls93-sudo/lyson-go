@@ -101,7 +101,7 @@ final handbookSections = <HandbookSection>[
       ),
       HandbookItem(
         title: 'Sóng điện thoại',
-        content: 'Viettel phủ sóng tốt nhất. Đảo Bé sóng yếu hơn Đảo Lớn. Tải bản đồ offline trước khi ra đảo.',
+        content: 'Viettel phủ sóng tốt nhất. Đảo Bé sóng yếu hơn Đảo Lớn. Trước khi ra đảo, bạn mở tab Cá nhân, bấm "Tải về máy" để dùng bản đồ và thuyết minh khi mất mạng.',
       ),
       HandbookItem(
         title: 'Thời tiết thay đổi',

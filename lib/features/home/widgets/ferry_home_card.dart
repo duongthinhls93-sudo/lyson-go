@@ -47,6 +47,17 @@ class FerryHomeCardView extends StatelessWidget {
   final DateTime? now;
   const FerryHomeCardView({super.key, required this.schedule, this.now});
 
+  DateTime get _vnNow => now ?? DateTime.now().toUtc().add(const Duration(hours: 7));
+
+  /// Giờ lấy lịch nếu đã quá 3 tiếng (thường do máy mất mạng), để khách không tưởng là tin mới.
+  /// Từ lúc đó cảng có thể đã báo ngừng tàu.
+  String? _oldSince(FerrySchedule s) {
+    final at = DateTime.tryParse(s.scrapedAt)?.toUtc().add(const Duration(hours: 7));
+    if (at == null || _vnNow.difference(at) < const Duration(hours: 3)) return null;
+    String two(int n) => n.toString().padLeft(2, '0');
+    return '${two(at.hour)}:${two(at.minute)} ngày ${at.day}/${at.month}';
+  }
+
   static String _dayMonth(String display) => display.split('/').take(2).join('/');
 
   /// Tiêu đề và dòng bên phải.
@@ -56,15 +67,27 @@ class FerryHomeCardView extends StatelessWidget {
       final date = RegExp(r'\d{1,2}/\d{1,2}').firstMatch(status.resumeEstimate ?? '')?[0];
       return (status.message, date == null ? 'Chưa rõ ngày chạy lại' : 'Dự kiến có tàu $date');
     }
-    final vn = now ?? DateTime.now().toUtc().add(const Duration(hours: 7));
+    final vn = _vnNow;
     final today = vn.toIso8601String().substring(0, 10);
     final hm = vn.toIso8601String().substring(11, 16);
     final i = s.days.indexWhere((d) => d.date == today);
     final trips = i < 0
         ? const <String>[]
-        : [for (final f in s.days[i].ferries) if (f.to == 'Lý Sơn') f.depart.padLeft(5, '0')];
+        : [
+            for (final f in s.days[i].ferries)
+              if (f.to == 'Lý Sơn') f.depart.padLeft(5, '0')
+          ];
     final left = trips.where((t) => t.compareTo(hm) > 0).toList()..sort();
-    if (left.isNotEmpty) return (status.isOk ? 'Hôm nay có tàu ra đảo' : status.message, 'Chuyến kế ${left.first}');
+    if (left.isNotEmpty) {
+      return (
+        !status.isOk
+            ? status.message
+            : _oldSince(s) == null
+                ? 'Hôm nay có tàu ra đảo'
+                : 'Hôm nay có lịch tàu',
+        'Chuyến kế ${left.first}'
+      );
+    }
     final next = nextDayWithTrips(s.days, i);
     final nextText = next < 0 ? 'Chưa có lịch ngày tới' : 'Có lịch ngày ${_dayMonth(s.days[next].display)}';
     return (trips.isEmpty ? 'Hôm nay chưa có lịch tàu' : 'Hết chuyến ra đảo hôm nay', nextText);
@@ -83,7 +106,8 @@ class FerryHomeCardView extends StatelessWidget {
     }
     final (title, right) = _content(s);
     final ok = s.seaStatus.level == SeaLevel.ok;
-    final accent = ok ? AppColors.greenDark : AppColors.redText;
+    final old = _oldSince(s);
+    final accent = !ok ? AppColors.redText : (old == null ? AppColors.greenDark : AppColors.text);
     const strong = TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: AppColors.text);
     const soft = TextStyle(fontSize: 13, color: AppColors.muted);
     return Pressable(
@@ -91,8 +115,11 @@ class FerryHomeCardView extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.fromLTRB(15, 13, 13, 13),
         decoration: BoxDecoration(
-          color: ok ? AppColors.greenBg : AppColors.alertBg,
-          border: Border.all(color: ok ? AppColors.green.withValues(alpha: 0.2) : AppColors.alertBorder),
+          color: !ok ? AppColors.alertBg : (old == null ? AppColors.greenBg : AppColors.surface),
+          border: Border.all(
+            color:
+                !ok ? AppColors.alertBorder : (old == null ? AppColors.green.withValues(alpha: 0.2) : AppColors.border),
+          ),
           borderRadius: BorderRadius.circular(16),
         ),
         child: Column(
@@ -114,13 +141,15 @@ class FerryHomeCardView extends StatelessWidget {
               const Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text('Xem lịch tàu', style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: AppColors.teal)),
+                  Text('Xem lịch tàu',
+                      style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: AppColors.teal)),
                   SizedBox(width: 5),
                   Icon(LucideIcons.arrowRight, size: 15, color: AppColors.teal),
                 ],
               ),
               const Text('Cần kiểm tra lại với cảng', style: soft),
             ),
+            if (old != null) Text('Tin lấy lúc $old, có thể đã thay đổi', style: soft),
           ],
         ),
       ),
