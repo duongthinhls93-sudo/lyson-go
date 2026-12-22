@@ -4,6 +4,7 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:go_router/go_router.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../../../core/data/service_kinds.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/services/location_service.dart';
 import '../data/map_data.dart';
@@ -50,18 +51,8 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
     switch (category) {
       case 'sight':
         return Icons.explore_outlined;
-      case 'stay':
-        return Icons.hotel_outlined;
-      case 'eat':
-        return Icons.restaurant_outlined;
-      case 'tour':
-        return Icons.sailing_outlined;
-      case 'bike':
-        return Icons.two_wheeler_outlined;
-      case 'service':
-        return Icons.place_outlined;
       default:
-        return Icons.place_outlined;
+        return ServiceKind.of(category)?.icon ?? Icons.place_outlined;
     }
   }
 
@@ -439,9 +430,7 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
     final filters = [
       ('all', 'Tất cả', Icons.layers_outlined),
       ('sight', 'Tham quan', Icons.explore_outlined),
-      ('eat', 'Ăn uống', Icons.restaurant_outlined),
-      ('stay', 'Lưu trú', Icons.hotel_outlined),
-      ('bike', 'Xe', Icons.two_wheeler_outlined),
+      for (final k in [ServiceKind.stay, ServiceKind.eat, ServiceKind.bike, ServiceKind.tour]) (k.name, k.label, k.icon),
       ('service', 'Dịch vụ', Icons.place_outlined),
     ];
     // Nhóm chưa có điểm nào thì không hiện nút lọc.

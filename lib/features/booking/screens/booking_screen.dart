@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../core/data/contacts.dart';
+import '../../../core/data/service_kinds.dart';
 import '../../../core/theme/app_theme.dart';
 import '../data/ferry_service.dart';
 import '../../../core/services/app_refresh.dart';
@@ -10,7 +11,6 @@ import '../../ferry/widgets/suspended_day_notice.dart';
 import '../data/sample_places.dart';
 import '../../../core/widgets/pressable.dart';
 import '../../../core/widgets/choice_pill.dart';
-import '../../../core/widgets/icon_tile.dart';
 import '../../ferry/widgets/sea_status_banner.dart';
 
 class BookingScreen extends StatefulWidget {
@@ -120,12 +120,13 @@ class _BookingScreenState extends State<BookingScreen> {
   }
 
   Widget _buildSegments() {
+    // Cùng thứ tự với các nút ở Trang chủ.
     const segs = [
-      ('tau', 'Tàu', Icons.directions_boat_outlined),
-      ('stay', 'Lưu trú', Icons.hotel_outlined),
-      ('eat', 'Ăn uống', Icons.restaurant_outlined),
-      ('tour', 'Tour', Icons.sailing_outlined),
-      ('bike', 'Xe máy', Icons.two_wheeler_outlined),
+      ('tau', ServiceKind.ferry),
+      ('stay', ServiceKind.stay),
+      ('eat', ServiceKind.eat),
+      ('bike', ServiceKind.bike),
+      ('tour', ServiceKind.tour),
     ];
     // Chia đều năm mục để không mục nào bị khuất ở mép phải.
     return Container(
@@ -137,7 +138,7 @@ class _BookingScreenState extends State<BookingScreen> {
       ),
       child: Row(
         children: [
-          for (final (id, label, icon) in segs)
+          for (final (id, kind) in segs)
             Expanded(
               child: Pressable(
                 onTap: () => _selectSeg(id),
@@ -151,12 +152,12 @@ class _BookingScreenState extends State<BookingScreen> {
                   ),
                   child: Column(
                     children: [
-                      Icon(icon, size: 20, color: id == _seg ? Colors.white : AppColors.muted),
+                      Icon(kind.icon, size: 22, color: id == _seg ? Colors.white : AppColors.muted),
                       const SizedBox(height: 3),
                       FittedBox(
                         fit: BoxFit.scaleDown,
                         child: Text(
-                          label,
+                          kind.label,
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
@@ -549,8 +550,6 @@ class _BookingScreenState extends State<BookingScreen> {
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        IconTile(_categoryIcon(p.category), size: 52),
-                        const SizedBox(width: 12),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -606,16 +605,6 @@ class _BookingScreenState extends State<BookingScreen> {
         ),
       ),
     );
-  }
-
-  IconData _categoryIcon(String cat) {
-    return switch (cat) {
-      'stay' => Icons.hotel_outlined,
-      'eat' => Icons.restaurant_outlined,
-      'tour' => Icons.sailing_outlined,
-      'bike' => Icons.two_wheeler_outlined,
-      _ => Icons.place_outlined,
-    };
   }
 
   Widget _quickActionButton({

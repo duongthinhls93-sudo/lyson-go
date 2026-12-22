@@ -5,12 +5,10 @@ import '../widgets/weather_card.dart';
 import '../widgets/sea_status_card.dart';
 import '../widgets/today_ferry_card.dart';
 import '../widgets/shortcut_grid.dart';
-import '../widgets/listen_card.dart';
-import '../widgets/trip_card.dart';
 import '../widgets/spot_carousel.dart';
 import '../widgets/season_tips.dart';
 import '../../../core/widgets/pressable.dart';
-import '../../../core/widgets/icon_tile.dart';
+import '../../../core/widgets/link_card.dart';
 import '../../../core/widgets/section_title.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -23,47 +21,40 @@ class HomeScreen extends StatelessWidget {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 20, 20, 100),
         children: [
-          Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(_greeting(), style: const TextStyle(fontSize: 14, color: AppColors.muted)),
-                    const SizedBox(height: 2),
-                    const Text(
-                      'Khám phá Lý Sơn',
-                      style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800, letterSpacing: -0.6, height: 1.2),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 12),
-              Pressable(
-                onTap: () => context.push('/chat'),
-                label: 'Hỏi trợ lý Lý Sơn',
-                child: const IconTile(Icons.chat_bubble_outline_rounded, size: 46),
-              ),
-            ],
+          Text(_greeting(), style: const TextStyle(fontSize: 14, color: AppColors.muted)),
+          const SizedBox(height: 2),
+          const Text(
+            'Khám phá Lý Sơn',
+            style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800, letterSpacing: -0.6, height: 1.2),
           ),
           const SizedBox(height: 18),
           _buildSearchBar(context),
           const SizedBox(height: 16),
           const SeaStatusCard(),
           const SizedBox(height: 12),
-          const TodayFerryCard(),
-          const SizedBox(height: 16),
           const ShortcutGrid(),
-          const SizedBox(height: 16),
+          const SizedBox(height: 12),
+          const TodayFerryCard(),
+          const SizedBox(height: 12),
           const WeatherCard(),
           const SizedBox(height: 28),
           const SectionTitle('Điểm đến nổi bật'),
           const SizedBox(height: 12),
           const SpotCarousel(),
           const SizedBox(height: 16),
-          const ListenCard(),
+          LinkCard(
+            icon: Icons.headphones_rounded,
+            title: 'Nghe chuyện của đảo',
+            subtitle: 'Bài thuyết minh ngắn cho từng điểm tham quan',
+            onTap: () => context.push('/listen'),
+          ),
           const SizedBox(height: 12),
-          const TripCard(),
+          LinkCard(
+            icon: Icons.route_rounded,
+            title: 'Chưa biết đi đâu trước?',
+            subtitle: 'Xem lịch trình mẫu 1–3 ngày',
+            onTap: () => context.go('/itinerary'),
+          ),
           const SizedBox(height: 28),
           const SeasonTips(),
           const SizedBox(height: 28),
@@ -81,7 +72,7 @@ class HomeScreen extends StatelessWidget {
   }
 
   Widget _buildSearchBar(BuildContext context) {
-    final search = Pressable(
+    return Pressable(
       onTap: () => context.push('/search'),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
@@ -105,22 +96,6 @@ class HomeScreen extends StatelessWidget {
           ],
         ),
       ),
-    );
-    return Row(
-      children: [
-        Expanded(child: search),
-        const SizedBox(width: 10),
-        Pressable(
-          onTap: () => context.push('/scan'),
-          label: 'Quét mã QR để nghe thuyết minh',
-          child: const IconTile(
-            Icons.qr_code_scanner_rounded,
-            size: 50,
-            color: Colors.white,
-            background: AppColors.teal,
-          ),
-        ),
-      ],
     );
   }
 

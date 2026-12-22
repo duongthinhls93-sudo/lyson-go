@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../../../core/data/service_kinds.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/vi_text.dart';
 import '../../booking/data/sample_places.dart';
@@ -46,26 +47,6 @@ class _SearchScreenState extends State<SearchScreen> {
       _sights = [];
       _results = samplePlaces.where((p) => p.category == cat).toList();
     });
-  }
-
-  String _categoryLabel(String cat) {
-    return switch (cat) {
-      'stay' => 'Lưu trú',
-      'eat' => 'Ăn uống',
-      'tour' => 'Tour',
-      'bike' => 'Xe máy',
-      _ => cat,
-    };
-  }
-
-  IconData _categoryIcon(String cat) {
-    return switch (cat) {
-      'stay' => Icons.hotel_outlined,
-      'eat' => Icons.restaurant_outlined,
-      'tour' => Icons.sailing_outlined,
-      'bike' => Icons.two_wheeler_outlined,
-      _ => Icons.place_outlined,
-    };
   }
 
   @override
@@ -159,16 +140,17 @@ class _SearchScreenState extends State<SearchScreen> {
           const SizedBox(height: 24),
           Text('Danh mục', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: AppColors.muted)),
           const SizedBox(height: 10),
-          _buildCategoryTile('stay', 'Lưu trú', Icons.hotel_outlined, '${samplePlaces.where((p) => p.category == "stay").length} cơ sở'),
-          _buildCategoryTile('eat', 'Ăn uống', Icons.restaurant_outlined, '${samplePlaces.where((p) => p.category == "eat").length} quán'),
-          _buildCategoryTile('tour', 'Tour', Icons.sailing_outlined, '${samplePlaces.where((p) => p.category == "tour").length} tour'),
-          _buildCategoryTile('bike', 'Xe máy', Icons.two_wheeler_outlined, '${samplePlaces.where((p) => p.category == "bike").length} dịch vụ'),
+          _buildCategoryTile(ServiceKind.stay, 'cơ sở'),
+          _buildCategoryTile(ServiceKind.eat, 'quán'),
+          _buildCategoryTile(ServiceKind.bike, 'dịch vụ'),
+          _buildCategoryTile(ServiceKind.tour, 'tour'),
         ],
       ),
     );
   }
 
-  Widget _buildCategoryTile(String cat, String label, IconData icon, String count) {
+  Widget _buildCategoryTile(ServiceKind kind, String unit) {
+    final count = samplePlaces.where((p) => p.category == kind.name).length;
     return ListTile(
       contentPadding: EdgeInsets.zero,
       leading: Container(
@@ -177,14 +159,14 @@ class _SearchScreenState extends State<SearchScreen> {
           color: AppColors.teal.withValues(alpha: 0.1),
           borderRadius: BorderRadius.circular(10),
         ),
-        child: Icon(icon, size: 20, color: AppColors.teal),
+        child: Icon(kind.icon, size: 20, color: AppColors.teal),
       ),
-      title: Text(label, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
-      subtitle: Text(count, style: TextStyle(fontSize: 12, color: AppColors.muted)),
+      title: Text(kind.label, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+      subtitle: Text('$count $unit', style: TextStyle(fontSize: 12, color: AppColors.muted)),
       trailing: Icon(Icons.chevron_right, size: 18, color: AppColors.muted),
       onTap: () {
-        _controller.text = label;
-        _showCategory(cat);
+        _controller.text = kind.label;
+        _showCategory(kind.name);
       },
     );
   }
@@ -226,7 +208,7 @@ class _SearchScreenState extends State<SearchScreen> {
         child: Image.asset(
           p.imageUrl,
           fit: BoxFit.cover,
-          errorBuilder: (_, __, ___) => Icon(_categoryIcon(p.category), color: AppColors.muted),
+          errorBuilder: (_, __, ___) => Icon(ServiceKind.of(p.category)?.icon ?? Icons.place_outlined, color: AppColors.muted),
         ),
       ),
       title: Text(p.name, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
@@ -239,7 +221,7 @@ class _SearchScreenState extends State<SearchScreen> {
               borderRadius: BorderRadius.circular(4),
             ),
             child: Text(
-              _categoryLabel(p.category),
+              ServiceKind.of(p.category)?.label ?? '',
               style: TextStyle(fontSize: 11, color: AppColors.teal, fontWeight: FontWeight.w500),
             ),
           ),

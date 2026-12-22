@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../../../core/data/service_kinds.dart';
 import '../../../core/theme/app_theme.dart';
 import '../data/sample_places.dart';
 import '../../../core/widgets/not_found_view.dart';
@@ -135,8 +136,7 @@ class PlaceDetailScreen extends StatelessWidget {
   }
 
   Widget _categoryBadge(String cat) {
-    final labels = {'stay': 'Lưu trú', 'eat': 'Ăn uống', 'tour': 'Tour', 'bike': 'Xe máy'};
-    final icons = {'stay': Icons.hotel_outlined, 'eat': Icons.restaurant_outlined, 'tour': Icons.sailing_outlined, 'bike': Icons.two_wheeler_outlined};
+    final kind = ServiceKind.of(cat);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
@@ -146,9 +146,9 @@ class PlaceDetailScreen extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icons[cat] ?? Icons.place, size: 14, color: AppColors.teal),
+          Icon(kind?.icon ?? Icons.place_outlined, size: 14, color: AppColors.teal),
           const SizedBox(width: 4),
-          Text(labels[cat] ?? cat, style: TextStyle(fontSize: 12, color: AppColors.teal, fontWeight: FontWeight.w600)),
+          Text(kind?.label ?? cat, style: TextStyle(fontSize: 12, color: AppColors.teal, fontWeight: FontWeight.w600)),
         ],
       ),
     );

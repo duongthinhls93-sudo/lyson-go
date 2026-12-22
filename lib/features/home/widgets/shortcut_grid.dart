@@ -1,25 +1,38 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../../../core/data/service_kinds.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/icon_tile.dart';
 import '../../../core/widgets/pressable.dart';
 import '../../booking/screens/booking_screen.dart';
 
+/// Tám chức năng chính, gom về một chỗ, nút nào cũng có tên.
+/// Xếp theo thứ tự khách cần: đi tàu, chỗ ở, ăn, xe, rồi đến việc trên đảo.
 class ShortcutGrid extends StatelessWidget {
   const ShortcutGrid({super.key});
 
+  static const _columns = 4;
+
+  void _open(BuildContext context, ServiceKind kind) {
+    switch (kind) {
+      case ServiceKind.ferry:
+        context.push('/ferry');
+      case ServiceKind.stay || ServiceKind.eat || ServiceKind.bike || ServiceKind.tour:
+        BookingScreen.open(context, kind.name);
+      case ServiceKind.scan:
+        context.push('/scan');
+      case ServiceKind.handbook:
+        context.push('/handbook');
+      case ServiceKind.assistant:
+        context.push('/chat');
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    final items = <(IconData, String, VoidCallback)>[
-      (Icons.directions_boat_rounded, 'Lịch tàu', () => context.push('/ferry')),
-      (Icons.hotel_rounded, 'Lưu trú', () => BookingScreen.open(context, 'stay')),
-      (Icons.restaurant_rounded, 'Ăn uống', () => BookingScreen.open(context, 'eat')),
-      (Icons.sailing_rounded, 'Tour', () => BookingScreen.open(context, 'tour')),
-      (Icons.two_wheeler_rounded, 'Thuê xe', () => BookingScreen.open(context, 'bike')),
-      (Icons.menu_book_rounded, 'Cẩm nang', () => context.push('/handbook')),
-    ];
+    const kinds = ServiceKind.values;
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: 8),
+      padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 4),
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(16),
@@ -27,24 +40,24 @@ class ShortcutGrid extends StatelessWidget {
       ),
       child: Column(
         children: [
-          for (var row = 0; row < items.length; row += 3)
+          for (var row = 0; row < kinds.length; row += _columns)
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                for (final (icon, label, onTap) in items.skip(row).take(3))
+                for (final kind in kinds.skip(row).take(_columns))
                   Expanded(
                     child: Pressable(
-                      onTap: onTap,
+                      onTap: () => _open(context, kind),
                       child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
+                        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 2),
                         child: Column(
                           children: [
-                            IconTile(icon),
+                            IconTile(kind.icon, size: 48),
                             const SizedBox(height: 6),
                             Text(
-                              label,
+                              kind.label,
                               textAlign: TextAlign.center,
-                              style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+                              style: const TextStyle(fontSize: 13, height: 1.3, fontWeight: FontWeight.w600),
                             ),
                           ],
                         ),

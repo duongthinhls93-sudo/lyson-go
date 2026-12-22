@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../../../core/data/service_kinds.dart';
 import '../../../core/theme/app_theme.dart';
 import '../data/itinerary_data.dart';
 import '../../../core/widgets/pressable.dart';
@@ -43,41 +44,14 @@ class _ItineraryScreenState extends State<ItineraryScreen> with SingleTickerProv
     return SafeArea(
       child: Column(
         children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 24, 16, 0),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                const Expanded(
-                  child: Text(
-                    'Lịch trình',
-                    style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800, letterSpacing: -0.5),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Pressable(
-                  onTap: () => context.push('/chat'),
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
-                    decoration: BoxDecoration(
-                      color: AppColors.tealDark,
-                      borderRadius: BorderRadius.circular(12),
-                      
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(Icons.chat_bubble_outline_rounded, size: 15, color: const Color(0xFF9FD3D8)),
-                        const SizedBox(width: 6),
-                        const Text(
-                          'Hỏi trợ lý',
-                          style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Colors.white),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
+          const Padding(
+            padding: EdgeInsets.fromLTRB(16, 24, 16, 0),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Text(
+                'Lịch trình',
+                style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800, letterSpacing: -0.5),
+              ),
             ),
           ),
           const SizedBox(height: 12),
@@ -189,31 +163,16 @@ class _ItineraryScreenState extends State<ItineraryScreen> with SingleTickerProv
                 ],
               ),
               const SizedBox(height: 12),
-              // Wrap: nhãn dài thì xuống dòng, không tràn ra ngoài thẻ.
-              Wrap(
-                spacing: 14,
-                runSpacing: 6,
-                children: [
-                  _metaItem(Icons.schedule_rounded, it.durationLabel),
-                  _metaItem(Icons.label_outline_rounded, it.themeLabel),
-                  _metaItem(Icons.people_outline_rounded, it.bestFor),
-                ],
+              Text(
+                '${it.durationLabel} · ${it.themeLabel}',
+                style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.textSecondary),
               ),
+              const SizedBox(height: 2),
+              Text(it.bestFor, style: const TextStyle(fontSize: 13, color: AppColors.muted)),
             ],
           ),
         ),
       ),
-    );
-  }
-
-  Widget _metaItem(IconData icon, String text) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(icon, size: 16, color: AppColors.muted),
-        const SizedBox(width: 4),
-        Flexible(child: Text(text, style: const TextStyle(fontSize: 13, color: AppColors.muted))),
-      ],
     );
   }
 
@@ -267,7 +226,7 @@ class _ItineraryScreenState extends State<ItineraryScreen> with SingleTickerProv
                 color: const Color(0xFF9FD3D8).withValues(alpha: 0.2),
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: const Icon(Icons.chat_bubble_outline_rounded, color: Color(0xFF9FD3D8), size: 22),
+              child: Icon(ServiceKind.assistant.icon, color: const Color(0xFF9FD3D8), size: 22),
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -334,7 +293,7 @@ class _ItineraryScreenState extends State<ItineraryScreen> with SingleTickerProv
                       ),
                       const SizedBox(width: 10),
                       _actionButton(
-                        Icons.chat_bubble_outline_rounded,
+                        ServiceKind.assistant.icon,
                         'Hỏi trợ lý',
                         () => context.push('/chat'),
                       ),

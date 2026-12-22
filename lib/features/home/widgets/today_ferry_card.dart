@@ -1,7 +1,9 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../../../core/data/service_kinds.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/widgets/link_card.dart';
 import '../../booking/data/ferry_service.dart';
 import '../../../core/services/app_refresh.dart';
 import '../../../core/widgets/pressable.dart';
@@ -105,15 +107,7 @@ class _TodayFerryCardState extends State<TodayFerryCard> {
           children: [
             Row(
               children: [
-                Container(
-                  width: 30,
-                  height: 30,
-                  decoration: BoxDecoration(
-                    color: AppColors.teal.withValues(alpha: 0.08),
-                    borderRadius: BorderRadius.circular(9),
-                  ),
-                  child: const Icon(Icons.directions_boat_rounded, size: 16, color: AppColors.teal),
-                ),
+                IconTile(ServiceKind.ferry.icon),
                 const SizedBox(width: 10),
                 const Expanded(
                   child: Text('Tàu hôm nay', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, letterSpacing: -0.2)),
@@ -137,11 +131,11 @@ class _TodayFerryCardState extends State<TodayFerryCard> {
             Row(
               children: [
                 Expanded(
-                  child: _buildRouteInfo('Sa Kỳ → Lý Sơn', toLS, Icons.arrow_forward),
+                  child: _buildRouteInfo('Sa Kỳ → Lý Sơn', toLS),
                 ),
                 const SizedBox(width: 10),
                 Expanded(
-                  child: _buildRouteInfo('Lý Sơn → Sa Kỳ', toSK, Icons.arrow_back),
+                  child: _buildRouteInfo('Lý Sơn → Sa Kỳ', toSK),
                 ),
               ],
             ),
@@ -156,15 +150,6 @@ class _TodayFerryCardState extends State<TodayFerryCard> {
                 ),
                 child: Row(
                   children: [
-                    Container(
-                      width: 36, height: 36,
-                      decoration: BoxDecoration(
-                        color: AppColors.teal.withValues(alpha: 0.1),
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      child: const Icon(Icons.schedule, size: 18, color: AppColors.teal),
-                    ),
-                    const SizedBox(width: 10),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -224,64 +209,28 @@ class _TodayFerryCardState extends State<TodayFerryCard> {
     final times = day == null
         ? ''
         : (day.ferries.where((f) => f.to == 'Lý Sơn').map((f) => f.depart).toSet().toList()..sort()).join(', ');
-    return Pressable(
+    return LinkCard(
+      icon: ServiceKind.ferry.icon,
+      title: day == null ? 'Chưa có lịch tàu những ngày tới' : 'Lịch cảng ngày ${day.display}',
+      subtitle: times.isEmpty
+          ? 'Xem lịch tàu và số điện thoại cảng'
+          : 'Sa Kỳ → Lý Sơn: $times. Lịch có thể đổi, cần kiểm tra lại với cảng.',
       onTap: () => context.push('/ferry'),
-      child: Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: AppColors.surface,
-          borderRadius: BorderRadius.circular(16),
-          boxShadow: AppShadows.soft,
-        ),
-        child: Row(
-          children: [
-            const IconTile(Icons.directions_boat_rounded),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    day == null ? 'Chưa có lịch tàu những ngày tới' : 'Lịch cảng ngày ${day.display}',
-                    style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    times.isEmpty
-                        ? 'Xem lịch tàu và số điện thoại cảng'
-                        : 'Sa Kỳ → Lý Sơn: $times. Lịch có thể đổi, cần kiểm tra lại với cảng.',
-                    style: const TextStyle(fontSize: 13, height: 1.4, color: AppColors.muted),
-                  ),
-                ],
-              ),
-            ),
-            const Icon(Icons.chevron_right_rounded, color: AppColors.muted),
-          ],
-        ),
-      ),
     );
   }
 
-  Widget _buildRouteInfo(String route, int count, IconData icon) {
+  Widget _buildRouteInfo(String route, int count) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       decoration: BoxDecoration(
         color: AppColors.ground,
         borderRadius: BorderRadius.circular(8),
       ),
-      child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, size: 14, color: AppColors.teal),
-          const SizedBox(width: 6),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(route, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
-                Text('$count chuyến', style: TextStyle(fontSize: 13, color: AppColors.muted)),
-              ],
-            ),
-          ),
+          Text(route, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
+          Text('$count chuyến', style: TextStyle(fontSize: 13, color: AppColors.muted)),
         ],
       ),
     );
