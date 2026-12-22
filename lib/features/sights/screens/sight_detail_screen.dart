@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../map/data/map_focus.dart';
+import '../../listen/data/audio_guides.dart';
 import '../data/sights.dart';
 import '../../../core/widgets/not_found_view.dart';
 
@@ -70,18 +71,27 @@ class SightDetailScreen extends StatelessWidget {
                     sight.intro,
                     style: const TextStyle(fontSize: 15, height: 1.6, color: AppColors.text),
                   ),
-                  if (sight.mapPointId != null) ...[
+                  if (audioGuideFor(sight.id) case final guide?) ...[
                     const SizedBox(height: 20),
+                    ElevatedButton.icon(
+                      onPressed: () => context.push('/listen/${sight.id}'),
+                      icon: const Icon(Icons.headphones_rounded, size: 20),
+                      label: Text('Nghe thuyết minh (${guide.length})'),
+                      style: ElevatedButton.styleFrom(minimumSize: const Size(double.infinity, 48)),
+                    ),
+                  ],
+                  if (sight.mapPointId != null) ...[
+                    SizedBox(height: audioGuideFor(sight.id) == null ? 20 : 10),
                     SizedBox(
                       width: double.infinity,
-                      child: ElevatedButton.icon(
+                      child: OutlinedButton.icon(
                         onPressed: () {
                           MapFocus.pointId.value = sight.mapPointId;
                           context.go('/map');
                         },
                         icon: const Icon(Icons.map_outlined, size: 18),
                         label: const Text('Xem trên bản đồ'),
-                        style: ElevatedButton.styleFrom(minimumSize: const Size(0, 48)),
+                        style: OutlinedButton.styleFrom(minimumSize: const Size(0, 48)),
                       ),
                     ),
                   ],

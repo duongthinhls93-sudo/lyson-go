@@ -16,6 +16,9 @@ import '../../features/handbook/screens/handbook_screen.dart';
 import '../widgets/app_shell.dart';
 import '../../features/sights/screens/sight_detail_screen.dart';
 import '../widgets/not_found_view.dart';
+import '../../features/listen/screens/listen_list_screen.dart';
+import '../../features/listen/screens/listen_screen.dart';
+import '../../features/listen/screens/scan_screen.dart';
 
 final _rootNavigatorKey = GlobalKey<NavigatorState>();
 
@@ -57,6 +60,21 @@ final appRouter = GoRouter(
       builder: (_, state) => SightDetailScreen(
         id: state.pathParameters['id']!,
       ),
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
+      path: '/listen',
+      builder: (_, __) => const ListenListScreen(),
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
+      path: '/listen/:id',
+      builder: (_, state) => ListenScreen(sightId: state.pathParameters['id']!),
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
+      path: '/scan',
+      builder: (_, __) => const ScanScreen(),
     ),
     GoRoute(
       parentNavigatorKey: _rootNavigatorKey,

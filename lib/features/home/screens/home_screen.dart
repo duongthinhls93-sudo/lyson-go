@@ -5,6 +5,7 @@ import '../widgets/weather_card.dart';
 import '../widgets/sea_status_card.dart';
 import '../widgets/today_ferry_card.dart';
 import '../widgets/shortcut_grid.dart';
+import '../widgets/listen_card.dart';
 import '../widgets/trip_card.dart';
 import '../widgets/spot_carousel.dart';
 import '../widgets/season_tips.dart';
@@ -60,6 +61,8 @@ class HomeScreen extends StatelessWidget {
           const SizedBox(height: 12),
           const SpotCarousel(),
           const SizedBox(height: 16),
+          const ListenCard(),
+          const SizedBox(height: 12),
           const TripCard(),
           const SizedBox(height: 28),
           const SeasonTips(),

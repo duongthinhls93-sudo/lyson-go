@@ -41,6 +41,9 @@ dependencies:
   url_launcher: ^6.3.1
   geolocator: ^13.0.2
   shared_preferences: ^2.3.4
+  mobile_scanner: 6.0.11
+  just_audio: ^0.10.6
+  web: ^1.1.1
 
 dev_dependencies:
   flutter_test:
@@ -69,6 +72,7 @@ flutter:
     - assets/images/
     - assets/images/sights/
     - assets/brand/
+    - assets/audio/
     # Tile bản đồ đảo (zoom 12-16), © OpenStreetMap contributors
     - assets/tiles/12/3288/
     - assets/tiles/12/3289/

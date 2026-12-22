@@ -82,7 +82,7 @@ class _TodayFerryCardState extends State<TodayFerryCard> {
 
   @override
   Widget build(BuildContext context) {
-    if (_loading) return const SizedBox();
+    if (_loading) return const SizedBox(height: 110); // giữ chỗ để trang không nhảy
 
     final today = _todayData();
     if (today == null || today.suspended || today.ferries.isEmpty) return _buildUpcoming();
