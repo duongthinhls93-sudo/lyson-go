@@ -206,6 +206,25 @@ async function main() {
     });
   }
 
+  // 7) Toạ độ các địa danh có tên trên OpenStreetMap (để kiểm tra vị trí bản đồ)
+  let osm = [];
+  try {
+    const q = '[out:json][timeout:90];nwr["name"](15.355,109.065,15.41,109.15);out center tags;';
+    const r = await fetch('https://overpass-api.de/api/interpreter', {
+      method: 'POST', headers: { 'User-Agent': UA, 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: 'data=' + encodeURIComponent(q),
+    });
+    const d = await r.json();
+    osm = d.elements
+      .filter((e) => !e.tags.highway && !e.tags.building || e.tags.tourism || e.tags.historic || e.tags.amenity)
+      .map((e) => ({
+        osm: `${e.type}/${e.id}`, lat: e.lat ?? e.center?.lat, lon: e.lon ?? e.center?.lon, tags: e.tags,
+      }));
+    console.error(`OpenStreetMap: ${osm.length} địa danh.`);
+  } catch (e) {
+    console.error('Không lấy được OpenStreetMap:', e.message);
+  }
+
   const free = photos.filter((p) => p.free);
   const out = {
     collected_at: new Date().toISOString(),
@@ -216,6 +235,7 @@ async function main() {
     free_photo_count: free.length,
     photos: photos.sort((a, b) => b.matched.length - a.matched.length || a.title.localeCompare(b.title)),
     articles,
+    osm,
   };
   fs.writeFileSync(outFile, JSON.stringify(out, null, 1));
   console.error(`Đã ghi ${outFile}: ${photos.length} ảnh (${free.length} giấy phép tự do), ${articles.filter((a) => !a.missing).length} bài Wikipedia.`);
