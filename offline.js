@@ -66,6 +66,25 @@
   };
 
   if (!supported) return;
+
+  // Có bản mới: khách chưa chạm gì thì tự mở lại ngay, đang dùng dở thì hỏi.
+  const hadOld = !!navigator.serviceWorker.controller;
+  let touched = false;
+  for (const type of ['pointerdown', 'keydown'])
+    window.addEventListener(type, () => (touched = true), { capture: true, once: true });
+  let told = false;
+  navigator.serviceWorker.addEventListener('controllerchange', function () {
+    if (!hadOld || told) return;
+    told = true;
+    if (!touched) return location.reload();
+    const bar = document.createElement('div');
+    bar.id = 'new-version';
+    bar.setAttribute('role', 'status');
+    bar.innerHTML = '<span>Có bản mới của app</span><button type="button">Cập nhật</button>';
+    bar.querySelector('button').addEventListener('click', () => location.reload());
+    document.body.appendChild(bar);
+  });
+
   // Đợi app hiện xong mới lưu, để không giành mạng lúc mở app.
   window.addEventListener('flutter-first-frame', async function () {
     try {
@@ -81,6 +100,13 @@
         worker && worker.addEventListener('statechange', () => worker.state === 'activated' && activated());
       reg.addEventListener('updatefound', () => watch(reg.installing));
       watch(reg.installing || reg.waiting);
+      // App để mở nhiều ngày: mỗi lần quay lại thì hỏi máy chủ có bản mới không.
+      let asked = Date.now();
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState !== 'visible' || Date.now() - asked < 30 * 60000) return;
+        asked = Date.now();
+        reg.update().catch(() => {});
+      });
       activated();
     } catch (e) {
       // Không đăng ký được thì app vẫn chạy bình thường khi có mạng.
