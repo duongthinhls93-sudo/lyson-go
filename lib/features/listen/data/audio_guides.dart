@@ -1,23 +1,48 @@
+import 'package:flutter/foundation.dart';
+import '../../../core/services/storage_service.dart';
 import 'audio_guides.g.dart';
+
+/// Giọng đọc khách chọn. Tên giá trị trùng với đuôi file trong assets/audio.
+enum GuideVoice {
+  female('Giọng nữ'),
+  male('Giọng nam');
+
+  final String label;
+  const GuideVoice(this.label);
+
+  static const _key = 'guide_voice';
+
+  /// Giọng đang chọn, nhớ lại cho lần mở app sau.
+  static final chosen = ValueNotifier(values.asNameMap()[StorageService.getString(_key)] ?? female);
+
+  void choose() {
+    chosen.value = this;
+    StorageService.setString(_key, name);
+  }
+}
 
 /// Bài thuyết minh âm thanh của một điểm tham quan.
 class AudioGuide {
   /// Trùng với id trong sights.dart.
   final String sightId;
-  final String asset;
-  final int seconds;
+
+  /// Thời lượng theo từng giọng đọc.
+  final Map<GuideVoice, int> seconds;
 
   /// Lời đọc, hiện dưới dạng chữ cho người không tiện nghe.
   final List<String> transcript;
 
   const AudioGuide({
     required this.sightId,
-    required this.asset,
     required this.seconds,
     required this.transcript,
   });
 
-  String get length => formatTime(Duration(seconds: seconds));
+  String assetFor(GuideVoice voice) => 'assets/audio/${sightId}_${voice.name}.mp3';
+
+  Duration durationFor(GuideVoice voice) => Duration(seconds: seconds[voice]!);
+
+  String get length => formatTime(durationFor(GuideVoice.chosen.value));
 }
 
 const audioGuides = generatedGuides;

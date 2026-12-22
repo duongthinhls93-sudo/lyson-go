@@ -81,7 +81,7 @@ class ListenScreen extends StatelessWidget {
             TextButton(onPressed: () => context.push('/listen'), child: const Text('Nghe điểm khác')),
             const SizedBox(height: 12),
             const Text(
-              'Giọng đọc máy: Piper, dữ liệu giọng VAIS1000 (CC BY 4.0). '
+              'Giọng đọc do máy tạo, không phải người thật: VieNeu-TTS của Phạm Nguyễn Ngọc Bảo (Apache 2.0). '
               'Nội dung tổng hợp từ các nguồn ghi ở trang điểm đến và có thể chưa cập nhật.',
               style: TextStyle(fontSize: 12, height: 1.5, color: AppColors.muted),
             ),
@@ -120,8 +120,29 @@ class _Player extends StatefulWidget {
 }
 
 class _PlayerState extends State<_Player> {
-  late final GuideAudio _audio = GuideAudio.create(widget.guide.asset, widget.title);
+  GuideVoice _voice = GuideVoice.chosen.value;
+  late GuideAudio _audio = _open();
   double _speed = 1;
+
+  GuideAudio _open() => GuideAudio.create(widget.guide.assetFor(_voice), widget.title);
+
+  /// Đổi giọng: đang nghe thì đọc lại từ đầu bằng giọng mới, đang dừng thì chờ bấm.
+  void _changeVoice(GuideVoice voice) {
+    if (voice == _voice) return;
+    final status = _audio.state.value.status;
+    final old = _audio;
+    setState(() {
+      _voice = voice;
+      _drag = null;
+      _audio = _open();
+    });
+    voice.choose();
+    if (_speed != 1) _audio.setSpeed(_speed);
+    if (status == GuideStatus.playing || status == GuideStatus.loading) _audio.play();
+    // Khung hình này còn đang nghe trạng thái cũ, dựng xong mới bỏ.
+    old.pause();
+    WidgetsBinding.instance.addPostFrameCallback((_) => old.dispose());
+  }
 
   /// Vị trí đang kéo trên thanh trượt; null khi không kéo.
   double? _drag;
@@ -150,7 +171,7 @@ class _PlayerState extends State<_Player> {
       child: ValueListenableBuilder(
         valueListenable: _audio.state,
         builder: (context, s, _) {
-          final total = s.duration ?? Duration(seconds: widget.guide.seconds);
+          final total = s.duration ?? widget.guide.durationFor(_voice);
           final max = total.inMilliseconds.toDouble();
           final value = (_drag ?? s.position.inMilliseconds.toDouble()).clamp(0.0, max);
           final busy = s.status == GuideStatus.loading;
@@ -236,6 +257,16 @@ class _PlayerState extends State<_Player> {
                 ),
               ],
               const SizedBox(height: 14),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                alignment: WrapAlignment.center,
+                children: [
+                  for (final v in GuideVoice.values)
+                    ChoicePill(label: v.label, selected: _voice == v, onTap: () => _changeVoice(v)),
+                ],
+              ),
+              const SizedBox(height: 10),
               Wrap(
                 spacing: 8,
                 runSpacing: 8,

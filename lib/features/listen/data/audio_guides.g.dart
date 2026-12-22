@@ -4,8 +4,10 @@ import 'audio_guides.dart';
 const generatedGuides = <AudioGuide>[
   AudioGuide(
     sightId: 'sight_daobe',
-    asset: 'assets/audio/sight_daobe.mp3',
-    seconds: 43,
+    seconds: {
+      GuideVoice.female: 36,
+      GuideVoice.male: 33,
+    },
     transcript: [
       'Chào mừng bạn đến với Đảo Bé.',
       'Đảo Bé có tên cũ là cù lao Bờ Bãi. Đây là hòn đảo nhỏ nằm ở phía bắc Đảo Lớn, thuộc thôn Bắc An Bình, đặc khu Lý Sơn.',
@@ -18,8 +20,10 @@ const generatedGuides = <AudioGuide>[
   ),
   AudioGuide(
     sightId: 'sight_tovo',
-    asset: 'assets/audio/sight_tovo.mp3',
-    seconds: 51,
+    seconds: {
+      GuideVoice.female: 43,
+      GuideVoice.male: 39,
+    },
     transcript: [
       'Chào mừng bạn đến với Cổng Tò Vò.',
       'Bạn đang ở phía tây bắc Đảo Lớn. Trước mặt bạn là một vòm đá tự nhiên, nằm sát mép biển.',
@@ -32,8 +36,10 @@ const generatedGuides = <AudioGuide>[
   ),
   AudioGuide(
     sightId: 'sight_chuahang',
-    asset: 'assets/audio/sight_chuahang.mp3',
-    seconds: 46,
+    seconds: {
+      GuideVoice.female: 39,
+      GuideVoice.male: 36,
+    },
     transcript: [
       'Chào mừng bạn đến với Chùa Hang.',
       'Chùa có tên chữ là Thiên Khổng Thạch Tự. Chùa nằm trong hang đá lớn nhất ở Lý Sơn, dưới chân núi Thới Lới.',
@@ -46,8 +52,10 @@ const generatedGuides = <AudioGuide>[
   ),
   AudioGuide(
     sightId: 'sight_thoiloi',
-    asset: 'assets/audio/sight_thoiloi.mp3',
-    seconds: 43,
+    seconds: {
+      GuideVoice.female: 36,
+      GuideVoice.male: 34,
+    },
     transcript: [
       'Chào mừng bạn đến với đỉnh Thới Lới.',
       'Đảo Lý Sơn là dấu tích của núi lửa. Thới Lới là miệng núi lửa lớn nhất trên Đảo Lớn.',
@@ -60,8 +68,10 @@ const generatedGuides = <AudioGuide>[
   ),
   AudioGuide(
     sightId: 'sight_toi',
-    asset: 'assets/audio/sight_toi.mp3',
-    seconds: 49,
+    seconds: {
+      GuideVoice.female: 41,
+      GuideVoice.male: 36,
+    },
     transcript: [
       'Chào mừng bạn đến với ruộng tỏi Lý Sơn.',
       'Những thửa ruộng phủ cát trắng là hình ảnh quen thuộc trên đảo.',
