@@ -1,33 +1,18 @@
 {
   "source": "cangsaky.com.vn",
-  "scraped_at": "2026-12-22T16:46:11.294Z",
+  "scraped_at": "2026-12-22T20:46:02.741Z",
   "sea_status": {
-    "updated_at": "2026-12-22T16:46:11.294Z",
+    "updated_at": "2026-12-22T20:46:02.741Z",
     "suspended_until": null,
-    "resume_estimate": "Ngày 23/12/2026",
-    "notice_image": "https://cangsaky.com.vn/uploads/banners/0a15d127-58de-4d3e-9639-f68fb691b0ae.png",
-    "level": "suspended",
-    "message": "Hôm nay chưa xuất tàu",
-    "detail": "Dự kiến sẽ có tàu vào ngày 23/12/2026, theo thông báo của cảng Sa Kỳ. Cần kiểm tra lại với cảng Sa Kỳ trước khi đi. Bấm \"Xem thông báo của cảng Sa Kỳ\" để xem bản gốc."
+    "resume_estimate": null,
+    "notice_image": null,
+    "level": "ok",
+    "message": "Tàu chạy theo lịch cảng Sa Kỳ",
+    "detail": "Lịch lấy tự động từ cangsaky.com.vn. Khi biển động, cần kiểm tra lại với cảng Sa Kỳ."
   },
   "port_ban": null,
-  "port_resume": {
-    "image": "https://cangsaky.com.vn/uploads/banners/0a15d127-58de-4d3e-9639-f68fb691b0ae.png",
-    "text": "4 Ñ#TnönGø BÁO =\n` Sa Kỳ - Lý Sơn\n\nDự kiến tàu hoạt động trở lại vào\n\nngày 23/12/2026\n\nKính mong Quý hành khách, doanh nghiệp và các đơn vị liên quan\nquan tâm, theo dõi các thông báo tiếp theo.\n",
-    "kind": "resume",
-    "from": "2026-12-23",
-    "until": null,
-    "untilFurtherNotice": true,
-    "summary": "Dự kiến sẽ có tàu vào ngày 23/12/2026, theo thông báo của cảng Sa Kỳ",
-    "expected": true
-  },
-  "port_notices": [
-    {
-      "image": "https://cangsaky.com.vn/uploads/banners/0a15d127-58de-4d3e-9639-f68fb691b0ae.png",
-      "text": "4 Ñ#TnönGø BÁO =\n` Sa Kỳ - Lý Sơn\n\nDự kiến tàu hoạt động trở lại vào\n\nngày 23/12/2026\n\nKính mong Quý hành khách, doanh nghiệp và các đơn vị liên quan\nquan tâm, theo dõi các thông báo tiếp theo.\n",
-      "kind": "resume"
-    }
-  ],
+  "port_resume": null,
+  "port_notices": [],
   "notified": {
     "group": "run",
     "key": "resume|2026-12-23",
@@ -47,13 +32,6 @@
   },
   "days": [
     {
-      "date": "2026-12-22",
-      "display": "22/12/2026",
-      "ferries": [],
-      "suspended": true,
-      "note": "Dự kiến sẽ có tàu vào ngày 23/12/2026, theo thông báo của cảng Sa Kỳ"
-    },
-    {
       "date": "2026-12-23",
       "display": "23/12/2026",
       "ferries": [
@@ -65,7 +43,7 @@
           "boat": "An Vĩnh Express 01",
           "duration": "35 phút",
           "price": "180.000đ",
-          "seats": 47
+          "seats": 46
         },
         {
           "depart": "09:00",
@@ -85,7 +63,7 @@
           "boat": "An Vĩnh Express 01",
           "duration": "35 phút",
           "price": "180.000đ",
-          "seats": 72
+          "seats": 71
         },
         {
           "depart": "15:00",
@@ -142,6 +120,52 @@
           "duration": "45 phút",
           "price": "180.000đ",
           "seats": 141
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "display": "25/12/2026",
+      "ferries": [
+        {
+          "depart": "08:00",
+          "arrive": "08:45",
+          "from": "Sa Kỳ",
+          "to": "Lý Sơn",
+          "boat": "Siêu Tốc Hòa Bình",
+          "duration": "45 phút",
+          "price": "180.000đ",
+          "seats": 152
+        },
+        {
+          "depart": "08:00",
+          "arrive": "08:45",
+          "from": "Lý Sơn",
+          "to": "Sa Kỳ",
+          "boat": "Super 2 Biển Đông",
+          "duration": "45 phút",
+          "price": "180.000đ",
+          "seats": 152
+        },
+        {
+          "depart": "15:00",
+          "arrive": "15:45",
+          "from": "Sa Kỳ",
+          "to": "Lý Sơn",
+          "boat": "Super 2 Biển Đông",
+          "duration": "45 phút",
+          "price": "180.000đ",
+          "seats": 148
+        },
+        {
+          "depart": "15:00",
+          "arrive": "15:45",
+          "from": "Lý Sơn",
+          "to": "Sa Kỳ",
+          "boat": "An Vĩnh Express",
+          "duration": "45 phút",
+          "price": "180.000đ",
+          "seats": 151
         }
       ]
     }
