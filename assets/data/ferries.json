@@ -1,14 +1,14 @@
 {
   "source": "cangsaky.com.vn",
-  "scraped_at": "2026-12-22T08:37:39.333Z",
+  "scraped_at": "2026-12-22T08:47:25.905Z",
   "sea_status": {
-    "updated_at": "2026-12-22T08:37:39.333Z",
+    "updated_at": "2026-12-22T08:47:25.905Z",
     "suspended_until": null,
-    "resume_estimate": "Từ ngày 23/12/2026",
+    "resume_estimate": "Ngày 23/12/2026",
     "notice_image": "https://cangsaky.com.vn/uploads/banners/0a15d127-58de-4d3e-9639-f68fb691b0ae.png",
     "level": "suspended",
     "message": "Hôm nay chưa xuất tàu",
-    "detail": "Cảng Sa Kỳ dự kiến tàu chạy trở lại từ ngày 23/12/2026. Cần kiểm tra lại với cảng Sa Kỳ trước khi đi. Bấm \"Xem thông báo của cảng Sa Kỳ\" để xem bản gốc."
+    "detail": "Dự kiến sẽ có tàu vào ngày 23/12/2026, theo thông báo của cảng Sa Kỳ. Cần kiểm tra lại với cảng Sa Kỳ trước khi đi. Bấm \"Xem thông báo của cảng Sa Kỳ\" để xem bản gốc."
   },
   "port_ban": null,
   "port_resume": {
@@ -18,7 +18,7 @@
     "from": "2026-12-23",
     "until": null,
     "untilFurtherNotice": true,
-    "summary": "Cảng Sa Kỳ dự kiến tàu chạy trở lại từ ngày 23/12/2026",
+    "summary": "Dự kiến sẽ có tàu vào ngày 23/12/2026, theo thông báo của cảng Sa Kỳ",
     "expected": true
   },
   "port_notices": [
@@ -51,17 +51,99 @@
       "display": "22/12/2026",
       "ferries": [],
       "suspended": true,
-      "note": "Cảng Sa Kỳ dự kiến tàu chạy trở lại từ ngày 23/12/2026"
+      "note": "Dự kiến sẽ có tàu vào ngày 23/12/2026, theo thông báo của cảng Sa Kỳ"
     },
     {
       "date": "2026-12-23",
       "display": "23/12/2026",
-      "ferries": []
+      "ferries": [
+        {
+          "depart": "08:00",
+          "arrive": "08:35",
+          "from": "Lý Sơn",
+          "to": "Sa Kỳ",
+          "boat": "An Vĩnh Express 01",
+          "duration": "35 phút",
+          "price": "180.000đ",
+          "seats": 85
+        },
+        {
+          "depart": "09:00",
+          "arrive": "09:45",
+          "from": "Sa Kỳ",
+          "to": "Lý Sơn",
+          "boat": "Siêu Tốc Hòa Bình",
+          "duration": "45 phút",
+          "price": "180.000đ",
+          "seats": 0
+        },
+        {
+          "depart": "15:00",
+          "arrive": "15:35",
+          "from": "Sa Kỳ",
+          "to": "Lý Sơn",
+          "boat": "An Vĩnh Express 01",
+          "duration": "35 phút",
+          "price": "180.000đ",
+          "seats": 136
+        },
+        {
+          "depart": "15:00",
+          "arrive": "15:45",
+          "from": "Lý Sơn",
+          "to": "Sa Kỳ",
+          "boat": "Super 2 Biển Đông",
+          "duration": "45 phút",
+          "price": "180.000đ",
+          "seats": 136
+        }
+      ]
     },
     {
       "date": "2026-12-24",
       "display": "24/12/2026",
-      "ferries": []
+      "ferries": [
+        {
+          "depart": "08:00",
+          "arrive": "08:45",
+          "from": "Sa Kỳ",
+          "to": "Lý Sơn",
+          "boat": "Super 2 Biển Đông",
+          "duration": "45 phút",
+          "price": "180.000đ",
+          "seats": 146
+        },
+        {
+          "depart": "08:00",
+          "arrive": "08:45",
+          "from": "Lý Sơn",
+          "to": "Sa Kỳ",
+          "boat": "An Vĩnh Express",
+          "duration": "45 phút",
+          "price": "180.000đ",
+          "seats": 146
+        },
+        {
+          "depart": "15:00",
+          "arrive": "15:45",
+          "from": "Sa Kỳ",
+          "to": "Lý Sơn",
+          "boat": "An Vĩnh Express",
+          "duration": "45 phút",
+          "price": "180.000đ",
+          "seats": 147
+        },
+        {
+          "depart": "15:00",
+          "arrive": "15:45",
+          "from": "Lý Sơn",
+          "to": "Sa Kỳ",
+          "boat": "Siêu Tốc Hòa Bình",
+          "duration": "45 phút",
+          "price": "180.000đ",
+          "seats": 143
+        }
+      ]
     }
   ]
 }
