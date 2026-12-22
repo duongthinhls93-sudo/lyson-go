@@ -8,6 +8,9 @@ import '../widgets/shortcut_grid.dart';
 import '../widgets/trip_card.dart';
 import '../widgets/spot_carousel.dart';
 import '../widgets/season_tips.dart';
+import '../../../core/widgets/pressable.dart';
+import '../../../core/widgets/icon_tile.dart';
+import '../../../core/widgets/section_title.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -20,74 +23,47 @@ class HomeScreen extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(20, 20, 20, 100),
         children: [
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    _greeting(),
-                    style: TextStyle(fontSize: 13, color: AppColors.muted, letterSpacing: 0.3),
-                  ),
-                  const SizedBox(height: 4),
-                  const Text(
-                    'Khám phá Lý Sơn',
-                    style: TextStyle(fontSize: 28, fontWeight: FontWeight.w800, letterSpacing: -0.8, height: 1.1),
-                  ),
-                ],
-              ),
-              GestureDetector(
-                onTap: () => context.go('/chat'),
-                child: Container(
-                  width: 46,
-                  height: 46,
-                  decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      colors: [Color(0xFF0B6E78), Color(0xFF0E8A96)],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(_greeting(), style: const TextStyle(fontSize: 14, color: AppColors.muted)),
+                    const SizedBox(height: 2),
+                    const Text(
+                      'Khám phá Lý Sơn',
+                      style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800, letterSpacing: -0.6, height: 1.2),
                     ),
-                    borderRadius: BorderRadius.circular(15),
-                    boxShadow: [
-                      BoxShadow(
-                        color: AppColors.teal.withValues(alpha: 0.3),
-                        blurRadius: 12,
-                        offset: const Offset(0, 4),
-                      ),
-                    ],
-                  ),
-                  child: const Center(
-                    child: Text('LS', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 15, letterSpacing: 0.5)),
-                  ),
+                  ],
                 ),
+              ),
+              const SizedBox(width: 12),
+              Pressable(
+                onTap: () => context.push('/chat'),
+                label: 'Hỏi trợ lý Lý Sơn',
+                child: const IconTile(Icons.chat_bubble_outline_rounded, size: 46),
               ),
             ],
           ),
           const SizedBox(height: 18),
           _buildSearchBar(context),
-          const SizedBox(height: 18),
-          const WeatherCard(),
-          const SizedBox(height: 14),
+          const SizedBox(height: 16),
           const SeaStatusCard(),
-          const SizedBox(height: 14),
+          const SizedBox(height: 12),
           const TodayFerryCard(),
-          const SizedBox(height: 24),
+          const SizedBox(height: 16),
           const ShortcutGrid(),
-          const SizedBox(height: 24),
+          const SizedBox(height: 16),
+          const WeatherCard(),
+          const SizedBox(height: 28),
+          const SectionTitle('Điểm đến nổi bật'),
+          const SizedBox(height: 12),
+          const SpotCarousel(),
+          const SizedBox(height: 16),
           const TripCard(),
           const SizedBox(height: 28),
-          Row(
-            children: [
-              Container(width: 3, height: 18, decoration: BoxDecoration(color: AppColors.teal, borderRadius: BorderRadius.circular(2))),
-              const SizedBox(width: 8),
-              const Text('Điểm đến nổi bật', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, letterSpacing: -0.3)),
-            ],
-          ),
-          const SizedBox(height: 14),
-          const SpotCarousel(),
-          const SizedBox(height: 28),
           const SeasonTips(),
-          const SizedBox(height: 24),
+          const SizedBox(height: 28),
           _buildQuickStats(),
         ],
       ),
@@ -102,7 +78,7 @@ class HomeScreen extends StatelessWidget {
   }
 
   Widget _buildSearchBar(BuildContext context) {
-    return GestureDetector(
+    return Pressable(
       onTap: () => context.push('/search'),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
@@ -113,23 +89,16 @@ class HomeScreen extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Container(
-              width: 32,
-              height: 32,
-              decoration: BoxDecoration(
-                color: AppColors.teal.withValues(alpha: 0.08),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: const Icon(Icons.search_rounded, color: AppColors.teal, size: 18),
-            ),
+            const Icon(Icons.search_rounded, color: AppColors.teal, size: 22),
             const SizedBox(width: 12),
             Expanded(
               child: Text(
-                'Tìm homestay, quán ăn, điểm đến...',
+                'Tìm homestay, quán ăn, điểm đến',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
                 style: TextStyle(fontSize: 14, color: AppColors.muted),
               ),
             ),
-            Icon(Icons.tune_rounded, color: AppColors.muted.withValues(alpha: 0.5), size: 18),
           ],
         ),
       ),
@@ -137,57 +106,52 @@ class HomeScreen extends StatelessWidget {
   }
 
   Widget _buildQuickStats() {
-    return Container(
-      padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
-        boxShadow: AppShadows.card,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            'LÝ SƠN TRONG CON SỐ',
-            style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: AppColors.muted, letterSpacing: 1.2),
+    const stats = [
+      ('10 km²', 'Diện tích'),
+      ('25.600', 'Dân số (2024)'),
+      ('24 km', 'Vòng đảo (khoảng)'),
+      ('35 phút', 'Tàu nhanh'),
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SectionTitle('Lý Sơn trong con số'),
+        const SizedBox(height: 12),
+        Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: AppColors.surface,
+            borderRadius: BorderRadius.circular(16),
+            boxShadow: AppShadows.soft,
           ),
-          const SizedBox(height: 14),
-          Row(
+          child: Column(
             children: [
-              _statItem('10 km²', 'Diện tích', Icons.crop_square_rounded),
-              _statDivider(),
-              _statItem('25.600', 'Dân số (2024)', Icons.people_outline_rounded),
-              _statDivider(),
-              _statItem('24 km', 'Vòng đảo (khoảng)', Icons.route_rounded),
-              _statDivider(),
-              _statItem('35 phút', 'Tàu nhanh', Icons.speed_rounded),
+              for (var i = 0; i < stats.length; i += 2)
+                Padding(
+                  padding: EdgeInsets.only(top: i == 0 ? 0 : 14),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      for (final (value, label) in stats.skip(i).take(2))
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                value,
+                                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.teal),
+                              ),
+                              Text(label, style: const TextStyle(fontSize: 13, color: AppColors.muted)),
+                            ],
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
             ],
           ),
-        ],
-      ),
-    );
-  }
-
-  Widget _statDivider() {
-    return Container(
-      width: 1,
-      height: 32,
-      color: AppColors.border,
-      margin: const EdgeInsets.symmetric(horizontal: 2),
-    );
-  }
-
-  Widget _statItem(String value, String label, IconData icon) {
-    return Expanded(
-      child: Column(
-        children: [
-          Icon(icon, size: 16, color: AppColors.teal.withValues(alpha: 0.5)),
-          const SizedBox(height: 6),
-          Text(value, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.teal)),
-          const SizedBox(height: 2),
-          Text(label, style: TextStyle(fontSize: 10, color: AppColors.muted), textAlign: TextAlign.center),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

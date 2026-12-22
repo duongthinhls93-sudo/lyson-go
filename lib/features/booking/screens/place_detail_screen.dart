@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../core/theme/app_theme.dart';
 import '../data/sample_places.dart';
+import '../../../core/widgets/not_found_view.dart';
 
 class PlaceDetailScreen extends StatelessWidget {
   final String placeId;
@@ -11,45 +12,16 @@ class PlaceDetailScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final place = samplePlaces.where((p) => p.id == placeId).firstOrNull;
     if (place == null) {
-      return Scaffold(
-        appBar: AppBar(title: const Text('Không tìm thấy')),
-        body: const Center(child: Text('Cơ sở không tồn tại')),
-      );
+      return const NotFoundView(message: 'Cơ sở này không còn nữa');
     }
 
     return Scaffold(
       body: CustomScrollView(
         slivers: [
-          SliverAppBar(
-            expandedHeight: 240,
-            pinned: true,
-            backgroundColor: AppColors.teal,
-            leading: IconButton(
-              icon: Container(
-                padding: const EdgeInsets.all(6),
-                decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.9),
-                  shape: BoxShape.circle,
-                ),
-                child: const Icon(Icons.arrow_back, color: AppColors.text, size: 20),
-              ),
-              onPressed: () => Navigator.of(context).pop(),
-            ),
-            flexibleSpace: FlexibleSpaceBar(
-              background: Image.asset(
-                place.imageUrl,
-                fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) => Container(
-                  color: AppColors.placeholder,
-                  alignment: Alignment.center,
-                  child: Icon(Icons.image, color: AppColors.muted, size: 60),
-                ),
-              ),
-            ),
-          ),
+          const SliverAppBar(pinned: true, backgroundColor: AppColors.ground),
           SliverToBoxAdapter(
             child: Padding(
-              padding: const EdgeInsets.all(20),
+              padding: const EdgeInsets.fromLTRB(20, 4, 20, 20),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -120,7 +92,7 @@ class PlaceDetailScreen extends StatelessWidget {
                         label: Text('${_actionLabel(place.category)} qua Zalo'),
                         style: ElevatedButton.styleFrom(
                           padding: const EdgeInsets.symmetric(vertical: 14),
-                          textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                          textStyle: const TextStyle(fontFamily: AppTheme.fontFamily, fontSize: 16, fontWeight: FontWeight.w700),
                         ),
                       ),
                     ),
@@ -135,7 +107,7 @@ class PlaceDetailScreen extends StatelessWidget {
                           padding: const EdgeInsets.symmetric(vertical: 14),
                           side: const BorderSide(color: AppColors.teal),
                           foregroundColor: AppColors.teal,
-                          textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+                          textStyle: const TextStyle(fontFamily: AppTheme.fontFamily, fontSize: 14, fontWeight: FontWeight.w600),
                         ),
                       ),
                     ),

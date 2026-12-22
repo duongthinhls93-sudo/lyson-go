@@ -12,6 +12,7 @@ import '../../sights/data/sights.dart';
 import '../data/osrm_router.dart';
 import '../data/road_network.dart';
 import '../data/tile_cache.dart';
+import '../../../core/widgets/pressable.dart';
 
 class MapScreen extends StatefulWidget {
   const MapScreen({super.key});
@@ -71,7 +72,7 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
 
   static final _islandFit = CameraFit.bounds(
     bounds: MapConfig.islandBounds,
-    padding: const EdgeInsets.fromLTRB(16, 130, 16, 40),
+    padding: const EdgeInsets.fromLTRB(16, 110, 48, 180),
   );
 
   void _fitRoute(LatLng from, LatLng to) {
@@ -266,42 +267,27 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
                   minZoom: OfflineTiles.maxZoom + 1,
                   tileProvider: NetworkTileProvider(silenceExceptions: true),
                 ),
-                const SimpleAttributionWidget(
-                  source: Text('OpenStreetMap'),
-                  onTap: null,
-                ),
                 MarkerLayer(
                   markers: _filteredPoints.map((point) {
-                    final isSelected = _selected?.id == point.id;
-                    final color = _colorFor(point.category);
+                    // Chùa Hang sát hai điểm khác: đặt tên bên trái để không đè nhau.
+                    final labelLeft = point.id == 'sight_chuahang';
                     return Marker(
                       point: point.position,
-                      width: isSelected ? 48 : 40,
-                      height: isSelected ? 48 : 40,
-                      child: GestureDetector(
+                      width: _PlaceMarker.width,
+                      height: _PlaceMarker.height,
+                      alignment: Marker.computePixelAlignment(
+                        width: _PlaceMarker.width,
+                        height: _PlaceMarker.height,
+                        left: labelLeft ? _PlaceMarker.width - _PlaceMarker.height / 2 : _PlaceMarker.height / 2,
+                        top: _PlaceMarker.height / 2,
+                      ),
+                      child: _PlaceMarker(
+                        name: point.name,
+                        icon: _iconFor(point.category),
+                        color: _colorFor(point.category),
+                        selected: _selected?.id == point.id,
+                        labelLeft: labelLeft,
                         onTap: () => _selectPoint(point),
-                        child: Container(
-                          decoration: BoxDecoration(
-                            color: isSelected ? color : color.withValues(alpha: 0.9),
-                            shape: BoxShape.circle,
-                            border: Border.all(
-                              color: Colors.white,
-                              width: isSelected ? 3 : 2,
-                            ),
-                            boxShadow: [
-                              BoxShadow(
-                                color: color.withValues(alpha: 0.3),
-                                blurRadius: isSelected ? 8 : 4,
-                                offset: const Offset(0, 2),
-                              ),
-                            ],
-                          ),
-                          child: Icon(
-                            _iconFor(point.category),
-                            color: Colors.white,
-                            size: isSelected ? 22 : 18,
-                          ),
-                        ),
                       ),
                     );
                   }).toList(),
@@ -357,39 +343,29 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
                   children: [
                     Row(
                       children: [
-                        const Text(
-                          'Bản đồ đảo',
-                          style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
-                        ),
-                        const Spacer(),
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                            margin: const EdgeInsets.only(right: 6),
-                            decoration: BoxDecoration(
-                              color: AppColors.greenBg,
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                            child: const Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Icon(Icons.offline_pin, size: 14, color: AppColors.green),
-                                SizedBox(width: 3),
-                                Text(
-                                  'Offline',
-                                  style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: AppColors.green),
-                                ),
-                              ],
-                            ),
+                        const Expanded(
+                          child: Text(
+                            'Bản đồ đảo',
+                            style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
                           ),
+                        ),
+                        const SizedBox(width: 8),
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                           decoration: BoxDecoration(
                             color: AppColors.greenBg,
                             borderRadius: BorderRadius.circular(8),
                           ),
-                          child: Text(
-                            '${_filteredPoints.length} điểm',
-                            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.green),
+                          child: const Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(Icons.offline_pin, size: 16, color: AppColors.greenDark),
+                              SizedBox(width: 4),
+                              Text(
+                                'Có sẵn bản đồ',
+                                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.greenDark),
+                              ),
+                            ],
                           ),
                         ),
                       ],
@@ -401,21 +377,35 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
               ),
             ),
 
+            // OpenStreetMap yêu cầu luôn ghi nguồn bản đồ.
+            Positioned(
+              left: 0,
+              bottom: 0,
+              child: Pressable(
+                onTap: () => launchUrl(Uri.parse('https://www.openstreetmap.org/copyright')),
+                child: Container(
+                  color: Colors.white.withValues(alpha: 0.85),
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  child: const Text('© OpenStreetMap', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                ),
+              ),
+            ),
+
             // Zoom + offline controls
             Positioned(
               right: 16,
               bottom: _selected != null ? 200 : (_navigatingTo != null ? 180 : 24),
               child: Column(
                 children: [
-                  _zoomButton(Icons.add, () {
+                  _zoomButton(Icons.add, 'Phóng to', () {
                     _animatedZoom(_mapController.camera.zoom + 1);
                   }),
                   const SizedBox(height: 8),
-                  _zoomButton(Icons.remove, () {
+                  _zoomButton(Icons.remove, 'Thu nhỏ', () {
                     _animatedZoom(_mapController.camera.zoom - 1);
                   }),
                   const SizedBox(height: 8),
-                  _zoomButton(Icons.my_location, () {
+                  _zoomButton(Icons.zoom_out_map_rounded, 'Xem cả đảo', () {
                     _mapController.fitCamera(_islandFit);
                   }),
                 ],
@@ -463,7 +453,7 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
           final active = f.$1 == _filter;
           return Padding(
             padding: const EdgeInsets.only(right: 8),
-            child: GestureDetector(
+            child: Pressable(
               onTap: () => setState(() {
                 _filter = f.$1;
                 _selected = null;
@@ -511,9 +501,10 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
     );
   }
 
-  Widget _zoomButton(IconData icon, VoidCallback onTap) {
-    return GestureDetector(
+  Widget _zoomButton(IconData icon, String label, VoidCallback onTap) {
+    return Pressable(
       onTap: onTap,
+      label: label,
       child: Container(
         width: 44,
         height: 44,
@@ -562,7 +553,7 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
                 ],
               ),
             ),
-            GestureDetector(
+            Pressable(
               onTap: _stopNavigation,
               child: const Icon(Icons.close, size: 22, color: AppColors.muted),
             ),
@@ -645,7 +636,7 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
                   style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
                 ),
               ),
-              GestureDetector(
+              Pressable(
                 onTap: _stopNavigation,
                 child: Container(
                   width: 32,
@@ -702,11 +693,11 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
                 Expanded(
                   child: Column(
                     children: [
-                      const Icon(Icons.two_wheeler, size: 20, color: Color(0xFFE67E22)),
+                      const Icon(Icons.two_wheeler, size: 20, color: AppColors.teal),
                       const SizedBox(height: 4),
                       Text(
                         bikeTime,
-                        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: Color(0xFFE67E22)),
+                        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.teal),
                       ),
                       Text('xe máy', style: TextStyle(fontSize: 11, color: AppColors.muted)),
                     ],
@@ -787,7 +778,7 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
                   ],
                 ),
               ),
-              GestureDetector(
+              Pressable(
                 onTap: () => setState(() => _selected = null),
                 child: const Icon(Icons.close, size: 20, color: AppColors.muted),
               ),
@@ -828,6 +819,77 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
             ],
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Chấm tròn kèm tên địa điểm, tâm chấm nằm đúng toạ độ.
+class _PlaceMarker extends StatelessWidget {
+  static const width = 150.0;
+  static const height = 40.0;
+
+  final String name;
+  final IconData icon;
+  final Color color;
+  final bool selected;
+  final bool labelLeft;
+  final VoidCallback onTap;
+
+  const _PlaceMarker({
+    required this.name,
+    required this.icon,
+    required this.color,
+    required this.selected,
+    required this.labelLeft,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final dot = SizedBox(
+      width: height,
+      height: height,
+      child: Center(
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 150),
+          width: selected ? 38 : 28,
+          height: selected ? 38 : 28,
+          decoration: BoxDecoration(
+            color: color,
+            shape: BoxShape.circle,
+            border: Border.all(color: Colors.white, width: 2),
+            boxShadow: AppShadows.card,
+          ),
+          child: Icon(icon, color: Colors.white, size: selected ? 20 : 15),
+        ),
+      ),
+    );
+    final label = Flexible(
+      child: Text(
+        name,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.3),
+        style: TextStyle(
+          fontSize: 12,
+          fontWeight: FontWeight.w700,
+          color: color,
+          // Viền trắng để chữ đọc được trên mọi nền bản đồ.
+          shadows: const [
+            Shadow(color: Colors.white, blurRadius: 3),
+            Shadow(color: Colors.white, blurRadius: 3),
+            Shadow(color: Colors.white, blurRadius: 6),
+          ],
+        ),
+      ),
+    );
+    return Align(
+      alignment: labelLeft ? Alignment.centerRight : Alignment.centerLeft,
+      child: Pressable(
+        onTap: onTap,
+        selected: selected,
+        child: Row(mainAxisSize: MainAxisSize.min, children: labelLeft ? [label, dot] : [dot, label]),
       ),
     );
   }

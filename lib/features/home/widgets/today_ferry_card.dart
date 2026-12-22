@@ -4,6 +4,9 @@ import 'package:go_router/go_router.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../booking/data/ferry_service.dart';
 import '../../../core/services/app_refresh.dart';
+import '../../../core/widgets/pressable.dart';
+import '../../../core/widgets/icon_tile.dart';
+import '../../ferry/widgets/suspended_day_notice.dart';
 
 class TodayFerryCard extends StatefulWidget {
   const TodayFerryCard({super.key});
@@ -39,10 +42,14 @@ class _TodayFerryCardState extends State<TodayFerryCard> {
     if (mounted) setState(() { _schedule = schedule; _loading = false; });
   }
 
+  String _todayStr() {
+    final vn = DateTime.now().toUtc().add(const Duration(hours: 7));
+    return '${vn.year}-${vn.month.toString().padLeft(2, '0')}-${vn.day.toString().padLeft(2, '0')}';
+  }
+
   FerryDay? _todayData() {
     if (_schedule == null) return null;
-    final vn = DateTime.now().toUtc().add(const Duration(hours: 7));
-    final todayStr = '${vn.year}-${vn.month.toString().padLeft(2, '0')}-${vn.day.toString().padLeft(2, '0')}';
+    final todayStr = _todayStr();
     for (final day in _schedule!.days) {
       if (day.date == todayStr) return day;
     }
@@ -78,44 +85,13 @@ class _TodayFerryCardState extends State<TodayFerryCard> {
     if (_loading) return const SizedBox();
 
     final today = _todayData();
-    if (today == null || today.ferries.isEmpty) {
-      return GestureDetector(
-        onTap: () => context.push('/ferry'),
-        child: Container(
-          padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            border: Border.all(color: AppColors.border),
-            borderRadius: BorderRadius.circular(14),
-          ),
-          child: Row(
-            children: [
-              Icon(Icons.directions_boat, size: 20, color: AppColors.muted),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Text(
-                  today?.suspended == true
-                      ? 'Hôm nay không xuất tàu theo thông báo của cảng'
-                      : 'Chưa có lịch tàu hôm nay',
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: today?.suspended == true ? AppColors.red : AppColors.muted,
-                    fontWeight: today?.suspended == true ? FontWeight.w600 : FontWeight.w400,
-                  ),
-                ),
-              ),
-              Icon(Icons.chevron_right, size: 18, color: AppColors.muted),
-            ],
-          ),
-        ),
-      );
-    }
+    if (today == null || today.suspended || today.ferries.isEmpty) return _buildUpcoming();
 
     final next = _nextFerry(today);
     final toLS = today.ferries.where((f) => f.to == 'Lý Sơn').length;
     final toSK = today.ferries.where((f) => f.to == 'Sa Kỳ').length;
 
-    return GestureDetector(
+    return Pressable(
       onTap: () => context.push('/ferry'),
       child: Container(
         padding: const EdgeInsets.all(16),
@@ -211,7 +187,7 @@ class _TodayFerryCardState extends State<TodayFerryCard> {
                           _countdown(next),
                           style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.teal),
                         ),
-                        Text('còn lại', style: TextStyle(fontSize: 10, color: AppColors.muted)),
+                        Text('còn lại', style: TextStyle(fontSize: 11, color: AppColors.muted)),
                       ],
                     ),
                   ],
@@ -240,6 +216,52 @@ class _TodayFerryCardState extends State<TodayFerryCard> {
     );
   }
 
+  /// Hôm nay không có chuyến: cho biết ngày gần nhất có lịch.
+  Widget _buildUpcoming() {
+    final days = _schedule?.days ?? const <FerryDay>[];
+    final i = nextDayWithTrips(days, days.indexWhere((d) => d.date == _todayStr()));
+    final day = i < 0 ? null : days[i];
+    final times = day == null
+        ? ''
+        : (day.ferries.where((f) => f.to == 'Lý Sơn').map((f) => f.depart).toSet().toList()..sort()).join(', ');
+    return Pressable(
+      onTap: () => context.push('/ferry'),
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: AppColors.surface,
+          borderRadius: BorderRadius.circular(16),
+          boxShadow: AppShadows.soft,
+        ),
+        child: Row(
+          children: [
+            const IconTile(Icons.directions_boat_rounded),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    day == null ? 'Chưa có lịch tàu những ngày tới' : 'Lịch cảng ngày ${day.display}',
+                    style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    times.isEmpty
+                        ? 'Xem lịch tàu và số điện thoại cảng'
+                        : 'Sa Kỳ → Lý Sơn: $times. Lịch có thể đổi, cần kiểm tra lại với cảng.',
+                    style: const TextStyle(fontSize: 13, height: 1.4, color: AppColors.muted),
+                  ),
+                ],
+              ),
+            ),
+            const Icon(Icons.chevron_right_rounded, color: AppColors.muted),
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget _buildRouteInfo(String route, int count, IconData icon) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
@@ -255,8 +277,8 @@ class _TodayFerryCardState extends State<TodayFerryCard> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(route, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w500)),
-                Text('$count chuyến', style: TextStyle(fontSize: 11, color: AppColors.muted)),
+                Text(route, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
+                Text('$count chuyến', style: TextStyle(fontSize: 13, color: AppColors.muted)),
               ],
             ),
           ),

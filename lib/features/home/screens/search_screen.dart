@@ -4,6 +4,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/vi_text.dart';
 import '../../booking/data/sample_places.dart';
 import '../../sights/data/sights.dart';
+import '../../../core/widgets/pressable.dart';
 
 List<Sight> searchSights(String q) =>
     sights.where((s) => matchesVi('${s.name} ${s.sub}', q)).toList();
@@ -139,7 +140,7 @@ class _SearchScreenState extends State<SearchScreen> {
           Wrap(
             spacing: 8,
             runSpacing: 8,
-            children: popular.map((s) => GestureDetector(
+            children: popular.map((s) => Pressable(
               onTap: () {
                 _controller.text = s;
                 _search(s);

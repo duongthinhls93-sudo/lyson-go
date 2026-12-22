@@ -175,8 +175,8 @@ class _AdminDashboardState extends State<AdminDashboard> {
           sea.message.isEmpty ? 'Biển êm' : sea.message
         ),
       SeaLevel.warning => (
-          const Color(0xFFFFF3E0),
-          const Color(0xFFE65100),
+          AppColors.amberBg,
+          AppColors.amber,
           Icons.warning_amber,
           'Cảnh báo — ${sea.message}'
         ),
@@ -316,7 +316,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
                         SeaLevel.ok => ('Biển êm', AppColors.green),
                         SeaLevel.warning => (
                             'Cảnh báo',
-                            const Color(0xFFE65100)
+                            AppColors.amber
                           ),
                         SeaLevel.suspended => ('Tạm dừng', AppColors.red),
                       };
@@ -325,6 +325,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
                         selected: selected,
                         selectedColor: color.withValues(alpha: 0.15),
                         labelStyle: TextStyle(
+                          fontFamily: AppTheme.fontFamily,
                           color: selected ? color : AppColors.text,
                           fontWeight:
                               selected ? FontWeight.w600 : FontWeight.normal,

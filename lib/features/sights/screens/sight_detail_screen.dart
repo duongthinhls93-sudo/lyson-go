@@ -4,6 +4,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../map/data/map_focus.dart';
 import '../data/sights.dart';
+import '../../../core/widgets/not_found_view.dart';
 
 /// Trang chi tiết một điểm đến: ảnh, giới thiệu, thông tin, lưu ý, nguồn.
 class SightDetailScreen extends StatelessWidget {
@@ -14,10 +15,7 @@ class SightDetailScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final sight = sightById(id);
     if (sight == null) {
-      return Scaffold(
-        appBar: AppBar(title: const Text('Không tìm thấy')),
-        body: const Center(child: Text('Điểm đến không tồn tại')),
-      );
+      return const NotFoundView(message: 'Điểm đến này không còn nữa');
     }
 
     return Scaffold(

@@ -7,6 +7,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../auth/data/auth_service.dart';
 import '../../handbook/screens/handbook_screen.dart';
 import '../../../core/services/push/push_opt_in_card.dart';
+import '../../../core/widgets/pressable.dart';
 
 class AccountScreen extends StatefulWidget {
   const AccountScreen({super.key});
@@ -80,7 +81,7 @@ class _AccountScreenState extends State<AccountScreen> {
 
   Widget _buildProfileHeader(AuthService auth) {
     if (!auth.isLoggedIn) {
-      return GestureDetector(
+      return Pressable(
         onTap: () => context.push('/login'),
         child: Container(
           padding: const EdgeInsets.all(18),
@@ -186,7 +187,7 @@ class _AccountScreenState extends State<AccountScreen> {
                         ),
                         child: const Text(
                           'Admin',
-                          style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: AppColors.teal, letterSpacing: 0.5),
+                          style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.teal, letterSpacing: 0.5),
                         ),
                       ),
                     if (auth.isAdmin) const SizedBox(width: 6),
@@ -258,7 +259,7 @@ class _AccountScreenState extends State<AccountScreen> {
   }
 
   Widget _buildAdminCard(BuildContext context) {
-    return GestureDetector(
+    return Pressable(
       onTap: () => context.push('/admin'),
       child: Container(
         padding: const EdgeInsets.all(18),
@@ -369,9 +370,8 @@ class _AccountScreenState extends State<AccountScreen> {
   }
 
   Widget _menuItemTap(IconData icon, String text, VoidCallback onTap) {
-    return GestureDetector(
+    return Pressable(
       onTap: onTap,
-      behavior: HitTestBehavior.opaque,
       child: _menuItem(icon, text),
     );
   }
@@ -433,30 +433,11 @@ class _AccountScreenState extends State<AccountScreen> {
   }
 
   Widget _buildSosButton(BuildContext context) {
-    return Container(
-      height: 52,
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [Color(0xFFD32F2F), Color(0xFFB71C1C)],
-        ),
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(
-            color: const Color(0xFFD32F2F).withValues(alpha: 0.3),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: ElevatedButton(
-        onPressed: () => _showSosDialog(context),
-        style: ElevatedButton.styleFrom(
-          backgroundColor: Colors.transparent,
-          shadowColor: Colors.transparent,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        ),
-        child: const Text('SOS · Gọi số khẩn cấp', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, letterSpacing: 0.3)),
-      ),
+    return ElevatedButton.icon(
+      onPressed: () => _showSosDialog(context),
+      icon: const Icon(Icons.sos_rounded),
+      label: const Text('Gọi số khẩn cấp'),
+      style: ElevatedButton.styleFrom(backgroundColor: AppColors.red),
     );
   }
 

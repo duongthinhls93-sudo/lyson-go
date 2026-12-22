@@ -117,7 +117,8 @@ class SeaStatus {
     return SeaStatus(
       level: level,
       message: json['message'] as String? ?? '',
-      detail: json['detail'] as String? ?? '',
+      // Nút "Xem thông báo" nằm ngay bên dưới nên bỏ câu hướng dẫn bấm.
+      detail: (json['detail'] as String? ?? '').replaceAll(RegExp(r'\s*Bấm "Xem thông báo[^"]*" để xem bản gốc\.'), ''),
       updatedAt: json['updated_at'] as String? ?? '',
       suspendedUntil: json['suspended_until'] as String?,
       resumeEstimate: json['resume_estimate'] as String?,

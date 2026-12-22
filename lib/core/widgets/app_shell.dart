@@ -1,7 +1,7 @@
-import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../theme/app_theme.dart';
+import 'pressable.dart';
 
 class AppShell extends StatelessWidget {
   final StatefulNavigationShell navigationShell;
@@ -12,65 +12,42 @@ class AppShell extends StatelessWidget {
     return Scaffold(
       extendBody: true,
       body: navigationShell,
-      bottomNavigationBar: ClipRRect(
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
-          child: Container(
-            decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.92),
-              boxShadow: AppShadows.nav,
-            ),
-            child: SafeArea(
-              top: false,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
-                  children: [
-                    _NavItem(
-                      icon: Icons.home_outlined,
-                      activeIcon: Icons.home_rounded,
-                      label: 'Trang chủ',
-                      active: navigationShell.currentIndex == 0,
-                      onTap: () => navigationShell.goBranch(0, initialLocation: 0 == navigationShell.currentIndex),
+      bottomNavigationBar: DecoratedBox(
+        decoration: BoxDecoration(
+          color: AppColors.surface,
+          boxShadow: AppShadows.nav,
+        ),
+        child: SafeArea(
+          top: false,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 6),
+            child: Row(
+              children: [
+                for (final (i, (icon, activeIcon, label)) in _items.indexed)
+                  Expanded(
+                    child: _NavItem(
+                      icon: icon,
+                      activeIcon: activeIcon,
+                      label: label,
+                      active: navigationShell.currentIndex == i,
+                      onTap: () => navigationShell.goBranch(i, initialLocation: i == navigationShell.currentIndex),
                     ),
-                    _NavItem(
-                      icon: Icons.map_outlined,
-                      activeIcon: Icons.map_rounded,
-                      label: 'Bản đồ',
-                      active: navigationShell.currentIndex == 1,
-                      onTap: () => navigationShell.goBranch(1, initialLocation: 1 == navigationShell.currentIndex),
-                    ),
-                    _NavItem(
-                      icon: Icons.work_outline_rounded,
-                      activeIcon: Icons.work_rounded,
-                      label: 'Đặt chỗ',
-                      active: navigationShell.currentIndex == 2,
-                      onTap: () => navigationShell.goBranch(2, initialLocation: 2 == navigationShell.currentIndex),
-                    ),
-                    _NavItem(
-                      icon: Icons.calendar_today_outlined,
-                      activeIcon: Icons.calendar_today_rounded,
-                      label: 'Lịch trình',
-                      active: navigationShell.currentIndex == 3,
-                      onTap: () => navigationShell.goBranch(3, initialLocation: 3 == navigationShell.currentIndex),
-                    ),
-                    _NavItem(
-                      icon: Icons.person_outline_rounded,
-                      activeIcon: Icons.person_rounded,
-                      label: 'Tài khoản',
-                      active: navigationShell.currentIndex == 4,
-                      onTap: () => navigationShell.goBranch(4, initialLocation: 4 == navigationShell.currentIndex),
-                    ),
-                  ],
-                ),
-              ),
+                  ),
+              ],
             ),
           ),
         ),
       ),
     );
   }
+
+  static const _items = <(IconData, IconData, String)>[
+    (Icons.home_outlined, Icons.home_rounded, 'Trang chủ'),
+    (Icons.map_outlined, Icons.map_rounded, 'Bản đồ'),
+    (Icons.confirmation_number_outlined, Icons.confirmation_number_rounded, 'Đặt chỗ'),
+    (Icons.route_outlined, Icons.route_rounded, 'Lịch trình'),
+    (Icons.person_outline_rounded, Icons.person_rounded, 'Tài khoản'),
+  ];
 }
 
 class _NavItem extends StatelessWidget {
@@ -90,11 +67,11 @@ class _NavItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return Pressable(
       onTap: onTap,
-      behavior: HitTestBehavior.opaque,
-      child: SizedBox(
-        width: 64,
+      selected: active,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 2),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -115,8 +92,12 @@ class _NavItem extends StatelessWidget {
             const SizedBox(height: 2),
             Text(
               label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              // Thanh dưới có chỗ cố định: chữ phóng to tối đa 1,3 lần.
+              textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.3),
               style: TextStyle(
-                fontSize: 10,
+                fontSize: 11,
                 fontWeight: active ? FontWeight.w600 : FontWeight.w500,
                 color: active ? AppColors.teal : AppColors.muted,
                 letterSpacing: active ? 0.1 : 0,

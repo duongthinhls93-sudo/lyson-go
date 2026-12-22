@@ -4,10 +4,12 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../core/data/contacts.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../booking/data/ferry_service.dart';
-import '../widgets/port_notice_button.dart';
+import '../widgets/sea_status_banner.dart';
 import '../../../core/services/push/push_opt_in_card.dart';
 import '../widgets/suspended_day_notice.dart';
 import '../../../core/services/app_refresh.dart';
+import '../../../core/widgets/pressable.dart';
+import '../../../core/widgets/choice_pill.dart';
 
 class FerryScreen extends StatefulWidget {
   const FerryScreen({super.key});
@@ -179,8 +181,8 @@ class _FerryScreenState extends State<FerryScreen> {
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
                 children: [
-                  _buildSeaStatus(),
-                  PortNoticeButton(url: _schedule?.seaStatus.noticeImage),
+                  SeaStatusBanner(schedule: _schedule),
+                  const SizedBox(height: 10),
                   const PushOptInCard(),
                   const SizedBox(height: 14),
                   _buildNextFerry(),
@@ -190,7 +192,6 @@ class _FerryScreenState extends State<FerryScreen> {
                   _buildDayTabs(),
                   const SizedBox(height: 10),
                   _buildRouteFilter(),
-                  const SizedBox(height: 12),
                   _buildFerryList(),
                   const SizedBox(height: 20),
                   _buildPortInfo(),
@@ -199,144 +200,6 @@ class _FerryScreenState extends State<FerryScreen> {
                 ],
               ),
             ),
-    );
-  }
-
-  Widget _buildSeaStatus() {
-    if (_schedule == null) return const SizedBox();
-    final status = _schedule!.seaStatus;
-
-    if (status.isSuspended) {
-      return Container(
-        padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
-          color: AppColors.redBg,
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: AppColors.red.withValues(alpha: 0.3)),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                const Icon(Icons.warning_amber_rounded, color: AppColors.red, size: 22),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    status.message,
-                    style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15, color: AppColors.redText),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 6),
-            Text(status.detail, style: const TextStyle(fontSize: 13, color: Color(0xFF6B3A26))),
-            if (status.resumeEstimate != null) ...[
-              const SizedBox(height: 4),
-              Text(
-                'Dự kiến chạy lại: ${status.resumeEstimate}',
-                style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Color(0xFF6B3A26)),
-              ),
-            ],
-            const SizedBox(height: 10),
-            Row(
-              children: [
-                Expanded(
-                  child: OutlinedButton.icon(
-                    onPressed: () async {
-                      final phone = _schedule?.saKyPort?.phone ?? PortInfo.saKyPhone;
-                      final uri = Uri(scheme: 'tel', path: phone);
-                      if (await canLaunchUrl(uri)) await launchUrl(uri);
-                    },
-                    icon: const Icon(Icons.phone, size: 16),
-                    label: const Text('Gọi cảng Sa Kỳ'),
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: AppColors.red,
-                      side: const BorderSide(color: AppColors.red),
-                      minimumSize: const Size(0, 44),
-                      textStyle: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: OutlinedButton.icon(
-                    onPressed: () async {
-                      final phone = _schedule?.lySonPort?.phone ?? PortInfo.benDinhPhone;
-                      final uri = Uri(scheme: 'tel', path: phone);
-                      if (await canLaunchUrl(uri)) await launchUrl(uri);
-                    },
-                    icon: const Icon(Icons.phone, size: 16),
-                    label: const Text('Gọi cảng Lý Sơn'),
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: AppColors.red,
-                      side: const BorderSide(color: AppColors.red),
-                      minimumSize: const Size(0, 44),
-                      textStyle: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ],
-        ),
-      );
-    }
-
-    if (status.level == SeaLevel.warning) {
-      return Container(
-        padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
-          color: const Color(0xFFFFF3E0),
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: const Color(0xFFE65100).withValues(alpha: 0.3)),
-        ),
-        child: Row(
-          children: [
-            const Icon(Icons.waves, color: Color(0xFFE65100), size: 20),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(status.message, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14, color: Color(0xFFE65100))),
-                  const SizedBox(height: 2),
-                  Text(status.detail, style: const TextStyle(fontSize: 12, color: Color(0xFF6D4C00))),
-                ],
-              ),
-            ),
-          ],
-        ),
-      );
-    }
-
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: AppColors.greenBg,
-        borderRadius: BorderRadius.circular(14),
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: 10, height: 10,
-            decoration: BoxDecoration(color: AppColors.green, borderRadius: BorderRadius.circular(5)),
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(status.message, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14)),
-                if (status.detail.isNotEmpty) ...[
-                  const SizedBox(height: 2),
-                  Text(status.detail, style: TextStyle(fontSize: 12, color: AppColors.greenText)),
-                ],
-              ],
-            ),
-          ),
-        ],
-      ),
     );
   }
 
@@ -423,7 +286,7 @@ class _FerryScreenState extends State<FerryScreen> {
         separatorBuilder: (_, __) => const SizedBox(width: 8),
         itemBuilder: (_, i) {
           final active = i == _selectedDay;
-          return GestureDetector(
+          return Pressable(
             onTap: () => setState(() => _selectedDay = i),
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -453,32 +316,21 @@ class _FerryScreenState extends State<FerryScreen> {
   }
 
   Widget _buildRouteFilter() {
-    return Row(
-      children: [
-        _filterChip('Tất cả', 'all'),
-        const SizedBox(width: 6),
-        _filterChip('Sa Kỳ → Lý Sơn', 'sk_ls'),
-        const SizedBox(width: 6),
-        _filterChip('Lý Sơn → Sa Kỳ', 'ls_sk'),
-      ],
-    );
-  }
-
-  Widget _filterChip(String label, String value) {
-    final active = _routeFilter == value;
-    return GestureDetector(
-      onTap: () => setState(() => _routeFilter = value),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-        decoration: BoxDecoration(
-          color: active ? AppColors.teal.withValues(alpha: 0.1) : Colors.transparent,
-          border: Border.all(color: active ? AppColors.teal : AppColors.border),
-          borderRadius: BorderRadius.circular(8),
-        ),
-        child: Text(
-          label,
-          style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: active ? AppColors.teal : AppColors.muted),
-        ),
+    final days = _schedule?.days ?? const <FerryDay>[];
+    if (days.isEmpty || days[_selectedDay.clamp(0, days.length - 1)].ferries.isEmpty) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          for (final (label, value) in const [('Tất cả', 'all'), ('Sa Kỳ → Lý Sơn', 'sk_ls'), ('Lý Sơn → Sa Kỳ', 'ls_sk')])
+            ChoicePill(
+              label: label,
+              selected: _routeFilter == value,
+              onTap: () => setState(() => _routeFilter = value),
+            ),
+        ],
       ),
     );
   }
@@ -493,7 +345,15 @@ class _FerryScreenState extends State<FerryScreen> {
 
     final days = _schedule!.days;
     final currentDay = days[_selectedDay.clamp(0, days.length - 1)];
-    if (currentDay.suspended) return SuspendedDayNotice(day: currentDay);
+    if (currentDay.suspended) {
+      final next = nextDayWithTrips(days, _selectedDay);
+      return SuspendedDayNotice(
+        day: currentDay,
+        brief: _schedule!.seaStatus.isSuspended && _dayLabel(_selectedDay) == 'Hôm nay',
+        nextLabel: next < 0 ? null : 'Xem ${_dayLabel(next).toLowerCase()} (${days[next].ferries.length} chuyến)',
+        onNext: next < 0 ? null : () => setState(() => _selectedDay = next),
+      );
+    }
     var ferries = currentDay.ferries;
     if (_routeFilter == 'sk_ls') {
       ferries = ferries.where((f) => f.from == 'Sa Kỳ').toList();
@@ -598,9 +458,9 @@ class _FerryScreenState extends State<FerryScreen> {
                         icon: const Icon(Icons.chat_outlined, size: 16),
                         label: const Text('Hỏi vé qua Zalo cảng'),
                         style: ElevatedButton.styleFrom(
-                          minimumSize: Size.zero,
+                          minimumSize: const Size(0, 44),
                           padding: const EdgeInsets.symmetric(vertical: 10),
-                          textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+                          textStyle: const TextStyle(fontFamily: AppTheme.fontFamily, fontSize: 14, fontWeight: FontWeight.w600),
                         ),
                       ),
               ),
@@ -664,7 +524,7 @@ class _FerryScreenState extends State<FerryScreen> {
               Expanded(
                 child: Text(name, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
               ),
-              GestureDetector(
+              Pressable(
                 onTap: () async {
                   final cleanPhone = phone.replaceAll(RegExp(r'[\s\-]'), '');
                   final uri = Uri(scheme: 'tel', path: cleanPhone);
@@ -723,7 +583,7 @@ class _FerryScreenState extends State<FerryScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        GestureDetector(
+        Pressable(
           onTap: () => setState(() => _showTips = !_showTips),
           child: Container(
             padding: const EdgeInsets.all(14),

@@ -4,6 +4,7 @@ import '../../booking/screens/booking_screen.dart';
 import '../../../core/theme/app_theme.dart';
 import '../data/chat_service.dart';
 import '../data/chat_knowledge.dart';
+import '../../../core/widgets/pressable.dart';
 
 class ChatScreen extends StatefulWidget {
   const ChatScreen({super.key});
@@ -233,7 +234,7 @@ class _ChatScreenState extends State<ChatScreen> {
                   borderRadius: BorderRadius.circular(14),
                 ),
                 child: const Center(
-                  child: Text('LS', style: TextStyle(color: Colors.white, fontSize: 9, fontWeight: FontWeight.w700)),
+                  child: Text('LS', style: TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w700)),
                 ),
               ),
               const SizedBox(width: 8),
@@ -259,7 +260,7 @@ class _ChatScreenState extends State<ChatScreen> {
             const SizedBox(height: 8),
             Padding(
               padding: const EdgeInsets.only(left: 36),
-              child: GestureDetector(
+              child: Pressable(
                 onTap: () => _openRoute(msg.route!),
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
@@ -300,7 +301,7 @@ class _ChatScreenState extends State<ChatScreen> {
               borderRadius: BorderRadius.circular(14),
             ),
             child: const Center(
-              child: Text('LS', style: TextStyle(color: Colors.white, fontSize: 9, fontWeight: FontWeight.w700)),
+              child: Text('LS', style: TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w700)),
             ),
           ),
           const SizedBox(width: 8),
@@ -332,7 +333,7 @@ class _ChatScreenState extends State<ChatScreen> {
           children: _currentSuggestions.map((s) {
             return Padding(
               padding: const EdgeInsets.only(right: 8),
-              child: GestureDetector(
+              child: Pressable(
                 onTap: () => _sendMessage(s),
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
@@ -384,7 +385,7 @@ class _ChatScreenState extends State<ChatScreen> {
             ),
           ),
           const SizedBox(width: 10),
-          GestureDetector(
+          Pressable(
             onTap: () => _sendMessage(_controller.text),
             child: Container(
               width: 44,

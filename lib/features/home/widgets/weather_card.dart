@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../data/weather_service.dart';
 import '../../../core/services/app_refresh.dart';
+import '../../../core/widgets/pressable.dart';
 
 class WeatherCard extends StatefulWidget {
   const WeatherCard({super.key});
@@ -73,10 +74,8 @@ class _WeatherCardState extends State<WeatherCard> {
     final vn = DateTime.now().toUtc().add(const Duration(hours: 7));
     final hour = vn.hour;
     final w = _result?.data;
-    final isDay =
-        (w != null && !_result!.fromCache) ? w.isDay : (hour >= 6 && hour < 18);
-    final greeting =
-        hour < 12 ? 'Buổi sáng' : (hour < 18 ? 'Buổi chiều' : 'Buổi tối');
+    final isDay = (w != null && !_result!.fromCache) ? w.isDay : (hour >= 6 && hour < 18);
+    final greeting = hour < 12 ? 'Buổi sáng' : (hour < 18 ? 'Buổi chiều' : 'Buổi tối');
 
     final tip = _getSeasonTip(vn.month);
     final rough = w != null && w.isRoughSea;
@@ -84,23 +83,15 @@ class _WeatherCardState extends State<WeatherCard> {
     final icon = _iconFor(w, isDay);
     final sunny = icon == Icons.wb_sunny_outlined;
 
-    return GestureDetector(
+    return Pressable(
       onTap: _loading ? null : _load,
       child: Container(
         padding: const EdgeInsets.all(18),
         decoration: BoxDecoration(
           gradient: LinearGradient(
             colors: isDay
-                ? [
-                    const Color(0xFF074E56),
-                    const Color(0xFF0B6E78),
-                    const Color(0xFF1A9CAA)
-                  ]
-                : [
-                    const Color(0xFF0E1412),
-                    const Color(0xFF1C2321),
-                    const Color(0xFF2D4A4F)
-                  ],
+                ? [const Color(0xFF074E56), const Color(0xFF0B6E78), const Color(0xFF0E7A85)]
+                : [const Color(0xFF0E1412), const Color(0xFF1C2321), const Color(0xFF2D4A4F)],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             stops: isDay ? [0, 0.5, 1] : [0, 0.4, 1],
@@ -108,8 +99,7 @@ class _WeatherCardState extends State<WeatherCard> {
           borderRadius: BorderRadius.circular(20),
           boxShadow: [
             BoxShadow(
-              color: (isDay ? const Color(0xFF0B6E78) : const Color(0xFF1C2321))
-                  .withValues(alpha: 0.25),
+              color: (isDay ? const Color(0xFF0B6E78) : const Color(0xFF1C2321)).withValues(alpha: 0.25),
               blurRadius: 20,
               offset: const Offset(0, 6),
             ),
@@ -127,32 +117,24 @@ class _WeatherCardState extends State<WeatherCard> {
                     children: [
                       Text(
                         greeting,
-                        style: TextStyle(
-                            fontSize: 13,
-                            color: Colors.white.withValues(alpha: 0.7)),
+                        style: TextStyle(fontSize: 13, color: Colors.white.withValues(alpha: 0.85)),
                       ),
                       const SizedBox(height: 2),
                       Text(
                         'Lý Sơn, Quảng Ngãi',
-                        style: const TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w700,
-                            color: Colors.white),
+                        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Colors.white),
                       ),
                       const SizedBox(height: 2),
                       Text(
                         _formatDate(vn),
-                        style: TextStyle(
-                            fontSize: 12,
-                            color: Colors.white.withValues(alpha: 0.7)),
+                        style: TextStyle(fontSize: 12, color: Colors.white.withValues(alpha: 0.85)),
                       ),
                     ],
                   ),
                 ),
                 Icon(
                   icon,
-                  color:
-                      sunny ? const Color(0xFFFFC107) : const Color(0xFFE0E6E8),
+                  color: sunny ? const Color(0xFFFFC107) : const Color(0xFFE0E6E8),
                   size: 36,
                 ),
               ],
@@ -165,13 +147,13 @@ class _WeatherCardState extends State<WeatherCard> {
                   w == null ? '—' : '${w.temp.round()}°C',
                   w?.description ?? 'Nhiệt độ',
                 ),
-                const SizedBox(width: 16),
+                const SizedBox(width: 8),
                 _buildWeatherItem(
                   Icons.air,
                   w == null ? '—' : '${w.windDirectionVi} cấp ${w.beaufort}',
                   'Gió',
                 ),
-                const SizedBox(width: 16),
+                const SizedBox(width: 8),
                 _buildWeatherItem(
                   Icons.waves,
                   w?.waveHeight == null ? '—' : '${_num(w!.waveHeight!)} m',
@@ -183,17 +165,13 @@ class _WeatherCardState extends State<WeatherCard> {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
               decoration: BoxDecoration(
-                color: rough
-                    ? const Color(0xFFB23A0C).withValues(alpha: 0.85)
-                    : Colors.white.withValues(alpha: 0.15),
+                color: rough ? const Color(0xFFB23A0C).withValues(alpha: 0.85) : Colors.white.withValues(alpha: 0.15),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Row(
                 children: [
                   Icon(
-                    rough
-                        ? Icons.warning_amber_rounded
-                        : Icons.lightbulb_outline,
+                    rough ? Icons.warning_amber_rounded : Icons.lightbulb_outline,
                     size: 14,
                     color: Colors.white.withValues(alpha: rough ? 1 : 0.8),
                   ),
@@ -203,9 +181,7 @@ class _WeatherCardState extends State<WeatherCard> {
                       rough
                           ? 'Sóng gió lớn, tàu có thể tạm dừng. Cần kiểm tra lại với cảng Sa Kỳ.'
                           : (calm ? 'Hôm nay biển khá êm. $tip' : tip),
-                      style: TextStyle(
-                          fontSize: 12,
-                          color: Colors.white.withValues(alpha: 0.95)),
+                      style: TextStyle(fontSize: 12, color: Colors.white.withValues(alpha: 0.95)),
                     ),
                   ),
                 ],
@@ -214,8 +190,7 @@ class _WeatherCardState extends State<WeatherCard> {
             const SizedBox(height: 8),
             Text(
               _footer(),
-              style: TextStyle(
-                  fontSize: 10, color: Colors.white.withValues(alpha: 0.6)),
+              style: TextStyle(fontSize: 12, color: Colors.white.withValues(alpha: 0.85)),
             ),
           ],
         ),
@@ -227,38 +202,23 @@ class _WeatherCardState extends State<WeatherCard> {
     return Expanded(
       child: Row(
         children: [
-          Icon(icon, size: 16, color: Colors.white.withValues(alpha: 0.7)),
+          Icon(icon, size: 16, color: Colors.white.withValues(alpha: 0.85)),
           const SizedBox(width: 4),
-          Column(
+          Expanded(
+              child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(value,
-                  style: const TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
-                      color: Colors.white)),
-              Text(label,
-                  style: TextStyle(
-                      fontSize: 10,
-                      color: Colors.white.withValues(alpha: 0.6))),
+              Text(value, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: Colors.white)),
+              Text(label, style: TextStyle(fontSize: 12, color: Colors.white.withValues(alpha: 0.85))),
             ],
-          ),
+          )),
         ],
       ),
     );
   }
 
   String _formatDate(DateTime vn) {
-    final weekdays = [
-      '',
-      'Thứ 2',
-      'Thứ 3',
-      'Thứ 4',
-      'Thứ 5',
-      'Thứ 6',
-      'Thứ 7',
-      'Chủ nhật'
-    ];
+    final weekdays = ['', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'Chủ nhật'];
     return '${weekdays[vn.weekday]}, ${vn.day}/${vn.month}/${vn.year}';
   }
 

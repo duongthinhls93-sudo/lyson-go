@@ -8,6 +8,10 @@ import '../data/ferry_service.dart';
 import '../../../core/services/app_refresh.dart';
 import '../../ferry/widgets/suspended_day_notice.dart';
 import '../data/sample_places.dart';
+import '../../../core/widgets/pressable.dart';
+import '../../../core/widgets/choice_pill.dart';
+import '../../../core/widgets/icon_tile.dart';
+import '../../ferry/widgets/sea_status_banner.dart';
 
 class BookingScreen extends StatefulWidget {
   const BookingScreen({super.key});
@@ -94,8 +98,6 @@ class _BookingScreenState extends State<BookingScreen> {
     }
   }
 
-  int _countForCategory(String cat) => samplePlaces.where((p) => p.category == cat).length;
-
   @override
   Widget build(BuildContext context) {
     return SafeArea(
@@ -118,48 +120,56 @@ class _BookingScreenState extends State<BookingScreen> {
   }
 
   Widget _buildSegments() {
-    final segs = [
-      ('tau', 'Tàu', null),
-      ('stay', 'Lưu trú', _countForCategory('stay')),
-      ('eat', 'Ăn uống', _countForCategory('eat')),
-      ('tour', 'Tour', _countForCategory('tour')),
-      ('bike', 'Xe máy', _countForCategory('bike')),
+    const segs = [
+      ('tau', 'Tàu', Icons.directions_boat_outlined),
+      ('stay', 'Lưu trú', Icons.hotel_outlined),
+      ('eat', 'Ăn uống', Icons.restaurant_outlined),
+      ('tour', 'Tour', Icons.sailing_outlined),
+      ('bike', 'Xe máy', Icons.two_wheeler_outlined),
     ];
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      child: Container(
-        padding: const EdgeInsets.all(4),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(14),
-          boxShadow: AppShadows.soft,
-        ),
-        child: Row(
-          children: segs.map((s) {
-            final active = s.$1 == _seg;
-            final count = s.$3;
-            final label = count != null ? '${s.$2} $count' : s.$2;
-            return GestureDetector(
-              onTap: () => _selectSeg(s.$1),
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 200),
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
-                decoration: BoxDecoration(
-                  color: active ? AppColors.teal : Colors.transparent,
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Text(
-                  label,
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                    color: active ? Colors.white : AppColors.muted,
+    // Chia đều năm mục để không mục nào bị khuất ở mép phải.
+    return Container(
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: AppShadows.soft,
+      ),
+      child: Row(
+        children: [
+          for (final (id, label, icon) in segs)
+            Expanded(
+              child: Pressable(
+                onTap: () => _selectSeg(id),
+                selected: id == _seg,
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 200),
+                  padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 2),
+                  decoration: BoxDecoration(
+                    color: id == _seg ? AppColors.teal : Colors.transparent,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Column(
+                    children: [
+                      Icon(icon, size: 20, color: id == _seg ? Colors.white : AppColors.muted),
+                      const SizedBox(height: 3),
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          label,
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                            color: id == _seg ? Colors.white : AppColors.textSecondary,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),
-            );
-          }).toList(),
-        ),
+            ),
+        ],
       ),
     );
   }
@@ -209,6 +219,7 @@ class _BookingScreenState extends State<BookingScreen> {
     final seaStatus = _schedule!.seaStatus;
     final days = _schedule!.days;
     final currentDay = days[_selectedDay.clamp(0, days.length - 1)];
+    final next = nextDayWithTrips(days, _selectedDay);
     var ferries = currentDay.ferries;
     if (_routeFilter == 'sk_ls') {
       ferries = ferries.where((f) => f.from == 'Sa Kỳ').toList();
@@ -219,11 +230,8 @@ class _BookingScreenState extends State<BookingScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (seaStatus.isSuspended) ...[
-          _buildSeaAlert(seaStatus),
-          const SizedBox(height: 12),
-        ] else if (seaStatus.level == SeaLevel.warning) ...[
-          _buildSeaWarning(seaStatus),
+        if (seaStatus.level != SeaLevel.ok) ...[
+          SeaStatusBanner(schedule: _schedule, onFindStay: () => _selectSeg('stay')),
           const SizedBox(height: 12),
         ],
         Row(
@@ -251,7 +259,7 @@ class _BookingScreenState extends State<BookingScreen> {
             separatorBuilder: (_, __) => const SizedBox(width: 8),
             itemBuilder: (_, i) {
               final active = i == _selectedDay;
-              return GestureDetector(
+              return Pressable(
                 onTap: () => setState(() => _selectedDay = i),
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -282,18 +290,25 @@ class _BookingScreenState extends State<BookingScreen> {
           ),
         ),
         const SizedBox(height: 10),
-        Row(
-          children: [
-            _filterChip('Tất cả', 'all'),
-            const SizedBox(width: 6),
-            _filterChip('Sa Kỳ → Lý Sơn', 'sk_ls'),
-            const SizedBox(width: 6),
-            _filterChip('Lý Sơn → Sa Kỳ', 'ls_sk'),
-          ],
-        ),
-        const SizedBox(height: 12),
+        if (currentDay.ferries.isNotEmpty) ...[
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              _filterChip('Tất cả', 'all'),
+              _filterChip('Sa Kỳ → Lý Sơn', 'sk_ls'),
+              _filterChip('Lý Sơn → Sa Kỳ', 'ls_sk'),
+            ],
+          ),
+          const SizedBox(height: 12),
+        ],
         if (currentDay.suspended)
-          SuspendedDayNotice(day: currentDay)
+          SuspendedDayNotice(
+            day: currentDay,
+            brief: _schedule!.seaStatus.isSuspended && _dayLabel(_selectedDay) == 'Hôm nay',
+            nextLabel: next < 0 ? null : 'Xem ${_dayLabel(next).toLowerCase()} (${days[next].ferries.length} chuyến)',
+            onNext: next < 0 ? null : () => setState(() => _selectedDay = next),
+          )
         else if (ferries.isEmpty)
           Container(
             padding: const EdgeInsets.all(20),
@@ -405,9 +420,9 @@ class _BookingScreenState extends State<BookingScreen> {
                       icon: const Icon(Icons.chat_outlined, size: 16),
                       label: const Text('Hỏi vé qua Zalo cảng'),
                       style: ElevatedButton.styleFrom(
-                        minimumSize: Size.zero,
+                        minimumSize: const Size(0, 44),
                         padding: const EdgeInsets.symmetric(vertical: 10),
-                        textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+                        textStyle: const TextStyle(fontFamily: AppTheme.fontFamily, fontSize: 14, fontWeight: FontWeight.w600),
                       ),
                     ),
               ),
@@ -418,27 +433,11 @@ class _BookingScreenState extends State<BookingScreen> {
     );
   }
 
-  Widget _filterChip(String label, String value) {
-    final active = _routeFilter == value;
-    return GestureDetector(
-      onTap: () => setState(() => _routeFilter = value),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-        decoration: BoxDecoration(
-          color: active ? AppColors.teal.withValues(alpha: 0.1) : Colors.transparent,
-          border: Border.all(color: active ? AppColors.teal : AppColors.border),
-          borderRadius: BorderRadius.circular(8),
-        ),
-        child: Text(
-          label,
-          style: TextStyle(
-            fontSize: 12, fontWeight: FontWeight.w500,
-            color: active ? AppColors.teal : AppColors.muted,
-          ),
-        ),
-      ),
-    );
-  }
+  Widget _filterChip(String label, String value) => ChoicePill(
+        label: label,
+        selected: _routeFilter == value,
+        onTap: () => setState(() => _routeFilter = value),
+      );
 
   Future<void> _bookFerry() async {
     final ok = await launchUrl(Uri.parse(PortInfo.zaloUrl), mode: LaunchMode.externalApplication);
@@ -447,117 +446,6 @@ class _BookingScreenState extends State<BookingScreen> {
         const SnackBar(content: Text('Không mở được Zalo. Gọi cảng Sa Kỳ: ${PortInfo.saKyPhoneLabel}')),
       );
     }
-  }
-
-  Widget _buildSeaAlert(SeaStatus status) {
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: AppColors.redBg,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.red.withValues(alpha: 0.3)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              const Icon(Icons.warning_amber_rounded, color: AppColors.red, size: 20),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  status.message,
-                  style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14, color: AppColors.redText),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 6),
-          Text(
-            status.detail,
-            style: const TextStyle(fontSize: 13, color: Color(0xFF6B3A26)),
-          ),
-          if (status.resumeEstimate != null) ...[
-            const SizedBox(height: 4),
-            Text(
-              'Dự kiến chạy lại: ${status.resumeEstimate}',
-              style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Color(0xFF6B3A26)),
-            ),
-          ],
-          const SizedBox(height: 10),
-          Row(
-            children: [
-              Expanded(
-                child: OutlinedButton.icon(
-                  onPressed: () => setState(() => _seg = 'stay'),
-                  icon: const Icon(Icons.hotel, size: 16),
-                  label: const Text('Tìm chỗ ở'),
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: AppColors.red,
-                    side: const BorderSide(color: AppColors.red),
-                    minimumSize: const Size(0, 40),
-                    textStyle: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
-                  ),
-                ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: OutlinedButton.icon(
-                  onPressed: () async {
-                    final phone = _schedule?.saKyPort?.phone ?? PortInfo.saKyPhone;
-                    final uri = Uri(scheme: 'tel', path: phone);
-                    if (await canLaunchUrl(uri)) {
-                      await launchUrl(uri);
-                    }
-                  },
-                  icon: const Icon(Icons.phone, size: 16),
-                  label: const Text('Gọi cảng Sa Kỳ'),
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: AppColors.red,
-                    side: const BorderSide(color: AppColors.red),
-                    minimumSize: const Size(0, 40),
-                    textStyle: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildSeaWarning(SeaStatus status) {
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: const Color(0xFFFFF3E0),
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: const Color(0xFFE65100).withValues(alpha: 0.3)),
-      ),
-      child: Row(
-        children: [
-          const Icon(Icons.waves, color: Color(0xFFE65100), size: 20),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  status.message,
-                  style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14, color: Color(0xFFE65100)),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  status.detail,
-                  style: const TextStyle(fontSize: 12, color: Color(0xFF6D4C00)),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
   }
 
   List<Place> _filteredPlaces(String category) {
@@ -598,67 +486,37 @@ class _BookingScreenState extends State<BookingScreen> {
   }
 
   Widget _buildAreaFilter() {
-    return Row(
-      children: [
-        Icon(Icons.location_on_outlined, size: 16, color: AppColors.muted),
-        const SizedBox(width: 6),
-        _areaChip('Tất cả', 'all'),
-        const SizedBox(width: 6),
-        _areaChip('Đảo Lớn', 'dao_lon'),
-        const SizedBox(width: 6),
-        _areaChip('Đảo Bé', 'dao_be'),
-      ],
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      children: [_areaChip('Tất cả', 'all'), _areaChip('Đảo Lớn', 'dao_lon'), _areaChip('Đảo Bé', 'dao_be')],
     );
   }
 
-  Widget _areaChip(String label, String value) {
-    final active = _areaFilter == value;
-    return GestureDetector(
-      onTap: () => setState(() => _areaFilter = value),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-        decoration: BoxDecoration(
-          color: active ? AppColors.teal.withValues(alpha: 0.1) : Colors.transparent,
-          border: Border.all(color: active ? AppColors.teal : AppColors.border),
-          borderRadius: BorderRadius.circular(8),
-        ),
-        child: Text(
-          label,
-          style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: active ? AppColors.teal : AppColors.muted),
-        ),
-      ),
-    );
-  }
+  Widget _areaChip(String label, String value) => ChoicePill(
+        label: label,
+        selected: _areaFilter == value,
+        onTap: () => setState(() => _areaFilter = value),
+      );
 
   Widget _buildSortChips() {
-    return Row(
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        Icon(Icons.sort, size: 16, color: AppColors.muted),
-        const SizedBox(width: 6),
-        _sortChip('Tên A-Z', 'name'),
-        const SizedBox(width: 6),
-        _sortChip('Giá thấp', 'price_low'),
+        const Text('Sắp xếp', style: TextStyle(fontSize: 13, color: AppColors.muted)),
+        _sortChip('Tên A–Z', 'name'),
+        _sortChip('Giá thấp trước', 'price_low'),
       ],
     );
   }
 
-  Widget _sortChip(String label, String value) {
-    final active = _sortBy == value;
-    return GestureDetector(
-      onTap: () => setState(() => _sortBy = value),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-        decoration: BoxDecoration(
-          color: active ? AppColors.teal.withValues(alpha: 0.1) : Colors.transparent,
-          borderRadius: BorderRadius.circular(6),
-        ),
-        child: Text(
-          label,
-          style: TextStyle(fontSize: 11, fontWeight: active ? FontWeight.w600 : FontWeight.w400, color: active ? AppColors.teal : AppColors.muted),
-        ),
-      ),
-    );
-  }
+  Widget _sortChip(String label, String value) => ChoicePill(
+        label: label,
+        selected: _sortBy == value,
+        onTap: () => setState(() => _sortBy = value),
+      );
 
   Widget _buildPlaceCard(Place p) {
     final actionLabel = switch (p.category) {
@@ -671,7 +529,7 @@ class _BookingScreenState extends State<BookingScreen> {
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
-      child: GestureDetector(
+      child: Pressable(
         onTap: () => context.push('/place/${p.id}'),
         child: Container(
           decoration: BoxDecoration(
@@ -683,69 +541,63 @@ class _BookingScreenState extends State<BookingScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(
-                height: 160,
-                width: double.infinity,
-                child: Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    Image.asset(
-                      p.imageUrl,
-                      fit: BoxFit.cover,
-                      errorBuilder: (_, __, ___) => Container(
-                        color: AppColors.placeholder,
-                        alignment: Alignment.center,
-                        child: Icon(_categoryIcon(p.category), color: AppColors.muted, size: 40),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(p.name, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
-                    const SizedBox(height: 4),
                     Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Icon(Icons.location_on_outlined, size: 14, color: AppColors.muted),
-                        const SizedBox(width: 3),
-                        Expanded(child: Text(p.area, style: TextStyle(fontSize: 13, color: AppColors.muted))),
-                      ],
-                    ),
-                    const SizedBox(height: 6),
-                    Text(p.tags, style: TextStyle(fontSize: 13, color: AppColors.teal, fontWeight: FontWeight.w500)),
-                    const SizedBox(height: 8),
-                    Row(
-                      children: [
+                        IconTile(_categoryIcon(p.category), size: 52),
+                        const SizedBox(width: 12),
                         Expanded(
-                          child: Text(
-                            p.hasPrice ? p.priceRange : 'Chưa cập nhật giá',
-                            style: TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w700,
-                              color: p.hasPrice ? AppColors.text : AppColors.muted,
-                            ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(p.name, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+                              const SizedBox(height: 2),
+                              Text(p.area, style: const TextStyle(fontSize: 13, color: AppColors.muted)),
+                              const SizedBox(height: 4),
+                              Text(p.tags, style: const TextStyle(fontSize: 13, color: AppColors.textSecondary)),
+                            ],
                           ),
                         ),
-                        if (p.hasPhone) ...[
-                          _quickActionButton(
-                            icon: Icons.chat_outlined,
-                            label: actionLabel,
-                            onTap: () => _openZalo(p.phone),
-                          ),
-                          const SizedBox(width: 6),
-                          _quickActionButton(
-                            icon: Icons.phone_outlined,
-                            label: 'Gọi',
-                            onTap: () => _makeCall(p.phone),
-                            outlined: true,
-                          ),
-                        ],
+                        const Icon(Icons.chevron_right_rounded, color: AppColors.muted),
                       ],
                     ),
+                    const SizedBox(height: 12),
+                    Text(
+                      p.hasPrice ? p.priceRange : 'Chưa cập nhật giá',
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: p.hasPrice ? FontWeight.w700 : FontWeight.w500,
+                        color: p.hasPrice ? AppColors.text : AppColors.muted,
+                      ),
+                    ),
+                    if (p.hasPhone) ...[
+                      const SizedBox(height: 10),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: _quickActionButton(
+                              icon: Icons.chat_outlined,
+                              label: actionLabel,
+                              onTap: () => _openZalo(p.phone),
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: _quickActionButton(
+                              icon: Icons.phone_outlined,
+                              label: 'Gọi',
+                              onTap: () => _makeCall(p.phone),
+                              outlined: true,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
                   ],
                 ),
               ),
@@ -772,28 +624,14 @@ class _BookingScreenState extends State<BookingScreen> {
     required VoidCallback onTap,
     bool outlined = false,
   }) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-        decoration: BoxDecoration(
-          color: outlined ? Colors.transparent : AppColors.teal,
-          border: Border.all(color: AppColors.teal),
-          borderRadius: BorderRadius.circular(8),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, size: 14, color: outlined ? AppColors.teal : Colors.white),
-            const SizedBox(width: 4),
-            Text(
-              label,
-              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: outlined ? AppColors.teal : Colors.white),
-            ),
-          ],
-        ),
-      ),
+    final style = ButtonStyle(
+      minimumSize: const WidgetStatePropertyAll(Size(0, 44)),
+      padding: const WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 10, vertical: 8)),
     );
+    final leading = Icon(icon, size: 18);
+    return outlined
+        ? OutlinedButton.icon(onPressed: onTap, icon: leading, label: Text(label), style: style)
+        : ElevatedButton.icon(onPressed: onTap, icon: leading, label: Text(label), style: style);
   }
 
   Future<void> _openZalo(String phone) async {

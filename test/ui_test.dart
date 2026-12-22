@@ -1,0 +1,158 @@
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lyson_go/core/theme/app_theme.dart';
+import 'package:lyson_go/core/widgets/choice_pill.dart';
+import 'package:lyson_go/features/account/screens/account_screen.dart';
+import 'package:lyson_go/features/booking/data/ferry_service.dart';
+import 'package:lyson_go/features/booking/data/sample_places.dart';
+import 'package:lyson_go/features/booking/screens/booking_screen.dart';
+import 'package:lyson_go/features/booking/screens/place_detail_screen.dart';
+import 'package:lyson_go/features/ferry/screens/ferry_screen.dart';
+import 'package:lyson_go/features/ferry/widgets/sea_status_banner.dart';
+import 'package:lyson_go/features/ferry/widgets/suspended_day_notice.dart';
+import 'package:lyson_go/features/handbook/screens/handbook_screen.dart';
+import 'package:lyson_go/features/home/screens/home_screen.dart';
+import 'package:lyson_go/features/itinerary/data/itinerary_data.dart';
+import 'package:lyson_go/features/itinerary/screens/itinerary_detail_screen.dart';
+import 'package:lyson_go/features/itinerary/screens/itinerary_screen.dart';
+
+FerrySchedule _stopped() => FerrySchedule.fromJson({
+      'source': 'cangsaky.com.vn',
+      'scraped_at': '2026-12-22T09:00:00Z',
+      'sea_status': {
+        'level': 'suspended',
+        'message': 'Hôm nay chưa xuất tàu',
+        'detail': 'Dự kiến sẽ có tàu vào ngày 23/12/2026, theo thông báo của cảng Sa Kỳ. '
+            'Cần kiểm tra lại với cảng Sa Kỳ trước khi đi. Bấm "Xem thông báo của cảng Sa Kỳ" để xem bản gốc.',
+        'updated_at': '2026-12-22T09:00:00Z',
+        'resume_estimate': 'Ngày 23/12/2026',
+        'notice_image': 'https://cangsaky.com.vn/a.png',
+      },
+      'days': [],
+    });
+
+Widget _app(Widget child, {double scale = 1}) => MaterialApp(
+      theme: AppTheme.light,
+      builder: (context, c) => MediaQuery(
+        data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(scale)),
+        child: c!,
+      ),
+      home: Material(child: child),
+    );
+
+void main() {
+  setUpAll(() async {
+    // Font thật: chiều rộng chữ như trên máy, để bắt lỗi tràn.
+    final loader = FontLoader(AppTheme.fontFamily);
+    for (final f in Directory('assets').listSync(recursive: true).whereType<File>()) {
+      if (f.path.contains('BeVietnamPro') && f.path.endsWith('.ttf')) {
+        loader.addFont(Future.value(ByteData.sublistView(f.readAsBytesSync())));
+      }
+    }
+    await loader.load();
+  });
+
+  final screens = <String, Widget Function()>{
+    'Trang chủ': () => const HomeScreen(),
+    'Lịch tàu': () => const FerryScreen(),
+    'Đặt chỗ': () => const BookingScreen(),
+    'Lịch trình': () => const ItineraryScreen(),
+    for (final it in sampleItineraries) 'Lịch trình ${it.id}': () => ItineraryDetailScreen(itineraryId: it.id),
+    'Cẩm nang': () => const HandbookScreen(),
+    'Tài khoản': () => const AccountScreen(),
+    'Cơ sở': () => PlaceDetailScreen(placeId: samplePlaces.first.id),
+  };
+  for (final MapEntry(key: name, value: build) in screens.entries) {
+    for (final scale in [1.0, 1.5]) {
+      testWidgets('$name không tràn trên máy rộng 320, chữ ${scale}x', (tester) async {
+        // Màn hình rất cao để dựng hết nội dung cuộn.
+        tester.view.physicalSize = const Size(320, 6000);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        await tester.pumpWidget(_app(build(), scale: scale));
+        await tester.pump(const Duration(seconds: 1));
+        expect(tester.takeException(), isNull);
+        await tester.pumpWidget(const SizedBox());
+        await tester.pump(const Duration(minutes: 1));
+      });
+    }
+  }
+
+  testWidgets('Thẻ trạng thái tàu: không lặp ngày dự kiến, có đủ nút, không tràn', (tester) async {
+    tester.view.physicalSize = const Size(320, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    var stay = 0;
+    for (final scale in [1.0, 2.0]) {
+      await tester.pumpWidget(_app(
+        Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(children: [SeaStatusBanner(schedule: _stopped(), onFindStay: () => stay++)]),
+        ),
+        scale: scale,
+      ));
+      expect(tester.takeException(), isNull);
+      expect(find.textContaining('23/12/2026'), findsOneWidget);
+      expect(find.textContaining('cần kiểm tra lại với cảng Sa Kỳ', findRichText: true).evaluate().isEmpty, isTrue);
+      expect(find.textContaining('Cần kiểm tra lại với cảng Sa Kỳ'), findsOneWidget);
+      expect(find.textContaining('Bấm "'), findsNothing);
+      expect(find.text('Xem thông báo'), findsOneWidget);
+      expect(find.text('Gọi cảng'), findsOneWidget);
+    }
+    await tester.tap(find.textContaining('Tìm chỗ ở'));
+    expect(stay, 1);
+  });
+
+  testWidgets('Nút lọc báo cho trình đọc màn hình là nút và đang chọn', (tester) async {
+    final handle = tester.ensureSemantics();
+    var taps = 0;
+    await tester.pumpWidget(_app(Center(child: ChoicePill(label: 'Đảo Bé', selected: true, onTap: () => taps++))));
+    expect(
+      tester.getSemantics(find.byType(ChoicePill)),
+      matchesSemantics(
+        label: 'Đảo Bé',
+        isButton: true,
+        isSelected: true,
+        isEnabled: true,
+        hasEnabledState: true,
+        isFocusable: true,
+        hasTapAction: true,
+        hasFocusAction: true,
+      ),
+    );
+    await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    expect(taps, 1);
+    handle.dispose();
+  });
+
+  test('ngày kế tiếp có chuyến bỏ qua ngày ngừng chạy', () {
+    FerryDay day(String d, int trips, {bool suspended = false}) => FerryDay.fromJson({
+          'date': d,
+          'display': d,
+          'suspended': suspended,
+          'ferries': [
+            for (var i = 0; i < trips; i++)
+              {'depart': '08:00', 'arrive': '08:35', 'from': 'Sa Kỳ', 'to': 'Lý Sơn', 'boat': 'A', 'duration': '35 phút', 'price': '', 'seats': 1},
+          ],
+        });
+    final days = [day('a', 0, suspended: true), day('b', 2, suspended: true), day('c', 2)];
+    expect(nextDayWithTrips(days, 0), 2);
+    expect(nextDayWithTrips(days, 2), -1);
+  });
+
+  test('chữ trên nút luôn khai báo phông Be Vietnam Pro', () {
+    // Thiếu phông thì điện thoại tự thay phông khác, chữ tiếng Việt bị lệch.
+    final bad = <String>[];
+    for (final f in Directory('lib').listSync(recursive: true).whereType<File>()) {
+      if (!f.path.endsWith('.dart')) continue;
+      for (final m in RegExp(r'(textStyle|[lL]abelStyle|titleTextStyle): (const )?TextStyle\(([^)]*)').allMatches(f.readAsStringSync())) {
+        if (!m[3]!.contains('fontFamily')) bad.add('${f.path}: ${m[0]}');
+      }
+    }
+    expect(bad, isEmpty);
+  });
+}

@@ -3,6 +3,8 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../core/data/contacts.dart';
 import '../../../core/theme/app_theme.dart';
 import '../data/handbook_data.dart';
+import '../../../core/widgets/pressable.dart';
+import '../../../core/widgets/icon_tile.dart';
 
 class HandbookScreen extends StatelessWidget {
   const HandbookScreen({super.key});
@@ -25,44 +27,7 @@ class HandbookScreen extends StatelessWidget {
   }
 
   Widget _buildAppBar() {
-    return SliverAppBar(
-      expandedHeight: 160,
-      pinned: true,
-      backgroundColor: AppColors.teal,
-      leading: Builder(
-        builder: (context) => IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.white),
-          onPressed: () => Navigator.pop(context),
-        ),
-      ),
-      flexibleSpace: FlexibleSpaceBar(
-        background: Container(
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [Color(0xFF0B6E78), Color(0xFF085A62)],
-            ),
-          ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              Icon(Icons.menu_book, color: Colors.white.withValues(alpha: 0.3), size: 56),
-              const SizedBox(height: 4),
-              Text(
-                'Mọi thứ cần biết trước khi ra đảo',
-                style: TextStyle(fontSize: 13, color: Colors.white.withValues(alpha: 0.8)),
-              ),
-              const SizedBox(height: 48),
-            ],
-          ),
-        ),
-        title: const Text(
-          'Cẩm nang Lý Sơn',
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: Colors.white),
-        ),
-      ),
-    );
+    return const SliverAppBar(pinned: true, title: Text('Cẩm nang Lý Sơn'));
   }
 
   Widget _buildIntro() {
@@ -78,11 +43,11 @@ class HandbookScreen extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(Icons.offline_bolt, size: 20, color: AppColors.teal),
+            Icon(Icons.menu_book_rounded, size: 20, color: AppColors.teal),
             const SizedBox(width: 10),
             Expanded(
               child: Text(
-                'Cẩm nang này đọc được cả khi không có mạng. Lưu sẵn trước khi ra đảo!',
+                'Những điều nên biết trước khi ra đảo. Mở sẵn một lần để đọc khi sóng yếu.',
                 style: TextStyle(fontSize: 13, color: AppColors.teal, height: 1.3),
               ),
             ),
@@ -97,7 +62,7 @@ class HandbookScreen extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
       child: Column(
         children: handbookSections.map((section) {
-          return GestureDetector(
+          return Pressable(
             onTap: () => _openSection(context, section),
             child: Container(
               margin: const EdgeInsets.only(bottom: 10),
@@ -109,19 +74,7 @@ class HandbookScreen extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  Container(
-                    width: 44,
-                    height: 44,
-                    decoration: BoxDecoration(
-                      color: _sectionColor(section.color).withValues(alpha: 0.12),
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Icon(
-                      _sectionIcon(section.icon),
-                      color: _sectionColor(section.color),
-                      size: 22,
-                    ),
-                  ),
+                  IconTile(_sectionIcon(section.icon)),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(
@@ -159,10 +112,10 @@ class HandbookScreen extends StatelessWidget {
             children: [
               Icon(Icons.event, size: 20, color: AppColors.teal),
               SizedBox(width: 8),
-              Text(
+              Expanded(child: Text(
                 'Lịch sự kiện & mùa du lịch',
                 style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
-              ),
+              )),
             ],
           ),
           const SizedBox(height: 12),
@@ -182,24 +135,25 @@ class HandbookScreen extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                       decoration: BoxDecoration(
-                        color: _eventColor(event.category).withValues(alpha: 0.1),
+                        color: AppColors.tealLight,
                         borderRadius: BorderRadius.circular(6),
                       ),
                       child: Text(
                         _eventLabel(event.category),
                         style: TextStyle(
-                          fontSize: 10,
+                          fontSize: 11,
                           fontWeight: FontWeight.w600,
-                          color: _eventColor(event.category),
+                          color: AppColors.tealDark,
                         ),
                       ),
                     ),
-                    const Spacer(),
-                    Icon(Icons.calendar_today, size: 12, color: AppColors.muted),
-                    const SizedBox(width: 4),
-                    Text(
-                      event.time,
-                      style: TextStyle(fontSize: 11, color: AppColors.muted),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        event.time,
+                        textAlign: TextAlign.end,
+                        style: const TextStyle(fontSize: 12, color: AppColors.muted),
+                      ),
                     ),
                   ],
                 ),
@@ -231,10 +185,10 @@ class HandbookScreen extends StatelessWidget {
             children: [
               Icon(Icons.emergency, size: 20, color: AppColors.red),
               SizedBox(width: 8),
-              Text(
+              Expanded(child: Text(
                 'Liên hệ khẩn cấp',
                 style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
-              ),
+              )),
             ],
           ),
           const SizedBox(height: 4),
@@ -255,7 +209,7 @@ class HandbookScreen extends StatelessWidget {
 
   Widget _buildEmergencyItem(PhoneContact contact) {
     return Builder(
-      builder: (context) => GestureDetector(
+      builder: (context) => Pressable(
         onTap: () => _callPhone(context, contact.dial),
         child: Container(
           margin: const EdgeInsets.only(bottom: 8),
@@ -340,17 +294,6 @@ class HandbookScreen extends StatelessWidget {
     }
   }
 
-  Color _sectionColor(String color) {
-    switch (color) {
-      case 'teal': return AppColors.teal;
-      case 'blue': return const Color(0xFF3498DB);
-      case 'green': return AppColors.green;
-      case 'orange': return const Color(0xFFE67E22);
-      case 'purple': return const Color(0xFF7B4B94);
-      default: return AppColors.teal;
-    }
-  }
-
   IconData _sectionIcon(String icon) {
     switch (icon) {
       case 'luggage': return Icons.luggage;
@@ -359,16 +302,6 @@ class HandbookScreen extends StatelessWidget {
       case 'water_drop': return Icons.water_drop;
       case 'info': return Icons.info_outline;
       default: return Icons.article;
-    }
-  }
-
-  Color _eventColor(String cat) {
-    switch (cat) {
-      case 'tradition': return const Color(0xFF7B4B94);
-      case 'agriculture': return AppColors.green;
-      case 'tourism': return AppColors.teal;
-      case 'weather': return const Color(0xFFE67E22);
-      default: return AppColors.muted;
     }
   }
 

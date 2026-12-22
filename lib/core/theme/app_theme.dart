@@ -8,15 +8,20 @@ class AppColors {
   static const surface = Colors.white;
   static const text = Color(0xFF1A1F1E);
   static const textSecondary = Color(0xFF3D4543);
-  static const muted = Color(0xFF6B7572);
+  static const muted = Color(0xFF5B6461);
   static const border = Color(0xFFE8E4DB);
   static const borderLight = Color(0xFFF0EDE6);
   static const green = Color(0xFF2F7D4F);
   static const greenBg = Color(0xFFE6F2EA);
   static const greenText = Color(0xFF3E5246);
+  static const greenDark = Color(0xFF1F5C38);
   static const red = Color(0xFFB23A0C);
   static const redBg = Color(0xFFFCE9E0);
   static const redText = Color(0xFF8A2C08);
+  static const redBody = Color(0xFF6B3A26);
+  static const amber = Color(0xFF9A3D00);
+  static const amberBg = Color(0xFFFFF3E0);
+  static const amberBody = Color(0xFF6D4C00);
   static const gold = Color(0xFF5E4E1E);
   static const goldBg = Color(0xFFF1E7C8);
   static const dark = Color(0xFF161B19);
@@ -78,17 +83,21 @@ class AppShadows {
 }
 
 class AppTheme {
+  static const fontFamily = 'BeVietnamPro';
+
   static ThemeData get light {
-    final base = ThemeData.light(useMaterial3: true);
+    final base = ThemeData(useMaterial3: true, brightness: Brightness.light, fontFamily: fontFamily);
     return base.copyWith(
       colorScheme: ColorScheme.fromSeed(
         seedColor: AppColors.teal,
+        primary: AppColors.teal,
+        error: AppColors.red,
         brightness: Brightness.light,
         surface: AppColors.ground,
       ),
       scaffoldBackgroundColor: AppColors.ground,
       textTheme: base.textTheme.apply(
-        fontFamily: 'BeVietnamPro',
+        fontFamily: fontFamily,
         bodyColor: AppColors.text,
         displayColor: AppColors.text,
       ),
@@ -98,7 +107,7 @@ class AppTheme {
         elevation: 0,
         scrolledUnderElevation: 0,
         titleTextStyle: TextStyle(
-          fontFamily: 'BeVietnamPro',
+          fontFamily: fontFamily,
           fontSize: 20,
           fontWeight: FontWeight.w700,
           color: AppColors.text,
@@ -123,7 +132,7 @@ class AppTheme {
             borderRadius: BorderRadius.circular(14),
           ),
           textStyle: const TextStyle(
-            fontFamily: 'BeVietnamPro',
+            fontFamily: fontFamily,
             fontSize: 15,
             fontWeight: FontWeight.w600,
             letterSpacing: 0.2,
@@ -139,7 +148,7 @@ class AppTheme {
           ),
           side: const BorderSide(color: AppColors.teal, width: 1.5),
           textStyle: const TextStyle(
-            fontFamily: 'BeVietnamPro',
+            fontFamily: fontFamily,
             fontSize: 14,
             fontWeight: FontWeight.w600,
           ),
@@ -157,6 +166,16 @@ class AppTheme {
           borderSide: BorderSide.none,
         ),
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          foregroundColor: AppColors.teal,
+          textStyle: const TextStyle(fontFamily: fontFamily, fontSize: 14, fontWeight: FontWeight.w600),
+        ),
+      ),
+      tabBarTheme: const TabBarThemeData(
+        labelStyle: TextStyle(fontFamily: fontFamily, fontSize: 14, fontWeight: FontWeight.w600),
+        unselectedLabelStyle: TextStyle(fontFamily: fontFamily, fontSize: 14, fontWeight: FontWeight.w500),
       ),
       dividerColor: AppColors.borderLight,
     );

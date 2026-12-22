@@ -15,28 +15,14 @@ import '../../features/itinerary/screens/itinerary_detail_screen.dart';
 import '../../features/handbook/screens/handbook_screen.dart';
 import '../widgets/app_shell.dart';
 import '../../features/sights/screens/sight_detail_screen.dart';
+import '../widgets/not_found_view.dart';
 
 final _rootNavigatorKey = GlobalKey<NavigatorState>();
 
 final appRouter = GoRouter(
   navigatorKey: _rootNavigatorKey,
   initialLocation: '/home',
-  errorBuilder: (context, _) => Scaffold(
-    body: Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Text('Không tìm thấy trang này', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
-          const SizedBox(height: 16),
-          ElevatedButton(
-            onPressed: () => context.go('/home'),
-            style: ElevatedButton.styleFrom(minimumSize: const Size(160, 48)),
-            child: const Text('Về Trang chủ'),
-          ),
-        ],
-      ),
-    ),
-  ),
+  errorBuilder: (_, __) => const NotFoundView(),
   routes: [
     StatefulShellRoute.indexedStack(
       builder: (context, state, shell) => AppShell(navigationShell: shell),

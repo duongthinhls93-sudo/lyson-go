@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/theme/app_theme.dart';
 import '../data/itinerary_data.dart';
+import '../../../core/widgets/pressable.dart';
+import '../../../core/widgets/not_found_view.dart';
 
 class ItineraryDetailScreen extends StatefulWidget {
   final String itineraryId;
@@ -26,10 +28,7 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
   Widget build(BuildContext context) {
     final it = _itinerary;
     if (it == null) {
-      return Scaffold(
-        appBar: AppBar(title: const Text('Không tìm thấy')),
-        body: const Center(child: Text('Lịch trình không tồn tại')),
-      );
+      return const NotFoundView(message: 'Lịch trình này không còn nữa');
     }
 
     return Scaffold(
@@ -52,36 +51,17 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
 
   Widget _buildAppBar(ItineraryTemplate it) {
     return SliverAppBar(
-      expandedHeight: 180,
       pinned: true,
       backgroundColor: AppColors.teal,
-      leading: IconButton(
-        icon: const Icon(Icons.arrow_back, color: Colors.white),
-        onPressed: () => Navigator.pop(context),
-      ),
-      flexibleSpace: FlexibleSpaceBar(
-        background: Container(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [
-                _themeColor(it.theme),
-                _themeColor(it.theme).withValues(alpha: 0.7),
-              ],
-            ),
-          ),
-          child: Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                const SizedBox(height: 40),
-                Icon(_themeIcon(it.theme), color: Colors.white.withValues(alpha: 0.3), size: 64),
-              ],
-            ),
-          ),
+      foregroundColor: Colors.white,
+      title: Text(
+        it.name,
+        style: const TextStyle(
+          fontFamily: AppTheme.fontFamily,
+          color: Colors.white,
+          fontSize: 18,
+          fontWeight: FontWeight.w700,
         ),
-        title: Text(it.name, style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w700)),
       ),
     );
   }
@@ -94,21 +74,13 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
         children: [
           Text(it.subtitle, style: TextStyle(fontSize: 15, color: AppColors.muted, height: 1.4)),
           const SizedBox(height: 12),
-          Row(
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
             children: [
-              _infoChip(Icons.schedule, it.durationLabel),
-              const SizedBox(width: 8),
-              _infoChip(Icons.payments_outlined, it.estimatedCost),
-            ],
-          ),
-          const SizedBox(height: 8),
-          Row(
-            children: [
+              _infoChip(Icons.schedule_rounded, it.durationLabel),
               _infoChip(_themeIcon(it.theme), it.themeLabel),
-              const SizedBox(width: 8),
-              Expanded(
-                child: _infoChip(Icons.people_outline, it.bestFor),
-              ),
+              _infoChip(Icons.people_outline_rounded, it.bestFor),
             ],
           ),
         ],
@@ -132,8 +104,7 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
           Flexible(
             child: Text(
               text,
-              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
-              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w500),
             ),
           ),
         ],
@@ -149,10 +120,10 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
         children: List.generate(it.dayStops.length, (i) {
           final active = _selectedDay == i;
           return Expanded(
-            child: GestureDetector(
+            child: Pressable(
               onTap: () => setState(() => _selectedDay = i),
               child: Container(
-                height: 44,
+                constraints: const BoxConstraints(minHeight: 48),
                 margin: EdgeInsets.only(right: i < it.dayStops.length - 1 ? 8 : 0),
                 decoration: BoxDecoration(
                   color: active ? AppColors.teal : Colors.white,
@@ -174,7 +145,7 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
                     Text(
                       '${it.dayStops[i].length} điểm',
                       style: TextStyle(
-                        fontSize: 10,
+                        fontSize: 12,
                         color: active ? Colors.white70 : AppColors.muted,
                       ),
                     ),
@@ -212,12 +183,12 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SizedBox(
-            width: 46,
+            width: 48,
             child: Padding(
               padding: const EdgeInsets.only(top: 10),
               child: Text(
                 stop.isFerry ? 'Theo lịch cảng' : stop.time,
-                style: TextStyle(fontSize: stop.isFerry ? 11 : 13, fontWeight: FontWeight.w700, color: AppColors.teal),
+                style: TextStyle(fontSize: stop.isFerry ? 12 : 13, fontWeight: FontWeight.w700, color: AppColors.teal),
               ),
             ),
           ),
@@ -229,13 +200,13 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
                 width: 28,
                 height: 28,
                 decoration: BoxDecoration(
-                  color: _categoryColor(stop.category).withValues(alpha: 0.15),
+                  color: AppColors.tealLight,
                   borderRadius: BorderRadius.circular(14),
                 ),
                 child: Icon(
                   _categoryIcon(stop.category),
                   size: 14,
-                  color: _categoryColor(stop.category),
+                  color: AppColors.tealDark,
                 ),
               ),
               if (!isLast)
@@ -272,15 +243,15 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                         decoration: BoxDecoration(
-                          color: _categoryColor(stop.category).withValues(alpha: 0.1),
+                          color: AppColors.tealLight,
                           borderRadius: BorderRadius.circular(4),
                         ),
                         child: Text(
                           _categoryLabel(stop.category),
                           style: TextStyle(
-                            fontSize: 10,
+                            fontSize: 12,
                             fontWeight: FontWeight.w600,
-                            color: _categoryColor(stop.category),
+                            color: AppColors.tealDark,
                           ),
                         ),
                       ),
@@ -296,18 +267,18 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
                     Container(
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFFFF8E1),
+                        color: AppColors.ground,
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Icon(Icons.lightbulb_outline, size: 14, color: Color(0xFFE6A817)),
+                          const Icon(Icons.lightbulb_outline, size: 14, color: AppColors.teal),
                           const SizedBox(width: 6),
                           Expanded(
                             child: Text(
                               stop.tip!,
-                              style: const TextStyle(fontSize: 12, color: Color(0xFF5D4E12), height: 1.3),
+                              style: const TextStyle(fontSize: 12, color: AppColors.textSecondary, height: 1.3),
                             ),
                           ),
                         ],
@@ -317,7 +288,7 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
                   const SizedBox(height: 4),
                   Text(
                     'khoảng ${stop.durationMinutes} phút',
-                    style: TextStyle(fontSize: 11, color: AppColors.muted),
+                    style: TextStyle(fontSize: 12, color: AppColors.muted),
                   ),
                 ],
               ),
@@ -345,10 +316,10 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
               children: [
                 Icon(Icons.check_circle_outline, size: 18, color: AppColors.green),
                 SizedBox(width: 8),
-                Text(
-                  'Bao gồm',
+                Expanded(child: Text(
+                  'Các khoản cần chuẩn bị',
                   style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
-                ),
+                )),
               ],
             ),
             const SizedBox(height: 10),
@@ -380,8 +351,8 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
       child: Container(
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: const Color(0xFFFFF8E1),
-          border: Border.all(color: const Color(0xFFE6DDB8)),
+          color: AppColors.ground,
+          border: Border.all(color: AppColors.border),
           borderRadius: BorderRadius.circular(14),
         ),
         child: Column(
@@ -389,12 +360,12 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
           children: [
             const Row(
               children: [
-                Icon(Icons.tips_and_updates, size: 18, color: Color(0xFFE6A817)),
+                Icon(Icons.tips_and_updates, size: 18, color: AppColors.teal),
                 SizedBox(width: 8),
-                Text(
+                Expanded(child: Text(
                   'Lưu ý',
                   style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
-                ),
+                )),
               ],
             ),
             const SizedBox(height: 10),
@@ -405,13 +376,13 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
                 children: [
                   const Padding(
                     padding: EdgeInsets.only(top: 3),
-                    child: Icon(Icons.circle, size: 5, color: Color(0xFF8B7A30)),
+                    child: Icon(Icons.circle, size: 5, color: AppColors.muted),
                   ),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
                       tip,
-                      style: const TextStyle(fontSize: 13, color: Color(0xFF5D4E12), height: 1.3),
+                      style: const TextStyle(fontSize: 13, color: AppColors.textSecondary, height: 1.3),
                     ),
                   ),
                 ],
@@ -440,7 +411,7 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
             Expanded(
               child: Text(
                 'Giờ trong lịch trình, kể cả giờ tàu, chỉ để tham khảo. Xem lịch tàu thật và kiểm tra lại với cảng Sa Kỳ trước khi đi. '
-                'Chi phí ước tính ${it.estimatedCost}, thay đổi theo mùa và dịch vụ chọn.',
+                'Chi phí cả chuyến chưa được cập nhật, hãy hỏi giá từng dịch vụ trước khi đi.',
                 style: TextStyle(fontSize: 12, color: AppColors.teal, height: 1.3),
               ),
             ),
@@ -465,8 +436,8 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(it.estimatedCost, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.teal)),
-                  Text(it.durationLabel, style: TextStyle(fontSize: 12, color: AppColors.muted)),
+                  const Text('Giờ tàu thay đổi theo ngày', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+                  const Text('Kiểm tra trước khi đi', style: TextStyle(fontSize: 13, color: AppColors.muted)),
                 ],
               ),
             ),
@@ -490,17 +461,6 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
     );
   }
 
-  Color _themeColor(String theme) {
-    switch (theme) {
-      case 'classic': return AppColors.teal;
-      case 'spiritual': return const Color(0xFF7B4B94);
-      case 'adventure': return const Color(0xFFE67E22);
-      case 'family': return AppColors.green;
-      case 'budget': return const Color(0xFF3498DB);
-      default: return AppColors.teal;
-    }
-  }
-
   IconData _themeIcon(String theme) {
     switch (theme) {
       case 'classic': return Icons.explore;
@@ -509,17 +469,6 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
       case 'family': return Icons.family_restroom;
       case 'budget': return Icons.savings;
       default: return Icons.map;
-    }
-  }
-
-  Color _categoryColor(String cat) {
-    switch (cat) {
-      case 'transport': return const Color(0xFF3498DB);
-      case 'sightseeing': return AppColors.teal;
-      case 'food': return const Color(0xFFE67E22);
-      case 'activity': return AppColors.green;
-      case 'stay': return const Color(0xFF7B4B94);
-      default: return AppColors.muted;
     }
   }
 
