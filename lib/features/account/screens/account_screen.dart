@@ -20,6 +20,9 @@ class AccountScreen extends StatefulWidget {
 }
 
 class _AccountScreenState extends State<AccountScreen> {
+  /// Giờ đóng gói, điền lúc build, để biết máy đang chạy bản nào.
+  static const _build = String.fromEnvironment('BUILD');
+
   @override
   void initState() {
     super.initState();
@@ -78,6 +81,8 @@ class _AccountScreenState extends State<AccountScreen> {
               ),
             ),
           ],
+          if (_build.isNotEmpty)
+            Text('Bản $_build', textAlign: TextAlign.center, style: const TextStyle(fontSize: 12, color: AppColors.muted)),
         ],
       ),
     );

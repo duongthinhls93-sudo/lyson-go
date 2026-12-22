@@ -1,6 +1,6 @@
 #!/bin/bash
 # Đưa bản đã build (build/web) lên GitHub Pages. Chạy ở nhánh main, đã đẩy hết thay đổi.
-#   flutter build web --release --base-href "/lyson-go/" --web-renderer html && tools/deploy_web.sh "Nội dung ghi chú"
+#   tools/build_web.sh && tools/deploy_web.sh "Nội dung ghi chú"
 set -euo pipefail
 cd "$(dirname "$0")/.."
 message=$1
