@@ -1,18 +1,24 @@
 {
   "source": "cangsaky.com.vn",
-  "scraped_at": "2026-12-22T23:40:04.522Z",
+  "scraped_at": "2026-12-22T23:50:07.644Z",
   "sea_status": {
-    "updated_at": "2026-12-22T23:40:04.522Z",
+    "updated_at": "2026-12-22T23:50:07.644Z",
     "suspended_until": null,
     "resume_estimate": null,
-    "notice_image": null,
+    "notice_image": "https://cangsaky.com.vn/uploads/banners/76945f88-a592-48c5-9f48-17008071218f.png",
     "level": "ok",
     "message": "Tàu chạy theo lịch cảng Sa Kỳ",
-    "detail": "Lịch lấy tự động từ cangsaky.com.vn. Khi biển động, cần kiểm tra lại với cảng Sa Kỳ."
+    "detail": "Lịch lấy tự động từ cangsaky.com.vn. Khi biển động, cần kiểm tra lại với cảng Sa Kỳ. Bấm \"Xem thông báo của cảng Sa Kỳ\" để xem bản gốc."
   },
   "port_ban": null,
   "port_resume": null,
-  "port_notices": [],
+  "port_notices": [
+    {
+      "image": "https://cangsaky.com.vn/uploads/banners/76945f88-a592-48c5-9f48-17008071218f.png",
+      "text": "~ÁÝ#TnônG / BÁO)_\n\nNgày 23/12/2026\nTuyến Sa Kỳ - Lý Sơn\n\n^ xà\n@) DI1A\" TP hÔ NI” ThBÀ TAI\n\nKính mong Quý hành khách, doanh nghiệp và các đơn vị liên quan\nchủ động sắp xếp kế hoạch di lại.\n",
+      "kind": "other"
+    }
+  ],
   "notified": {
     "group": "run",
     "key": "ok",
@@ -43,7 +49,7 @@
           "boat": "An Vĩnh Express 01",
           "duration": "35 phút",
           "price": "180.000đ",
-          "seats": 36
+          "seats": 33
         },
         {
           "depart": "09:00",
@@ -63,7 +69,7 @@
           "boat": "An Vĩnh Express 01",
           "duration": "35 phút",
           "price": "180.000đ",
-          "seats": 68
+          "seats": 58
         },
         {
           "depart": "15:00",
@@ -99,7 +105,7 @@
           "boat": "An Vĩnh Express",
           "duration": "45 phút",
           "price": "180.000đ",
-          "seats": 142
+          "seats": 140
         },
         {
           "depart": "15:00",
@@ -119,7 +125,7 @@
           "boat": "Siêu Tốc Hòa Bình",
           "duration": "45 phút",
           "price": "180.000đ",
-          "seats": 141
+          "seats": 139
         }
       ]
     },
