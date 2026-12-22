@@ -180,6 +180,32 @@ async function main() {
   }
   console.error(`Đã tải ${n} ảnh xem trước.`);
 
+  // 6) Tìm thêm bài liên quan trên Wikipedia/Wikivoyage theo tên điểm đến
+  const searched = [];
+  for (const d of DESTINATIONS) {
+    for (const host of ['vi.wikipedia.org']) {
+      const r = await api(host, { action: 'query', list: 'search', srsearch: `${d.name} Lý Sơn`, srlimit: '3' });
+      for (const s of r?.query?.search || []) searched.push({ id: d.id, host, title: s.title });
+    }
+  }
+  for (const [host, title] of [['en.wikivoyage.org', 'Ly Son'], ['vi.wikivoyage.org', 'Lý Sơn'], ['en.wikivoyage.org', 'Ly Son Island']]) {
+    searched.push({ id: 'island', host, title });
+  }
+  const done = new Set(articles.map((a) => a.title));
+  for (const s of searched) {
+    if (done.has(s.title)) continue;
+    done.add(s.title);
+    const r = await api(s.host, {
+      action: 'query', prop: 'extracts|coordinates|info', explaintext: '1', exlimit: '1', inprop: 'url', redirects: '1', titles: s.title,
+    });
+    const pg = Object.values(r?.query?.pages || {})[0];
+    if (!pg || pg.missing !== undefined) continue;
+    articles.push({
+      id: s.id, wiki: `${s.host}:${s.title}`, title: pg.title, url: pg.fullurl, revid: pg.lastrevid,
+      coordinates: pg.coordinates || null, text: (pg.extract || '').slice(0, 12000), via_search: true,
+    });
+  }
+
   const free = photos.filter((p) => p.free);
   const out = {
     collected_at: new Date().toISOString(),
