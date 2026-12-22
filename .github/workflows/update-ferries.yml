@@ -13,8 +13,14 @@ on:
     # Giờ UTC = giờ Việt Nam trừ 7.
     - cron: '15 1-17/2 * * *'           # 8:15 sáng tới 0:15, mỗi 2 giờ
     - cron: '3,18,33,48 19-22 * * *'    # 2:03 tới 5:48 sáng, mỗi 15 phút
+  # Lệnh gọi đúng giờ từ cron-job.org (watch = true): 3:45 sáng, và 30 phút một lần
+  # từ 7:15 tới 23:45. Lịch hẹn của GitHub ở trên chỉ để dự phòng.
   workflow_dispatch:
     inputs:
+      watch:
+        description: 'Nếu đang sáng sớm (2:00–7:00) thì ở lại canh tới 7:00'
+        type: boolean
+        default: false
       push_check:
         description: 'Kiểm tra thông báo đẩy: none = chạy bình thường, check = thử quyền (không gửi), test = gửi thông báo thử tới các máy đã bật'
         type: choice
@@ -56,7 +62,7 @@ jobs:
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           # Chạy tay thì kiểm tra một lần; chạy theo hẹn thì canh nếu đang sáng sớm.
-          WATCH: ${{ github.event_name == 'schedule' && '--watch' || '' }}
+          WATCH: ${{ (github.event_name == 'schedule' || inputs.watch) && '--watch' || '' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
