@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
+import '../../map/data/map_focus.dart';
 import '../../booking/screens/booking_screen.dart';
 import '../../../core/theme/app_theme.dart';
 import '../data/chat_service.dart';
@@ -73,6 +74,9 @@ class _ChatScreenState extends State<ChatScreen> {
     const tabs = ['/home', '/map', '/booking', '/itinerary', '/account'];
     if (uri.path == '/booking' && seg != null) {
       BookingScreen.open(context, seg);
+    } else if (uri.path == '/map' && uri.queryParameters['layer'] != null) {
+      MapFocus.layer.value = uri.queryParameters['layer'];
+      context.go('/map');
     } else if (tabs.contains(uri.path)) {
       context.go(route);
     } else {

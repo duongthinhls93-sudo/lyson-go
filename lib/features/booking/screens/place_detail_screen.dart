@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../core/data/service_kinds.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../map/data/map_data.dart';
+import '../../map/data/map_focus.dart';
 import '../data/sample_places.dart';
 import '../../../core/widgets/not_found_view.dart';
 
@@ -51,6 +54,18 @@ class PlaceDetailScreen extends StatelessWidget {
                   _infoRow(LucideIcons.clock, place.hours),
                   const SizedBox(height: 10),
                   _infoRow(LucideIcons.banknote, place.hasPrice ? place.priceRange : 'Chưa cập nhật giá'),
+                  if (mapPoints.where((p) => p.placeId == place.id).firstOrNull case final point?) ...[
+                    const SizedBox(height: 14),
+                    OutlinedButton.icon(
+                      onPressed: () {
+                        MapFocus.pointId.value = point.id;
+                        context.go('/map');
+                      },
+                      icon: const Icon(LucideIcons.map, size: 18),
+                      label: const Text('Xem trên bản đồ'),
+                      style: OutlinedButton.styleFrom(minimumSize: const Size(double.infinity, 48)),
+                    ),
+                  ],
                   const SizedBox(height: 20),
                   Container(
                     padding: const EdgeInsets.all(16),

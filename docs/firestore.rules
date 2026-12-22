@@ -1,0 +1,41 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Thay EMAIL-ADMIN bằng email đăng nhập quản trị (chỉ sửa trên trang Firebase,
+    // không ghi email thật vào file này vì kho mã nguồn là công khai).
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email in ['EMAIL-ADMIN'];
+    }
+    match /status/sea {
+      allow read: if true;
+      allow write: if isAdmin()
+        && request.resource.data.level in ['ok', 'warning', 'suspended']
+        && request.resource.data.message is string
+        && request.resource.data.message.size() <= 120
+        && request.resource.data.detail is string
+        && request.resource.data.detail.size() <= 500;
+    }
+    match /map_points/{id} {
+      allow read: if true;
+      allow delete: if isAdmin();
+      allow create, update: if isAdmin()
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 60
+        && request.resource.data.category in ['sight', 'service', 'health', 'util', 'shop', 'eat', 'stay', 'bike']
+        && request.resource.data.lat > 15.3 && request.resource.data.lat < 15.5
+        && request.resource.data.lng > 109.0 && request.resource.data.lng < 109.2;
+    }
+    match /push_tokens/{token} {
+      allow read: if false;
+      allow create, update: if request.resource.data.keys().hasOnly(['token', 'platform', 'topic', 'updated_at'])
+        && request.resource.data.token == token
+        && token.size() >= 20 && token.size() <= 400
+        && request.resource.data.platform in ['web', 'android', 'iOS']
+        && request.resource.data.topic == 'ferry_alerts'
+        && request.resource.data.updated_at is string;
+      allow delete: if true;
+    }
+  }
+}

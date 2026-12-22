@@ -1,0 +1,130 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:latlong2/latlong.dart';
+import 'package:lyson_go/core/theme/app_theme.dart';
+import 'package:lyson_go/core/utils/open_hours.dart';
+import 'package:lyson_go/features/admin/screens/map_points_screen.dart';
+import 'package:lyson_go/features/map/data/geo_text.dart';
+import 'package:lyson_go/features/map/data/map_data.dart';
+import 'package:lyson_go/features/map/data/map_points.dart';
+import 'package:lyson_go/features/map/widgets/place_marker.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+DateTime _vn(int h, [int m = 0]) => DateTime.utc(2026, 12, 22, h, m).subtract(const Duration(hours: 7));
+
+Map<String, dynamic> _doc(String name, {String category = 'util', double lat = 15.374, double lng = 109.112}) =>
+    {'name': name, 'category': category, 'lat': lat, 'lng': lng};
+
+void main() {
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+    MapPoints.instance.debugSet({});
+  });
+
+  test('điểm có sẵn: mã không trùng, nhóm có thật, nằm trên đảo', () {
+    expect(builtInPoints.map((p) => p.id).toSet().length, builtInPoints.length);
+    for (final p in builtInPoints) {
+      expect(mapLayers, contains(p.category), reason: p.id);
+      expect(MapConfig.contains(p.position), isTrue, reason: p.id);
+      expect(p.needsBoat, MapConfig.onSmallIsland(p.position), reason: p.id);
+      expect(MapPoint.fromJson(p.id, p.toJson())?.toJson(), p.toJson());
+    }
+  });
+
+  test('đọc toạ độ từ Google Maps', () {
+    const want = LatLng(15.37538, 109.11961);
+    for (final s in [
+      '15.37538, 109.11961',
+      ' (15.37538,109.11961) ',
+      'https://www.google.com/maps/place/A/@15.38,109.12,17z/data=!3m1!4b1!3d15.37538!4d109.11961',
+      'https://www.google.com/maps?q=15.37538,109.11961',
+      'https://www.google.com/maps/search/?api=1&query=15.37538%2C109.11961',
+      'https://www.google.com/maps/@15.37538,109.11961,17z',
+    ]) {
+      expect(parseLatLng(s), want, reason: s);
+    }
+    final dms = parseLatLng('15°22\'31.4"N 109°07\'10.6"E')!;
+    expect(dms.latitude, closeTo(15.37539, 1e-4));
+    expect(dms.longitude, closeTo(109.11961, 1e-4));
+    for (final s in ['', 'ATM Agribank', 'https://maps.app.goo.gl/AbC123', '95.1, 200.5', '15, 109']) {
+      expect(parseLatLng(s), isNull, reason: s);
+    }
+    expect(isShortMapLink('https://maps.app.goo.gl/AbC123'), isTrue);
+  });
+
+  test('giờ mở cửa', () {
+    expect(isOpenAt('07:00 – 21:00', _vn(6, 59)), isFalse);
+    expect(isOpenAt('07:00 – 21:00', _vn(7)), isTrue);
+    expect(isOpenAt('7h-21h30', _vn(21, 29)), isTrue);
+    expect(isOpenAt('7h-21h30', _vn(21, 30)), isFalse);
+    expect(isOpenAt('18:00 - 02:00', _vn(1)), isTrue);
+    expect(isOpenAt('18:00 - 02:00', _vn(3)), isFalse);
+    expect(isOpenAt('24/24', _vn(3)), isTrue);
+    for (final s in ['', 'Nhận phòng từ 14:00', '[cần cập nhật]', '25:00 – 26:00']) {
+      expect(isOpenAt(s), isNull, reason: s);
+    }
+  });
+
+  test('điểm admin: thêm, sửa, ẩn; dữ liệu hỏng thì bỏ qua', () {
+    final count = builtInPoints.length;
+    MapPoints.instance.debugSet({
+      'p1': _doc('ATM Agribank'),
+      'xa': _doc('Ngoài đảo', lat: 10.7, lng: 106.7),
+      'la': _doc('Nhóm lạ', category: 'xyz'),
+      'thieu': {'name': 'Không có toạ độ', 'category': 'util'},
+      'util_fuel': _doc('Cây xăng số 1'),
+      'shop_market': {..._doc('Chợ', category: 'shop'), 'hidden': true},
+    });
+    expect(mapPoints.length, count); // thêm 1, ẩn 1
+    expect(mapPoints.where((p) => p.name == 'ATM Agribank'), hasLength(1));
+    expect(mapPoints.firstWhere((p) => p.id == 'util_fuel').name, 'Cây xăng số 1');
+    expect(mapPoints.any((p) => p.id == 'shop_market'), isFalse);
+  });
+
+  test('tên trên bản đồ không đè nhau; đang lọc thì không giấu điểm nào', () {
+    for (final scale in [4000.0, 12000.0, 90000.0]) {
+      Offset at(MapPoint p) => Offset(p.position.longitude * scale, -p.position.latitude * scale);
+      final all = layoutPoints(mapPoints, at: at, keepAll: false);
+      final ids = all.map((e) => e.point.id).toSet();
+      for (final p in mapPoints.where((p) => p.category == 'sight')) {
+        expect(ids, contains(p.id));
+      }
+      expect(layoutPoints(mapPoints, at: at, keepAll: true).length, mapPoints.length);
+    }
+    // Khung nhìn ban đầu trên điện thoại 390 px: các điểm chính đều có tên.
+    Offset start(MapPoint p) => Offset((p.position.longitude - 109.0713) * 4405, -p.position.latitude * 4569);
+    final named = layoutPoints(mapPoints, at: start, keepAll: false, screenWidth: 390).where((e) => e.side != null);
+    expect(
+      named.map((e) => e.point.id),
+      containsAll(['sight_daobe', 'sight_tovo', 'sight_chuahang', 'sight_thoiloi', 'sight_hangcau', 'sight_cang']),
+    );
+    Offset far(MapPoint p) => Offset(p.position.longitude * 1e6, -p.position.latitude * 1e6);
+    expect(layoutPoints(mapPoints, at: far, keepAll: false).every((e) => e.side != null), isTrue);
+    Offset same(MapPoint p) => const Offset(200, 200);
+    final stacked = layoutPoints(mapPoints, at: same, keepAll: true, selectedId: 'util_fuel');
+    expect(stacked.last.point.id, 'util_fuel');
+    expect(stacked.last.side, isNotNull);
+  });
+
+  testWidgets('phiếu thêm điểm báo rõ khi thiếu vị trí và khi dán link rút gọn', (tester) async {
+    tester.view.physicalSize = const Size(320, 1600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(MaterialApp(theme: AppTheme.light, home: const MapPointForm()));
+    await tester.tap(find.text('Lưu lên bản đồ'));
+    await tester.pump();
+    expect(find.text('Nhập tên địa điểm.'), findsOneWidget);
+    await tester.enterText(find.byType(TextField).at(0), 'ATM');
+    await tester.enterText(find.byType(TextField).at(1), 'https://maps.app.goo.gl/AbC123');
+    await tester.tap(find.text('Lưu lên bản đồ'));
+    await tester.pump();
+    expect(find.textContaining('Đường dẫn rút gọn'), findsOneWidget);
+    await tester.enterText(find.byType(TextField).at(1), '15.4272, 109.0802');
+    await tester.pump();
+    expect(find.textContaining('Đảo Bé'), findsOneWidget);
+    await tester.tap(find.text('Ăn uống'));
+    await tester.pumpAndSettle();
+    expect(find.text('Cơ sở đã có trong app (nếu đúng)'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+}

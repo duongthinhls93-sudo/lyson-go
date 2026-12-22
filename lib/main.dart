@@ -6,6 +6,7 @@ import 'core/services/storage_service.dart';
 import 'core/services/firebase_rest.dart';
 import 'core/services/app_refresh.dart';
 import 'core/services/push/push_service.dart';
+import 'features/map/data/map_points.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -15,7 +16,11 @@ void main() async {
   } catch (_) {}
   AppRefresh.instance.start();
   // Sau khung hình đầu: script thông báo đẩy (tải 'defer') chắc chắn đã sẵn sàng.
-  WidgetsBinding.instance.addPostFrameCallback((_) => PushService.instance.init());
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    PushService.instance.init();
+    MapPoints.instance.refresh();
+  });
+  AppRefresh.instance.tick.addListener(MapPoints.instance.refresh);
   runApp(const LySonGoApp());
 }
 

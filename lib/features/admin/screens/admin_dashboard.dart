@@ -70,16 +70,18 @@ class _AdminDashboardState extends State<AdminDashboard> {
                   const SizedBox(height: 10),
                   _buildSeaStatusCard(),
                   const SizedBox(height: 20),
-                  Container(
-                    padding: const EdgeInsets.all(14),
-                    decoration: BoxDecoration(
-                      color: AppColors.tealLight,
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                    child: const Text(
-                      'Quản lý địa điểm, đánh giá và thông báo sẽ được bổ sung ở các bước sau.',
-                      style: TextStyle(fontSize: 13),
-                    ),
+                  _sectionTitle('Bản đồ'),
+                  const SizedBox(height: 4),
+                  const Text(
+                    'Thêm ATM, nhà thuốc, quán ăn, chỗ ở. Sửa vị trí, số điện thoại, giờ mở cửa.',
+                    style: TextStyle(fontSize: 13, color: AppColors.muted),
+                  ),
+                  const SizedBox(height: 10),
+                  OutlinedButton.icon(
+                    onPressed: () => context.push('/admin/map'),
+                    icon: const Icon(Icons.add_location_alt_outlined, size: 20),
+                    label: const Text('Quản lý điểm trên bản đồ'),
+                    style: OutlinedButton.styleFrom(minimumSize: const Size(double.infinity, 48)),
                   ),
                 ],
               )
@@ -271,7 +273,8 @@ class _AdminDashboardState extends State<AdminDashboard> {
               final token = await _auth.idToken();
               await FirestoreRest.setDoc(
                 'status/sea',
-                {...sea.toJson(), 'updated_by': _auth.email ?? ''},
+                // Ai cũng đọc được bản tin này: không ghi email admin vào.
+                sea.toJson(),
                 token,
               );
               FerryService.setAdminSea(sea);

@@ -151,7 +151,7 @@ void main() {
           scale: scale,
         ));
         expect(tester.takeException(), isNull, reason: '${p.name} $scale');
-        expect(find.text('Xem bến tàu'), p.id == 'sight_daobe' ? findsOneWidget : findsNothing);
+        expect(find.text('Xem bến tàu'), p.needsBoat ? findsOneWidget : findsNothing);
         expect(find.text('Lịch tàu'), p.id == 'sight_cang' ? findsOneWidget : findsNothing);
       }
     }

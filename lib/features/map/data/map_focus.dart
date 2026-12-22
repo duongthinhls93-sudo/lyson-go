@@ -7,4 +7,7 @@ import 'package:flutter/foundation.dart';
 class MapFocus {
   MapFocus._();
   static final pointId = ValueNotifier<String?>(null);
+
+  /// Yêu cầu mở sẵn một lớp, ví dụ 'util' (Tiện ích).
+  static final layer = ValueNotifier<String?>(null);
 }

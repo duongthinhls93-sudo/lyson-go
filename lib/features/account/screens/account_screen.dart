@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../../map/data/map_focus.dart';
 import '../../../core/services/firebase_rest.dart';
 import '../../../core/data/contacts.dart';
 import '../../../core/theme/app_theme.dart';
@@ -482,6 +483,19 @@ class _AccountScreenState extends State<AccountScreen> {
               _sosOption(ctx, c.name, c.phone, c.icon),
               const SizedBox(height: 10),
             ],
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                onPressed: () {
+                  Navigator.pop(ctx);
+                  MapFocus.pointId.value = 'health_center';
+                  context.go('/map');
+                },
+                icon: const Icon(LucideIcons.map, size: 18),
+                label: const Text('Đường đến Trung tâm Y tế'),
+              ),
+            ),
+            const SizedBox(height: 10),
             const Text(
               'Nói rõ bạn đang ở đảo Lý Sơn, tỉnh Quảng Ngãi, và mốc dễ nhận ra gần đó.',
               style: TextStyle(fontSize: 13, color: AppColors.muted, height: 1.4),

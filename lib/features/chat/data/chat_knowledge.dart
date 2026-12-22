@@ -202,8 +202,9 @@ const knowledgeBase = [
   // --- XĂNG, ATM ---
   KnowledgeEntry(
     keywords: ['xăng', 'đổ xăng', 'cây xăng'],
-    answer: 'Mình chưa có vị trí cây xăng đã xác nhận. Bạn hỏi nơi thuê xe hoặc nơi ở, '
-        'và đổ đủ xăng trước khi đi vòng đảo.',
+    answer: 'Có cây xăng trên Đảo Lớn, cạnh ngã ba phía đông bắc núi Hòn Vung. '
+        'Mở Bản đồ, chọn nhóm Tiện ích để xem đường đi. Nên đổ đủ xăng trước khi đi vòng đảo.',
+    route: '/map?layer=util',
     followUps: ['Thuê xe máy ở đâu?'],
   ),
   KnowledgeEntry(

@@ -95,11 +95,21 @@ SmartAnswer _staysUnder(int limit) {
 
 SmartAnswer? _near(String q, {required bool wantsFood}) {
   final here = mapPoints.where((p) => q.contains(' ${foldVi(p.name).replaceFirst('dinh ', '').replaceFirst('cang ', '')} ')).firstOrNull;
+  // Quán ăn đã được ghim thì tính khoảng cách thật.
+  final pinned = here == null
+      ? const <(MapPoint, double)>[]
+      : ([
+          for (final p in mapPoints)
+            if (p.category == 'eat' && p.needsBoat == here.needsBoat) (p, metersBetween(here.position, p.position)),
+        ]..sort((a, b) => a.$2.compareTo(b.$2)));
   final food = samplePlaces.where((p) => p.category == 'eat' && p.hasPhone).toList();
-  final foodText = 'Quán ăn chưa có vị trí chính xác trên bản đồ, nên mình chưa tính được khoảng cách. '
+  final foodText = pinned.isNotEmpty
+      ? 'Quán ăn gần ${here!.name} (tính đường chim bay):\n\n'
+          '${pinned.take(4).map((o) => '• ${o.$1.name}: ${formatMeters(o.$2)}').join('\n')}'
+      : 'Quán ăn chưa có vị trí chính xác trên bản đồ, nên mình chưa tính được khoảng cách. '
       '${food.isEmpty ? '' : 'Các quán có số liên hệ:\n\n${food.map((p) => '• ${p.name} (${p.area}), ĐT ${p.phone}').join('\n')}'}';
   if (here == null) {
-    // Cổng Tò Vò, Ruộng tỏi: có trong app nhưng chưa có vị trí.
+    // Nơi có trong app nhưng chưa có vị trí, ví dụ Ruộng tỏi.
     if (!q.contains(' day ') && !q.contains(' toi ') && !wantsFood) return null;
     return (
       text: wantsFood
@@ -112,7 +122,7 @@ SmartAnswer? _near(String q, {required bool wantsFood}) {
   }
   final others = [
     for (final p in mapPoints)
-      if (p.id != here.id && !p.needsBoat) (p, metersBetween(here.position, p.position)),
+      if (p.id != here.id && !p.needsBoat && p.category == 'sight') (p, metersBetween(here.position, p.position)),
   ]..sort((a, b) => a.$2.compareTo(b.$2));
   return (
     text: wantsFood

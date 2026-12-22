@@ -3,6 +3,12 @@ import 'package:latlong2/latlong.dart';
 
 class LocationService {
   static Future<LatLng?> getCurrentPosition() async {
+    final p = await getPosition();
+    return p == null ? null : LatLng(p.latitude, p.longitude);
+  }
+
+  /// Vị trí kèm sai số. Null nếu máy tắt định vị hoặc người dùng không cho phép.
+  static Future<Position?> getPosition() async {
     bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
     if (!serviceEnabled) return null;
 
@@ -13,12 +19,11 @@ class LocationService {
     }
     if (permission == LocationPermission.deniedForever) return null;
 
-    final position = await Geolocator.getCurrentPosition(
+    return Geolocator.getCurrentPosition(
       locationSettings: const LocationSettings(
         accuracy: LocationAccuracy.high,
         timeLimit: Duration(seconds: 10),
       ),
     );
-    return LatLng(position.latitude, position.longitude);
   }
 }

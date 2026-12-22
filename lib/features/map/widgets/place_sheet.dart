@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/favorite_button.dart';
 import '../../../core/widgets/pressable.dart';
@@ -31,7 +32,8 @@ class PlaceSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final sight = sightById(point.id);
     final guide = audioGuideFor(point.id);
-    final isPort = point.category == 'service';
+    final isPort = point.id == 'sight_cang';
+    final open = point.isOpen();
     final detail = point.placeId != null ? '/place/${point.placeId}' : (sight == null ? null : '/sight/${sight.id}');
     final secondary = isPort
         ? OutlinedButton(onPressed: () => BookingScreen.open(context, 'tau'), child: const Text('Lịch tàu'))
@@ -107,12 +109,40 @@ class PlaceSheet extends StatelessWidget {
                           const SizedBox(width: 6),
                           Expanded(
                             child: Text(
-                              sight?.area ?? categoryInfo[point.category]?.label ?? '',
+                              sight?.area ?? mapLayers[point.category]?.label ?? '',
                               style: const TextStyle(fontSize: 13, color: AppColors.muted),
                             ),
                           ),
                         ],
                       ),
+                      if (point.hours.isNotEmpty)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 6),
+                          child: Row(
+                            children: [
+                              Icon(
+                                LucideIcons.clock,
+                                size: 14,
+                                color: open == false ? AppColors.red : AppColors.green,
+                              ),
+                              const SizedBox(width: 6),
+                              Expanded(
+                                child: Text(
+                                  switch (open) {
+                                    true => 'Đang mở cửa · ${point.hours}',
+                                    false => 'Đã đóng cửa · ${point.hours}',
+                                    null => point.hours,
+                                  },
+                                  style: TextStyle(
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w600,
+                                    color: open == false ? AppColors.red : AppColors.greenDark,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
                       if (guide != null)
                         Pressable(
                           onTap: () => context.push('/listen/${point.id}', extra: listenFromApp),
@@ -139,7 +169,30 @@ class PlaceSheet extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 10),
-            Text(point.description, style: const TextStyle(fontSize: 13.5, height: 1.4, color: AppColors.textSecondary)),
+            if (point.description.isNotEmpty)
+              Text(
+                point.description,
+                style: const TextStyle(fontSize: 13.5, height: 1.4, color: AppColors.textSecondary),
+              ),
+            if (point.phone.isNotEmpty)
+              Pressable(
+                onTap: () => launchUrl(Uri(scheme: 'tel', path: point.phone.replaceAll(RegExp(r'[^0-9+]'), ''))),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 44),
+                  child: Row(
+                    children: [
+                      const Icon(LucideIcons.phone, size: 16, color: AppColors.teal),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          'Gọi ${point.phone}',
+                          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.teal),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
             const SizedBox(height: 14),
             Row(
               spacing: 10,

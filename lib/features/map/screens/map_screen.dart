@@ -9,6 +9,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/services/location_service.dart';
 import '../data/map_data.dart';
 import '../data/map_focus.dart';
+import '../data/map_points.dart';
 import '../../sights/data/sights.dart';
 import '../data/osrm_router.dart';
 import '../data/road_network.dart';
@@ -48,6 +49,7 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
       'all' => mapPoints,
       'saved' => mapPoints.where((p) => Favorites.instance.contains(p.id)).toList(),
       'audio' => mapPoints.where((p) => audioGuideFor(p.id) != null).toList(),
+      'open' => mapPoints.where((p) => p.isOpen() == true).toList(),
       _ => mapPoints.where((p) => p.category == _filter).toList(),
     };
   }
@@ -62,10 +64,29 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
 
   static bool _pinned(String id) => mapPoints.any((p) => p.id == id);
 
-  void _setFilter(String value) => setState(() {
-        _filter = value;
-        _selected = null;
-      });
+  void _setFilter(String value) {
+    setState(() {
+      _filter = value;
+      _selected = null;
+    });
+    // Nhóm đang chọn luôn nhìn thấy trên hàng nút.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (_chipKey.currentContext case final chip?) {
+        Scrollable.ensureVisible(chip, alignment: 0.5, duration: const Duration(milliseconds: 200));
+      }
+    });
+    // Đưa các điểm vừa lọc vào khung nhìn.
+    final points = _filteredPoints;
+    if (value == 'all' || points.isEmpty) {
+      _mapController.fitCamera(_islandFit);
+    } else {
+      _mapController.fitCamera(CameraFit.coordinates(
+        coordinates: [for (final p in points) p.position],
+        padding: const EdgeInsets.fromLTRB(40, 170, 165, 110),
+        maxZoom: 15.5,
+      ));
+    }
+  }
 
   void _selectPoint(MapPoint point) {
     _searchFocus.unfocus();
@@ -192,7 +213,9 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
   void initState() {
     super.initState();
     MapFocus.pointId.addListener(_applyFocus);
+    MapFocus.layer.addListener(_applyFocus);
     Favorites.instance.addListener(_changed);
+    MapPoints.instance.addListener(_pointsChanged);
     _search.addListener(_changed);
     _searchFocus.addListener(_changed);
   }
@@ -201,10 +224,26 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
     if (mounted) setState(() {});
   }
 
+  /// Admin vừa thêm, sửa hoặc xoá điểm: cập nhật cả điểm đang chọn.
+  void _pointsChanged() {
+    if (!mounted) return;
+    setState(() {
+      _selected = mapPoints.where((p) => p.id == _selected?.id).firstOrNull;
+      if (!_filters.followedBy(_moreFilters).any((f) => f.$1 == _filter)) _filter = 'all';
+    });
+  }
+
   /// Mở sẵn điểm được yêu cầu từ màn hình khác (vd. trang chi tiết điểm đến).
   void _applyFocus() {
+    if (!_mapReady || !mounted) return;
+    if (MapFocus.layer.value case final layer?) {
+      MapFocus.layer.value = null;
+      _navigatingTo = null;
+      _routePath = null;
+      _setFilter(mapLayers.containsKey(layer) ? layer : 'all');
+    }
     final id = MapFocus.pointId.value;
-    if (id == null || !_mapReady || !mounted) return;
+    if (id == null) return;
     final point = mapPoints.where((p) => p.id == id).firstOrNull;
     MapFocus.pointId.value = null;
     if (point == null) return;
@@ -222,7 +261,9 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
   @override
   void dispose() {
     MapFocus.pointId.removeListener(_applyFocus);
+    MapFocus.layer.removeListener(_applyFocus);
     Favorites.instance.removeListener(_changed);
+    MapPoints.instance.removeListener(_pointsChanged);
     _search.dispose();
     _searchFocus.dispose();
     super.dispose();
@@ -273,13 +314,11 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
                   minZoom: OfflineTiles.maxZoom + 1,
                   tileProvider: NetworkTileProvider(silenceExceptions: true),
                 ),
-                MarkerLayer(
-                  // Điểm đang chọn vẽ sau cùng để nằm trên các tên khác.
-                  markers: [
-                    for (final p in _filteredPoints)
-                      if (p.id != _selected?.id) placeMarker(p, selected: false, onTap: () => _selectPoint(p)),
-                    if (_selected case final p?) placeMarker(p, selected: true, onTap: () => _selectPoint(p)),
-                  ],
+                PlaceMarkers(
+                  points: _filteredPoints,
+                  selectedId: _selected?.id,
+                  keepAll: _filter != 'all',
+                  onTap: _selectPoint,
                 ),
                 if (_routePath != null && _routePath!.length >= 2)
                   PolylineLayer(
@@ -374,7 +413,7 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
                       point: p,
                       onClose: () => setState(() => _selected = null),
                       onDirections: () => _startNavigation(p),
-                      onShowPort: () => _selectPoint(mapPoints.firstWhere((p) => p.id == 'sight_cang')),
+                      onShowPort: () => _selectPoint(builtInPoints.firstWhere((p) => p.id == 'sight_cang')),
                     ),
                 ],
               ),
@@ -385,17 +424,26 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
     );
   }
 
+  final _chipKey = GlobalKey();
+
   static const _islands = [
     ('Đảo Lớn', LatLng(15.3815, 109.1170), 14.2),
     ('Đảo Bé', LatLng(15.4285, 109.0805), 15.6),
   ];
 
-  static const _filters = [
-    ('all', 'Tất cả'),
-    ('sight', 'Tham quan'),
-    ('service', 'Bến cảng'),
-    ('saved', 'Đã lưu'),
-  ];
+  /// Chỉ hiện những lớp đang có điểm.
+  List<(String, String)> get _filters => [
+        ('all', 'Tất cả'),
+        for (final e in mapLayers.entries)
+          if (mapPoints.any((p) => p.category == e.key)) (e.key, e.value.label),
+        ('saved', 'Đã lưu'),
+      ];
+
+  /// Bộ lọc ít dùng hơn, chỉ nằm trong bảng "Bộ lọc bản đồ".
+  List<(String, String)> get _moreFilters => [
+        ('audio', 'Có bài nghe'),
+        if (mapPoints.any((p) => p.isOpen() != null)) ('open', 'Đang mở cửa'),
+      ];
 
   Widget _buildFilterChips() {
     return SingleChildScrollView(
@@ -404,8 +452,9 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
       child: Row(
         spacing: 8,
         children: [
-          for (final (value, label) in [..._filters, if (_filter == 'audio') ('audio', 'Có bài nghe')])
+          for (final (value, label) in [..._filters, ..._moreFilters.where((f) => f.$1 == _filter)])
             Pressable(
+              key: value == _filter ? _chipKey : null,
               onTap: () => _setFilter(value),
               selected: value == _filter,
               child: Container(
@@ -483,7 +532,9 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
   }
 
   List<MapPoint> _searchPoints() =>
-      mapPoints.where((p) => matchesVi('${p.name} ${p.description}', _search.text)).toList();
+      mapPoints
+      .where((p) => matchesVi('${p.name} ${mapLayers[p.category]?.label} ${p.description}', _search.text))
+      .toList();
 
   Widget _buildResults() {
     final query = _search.text;
@@ -519,10 +570,11 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
 
   Widget _pointTile(MapPoint p, VoidCallback onTap) => ListTile(
         onTap: onTap,
-        leading: Icon(pointIcon(p), size: 20, color: AppColors.teal),
+        leading: Icon(pointIcon(p), size: 20, color: mapLayers[p.category]?.color ?? AppColors.teal),
         title: Text(p.name, style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w600)),
         subtitle: Text(
-          sightById(p.id)?.area ?? categoryInfo[p.category]?.label ?? '',
+          sightById(p.id)?.area ??
+              '${mapLayers[p.category]?.label ?? ''}${MapConfig.onSmallIsland(p.position) ? ' · Đảo Bé' : ''}',
           style: const TextStyle(fontSize: 13, color: AppColors.muted),
         ),
         trailing: switch (_away(p)) {
@@ -607,7 +659,7 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
             const Padding(
               padding: EdgeInsets.symmetric(horizontal: 18, vertical: 12),
               child: Text(
-                'Bạn chưa lưu địa điểm nào. Bấm hình trái tim ở một điểm để lưu.',
+                'Chưa có địa điểm nào trong mục này. Để lưu một điểm, bấm hình trái tim ở điểm đó.',
                 style: TextStyle(fontSize: 14, height: 1.5, color: AppColors.muted),
               ),
             ),
@@ -623,7 +675,7 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
               spacing: 8,
               runSpacing: 8,
               children: [
-                for (final (value, label) in [..._filters, ('audio', 'Có bài nghe')])
+                for (final (value, label) in [..._filters, ..._moreFilters])
                   ChoicePill(
                     label: label,
                     selected: value == _filter,

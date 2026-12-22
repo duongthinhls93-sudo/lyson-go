@@ -98,6 +98,43 @@ class FirestoreRest {
     }
   }
 
+  /// Mọi tài liệu trong một collection, theo mã. Null nếu không tải được.
+  static Future<Map<String, Map<String, dynamic>>?> list(String collection) async {
+    final docs = <String, Map<String, dynamic>>{};
+    var page = '';
+    try {
+      do {
+        final resp = await http
+            .get(Uri.parse('${_docUrl(collection)}?key=${FirebaseConfig.apiKey}&pageSize=300'
+                '${page.isEmpty ? '' : '&pageToken=${Uri.encodeQueryComponent(page)}'}'))
+            .timeout(const Duration(seconds: 10));
+        if (resp.statusCode != 200) return null;
+        final body = jsonDecode(resp.body) as Map<String, dynamic>;
+        for (final d in (body['documents'] as List? ?? const []).cast<Map<String, dynamic>>()) {
+          docs['${d['name']}'.split('/').last] = decodeFields(d['fields'] as Map<String, dynamic>? ?? {});
+        }
+        page = '${body['nextPageToken'] ?? ''}';
+      } while (page.isNotEmpty);
+      return docs;
+    } catch (e) {
+      debugPrint('Firestore list $collection failed: $e');
+      return null;
+    }
+  }
+
+  /// Xoá tài liệu bằng quyền admin.
+  static Future<void> deleteDoc(String path, String idToken) async {
+    final http.Response resp;
+    try {
+      resp = await http
+          .delete(Uri.parse(_docUrl(path)), headers: {'Authorization': 'Bearer $idToken'})
+          .timeout(const Duration(seconds: 10));
+    } catch (_) {
+      throw const FirebaseRestException('NETWORK');
+    }
+    if (resp.statusCode != 200) throw FirebaseRestException(_errorCode(resp.body));
+  }
+
   /// Xoá tài liệu không cần đăng nhập (nếu quy tắc bảo mật cho phép).
   static Future<bool> deleteDocPublic(String path) async {
     try {
