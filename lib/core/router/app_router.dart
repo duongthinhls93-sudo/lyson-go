@@ -17,6 +17,7 @@ import '../../features/home/screens/search_screen.dart';
 import '../../features/itinerary/screens/itinerary_detail_screen.dart';
 import '../../features/handbook/screens/handbook_screen.dart';
 import '../widgets/app_shell.dart';
+import '../../features/sights/screens/sight_detail_screen.dart';
 
 final _rootNavigatorKey = GlobalKey<NavigatorState>();
 
@@ -70,6 +71,13 @@ final appRouter = GoRouter(
       path: '/place/:id',
       builder: (_, state) => PlaceDetailScreen(
         placeId: state.pathParameters['id']!,
+      ),
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
+      path: '/sight/:id',
+      builder: (_, state) => SightDetailScreen(
+        id: state.pathParameters['id']!,
       ),
     ),
     GoRoute(

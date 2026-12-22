@@ -7,6 +7,8 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/services/location_service.dart';
 import '../data/map_data.dart';
+import '../data/map_focus.dart';
+import '../../sights/data/sights.dart';
 import '../data/osrm_router.dart';
 import '../data/road_network.dart';
 import '../data/tile_cache.dart';
@@ -188,8 +190,35 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
     _zoomAnim!.forward();
   }
 
+  bool _mapReady = false;
+
+  @override
+  void initState() {
+    super.initState();
+    MapFocus.pointId.addListener(_applyFocus);
+  }
+
+  /// Mở sẵn điểm được yêu cầu từ màn hình khác (vd. trang chi tiết điểm đến).
+  void _applyFocus() {
+    final id = MapFocus.pointId.value;
+    if (id == null || !_mapReady || !mounted) return;
+    final point = mapPoints.where((p) => p.id == id).firstOrNull;
+    MapFocus.pointId.value = null;
+    if (point == null) return;
+    setState(() {
+      _filter = 'all';
+      _navigatingTo = null;
+      _routePath = null;
+      _routeDistance = null;
+      _isOsrmRoute = false;
+      _selected = point;
+    });
+    _mapController.move(point.position, math.max(_mapController.camera.zoom, 15.5));
+  }
+
   @override
   void dispose() {
+    MapFocus.pointId.removeListener(_applyFocus);
     _zoomAnim?.dispose();
     super.dispose();
   }
@@ -207,6 +236,10 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
               mapController: _mapController,
               options: MapOptions(
                 initialCameraFit: _islandFit,
+                onMapReady: () {
+                  _mapReady = true;
+                  WidgetsBinding.instance.addPostFrameCallback((_) => _applyFocus());
+                },
                 backgroundColor: const Color(0xFFAAD3DF),
                 minZoom: MapConfig.minZoom,
                 maxZoom: MapConfig.maxZoom,
@@ -766,10 +799,12 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
           const SizedBox(height: 14),
           Row(
             children: [
-              if (point.placeId != null) ...[
+              if (point.placeId != null || sightById(point.id) != null) ...[
                 Expanded(
                   child: ElevatedButton(
-                    onPressed: () => context.push('/place/${point.placeId}'),
+                    onPressed: () => context.push(
+                      point.placeId != null ? '/place/${point.placeId}' : '/sight/${point.id}',
+                    ),
                     style: ElevatedButton.styleFrom(
                       minimumSize: const Size(0, 44),
                     ),

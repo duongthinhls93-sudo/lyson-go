@@ -50,15 +50,17 @@ final mapPoints = <MapPoint>[
     id: 'sight_chuahang',
     name: 'Chùa Hang',
     category: 'sight',
-    position: LatLng(15.3842, 109.1348),
+    // Toạ độ GPS trong ảnh chụp tại chùa (Wikimedia Commons), khớp OpenStreetMap.
+    position: LatLng(15.3907, 109.1246),
     description: 'Ngôi chùa nằm trong hang đá núi lửa sát biển.',
   ),
   MapPoint(
     id: 'sight_thoiloi',
     name: 'Đỉnh Thới Lới',
     category: 'sight',
-    position: LatLng(15.3756, 109.1194),
-    description: 'Miệng núi lửa cao nhất đảo, ngắm toàn cảnh Lý Sơn.',
+    // Đỉnh 169 m theo OpenStreetMap.
+    position: LatLng(15.3842, 109.1263),
+    description: 'Miệng núi lửa lớn nhất đảo, lòng núi có hồ Thới Lới.',
   ),
   MapPoint(
     id: 'sight_tovo',
@@ -71,8 +73,9 @@ final mapPoints = <MapPoint>[
     id: 'sight_hangcau',
     name: 'Hang Câu',
     category: 'sight',
-    position: LatLng(15.3714, 109.1340),
-    description: 'Hang đá ven biển dưới chân núi, nước trong.',
+    // Theo OpenStreetMap: bờ biển phía bắc, chân núi Thới Lới.
+    position: LatLng(15.3888, 109.1340),
+    description: 'Hang đá ven biển phía bắc, dưới chân núi Thới Lới.',
   ),
   MapPoint(
     id: 'sight_cang',

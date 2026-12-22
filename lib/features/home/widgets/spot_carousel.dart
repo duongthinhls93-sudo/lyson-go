@@ -1,73 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../sights/data/sights.dart';
 
+/// Dãy thẻ "Điểm đến nổi bật" ở Trang chủ. Bấm vào thẻ để mở trang chi tiết.
 class SpotCarousel extends StatelessWidget {
   const SpotCarousel({super.key});
-
-  static const _spots = [
-    _Spot(
-      id: 'sight_daobe',
-      name: 'Đảo Bé',
-      sub: 'San hô, biển xanh',
-      icon: Icons.scuba_diving,
-      gradient: [Color(0xFF00B4D8), Color(0xFF0077B6)],
-      route: '/map',
-    ),
-    _Spot(
-      id: 'sight_tovo',
-      name: 'Cổng Tò Vò',
-      sub: 'Hoàng hôn, vòm đá',
-      icon: Icons.landscape,
-      gradient: [Color(0xFFFF8A65), Color(0xFFD84315)],
-      route: '/map',
-    ),
-    _Spot(
-      id: 'h1',
-      name: 'Homestay Cô Thuần',
-      sub: 'Thân thiện, đón cảng',
-      image: 'assets/images/h1.png',
-      route: '/place/h1',
-    ),
-    _Spot(
-      id: 'sight_thoiloi',
-      name: 'Đỉnh Thới Lới',
-      sub: 'Miệng núi lửa',
-      icon: Icons.terrain,
-      gradient: [Color(0xFF66BB6A), Color(0xFF2E7D32)],
-      route: '/map',
-    ),
-    _Spot(
-      id: 'e1',
-      name: 'NH Long Hiền',
-      sub: 'Hải sản, gỏi tỏi non',
-      image: 'assets/images/e1.png',
-      route: '/place/e1',
-    ),
-    _Spot(
-      id: 't1',
-      name: 'Tour Đảo Bé',
-      sub: 'Lặn san hô, cano',
-      image: 'assets/images/t1.png',
-      route: '/place/t1',
-    ),
-    _Spot(
-      id: 'sight_chuahang',
-      name: 'Chùa Hang',
-      sub: 'Hang đá, tâm linh',
-      icon: Icons.temple_buddhist,
-      gradient: [Color(0xFFAB47BC), Color(0xFF6A1B9A)],
-      route: '/map',
-    ),
-    _Spot(
-      id: 'sight_hangcau',
-      name: 'Hang Câu',
-      sub: 'Vách đá, nước trong',
-      icon: Icons.water,
-      gradient: [Color(0xFF26C6DA), Color(0xFF00838F)],
-      route: '/map',
-    ),
-  ];
 
   @override
   Widget build(BuildContext context) {
@@ -75,65 +13,50 @@ class SpotCarousel extends StatelessWidget {
       height: 210,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
-        itemCount: _spots.length,
+        itemCount: sights.length,
         separatorBuilder: (_, __) => const SizedBox(width: 12),
-        itemBuilder: (_, i) {
-          final spot = _spots[i];
-          return GestureDetector(
-            onTap: () => context.push(spot.route),
-            child: Container(
+        itemBuilder: (_, i) => _SpotCard(sight: sights[i]),
+      ),
+    );
+  }
+}
+
+class _SpotCard extends StatelessWidget {
+  final Sight sight;
+  const _SpotCard({required this.sight});
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: '${sight.name}. ${sight.sub}',
+      excludeSemantics: true,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(18),
+          boxShadow: AppShadows.card,
+        ),
+        child: Material(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(18),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: () => context.push('/sight/${sight.id}'),
+            child: SizedBox(
               width: 164,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(18),
-                color: Colors.white,
-                boxShadow: AppShadows.card,
-              ),
-              clipBehavior: Clip.antiAlias,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   SizedBox(
                     height: 128,
                     width: double.infinity,
-                    child: Stack(
-                      fit: StackFit.expand,
-                      children: [
-                        _buildImage(spot),
-                        Positioned(
-                          bottom: 0,
-                          left: 0,
-                          right: 0,
-                          child: Container(
-                            height: 50,
-                            decoration: BoxDecoration(
-                              gradient: LinearGradient(
-                                begin: Alignment.topCenter,
-                                end: Alignment.bottomCenter,
-                                colors: [Colors.transparent, Colors.black.withValues(alpha: 0.6)],
-                              ),
-                            ),
-                          ),
-                        ),
-                        Positioned(
-                          bottom: 8,
-                          right: 8,
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
-                            decoration: BoxDecoration(
-                              color: Colors.white.withValues(alpha: 0.95),
-                              borderRadius: BorderRadius.circular(8),
-                              boxShadow: [
-                                BoxShadow(color: Colors.black.withValues(alpha: 0.1), blurRadius: 4),
-                              ],
-                            ),
-                            child: Text(
-                              'Mới',
-                              style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: AppColors.teal, letterSpacing: 0.3),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
+                    child: sight.thumb != null
+                        ? Image.asset(
+                            sight.thumb!,
+                            fit: BoxFit.cover,
+                            errorBuilder: (_, __, ___) => const _Placeholder(),
+                          )
+                        : const _Placeholder(),
                   ),
                   Expanded(
                     child: Padding(
@@ -143,15 +66,19 @@ class SpotCarousel extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Text(
-                            spot.name,
-                            style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, letterSpacing: -0.2),
+                            sight.name,
+                            style: const TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w700,
+                                letterSpacing: -0.2),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
                           const SizedBox(height: 3),
                           Text(
-                            spot.sub,
-                            style: TextStyle(fontSize: 11, color: AppColors.muted),
+                            sight.sub,
+                            style: const TextStyle(
+                                fontSize: 12, color: AppColors.textSecondary),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -162,55 +89,22 @@ class SpotCarousel extends StatelessWidget {
                 ],
               ),
             ),
-          );
-        },
-      ),
-    );
-  }
-
-  Widget _buildImage(_Spot spot) {
-    if (spot.image != null) {
-      return Image.asset(
-        spot.image!,
-        fit: BoxFit.cover,
-        errorBuilder: (_, __, ___) => _buildGradientPlaceholder(spot),
-      );
-    }
-    return _buildGradientPlaceholder(spot);
-  }
-
-  Widget _buildGradientPlaceholder(_Spot spot) {
-    return Container(
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: spot.gradient ?? [AppColors.teal, const Color(0xFF0A5A63)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
+          ),
         ),
-      ),
-      child: Center(
-        child: Icon(spot.icon ?? Icons.place, color: Colors.white.withValues(alpha: 0.6), size: 40),
       ),
     );
   }
 }
 
-class _Spot {
-  final String id;
-  final String name;
-  final String sub;
-  final String? image;
-  final IconData? icon;
-  final List<Color>? gradient;
-  final String route;
+class _Placeholder extends StatelessWidget {
+  const _Placeholder();
 
-  const _Spot({
-    required this.id,
-    required this.name,
-    required this.sub,
-    this.image,
-    this.icon,
-    this.gradient,
-    required this.route,
-  });
+  @override
+  Widget build(BuildContext context) {
+    return const ColoredBox(
+      color: AppColors.tealLight,
+      child: Center(
+          child: Icon(Icons.photo_outlined, color: AppColors.teal, size: 36)),
+    );
+  }
 }

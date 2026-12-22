@@ -1,0 +1,10 @@
+import 'package:flutter/foundation.dart';
+
+/// Yêu cầu tab Bản đồ mở sẵn một điểm (ví dụ từ trang chi tiết điểm đến).
+///
+/// Màn hình bản đồ nghe giá trị này, chọn điểm có id tương ứng rồi đặt lại
+/// về null.
+class MapFocus {
+  MapFocus._();
+  static final pointId = ValueNotifier<String?>(null);
+}

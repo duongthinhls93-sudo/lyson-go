@@ -156,7 +156,7 @@ class HomeScreen extends StatelessWidget {
             children: [
               _statItem('10 km²', 'Diện tích', Icons.crop_square_rounded),
               _statDivider(),
-              _statItem('22.000', 'Dân cư (khoảng)', Icons.people_outline_rounded),
+              _statItem('25.600', 'Dân số (2024)', Icons.people_outline_rounded),
               _statDivider(),
               _statItem('24 km', 'Vòng đảo (khoảng)', Icons.route_rounded),
               _statDivider(),

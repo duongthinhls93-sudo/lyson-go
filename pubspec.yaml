@@ -67,6 +67,7 @@ flutter:
   assets:
     - assets/data/
     - assets/images/
+    - assets/images/sights/
     - assets/brand/
     # Tile bản đồ đảo (zoom 12-16), © OpenStreetMap contributors
     - assets/tiles/12/3288/
