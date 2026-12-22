@@ -4,7 +4,7 @@
     "start_url": ".",
     "display": "standalone",
     "background_color": "#FFFFFF",
-    "theme_color": "#0B6E78",
+    "theme_color": "#006E6F",
     "description": "Lịch tàu Sa Kỳ – Lý Sơn, bản đồ đảo, chỗ ở, ăn uống và lịch trình du lịch Lý Sơn.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
