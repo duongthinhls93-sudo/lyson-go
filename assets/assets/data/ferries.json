@@ -1,8 +1,8 @@
 {
   "source": "cangsaky.com.vn",
-  "scraped_at": "2026-12-22T23:00:03.520Z",
+  "scraped_at": "2026-12-22T23:20:04.170Z",
   "sea_status": {
-    "updated_at": "2026-12-22T23:00:03.520Z",
+    "updated_at": "2026-12-22T23:20:04.170Z",
     "suspended_until": null,
     "resume_estimate": null,
     "notice_image": null,
@@ -15,8 +15,8 @@
   "port_notices": [],
   "notified": {
     "group": "run",
-    "key": "resume|2026-12-23",
-    "at": "2026-12-22T08:42:52.250Z"
+    "key": "ok",
+    "at": "2026-12-22T23:05:16.113Z"
   },
   "port_contacts": {
     "sa_ky": {
@@ -43,7 +43,7 @@
           "boat": "An Vĩnh Express 01",
           "duration": "35 phút",
           "price": "180.000đ",
-          "seats": 47
+          "seats": 46
         },
         {
           "depart": "09:00",
@@ -63,7 +63,7 @@
           "boat": "An Vĩnh Express 01",
           "duration": "35 phút",
           "price": "180.000đ",
-          "seats": 69
+          "seats": 68
         },
         {
           "depart": "15:00",
