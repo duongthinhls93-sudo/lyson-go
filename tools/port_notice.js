@@ -45,6 +45,7 @@ const RESUME_PATTERNS = [
   /(hoat dong|chay|khai thac|xuat ben|van tai) (tau )?(tro )?lai/,
   /xuat tau (tro )?lai/,
   /xuat (tau|ben) binh thuong/,
+  /du kien (se )?(co tau|xuat tau|xuat ben|chay|hoat dong|khai thac)/,
   /tiep tuc (xuat|hoat dong|chay|khai thac|van chuyen)/,
   /cho phep (tau )?(xuat ben|hoat dong|chay)/,
   /(hoat dong|chay|khai thac) binh thuong/,
@@ -70,7 +71,7 @@ function fmt(iso) {
  * @param {string} text  chữ đọc được từ ảnh thông báo
  * @param {string} todayIso  hôm nay theo giờ Việt Nam, dạng yyyy-mm-dd
  * @returns {{kind:'ban'|'resume'|'other', from:string|null, until:string|null,
- *            untilFurtherNotice:boolean, summary:string, expected?:boolean}}
+ *            untilFurtherNotice:boolean, summary:string, expected?:boolean, expectedDate?:string}}
  */
 function analyzeNotice(text, todayIso) {
   const p = plain(text);
@@ -86,10 +87,15 @@ function analyzeNotice(text, todayIso) {
   const untilMatch = p.match(/(den|toi) (het )?(ngay )?(\d{1,2})\s*[/.-]\s*(\d{1,2})(?:\s*[/.-]\s*(\d{4}))?/);
   if (untilMatch) until = toIso(untilMatch[4], untilMatch[5], untilMatch[6], year);
 
+  // "Dự kiến ... ngày 24/12": ngày cảng dự kiến có tàu lại (bỏ qua "dự kiến KHÔNG xuất tàu ngày ...").
+  const plan = p.match(/du kien([^0-9]{0,60}?)(\d{1,2})\s*[/.-]\s*(\d{1,2})(?:\s*[/.-]\s*(\d{4}))?/);
+  const expectedDate =
+    plan && !/khong|chua|tam|ngung|dung|cam/.test(plan[1]) ? toIso(plan[2], plan[3], plan[4], year) : null;
+
   let from = null;
   for (const m of p.matchAll(DATE_RE)) {
     const iso = toIso(m[1], m[2], m[3], year);
-    if (iso && iso !== until) {
+    if (iso && iso !== until && !(isBan && iso === expectedDate)) {
       from = iso;
       break;
     }
@@ -98,6 +104,7 @@ function analyzeNotice(text, todayIso) {
   // Ngày ghi ngay sau chữ "trở lại" là ngày chạy lại, không phải ngày đầu tiên trong ảnh.
   const back = p.match(/\blai\b[^0-9]{0,40}?(\d{1,2})\s*[/.-]\s*(\d{1,2})(?:\s*[/.-]\s*(\d{4}))?/);
   if (isResume && back) from = toIso(back[1], back[2], back[3], year) || from;
+  if (isResume && expectedDate) from = expectedDate;
   const expected = isResume && /du kien/.test(p);
 
   const untilFurtherNotice = /(co |den khi co |cho den khi co )?thong bao moi|thong bao tiep theo/.test(p) && !until;
@@ -108,11 +115,22 @@ function analyzeNotice(text, todayIso) {
     if (from) summary += ` từ ngày ${fmt(from)}`;
     if (until) summary += ` đến hết ngày ${fmt(until)}`;
     else if (untilFurtherNotice) summary += ', cho đến khi có thông báo mới';
+    if (expectedDate) summary += `. Dự kiến sẽ có tàu vào ngày ${fmt(expectedDate)}`;
   } else if (kind === 'resume') {
-    summary = expected ? 'Cảng Sa Kỳ dự kiến tàu chạy trở lại' : 'Cảng Sa Kỳ thông báo tàu chạy trở lại';
-    if (from) summary += ` từ ngày ${fmt(from)}`;
+    if (expected) {
+      summary = from
+        ? `Dự kiến sẽ có tàu vào ngày ${fmt(from)}, theo thông báo của cảng Sa Kỳ`
+        : 'Dự kiến tàu chạy trở lại, theo thông báo của cảng Sa Kỳ';
+    } else {
+      summary = 'Cảng Sa Kỳ thông báo tàu chạy trở lại';
+      if (from) summary += ` từ ngày ${fmt(from)}`;
+    }
   }
-  return { kind, from, until, untilFurtherNotice, summary, ...(isResume ? { expected } : {}) };
+  return {
+    kind, from, until, untilFurtherNotice, summary,
+    ...(isResume ? { expected } : {}),
+    ...(isBan && expectedDate ? { expectedDate } : {}),
+  };
 }
 
 /** Thông báo cấm tàu có áp dụng cho ngày dayIso không. */

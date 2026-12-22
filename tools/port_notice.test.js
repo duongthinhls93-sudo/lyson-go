@@ -100,3 +100,12 @@ test('trang đăng cả ảnh cấm cũ và ảnh chạy lại: theo tin áp d�
   assert.equal(decideBan({ ...base, shownBan: ban(22), shownResume: res(23) }).ban, null);
   assert.equal(decideBan({ ...base, shownBan: ban(24), shownResume: res(23) }).ban.from, '2026-12-24');
 });
+
+test('đọc ngày dự kiến ở nhiều cách ghi', () => {
+  for (const t of ['Dự kiến xuất tàu vào ngày 24/12/2026', 'Dự kiến ngày 24/12/2026 tàu hoạt động trở lại', 'Ngày 23/12/2026: dự kiến có tàu ngày 24/12/2026']) {
+    const n = analyzeNotice(t, '2026-12-22');
+    assert.deepEqual([n.kind, n.from, n.expected], ['resume', '2026-12-24', true], t);
+  }
+  const no = analyzeNotice('Dự kiến không xuất tàu ngày 24/12/2026', '2026-12-22');
+  assert.deepEqual([no.kind, no.from, no.expectedDate], ['ban', '2026-12-24', undefined]);
+});

@@ -48,11 +48,32 @@ test('chuỗi thật 21–23/12: báo cấm từng ngày, báo dự kiến chạ
   assert.deepEqual(sent.map(a => [a.d, a.hour, a.title]), [
     [21, 5, 'Tàu Sa Kỳ – Lý Sơn: không xuất tàu'],
     [22, 6, 'Tàu Sa Kỳ – Lý Sơn: không xuất tàu'],
-    [22, 14, 'Tàu Sa Kỳ – Lý Sơn dự kiến chạy lại'],
+    [22, 14, 'Dự kiến có tàu Sa Kỳ – Lý Sơn vào ngày 23/12/2026'],
     [23, 6, 'Tàu Sa Kỳ – Lý Sơn chạy lại'],
   ]);
-  assert.match(sent[2].body, /dự kiến tàu chạy trở lại từ ngày 23\/12\/2026.*Cần kiểm tra lại với cảng Sa Kỳ/);
+  assert.equal(
+    sent[2].body,
+    'Dự kiến sẽ có tàu vào ngày 23/12/2026, theo thông báo của cảng Sa Kỳ. Cần kiểm tra lại với cảng Sa Kỳ.'
+  );
   assert.match(sent[3].body, /Sa Kỳ → Lý Sơn hôm nay: 08:00, 15:00\./);
+});
+
+test('cảng đổi ngày dự kiến: báo lại ngày mới', () => {
+  const later = REAL_RESUME.replace('23/12/2026', '24/12/2026');
+  const days = [day(22), day(23, trips), day(24, trips)];
+  const sent = replay(
+    [REAL_RESUME, later, later].map((t, i) => ({ d: 22, hour: 14, notices: [notice(`p${i}`, t)], days })),
+    { group: 'stop', key: 'ban|2026-12-22|' }
+  );
+  assert.deepEqual(sent.map(a => a.title.slice(-10)), ['23/12/2026', '24/12/2026']);
+});
+
+test('ảnh cấm tàu có ghi ngày dự kiến: báo cấm kèm ngày dự kiến', () => {
+  const text = 'KHÔNG XUẤT TÀU. Dự kiến tàu hoạt động trở lại vào ngày 24/12/2026';
+  const sent = replay([{ d: 22, notices: [notice('q', text)], days: [day(22), day(23)] }]);
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0].title, 'Tàu Sa Kỳ – Lý Sơn: không xuất tàu');
+  assert.match(sent[0].body, /Dự kiến sẽ có tàu vào ngày 24\/12\/2026/);
 });
 
 test('dự kiến chạy lại nhưng 5 giờ sáng cảng cấm tiếp: báo cấm, không báo có tàu', () => {
@@ -119,7 +140,7 @@ test('hôm nay còn chờ: app hiện "chưa xuất tàu" và ngày dự kiến'
     previous: {}, todayIso: '2026-12-22', now: 't',
   });
   assert.equal(s.sea_status.level, 'suspended');
-  assert.equal(s.sea_status.resume_estimate, 'Từ ngày 23/12/2026');
+  assert.equal(s.sea_status.resume_estimate, 'Ngày 23/12/2026');
   assert.equal(s.days[0].suspended, true);
   assert.equal(s.days[1].suspended, undefined);
 });

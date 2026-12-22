@@ -6,6 +6,8 @@
 // - Gửi lỗi thì lần kiểm tra sau gửi lại, không mất tin.
 // - Tàu chạy lại sau nhiều bước trung gian vẫn được báo.
 
+const { fmt } = require('./port_notice');
+
 /** Trước giờ này (giờ Việt Nam) cảng còn có thể đăng lệnh cấm cho hôm nay. */
 const MORNING_NOTICE_HOUR = 6;
 
@@ -19,7 +21,9 @@ function stateOf(schedule, todayIso) {
   if (ban && ban.kind === 'ban') {
     // Theo ngày cấm, không theo link ảnh: cảng đăng lại cùng nội dung thì không báo lặp.
     const id = ban.from || ban.until ? `${ban.from || ''}|${ban.until || ''}` : ban.image || '';
-    return { kind: 'ban', group: 'stop', key: `ban|${id}` };
+    // Cảng thêm hoặc đổi ngày dự kiến có tàu thì là tin mới.
+    const plan = ban.expectedDate ? `|${ban.expectedDate}` : '';
+    return { kind: 'ban', group: 'stop', key: `ban|${id}${plan}` };
   }
   const level = schedule.sea_status.level;
   if (level === 'ok') return { kind: 'ok', group: 'run', key: 'ok' };
@@ -81,12 +85,16 @@ function decideAlert(notified, next, todayIso, vnHour) {
 
   if (s.kind === 'resume_notice') {
     if (!notified || notified.key === 'ok') return keep;
-    const expected = next.port_resume.expected;
+    const { expected, from } = next.port_resume;
     return {
       notified: mark,
       alert: {
         kind: 'resume',
-        title: expected ? 'Tàu Sa Kỳ – Lý Sơn dự kiến chạy lại' : 'Tàu Sa Kỳ – Lý Sơn sắp chạy lại',
+        title: !expected
+          ? 'Tàu Sa Kỳ – Lý Sơn sắp chạy lại'
+          : from
+            ? `Dự kiến có tàu Sa Kỳ – Lý Sơn vào ngày ${fmt(from)}`
+            : 'Tàu Sa Kỳ – Lý Sơn dự kiến chạy lại',
         body: `${next.port_resume.summary}.${check}`,
       },
     };

@@ -61,9 +61,11 @@ function buildStatus({ days, notices: raw, previous, todayIso, now }) {
       suspended_until: ban.until || null,
       resume_estimate: ban.until
         ? `Sau ngày ${fmt(ban.until)}`
-        : ban.untilFurtherNotice
-          ? 'Khi cảng có thông báo mới'
-          : null,
+        : ban.expectedDate
+          ? `Ngày ${fmt(ban.expectedDate)}`
+          : ban.untilFurtherNotice
+            ? 'Khi cảng có thông báo mới'
+            : null,
     };
   } else if (ban) {
     seaStatus = {
@@ -79,7 +81,7 @@ function buildStatus({ days, notices: raw, previous, todayIso, now }) {
       level: 'suspended',
       message: 'Hôm nay chưa xuất tàu',
       detail: `${resume.summary}. Cần kiểm tra lại với cảng Sa Kỳ trước khi đi.` + noticeNote,
-      resume_estimate: `Từ ngày ${fmt(resume.from)}`,
+      resume_estimate: `${resume.expected ? 'Ngày' : 'Từ ngày'} ${fmt(resume.from)}`,
     };
   } else if (hasTripsToday) {
     seaStatus = {
