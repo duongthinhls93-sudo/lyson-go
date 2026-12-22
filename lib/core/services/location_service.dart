@@ -27,4 +27,9 @@ class LocationService {
       ),
     );
   }
+
+  /// Vị trí mới mỗi khi khách đi được vài mét. Gọi sau khi [getPosition] đã được cho phép.
+  static Stream<Position> watch() => Geolocator.getPositionStream(
+        locationSettings: const LocationSettings(accuracy: LocationAccuracy.high, distanceFilter: 4),
+      );
 }

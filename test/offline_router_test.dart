@@ -21,32 +21,66 @@ void main() {
   };
   osrm.forEach((trip, meters) {
     test('quãng đường khớp chỉ đường có mạng: ${trip.$1} → ${trip.$2}', () {
-      final (_, d) = OfflineRouter.findRoute(_pin(trip.$1), _pin(trip.$2))!;
-      expect(d, closeTo(meters, meters * 0.05));
+      final route = OfflineRouter.findRoute(_pin(trip.$1), _pin(trip.$2))!;
+      expect(route.meters, closeTo(meters, meters * 0.05));
     });
   });
 
-  test('mọi điểm trên Đảo Lớn đều có đường tới nhau, bám đường thật, liền mạch', () {
+  test('mọi điểm trên Đảo Lớn đều tới được, bám đường thật, xe máy không vào lối đi bộ giữa chừng', () {
     final onRoad = {for (final e in OfflineRouter.edges) ...e.points};
+    final footOnly = {for (final e in OfflineRouter.edges.where((e) => e.footOnly)) ...e.points.skip(1).take(e.points.length - 2)};
     final pins = builtInPoints.where((p) => !p.needsBoat).toList();
     for (final a in pins) {
       for (final b in pins) {
         if (a == b) continue;
-        final (path, _) = OfflineRouter.findRoute(a.position, b.position)!;
-        expect(path.first, a.position);
-        expect(path.last, b.position);
-        // Trừ hai đầu và hai chỗ vào, ra đường.
-        for (final p in path.skip(2).take(path.length - 4)) {
-          expect(onRoad, contains(p), reason: '${a.id} → ${b.id}');
+        final trip = '${a.id} → ${b.id}';
+        for (final mode in TravelMode.values) {
+          final route = OfflineRouter.findRoute(a.position, b.position, mode: mode)!;
+          final path = route.path;
+          expect(path.first, a.position);
+          expect(path.last, b.position);
+          for (var i = 1; i < route.legs.length; i++) {
+            expect(route.legs[i].points.first, route.legs[i - 1].points.last, reason: '$trip bị đứt');
+          }
+          // Các điểm ở giữa đều là điểm của đường thật; trừ hai đầu và chỗ vào, ra đường.
+          expect(path.where((p) => !onRoad.contains(p)).toSet().length, lessThanOrEqualTo(4), reason: trip);
+          if (mode == TravelMode.walk) continue;
+          expect([for (final l in route.legs) l.offRoad], anyOf(equals([true, false, true]), equals([true])), reason: trip);
+          for (final l in route.legs.where((l) => !l.offRoad)) {
+            expect(l.points.where(footOnly.contains), isEmpty, reason: trip);
+          }
         }
       }
     }
   });
 
+  test('xe máy không bị dẫn vào đường đất khi có đường lớn', () {
+    final dirt = {for (final e in OfflineRouter.edges.where((e) => e.kind == 't')) ...e.points.skip(1).take(e.points.length - 2)};
+    for (final (a, b) in [
+      ('health_center', 'sight_chuahang'),
+      ('sight_cang', 'sight_chuahang'),
+      ('stay_central', 'sight_hangcau'),
+      ('sight_cang', 'sight_tovo'),
+    ]) {
+      final route = OfflineRouter.findRoute(_pin(a), _pin(b))!;
+      expect(route.path.where(dirt.contains), isEmpty, reason: '$a → $b');
+    }
+  });
+
+  test('đi bộ không xa hơn đi xe máy, và chậm hơn', () {
+    for (final (a, b) in [('sight_cang', 'health_center'), ('sight_tovo', 'sight_chuahang')]) {
+      final bike = OfflineRouter.findRoute(_pin(a), _pin(b))!;
+      final walk = OfflineRouter.findRoute(_pin(a), _pin(b), mode: TravelMode.walk)!;
+      expect(walk.meters, lessThan(bike.meters * 1.05));
+      expect(walk.time, greaterThan(bike.time));
+      expect(walk.walkAtEnd, 0);
+    }
+  });
+
   test('đi được trên Đảo Bé', () {
-    final (path, d) = OfflineRouter.findRoute(_pin('port_daobe'), _pin('stay_bungalow'))!;
-    expect(path.length, greaterThan(4));
-    expect(d, inInclusiveRange(600, 2000));
+    final route = OfflineRouter.findRoute(_pin('port_daobe'), _pin('stay_bungalow'))!;
+    expect(route.path.length, greaterThan(4));
+    expect(route.meters, inInclusiveRange(600, 2000));
   });
 
   test('phải đi tàu hoặc đang ở ngoài đảo thì không vẽ đường bộ', () {
@@ -59,12 +93,12 @@ void main() {
     expect(oneWay, isNotEmpty);
     for (final e in oneWay) {
       final a = e.pointAt(e.length * 0.4), b = e.pointAt(e.length * 0.6);
-      final ahead = OfflineRouter.findRoute(a, b)!.$2, back = OfflineRouter.findRoute(b, a)!.$2;
+      final ahead = OfflineRouter.findRoute(a, b)!.meters, back = OfflineRouter.findRoute(b, a)!.meters;
       expect(back, greaterThanOrEqualTo(ahead - 1));
     }
   });
 
   test('đứng ngay tại điểm đến', () {
-    expect(OfflineRouter.findRoute(cang, cang)!.$2, lessThan(200));
+    expect(OfflineRouter.findRoute(cang, cang)!.meters, lessThan(200));
   });
 }

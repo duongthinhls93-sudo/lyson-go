@@ -13,6 +13,48 @@ double _meters(LatLng a, LatLng b) {
   return 2 * r * math.asin(math.sqrt(h));
 }
 
+enum TravelMode {
+  bike('Xe máy', 20),
+  walk('Đi bộ', 4.5);
+
+  final String label;
+  final double kmh;
+  const TravelMode(this.label, this.kmh);
+}
+
+/// Một chặng của đường đi. [offRoad]: xe máy không vào được, hoặc nối từ mép đường vào nhà.
+typedef RouteLeg = ({List<LatLng> points, bool offRoad});
+
+/// Đường đi tìm được trên đảo.
+class IslandRoute {
+  final TravelMode mode;
+  final List<RouteLeg> legs;
+  const IslandRoute(this.mode, this.legs);
+
+  List<LatLng> get path => [for (final l in legs) ...l.points];
+
+  static double _length(RouteLeg l) {
+    var d = 0.0;
+    for (var i = 1; i < l.points.length; i++) {
+      d += _meters(l.points[i - 1], l.points[i]);
+    }
+    return d;
+  }
+
+  double get meters => legs.fold(0, (d, l) => d + _length(l));
+
+  /// Quãng phải xuống xe đi bộ ở cuối đường, mét.
+  double get walkAtEnd => mode == TravelMode.bike && legs.last.offRoad ? _length(legs.last) : 0;
+
+  Duration get time {
+    var hours = 0.0;
+    for (final l in legs) {
+      hours += _length(l) / 1000 / (l.offRoad ? TravelMode.walk.kmh : mode.kmh);
+    }
+    return Duration(seconds: (hours * 3600).round());
+  }
+}
+
 /// Một đoạn đường giữa hai ngã rẽ.
 class RoadEdge {
   final String kind;
@@ -28,8 +70,18 @@ class RoadEdge {
 
   double get length => at.last;
 
-  /// Ưu tiên đường lớn cho dễ đi; đường đất và lối đi bộ chỉ dùng khi đáng đi.
-  double get weight => switch (kind) { 'm' => 1, 'r' => 1.03, 't' => 1.5, _ => 2.5 };
+  bool get footOnly => kind == 'f';
+
+  /// Ưu tiên đường lớn cho dễ đi. Đi xe máy thì tránh đường đất, và thà chạy xa thêm
+  /// một chút còn hơn dừng xe đi bộ.
+  double weight(TravelMode mode) => switch ((mode, kind)) {
+        (_, 'm') => 1,
+        (_, 'r') => 1.03,
+        (TravelMode.bike, 't') => 3,
+        (TravelMode.walk, 't') => 1.1,
+        (TravelMode.bike, _) => 10,
+        (TravelMode.walk, _) => 1.05,
+      };
 
   /// Các điểm từ quãng [a] tới quãng [b] trên đoạn này (đi ngược nếu a > b).
   List<LatLng> between(double a, double b) {
@@ -65,6 +117,9 @@ class _Access {
 
   /// Đi ngoài đường chỉ là chặng nối ngắn, nên tính nặng hơn.
   double get cost => away * 3;
+
+  /// Chỗ dừng xe: chọn chỗ thật gần nơi đến.
+  double costToArrive(TravelMode mode) => away * (mode == TravelMode.bike ? 12 : 3);
 }
 
 /// Tìm đường trên đảo ngay trong máy, không cần mạng.
@@ -79,7 +134,7 @@ class OfflineRouter {
     final near = List.generate(_nodeCount, (_) => <(RoadEdge, bool)>[]);
     for (final e in edges) {
       near[e.from].add((e, true));
-      if (!e.oneWay) near[e.to].add((e, false));
+      near[e.to].add((e, false));
     }
     return near;
   }();
@@ -141,102 +196,134 @@ class OfflineRouter {
 
   /// Các đoạn đường có thể vào từ vị trí này: đoạn gần nhất và những đoạn xa hơn không đáng kể
   /// (GPS lệch vài chục mét, không nên bám cứng một đoạn).
-  static List<_Access> _access(LatLng p) {
+  static List<_Access> _access(LatLng p, TravelMode mode) {
     final all = [for (final e in edges) _project(p, e)]..sort((a, b) => a.away.compareTo(b.away));
     if (all.first.away > _maxAway) return const [];
-    return all.takeWhile((a) => a.away <= all.first.away + 30).toList();
+    List<_Access> near(Iterable<_Access> list) => list.takeWhile((a) => a.away <= list.first.away + 30).toList();
+    return {
+      ...near(all),
+      // Gần nhất là lối đi bộ thì xét thêm đường xe chạy gần đó.
+      if (mode == TravelMode.bike) ...near(all.where((a) => !a.edge.footOnly).toList()),
+    }.toList();
   }
 
-  /// Đường đi và quãng đường (mét). Null nếu một trong hai điểm không ở trên đảo,
+  // Đi xe máy có ba chặng: ra tới đường (đi bộ), chạy xe, rồi vào tới nơi (đi bộ).
+  // Nhờ vậy lối đi bộ không bao giờ nằm giữa đường xe chạy.
+  static const _phases = 3;
+
+  /// Chặng tiếp theo khi đi vào [edge], hoặc null nếu không được đi.
+  static int? _enter(int phase, RoadEdge edge, bool forward, TravelMode mode) {
+    if (mode == TravelMode.walk) return 1;
+    if (edge.footOnly) return phase == 1 ? 2 : phase;
+    if (edge.oneWay && !forward) return null;
+    return phase == 2 ? null : 1;
+  }
+
+  /// Đường đi từ [from] tới [to]. Null nếu một trong hai điểm không ở trên đảo,
   /// hoặc phải đi tàu mới tới.
-  static (List<LatLng> path, double distance)? findRoute(LatLng from, LatLng to) {
-    final starts = _access(from), ends = _access(to);
+  static IslandRoute? findRoute(LatLng from, LatLng to, {TravelMode mode = TravelMode.bike}) {
+    final starts = _access(from, mode), ends = _access(to, mode);
     if (starts.isEmpty || ends.isEmpty) return null;
 
     var best = double.infinity;
-    List<LatLng>? middle;
+    List<(List<LatLng>, RoadEdge)>? parts;
 
     // Hai điểm trên cùng một đoạn đường.
     for (final s in starts) {
       for (final e in ends) {
-        if (s.edge != e.edge || (s.edge.oneWay && e.at < s.at)) continue;
-        final cost = s.cost + e.cost + (s.at - e.at).abs() * s.edge.weight;
+        if (s.edge != e.edge || _enter(0, s.edge, e.at >= s.at, mode) == null) continue;
+        final cost = s.cost + e.costToArrive(mode) + (s.at - e.at).abs() * s.edge.weight(mode);
         if (cost < best) {
           best = cost;
-          middle = s.edge.between(s.at, e.at);
+          parts = [(s.edge.between(s.at, e.at), s.edge)];
         }
       }
     }
 
-    // Dijkstra từ các chỗ vào đường tới mọi ngã rẽ.
-    final dist = List.filled(_near.length, double.infinity);
-    final came = List<(RoadEdge, bool)?>.filled(_near.length, null);
-    final entry = List<(_Access, bool)?>.filled(_near.length, null);
-    void enter(int node, double cost, _Access a, bool forward) {
-      if (cost >= dist[node]) return;
-      dist[node] = cost;
-      entry[node] = (a, forward);
+    // Dijkstra từ các chỗ vào đường tới mọi ngã rẽ. Mỗi ngã rẽ có một ô cho từng chặng.
+    final size = _near.length * _phases;
+    final dist = List.filled(size, double.infinity);
+    final came = List<(int, RoadEdge, bool)?>.filled(size, null);
+    final entry = List<(_Access, bool)?>.filled(size, null);
+    void start(_Access a, bool forward) {
+      final phase = _enter(0, a.edge, forward, mode);
+      if (phase == null) return;
+      final cell = (forward ? a.edge.to : a.edge.from) * _phases + phase;
+      final cost = a.cost + (forward ? a.edge.length - a.at : a.at) * a.edge.weight(mode);
+      if (cost >= dist[cell]) return;
+      dist[cell] = cost;
+      entry[cell] = (a, forward);
     }
 
     for (final s in starts) {
-      enter(s.edge.to, s.cost + (s.edge.length - s.at) * s.edge.weight, s, true);
-      if (!s.edge.oneWay) enter(s.edge.from, s.cost + s.at * s.edge.weight, s, false);
+      start(s, true);
+      start(s, false);
     }
-    final done = List.filled(_near.length, false);
-    while (true) {
-      var at = -1;
-      for (var i = 0; i < dist.length; i++) {
-        if (!done[i] && dist[i] < double.infinity && (at < 0 || dist[i] < dist[at])) at = i;
-      }
-      if (at < 0 || dist[at] >= best) break;
-      done[at] = true;
-      for (final (edge, forward) in _near[at]) {
-        final next = forward ? edge.to : edge.from;
-        final cost = dist[at] + edge.length * edge.weight;
+    final open = <int>{
+      for (var i = 0; i < size; i++)
+        if (dist[i] < double.infinity) i
+    };
+    while (open.isNotEmpty) {
+      final at = open.reduce((a, b) => dist[b] < dist[a] ? b : a);
+      if (dist[at] >= best) break;
+      open.remove(at);
+      for (final (edge, forward) in _near[at ~/ _phases]) {
+        final phase = _enter(at % _phases, edge, forward, mode);
+        if (phase == null) continue;
+        final next = (forward ? edge.to : edge.from) * _phases + phase;
+        final cost = dist[at] + edge.length * edge.weight(mode);
         if (cost >= dist[next]) continue;
         dist[next] = cost;
-        came[next] = (edge, forward);
+        came[next] = (at, edge, forward);
         entry[next] = null;
+        open.add(next);
       }
     }
 
     // Chọn chỗ ra khỏi đường gần đích nhất tính cả quãng đã đi.
     (int, _Access, bool)? last;
     for (final e in ends) {
-      final forward = dist[e.edge.from] + e.at * e.edge.weight + e.cost;
-      if (forward < best) {
-        best = forward;
-        last = (e.edge.from, e, true);
-      }
-      if (e.edge.oneWay) continue;
-      final backward = dist[e.edge.to] + (e.edge.length - e.at) * e.edge.weight + e.cost;
-      if (backward < best) {
-        best = backward;
-        last = (e.edge.to, e, false);
+      for (final forward in [true, false]) {
+        for (var phase = 0; phase < _phases; phase++) {
+          if (_enter(phase, e.edge, forward, mode) == null) continue;
+          final cell = (forward ? e.edge.from : e.edge.to) * _phases + phase;
+          final cost = dist[cell] + (forward ? e.at : e.edge.length - e.at) * e.edge.weight(mode) + e.costToArrive(mode);
+          if (cost < best) {
+            best = cost;
+            last = (cell, e, forward);
+          }
+        }
       }
     }
-    if (last case (final node, final end, final forward)) {
-      final parts = [end.edge.between(forward ? 0 : end.edge.length, end.at)];
-      var at = node;
+    if (last case (var at, final end, final forward)) {
+      final back = [(end.edge.between(forward ? 0 : end.edge.length, end.at), end.edge)];
       while (entry[at] == null) {
-        final (edge, ahead) = came[at]!;
-        parts.add(ahead ? edge.points : edge.points.reversed.toList());
-        at = ahead ? edge.from : edge.to;
+        final (previous, edge, ahead) = came[at]!;
+        back.add((ahead ? edge.points : edge.points.reversed.toList(), edge));
+        at = previous;
       }
-      final (start, ahead) = entry[at]!;
-      parts.add(start.edge.between(start.at, ahead ? start.edge.length : 0));
-      middle = [for (final p in parts.reversed) ...p];
+      final (first, ahead) = entry[at]!;
+      back.add((first.edge.between(first.at, ahead ? first.edge.length : 0), first.edge));
+      parts = back.reversed.toList();
     }
-    if (middle == null) return null;
+    if (parts == null) return null;
 
-    final path = <LatLng>[from];
-    var total = 0.0;
-    for (final p in [...middle, to]) {
-      final step = _meters(path.last, p);
-      if (step < 0.5 && !identical(p, to)) continue;
-      total += step;
-      path.add(p);
+    final legs = <RouteLeg>[];
+    void add(List<LatLng> points, bool offRoad) {
+      if (legs.isEmpty || legs.last.offRoad != offRoad) {
+        legs.add((points: [if (legs.isNotEmpty) legs.last.points.last], offRoad: offRoad));
+      }
+      final leg = legs.last.points;
+      for (final p in points) {
+        if (leg.isEmpty || _meters(leg.last, p) >= 0.5) leg.add(p);
+      }
     }
-    return (path, total);
+
+    add([from, parts.first.$1.first], true);
+    for (final (points, edge) in parts) {
+      add(points, mode == TravelMode.bike && edge.footOnly);
+    }
+    add([parts.last.$1.last, to], true);
+    return IslandRoute(mode, legs);
   }
 }
