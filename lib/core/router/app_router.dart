@@ -17,6 +17,7 @@ import '../widgets/app_shell.dart';
 import '../../features/sights/screens/sight_detail_screen.dart';
 import '../widgets/not_found_view.dart';
 import '../../features/listen/screens/listen_list_screen.dart';
+import '../../features/listen/data/audio_guides.dart';
 import '../../features/listen/screens/listen_screen.dart';
 import '../../features/listen/screens/scan_screen.dart';
 
@@ -69,7 +70,10 @@ final appRouter = GoRouter(
     GoRoute(
       parentNavigatorKey: _rootNavigatorKey,
       path: '/listen/:id',
-      builder: (_, state) => ListenScreen(sightId: state.pathParameters['id']!),
+      builder: (_, state) => ListenScreen(
+        sightId: state.pathParameters['id']!,
+        fromApp: state.extra == listenFromApp,
+      ),
     ),
     GoRoute(
       parentNavigatorKey: _rootNavigatorKey,

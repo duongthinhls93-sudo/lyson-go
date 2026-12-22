@@ -2,10 +2,12 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import '../../../core/theme/app_theme.dart';
 import '../data/audio_guides.dart';
+import '../widgets/scan_frame.dart';
 
 /// Quét mã QR trên bảng ở điểm tham quan rồi mở bài nghe.
 class ScanScreen extends StatefulWidget {
@@ -18,6 +20,7 @@ class ScanScreen extends StatefulWidget {
 class _ScanScreenState extends State<ScanScreen> {
   late final MobileScannerController _controller;
   late final StreamSubscription<BarcodeCapture> _codes;
+  Timer? _forget;
   bool _done = false;
   bool _wrongCode = false;
   bool _failed = false;
@@ -45,6 +48,7 @@ class _ScanScreenState extends State<ScanScreen> {
 
   @override
   void dispose() {
+    _forget?.cancel();
     _codes.cancel();
     _controller.dispose();
     super.dispose();
@@ -56,39 +60,61 @@ class _ScanScreenState extends State<ScanScreen> {
       final id = sightIdFromQr(code.rawValue);
       if (id != null) {
         _done = true;
-        context.pushReplacement('/listen/$id');
+        _forget?.cancel();
+        HapticFeedback.mediumImpact();
+        context.pushReplacement('/listen/$id', extra: listenFromApp);
         return;
       }
     }
-    if (capture.barcodes.isNotEmpty && !_wrongCode) setState(() => _wrongCode = true);
+    if (capture.barcodes.isEmpty) return;
+    if (!_wrongCode) setState(() => _wrongCode = true);
+    // Mã lạ ra khỏi khung một lúc thì trở lại lời hướng dẫn.
+    _forget?.cancel();
+    _forget = Timer(const Duration(seconds: 3), () {
+      if (mounted) setState(() => _wrongCode = false);
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Quét mã QR')),
+      backgroundColor: AppColors.dark,
+      appBar: AppBar(
+        title: const Text('Quét mã QR'),
+        backgroundColor: AppColors.dark,
+        foregroundColor: Colors.white,
+        titleTextStyle: const TextStyle(
+          fontFamily: AppTheme.fontFamily,
+          fontSize: 20,
+          fontWeight: FontWeight.w700,
+          color: Colors.white,
+        ),
+        leading: IconButton(
+          tooltip: context.canPop() ? 'Quay lại' : 'Về Trang chủ',
+          icon: Icon(context.canPop() ? Icons.arrow_back : Icons.home_outlined),
+          onPressed: () => context.canPop() ? context.pop() : context.go('/home'),
+        ),
+      ),
       body: Column(
         children: [
           Expanded(
-            child: ColoredBox(
-              color: AppColors.dark,
-              child: _failed
-                  ? const _CameraMessage(icon: Icons.no_photography_outlined, text: _cannotOpen)
-                  : MobileScanner(
-                      controller: _controller,
-                      placeholderBuilder: (_, __) => const _CameraMessage(
-                        icon: Icons.photo_camera_outlined,
-                        text: 'Đang mở máy ảnh. Nếu điện thoại hỏi, bạn chọn Cho phép.',
-                      ),
-                      errorBuilder: (_, error, __) => _CameraMessage(
-                        icon: Icons.no_photography_outlined,
-                        text: error.errorCode == MobileScannerErrorCode.permissionDenied
-                            ? 'App chưa được dùng máy ảnh. Bạn cho phép trong cài đặt của trình duyệt, '
-                                'hoặc chọn bài nghe trong danh sách.'
-                            : _cannotOpen,
-                      ),
+            child: _failed
+                ? const _CameraMessage(icon: Icons.no_photography_outlined, text: _cannotOpen)
+                : MobileScanner(
+                    controller: _controller,
+                    overlayBuilder: (_, __) => ScanFrame(wrongCode: _wrongCode),
+                    placeholderBuilder: (_, __) => const _CameraMessage(
+                      icon: Icons.photo_camera_outlined,
+                      text: 'Đang mở máy ảnh. Nếu điện thoại hỏi, bạn chọn Cho phép.',
                     ),
-            ),
+                    errorBuilder: (_, error, __) => _CameraMessage(
+                      icon: Icons.no_photography_outlined,
+                      text: error.errorCode == MobileScannerErrorCode.permissionDenied
+                          ? 'App chưa được dùng máy ảnh. Bạn cho phép máy ảnh trong cài đặt, '
+                              'hoặc chọn bài nghe trong danh sách.'
+                          : _cannotOpen,
+                    ),
+                  ),
           ),
           SafeArea(
             top: false,
@@ -97,24 +123,35 @@ class _ScanScreenState extends State<ScanScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Semantics(
-                    liveRegion: true,
-                    child: Text(
-                      _wrongCode
-                          ? 'Mã này không phải mã nghe của Lý Sơn Go. Bạn tìm bảng có tên Lý Sơn Go.'
-                          : 'Đưa mã QR trên bảng vào giữa khung hình.',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontSize: 15,
-                        height: 1.45,
-                        fontWeight: FontWeight.w500,
-                        color: _wrongCode ? AppColors.redText : AppColors.text,
+                  ValueListenableBuilder(
+                    valueListenable: _controller,
+                    // Máy ảnh chưa mở được: phần trên đã nói rõ, không mời đưa mã vào khung.
+                    builder: (_, camera, hint) => _failed || camera.error != null ? const SizedBox.shrink() : hint!,
+                    child: Padding(
+                      padding: const EdgeInsets.only(bottom: 12),
+                      child: Semantics(
+                        liveRegion: true,
+                        child: Text(
+                          _wrongCode
+                              ? 'Mã này không phải mã nghe của Lý Sơn Go. Bạn tìm bảng có tên Lý Sơn Go.'
+                              : 'Đưa mã QR trên bảng vào trong khung. App tự mở bài nghe.',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 15,
+                            height: 1.45,
+                            fontWeight: FontWeight.w500,
+                            color: _wrongCode ? AppColors.scanWarning : Colors.white,
+                          ),
+                        ),
                       ),
                     ),
                   ),
-                  const SizedBox(height: 12),
                   OutlinedButton(
                     onPressed: () => context.pushReplacement('/listen'),
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: Colors.white,
+                      side: const BorderSide(color: Colors.white70),
+                    ),
                     child: const Text('Chọn trong danh sách'),
                   ),
                 ],
@@ -127,8 +164,7 @@ class _ScanScreenState extends State<ScanScreen> {
   }
 }
 
-const _cannotOpen = 'Không mở được máy ảnh trên máy này. Bạn có thể quét bằng ứng dụng Máy ảnh '
-    'của điện thoại, hoặc chọn bài nghe trong danh sách.';
+const _cannotOpen = 'Không mở được máy ảnh trên máy này. Bạn có thể chọn bài nghe trong danh sách.';
 
 class _CameraMessage extends StatelessWidget {
   final IconData icon;

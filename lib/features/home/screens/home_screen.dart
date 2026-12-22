@@ -81,7 +81,7 @@ class HomeScreen extends StatelessWidget {
   }
 
   Widget _buildSearchBar(BuildContext context) {
-    return Pressable(
+    final search = Pressable(
       onTap: () => context.push('/search'),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
@@ -96,7 +96,7 @@ class HomeScreen extends StatelessWidget {
             const SizedBox(width: 12),
             Expanded(
               child: Text(
-                'Tìm homestay, quán ăn, điểm đến',
+                'Tìm chỗ ở, quán ăn, điểm đến',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(fontSize: 14, color: AppColors.muted),
@@ -105,6 +105,22 @@ class HomeScreen extends StatelessWidget {
           ],
         ),
       ),
+    );
+    return Row(
+      children: [
+        Expanded(child: search),
+        const SizedBox(width: 10),
+        Pressable(
+          onTap: () => context.push('/scan'),
+          label: 'Quét mã QR để nghe thuyết minh',
+          child: const IconTile(
+            Icons.qr_code_scanner_rounded,
+            size: 50,
+            color: Colors.white,
+            background: AppColors.teal,
+          ),
+        ),
+      ],
     );
   }
 

@@ -74,7 +74,7 @@ class SightDetailScreen extends StatelessWidget {
                   if (audioGuideFor(sight.id) case final guide?) ...[
                     const SizedBox(height: 20),
                     ElevatedButton.icon(
-                      onPressed: () => context.push('/listen/${sight.id}'),
+                      onPressed: () => context.push('/listen/${sight.id}', extra: listenFromApp),
                       icon: const Icon(Icons.headphones_rounded, size: 20),
                       label: Text('Nghe thuyết minh (${guide.length})'),
                       style: ElevatedButton.styleFrom(minimumSize: const Size(double.infinity, 48)),

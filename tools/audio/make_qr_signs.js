@@ -16,8 +16,8 @@ const font = (w, n) => `@font-face{font-family:V;font-weight:${w};src:url(data:f
     const svg = await QR.toString(base + id, { type: 'svg', errorCorrectionLevel: 'M', margin: 4 });
     return `<section><img src="data:image/webp;base64,${b64('assets/brand/logo.webp')}"><h1>${name}</h1>
       <p class="lead">Quét mã để nghe thuyết minh</p><div class="qr">${svg}</div>
-      <p class="how">Mở Máy ảnh trên điện thoại, đưa vào mã,<br>rồi bấm vào đường dẫn hiện ra.</p>
-      <p class="foot">Lý Sơn Go · Cần có mạng để nghe</p></section>`;
+      <p class="how">Mở app Lý Sơn Go, bấm “Quét mã QR”,<br>rồi đưa mã này vào khung.</p>
+      <p class="foot">Chưa có app? Quét mã bằng Máy ảnh của điện thoại để mở Lý Sơn Go. Cần có mạng để nghe.</p></section>`;
   }));
   const html = `<meta charset="utf-8"><style>${font(400, 'Regular')}${font(700, 'Bold')}
     @page{size:A4;margin:0}*{margin:0;box-sizing:border-box}body{font-family:V;color:#1C2321;text-align:center}

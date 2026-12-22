@@ -263,13 +263,20 @@ class FerryService {
   static DateTime? _adminSeaFetchedAt;
   static const _adminSeaKey = 'admin_sea_status';
 
-  static Future<void> _refreshAdminSea({bool force = false}) async {
+  static Future<void>? _adminInflight;
+
+  static Future<void> _refreshAdminSea({bool force = false}) {
     final last = _adminSeaFetchedAt;
     if (!force &&
         last != null &&
         DateTime.now().difference(last) < const Duration(minutes: 2)) {
-      return;
+      return Future.value();
     }
+    // Các thẻ trên Trang chủ dùng chung một lần gọi, không chờ lượt riêng.
+    return _adminInflight ??= _fetchAdminSea().whenComplete(() => _adminInflight = null);
+  }
+
+  static Future<void> _fetchAdminSea() async {
     final doc = await FirestoreRest.getDoc('status/sea');
     if (doc != null) {
       _adminSea = SeaStatus.fromJson(doc);

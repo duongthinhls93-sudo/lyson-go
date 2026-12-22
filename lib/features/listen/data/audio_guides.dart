@@ -36,6 +36,10 @@ const listenBaseUrl = 'https://duongthinhls93-sudo.github.io/lyson-go/#/listen/'
 
 String listenUrl(String sightId) => '$listenBaseUrl$sightId';
 
+/// Gửi kèm khi mở trang nghe từ trong app (quét mã, danh sách, trang điểm đến).
+/// Mở thẳng địa chỉ từ bên ngoài thì không có, và trang nghe sẽ mời quét trong app.
+const listenFromApp = 'app';
+
 /// Đọc nội dung mã QR. Chỉ nhận mã của Lý Sơn Go và điểm có bài nghe;
 /// mọi mã khác trả về null, app không mở địa chỉ lạ.
 String? sightIdFromQr(String? raw) {

@@ -8,10 +8,14 @@ import '../../sights/data/sights.dart';
 import '../data/audio_guides.dart';
 import '../services/guide_audio.dart';
 
-/// Trang nghe thuyết minh của một điểm. Mã QR tại điểm tham quan mở thẳng trang này.
+/// Trang nghe thuyết minh của một điểm.
+///
+/// Chỉ phát khi mở từ trong app. Quét mã bằng Máy ảnh của điện thoại sẽ tới đây
+/// với [fromApp] là false: hiện lời mời quét trong app, không có âm thanh.
 class ListenScreen extends StatelessWidget {
   final String sightId;
-  const ListenScreen({super.key, required this.sightId});
+  final bool fromApp;
+  const ListenScreen({super.key, required this.sightId, required this.fromApp});
 
   @override
   Widget build(BuildContext context) {
@@ -55,32 +59,54 @@ class ListenScreen extends StatelessWidget {
           const SizedBox(height: 4),
           Text(sight.area, style: const TextStyle(fontSize: 14, color: AppColors.textSecondary)),
           const SizedBox(height: 16),
-          _Player(key: ValueKey(sightId), guide: guide, title: sight.name),
-          const SizedBox(height: 24),
-          const SectionTitle('Lời thuyết minh'),
-          const SizedBox(height: 4),
-          for (final p in guide.transcript)
-            Padding(
-              padding: const EdgeInsets.only(top: 10),
-              child: Text(p, style: const TextStyle(fontSize: 15, height: 1.6)),
+          if (!fromApp)
+            ..._invite(context)
+          else ...[
+            _Player(key: ValueKey(sightId), guide: guide, title: sight.name),
+            const SizedBox(height: 24),
+            const SectionTitle('Lời thuyết minh'),
+            const SizedBox(height: 4),
+            for (final p in guide.transcript)
+              Padding(
+                padding: const EdgeInsets.only(top: 10),
+                child: Text(p, style: const TextStyle(fontSize: 15, height: 1.6)),
+              ),
+            const SizedBox(height: 24),
+            OutlinedButton(
+              onPressed: () => context.push('/sight/$sightId'),
+              child: const Text('Xem ảnh, lưu ý và nguồn thông tin'),
             ),
-          const SizedBox(height: 24),
-          OutlinedButton(
-            onPressed: () => context.push('/sight/$sightId'),
-            child: const Text('Xem ảnh, lưu ý và nguồn thông tin'),
-          ),
-          const SizedBox(height: 10),
-          TextButton(onPressed: () => context.push('/listen'), child: const Text('Nghe điểm khác')),
-          const SizedBox(height: 12),
-          const Text(
-            'Giọng đọc máy: Piper, dữ liệu giọng VAIS1000 (CC BY 4.0). '
-            'Nội dung tổng hợp từ các nguồn ghi ở trang điểm đến và có thể chưa cập nhật.',
-            style: TextStyle(fontSize: 12, height: 1.5, color: AppColors.muted),
-          ),
+            const SizedBox(height: 10),
+            TextButton(onPressed: () => context.push('/listen'), child: const Text('Nghe điểm khác')),
+            const SizedBox(height: 12),
+            const Text(
+              'Giọng đọc máy: Piper, dữ liệu giọng VAIS1000 (CC BY 4.0). '
+              'Nội dung tổng hợp từ các nguồn ghi ở trang điểm đến và có thể chưa cập nhật.',
+              style: TextStyle(fontSize: 12, height: 1.5, color: AppColors.muted),
+            ),
+          ],
         ],
       ),
     );
   }
+
+  List<Widget> _invite(BuildContext context) => [
+        const Text(
+          'Bài thuyết minh nghe trong app Lý Sơn Go. Bạn bấm nút dưới đây, rồi đưa mã trên bảng vào khung quét.',
+          style: TextStyle(fontSize: 15, height: 1.55),
+        ),
+        const SizedBox(height: 16),
+        ElevatedButton.icon(
+          onPressed: () => context.push('/scan'),
+          icon: const Icon(Icons.qr_code_scanner_rounded, size: 20),
+          label: const Text('Quét mã để nghe'),
+        ),
+        const SizedBox(height: 10),
+        OutlinedButton(
+          onPressed: () => context.push('/sight/$sightId'),
+          child: const Text('Xem ảnh và thông tin'),
+        ),
+      ];
 }
 
 class _Player extends StatefulWidget {

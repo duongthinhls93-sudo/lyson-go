@@ -8,6 +8,7 @@ import 'package:lyson_go/features/listen/data/audio_guides.dart';
 import 'package:lyson_go/features/listen/screens/listen_list_screen.dart';
 import 'package:lyson_go/features/listen/screens/listen_screen.dart';
 import 'package:lyson_go/features/listen/services/guide_audio.dart';
+import 'package:lyson_go/features/listen/widgets/scan_frame.dart';
 import 'package:lyson_go/features/sights/data/sights.dart';
 import 'package:go_router/go_router.dart';
 
@@ -36,7 +37,7 @@ class _FakeAudio extends GuideAudio {
   void setSpeed(double speed) => calls.add('speed $speed');
 }
 
-Widget _app(String start, {double scale = 1}) => MaterialApp.router(
+Widget _app(String start, {double scale = 1, bool fromApp = true}) => MaterialApp.router(
       theme: AppTheme.light,
       builder: (context, c) => MediaQuery(
         data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(scale)),
@@ -44,7 +45,8 @@ Widget _app(String start, {double scale = 1}) => MaterialApp.router(
       ),
       routerConfig: GoRouter(initialLocation: start, routes: [
         GoRoute(path: '/listen', builder: (_, __) => const ListenListScreen()),
-        GoRoute(path: '/listen/:id', builder: (_, s) => ListenScreen(sightId: s.pathParameters['id']!)),
+        GoRoute(
+            path: '/listen/:id', builder: (_, s) => ListenScreen(sightId: s.pathParameters['id']!, fromApp: fromApp)),
       ]),
     );
 
@@ -129,6 +131,33 @@ void main() {
       await tester.pumpWidget(_app('/listen/sight_hangcau'));
       await tester.pumpAndSettle();
       expect(find.text('Điểm này chưa có bài nghe'), findsOneWidget);
+    });
+
+    testWidgets('mở từ ngoài app: không có trình phát, chỉ mời quét trong app', (tester) async {
+      var created = 0;
+      GuideAudio.create = (_, __) {
+        created++;
+        return _FakeAudio();
+      };
+      tester.view.physicalSize = const Size(320, 2000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(_app('/listen/sight_tovo', scale: 1.5, fromApp: false));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(find.text('Quét mã để nghe'), findsOneWidget);
+      expect(find.byTooltip('Nghe'), findsNothing);
+      expect(created, 0);
+    });
+
+    testWidgets('khung quét vừa mọi cỡ màn hình', (tester) async {
+      for (final size in const [Size(320, 300), Size(390, 640), Size(800, 360)]) {
+        await tester
+            .pumpWidget(MaterialApp(home: Center(child: SizedBox.fromSize(size: size, child: const ScanFrame()))));
+        await tester.pump(const Duration(milliseconds: 300));
+        expect(tester.takeException(), isNull);
+        expect(ScanFrame.sizeFor(size), lessThanOrEqualTo(size.shortestSide));
+      }
     });
 
     for (final path in ['/listen', '/listen/sight_toi']) {

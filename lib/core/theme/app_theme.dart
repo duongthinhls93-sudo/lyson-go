@@ -25,6 +25,9 @@ class AppColors {
   static const gold = Color(0xFF5E4E1E);
   static const goldBg = Color(0xFFF1E7C8);
   static const dark = Color(0xFF161B19);
+
+  /// Cảnh báo trên nền hình máy ảnh tối.
+  static const scanWarning = Color(0xFFFFB38A);
   static const mapBg = Color(0xFFCFE6EA);
   static const placeholder = Color(0xFFD7E9EA);
 }

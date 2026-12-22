@@ -18,8 +18,8 @@ class ListenListScreen extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
         children: [
           const Text(
-            'Đến điểm tham quan có bảng Lý Sơn Go, bạn quét mã QR để nghe. '
-            'Bạn cũng có thể chọn bài ngay bên dưới.',
+            'Đến điểm tham quan có bảng Lý Sơn Go, bạn bấm nút dưới đây và quét mã để nghe. '
+            'Bạn cũng có thể chọn bài trong danh sách.',
             style: TextStyle(fontSize: 14, height: 1.5, color: AppColors.textSecondary),
           ),
           const SizedBox(height: 16),
@@ -47,7 +47,7 @@ class _GuideRow extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Pressable(
-        onTap: () => context.push('/listen/${guide.sightId}'),
+        onTap: () => context.push('/listen/${guide.sightId}', extra: listenFromApp),
         child: Container(
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
