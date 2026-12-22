@@ -7,6 +7,7 @@ import '../widgets/ferry_home_card.dart';
 import '../widgets/home_hero.dart';
 import '../widgets/shortcut_row.dart';
 import '../widgets/today_strip.dart';
+import '../../specialty/widgets/specialty_link.dart';
 import '../../trip/widgets/my_trip_card.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -60,6 +61,8 @@ class HomeScreen extends StatelessWidget {
         }),
         const SizedBox(height: 20),
         const Padding(padding: side, child: MyTripCard()),
+        const SizedBox(height: 12),
+        const Padding(padding: side, child: SpecialtyLink()),
       ],
     );
   }

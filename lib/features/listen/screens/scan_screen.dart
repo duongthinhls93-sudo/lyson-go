@@ -9,10 +9,11 @@ import 'package:mobile_scanner/mobile_scanner.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../passport/data/passport.dart';
 import '../../sights/data/sights.dart';
+import '../../trip/data/trip_share.dart';
 import '../data/audio_guides.dart';
 import '../widgets/scan_frame.dart';
 
-/// Quét mã QR trên bảng ở điểm tham quan rồi mở bài nghe.
+/// Quét mã QR trên bảng ở điểm tham quan để nghe, hoặc mã lịch chuyến đi bạn bè gửi.
 class ScanScreen extends StatefulWidget {
   const ScanScreen({super.key});
 
@@ -60,6 +61,13 @@ class _ScanScreenState extends State<ScanScreen> {
   void _onDetect(BarcodeCapture capture) {
     if (_done || !mounted) return;
     for (final code in capture.barcodes) {
+      if (tripCodeFromQr(code.rawValue) case final trip?) {
+        _done = true;
+        _forget?.cancel();
+        HapticFeedback.mediumImpact();
+        context.pushReplacement('/trip/join?d=${Uri.encodeQueryComponent(trip)}');
+        return;
+      }
       final id = sightIdFromQr(code.rawValue);
       if (id != null) {
         _done = true;
@@ -141,8 +149,8 @@ class _ScanScreenState extends State<ScanScreen> {
                         liveRegion: true,
                         child: Text(
                           _wrongCode
-                              ? 'Mã này không phải mã nghe của Lý Sơn Go. Bạn tìm bảng có tên Lý Sơn Go.'
-                              : 'Đưa mã QR trên bảng vào trong khung. App tự mở bài nghe.',
+                              ? 'Mã này không phải mã của Lý Sơn Go. Bạn tìm bảng có tên Lý Sơn Go.'
+                              : 'Đưa mã QR vào trong khung. App tự mở bài nghe hoặc lịch bạn bè gửi.',
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: 15,

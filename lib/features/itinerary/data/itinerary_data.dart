@@ -386,7 +386,7 @@ final sampleItineraries = <ItineraryTemplate>[
           name: 'Thăm ruộng tỏi',
           description: 'Cánh đồng tỏi Lý Sơn, tìm hiểu cách trồng',
           category: 'activity',
-          tip: 'Mùa tỏi chính: tháng 10–12',
+          tip: 'Trồng từ khoảng tháng 9, thu hoạch khoảng tháng 2–3',
           durationMinutes: 60,
         ),
         ItineraryStop(
@@ -545,7 +545,7 @@ final sampleItineraries = <ItineraryTemplate>[
           name: 'Thăm ruộng tỏi & hành',
           description: 'Tìm hiểu cách trồng tỏi Lý Sơn',
           category: 'activity',
-          tip: 'Mùa tỏi chính: tháng 10–12',
+          tip: 'Trồng từ khoảng tháng 9, thu hoạch khoảng tháng 2–3',
           durationMinutes: 60,
         ),
         ItineraryStop(

@@ -221,7 +221,7 @@ final lySonEvents = <LySonEvent>[
   ),
   LySonEvent(
     name: 'Mùa tỏi Lý Sơn',
-    time: 'Thu hoạch: tháng 1–3 dương lịch',
+    time: 'Thu hoạch: khoảng tháng 2–3',
     description: 'Cánh đồng tỏi xanh mướt chuyển vàng, nông dân nhổ tỏi phơi trên bãi cát. Cơ hội trải nghiệm trồng và thu hoạch tỏi cùng người dân.',
     category: 'agriculture',
   ),

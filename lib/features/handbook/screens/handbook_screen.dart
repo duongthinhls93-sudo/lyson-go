@@ -3,11 +3,13 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../core/data/contacts.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../specialty/data/specialties.dart';
 import '../data/handbook_data.dart';
 import '../widgets/island_stats.dart';
 import '../widgets/season_tips.dart';
 import '../../../core/widgets/pressable.dart';
 import '../../../core/widgets/icon_tile.dart';
+import 'package:go_router/go_router.dart';
 
 class HandbookScreen extends StatelessWidget {
   const HandbookScreen({super.key});
@@ -70,9 +72,13 @@ class HandbookScreen extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
       child: Column(
-        children: handbookSections.map((section) {
+        children: [
+          (icon: LucideIcons.shoppingBasket, title: 'Đặc sản, quà mang về', count: specialties.length, open: () => context.push('/specialties')),
+          for (final s in handbookSections)
+            (icon: _sectionIcon(s.icon), title: s.title, count: s.items.length, open: () => _openSection(context, s)),
+        ].map((section) {
           return Pressable(
-            onTap: () => _openSection(context, section),
+            onTap: section.open,
             child: Container(
               margin: const EdgeInsets.only(bottom: 10),
               padding: const EdgeInsets.all(14),
@@ -83,7 +89,7 @@ class HandbookScreen extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  IconTile(_sectionIcon(section.icon)),
+                  IconTile(section.icon),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(
@@ -95,7 +101,7 @@ class HandbookScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          '${section.items.length} mục',
+                          '${section.count} mục',
                           style: TextStyle(fontSize: 12, color: AppColors.muted),
                         ),
                       ],

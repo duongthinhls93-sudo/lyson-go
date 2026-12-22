@@ -6,6 +6,8 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/vi_text.dart';
 import '../../booking/data/sample_places.dart';
 import '../../sights/data/sights.dart';
+import '../../specialty/data/specialties.dart';
+import '../../specialty/widgets/specialty_link.dart';
 import '../../../core/widgets/pressable.dart';
 
 List<Sight> searchSights(String q) =>
@@ -18,6 +20,10 @@ List<Place> searchPlaces(String q) {
   return [...all.where(main), ...all.where((p) => !main(p))];
 }
 
+/// Từ khoá có chạm tới trang Đặc sản không.
+bool matchesSpecialty(String q) =>
+    q.trim().length > 1 && specialties.any((s) => matchesVi('đặc sản quà ${s.name} ${s.sub}', q));
+
 class SearchScreen extends StatefulWidget {
   const SearchScreen({super.key});
 
@@ -29,6 +35,7 @@ class _SearchScreenState extends State<SearchScreen> {
   final _controller = TextEditingController();
   List<Place> _results = [];
   List<Sight> _sights = [];
+  bool _specialty = false;
 
   @override
   void dispose() {
@@ -38,6 +45,7 @@ class _SearchScreenState extends State<SearchScreen> {
 
   void _search(String query) {
     setState(() {
+      _specialty = matchesSpecialty(query);
       _sights = searchSights(query);
       _results = searchPlaces(query);
     });
@@ -45,6 +53,7 @@ class _SearchScreenState extends State<SearchScreen> {
 
   void _showCategory(String cat) {
     setState(() {
+      _specialty = false;
       _sights = [];
       _results = samplePlaces.where((p) => p.category == cat).toList();
     });
@@ -52,6 +61,7 @@ class _SearchScreenState extends State<SearchScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final extra = _specialty ? 1 : 0;
     return Scaffold(
       appBar: AppBar(
         title: const Text('Tìm kiếm'),
@@ -81,7 +91,7 @@ class _SearchScreenState extends State<SearchScreen> {
           ),
           if (_controller.text.isEmpty)
             Expanded(child: _buildSuggestions())
-          else if (_results.isEmpty && _sights.isEmpty)
+          else if (_results.isEmpty && _sights.isEmpty && !_specialty)
             Expanded(
               child: Center(
                 child: Column(
@@ -98,11 +108,13 @@ class _SearchScreenState extends State<SearchScreen> {
             Expanded(
               child: ListView.separated(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
-                itemCount: _sights.length + _results.length,
+                itemCount: extra + _sights.length + _results.length,
                 separatorBuilder: (_, __) => const Divider(height: 1),
-                itemBuilder: (_, i) => i < _sights.length
-                    ? _buildSightItem(_sights[i])
-                    : _buildResultItem(_results[i - _sights.length]),
+                itemBuilder: (_, i) => i < extra
+                    ? const Padding(padding: EdgeInsets.only(bottom: 10), child: SpecialtyLink())
+                    : i - extra < _sights.length
+                        ? _buildSightItem(_sights[i - extra])
+                        : _buildResultItem(_results[i - extra - _sights.length]),
               ),
             ),
         ],

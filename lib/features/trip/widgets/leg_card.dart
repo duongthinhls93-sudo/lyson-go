@@ -30,7 +30,12 @@ class LegCard extends StatelessWidget {
     final alert = state == LegState.suspended || state == LegState.changed || state == LegState.soldOut;
     final (message, action) = switch (state) {
       LegState.past => ('Ngày này đã qua.', null),
-      LegState.notPosted when leg != null => ('Chưa tải được lịch cảng để kiểm tra lại chuyến này.', null),
+      LegState.notPosted when leg != null => (
+          schedule == null
+              ? 'Chưa tải được lịch cảng để kiểm tra lại chuyến này.'
+              : 'Cảng chưa đăng lịch ngày này. App sẽ so lại chuyến của bạn khi có lịch.',
+          null
+        ),
       LegState.notPosted => ('Cảng chưa đăng lịch ngày này. App thường có lịch trước 2 ngày.', null),
       LegState.suspended => ('Cảng báo không xuất tàu ngày này. Bạn có thể đổi ngày đi.', null),
       LegState.open => ('Cảng đã có lịch ngày này.', 'Chọn chuyến'),

@@ -6,6 +6,7 @@ import '../../../core/data/service_kinds.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../ferry/widgets/ferry_alerts.dart';
 import '../../ferry/widgets/ferry_section.dart';
+import '../../specialty/widgets/specialty_link.dart';
 import '../data/sample_places.dart';
 import '../../../core/widgets/pressable.dart';
 import '../../../core/widgets/choice_pill.dart';
@@ -78,7 +79,11 @@ class _BookingScreenState extends State<BookingScreen> {
           const SizedBox(height: 18),
           if (_seg == 'tau') FerrySection(onFindStay: () => _selectSeg('stay')),
           if (_seg == 'stay') _buildPlaceSection('stay'),
-          if (_seg == 'eat') _buildPlaceSection('eat'),
+          if (_seg == 'eat') ...[
+            _buildPlaceSection('eat'),
+            const SizedBox(height: 12),
+            const SpecialtyLink(),
+          ],
           if (_seg == 'tour') _buildPlaceSection('tour'),
           if (_seg == 'bike') _buildPlaceSection('bike'),
         ],

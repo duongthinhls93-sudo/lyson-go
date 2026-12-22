@@ -96,6 +96,15 @@ class SightDetailScreen extends StatelessWidget {
                       ),
                     ),
                   ],
+                  if (sight.id == 'sight_toi') ...[
+                    const SizedBox(height: 20),
+                    OutlinedButton.icon(
+                      onPressed: () => context.push('/specialties'),
+                      icon: const Icon(LucideIcons.shoppingBasket, size: 18),
+                      label: const Text('Cách chọn mua tỏi, đặc sản'),
+                      style: OutlinedButton.styleFrom(minimumSize: const Size(double.infinity, 48)),
+                    ),
+                  ],
                   if (sight.facts.isNotEmpty) ...[
                     const SizedBox(height: 24),
                     _Section(title: 'Thông tin', icon: LucideIcons.info, items: sight.facts),

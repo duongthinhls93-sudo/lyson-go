@@ -50,6 +50,8 @@ String isoDate(DateTime d) =>
     '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 
 class TripPlan {
+  static const maxDays = 5, maxPeople = 20;
+
   /// Ngày ra đảo.
   final DateTime start;
   final int days;
@@ -100,6 +102,21 @@ class TripPlan {
   TripPlan withNote(String value) => _copy(out: out, back: back, note: value);
 
   TripPlan withSkipped(Set<String> value) => _copy(out: out, back: back, skipped: value);
+
+  /// Lịch người khác gửi, giữ lại ngân sách và ghi chú vé của chính máy này.
+  TripPlan keepingPrivate(TripPlan? mine) => TripPlan(
+        start: start,
+        days: days,
+        people: people,
+        interests: interests,
+        vehicle: vehicle,
+        budget: mine?.budget,
+        foodPerDay: mine?.foodPerDay,
+        out: out,
+        back: back,
+        note: mine?.note ?? '',
+        skipped: skipped,
+      );
 
   TripPlan _copy({required FerryLeg? out, required FerryLeg? back, String? note, Set<String>? skipped}) => TripPlan(
         start: start,

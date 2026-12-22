@@ -23,7 +23,10 @@ import '../../features/listen/screens/listen_screen.dart';
 import '../../features/listen/screens/scan_screen.dart';
 import '../../features/passport/screens/passport_screen.dart';
 import '../../features/trip/screens/trip_edit_screen.dart';
+import '../../features/specialty/screens/specialty_screen.dart';
+import '../../features/trip/screens/trip_money_screen.dart';
 import '../../features/trip/screens/trip_screen.dart';
+import '../../features/trip/screens/trip_share_screen.dart';
 
 final _rootNavigatorKey = GlobalKey<NavigatorState>();
 
@@ -124,6 +127,26 @@ final appRouter = GoRouter(
       parentNavigatorKey: _rootNavigatorKey,
       path: '/trip/edit',
       builder: (_, state) => TripEditScreen(query: state.uri.queryParameters),
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
+      path: '/trip/share',
+      builder: (_, __) => const TripShareScreen(),
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
+      path: '/trip/join',
+      builder: (_, state) => TripJoinScreen(code: state.uri.queryParameters['d'] ?? ''),
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
+      path: '/trip/money',
+      builder: (_, __) => const TripMoneyScreen(),
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
+      path: '/specialties',
+      builder: (_, __) => const SpecialtyScreen(),
     ),
     GoRoute(
       parentNavigatorKey: _rootNavigatorKey,

@@ -1,0 +1,360 @@
+import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../core/theme/app_theme.dart';
+import '../../../core/utils/money.dart';
+import '../../../core/widgets/choice_pill.dart';
+import '../../../core/widgets/money_field.dart';
+import '../../../core/widgets/section_title.dart';
+import '../data/trip_money.dart';
+import 'trip_share_screen.dart' show copyText;
+
+const _small = TextStyle(fontSize: 13, height: 1.5, color: AppColors.muted);
+final _box = BoxDecoration(
+  color: AppColors.surface,
+  border: Border.all(color: AppColors.border),
+  borderRadius: BorderRadius.circular(16),
+);
+
+InputDecoration _input(String hint) => InputDecoration(
+      hintText: hint,
+      hintStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w400, color: AppColors.muted),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(14),
+        borderSide: const BorderSide(color: AppColors.border),
+      ),
+    );
+
+/// Sổ chi tiêu chung: ghi ai trả khoản nào, app tính ai chuyển cho ai.
+class TripMoneyScreen extends StatefulWidget {
+  const TripMoneyScreen({super.key});
+
+  @override
+  State<TripMoneyScreen> createState() => _TripMoneyScreenState();
+}
+
+class _TripMoneyScreenState extends State<TripMoneyScreen> {
+  final _book = TripMoney.instance;
+  final _name = TextEditingController();
+  final _nameFocus = FocusNode();
+  String? _nameError;
+
+  @override
+  void dispose() {
+    _name.dispose();
+    _nameFocus.dispose();
+    super.dispose();
+  }
+
+  void _addMember() {
+    if (_name.text.trim().isEmpty) return;
+    final ok = _book.addMember(_name.text);
+    setState(() => _nameError = ok ? null : 'Nhóm đã có tên này. Bạn thêm chữ để phân biệt.');
+    if (ok) _name.clear();
+    _nameFocus.requestFocus();
+  }
+
+  Future<void> _clear() async {
+    final yes = await showDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: const Text('Xoá sổ chi tiêu?'),
+        content: const Text('Tên cả nhóm và mọi khoản đã ghi sẽ mất.'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(dialog, false), child: const Text('Giữ lại')),
+          TextButton(
+            onPressed: () => Navigator.pop(dialog, true),
+            style: TextButton.styleFrom(foregroundColor: AppColors.red),
+            child: const Text('Xoá'),
+          ),
+        ],
+      ),
+    );
+    if (yes == true) _book.clear();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: _book,
+      builder: (context, _) {
+        final members = _book.members, expenses = _book.expenses;
+        return Scaffold(
+          appBar: AppBar(
+            title: const Text('Chia tiền'),
+            actions: [
+              if (members.isNotEmpty)
+                IconButton(tooltip: 'Xoá sổ', onPressed: _clear, icon: const Icon(LucideIcons.trash2, size: 20)),
+            ],
+          ),
+          body: ListView(
+            padding: const EdgeInsets.fromLTRB(18, 8, 18, 32),
+            children: [
+              const SectionTitle('Nhóm có ai'),
+              const SizedBox(height: 10),
+              if (members.isNotEmpty) ...[
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 4,
+                  children: [
+                    for (final m in members)
+                      InputChip(
+                        label: Text(m, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+                        backgroundColor: AppColors.tealLight,
+                        disabledColor: AppColors.tealLight,
+                        side: BorderSide.none,
+                        deleteIcon: const Icon(LucideIcons.x, size: 16),
+                        deleteButtonTooltipMessage: 'Bỏ $m',
+                        onDeleted: _book.canRemove(m) ? () => _book.removeMember(m) : null,
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+              ],
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: TextField(
+                      controller: _name,
+                      focusNode: _nameFocus,
+                      maxLength: 20,
+                      textCapitalization: TextCapitalization.words,
+                      textInputAction: TextInputAction.done,
+                      onSubmitted: (_) => _addMember(),
+                      style: const TextStyle(fontSize: 15),
+                      decoration: _input('Tên một người').copyWith(counterText: '', errorText: _nameError, errorMaxLines: 3),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  OutlinedButton(
+                    onPressed: _addMember,
+                    style: OutlinedButton.styleFrom(minimumSize: const Size(72, 50)),
+                    child: const Text('Thêm'),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 24),
+              const SectionTitle('Đã chi'),
+              const SizedBox(height: 10),
+              if (members.length < 2)
+                const Text('Thêm ít nhất hai người để bắt đầu ghi.', style: TextStyle(fontSize: 14.5, height: 1.5))
+              else ...[
+                if (expenses.isNotEmpty) ...[
+                  Container(
+                    padding: const EdgeInsets.fromLTRB(14, 4, 4, 4),
+                    decoration: _box,
+                    child: Column(
+                      children: [
+                        for (final (i, e) in expenses.indexed) ...[
+                          if (i > 0) const Divider(height: 1, color: AppColors.borderLight),
+                          _ExpenseRow(e, everyone: members.length, onDelete: () => _book.removeExpense(e)),
+                        ],
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  Text('Tổng ${vnd(_book.total)}', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+                  const SizedBox(height: 10),
+                ],
+                ElevatedButton.icon(
+                  onPressed: () => showModalBottomSheet<void>(
+                    context: context,
+                    isScrollControlled: true,
+                    useSafeArea: true,
+                    showDragHandle: true,
+                    backgroundColor: AppColors.surface,
+                    builder: (_) => const ExpenseForm(),
+                  ),
+                  icon: const Icon(LucideIcons.plus, size: 18),
+                  label: const Text('Ghi khoản chi'),
+                ),
+              ],
+              if (expenses.isNotEmpty) ...[
+                const SizedBox(height: 24),
+                const SectionTitle('Ai chuyển cho ai'),
+                const SizedBox(height: 10),
+                _Transfers(settle(balances(members, expenses))),
+                const SizedBox(height: 10),
+                OutlinedButton.icon(
+                  onPressed: () => copyText(context, _book.summary(), 'Đã chép. Dán vào nhóm Zalo để gửi.'),
+                  icon: const Icon(LucideIcons.copy, size: 18),
+                  label: const Text('Chép bảng chia tiền'),
+                ),
+              ],
+              const SizedBox(height: 16),
+              const Text('Sổ chỉ lưu trên điện thoại này. Một người ghi cho cả nhóm.', style: _small),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _ExpenseRow extends StatelessWidget {
+  final Expense expense;
+  final int everyone;
+  final VoidCallback onDelete;
+  const _ExpenseRow(this.expense, {required this.everyone, required this.onDelete});
+
+  @override
+  Widget build(BuildContext context) {
+    final e = expense;
+    return Row(
+      children: [
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 10),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(e.what, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
+                Text(
+                  '${e.payer} trả ${vnd(e.amount)}, '
+                  '${e.sharers.length == everyone ? 'chia đều' : 'chia cho ${e.sharers.join(', ')}'}',
+                  style: _small,
+                ),
+              ],
+            ),
+          ),
+        ),
+        IconButton(
+          tooltip: 'Xoá ${e.what}',
+          onPressed: onDelete,
+          icon: const Icon(LucideIcons.x, size: 17, color: AppColors.muted),
+        ),
+      ],
+    );
+  }
+}
+
+class _Transfers extends StatelessWidget {
+  final List<Transfer> transfers;
+  const _Transfers(this.transfers);
+
+  @override
+  Widget build(BuildContext context) {
+    if (transfers.isEmpty) {
+      return const Text('Không ai phải chuyển tiền.', style: TextStyle(fontSize: 14.5));
+    }
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+      decoration: _box,
+      child: Column(
+        children: [
+          for (final t in transfers)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              child: Row(
+                children: [
+                  Expanded(child: Text('${t.from} chuyển ${t.to}', style: const TextStyle(fontSize: 15, height: 1.4))),
+                  const SizedBox(width: 10),
+                  Text(vnd(t.amount),
+                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.teal)),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class ExpenseForm extends StatefulWidget {
+  const ExpenseForm({super.key});
+
+  @override
+  State<ExpenseForm> createState() => _ExpenseFormState();
+}
+
+class _ExpenseFormState extends State<ExpenseForm> {
+  final _what = TextEditingController(), _amount = TextEditingController();
+  final _members = TripMoney.instance.members;
+  late String _payer = _members.first;
+  late final Set<String> _sharers = {..._members};
+  String? _error;
+
+  @override
+  void dispose() {
+    _what.dispose();
+    _amount.dispose();
+    super.dispose();
+  }
+
+  void _save() {
+    final amount = MoneyField.read(_amount), what = _what.text.trim();
+    final error = what.isEmpty
+        ? 'Bạn ghi khoản này là gì.'
+        : amount == null
+            ? 'Bạn nhập số tiền.'
+            : _sharers.isEmpty
+                ? 'Bạn chọn ít nhất một người chịu khoản này.'
+                : null;
+    if (error != null) return setState(() => _error = error);
+    TripMoney.instance.addExpense(Expense(
+      what: what,
+      amount: amount!,
+      payer: _payer,
+      sharers: {for (final m in _members) if (_sharers.contains(m)) m},
+    ));
+    Navigator.pop(context);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    Widget label(String t) => Padding(
+          padding: const EdgeInsets.only(top: 16, bottom: 8),
+          child: Text(t, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+        );
+    return SingleChildScrollView(
+      padding: EdgeInsets.fromLTRB(18, 0, 18, 18 + MediaQuery.viewInsetsOf(context).bottom),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          TextField(
+            controller: _what,
+            maxLength: 40,
+            textCapitalization: TextCapitalization.sentences,
+            style: const TextStyle(fontSize: 15),
+            decoration: _input('Chi cho việc gì, ví dụ Ăn trưa').copyWith(counterText: ''),
+          ),
+          const SizedBox(height: 10),
+          MoneyField(controller: _amount, hint: 'Số tiền'),
+          label('Ai trả'),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final m in _members)
+                ChoicePill(label: m, selected: _payer == m, onTap: () => setState(() => _payer = m)),
+            ],
+          ),
+          label('Chia cho'),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final m in _members)
+                ChoicePill(
+                  label: m,
+                  selected: _sharers.contains(m),
+                  onTap: () => setState(() => _sharers.remove(m) || _sharers.add(m)),
+                ),
+            ],
+          ),
+          if (_error != null) ...[
+            const SizedBox(height: 14),
+            Semantics(
+              liveRegion: true,
+              child: Text(_error!,
+                  style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.redText)),
+            ),
+          ],
+          const SizedBox(height: 18),
+          ElevatedButton(onPressed: _save, child: const Text('Lưu khoản chi')),
+        ],
+      ),
+    );
+  }
+}

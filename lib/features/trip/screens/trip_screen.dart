@@ -130,7 +130,24 @@ class _TripScreenState extends State<TripScreen> {
           ].join(' · '),
           style: const TextStyle(fontSize: 14, height: 1.5, color: AppColors.muted),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 12),
+        Wrap(
+          spacing: 10,
+          runSpacing: 10,
+          children: [
+            for (final (icon, label, route) in const [
+              (LucideIcons.qrCode, 'Gửi cho nhóm', '/trip/share'),
+              (LucideIcons.wallet, 'Chia tiền', '/trip/money'),
+            ])
+              OutlinedButton.icon(
+                onPressed: () => context.push(route),
+                style: OutlinedButton.styleFrom(minimumSize: const Size(0, 44)),
+                icon: Icon(icon, size: 18),
+                label: Text(label),
+              ),
+          ],
+        ),
+        const SizedBox(height: 20),
         const SectionTitle('Tàu'),
         const SizedBox(height: 10),
         for (final outbound in [true, false]) ...[

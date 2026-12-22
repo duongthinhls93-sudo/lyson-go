@@ -20,7 +20,11 @@ import 'package:lyson_go/features/itinerary/screens/itinerary_screen.dart';
 import 'package:lyson_go/features/sights/screens/sight_list_screen.dart';
 import 'package:lyson_go/features/passport/data/passport.dart';
 import 'package:lyson_go/features/passport/screens/passport_screen.dart';
+import 'package:lyson_go/features/specialty/screens/specialty_screen.dart';
+import 'package:lyson_go/features/trip/data/trip_money.dart';
 import 'package:lyson_go/features/trip/data/trip_plan.dart';
+import 'package:lyson_go/features/trip/screens/trip_money_screen.dart';
+import 'package:lyson_go/features/trip/screens/trip_share_screen.dart';
 import 'package:lyson_go/features/trip/screens/trip_edit_screen.dart';
 import 'package:lyson_go/features/trip/screens/trip_screen.dart';
 
@@ -76,6 +80,20 @@ void main() {
       ));
       return TripScreen(schedule: _stopped(), today: '2026-12-22');
     },
+    'Gửi lịch cho nhóm': () {
+      TripStore.instance.save(TripPlan(start: DateTime(2026, 12, 22), interests: Interest.values.toSet()));
+      return const TripShareScreen();
+    },
+    'Chia tiền': () {
+      final book = TripMoney.instance..clear();
+      const names = ['Nguyễn Thị Thu Hương', 'Bình', 'Trần Văn Quốc Cường'];
+      names.forEach(book.addMember);
+      book.addExpense(Expense(what: 'Ăn trưa hải sản ở Đảo Bé cho cả nhóm', amount: 100000000, payer: names[0], sharers: {...names}));
+      book.addExpense(Expense(what: 'Xăng', amount: 50000, payer: names[1], sharers: {names[1], names[2]}));
+      return const TripMoneyScreen();
+    },
+    'Ghi khoản chi': () => const ExpenseForm(),
+    'Đặc sản': () => const SpecialtyScreen(),
     'Hộ chiếu': () {
       Passport.instance.stamp('sight_tovo', at: DateTime(2026, 12, 22));
       return const PassportScreen();
@@ -99,6 +117,19 @@ void main() {
       });
     }
   }
+
+  testWidgets('Mở hết các thẻ đặc sản không tràn', (tester) async {
+    tester.view.physicalSize = const Size(320, 9000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(_app(const SpecialtyScreen(), scale: 1.5));
+    for (final name in ['Tỏi đen, rượu tỏi, cao tỏi', 'Hành tím', 'Rong biển', 'Hải sản khô, nước mắm']) {
+      await tester.tap(find.text(name));
+      await tester.pumpAndSettle();
+    }
+    expect(tester.takeException(), isNull);
+    expect(find.text('Khi mua'), findsNWidgets(5));
+  });
 
   testWidgets('Thẻ trạng thái tàu: không lặp ngày dự kiến, có đủ nút, không tràn', (tester) async {
     tester.view.physicalSize = const Size(320, 900);

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/choice_pill.dart';
+import '../../../core/widgets/money_field.dart';
 import '../../../core/widgets/pressable.dart';
 import '../data/trip_plan.dart';
 
@@ -27,11 +27,9 @@ class TripEditScreen extends StatefulWidget {
 }
 
 class _TripEditScreenState extends State<TripEditScreen> {
-  static const _maxDays = 5, _maxPeople = 20;
-
   final _old = TripStore.instance.plan;
   late DateTime _start = _firstStart();
-  late int _days = (int.tryParse(widget.query['days'] ?? '') ?? _old?.days ?? 2).clamp(1, _maxDays);
+  late int _days = (int.tryParse(widget.query['days'] ?? '') ?? _old?.days ?? 2).clamp(1, TripPlan.maxDays);
   late int _people = _old?.people ?? 2;
   late final Set<Interest> _interests = {
     ...?_old?.interests,
@@ -49,12 +47,7 @@ class _TripEditScreenState extends State<TripEditScreen> {
   }
 
   static TextEditingController _money(int? v) =>
-      TextEditingController(text: v == null ? '' : const _Thousands().format('$v'));
-
-  static int? _read(TextEditingController c) {
-    final n = int.tryParse(c.text.replaceAll('.', ''));
-    return n == 0 ? null : n;
-  }
+      TextEditingController(text: v == null ? '' : const ThousandsFormatter().format('$v'));
 
   @override
   void dispose() {
@@ -86,8 +79,8 @@ class _TripEditScreenState extends State<TripEditScreen> {
       people: _people,
       interests: _interests,
       vehicle: _vehicle,
-      budget: _read(_budget),
-      foodPerDay: _read(_food),
+      budget: MoneyField.read(_budget),
+      foodPerDay: MoneyField.read(_food),
       out: keepOut ? _old.out : null,
       back: keepBack ? _old.back : null,
       note: _old?.note ?? '',
@@ -136,7 +129,7 @@ class _TripEditScreenState extends State<TripEditScreen> {
             label: 'Số ngày',
             value: _days,
             text: _days == 1 ? 'Đi về trong ngày' : '$_days ngày ${_days - 1} đêm',
-            max: _maxDays,
+            max: TripPlan.maxDays,
             onChanged: (v) => setState(() => _days = v),
           ),
           const SizedBox(height: 10),
@@ -144,7 +137,7 @@ class _TripEditScreenState extends State<TripEditScreen> {
             label: 'Số người',
             value: _people,
             text: '$_people người',
-            max: _maxPeople,
+            max: TripPlan.maxPeople,
             onChanged: (v) => setState(() => _people = v),
           ),
           const _Label('Bạn thích gì?', hint: 'Chọn một hoặc nhiều mục'),
@@ -170,9 +163,9 @@ class _TripEditScreenState extends State<TripEditScreen> {
             ],
           ),
           const _Label('Ngân sách cả nhóm', hint: 'Không bắt buộc'),
-          _MoneyField(controller: _budget, hint: 'Ví dụ 4.000.000'),
+          MoneyField(controller: _budget, hint: 'Ví dụ 4.000.000'),
           const _Label('Tiền ăn mỗi người mỗi ngày', hint: 'Không bắt buộc. App chưa có giá trung bình nên bạn tự ước tính.'),
-          _MoneyField(controller: _food, hint: 'Nhập số tiền'),
+          MoneyField(controller: _food, hint: 'Nhập số tiền'),
         ],
       ),
       bottomNavigationBar: SafeArea(
@@ -253,42 +246,5 @@ class _Stepper extends StatelessWidget {
         ],
       ),
     );
-  }
-}
-
-class _MoneyField extends StatelessWidget {
-  final TextEditingController controller;
-  final String hint;
-  const _MoneyField({required this.controller, required this.hint});
-
-  @override
-  Widget build(BuildContext context) {
-    const side = BorderSide(color: AppColors.border);
-    return TextField(
-      controller: controller,
-      keyboardType: TextInputType.number,
-      inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(9), const _Thousands()],
-      style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
-      decoration: InputDecoration(
-        hintText: hint,
-        hintStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w400, color: AppColors.muted),
-        suffixText: 'đ',
-        enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: side),
-      ),
-    );
-  }
-}
-
-/// Tự chấm hàng nghìn khi gõ: 4000000 → 4.000.000.
-class _Thousands extends TextInputFormatter {
-  const _Thousands();
-
-  String format(String digits) =>
-      digits.replaceAllMapped(RegExp(r'\B(?=(\d{3})+$)'), (_) => '.');
-
-  @override
-  TextEditingValue formatEditUpdate(TextEditingValue oldValue, TextEditingValue newValue) {
-    final text = format(newValue.text);
-    return TextEditingValue(text: text, selection: TextSelection.collapsed(offset: text.length));
   }
 }

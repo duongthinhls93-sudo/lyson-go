@@ -128,11 +128,19 @@ const knowledgeBase = [
   KnowledgeEntry(
     keywords: ['tỏi', 'đặc sản', 'quà', 'mua quà', 'hành tím', 'mang về'],
     answer: 'Tỏi là đặc sản nổi tiếng nhất của đảo. Tỏi cô đơn là loại củ chỉ có một tép.\n\n'
+        'Ngoài ra có tỏi đen, hành tím, rong biển, hải sản khô và nước mắm.\n\n'
         'Khi mua:\n'
         '• Hỏi rõ giá theo kg trước\n'
         '• Hỏi nguồn gốc, vì tỏi Lý Sơn đã được bảo hộ chỉ dẫn địa lý',
-    route: '/sight/sight_toi',
+    route: '/specialties',
     followUps: ['Quán ăn trên đảo', 'Đi đâu trên đảo?'],
+  ),
+
+  KnowledgeEntry(
+    keywords: ['chia tiền', 'tính tiền nhóm', 'chi tiêu nhóm', 'ai trả tiền'],
+    answer: 'App có sổ chia tiền. Bạn ghi ai trả khoản nào, app tính ai chuyển cho ai.',
+    route: '/trip/money',
+    followUps: ['Lập lịch trình 2 ngày', 'Mua đặc sản gì?'],
   ),
 
   // --- THỜI TIẾT ---
