@@ -40,7 +40,7 @@ Future<void> showFerryAlerts(BuildContext context, FerrySchedule? schedule, {Voi
   );
 }
 
-/// Chuông ở tab Đặt chỗ. Có chấm cam khi cảng đang cảnh báo hoặc ngừng tàu.
+/// Chuông ở tab Dịch vụ. Có chấm cam khi cảng đang cảnh báo hoặc ngừng tàu.
 class FerryBell extends StatefulWidget {
   final VoidCallback? onFindStay;
   const FerryBell({super.key, this.onFindStay});

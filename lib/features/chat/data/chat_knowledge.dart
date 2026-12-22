@@ -44,7 +44,7 @@ const knowledgeBase = [
     answer: 'Nếu tàu tạm dừng và bạn chưa về được:\n\n'
         '• Hỏi nơi đang ở về việc ở thêm đêm\n'
         '• Gọi cảng để hỏi đổi hoặc trả vé\n'
-        '• Bật "Báo khi tàu ngừng chạy" ở tab Tài khoản để nhận tin mới\n'
+        '• Bật "Báo khi tàu ngừng chạy" ở tab Cá nhân để nhận tin mới\n'
         '• Không thuê tàu cá hoặc ca nô nhỏ để vượt biển',
     route: '/booking?seg=tau',
     followUps: ['Lịch tàu hôm nay', 'Số khẩn cấp'],
@@ -168,7 +168,8 @@ const knowledgeBase = [
   ),
   KnowledgeEntry(
     keywords: ['bao lâu', 'mấy ngày', 'đi mấy ngày', 'lịch trình', 'kế hoạch', '2 ngày 1 đêm', '3 ngày'],
-    answer: 'App có lịch trình mẫu 1 ngày, 2 ngày 1 đêm và 3 ngày 2 đêm.\n\n'
+    answer: 'App có lịch trình mẫu 1 ngày, 2 ngày 1 đêm và 3 ngày 2 đêm. '
+        'Bạn cũng có thể lập chuyến đi riêng theo ngày đi, số người và sở thích.\n\n'
         'Giờ trong lịch trình chỉ để tham khảo. Giờ tàu thật xem ở mục Lịch tàu.',
     route: '/itinerary',
     followUps: ['Lịch tàu hôm nay', 'Đi đâu trên đảo?'],

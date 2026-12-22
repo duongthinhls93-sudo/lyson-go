@@ -18,6 +18,7 @@ import '../../../core/utils/vi_text.dart';
 import '../../../core/widgets/choice_pill.dart';
 import '../../../core/widgets/pressable.dart';
 import '../../listen/data/audio_guides.dart';
+import '../../passport/data/passport.dart';
 import '../widgets/place_marker.dart';
 import '../widgets/place_sheet.dart';
 
@@ -172,10 +173,7 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
     return 2 * r * math.asin(math.sqrt(h));
   }
 
-  static String _formatDistance(double meters) {
-    if (meters < 1000) return '${meters.round()} m';
-    return '${(meters / 1000).toStringAsFixed(1)} km';
-  }
+  static String _formatDistance(double meters) => formatMeters(meters);
 
   static String _formatTime(double meters, double speedKmh) {
     final minutes = (meters / 1000 / speedKmh * 60).round();
@@ -387,6 +385,11 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
     );
   }
 
+  static const _islands = [
+    ('Đảo Lớn', LatLng(15.3815, 109.1170), 14.2),
+    ('Đảo Bé', LatLng(15.4285, 109.0805), 15.6),
+  ];
+
   static const _filters = [
     ('all', 'Tất cả'),
     ('sight', 'Tham quan'),
@@ -512,6 +515,8 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
     );
   }
 
+  double? _away(MapPoint p) => _userLocation == null ? null : _distanceMeters(_userLocation!, p.position);
+
   Widget _pointTile(MapPoint p, VoidCallback onTap) => ListTile(
         onTap: onTap,
         leading: Icon(pointIcon(p), size: 20, color: AppColors.teal),
@@ -520,6 +525,13 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
           sightById(p.id)?.area ?? categoryInfo[p.category]?.label ?? '',
           style: const TextStyle(fontSize: 13, color: AppColors.muted),
         ),
+        trailing: switch (_away(p)) {
+          null => null,
+          final m => Text(
+              _formatDistance(m),
+              style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.teal),
+            ),
+        },
       );
 
   Widget _unpinnedTile(Sight s, VoidCallback onTap) => ListTile(
@@ -554,10 +566,33 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
       );
 
   void _showList() {
-    final points = _filteredPoints;
+    final near = _userLocation != null;
+    final points = [..._filteredPoints];
+    if (near) points.sort((a, b) => _away(a)!.compareTo(_away(b)!));
     final unpinned = _unpinned;
     _sheet((sheet) => [
-          _sheetTitle('Địa điểm'),
+          _sheetTitle(near ? 'Địa điểm gần tôi' : 'Địa điểm'),
+          if (near)
+            const Padding(
+              padding: EdgeInsets.fromLTRB(18, 0, 18, 6),
+              child: Text(
+                'Khoảng cách tính theo đường chim bay.',
+                style: TextStyle(fontSize: 13, color: AppColors.muted),
+              ),
+            )
+          else if (points.length > 1)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(18, 0, 18, 6),
+              child: OutlinedButton.icon(
+                onPressed: () async {
+                  Navigator.pop(sheet);
+                  await _locate();
+                  if (mounted && _userLocation != null) _showList();
+                },
+                icon: const Icon(LucideIcons.locateFixed, size: 17),
+                label: const Text('Xếp theo khoảng cách'),
+              ),
+            ),
           for (final p in points)
             _pointTile(p, () {
               Navigator.pop(sheet);
@@ -611,6 +646,26 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
               },
               icon: const Icon(LucideIcons.maximize, size: 17),
               label: const Text('Xem cả đảo'),
+            ),
+          ),
+          const SizedBox(height: 10),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 18),
+            child: Row(
+              spacing: 10,
+              children: [
+                for (final (label, center, zoom) in _islands)
+                  Expanded(
+                    child: OutlinedButton(
+                      onPressed: () {
+                        Navigator.pop(sheet);
+                        setState(() => _selected = null);
+                        _mapController.move(center, zoom);
+                      },
+                      child: Text(label),
+                    ),
+                  ),
+              ],
             ),
           ),
           const SizedBox(height: 14),

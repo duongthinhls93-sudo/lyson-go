@@ -1,0 +1,404 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../core/services/app_refresh.dart';
+import '../../../core/theme/app_theme.dart';
+import '../../../core/utils/money.dart';
+import '../../../core/utils/sun_times.dart';
+import '../../../core/widgets/pressable.dart';
+import '../../../core/widgets/section_title.dart';
+import '../../booking/data/ferry_service.dart';
+import '../../booking/screens/booking_screen.dart';
+import '../data/planner.dart';
+import '../data/trip_plan.dart';
+import '../widgets/leg_card.dart';
+import 'trip_edit_screen.dart';
+
+/// Chuyến đi của khách: tàu, lịch từng ngày, chi phí và ghi chú vé.
+class TripScreen extends StatefulWidget {
+  /// Chỉ truyền vào khi kiểm thử.
+  final FerrySchedule? schedule;
+  final String? today;
+  const TripScreen({super.key, this.schedule, this.today});
+
+  @override
+  State<TripScreen> createState() => _TripScreenState();
+}
+
+class _TripScreenState extends State<TripScreen> {
+  FerrySchedule? _schedule;
+  late final _note = TextEditingController(text: TripStore.instance.plan?.note);
+
+  @override
+  void initState() {
+    super.initState();
+    _schedule = widget.schedule;
+    if (_schedule == null) {
+      _load();
+      AppRefresh.instance.tick.addListener(_load);
+    }
+  }
+
+  @override
+  void dispose() {
+    AppRefresh.instance.tick.removeListener(_load);
+    _note.dispose();
+    super.dispose();
+  }
+
+  Future<void> _load() async {
+    final s = await FerryService.load();
+    if (mounted) setState(() => _schedule = s);
+  }
+
+  Future<void> _delete() async {
+    final yes = await showDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: const Text('Xoá chuyến đi?'),
+        content: const Text('Lịch, chuyến tàu đã chọn và ghi chú vé sẽ mất.'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(dialog, false), child: const Text('Giữ lại')),
+          TextButton(
+            onPressed: () => Navigator.pop(dialog, true),
+            style: TextButton.styleFrom(foregroundColor: AppColors.red),
+            child: const Text('Xoá'),
+          ),
+        ],
+      ),
+    );
+    if (yes != true || !mounted) return;
+    TripStore.instance.clear();
+    context.canPop() ? context.pop() : context.go('/itinerary');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: TripStore.instance,
+      builder: (context, _) {
+        final plan = TripStore.instance.plan;
+        return Scaffold(
+          appBar: AppBar(
+            title: const Text('Chuyến đi của tôi'),
+            actions: [
+              if (plan != null) ...[
+                IconButton(
+                  tooltip: 'Sửa chuyến đi',
+                  onPressed: () => context.push('/trip/edit'),
+                  icon: const Icon(LucideIcons.pencil, size: 20),
+                ),
+                IconButton(
+                  tooltip: 'Xoá chuyến đi',
+                  onPressed: _delete,
+                  icon: const Icon(LucideIcons.trash2, size: 20),
+                ),
+              ],
+            ],
+          ),
+          body: plan == null ? _empty(context) : _body(plan),
+        );
+      },
+    );
+  }
+
+  Widget _empty(BuildContext context) => Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Text('Bạn chưa lập chuyến đi nào.', style: TextStyle(fontSize: 15)),
+              const SizedBox(height: 16),
+              ElevatedButton(onPressed: () => context.push('/trip/edit'), child: const Text('Lập chuyến đi')),
+            ],
+          ),
+        ),
+      );
+
+  Widget _body(TripPlan plan) {
+    final today = widget.today ?? isoDate(vnToday());
+    final schedule = buildSchedule(plan);
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(18, 4, 18, 32),
+      children: [
+        Text(
+          [
+            plan.days == 1 ? 'Đi về trong ngày' : '${plan.days} ngày ${plan.nights} đêm',
+            '${plan.people} người',
+            if (plan.interests.isNotEmpty) plan.interests.map((i) => i.label).join(', '),
+          ].join(' · '),
+          style: const TextStyle(fontSize: 14, height: 1.5, color: AppColors.muted),
+        ),
+        const SizedBox(height: 16),
+        const SectionTitle('Tàu'),
+        const SizedBox(height: 10),
+        for (final outbound in [true, false]) ...[
+          LegCard(
+            plan: plan,
+            outbound: outbound,
+            schedule: _schedule,
+            today: today,
+            onChoose: (leg) => TripStore.instance.save(TripStore.instance.plan!.withLeg(outbound: outbound, leg: leg)),
+          ),
+          const SizedBox(height: 10),
+        ],
+        if (plan.tooShort)
+          const Text(
+            'Hai chuyến này quá sát giờ nhau, không đủ thời gian trên đảo. Hãy đổi một chuyến hoặc thêm ngày.',
+            style: TextStyle(fontSize: 14, height: 1.5, fontWeight: FontWeight.w600, color: AppColors.redText),
+          ),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: TextButton(
+            onPressed: () => BookingScreen.open(context, 'tau'),
+            style: TextButton.styleFrom(padding: EdgeInsets.zero, minimumSize: const Size(44, 44)),
+            child: const Text('Xem lịch tàu và hỏi vé'),
+          ),
+        ),
+        for (final (i, items) in schedule.indexed) ...[
+          const SizedBox(height: 16),
+          SectionTitle('Ngày ${i + 1}'),
+          Text(
+            dayLabel(DateTime(plan.start.year, plan.start.month, plan.start.day + i)),
+            style: const TextStyle(fontSize: 13, color: AppColors.muted),
+          ),
+          const SizedBox(height: 10),
+          Container(
+            padding: const EdgeInsets.fromLTRB(14, 4, 4, 4),
+            decoration: BoxDecoration(
+              color: AppColors.surface,
+              border: Border.all(color: AppColors.border),
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: Column(
+              children: [
+                for (final (k, item) in items.indexed) ...[
+                  if (k > 0) const Divider(height: 1, color: AppColors.borderLight),
+                  _ItemRow(
+                    item: item,
+                    onSkip: item.activity == null
+                        ? null
+                        : () => TripStore.instance.save(plan.withSkipped({...plan.skipped, item.activity!.id})),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ],
+        const SizedBox(height: 10),
+        if (plan.skipped.isNotEmpty)
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton(
+              onPressed: () => TripStore.instance.save(plan.withSkipped(const {})),
+              style: TextButton.styleFrom(padding: EdgeInsets.zero, minimumSize: const Size(44, 44)),
+              child: Text('Thêm lại ${plan.skipped.length} nơi đã bỏ'),
+            ),
+          ),
+        const Text(
+          'Giờ tham quan do app xếp để tham khảo. Cần kiểm tra lại với cảng Sa Kỳ trước khi đi.',
+          style: TextStyle(fontSize: 13, height: 1.5, color: AppColors.muted),
+        ),
+        const SizedBox(height: 22),
+        const SectionTitle('Chi phí cả nhóm'),
+        const SizedBox(height: 10),
+        CostCard(plan: plan, ferryPrice: _anyPrice()),
+        const SizedBox(height: 22),
+        const SectionTitle('Mã vé, ghi chú'),
+        const SizedBox(height: 10),
+        TextField(
+          controller: _note,
+          minLines: 2,
+          maxLines: 5,
+          onChanged: (v) => TripStore.instance.save(TripStore.instance.plan!.withNote(v)),
+          style: const TextStyle(fontSize: 15, height: 1.5),
+          decoration: InputDecoration(
+            hintText: 'Mã đặt vé, số phòng, số điện thoại chủ nhà',
+            hintStyle: const TextStyle(fontSize: 14, color: AppColors.muted),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(14),
+              borderSide: const BorderSide(color: AppColors.border),
+            ),
+          ),
+        ),
+        const SizedBox(height: 10),
+        const Text(
+          'Chuyến đi chỉ lưu trên điện thoại này.',
+          style: TextStyle(fontSize: 13, color: AppColors.muted),
+        ),
+      ],
+    );
+  }
+
+  /// Giá vé đang có trong lịch cảng, để ước tính khi khách chưa chọn chuyến.
+  String? _anyPrice() {
+    for (final d in _schedule?.days ?? const <FerryDay>[]) {
+      for (final f in d.ferries) {
+        if (f.price.isNotEmpty) return f.price;
+      }
+    }
+    return null;
+  }
+}
+
+class _ItemRow extends StatelessWidget {
+  final PlanItem item;
+  final VoidCallback? onSkip;
+  const _ItemRow({required this.item, this.onSkip});
+
+  @override
+  Widget build(BuildContext context) {
+    final sight = item.activity?.sightId;
+    final text = Padding(
+      padding: const EdgeInsets.symmetric(vertical: 11),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            item.title,
+            style: TextStyle(
+              fontSize: 14.5,
+              fontWeight: FontWeight.w600,
+              color: sight == null ? AppColors.text : AppColors.teal,
+            ),
+          ),
+          if (item.note.isNotEmpty) ...[
+            const SizedBox(height: 2),
+            Text(item.note, style: const TextStyle(fontSize: 13, height: 1.4, color: AppColors.muted)),
+          ],
+        ],
+      ),
+    );
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(top: 11),
+          child: SizedBox(
+            width: MediaQuery.textScalerOf(context).scale(54),
+            child: Text(clock(item.start),
+                style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.textSecondary)),
+          ),
+        ),
+        Expanded(
+          child: sight == null ? text : Pressable(onTap: () => context.push('/sight/$sight'), child: text),
+        ),
+        if (onSkip != null)
+          IconButton(
+            tooltip: 'Bỏ ${item.title}',
+            onPressed: onSkip,
+            icon: const Icon(LucideIcons.x, size: 17, color: AppColors.muted),
+          )
+        else
+          const SizedBox(width: 10),
+      ],
+    );
+  }
+}
+
+class CostCard extends StatelessWidget {
+  final TripPlan plan;
+  final String? ferryPrice;
+  const CostCard({super.key, required this.plan, this.ferryPrice});
+
+  @override
+  Widget build(BuildContext context) {
+    final lines = estimateCost(plan, ferryPrice: ferryPrice);
+    final total = totalOf(lines);
+    final missing = lines.where((l) => l.amount == null).map((l) => l.label.toLowerCase()).toList();
+    final budget = plan.budget;
+    final n = plan.people;
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        border: Border.all(color: AppColors.border),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (final l in lines)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(l.label, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+                        Text(l.detail, style: const TextStyle(fontSize: 13, height: 1.4, color: AppColors.muted)),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      l.amount == null ? 'Chưa tính' : vndRange(l.amount!.low, l.amount!.high),
+                      textAlign: TextAlign.right,
+                      style: TextStyle(fontSize: 14, color: l.amount == null ? AppColors.muted : AppColors.text),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          const Divider(height: 1, color: AppColors.border),
+          const SizedBox(height: 12),
+          const Text('Tổng dự tính', style: TextStyle(fontSize: 13, color: AppColors.muted)),
+          Text(vndRange(total.low, total.high), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+          if (n > 1)
+            Text('Mỗi người ${vndRange(total.low ~/ n, total.high ~/ n)}',
+                style: const TextStyle(fontSize: 13, height: 1.5, color: AppColors.textSecondary)),
+          if (missing.isNotEmpty)
+            Text('Chưa gồm ${missing.join(', ')}.',
+                style: const TextStyle(fontSize: 13, height: 1.5, color: AppColors.textSecondary)),
+          if (budget != null) ...[
+            const SizedBox(height: 10),
+            _BudgetNote(budget: budget, low: total.low, high: total.high),
+          ],
+          const SizedBox(height: 10),
+          const Text(
+            'Tính từ giá trong app, để tham khảo. Nên gọi hỏi lại trước khi đặt.',
+            style: TextStyle(fontSize: 13, height: 1.5, color: AppColors.muted),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _BudgetNote extends StatelessWidget {
+  final int budget;
+  final int low;
+  final int high;
+  const _BudgetNote({required this.budget, required this.low, required this.high});
+
+  @override
+  Widget build(BuildContext context) {
+    final over = low > budget;
+    final text = over
+        ? 'Vượt ngân sách ${vnd(budget)} ít nhất ${vnd(low - budget)}.'
+        : high <= budget
+            ? 'Trong ngân sách ${vnd(budget)}, còn khoảng ${vnd(budget - high)}.'
+            : 'Vừa ngân sách ${vnd(budget)} nếu chọn mức giá thấp.';
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: over ? AppColors.alertBg : AppColors.tealLight,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Text(
+        text,
+        style: TextStyle(
+          fontSize: 14,
+          height: 1.4,
+          fontWeight: FontWeight.w600,
+          color: over ? AppColors.redText : AppColors.tealDark,
+        ),
+      ),
+    );
+  }
+}

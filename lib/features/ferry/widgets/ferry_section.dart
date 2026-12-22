@@ -28,7 +28,7 @@ int defaultDay(List<FerryDay> days, DateTime vnNow) {
   return next >= 0 ? next : (today < 0 ? 0 : today);
 }
 
-/// Mục Lịch tàu trong tab Đặt chỗ: chọn chiều, chọn ngày, danh sách chuyến.
+/// Mục Lịch tàu trong tab Dịch vụ: chọn chiều, chọn ngày, danh sách chuyến.
 class FerrySection extends StatefulWidget {
   final VoidCallback onFindStay;
   const FerrySection({super.key, required this.onFindStay});

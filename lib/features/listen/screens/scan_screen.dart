@@ -7,6 +7,8 @@ import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../passport/data/passport.dart';
+import '../../sights/data/sights.dart';
 import '../data/audio_guides.dart';
 import '../widgets/scan_frame.dart';
 
@@ -63,6 +65,11 @@ class _ScanScreenState extends State<ScanScreen> {
         _done = true;
         _forget?.cancel();
         HapticFeedback.mediumImpact();
+        if (Passport.instance.stamp(id)) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('Đã đóng dấu ${sightById(id)!.name} vào Hộ chiếu Lý Sơn.')),
+          );
+        }
         context.pushReplacement('/listen/$id', extra: listenFromApp);
         return;
       }

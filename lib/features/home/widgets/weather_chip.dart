@@ -6,6 +6,19 @@ import '../../../core/widgets/pressable.dart';
 import '../data/weather_service.dart';
 import 'weather_card.dart';
 
+void showWeatherSheet(BuildContext context) {
+  showModalBottomSheet<void>(
+    context: context,
+    backgroundColor: AppColors.ground,
+    showDragHandle: true,
+    isScrollControlled: true,
+    useRootNavigator: true,
+    builder: (_) => const SafeArea(
+      child: SingleChildScrollView(padding: EdgeInsets.fromLTRB(18, 0, 18, 24), child: WeatherCard()),
+    ),
+  );
+}
+
 /// Nhiệt độ hiện tại. Bấm để xem gió, sóng và lời khuyên.
 class WeatherChip extends StatefulWidget {
   const WeatherChip({super.key});
@@ -35,25 +48,12 @@ class _WeatherChipState extends State<WeatherChip> {
     if (mounted && result.data != null) setState(() => _now = result.data);
   }
 
-  void _open() {
-    showModalBottomSheet<void>(
-      context: context,
-      backgroundColor: AppColors.ground,
-      showDragHandle: true,
-      isScrollControlled: true,
-      useRootNavigator: true,
-      builder: (_) => const SafeArea(
-        child: SingleChildScrollView(padding: EdgeInsets.fromLTRB(18, 0, 18, 24), child: WeatherCard()),
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final w = _now;
     final text = w == null ? 'Thời tiết' : '${w.temp.round()}°C';
     return Pressable(
-      onTap: _open,
+      onTap: () => showWeatherSheet(context),
       label: w == null ? 'Xem thời tiết' : 'Xem thời tiết, ${w.description}',
       child: Container(
         constraints: const BoxConstraints(minHeight: 44),

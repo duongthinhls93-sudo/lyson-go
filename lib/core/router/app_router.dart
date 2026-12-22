@@ -20,6 +20,9 @@ import '../../features/listen/screens/listen_list_screen.dart';
 import '../../features/listen/data/audio_guides.dart';
 import '../../features/listen/screens/listen_screen.dart';
 import '../../features/listen/screens/scan_screen.dart';
+import '../../features/passport/screens/passport_screen.dart';
+import '../../features/trip/screens/trip_edit_screen.dart';
+import '../../features/trip/screens/trip_screen.dart';
 
 final _rootNavigatorKey = GlobalKey<NavigatorState>();
 
@@ -93,7 +96,7 @@ final appRouter = GoRouter(
     GoRoute(
       parentNavigatorKey: _rootNavigatorKey,
       path: '/ferry',
-      // Địa chỉ cũ, còn dùng trong thông báo đẩy: mở mục Lịch tàu ở tab Đặt chỗ.
+      // Địa chỉ cũ, còn dùng trong thông báo đẩy: mở mục Lịch tàu ở tab Dịch vụ.
       redirect: (_, __) {
         Future.microtask(() => BookingScreen.requestedSegment.value = 'tau');
         return '/booking';
@@ -110,6 +113,21 @@ final appRouter = GoRouter(
       builder: (_, state) => ItineraryDetailScreen(
         itineraryId: state.pathParameters['id']!,
       ),
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
+      path: '/trip',
+      builder: (_, __) => const TripScreen(),
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
+      path: '/trip/edit',
+      builder: (_, state) => TripEditScreen(query: state.uri.queryParameters),
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
+      path: '/passport',
+      builder: (_, __) => const PassportScreen(),
     ),
     GoRoute(
       parentNavigatorKey: _rootNavigatorKey,

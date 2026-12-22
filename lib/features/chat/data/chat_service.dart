@@ -4,6 +4,7 @@ import '../../booking/data/ferry_service.dart';
 import '../../booking/data/sample_places.dart';
 import '../../sights/data/sights.dart';
 import 'chat_knowledge.dart';
+import 'chat_smart.dart';
 
 class ChatMessage {
   final String text;
@@ -32,6 +33,12 @@ class ChatService {
 
   Future<ChatMessage> getResponse(String input) async {
     final entry = findEntry(input);
+    // Câu có số tiền, địa điểm hoặc số ngày cụ thể thì tính từ dữ liệu, trừ chuyện khẩn cấp.
+    if (entry?.live != LiveTopic.emergency) {
+      if (smartAnswer(input) case final s?) {
+        return ChatMessage(text: s.text, isUser: false, route: s.route, followUps: s.followUps);
+      }
+    }
     if (entry != null) {
       return ChatMessage(
         text: await _answer(entry),
@@ -53,7 +60,7 @@ class ChatService {
         text: 'Chào bạn! Bạn có thể hỏi mình về lịch tàu, chỗ ở, ăn uống, '
             'điểm đến, thuê xe hoặc cách chuẩn bị chuyến đi.',
         isUser: false,
-        followUps: ['Lịch tàu hôm nay', 'Lần đầu đến Lý Sơn', 'Đi đâu trên đảo?'],
+        followUps: ['Lịch tàu hôm nay', 'Lập lịch 2 ngày', 'Đi đâu trên đảo?'],
       );
     }
 

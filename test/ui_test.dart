@@ -18,6 +18,11 @@ import 'package:lyson_go/features/itinerary/data/itinerary_data.dart';
 import 'package:lyson_go/features/itinerary/screens/itinerary_detail_screen.dart';
 import 'package:lyson_go/features/itinerary/screens/itinerary_screen.dart';
 import 'package:lyson_go/features/sights/screens/sight_list_screen.dart';
+import 'package:lyson_go/features/passport/data/passport.dart';
+import 'package:lyson_go/features/passport/screens/passport_screen.dart';
+import 'package:lyson_go/features/trip/data/trip_plan.dart';
+import 'package:lyson_go/features/trip/screens/trip_edit_screen.dart';
+import 'package:lyson_go/features/trip/screens/trip_screen.dart';
 
 FerrySchedule _stopped() => FerrySchedule.fromJson({
       'source': 'cangsaky.com.vn',
@@ -59,11 +64,24 @@ void main() {
     'Trang chủ': () => const HomeScreen(),
     'Điểm đến': () => const SightListScreen(),
     'Đã lưu': () => const SightListScreen(savedOnly: true),
-    'Đặt chỗ': () => const BookingScreen(),
-    'Lịch trình': () => const ItineraryScreen(),
+    'Dịch vụ': () => const BookingScreen(),
+    'Chuyến đi': () => const ItineraryScreen(),
     for (final it in sampleItineraries) 'Lịch trình ${it.id}': () => ItineraryDetailScreen(itineraryId: it.id),
+    'Lập chuyến đi': () => const TripEditScreen(),
+    'Chuyến đi của tôi': () {
+      const leg = FerryLeg(depart: '09:00', arrive: '09:45', boat: 'Siêu Tốc Hòa Bình', price: '180.000đ');
+      TripStore.instance.save(TripPlan(
+        start: DateTime(2026, 12, 22), days: 3, people: 5, budget: 2000000, foodPerDay: 200000,
+        interests: Interest.values.toSet(), out: leg, back: leg, skipped: const {'toi'}, //
+      ));
+      return TripScreen(schedule: _stopped(), today: '2026-12-22');
+    },
+    'Hộ chiếu': () {
+      Passport.instance.stamp('sight_tovo', at: DateTime(2026, 12, 22));
+      return const PassportScreen();
+    },
     'Cẩm nang': () => const HandbookScreen(),
-    'Tài khoản': () => const AccountScreen(),
+    'Cá nhân': () => const AccountScreen(),
     'Cơ sở': () => PlaceDetailScreen(placeId: samplePlaces.first.id),
   };
   for (final MapEntry(key: name, value: build) in screens.entries) {

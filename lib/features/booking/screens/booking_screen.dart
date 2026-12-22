@@ -13,7 +13,7 @@ import '../../../core/widgets/choice_pill.dart';
 class BookingScreen extends StatefulWidget {
   const BookingScreen({super.key});
 
-  /// Mục cần mở khi vào tab Đặt chỗ từ nơi khác: tau, stay, eat, tour, bike.
+  /// Mục cần mở khi vào tab Dịch vụ từ nơi khác: tau, stay, eat, tour, bike.
   static final requestedSegment = ValueNotifier<String?>(null);
 
   static void open(BuildContext context, String segment) {
@@ -68,7 +68,7 @@ class _BookingScreenState extends State<BookingScreen> {
           Row(
             children: [
               const Expanded(
-                child: Text('Đặt chỗ', style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700, letterSpacing: -0.5)),
+                child: Text('Dịch vụ', style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700, letterSpacing: -0.5)),
               ),
               FerryBell(onFindStay: () => _selectSeg('stay')),
             ],
