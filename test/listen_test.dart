@@ -57,8 +57,10 @@ void main() {
     for (final g in audioGuides) {
       expect(sightById(g.sightId), isNotNull, reason: g.sightId);
       expect(sightById(g.sightId)!.sources, isNotEmpty);
-      expect(File(g.asset).lengthSync(), greaterThan(50000), reason: g.asset);
-      expect(g.seconds, greaterThan(20));
+      for (final v in GuideVoice.values) {
+        expect(File(g.assetFor(v)).lengthSync(), greaterThan(100000), reason: g.assetFor(v));
+        expect(g.durationFor(v).inSeconds, inInclusiveRange(20, 120));
+      }
       expect(g.transcript, scripts[g.sightId]);
     }
   });
@@ -109,6 +111,39 @@ void main() {
       await tester.tap(find.byTooltip('Tạm dừng'));
       await tester.pump();
       expect(audio.calls, ['play', 'seek 10', 'seek 0', 'seek 0', 'speed 1.25', 'pause']);
+    });
+
+    testWidgets('đổi giọng: nghe tiếp bằng file mới, giữ tốc độ, nhớ lựa chọn', (tester) async {
+      final opened = <String>[];
+      final players = <_FakeAudio>[];
+      GuideAudio.create = (asset, _) {
+        opened.add(asset);
+        players.add(_FakeAudio());
+        return players.last;
+      };
+      addTearDown(() => GuideVoice.chosen.value = GuideVoice.female);
+      tester.view.physicalSize = const Size(390, 2000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(_app('/listen/sight_tovo'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Giọng nam'));
+      await tester.pumpAndSettle();
+      expect(players[1].calls, isEmpty, reason: 'chưa bấm nghe thì không tự phát');
+      await tester.tap(find.text('Nhanh'));
+      await tester.tap(find.byTooltip('Nghe'));
+      await tester.pump();
+      await tester.tap(find.text('Giọng nữ'));
+      await tester.pumpAndSettle();
+      expect(players[1].calls, ['speed 1.25', 'play', 'pause']);
+      expect(players[2].calls, ['speed 1.25', 'play']);
+      await tester.tap(find.text('Giọng nam'));
+      await tester.pumpAndSettle();
+      expect(opened, [
+        for (final v in ['female', 'male', 'female', 'male']) 'assets/audio/sight_tovo_$v.mp3',
+      ]);
+      expect(GuideVoice.chosen.value, GuideVoice.male);
+      expect(tester.takeException(), isNull);
     });
 
     testWidgets('không phát được thì báo rõ và cho bấm lại', (tester) async {

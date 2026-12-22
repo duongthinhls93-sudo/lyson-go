@@ -1,49 +1,87 @@
-"""Tạo file đọc thuyết minh từ scripts.json.
+"""Tạo file đọc thuyết minh từ scripts.json, mỗi bài một giọng nữ và một giọng nam.
 
-Cách dùng: python make_audio.py <thư mục mô hình vi_VN-vais1000-medium> [thư mục ra]
-Cần: pip install "sherpa-onnx<2" numpy (bản 2 không còn kèm phiên âm), và ffmpeg.
-Mô hình giọng: Piper vi_VN-vais1000-medium, dữ liệu VAIS1000, giấy phép CC BY 4.0.
+Cách dùng: python make_audio.py [mã điểm ...]     (bỏ trống là làm hết)
+           python make_audio.py --only-dart       (chỉ cập nhật thời lượng, không tạo giọng)
+Cần: pip install vieneu faster-whisper jiwer librosa, và ffmpeg. Mô hình tự tải từ Hugging Face.
+Giọng: VieNeu-TTS v3 Turbo của Phạm Nguyễn Ngọc Bảo, giấy phép Apache 2.0.
 
-Điểm nào có người thu giọng thật thì chép file mp3 đè vào assets/audio và
-chạy lại với --only-dart để cập nhật thời lượng (không tạo lại giọng máy).
+Mỗi đoạn được phần mềm nhận dạng tiếng nói (Whisper) chép lại và so với lời gốc.
+Chưa đủ rõ thì đọc lại, tối đa TAKES lần, rồi lấy bản rõ nhất.
+
+Có người thu giọng thật thì chép file mp3 đè vào assets/audio rồi chạy --only-dart.
 """
-import json, os, subprocess, sys, wave
-from concurrent.futures import ThreadPoolExecutor
+import json, os, re, subprocess, sys, unicodedata, wave
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 OUT = os.path.join(ROOT, 'assets', 'audio')
 
+# Tên trong app -> giọng dựng sẵn của VieNeu-TTS.
+VOICES = {'female': 'Quỳnh Anh', 'male': 'Thiện Minh'}
+TAKES, GOOD = 3, 0.07
 
-def speak(model_dir, scripts):
+NUMBERS = [
+    ('một nghìn chín trăm chín mươi tư', '1994'), ('hai nghìn không trăm lẻ chín', '2009'),
+    ('hai nghìn không trăm hai mươi lăm', '2025'), ('hai nghìn không trăm hai mươi', '2020'),
+    ('một trăm sáu mươi chín', '169'), ('hai mươi lăm', '25'), ('hai mươi bốn', '24'), ('hai mươi', '20'),
+    ('ba mươi', '30'), ('mười bảy', '17'), ('xvii', '17'), ('tháng chín', 'tháng 9'), ('tháng giêng', 'tháng 1'),
+    ('ba mét', '3 mét'), ('ba xan', 'bazan'), ('basen', 'bazan'), ('một tép', '1 tép'), ('ký', 'kg'),
+]
+
+
+def sounds(text):
+    """Đưa về cách phát âm: số viết chữ hay chữ số, tr/ch, s/x, d/gi/r coi như nhau."""
+    s = unicodedata.normalize('NFC', text.lower())
+    s = re.sub(r'\s+', ' ', re.sub(r'[^\w\s]', ' ', s)).strip()
+    s = re.sub(r'(\d) ?m\b', r'\1 mét', s)
+    for a, b in NUMBERS:
+        s = re.sub(rf'\b{a}\b', b, s)
+    s = s.replace('uỷ', 'ủy').replace('mỹ', 'mĩ')
+    return ' '.join(re.sub(r'^(gi|r)(?=\w)', 'd', re.sub(r'^s', 'x', re.sub(r'^tr', 'ch', w))) for w in s.split())
+
+
+def speak(only):
+    import jiwer, librosa
     import numpy as np
-    import sherpa_onnx
-    vits = sherpa_onnx.OfflineTtsVitsModelConfig(
-        model=os.path.join(model_dir, 'vi_VN-vais1000-medium.onnx'),
-        tokens=os.path.join(model_dir, 'tokens.txt'),
-        data_dir=os.path.join(model_dir, 'espeak-ng-data'),
-    )
-    tts = sherpa_onnx.OfflineTts(sherpa_onnx.OfflineTtsConfig(
-        model=sherpa_onnx.OfflineTtsModelConfig(vits=vits, num_threads=4)))
+    from faster_whisper import WhisperModel
+    from vieneu import Vieneu
 
-    def one(item):
-        sight, paragraphs = item
-        parts = []
-        for p in paragraphs:
-            for s in [x.strip() for x in p.replace('. ', '.\n').split('\n') if x.strip()]:
-                a = tts.generate(s, sid=0, speed=0.66)
-                rate = a.sample_rate
-                parts += [np.asarray(a.samples, dtype=np.float32), np.zeros(int(rate * .45), np.float32)]
-            parts.append(np.zeros(int(rate * .5), np.float32))
-        wav = os.path.join(OUT, sight + '.wav')
-        with wave.open(wav, 'wb') as w:
-            w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate)
-            w.writeframes((np.clip(np.concatenate(parts), -1, 1) * 32767).astype('<i2').tobytes())
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', wav, '-af', 'loudnorm=I=-16:TP=-1.5', '-ar', '44100',
-                        '-ac', '1', '-b:a', '64k', wav[:-4] + '.mp3'], check=True)
-        os.remove(wav)
+    tts = Vieneu()
+    asr = WhisperModel('large-v3-turbo', device='cpu', compute_type='int8')
+    rate = 48000
 
-    list(map(one, scripts.items()))
+    def errors(audio, text):
+        heard, _ = asr.transcribe(librosa.resample(audio, orig_sr=rate, target_sr=16000), language='vi')
+        heard = ' '.join(s.text for s in heard)
+        return jiwer.wer(sounds(text), sounds(heard)), heard
+
+    for sight, paragraphs in load().items():
+        if only and sight not in only:
+            continue
+        for key, voice in VOICES.items():
+            parts = []
+            for text in paragraphs:
+                best = None
+                for _ in range(TAKES):
+                    audio = np.asarray(tts.infer(text, voice=voice), dtype=np.float32)
+                    wer, heard = errors(audio, text)
+                    if best is None or wer < best[0]:
+                        best = (wer, audio, heard)
+                    if wer <= GOOD:
+                        break
+                print(f'{sight} {key} {best[0]:.2f}' + (f' | {text} | {best[2]}' if best[0] > GOOD else ''), flush=True)
+                parts += [librosa.effects.trim(best[1], top_db=45)[0], np.zeros(int(rate * .65), np.float32)]
+            wav = os.path.join(OUT, f'{sight}_{key}.wav')
+            with wave.open(wav, 'wb') as w:
+                w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate)
+                w.writeframes((np.clip(np.concatenate(parts), -1, 1) * 32767).astype('<i2').tobytes())
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', wav, '-af', 'loudnorm=I=-16:TP=-1.5', '-ar', '48000',
+                            '-ac', '1', '-b:a', '80k', wav[:-4] + '.mp3'], check=True)
+            os.remove(wav)
+
+
+def load():
+    return json.load(open(os.path.join(HERE, 'scripts.json'), encoding='utf-8'))
 
 
 def seconds(path):
@@ -52,20 +90,20 @@ def seconds(path):
 
 
 def main():
-    scripts = json.load(open(os.path.join(HERE, 'scripts.json'), encoding='utf-8'))
-    if sys.argv[1] != '--only-dart':
-        speak(sys.argv[1], scripts)
+    if sys.argv[1:] != ['--only-dart']:
+        speak(sys.argv[1:])
     lines = ["// File tạo tự động bởi tools/audio/make_audio.py. Sửa lời đọc trong tools/audio/scripts.json.",
              "import 'audio_guides.dart';", '', 'const generatedGuides = <AudioGuide>[']
-    for sight, paragraphs in scripts.items():
-        lines += ['  AudioGuide(', f"    sightId: '{sight}',", f"    asset: 'assets/audio/{sight}.mp3',",
-                  f"    seconds: {seconds(os.path.join(OUT, sight + '.mp3'))},", '    transcript: [']
+    for sight, paragraphs in load().items():
+        lines += ['  AudioGuide(', f"    sightId: '{sight}',", '    seconds: {']
+        lines += [f"      GuideVoice.{v}: {seconds(os.path.join(OUT, f'{sight}_{v}.mp3'))}," for v in VOICES]
+        lines += ['    },', '    transcript: [']
         lines += [f"      '{p}'," for p in paragraphs]
         lines += ['    ],', '  ),']
     lines += ['];', '']
     target = os.path.join(ROOT, 'lib', 'features', 'listen', 'data', 'audio_guides.g.dart')
-    os.makedirs(os.path.dirname(target), exist_ok=True)
     open(target, 'w', encoding='utf-8').write('\n'.join(lines))
 
 
-main()
+if __name__ == '__main__':
+    main()
