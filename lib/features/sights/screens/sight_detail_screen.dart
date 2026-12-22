@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../core/theme/app_theme.dart';
@@ -34,7 +35,7 @@ class SightDetailScreen extends StatelessWidget {
                 shape: const CircleBorder(),
                 child: IconButton(
                   tooltip: 'Quay lại',
-                  icon: const Icon(Icons.arrow_back, color: AppColors.text, size: 20),
+                  icon: const Icon(LucideIcons.arrowLeft, color: AppColors.text, size: 20),
                   onPressed: () => context.canPop() ? context.pop() : context.go('/home'),
                 ),
               ),
@@ -56,7 +57,7 @@ class SightDetailScreen extends StatelessWidget {
                   const SizedBox(height: 6),
                   Row(
                     children: [
-                      const Icon(Icons.place_outlined, size: 18, color: AppColors.teal),
+                      const Icon(LucideIcons.mapPin, size: 18, color: AppColors.teal),
                       const SizedBox(width: 6),
                       Expanded(
                         child: Text(
@@ -75,7 +76,7 @@ class SightDetailScreen extends StatelessWidget {
                     const SizedBox(height: 20),
                     ElevatedButton.icon(
                       onPressed: () => context.push('/listen/${sight.id}', extra: listenFromApp),
-                      icon: const Icon(Icons.headphones_rounded, size: 20),
+                      icon: const Icon(LucideIcons.headphones, size: 20),
                       label: Text('Nghe thuyết minh (${guide.length})'),
                       style: ElevatedButton.styleFrom(minimumSize: const Size(double.infinity, 48)),
                     ),
@@ -89,7 +90,7 @@ class SightDetailScreen extends StatelessWidget {
                           MapFocus.pointId.value = sight.mapPointId;
                           context.go('/map');
                         },
-                        icon: const Icon(Icons.map_outlined, size: 18),
+                        icon: const Icon(LucideIcons.map, size: 18),
                         label: const Text('Xem trên bản đồ'),
                         style: OutlinedButton.styleFrom(minimumSize: const Size(0, 48)),
                       ),
@@ -97,11 +98,11 @@ class SightDetailScreen extends StatelessWidget {
                   ],
                   if (sight.facts.isNotEmpty) ...[
                     const SizedBox(height: 24),
-                    _Section(title: 'Thông tin', icon: Icons.info_outline_rounded, items: sight.facts),
+                    _Section(title: 'Thông tin', icon: LucideIcons.info, items: sight.facts),
                   ],
                   if (sight.tips.isNotEmpty) ...[
                     const SizedBox(height: 12),
-                    _Section(title: 'Lưu ý khi đến', icon: Icons.tips_and_updates_outlined, items: sight.tips),
+                    _Section(title: 'Lưu ý khi đến', icon: LucideIcons.lightbulb, items: sight.tips),
                   ],
                   const SizedBox(height: 24),
                   _Credits(sight: sight),
@@ -209,7 +210,7 @@ class _NoPhoto extends StatelessWidget {
       child: const Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.photo_outlined, size: 44, color: AppColors.teal),
+          Icon(LucideIcons.image, size: 44, color: AppColors.teal),
           SizedBox(height: 8),
           Text('Chưa có ảnh', style: TextStyle(fontSize: 14, color: AppColors.tealDark)),
         ],

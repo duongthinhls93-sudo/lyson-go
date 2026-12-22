@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../theme/app_theme.dart';
 import 'push_service.dart';
 
@@ -79,7 +80,7 @@ class _PushOptInCardState extends State<PushOptInCard> {
               Padding(
                 padding: const EdgeInsets.only(top: 2),
                 child: Icon(
-                  state == PushState.on ? Icons.notifications_active_outlined : Icons.notifications_none,
+                  state == PushState.on ? LucideIcons.bellRing : LucideIcons.bell,
                   color: AppColors.teal,
                   size: 22,
                 ),

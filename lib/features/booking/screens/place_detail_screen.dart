@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../core/data/service_kinds.dart';
 import '../../../core/theme/app_theme.dart';
@@ -32,7 +33,7 @@ class PlaceDetailScreen extends StatelessWidget {
                   const SizedBox(height: 12),
                   Row(
                     children: [
-                      Icon(Icons.rate_review_outlined, size: 18, color: AppColors.muted),
+                      Icon(LucideIcons.messageSquareText, size: 18, color: AppColors.muted),
                       const SizedBox(width: 6),
                       Text(
                         'Chưa có đánh giá',
@@ -41,15 +42,15 @@ class PlaceDetailScreen extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 16),
-                  _infoRow(Icons.location_on_outlined, place.address),
+                  _infoRow(LucideIcons.mapPin, place.address),
                   if (place.hasPhone) ...[
                     const SizedBox(height: 10),
-                    _infoRow(Icons.phone_outlined, place.phone),
+                    _infoRow(LucideIcons.phone, place.phone),
                   ],
                   const SizedBox(height: 10),
-                  _infoRow(Icons.access_time_outlined, place.hours),
+                  _infoRow(LucideIcons.clock, place.hours),
                   const SizedBox(height: 10),
-                  _infoRow(Icons.payments_outlined, place.hasPrice ? place.priceRange : 'Chưa cập nhật giá'),
+                  _infoRow(LucideIcons.banknote, place.hasPrice ? place.priceRange : 'Chưa cập nhật giá'),
                   const SizedBox(height: 20),
                   Container(
                     padding: const EdgeInsets.all(16),
@@ -89,7 +90,7 @@ class PlaceDetailScreen extends StatelessWidget {
                       width: double.infinity,
                       child: ElevatedButton.icon(
                         onPressed: () => _openZalo(context, place.phone),
-                        icon: const Icon(Icons.chat_outlined, size: 18),
+                        icon: const Icon(LucideIcons.messageCircle, size: 18),
                         label: Text('${_actionLabel(place.category)} qua Zalo'),
                         style: ElevatedButton.styleFrom(
                           padding: const EdgeInsets.symmetric(vertical: 14),
@@ -102,7 +103,7 @@ class PlaceDetailScreen extends StatelessWidget {
                       width: double.infinity,
                       child: OutlinedButton.icon(
                         onPressed: () => _makeCall(context, place.phone),
-                        icon: const Icon(Icons.phone_outlined, size: 18),
+                        icon: const Icon(LucideIcons.phone, size: 18),
                         label: Text('Gọi ${place.phone}'),
                         style: OutlinedButton.styleFrom(
                           padding: const EdgeInsets.symmetric(vertical: 14),
@@ -146,7 +147,7 @@ class PlaceDetailScreen extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(kind?.icon ?? Icons.place_outlined, size: 14, color: AppColors.teal),
+          Icon(kind?.icon ?? LucideIcons.mapPin, size: 14, color: AppColors.teal),
           const SizedBox(width: 4),
           Text(kind?.label ?? cat, style: TextStyle(fontSize: 12, color: AppColors.teal, fontWeight: FontWeight.w600)),
         ],

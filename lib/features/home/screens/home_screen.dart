@@ -1,151 +1,106 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../core/theme/app_theme.dart';
-import '../widgets/weather_card.dart';
-import '../widgets/sea_status_card.dart';
-import '../widgets/today_ferry_card.dart';
-import '../widgets/shortcut_grid.dart';
-import '../widgets/spot_carousel.dart';
-import '../widgets/season_tips.dart';
 import '../../../core/widgets/pressable.dart';
-import '../../../core/widgets/link_card.dart';
 import '../../../core/widgets/section_title.dart';
+import '../../sights/data/sights.dart';
+import '../../sights/widgets/sight_card.dart';
+import '../widgets/ferry_home_card.dart';
+import '../widgets/home_hero.dart';
+import '../widgets/shortcut_row.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
+  /// Hai điểm hiện trước, các điểm khác vuốt ngang để xem.
+  static const _first = ['sight_tovo', 'sight_thoiloi'];
+
+  static final _featured = [
+    for (final id in _first) sightById(id)!,
+    ...sights.where((s) => !_first.contains(s.id)),
+  ];
+
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      bottom: false,
-      child: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 20, 20, 100),
-        children: [
-          Text(_greeting(), style: const TextStyle(fontSize: 14, color: AppColors.muted)),
-          const SizedBox(height: 2),
-          const Text(
-            'Khám phá Lý Sơn',
-            style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800, letterSpacing: -0.6, height: 1.2),
-          ),
-          const SizedBox(height: 18),
-          _buildSearchBar(context),
-          const SizedBox(height: 16),
-          const SeaStatusCard(),
-          const SizedBox(height: 12),
-          const ShortcutGrid(),
-          const SizedBox(height: 12),
-          const TodayFerryCard(),
-          const SizedBox(height: 12),
-          const WeatherCard(),
-          const SizedBox(height: 28),
-          const SectionTitle('Điểm đến nổi bật'),
-          const SizedBox(height: 12),
-          const SpotCarousel(),
-          const SizedBox(height: 16),
-          LinkCard(
-            icon: Icons.headphones_rounded,
-            title: 'Nghe chuyện của đảo',
-            subtitle: 'Bài thuyết minh ngắn cho từng điểm tham quan',
-            onTap: () => context.push('/listen'),
-          ),
-          const SizedBox(height: 12),
-          LinkCard(
-            icon: Icons.route_rounded,
-            title: 'Chưa biết đi đâu trước?',
-            subtitle: 'Xem lịch trình mẫu 1–3 ngày',
-            onTap: () => context.go('/itinerary'),
-          ),
-          const SizedBox(height: 28),
-          const SeasonTips(),
-          const SizedBox(height: 28),
-          _buildQuickStats(),
-        ],
-      ),
-    );
-  }
-
-  String _greeting() {
-    final hour = DateTime.now().toUtc().add(const Duration(hours: 7)).hour;
-    if (hour < 12) return 'Chào buổi sáng,';
-    if (hour < 18) return 'Chào buổi chiều,';
-    return 'Chào buổi tối,';
-  }
-
-  Widget _buildSearchBar(BuildContext context) {
-    return Pressable(
-      onTap: () => context.push('/search'),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(16),
-          boxShadow: AppShadows.card,
-        ),
-        child: Row(
-          children: [
-            const Icon(Icons.search_rounded, color: AppColors.teal, size: 22),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Text(
-                'Tìm chỗ ở, quán ăn, điểm đến',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: 14, color: AppColors.muted),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildQuickStats() {
-    const stats = [
-      ('10 km²', 'Diện tích'),
-      ('25.600', 'Dân số (2024)'),
-      ('24 km', 'Vòng đảo (khoảng)'),
-      ('35 phút', 'Tàu nhanh'),
-    ];
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    const side = EdgeInsets.symmetric(horizontal: 18);
+    return ListView(
+      padding: const EdgeInsets.only(bottom: 96),
       children: [
-        const SectionTitle('Lý Sơn trong con số'),
+        const HomeHero(),
+        const SizedBox(height: 16),
+        const Padding(padding: side, child: FerryHomeCard()),
+        const SizedBox(height: 18),
+        const Padding(padding: EdgeInsets.symmetric(horizontal: 14), child: ShortcutRow()),
         const SizedBox(height: 12),
-        Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: AppColors.surface,
-            borderRadius: BorderRadius.circular(16),
-            boxShadow: AppShadows.soft,
-          ),
-          child: Column(
+        Padding(
+          padding: side,
+          child: Row(
             children: [
-              for (var i = 0; i < stats.length; i += 2)
-                Padding(
-                  padding: EdgeInsets.only(top: i == 0 ? 0 : 14),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      for (final (value, label) in stats.skip(i).take(2))
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                value,
-                                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.teal),
-                              ),
-                              Text(label, style: const TextStyle(fontSize: 13, color: AppColors.muted)),
-                            ],
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
+              const Expanded(child: SectionTitle('Điểm đến nổi bật')),
+              TextButton(
+                onPressed: () => context.push('/sights'),
+                style: TextButton.styleFrom(padding: const EdgeInsets.only(left: 8), minimumSize: const Size(44, 44)),
+                child: const Text('Xem tất cả'),
+              ),
             ],
           ),
         ),
+        LayoutBuilder(builder: (_, box) {
+          return SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            padding: side,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 12,
+              children: [for (final s in _featured) SightCard(sight: s, width: (box.maxWidth - 36 - 12) / 2)],
+            ),
+          );
+        }),
+        const SizedBox(height: 20),
+        const Padding(padding: side, child: _TripCard()),
       ],
+    );
+  }
+}
+
+/// Lối vào lịch trình mẫu được chọn nhiều cho lần đầu ra đảo.
+class _TripCard extends StatelessWidget {
+  const _TripCard();
+
+  @override
+  Widget build(BuildContext context) {
+    return Pressable(
+      onTap: () => context.push('/itinerary/it2'),
+      child: Container(
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(color: AppColors.tealDark, borderRadius: BorderRadius.circular(16)),
+        child: Row(
+          children: [
+            Container(
+              width: 40,
+              height: 40,
+              decoration: const BoxDecoration(color: Color(0xFF1B5458), shape: BoxShape.circle),
+              child: const Icon(LucideIcons.route, size: 19, color: Color(0xFFBFE3DC)),
+            ),
+            const SizedBox(width: 12),
+            const Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Lý Sơn trong 2 ngày 1 đêm',
+                    style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700, color: Colors.white),
+                  ),
+                  SizedBox(height: 2),
+                  Text('Xem lịch trình Đảo Lớn và Đảo Bé', style: TextStyle(fontSize: 13, color: Color(0xFFC9DEDB))),
+                ],
+              ),
+            ),
+            const Icon(LucideIcons.chevronRight, size: 20, color: Colors.white),
+          ],
+        ),
+      ),
     );
   }
 }

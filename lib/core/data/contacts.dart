@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 /// Số điện thoại dùng trong app. Chỉ thêm số khi đã có nguồn chính thức.
 class PhoneContact {
@@ -26,25 +27,25 @@ const nationalEmergency = <PhoneContact>[
     name: 'Tìm kiếm cứu nạn',
     phone: '112',
     description: 'Tai nạn trên biển, mất tích, thiên tai',
-    icon: Icons.sailing,
+    icon: LucideIcons.lifeBuoy,
   ),
   PhoneContact(
     name: 'Công an',
     phone: '113',
     description: 'An ninh, trật tự',
-    icon: Icons.local_police,
+    icon: LucideIcons.shield,
   ),
   PhoneContact(
     name: 'Chữa cháy, cứu hộ',
     phone: '114',
     description: 'Cháy nổ, cứu người mắc kẹt',
-    icon: Icons.local_fire_department,
+    icon: LucideIcons.flame,
   ),
   PhoneContact(
     name: 'Cấp cứu y tế',
     phone: '115',
     description: 'Tai nạn, bệnh nặng',
-    icon: Icons.medical_services,
+    icon: LucideIcons.briefcaseMedical,
   ),
 ];
 
@@ -68,13 +69,13 @@ const portContacts = <PhoneContact>[
     name: 'Cảng Sa Kỳ',
     phone: PortInfo.saKyPhoneLabel,
     description: 'Lịch tàu, vé tàu từ đất liền',
-    icon: Icons.anchor,
+    icon: LucideIcons.anchor,
   ),
   PhoneContact(
     name: 'Cảng Bến Đình (Lý Sơn)',
     phone: PortInfo.benDinhPhoneLabel,
     description: 'Lịch tàu, vé tàu từ đảo',
-    icon: Icons.anchor,
+    icon: LucideIcons.anchor,
   ),
 ];
 

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../booking/screens/booking_screen.dart';
 import '../data/itinerary_data.dart';
 import '../../../core/widgets/pressable.dart';
 import '../../../core/widgets/not_found_view.dart';
@@ -78,9 +79,9 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
             spacing: 8,
             runSpacing: 8,
             children: [
-              _infoChip(Icons.schedule_rounded, it.durationLabel),
+              _infoChip(LucideIcons.clock, it.durationLabel),
               _infoChip(_themeIcon(it.theme), it.themeLabel),
-              _infoChip(Icons.people_outline_rounded, it.bestFor),
+              _infoChip(LucideIcons.users, it.bestFor),
             ],
           ),
         ],
@@ -273,7 +274,7 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Icon(Icons.lightbulb_outline, size: 14, color: AppColors.teal),
+                          const Icon(LucideIcons.lightbulb, size: 14, color: AppColors.teal),
                           const SizedBox(width: 6),
                           Expanded(
                             child: Text(
@@ -314,7 +315,7 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
           children: [
             const Row(
               children: [
-                Icon(Icons.check_circle_outline, size: 18, color: AppColors.green),
+                Icon(LucideIcons.circleCheck, size: 18, color: AppColors.green),
                 SizedBox(width: 8),
                 Expanded(child: Text(
                   'Các khoản cần chuẩn bị',
@@ -330,7 +331,7 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
                 children: [
                   const Padding(
                     padding: EdgeInsets.only(top: 2),
-                    child: Icon(Icons.check, size: 14, color: AppColors.green),
+                    child: Icon(LucideIcons.check, size: 14, color: AppColors.green),
                   ),
                   const SizedBox(width: 8),
                   Expanded(
@@ -360,7 +361,7 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
           children: [
             const Row(
               children: [
-                Icon(Icons.tips_and_updates, size: 18, color: AppColors.teal),
+                Icon(LucideIcons.lightbulb, size: 18, color: AppColors.teal),
                 SizedBox(width: 8),
                 Expanded(child: Text(
                   'Lưu ý',
@@ -376,7 +377,7 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
                 children: [
                   const Padding(
                     padding: EdgeInsets.only(top: 3),
-                    child: Icon(Icons.circle, size: 5, color: AppColors.muted),
+                    child: Icon(LucideIcons.circle, size: 5, color: AppColors.muted),
                   ),
                   const SizedBox(width: 8),
                   Expanded(
@@ -406,7 +407,7 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
         ),
         child: Row(
           children: [
-            Icon(Icons.info_outline, size: 18, color: AppColors.teal),
+            Icon(LucideIcons.info, size: 18, color: AppColors.teal),
             const SizedBox(width: 10),
             Expanded(
               child: Text(
@@ -446,7 +447,7 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
               child: SizedBox(
                 height: 48,
                 child: ElevatedButton(
-                  onPressed: () => context.push('/ferry'),
+                  onPressed: () => BookingScreen.open(context, 'tau'),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.teal,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
@@ -463,23 +464,23 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
 
   IconData _themeIcon(String theme) {
     switch (theme) {
-      case 'classic': return Icons.explore;
-      case 'spiritual': return Icons.temple_buddhist;
-      case 'adventure': return Icons.hiking;
-      case 'family': return Icons.family_restroom;
-      case 'budget': return Icons.savings;
-      default: return Icons.map;
+      case 'classic': return LucideIcons.compass;
+      case 'spiritual': return LucideIcons.landmark;
+      case 'adventure': return LucideIcons.footprints;
+      case 'family': return LucideIcons.users;
+      case 'budget': return LucideIcons.piggyBank;
+      default: return LucideIcons.map;
     }
   }
 
   IconData _categoryIcon(String cat) {
     switch (cat) {
-      case 'transport': return Icons.directions_boat;
-      case 'sightseeing': return Icons.photo_camera;
-      case 'food': return Icons.restaurant;
-      case 'activity': return Icons.scuba_diving;
-      case 'stay': return Icons.hotel;
-      default: return Icons.place;
+      case 'transport': return LucideIcons.ship;
+      case 'sightseeing': return LucideIcons.camera;
+      case 'food': return LucideIcons.utensils;
+      case 'activity': return LucideIcons.fish;
+      case 'stay': return LucideIcons.bedDouble;
+      default: return LucideIcons.mapPin;
     }
   }
 

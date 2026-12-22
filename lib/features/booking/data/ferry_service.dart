@@ -14,6 +14,8 @@ class FerryTrip {
   final String boat;
   final String duration;
   final String price;
+
+  /// Số ghế còn lại; 0 là hết chỗ, -1 là trang cảng không ghi.
   final int seats;
 
   const FerryTrip({
@@ -36,7 +38,7 @@ class FerryTrip {
       boat: json['boat'] as String? ?? '',
       duration: json['duration'] as String? ?? '',
       price: json['price'] as String? ?? '',
-      seats: json['seats'] as int? ?? 0,
+      seats: json['seats'] as int? ?? -1,
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/data/service_kinds.dart';
 import '../../../core/theme/app_theme.dart';
@@ -159,7 +160,7 @@ class _ItineraryScreenState extends State<ItineraryScreen> with SingleTickerProv
                       ],
                     ),
                   ),
-                  const Icon(Icons.chevron_right_rounded, color: AppColors.muted),
+                  const Icon(LucideIcons.chevronRight, color: AppColors.muted),
                 ],
               ),
               const SizedBox(height: 12),
@@ -186,7 +187,7 @@ class _ItineraryScreenState extends State<ItineraryScreen> with SingleTickerProv
       ),
       child: Column(
         children: [
-          Icon(Icons.search_off, size: 40, color: AppColors.muted),
+          Icon(LucideIcons.searchX, size: 40, color: AppColors.muted),
           const SizedBox(height: 10),
           Text(
             'Chưa có lịch trình phù hợp',
@@ -245,7 +246,7 @@ class _ItineraryScreenState extends State<ItineraryScreen> with SingleTickerProv
                 ],
               ),
             ),
-            Icon(Icons.arrow_forward_ios, color: Colors.white.withValues(alpha: 0.5), size: 16),
+            Icon(LucideIcons.chevronRight, color: Colors.white.withValues(alpha: 0.5), size: 16),
           ],
         ),
       ),
@@ -269,7 +270,7 @@ class _ItineraryScreenState extends State<ItineraryScreen> with SingleTickerProv
                       color: AppColors.teal.withValues(alpha: 0.08),
                       borderRadius: BorderRadius.circular(40),
                     ),
-                    child: Icon(Icons.map_outlined, size: 36, color: AppColors.teal.withValues(alpha: 0.5)),
+                    child: Icon(LucideIcons.map, size: 36, color: AppColors.teal.withValues(alpha: 0.5)),
                   ),
                   const SizedBox(height: 16),
                   const Text(
@@ -287,7 +288,7 @@ class _ItineraryScreenState extends State<ItineraryScreen> with SingleTickerProv
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       _actionButton(
-                        Icons.explore,
+                        LucideIcons.compass,
                         'Xem lịch trình mẫu',
                         () => _tabController.animateTo(0),
                       ),
@@ -331,12 +332,12 @@ class _ItineraryScreenState extends State<ItineraryScreen> with SingleTickerProv
 
   IconData _themeIcon(String theme) {
     switch (theme) {
-      case 'classic': return Icons.explore;
-      case 'spiritual': return Icons.temple_buddhist;
-      case 'adventure': return Icons.hiking;
-      case 'family': return Icons.family_restroom;
-      case 'budget': return Icons.savings;
-      default: return Icons.map;
+      case 'classic': return LucideIcons.compass;
+      case 'spiritual': return LucideIcons.landmark;
+      case 'adventure': return LucideIcons.footprints;
+      case 'family': return LucideIcons.users;
+      case 'budget': return LucideIcons.piggyBank;
+      default: return LucideIcons.map;
     }
   }
 }

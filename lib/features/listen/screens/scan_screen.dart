@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
@@ -91,7 +92,7 @@ class _ScanScreenState extends State<ScanScreen> {
         ),
         leading: IconButton(
           tooltip: context.canPop() ? 'Quay lại' : 'Về Trang chủ',
-          icon: Icon(context.canPop() ? Icons.arrow_back : Icons.home_outlined),
+          icon: Icon(context.canPop() ? LucideIcons.arrowLeft : LucideIcons.house),
           onPressed: () => context.canPop() ? context.pop() : context.go('/home'),
         ),
       ),
@@ -99,16 +100,16 @@ class _ScanScreenState extends State<ScanScreen> {
         children: [
           Expanded(
             child: _failed
-                ? const _CameraMessage(icon: Icons.no_photography_outlined, text: _cannotOpen)
+                ? const _CameraMessage(icon: LucideIcons.cameraOff, text: _cannotOpen)
                 : MobileScanner(
                     controller: _controller,
                     overlayBuilder: (_, __) => ScanFrame(wrongCode: _wrongCode),
                     placeholderBuilder: (_, __) => const _CameraMessage(
-                      icon: Icons.photo_camera_outlined,
+                      icon: LucideIcons.camera,
                       text: 'Đang mở máy ảnh. Nếu điện thoại hỏi, bạn chọn Cho phép.',
                     ),
                     errorBuilder: (_, error, __) => _CameraMessage(
-                      icon: Icons.no_photography_outlined,
+                      icon: LucideIcons.cameraOff,
                       text: error.errorCode == MobileScannerErrorCode.permissionDenied
                           ? 'App chưa được dùng máy ảnh. Bạn cho phép máy ảnh trong cài đặt, '
                               'hoặc chọn bài nghe trong danh sách.'

@@ -1,7 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../data/weather_service.dart';
 import '../../../core/services/app_refresh.dart';
 import '../../../core/widgets/pressable.dart';
+
+/// Biểu tượng cho mã thời tiết WMO; chưa có mã thì theo ngày hay đêm.
+IconData weatherIcon(int? code, bool isDay) {
+  if (code == null || code <= 1) return isDay ? LucideIcons.sun : LucideIcons.moon;
+  if (code <= 3) return LucideIcons.cloud;
+  if (code == 45 || code == 48) return LucideIcons.cloudFog;
+  if (code >= 95) return LucideIcons.cloudLightning;
+  return LucideIcons.cloudRain;
+}
 
 class WeatherCard extends StatefulWidget {
   const WeatherCard({super.key});
@@ -58,17 +68,6 @@ class _WeatherCardState extends State<WeatherCard> {
     return 'Cập nhật ${_hm(w.fetchedAt)} · Nguồn: Open-Meteo';
   }
 
-  IconData _iconFor(WeatherNow? w, bool isDay) {
-    final c = w?.weatherCode;
-    if (c == null || c <= 1) {
-      return isDay ? Icons.wb_sunny_outlined : Icons.nightlight_outlined;
-    }
-    if (c <= 3) return Icons.cloud_outlined;
-    if (c == 45 || c == 48) return Icons.foggy;
-    if (c >= 95) return Icons.thunderstorm_outlined;
-    return Icons.water_drop_outlined;
-  }
-
   @override
   Widget build(BuildContext context) {
     final vn = DateTime.now().toUtc().add(const Duration(hours: 7));
@@ -80,8 +79,8 @@ class _WeatherCardState extends State<WeatherCard> {
     final tip = _getSeasonTip(vn.month);
     final rough = w != null && w.isRoughSea;
     final calm = w != null && !_result!.fromCache && w.isCalmSea;
-    final icon = _iconFor(w, isDay);
-    final sunny = icon == Icons.wb_sunny_outlined;
+    final icon = weatherIcon(w?.weatherCode, isDay);
+    final sunny = icon == LucideIcons.sun;
 
     return Pressable(
       onTap: _loading ? null : _load,
@@ -90,7 +89,7 @@ class _WeatherCardState extends State<WeatherCard> {
         decoration: BoxDecoration(
           gradient: LinearGradient(
             colors: isDay
-                ? [const Color(0xFF074E56), const Color(0xFF0B6E78), const Color(0xFF0E7A85)]
+                ? [const Color(0xFF074E56), const Color(0xFF006E6F), const Color(0xFF0E7A85)]
                 : [const Color(0xFF0E1412), const Color(0xFF1C2321), const Color(0xFF2D4A4F)],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
@@ -99,7 +98,7 @@ class _WeatherCardState extends State<WeatherCard> {
           borderRadius: BorderRadius.circular(20),
           boxShadow: [
             BoxShadow(
-              color: (isDay ? const Color(0xFF0B6E78) : const Color(0xFF1C2321)).withValues(alpha: 0.25),
+              color: (isDay ? const Color(0xFF006E6F) : const Color(0xFF1C2321)).withValues(alpha: 0.25),
               blurRadius: 20,
               offset: const Offset(0, 6),
             ),
@@ -143,19 +142,19 @@ class _WeatherCardState extends State<WeatherCard> {
             Row(
               children: [
                 _buildWeatherItem(
-                  Icons.thermostat_outlined,
+                  LucideIcons.thermometer,
                   w == null ? '—' : '${w.temp.round()}°C',
                   w?.description ?? 'Nhiệt độ',
                 ),
                 const SizedBox(width: 8),
                 _buildWeatherItem(
-                  Icons.air,
+                  LucideIcons.wind,
                   w == null ? '—' : '${w.windDirectionVi} cấp ${w.beaufort}',
                   'Gió',
                 ),
                 const SizedBox(width: 8),
                 _buildWeatherItem(
-                  Icons.waves,
+                  LucideIcons.waves,
                   w?.waveHeight == null ? '—' : '${_num(w!.waveHeight!)} m',
                   'Sóng',
                 ),
@@ -171,7 +170,7 @@ class _WeatherCardState extends State<WeatherCard> {
               child: Row(
                 children: [
                   Icon(
-                    rough ? Icons.warning_amber_rounded : Icons.lightbulb_outline,
+                    rough ? LucideIcons.triangleAlert : LucideIcons.lightbulb,
                     size: 14,
                     color: Colors.white.withValues(alpha: rough ? 1 : 0.8),
                   ),

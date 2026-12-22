@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../core/data/contacts.dart';
 import '../../../core/theme/app_theme.dart';
 import '../data/handbook_data.dart';
+import '../widgets/island_stats.dart';
+import '../widgets/season_tips.dart';
 import '../../../core/widgets/pressable.dart';
 import '../../../core/widgets/icon_tile.dart';
 
@@ -18,8 +21,14 @@ class HandbookScreen extends StatelessWidget {
           _buildAppBar(),
           SliverToBoxAdapter(child: _buildIntro()),
           SliverToBoxAdapter(child: _buildSectionCards(context)),
+          const SliverToBoxAdapter(
+            child: Padding(padding: EdgeInsets.fromLTRB(16, 24, 16, 0), child: SeasonTips()),
+          ),
           SliverToBoxAdapter(child: _buildEventsSection()),
           SliverToBoxAdapter(child: _buildEmergencySection()),
+          const SliverToBoxAdapter(
+            child: Padding(padding: EdgeInsets.fromLTRB(16, 24, 16, 0), child: IslandStats()),
+          ),
           const SliverToBoxAdapter(child: SizedBox(height: 32)),
         ],
       ),
@@ -43,7 +52,7 @@ class HandbookScreen extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(Icons.menu_book_rounded, size: 20, color: AppColors.teal),
+            Icon(LucideIcons.bookOpen, size: 20, color: AppColors.teal),
             const SizedBox(width: 10),
             Expanded(
               child: Text(
@@ -92,7 +101,7 @@ class HandbookScreen extends StatelessWidget {
                       ],
                     ),
                   ),
-                  Icon(Icons.chevron_right, color: AppColors.muted, size: 20),
+                  Icon(LucideIcons.chevronRight, color: AppColors.muted, size: 20),
                 ],
               ),
             ),
@@ -110,7 +119,7 @@ class HandbookScreen extends StatelessWidget {
         children: [
           const Row(
             children: [
-              Icon(Icons.event, size: 20, color: AppColors.teal),
+              Icon(LucideIcons.calendarDays, size: 20, color: AppColors.teal),
               SizedBox(width: 8),
               Expanded(child: Text(
                 'Lịch sự kiện & mùa du lịch',
@@ -183,7 +192,7 @@ class HandbookScreen extends StatelessWidget {
         children: [
           const Row(
             children: [
-              Icon(Icons.emergency, size: 20, color: AppColors.red),
+              Icon(LucideIcons.siren, size: 20, color: AppColors.red),
               SizedBox(width: 8),
               Expanded(child: Text(
                 'Liên hệ khẩn cấp',
@@ -262,7 +271,7 @@ class HandbookScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 2),
-                  Icon(Icons.phone, size: 16, color: AppColors.red),
+                  Icon(LucideIcons.phone, size: 16, color: AppColors.red),
                 ],
               ),
             ],
@@ -296,12 +305,12 @@ class HandbookScreen extends StatelessWidget {
 
   IconData _sectionIcon(String icon) {
     switch (icon) {
-      case 'luggage': return Icons.luggage;
-      case 'waves': return Icons.waves;
-      case 'eco': return Icons.eco;
-      case 'water_drop': return Icons.water_drop;
-      case 'info': return Icons.info_outline;
-      default: return Icons.article;
+      case 'luggage': return LucideIcons.luggage;
+      case 'waves': return LucideIcons.waves;
+      case 'eco': return LucideIcons.leaf;
+      case 'water_drop': return LucideIcons.droplet;
+      case 'info': return LucideIcons.info;
+      default: return LucideIcons.fileText;
     }
   }
 
@@ -397,7 +406,7 @@ class _SectionDetailPage extends StatelessWidget {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Icon(Icons.warning_amber, size: 16, color: AppColors.red),
+                    Icon(LucideIcons.triangleAlert, size: 16, color: AppColors.red),
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(

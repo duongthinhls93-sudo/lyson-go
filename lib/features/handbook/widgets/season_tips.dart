@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/icon_tile.dart';
 import '../../../core/widgets/section_title.dart';
@@ -72,10 +73,10 @@ class SeasonTips extends StatelessWidget {
         title: 'Mùa hè Lý Sơn',
         emoji: '',
         items: [
-          _TipItem(Icons.scuba_diving, 'Lặn san hô', 'Nước trong vắt, san hô rực rỡ. Mùa đẹp nhất trong năm.', AppColors.teal),
-          _TipItem(Icons.wb_sunny_outlined, 'Nắng nóng', 'Mang kem chống nắng SPF50+, mũ rộng vành, uống đủ nước.', AppColors.teal),
-          _TipItem(Icons.sailing_outlined, 'Đảo Bé mở cửa', 'Biển lặng, cano chạy đều. Đặt sớm vì đông khách.', AppColors.teal),
-          _TipItem(Icons.local_florist_outlined, 'Ruộng hành', 'Ruộng hành xanh ngát, đẹp để chụp ảnh.', AppColors.teal),
+          _TipItem(LucideIcons.fish, 'Lặn san hô', 'Nước trong vắt, san hô rực rỡ. Mùa đẹp nhất trong năm.', AppColors.teal),
+          _TipItem(LucideIcons.sun, 'Nắng nóng', 'Mang kem chống nắng SPF50+, mũ rộng vành, uống đủ nước.', AppColors.teal),
+          _TipItem(LucideIcons.sailboat, 'Đảo Bé mở cửa', 'Biển lặng, cano chạy đều. Đặt sớm vì đông khách.', AppColors.teal),
+          _TipItem(LucideIcons.flower2, 'Ruộng hành', 'Ruộng hành xanh ngát, đẹp để chụp ảnh.', AppColors.teal),
         ],
       );
     }
@@ -84,10 +85,10 @@ class SeasonTips extends StatelessWidget {
         title: 'Mùa tỏi Lý Sơn',
         emoji: '',
         items: [
-          _TipItem(Icons.grass, 'Ruộng tỏi', 'Mùa trồng tỏi (T10-T3). Ruộng tỏi xanh rì, đặc trưng Lý Sơn.', AppColors.teal),
-          _TipItem(Icons.waves, 'Biển động', 'Gió Đông Bắc mạnh, tàu có thể dừng. Luôn kiểm tra lịch tàu.', AppColors.red),
-          _TipItem(Icons.shopping_bag_outlined, 'Mua tỏi', 'Tỏi Lý Sơn chính gốc, giá tốt tại vườn. Hỏi homestay để mua.', AppColors.teal),
-          _TipItem(Icons.photo_camera_outlined, 'Cảnh đẹp', 'Sóng vỗ Hang Câu cực ấn tượng mùa gió.', AppColors.teal),
+          _TipItem(LucideIcons.sprout, 'Ruộng tỏi', 'Mùa trồng tỏi (T10-T3). Ruộng tỏi xanh rì, đặc trưng Lý Sơn.', AppColors.teal),
+          _TipItem(LucideIcons.waves, 'Biển động', 'Gió Đông Bắc mạnh, tàu có thể dừng. Luôn kiểm tra lịch tàu.', AppColors.red),
+          _TipItem(LucideIcons.shoppingBag, 'Mua tỏi', 'Tỏi Lý Sơn chính gốc, giá tốt tại vườn. Hỏi homestay để mua.', AppColors.teal),
+          _TipItem(LucideIcons.camera, 'Cảnh đẹp', 'Sóng vỗ Hang Câu cực ấn tượng mùa gió.', AppColors.teal),
         ],
       );
     }
@@ -96,10 +97,10 @@ class SeasonTips extends StatelessWidget {
         title: 'Đầu năm ở Lý Sơn',
         emoji: '',
         items: [
-          _TipItem(Icons.warning_amber_rounded, 'Biển động', 'Thường xuyên dừng tàu. Nên có lịch trình linh hoạt.', AppColors.red),
-          _TipItem(Icons.grass, 'Thu hoạch tỏi', 'Tháng 2-3 thu hoạch tỏi, mùi thơm khắp đảo.', AppColors.teal),
-          _TipItem(Icons.festival_outlined, 'Lễ hội', 'Lễ Khao lề thế lính Hoàng Sa (tháng 3 âm lịch).', AppColors.teal),
-          _TipItem(Icons.hotel_outlined, 'Giá phòng tốt', 'Mùa thấp điểm, nhiều homestay giảm giá.', AppColors.teal),
+          _TipItem(LucideIcons.triangleAlert, 'Biển động', 'Thường xuyên dừng tàu. Nên có lịch trình linh hoạt.', AppColors.red),
+          _TipItem(LucideIcons.sprout, 'Thu hoạch tỏi', 'Tháng 2-3 thu hoạch tỏi, mùi thơm khắp đảo.', AppColors.teal),
+          _TipItem(LucideIcons.partyPopper, 'Lễ hội', 'Lễ Khao lề thế lính Hoàng Sa (tháng 3 âm lịch).', AppColors.teal),
+          _TipItem(LucideIcons.bedDouble, 'Giá phòng tốt', 'Mùa thấp điểm, nhiều homestay giảm giá.', AppColors.teal),
         ],
       );
     }
@@ -107,10 +108,10 @@ class SeasonTips extends StatelessWidget {
       title: 'Khám phá Lý Sơn',
       emoji: '',
       items: [
-        _TipItem(Icons.explore_outlined, 'Vòng đảo', 'Thuê xe máy đi vòng Đảo Lớn, khoảng 2-3 tiếng.', AppColors.teal),
-        _TipItem(Icons.restaurant_outlined, 'Hải sản', 'Gỏi tỏi non, cháo nhum, ốc hương — đặc sản phải thử.', AppColors.teal),
-        _TipItem(Icons.landscape_outlined, 'Check-in', 'Cổng Tò Vò, Hang Câu, Đỉnh Thới Lới — không thể bỏ qua.', AppColors.teal),
-        _TipItem(Icons.people_outline, 'Dân đảo', 'Người Lý Sơn hiền hòa, thân thiện. Hỏi đường thoải mái!', AppColors.teal),
+        _TipItem(LucideIcons.compass, 'Vòng đảo', 'Thuê xe máy đi vòng Đảo Lớn, khoảng 2-3 tiếng.', AppColors.teal),
+        _TipItem(LucideIcons.utensils, 'Hải sản', 'Gỏi tỏi non, cháo nhum, ốc hương — đặc sản phải thử.', AppColors.teal),
+        _TipItem(LucideIcons.mountain, 'Check-in', 'Cổng Tò Vò, Hang Câu, Đỉnh Thới Lới — không thể bỏ qua.', AppColors.teal),
+        _TipItem(LucideIcons.users, 'Dân đảo', 'Người Lý Sơn hiền hòa, thân thiện. Hỏi đường thoải mái!', AppColors.teal),
       ],
     );
   }

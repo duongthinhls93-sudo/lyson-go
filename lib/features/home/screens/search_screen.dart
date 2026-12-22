@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/data/service_kinds.dart';
 import '../../../core/theme/app_theme.dart';
@@ -65,10 +66,10 @@ class _SearchScreenState extends State<SearchScreen> {
               onChanged: _search,
               decoration: InputDecoration(
                 hintText: 'Tìm điểm đến, quán ăn, homestay...',
-                prefixIcon: const Icon(Icons.search),
+                prefixIcon: const Icon(LucideIcons.search),
                 suffixIcon: _controller.text.isNotEmpty
                     ? IconButton(
-                        icon: const Icon(Icons.close),
+                        icon: const Icon(LucideIcons.x),
                         onPressed: () {
                           _controller.clear();
                           _search('');
@@ -86,7 +87,7 @@ class _SearchScreenState extends State<SearchScreen> {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(Icons.search_off, size: 48, color: AppColors.muted),
+                    Icon(LucideIcons.searchX, size: 48, color: AppColors.muted),
                     const SizedBox(height: 10),
                     Text('Không tìm thấy kết quả', style: TextStyle(fontSize: 15, color: AppColors.muted)),
                   ],
@@ -163,7 +164,7 @@ class _SearchScreenState extends State<SearchScreen> {
       ),
       title: Text(kind.label, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
       subtitle: Text('$count $unit', style: TextStyle(fontSize: 12, color: AppColors.muted)),
-      trailing: Icon(Icons.chevron_right, size: 18, color: AppColors.muted),
+      trailing: Icon(LucideIcons.chevronRight, size: 18, color: AppColors.muted),
       onTap: () {
         _controller.text = kind.label;
         _showCategory(kind.name);
@@ -182,7 +183,7 @@ class _SearchScreenState extends State<SearchScreen> {
         ),
         clipBehavior: Clip.antiAlias,
         child: s.thumb == null
-            ? const Icon(Icons.landscape_outlined, color: AppColors.muted)
+            ? const Icon(LucideIcons.mountain, color: AppColors.muted)
             : Image.asset(s.thumb!, fit: BoxFit.cover),
       ),
       title: Text(s.name, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
@@ -208,7 +209,7 @@ class _SearchScreenState extends State<SearchScreen> {
         child: Image.asset(
           p.imageUrl,
           fit: BoxFit.cover,
-          errorBuilder: (_, __, ___) => Icon(ServiceKind.of(p.category)?.icon ?? Icons.place_outlined, color: AppColors.muted),
+          errorBuilder: (_, __, ___) => Icon(ServiceKind.of(p.category)?.icon ?? LucideIcons.mapPin, color: AppColors.muted),
         ),
       ),
       title: Text(p.name, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),

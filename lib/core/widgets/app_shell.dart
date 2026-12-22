@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
 import '../theme/app_theme.dart';
 import 'pressable.dart';
@@ -13,9 +14,9 @@ class AppShell extends StatelessWidget {
       extendBody: true,
       body: navigationShell,
       bottomNavigationBar: DecoratedBox(
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
           color: AppColors.surface,
-          boxShadow: AppShadows.nav,
+          border: Border(top: BorderSide(color: AppColors.border)),
         ),
         child: SafeArea(
           top: false,
@@ -23,11 +24,10 @@ class AppShell extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: 6),
             child: Row(
               children: [
-                for (final (i, (icon, activeIcon, label)) in _items.indexed)
+                for (final (i, (icon, label)) in _items.indexed)
                   Expanded(
                     child: _NavItem(
                       icon: icon,
-                      activeIcon: activeIcon,
                       label: label,
                       active: navigationShell.currentIndex == i,
                       onTap: () => navigationShell.goBranch(i, initialLocation: i == navigationShell.currentIndex),
@@ -41,25 +41,23 @@ class AppShell extends StatelessWidget {
     );
   }
 
-  static const _items = <(IconData, IconData, String)>[
-    (Icons.home_outlined, Icons.home_rounded, 'Trang chủ'),
-    (Icons.map_outlined, Icons.map_rounded, 'Bản đồ'),
-    (Icons.confirmation_number_outlined, Icons.confirmation_number_rounded, 'Đặt chỗ'),
-    (Icons.route_outlined, Icons.route_rounded, 'Lịch trình'),
-    (Icons.person_outline_rounded, Icons.person_rounded, 'Tài khoản'),
+  static const _items = <(IconData, String)>[
+    (LucideIcons.house, 'Trang chủ'),
+    (LucideIcons.map, 'Bản đồ'),
+    (LucideIcons.ticket, 'Đặt chỗ'),
+    (LucideIcons.route, 'Lịch trình'),
+    (LucideIcons.circleUserRound, 'Tài khoản'),
   ];
 }
 
 class _NavItem extends StatelessWidget {
   final IconData icon;
-  final IconData activeIcon;
   final String label;
   final bool active;
   final VoidCallback onTap;
 
   const _NavItem({
     required this.icon,
-    required this.activeIcon,
     required this.label,
     required this.active,
     required this.onTap,
@@ -80,11 +78,11 @@ class _NavItem extends StatelessWidget {
               curve: Curves.easeOut,
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
               decoration: BoxDecoration(
-                color: active ? AppColors.teal.withValues(alpha: 0.1) : Colors.transparent,
-                borderRadius: BorderRadius.circular(12),
+                color: active ? AppColors.tealLight : Colors.transparent,
+                borderRadius: BorderRadius.circular(14),
               ),
               child: Icon(
-                active ? activeIcon : icon,
+                icon,
                 color: active ? AppColors.teal : AppColors.muted,
                 size: 22,
               ),

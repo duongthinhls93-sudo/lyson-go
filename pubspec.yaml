@@ -44,6 +44,7 @@ dependencies:
   mobile_scanner: 6.0.11
   just_audio: ^0.10.6
   web: ^1.1.1
+  lucide_icons_flutter: ^4.0.5
 
 dev_dependencies:
   flutter_test:
@@ -118,4 +119,8 @@ flutter:
         - asset: assets/fonts/BeVietnamPro-SemiBold.ttf
           weight: 600
         - asset: assets/fonts/BeVietnamPro-Bold.ttf
+          weight: 700
+    - family: LySonSerif
+      fonts:
+        - asset: assets/fonts/LySonSerif-Bold.ttf
           weight: 700

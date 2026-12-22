@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/choice_pill.dart';
@@ -30,7 +31,7 @@ class ListenScreen extends StatelessWidget {
         // Vào thẳng từ mã QR thì không có trang trước để quay lại.
         leading: IconButton(
           tooltip: context.canPop() ? 'Quay lại' : 'Về Trang chủ',
-          icon: Icon(context.canPop() ? Icons.arrow_back : Icons.home_outlined),
+          icon: Icon(context.canPop() ? LucideIcons.arrowLeft : LucideIcons.house),
           onPressed: () => context.canPop() ? context.pop() : context.go('/home'),
         ),
       ),
@@ -98,7 +99,7 @@ class ListenScreen extends StatelessWidget {
         const SizedBox(height: 16),
         ElevatedButton.icon(
           onPressed: () => context.push('/scan'),
-          icon: const Icon(Icons.qr_code_scanner_rounded, size: 20),
+          icon: const Icon(LucideIcons.scanQrCode, size: 20),
           label: const Text('Quét mã để nghe'),
         ),
         const SizedBox(height: 10),
@@ -212,7 +213,7 @@ class _PlayerState extends State<_Player> {
                           )
                         : Icon(switch (s.status) {
                             GuideStatus.playing => Icons.pause_rounded,
-                            GuideStatus.ended => Icons.replay_rounded,
+                            GuideStatus.ended => LucideIcons.rotateCcw,
                             _ => Icons.play_arrow_rounded,
                           }),
                   ),

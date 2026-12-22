@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/icon_tile.dart';
@@ -25,7 +26,7 @@ class ListenListScreen extends StatelessWidget {
           const SizedBox(height: 16),
           ElevatedButton.icon(
             onPressed: () => context.push('/scan'),
-            icon: const Icon(Icons.qr_code_scanner_rounded, size: 20),
+            icon: const Icon(LucideIcons.scanQrCode, size: 20),
             label: const Text('Quét mã QR'),
           ),
           const SizedBox(height: 20),
@@ -58,7 +59,7 @@ class _GuideRow extends StatelessWidget {
           child: Row(
             children: [
               if (sight.thumb == null)
-                const IconTile(Icons.headphones_rounded, size: 64)
+                const IconTile(LucideIcons.headphones, size: 64)
               else
                 ClipRRect(
                   borderRadius: BorderRadius.circular(14),
@@ -80,7 +81,7 @@ class _GuideRow extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 8),
-              const Icon(Icons.play_circle_outline_rounded, color: AppColors.teal, size: 30),
+              const Icon(LucideIcons.circlePlay, color: AppColors.teal, size: 30),
             ],
           ),
         ),

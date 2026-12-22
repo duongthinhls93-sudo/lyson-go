@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../core/services/firebase_rest.dart';
@@ -102,7 +103,7 @@ class _AccountScreenState extends State<AccountScreen> {
                   borderRadius: BorderRadius.circular(18),
                 ),
                 alignment: Alignment.center,
-                child: const Icon(Icons.person_outline_rounded, color: AppColors.teal, size: 26),
+                child: const Icon(LucideIcons.circleUserRound, color: AppColors.teal, size: 26),
               ),
               const SizedBox(width: 14),
               Expanded(
@@ -125,7 +126,7 @@ class _AccountScreenState extends State<AccountScreen> {
                   color: AppColors.teal.withValues(alpha: 0.08),
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: const Icon(Icons.arrow_forward_ios_rounded, color: AppColors.teal, size: 14),
+                child: const Icon(LucideIcons.chevronRight, color: AppColors.teal, size: 14),
               ),
             ],
           ),
@@ -232,7 +233,7 @@ class _AccountScreenState extends State<AccountScreen> {
                   color: AppColors.gold.withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: Icon(Icons.stars_rounded, color: AppColors.gold, size: 22),
+                child: Icon(LucideIcons.star, color: AppColors.gold, size: 22),
               ),
               const SizedBox(width: 12),
               Column(
@@ -314,7 +315,7 @@ class _AccountScreenState extends State<AccountScreen> {
                 color: Colors.white.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(8),
               ),
-              child: const Icon(Icons.arrow_forward_ios_rounded, color: Colors.white70, size: 14),
+              child: const Icon(LucideIcons.chevronRight, color: Colors.white70, size: 14),
             ),
           ],
         ),
@@ -332,16 +333,20 @@ class _AccountScreenState extends State<AccountScreen> {
       child: Column(
         children: [
           if (auth.isLoggedIn) ...[
-            _menuItem(Icons.receipt_long_rounded, 'Đơn đặt chỗ'),
-            _divider(),
-            _menuItem(Icons.favorite_border_rounded, 'Địa điểm đã lưu'),
+            _menuItem(LucideIcons.receiptText, 'Đơn đặt chỗ'),
             _divider(),
           ],
-          _menuItemTap(Icons.menu_book_rounded, 'Cẩm nang an toàn biển đảo', () {
+          _menuItemTap(LucideIcons.heart, 'Địa điểm đã lưu', () => context.push('/saved')),
+          _divider(),
+          _menuItemTap(LucideIcons.headphones, 'Nghe thuyết minh', () => context.push('/listen')),
+          _divider(),
+          _menuItemTap(LucideIcons.circleQuestionMark, 'Hỏi trợ lý Lý Sơn', () => context.push('/chat')),
+          _divider(),
+          _menuItemTap(LucideIcons.bookOpen, 'Cẩm nang an toàn biển đảo', () {
             Navigator.push(context, MaterialPageRoute(builder: (_) => const HandbookScreen()));
           }),
           _divider(),
-          _menuItemTap(Icons.info_outline_rounded, 'Về Lý Sơn Go', () => _showAbout(context)),
+          _menuItemTap(LucideIcons.info, 'Về Lý Sơn Go', () => _showAbout(context)),
         ],
       ),
     );
@@ -363,7 +368,7 @@ class _AccountScreenState extends State<AccountScreen> {
           ),
           const SizedBox(width: 12),
           Expanded(child: Text(text, style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w500))),
-          Icon(Icons.chevron_right_rounded, color: AppColors.muted.withValues(alpha: 0.5), size: 18),
+          Icon(LucideIcons.chevronRight, color: AppColors.muted.withValues(alpha: 0.5), size: 18),
         ],
       ),
     );
@@ -465,7 +470,7 @@ class _AccountScreenState extends State<AccountScreen> {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: const Row(
           children: [
-            Icon(Icons.emergency, color: Color(0xFFB23A0C), size: 28),
+            Icon(LucideIcons.siren, color: Color(0xFFB23A0C), size: 28),
             SizedBox(width: 10),
             Text('SOS Lý Sơn', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
           ],
@@ -527,7 +532,7 @@ class _AccountScreenState extends State<AccountScreen> {
                 ],
               ),
             ),
-            Icon(Icons.phone, color: AppColors.red, size: 20),
+            Icon(LucideIcons.phone, color: AppColors.red, size: 20),
           ],
         ),
       ),

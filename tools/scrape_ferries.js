@@ -154,7 +154,8 @@ async function scrape() {
           boat: logoEl ? logoEl.childNodes[0]?.textContent?.trim() : '',
           duration: durEl?.childNodes[0]?.textContent?.trim() || '',
           price: card.querySelector('.price')?.textContent?.trim() || '',
-          seats: parseInt(seatEl?.textContent?.trim() || '0', 10),
+          // Không thấy số ghế thì ghi null, để app không báo nhầm là hết chỗ.
+          seats: /\d/.test(seatEl?.textContent || '') ? parseInt(seatEl.textContent.replace(/\D+/, ''), 10) : null,
         });
       });
       return trips;

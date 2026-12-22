@@ -90,10 +90,10 @@ final mapPoints = <MapPoint>[
 ];
 
 const categoryInfo = {
-  'sight': (label: 'Tham quan', icon: 0xe532, color: 0xFF0B6E78),  // explore
-  'stay': (label: 'Lưu trú', icon: 0xe54a, color: 0xFF0B6E78),     // hotel
-  'eat': (label: 'Ăn uống', icon: 0xe56c, color: 0xFF0B6E78),      // restaurant
-  'tour': (label: 'Tour', icon: 0xe56d, color: 0xFF0B6E78),         // sailing
-  'bike': (label: 'Thuê xe', icon: 0xf008c, color: 0xFF0B6E78),     // two_wheeler
-  'service': (label: 'Dịch vụ', icon: 0xef48, color: 0xFF3D4543),  // local_shipping → place
+  'sight': (label: 'Tham quan', icon: 0xe532, color: 0xFF006E6F),  // explore
+  'stay': (label: 'Lưu trú', icon: 0xe54a, color: 0xFF006E6F),     // hotel
+  'eat': (label: 'Ăn uống', icon: 0xe56c, color: 0xFF006E6F),      // restaurant
+  'tour': (label: 'Tour', icon: 0xe56d, color: 0xFF006E6F),         // sailing
+  'bike': (label: 'Di chuyển', icon: 0xf008c, color: 0xFF006E6F),     // two_wheeler
+  'service': (label: 'Bến cảng', icon: 0xef48, color: 0xFF3D4543),  // local_shipping → place
 };

@@ -9,12 +9,12 @@ import '../../features/booking/screens/place_detail_screen.dart';
 import '../../features/chat/screens/chat_screen.dart';
 import '../../features/auth/screens/login_screen.dart';
 import '../../features/admin/screens/admin_dashboard.dart';
-import '../../features/ferry/screens/ferry_screen.dart';
 import '../../features/home/screens/search_screen.dart';
 import '../../features/itinerary/screens/itinerary_detail_screen.dart';
 import '../../features/handbook/screens/handbook_screen.dart';
 import '../widgets/app_shell.dart';
 import '../../features/sights/screens/sight_detail_screen.dart';
+import '../../features/sights/screens/sight_list_screen.dart';
 import '../widgets/not_found_view.dart';
 import '../../features/listen/screens/listen_list_screen.dart';
 import '../../features/listen/data/audio_guides.dart';
@@ -64,6 +64,16 @@ final appRouter = GoRouter(
     ),
     GoRoute(
       parentNavigatorKey: _rootNavigatorKey,
+      path: '/sights',
+      builder: (_, __) => const SightListScreen(),
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
+      path: '/saved',
+      builder: (_, __) => const SightListScreen(savedOnly: true),
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
       path: '/listen',
       builder: (_, __) => const ListenListScreen(),
     ),
@@ -83,7 +93,11 @@ final appRouter = GoRouter(
     GoRoute(
       parentNavigatorKey: _rootNavigatorKey,
       path: '/ferry',
-      builder: (_, __) => const FerryScreen(),
+      // Địa chỉ cũ, còn dùng trong thông báo đẩy: mở mục Lịch tàu ở tab Đặt chỗ.
+      redirect: (_, __) {
+        Future.microtask(() => BookingScreen.requestedSegment.value = 'tau');
+        return '/booking';
+      },
     ),
     GoRoute(
       parentNavigatorKey: _rootNavigatorKey,

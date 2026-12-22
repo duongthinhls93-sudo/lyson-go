@@ -10,7 +10,6 @@ import 'package:lyson_go/features/booking/data/ferry_service.dart';
 import 'package:lyson_go/features/booking/data/sample_places.dart';
 import 'package:lyson_go/features/booking/screens/booking_screen.dart';
 import 'package:lyson_go/features/booking/screens/place_detail_screen.dart';
-import 'package:lyson_go/features/ferry/screens/ferry_screen.dart';
 import 'package:lyson_go/features/ferry/widgets/sea_status_banner.dart';
 import 'package:lyson_go/features/ferry/widgets/suspended_day_notice.dart';
 import 'package:lyson_go/features/handbook/screens/handbook_screen.dart';
@@ -18,6 +17,7 @@ import 'package:lyson_go/features/home/screens/home_screen.dart';
 import 'package:lyson_go/features/itinerary/data/itinerary_data.dart';
 import 'package:lyson_go/features/itinerary/screens/itinerary_detail_screen.dart';
 import 'package:lyson_go/features/itinerary/screens/itinerary_screen.dart';
+import 'package:lyson_go/features/sights/screens/sight_list_screen.dart';
 
 FerrySchedule _stopped() => FerrySchedule.fromJson({
       'source': 'cangsaky.com.vn',
@@ -57,7 +57,8 @@ void main() {
 
   final screens = <String, Widget Function()>{
     'Trang chủ': () => const HomeScreen(),
-    'Lịch tàu': () => const FerryScreen(),
+    'Điểm đến': () => const SightListScreen(),
+    'Đã lưu': () => const SightListScreen(savedOnly: true),
     'Đặt chỗ': () => const BookingScreen(),
     'Lịch trình': () => const ItineraryScreen(),
     for (final it in sampleItineraries) 'Lịch trình ${it.id}': () => ItineraryDetailScreen(itineraryId: it.id),

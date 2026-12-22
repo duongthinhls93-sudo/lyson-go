@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 
 class AppColors {
-  static const teal = Color(0xFF0B6E78);
-  static const tealDark = Color(0xFF08525A);
-  static const tealLight = Color(0xFFD7E9EA);
-  static const ground = Color(0xFFF8F6F1);
+  static const teal = Color(0xFF006E6F);
+  static const tealDark = Color(0xFF073D42);
+  static const tealLight = Color(0xFFDDF1EC);
+  static const ground = Color(0xFFF7F8F3);
   static const surface = Colors.white;
   static const text = Color(0xFF1A1F1E);
   static const textSecondary = Color(0xFF3D4543);
   static const muted = Color(0xFF5B6461);
-  static const border = Color(0xFFE8E4DB);
-  static const borderLight = Color(0xFFF0EDE6);
+  static const border = Color(0xFFDFE7E2);
+  static const borderLight = Color(0xFFEAF0EC);
   static const green = Color(0xFF2F7D4F);
   static const greenBg = Color(0xFFE6F2EA);
   static const greenText = Color(0xFF3E5246);
@@ -28,8 +28,22 @@ class AppColors {
 
   /// Cảnh báo trên nền hình máy ảnh tối.
   static const scanWarning = Color(0xFFFFB38A);
+  // Nền nhạt cho từng mục ở Trang chủ, mỗi mục một màu để nhận ra nhanh.
+  static const peach = Color(0xFFFBE9DA);
+  static const peachText = Color(0xFFA9481A);
+  static const sky = Color(0xFFE0ECF8);
+  static const skyText = Color(0xFF285C9E);
+  static const sand = Color(0xFFF4EFD5);
+  static const sandText = Color(0xFF7A5700);
+
+  /// Thẻ báo tàu ngừng chạy và nhãn "Hết chỗ".
+  static const alertBg = Color(0xFFFFF0E1);
+  static const alertBorder = Color(0xFFF4DBCB);
+
+  /// Điểm đang chọn trên bản đồ, chấm báo trên chuông.
+  static const coral = Color(0xFFD0592F);
   static const mapBg = Color(0xFFCFE6EA);
-  static const placeholder = Color(0xFFD7E9EA);
+  static const placeholder = Color(0xFFDDF1EC);
 }
 
 class AppShadows {
@@ -66,7 +80,7 @@ class AppShadows {
   ];
   static final elevated = [
     BoxShadow(
-      color: const Color(0xFF0B6E78).withValues(alpha: 0.12),
+      color: const Color(0xFF006E6F).withValues(alpha: 0.12),
       blurRadius: 16,
       offset: const Offset(0, 4),
     ),
@@ -87,6 +101,9 @@ class AppShadows {
 
 class AppTheme {
   static const fontFamily = 'BeVietnamPro';
+
+  /// Phông có chân, chỉ dùng cho tên lớn trên ảnh ở Trang chủ.
+  static const displayFamily = 'LySonSerif';
 
   static ThemeData get light {
     final base = ThemeData(useMaterial3: true, brightness: Brightness.light, fontFamily: fontFamily);

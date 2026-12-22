@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
 import '../theme/app_theme.dart';
 
@@ -16,7 +17,7 @@ class NotFoundView extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(Icons.explore_off_outlined, size: 48, color: AppColors.teal),
+              const Icon(LucideIcons.mapPinOff, size: 48, color: AppColors.teal),
               const SizedBox(height: 16),
               Text(
                 message,

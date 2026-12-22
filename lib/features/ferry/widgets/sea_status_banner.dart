@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../core/data/contacts.dart';
 import '../../../core/theme/app_theme.dart';
@@ -24,9 +25,9 @@ class SeaStatusBanner extends StatelessWidget {
     if (status == null) return const SizedBox.shrink();
 
     final (Color bg, Color accent, Color body, IconData icon) = switch (status.level) {
-      SeaLevel.suspended => (AppColors.redBg, AppColors.redText, AppColors.redBody, Icons.warning_amber_rounded),
-      SeaLevel.warning => (AppColors.amberBg, AppColors.amber, AppColors.amberBody, Icons.waves_rounded),
-      SeaLevel.ok => (AppColors.greenBg, AppColors.greenDark, AppColors.greenText, Icons.check_circle_outline_rounded),
+      SeaLevel.suspended => (AppColors.alertBg, AppColors.redText, AppColors.redBody, LucideIcons.triangleAlert),
+      SeaLevel.warning => (AppColors.amberBg, AppColors.amber, AppColors.amberBody, LucideIcons.waves),
+      SeaLevel.ok => (AppColors.greenBg, AppColors.greenDark, AppColors.greenText, LucideIcons.circleCheck),
     };
     final resume = status.resumeEstimate;
     // Phần mô tả thường đã có ngày dự kiến: không lặp lại.
@@ -109,14 +110,14 @@ class _Actions extends StatelessWidget {
       if (noticeUrl != null)
         OutlinedButton.icon(
           onPressed: () => showPortNotice(context, noticeUrl!),
-          icon: const Icon(Icons.campaign_outlined, size: 18),
+          icon: const Icon(LucideIcons.megaphone, size: 18),
           label: const Text('Xem thông báo'),
           style: style,
         ),
       if (onCall != null)
         OutlinedButton.icon(
           onPressed: onCall,
-          icon: const Icon(Icons.phone_outlined, size: 18),
+          icon: const Icon(LucideIcons.phone, size: 18),
           label: const Text('Gọi cảng'),
           style: style,
         ),
@@ -141,7 +142,7 @@ class _Actions extends StatelessWidget {
             alignment: Alignment.centerLeft,
             child: TextButton.icon(
               onPressed: onFindStay,
-              icon: const Icon(Icons.hotel_outlined, size: 18),
+              icon: const Icon(LucideIcons.bedDouble, size: 18),
               label: const Text('Cần ở lại thêm? Tìm chỗ ở'),
               style: TextButton.styleFrom(
                 foregroundColor: accent,

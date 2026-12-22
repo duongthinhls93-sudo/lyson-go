@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
 import '../../booking/screens/booking_screen.dart';
 import '../../../core/theme/app_theme.dart';
@@ -88,7 +89,7 @@ class _ChatScreenState extends State<ChatScreen> {
         surfaceTintColor: Colors.transparent,
         leading: IconButton(
           onPressed: () => context.pop(),
-          icon: const Icon(Icons.arrow_back_ios_new, size: 18),
+          icon: const Icon(LucideIcons.arrowLeft, size: 18),
         ),
         title: Row(
           children: [
@@ -177,7 +178,7 @@ class _ChatScreenState extends State<ChatScreen> {
           ),
           child: Row(
             children: [
-              Icon(Icons.lightbulb_outline, size: 18, color: AppColors.teal),
+              Icon(LucideIcons.lightbulb, size: 18, color: AppColors.teal),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
@@ -271,7 +272,7 @@ class _ChatScreenState extends State<ChatScreen> {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.open_in_new, size: 14, color: AppColors.teal),
+                      Icon(LucideIcons.externalLink, size: 14, color: AppColors.teal),
                       const SizedBox(width: 6),
                       Text(
                         'Xem trong app',
@@ -394,7 +395,7 @@ class _ChatScreenState extends State<ChatScreen> {
                 color: AppColors.teal,
                 borderRadius: BorderRadius.circular(22),
               ),
-              child: const Icon(Icons.send_rounded, color: Colors.white, size: 20),
+              child: const Icon(LucideIcons.sendHorizontal, color: Colors.white, size: 20),
             ),
           ),
         ],

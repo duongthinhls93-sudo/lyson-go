@@ -36,7 +36,7 @@ const knowledgeBase = [
       'biển động', 'tạm dừng', 'hoãn', 'hủy chuyến', 'sóng',
     ],
     live: LiveTopic.ferry,
-    route: '/ferry',
+    route: '/booking?seg=tau',
     followUps: ['Kẹt lại đảo thì sao?', 'Thuê xe máy ở đâu?'],
   ),
   KnowledgeEntry(
@@ -46,7 +46,7 @@ const knowledgeBase = [
         '• Gọi cảng để hỏi đổi hoặc trả vé\n'
         '• Bật "Báo khi tàu ngừng chạy" ở tab Tài khoản để nhận tin mới\n'
         '• Không thuê tàu cá hoặc ca nô nhỏ để vượt biển',
-    route: '/ferry',
+    route: '/booking?seg=tau',
     followUps: ['Lịch tàu hôm nay', 'Số khẩn cấp'],
   ),
 
