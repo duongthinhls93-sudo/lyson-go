@@ -1,8 +1,8 @@
 {
   "source": "cangsaky.com.vn",
-  "scraped_at": "2026-12-22T08:35:47.339Z",
+  "scraped_at": "2026-12-22T08:37:39.333Z",
   "sea_status": {
-    "updated_at": "2026-12-22T08:35:47.339Z",
+    "updated_at": "2026-12-22T08:37:39.333Z",
     "suspended_until": null,
     "resume_estimate": "Từ ngày 23/12/2026",
     "notice_image": "https://cangsaky.com.vn/uploads/banners/0a15d127-58de-4d3e-9639-f68fb691b0ae.png",
@@ -56,94 +56,12 @@
     {
       "date": "2026-12-23",
       "display": "23/12/2026",
-      "ferries": [
-        {
-          "depart": "08:00",
-          "arrive": "08:35",
-          "from": "Lý Sơn",
-          "to": "Sa Kỳ",
-          "boat": "An Vĩnh Express 01",
-          "duration": "35 phút",
-          "price": "180.000đ",
-          "seats": 87
-        },
-        {
-          "depart": "09:00",
-          "arrive": "09:45",
-          "from": "Sa Kỳ",
-          "to": "Lý Sơn",
-          "boat": "Siêu Tốc Hòa Bình",
-          "duration": "45 phút",
-          "price": "180.000đ",
-          "seats": 0
-        },
-        {
-          "depart": "15:00",
-          "arrive": "15:35",
-          "from": "Sa Kỳ",
-          "to": "Lý Sơn",
-          "boat": "An Vĩnh Express 01",
-          "duration": "35 phút",
-          "price": "180.000đ",
-          "seats": 139
-        },
-        {
-          "depart": "15:00",
-          "arrive": "15:45",
-          "from": "Lý Sơn",
-          "to": "Sa Kỳ",
-          "boat": "Super 2 Biển Đông",
-          "duration": "45 phút",
-          "price": "180.000đ",
-          "seats": 136
-        }
-      ]
+      "ferries": []
     },
     {
       "date": "2026-12-24",
       "display": "24/12/2026",
-      "ferries": [
-        {
-          "depart": "08:00",
-          "arrive": "08:45",
-          "from": "Sa Kỳ",
-          "to": "Lý Sơn",
-          "boat": "Super 2 Biển Đông",
-          "duration": "45 phút",
-          "price": "180.000đ",
-          "seats": 146
-        },
-        {
-          "depart": "08:00",
-          "arrive": "08:45",
-          "from": "Lý Sơn",
-          "to": "Sa Kỳ",
-          "boat": "An Vĩnh Express",
-          "duration": "45 phút",
-          "price": "180.000đ",
-          "seats": 146
-        },
-        {
-          "depart": "15:00",
-          "arrive": "15:45",
-          "from": "Sa Kỳ",
-          "to": "Lý Sơn",
-          "boat": "An Vĩnh Express",
-          "duration": "45 phút",
-          "price": "180.000đ",
-          "seats": 147
-        },
-        {
-          "depart": "15:00",
-          "arrive": "15:45",
-          "from": "Lý Sơn",
-          "to": "Sa Kỳ",
-          "boat": "Siêu Tốc Hòa Bình",
-          "duration": "45 phút",
-          "price": "180.000đ",
-          "seats": 143
-        }
-      ]
+      "ferries": []
     }
   ]
 }
