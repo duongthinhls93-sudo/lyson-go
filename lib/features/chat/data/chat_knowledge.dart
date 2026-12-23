@@ -81,6 +81,20 @@ const knowledgeBase = [
     followUps: ['Cổng Tò Vò', 'Thuê xe máy ở đâu?'],
   ),
   KnowledgeEntry(
+    keywords: ['Hoàng Sa', 'hải đội Hoàng Sa', 'đội Hoàng Sa', 'lính Hoàng Sa', 'khao lề', 'khao lề thế lính', 'mộ gió'],
+    answer: 'Từ thế kỷ 17, chúa Nguyễn lập đội Hoàng Sa, trong đó có nhiều người dân Lý Sơn. '
+        'Hằng năm vào tháng 2, tháng 3 âm lịch, người dân làm lễ khao lề thế lính để tưởng nhớ họ.\n\n'
+        'Bạn nghe trọn câu chuyện trong app.',
+    route: '/listen/story_hoangsa',
+    followUps: ['Câu chuyện của đảo', 'Đi đâu trên đảo?'],
+  ),
+  KnowledgeEntry(
+    keywords: ['câu chuyện', 'câu chuyện của đảo', 'kể chuyện', 'lịch sử đảo'],
+    answer: 'App có ba câu chuyện để nghe hoặc đọc: núi lửa Lý Sơn, nghề trồng hành tỏi và những người lính Hoàng Sa.',
+    route: '/listen',
+    followUps: ['Hải đội Hoàng Sa', 'Đỉnh Thới Lới'],
+  ),
+  KnowledgeEntry(
     keywords: ['Tò Vò', 'cổng Tò Vò', 'hoàng hôn'],
     live: LiveTopic.sight,
     sightId: 'sight_tovo',

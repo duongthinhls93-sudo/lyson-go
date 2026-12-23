@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lyson_go/core/theme/app_theme.dart';
 import 'package:lyson_go/features/listen/data/audio_guides.dart';
+import 'package:lyson_go/features/listen/data/stories.dart';
 import 'package:lyson_go/features/listen/screens/listen_list_screen.dart';
 import 'package:lyson_go/features/listen/screens/listen_screen.dart';
 import 'package:lyson_go/features/listen/services/guide_audio.dart';
@@ -55,13 +56,27 @@ void main() {
     final scripts = jsonDecode(File('tools/audio/scripts.json').readAsStringSync()) as Map<String, dynamic>;
     expect(audioGuides.map((g) => g.sightId), scripts.keys);
     for (final g in audioGuides) {
-      expect(sightById(g.sightId), isNotNull, reason: g.sightId);
-      expect(sightById(g.sightId)!.sources, isNotEmpty);
+      final sources = sightById(g.sightId)?.sources ?? storyById(g.sightId)?.sources;
+      expect(sources, isNotEmpty, reason: g.sightId);
       for (final v in GuideVoice.values) {
         expect(File(g.assetFor(v)).lengthSync(), greaterThan(100000), reason: g.assetFor(v));
         expect(g.durationFor(v).inSeconds, inInclusiveRange(20, 120));
       }
       expect(g.transcript, scripts[g.sightId]);
+    }
+  });
+
+  test('mỗi câu chuyện có bài nghe, ảnh và điểm đến có thật', () {
+    for (final s in stories) {
+      expect(audioGuideFor(s.id), isNotNull, reason: s.id);
+      expect(sightById(s.id), isNull, reason: 'mã chuyện không được trùng mã điểm');
+      if (s.photoOf != null) expect(File(s.photo!.asset).existsSync(), isTrue);
+      for (final id in s.places) {
+        expect(sightById(id), isNotNull, reason: id);
+      }
+      for (final x in s.sources) {
+        expect(Uri.parse(x.url).scheme, 'https');
+      }
     }
   });
 
@@ -162,6 +177,22 @@ void main() {
       expect(find.textContaining('Chưa phát được'), findsNothing);
     });
 
+    testWidgets('câu chuyện: mở từ danh sách, có trình phát, nguồn và lối tới điểm', (tester) async {
+      tester.view.physicalSize = const Size(390, 4000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(_app('/listen'));
+      await tester.pumpAndSettle();
+      expect(find.text('Câu chuyện của đảo'), findsOneWidget);
+      await tester.tap(find.text('Hòn đảo sinh ra từ lửa'));
+      await tester.pumpAndSettle();
+      expect(find.byTooltip('Nghe'), findsOneWidget);
+      expect(find.text('Lời kể'), findsOneWidget);
+      expect(find.text('Xem Cổng Tò Vò'), findsOneWidget);
+      expect(find.textContaining('Znews'), findsOneWidget);
+      expect(find.text('Xem ảnh, lưu ý và nguồn thông tin'), findsNothing);
+    });
+
     testWidgets('mã của điểm chưa có bài nghe thì báo rõ', (tester) async {
       await tester.pumpWidget(_app('/listen/sight_hangcau'));
       await tester.pumpAndSettle();
@@ -195,7 +226,7 @@ void main() {
       }
     });
 
-    for (final path in ['/listen', '/listen/sight_toi']) {
+    for (final path in ['/listen', '/listen/sight_toi', '/listen/story_nuilua', '/listen/story_hoangsa']) {
       for (final scale in [1.0, 1.5]) {
         testWidgets('$path không tràn trên máy rộng 320, chữ ${scale}x', (tester) async {
           tester.view.physicalSize = const Size(320, 4000);

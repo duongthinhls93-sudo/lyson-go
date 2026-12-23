@@ -5,8 +5,10 @@ import '../../../core/services/offline/offline_card.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/icon_tile.dart';
 import '../../../core/widgets/pressable.dart';
+import '../../../core/widgets/section_title.dart';
 import '../../sights/data/sights.dart';
 import '../data/audio_guides.dart';
+import '../data/stories.dart';
 
 /// Danh sách bài thuyết minh, kèm nút quét mã QR.
 class ListenListScreen extends StatelessWidget {
@@ -32,7 +34,21 @@ class ListenListScreen extends StatelessWidget {
           ),
           const OfflineCard(),
           const SizedBox(height: 20),
-          for (final g in audioGuides) _GuideRow(guide: g),
+          const SectionTitle('Điểm tham quan'),
+          const SizedBox(height: 12),
+          for (final g in audioGuides)
+            if (sightById(g.sightId) case final sight?)
+              _GuideRow(guide: g, title: sight.name, sub: sight.sub, thumb: sight.thumb),
+          const SizedBox(height: 12),
+          const SectionTitle('Câu chuyện của đảo'),
+          const SizedBox(height: 4),
+          const Text(
+            'Nghe ở đâu cũng được, hợp lúc ngồi tàu hoặc buổi tối.',
+            style: TextStyle(fontSize: 13, height: 1.5, color: AppColors.muted),
+          ),
+          const SizedBox(height: 12),
+          for (final s in stories)
+            if (audioGuideFor(s.id) case final g?) _GuideRow(guide: g, title: s.title, sub: s.sub, icon: s.icon),
         ],
       ),
     );
@@ -41,12 +57,20 @@ class ListenListScreen extends StatelessWidget {
 
 class _GuideRow extends StatelessWidget {
   final AudioGuide guide;
-  const _GuideRow({required this.guide});
+  final String title;
+  final String sub;
+  final String? thumb;
+  final IconData icon;
+  const _GuideRow({
+    required this.guide,
+    required this.title,
+    required this.sub,
+    this.thumb,
+    this.icon = LucideIcons.headphones,
+  });
 
   @override
   Widget build(BuildContext context) {
-    final sight = sightById(guide.sightId);
-    if (sight == null) return const SizedBox.shrink();
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Pressable(
@@ -60,23 +84,23 @@ class _GuideRow extends StatelessWidget {
           ),
           child: Row(
             children: [
-              if (sight.thumb == null)
-                const IconTile(LucideIcons.headphones, size: 64)
+              if (thumb == null)
+                IconTile(icon, size: 64)
               else
                 ClipRRect(
                   borderRadius: BorderRadius.circular(14),
                   child:
-                      Image.asset(sight.thumb!, width: 64, height: 64, fit: BoxFit.cover, excludeFromSemantics: true),
+                      Image.asset(thumb!, width: 64, height: 64, fit: BoxFit.cover, excludeFromSemantics: true),
                 ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(sight.name, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+                    Text(title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
                     const SizedBox(height: 2),
                     Text(
-                      '${sight.sub} · ${guide.length}',
+                      '$sub · ${guide.length}',
                       style: const TextStyle(fontSize: 13, color: AppColors.muted),
                     ),
                   ],

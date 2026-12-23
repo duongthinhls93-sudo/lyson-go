@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 import '../../features/booking/screens/booking_screen.dart';
+import '../../features/listen/data/audio_guides.dart';
 import '../../features/map/data/map_focus.dart';
 
 /// Mở một địa chỉ trong app ghi dạng chữ, dùng cho trợ lý và trang Trợ giúp.
@@ -18,6 +19,7 @@ void openAppRoute(BuildContext context, String route) {
   } else if (tabs.contains(uri.path)) {
     context.go(route);
   } else {
-    context.push(route);
+    // Trang nghe chỉ phát khi biết là mở từ trong app.
+    context.push(route, extra: uri.path.startsWith('/listen/') ? listenFromApp : null);
   }
 }

@@ -7,7 +7,8 @@ const root = path.join(__dirname, '..', '..');
 const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
 const base = /listenBaseUrl = '([^']+)'/.exec(read('lib/features/listen/data/audio_guides.dart'))[1];
 const sights = read('lib/features/sights/data/sights.dart');
-const ids = Object.keys(JSON.parse(read('tools/audio/scripts.json')));
+// Câu chuyện (story_...) nghe ở đâu cũng được nên không in bảng.
+const ids = Object.keys(JSON.parse(read('tools/audio/scripts.json'))).filter((id) => id.startsWith('sight_'));
 const b64 = (f) => fs.readFileSync(path.join(root, f)).toString('base64');
 const font = (w, n) => `@font-face{font-family:V;font-weight:${w};src:url(data:font/ttf;base64,${b64(`assets/fonts/BeVietnamPro-${n}.ttf`)})}`;
 (async () => {

@@ -72,6 +72,10 @@ const _ccBySa4 = 'https://creativecommons.org/licenses/by-sa/4.0/';
 const _pdMark = 'https://creativecommons.org/publicdomain/mark/1.0/';
 const _commons = 'https://commons.wikimedia.org/wiki/File:';
 
+/// Đo tuổi đá bazan: Lý Sơn khoảng 1,1–0,9 triệu năm và 0,4 triệu năm.
+const basaltStudy = SightSource('Nghiên cứu bazan ven biển Việt Nam (2025, tiếng Anh)',
+    'https://www.sciencedirect.com/science/article/abs/pii/S1367912025000045');
+
 const _wikiLySon = SightSource('Wikipedia: Lý Sơn', 'https://vi.wikipedia.org/wiki/L%C3%BD_S%C6%A1n');
 
 const sights = <Sight>[
@@ -205,7 +209,7 @@ const sights = <Sight>[
         'bao quát đảo và biển.',
     facts: [
       'Đỉnh cao khoảng 169 m, là điểm cao nhất đảo.',
-      'Đảo hình thành từ các đợt phun trào núi lửa khoảng 25–30 triệu năm trước.',
+      'Phần lớn đảo hình thành khoảng 1 triệu năm trước, theo kết quả đo tuổi đá.',
       'Sỏi núi Thới Lới được người dân rải lên ruộng, góp phần tạo nên vị riêng của tỏi Lý Sơn.',
     ],
     tips: [
@@ -223,6 +227,7 @@ const sights = <Sight>[
       ),
     ],
     sources: [
+      basaltStudy,
       _wikiLySon,
       SightSource('OpenStreetMap: Núi Thới Lới', 'https://www.openstreetmap.org/#map=16/15.3842/109.1263'),
       SightSource('Wikipedia (tiếng Anh): Lý Sơn', 'https://en.wikipedia.org/wiki/L%C3%BD_S%C6%A1n'),

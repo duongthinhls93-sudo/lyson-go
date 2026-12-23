@@ -31,7 +31,7 @@
     "Đảo Lý Sơn là dấu tích của núi lửa. Thới Lới là miệng núi lửa lớn nhất trên Đảo Lớn.",
     "Đỉnh núi cao khoảng một trăm sáu mươi chín mét, là điểm cao nhất đảo. Từ trên cao, bạn có thể nhìn bao quát đảo và biển.",
     "Trong lòng miệng núi lửa có hồ Thới Lới.",
-    "Các đợt phun trào tạo nên đảo diễn ra khoảng hai mươi lăm đến ba mươi triệu năm trước.",
+    "Theo kết quả đo tuổi đá, phần lớn đảo hình thành khoảng một triệu năm trước.",
     "Ngọn núi này còn gắn với cây tỏi. Người dân lấy sỏi núi Thới Lới rải lên ruộng. Nhờ vậy, tỏi Lý Sơn có vị rất riêng.",
     "Đường lên núi dốc và có nhiều khúc cua gấp. Bạn nhớ đi chậm, mang theo nước uống và mũ che nắng."
   ],
@@ -43,5 +43,35 @@
     "Bạn có thể đã nghe tên tỏi cô đơn. Đó là loại củ chỉ có một tép.",
     "Tỏi Lý Sơn được bảo hộ nhãn hiệu tập thể năm hai nghìn không trăm lẻ chín, và chỉ dẫn địa lý năm hai nghìn không trăm hai mươi.",
     "Ruộng là tài sản của người dân. Bạn hãy ngắm và chụp ảnh từ lối đi, đừng bước vào ruộng. Khi mua tỏi, bạn nên hỏi rõ giá theo ký trước khi mua."
+  ],
+  "story_nuilua": [
+    "Câu chuyện thứ nhất. Hòn đảo sinh ra từ lửa.",
+    "Những tảng đá đen dọc bờ biển Lý Sơn từng là dung nham nóng chảy. Khi nguội đi, dung nham trở thành đá bazan.",
+    "Các nhà địa chất đã đo tuổi đá trên đảo. Phần lớn hình thành khoảng một triệu năm trước. Một đợt trẻ hơn cách đây khoảng bốn trăm nghìn năm.",
+    "Trên đảo có năm ngọn núi, đều là dấu tích của núi lửa. Thới Lới là miệng núi lửa lớn nhất trên Đảo Lớn. Trong lòng núi nay có một hồ nước.",
+    "Ở phía tây là núi Giếng Tiền. Dung nham của ngọn núi này gặp biển, rồi bị sóng bào mòn suốt thời gian dài. Phần còn lại chính là Cổng Tò Vò.",
+    "Núi lửa không chỉ để lại cảnh đẹp. Đất bazan nuôi ruộng hành, ruộng tỏi. Các ngọn núi còn giữ mạch nước ngầm cho người dân trên đảo.",
+    "Khi đi dọc ghềnh đá, bạn nhớ mang giày bám tốt, vì đá núi lửa sắc và trơn."
+  ],
+  "story_hanhtoi": [
+    "Câu chuyện thứ hai. Cây hành, cây tỏi trên cát.",
+    "Lý Sơn nhiều gió, nhiều nắng, và rất hiếm nước ngọt. Để trồng được tỏi, người dân phải tự làm ra mặt ruộng của mình.",
+    "Dưới cùng là đất đỏ bazan, chở từ núi về. Tiếp theo là phân chuồng. Trên cùng là một lớp cát san hô lấy từ biển.",
+    "Lớp cát chỉ dày vài phân, nhưng giữ cho đất tơi xốp, để củ tỏi lớn đều.",
+    "Sau vài vụ, lớp cát cũ phải bỏ đi, và người ta rải lớp mới. Đây là phần việc nặng nhọc. Cát biển bây giờ cũng không còn nhiều như trước.",
+    "Mỗi năm, ruộng chỉ có một vụ tỏi. Thu hoạch tỏi xong, người dân lại trồng hành.",
+    "Năm hai nghìn không trăm hai mươi, tỏi Lý Sơn được bảo hộ chỉ dẫn địa lý. Nghĩa là chỉ tỏi trồng trên đảo, đúng tiêu chuẩn, mới được mang tên này.",
+    "Khi gặp người đang làm ruộng, bạn hãy đứng ở lối đi, và hỏi trước khi chụp ảnh."
+  ],
+  "story_hoangsa": [
+    "Câu chuyện thứ ba. Những người lính Hoàng Sa.",
+    "Vào thế kỷ mười bảy, chúa Nguyễn lập đội Hoàng Sa. Nhiều người dân Lý Sơn đã đi trong đội này.",
+    "Sách Phủ biên tạp lục của Lê Quý Đôn, viết năm một nghìn bảy trăm bảy mươi sáu, chép rằng đội có bảy mươi suất, lấy người ở xã An Vĩnh.",
+    "Tháng giêng, họ nhận lệnh. Mỗi người mang theo lương ăn sáu tháng. Năm chiếc thuyền câu nhỏ đi ba ngày ba đêm mới tới đảo.",
+    "Ở Hoàng Sa, họ thu nhặt đồ vật từ những con tàu đắm, tìm hải sâm và ốc quý. Đến tháng tám, đội trở về, nộp sản vật tại Phú Xuân.",
+    "Nhiều chuyến đi không có ngày về. Trên đảo còn lưu truyền lời ru. Hoàng Sa trời nước mênh mông. Người đi thì có, mà không thấy về.",
+    "Với những người mất trên biển, gia đình đắp mộ gió. Đó là ngôi mộ không có thi hài, để người thân có nơi thắp hương.",
+    "Vào tháng hai, tháng ba âm lịch, người dân làm lễ khao lề thế lính, và thả thuyền giấy ra biển. Năm hai nghìn không trăm mười ba, lễ này được công nhận là di sản văn hóa phi vật thể quốc gia.",
+    "Nếu ghé Âm Linh Tự hay các khu mộ gió, bạn hãy giữ yên lặng và ăn mặc lịch sự."
   ]
 }

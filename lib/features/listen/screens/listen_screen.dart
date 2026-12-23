@@ -1,15 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/choice_pill.dart';
 import '../../../core/widgets/not_found_view.dart';
 import '../../../core/widgets/section_title.dart';
 import '../../sights/data/sights.dart';
 import '../data/audio_guides.dart';
+import '../data/stories.dart';
 import '../services/guide_audio.dart';
 
-/// Trang nghe thuyết minh của một điểm.
+/// Trang nghe của một điểm tham quan hoặc một câu chuyện.
 ///
 /// Chỉ phát khi mở từ trong app. Quét mã bằng Máy ảnh của điện thoại sẽ tới đây
 /// với [fromApp] là false: hiện lời mời quét trong app, không có âm thanh.
@@ -22,12 +24,15 @@ class ListenScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final sight = sightById(sightId);
     final guide = audioGuideFor(sightId);
-    if (sight == null || guide == null) {
+    final story = storyById(sightId);
+    if (guide == null || (sight == null && story == null)) {
       return const NotFoundView(message: 'Điểm này chưa có bài nghe');
     }
+    final title = sight?.name ?? story!.title;
+    final photo = sight?.photos.firstOrNull ?? story?.photo;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Nghe thuyết minh'),
+        title: Text(story == null ? 'Nghe thuyết minh' : 'Câu chuyện của đảo'),
         // Vào thẳng từ mã QR thì không có trang trước để quay lại.
         leading: IconButton(
           tooltip: context.canPop() ? 'Quay lại' : 'Về Trang chủ',
@@ -38,34 +43,34 @@ class ListenScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
         children: [
-          if (sight.hasPhoto) ...[
+          if (photo != null) ...[
             ClipRRect(
               borderRadius: BorderRadius.circular(16),
               child: AspectRatio(
                 aspectRatio: 16 / 9,
-                child: Image.asset(sight.photos.first.asset, fit: BoxFit.cover, excludeFromSemantics: true),
+                child: Image.asset(photo.asset, fit: BoxFit.cover, excludeFromSemantics: true),
               ),
             ),
             const SizedBox(height: 6),
             Text(
-              'Ảnh: ${sight.photos.first.author} · ${sight.photos.first.license}',
+              'Ảnh: ${photo.author} · ${photo.license}',
               style: const TextStyle(fontSize: 12, color: AppColors.muted),
             ),
             const SizedBox(height: 12),
           ],
           Text(
-            sight.name,
+            title,
             style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w700, letterSpacing: -0.4),
           ),
           const SizedBox(height: 4),
-          Text(sight.area, style: const TextStyle(fontSize: 14, color: AppColors.textSecondary)),
+          Text(sight?.area ?? story!.sub, style: const TextStyle(fontSize: 14, color: AppColors.textSecondary)),
           const SizedBox(height: 16),
           if (!fromApp)
             ..._invite(context)
           else ...[
-            _Player(key: ValueKey(sightId), guide: guide, title: sight.name),
+            _Player(key: ValueKey(sightId), guide: guide, title: title),
             const SizedBox(height: 24),
-            const SectionTitle('Lời thuyết minh'),
+            SectionTitle(story == null ? 'Lời thuyết minh' : 'Lời kể'),
             const SizedBox(height: 4),
             for (final p in guide.transcript)
               Padding(
@@ -73,23 +78,57 @@ class ListenScreen extends StatelessWidget {
                 child: Text(p, style: const TextStyle(fontSize: 15, height: 1.6)),
               ),
             const SizedBox(height: 24),
-            OutlinedButton(
-              onPressed: () => context.push('/sight/$sightId'),
-              child: const Text('Xem ảnh, lưu ý và nguồn thông tin'),
-            ),
+            if (story == null)
+              OutlinedButton(
+                onPressed: () => context.push('/sight/$sightId'),
+                child: const Text('Xem ảnh, lưu ý và nguồn thông tin'),
+              )
+            else
+              ..._aboutStory(context, story),
             const SizedBox(height: 10),
-            TextButton(onPressed: () => context.push('/listen'), child: const Text('Nghe điểm khác')),
+            TextButton(onPressed: () => context.push('/listen'), child: const Text('Nghe bài khác')),
             const SizedBox(height: 12),
-            const Text(
+            Text(
               'Giọng đọc do máy tạo, không phải người thật: VieNeu-TTS của Phạm Nguyễn Ngọc Bảo (Apache 2.0). '
-              'Nội dung tổng hợp từ các nguồn ghi ở trang điểm đến và có thể chưa cập nhật.',
-              style: TextStyle(fontSize: 12, height: 1.5, color: AppColors.muted),
+              'Nội dung tổng hợp từ các nguồn ghi ${story == null ? 'ở trang điểm đến' : 'ở trên'} và có thể chưa cập nhật.',
+              style: const TextStyle(fontSize: 12, height: 1.5, color: AppColors.muted),
             ),
           ],
         ],
       ),
     );
   }
+
+  List<Widget> _aboutStory(BuildContext context, Story story) => [
+        if (story.note != null) ...[
+          Text(story.note!, style: const TextStyle(fontSize: 13, height: 1.5, color: AppColors.textSecondary)),
+          const SizedBox(height: 16),
+        ],
+        for (final id in story.places)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: OutlinedButton.icon(
+              onPressed: () => context.push('/sight/$id'),
+              icon: const Icon(LucideIcons.mapPin, size: 18),
+              label: Text('Xem ${sightById(id)!.name}'),
+            ),
+          ),
+        const SizedBox(height: 8),
+        const Text('Nguồn', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+        for (final s in story.sources)
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton(
+              onPressed: () => launchUrl(Uri.parse(s.url), mode: LaunchMode.externalApplication),
+              style: TextButton.styleFrom(
+                padding: EdgeInsets.zero,
+                minimumSize: const Size(44, 44),
+                alignment: Alignment.centerLeft,
+              ),
+              child: Text(s.title, style: const TextStyle(fontSize: 13, decoration: TextDecoration.underline)),
+            ),
+          ),
+      ];
 
   List<Widget> _invite(BuildContext context) => [
         const Text(
@@ -104,8 +143,8 @@ class ListenScreen extends StatelessWidget {
         ),
         const SizedBox(height: 10),
         OutlinedButton(
-          onPressed: () => context.push('/sight/$sightId'),
-          child: const Text('Xem ảnh và thông tin'),
+          onPressed: () => context.push(sightById(sightId) == null ? '/listen' : '/sight/$sightId'),
+          child: Text(sightById(sightId) == null ? 'Xem danh sách bài nghe' : 'Xem ảnh và thông tin'),
         ),
       ];
 }

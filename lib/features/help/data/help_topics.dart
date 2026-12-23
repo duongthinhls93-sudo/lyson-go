@@ -183,6 +183,7 @@ const howToTopics = <HelpTopic>[
     steps: [
       'Tại điểm tham quan có mã QR của app, bấm nút quét ở ô tìm kiếm Trang chủ.',
       'Không có mã thì mở danh sách và chọn điểm muốn nghe.',
+      'Cuối danh sách có ba câu chuyện của đảo, nghe ở đâu cũng được.',
       'Chọn giọng nữ hoặc giọng nam ngay trong bài nghe.',
     ],
     actions: [HelpAction.open('Mở danh sách bài nghe', '/listen'), HelpAction.open('Quét mã', '/scan')],

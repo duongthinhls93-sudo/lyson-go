@@ -9,6 +9,7 @@ import '../widgets/shortcut_row.dart';
 import '../widgets/today_strip.dart';
 import '../../specialty/widgets/specialty_link.dart';
 import '../../trip/widgets/departure_card.dart';
+import '../../listen/widgets/stories_link.dart';
 import '../../trip/widgets/my_trip_card.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -63,6 +64,8 @@ class HomeScreen extends StatelessWidget {
         }),
         const SizedBox(height: 20),
         const Padding(padding: side, child: MyTripCard()),
+        const SizedBox(height: 12),
+        const Padding(padding: side, child: StoriesLink()),
         const SizedBox(height: 12),
         const Padding(padding: side, child: SpecialtyLink()),
       ],

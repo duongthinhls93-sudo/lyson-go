@@ -21,6 +21,11 @@ VOICES = {'female': 'Quỳnh Anh', 'male': 'Thiện Minh'}
 TAKES, GOOD = 3, 0.07
 
 NUMBERS = [
+    ('một nghìn bảy trăm bảy mươi sáu', '1776'), ('hai nghìn không trăm mười ba', '2013'),
+    ('một triệu', '1 triệu'), ('bốn trăm nghìn', '400000'), ('400 nghìn', '400000'), ('400 000', '400000'),
+    ('bảy mươi', '70'), ('sáu tháng', '6 tháng'), ('năm chiếc', '5 chiếc'), ('ba ngày ba đêm', '3 ngày 3 đêm'),
+    ('năm ngọn', '5 ngọn'), ('tháng tám', 'tháng 8'), ('tháng hai', 'tháng 2'), ('tháng ba', 'tháng 3'),
+    ('thứ nhất', 'thứ 1'), ('thứ hai', 'thứ 2'), ('thứ ba', 'thứ 3'), ('một vụ', '1 vụ'),
     ('một nghìn chín trăm chín mươi tư', '1994'), ('hai nghìn không trăm lẻ chín', '2009'),
     ('hai nghìn không trăm hai mươi lăm', '2025'), ('hai nghìn không trăm hai mươi', '2020'),
     ('một trăm sáu mươi chín', '169'), ('hai mươi lăm', '25'), ('hai mươi bốn', '24'), ('hai mươi', '20'),

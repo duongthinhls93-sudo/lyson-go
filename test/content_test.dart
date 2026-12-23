@@ -103,6 +103,9 @@ void main() {
       expect(ChatService.findEntry('tàu ngừng chạy thì sao')?.live, LiveTopic.ferry);
       expect(ChatService.findEntry('bị kẹt lại đảo')!.answer, contains('ở thêm đêm'));
       expect(route('đổ xăng ở đâu'), '/map?layer=util');
+      expect(route('hai doi hoang sa'), '/listen/story_hoangsa');
+      expect(route('lễ khao lề thế lính là gì'), '/listen/story_hoangsa');
+      expect(route('kể câu chuyện của đảo'), '/listen');
     });
 
     test('nút trong trang Trợ giúp trỏ tới điểm có thật trên bản đồ', () {
