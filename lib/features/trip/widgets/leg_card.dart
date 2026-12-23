@@ -77,7 +77,7 @@ class LegCard extends StatelessWidget {
                   style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
                 ),
               ),
-              Text('${date.day}/${date.month}', style: const TextStyle(fontSize: 14, color: AppColors.muted)),
+              Text(dayMonth(date.day, date.month), style: const TextStyle(fontSize: 14, color: AppColors.muted)),
             ],
           ),
           if (leg != null) ...[

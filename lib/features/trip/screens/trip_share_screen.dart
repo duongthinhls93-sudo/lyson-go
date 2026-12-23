@@ -8,6 +8,7 @@ import '../../../core/theme/app_theme.dart';
 import '../data/trip_plan.dart';
 import '../data/trip_share.dart';
 import 'trip_edit_screen.dart' show dayLabel;
+import '../../../core/widgets/home_leading.dart';
 
 const _body = TextStyle(fontSize: 15, height: 1.5);
 const _small = TextStyle(fontSize: 13, height: 1.5, color: AppColors.muted);
@@ -33,7 +34,7 @@ class TripShareScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final plan = TripStore.instance.plan;
     return Scaffold(
-      appBar: AppBar(title: Text(say('Gửi lịch cho nhóm', 'Send the plan to your group'))),
+      appBar: AppBar(leading: homeLeading(context), title: Text(say('Gửi lịch cho nhóm', 'Send the plan to your group'))),
       body: plan == null
           ? Center(child: Text(say('Bạn chưa lập chuyến đi nào.', 'You have not planned a trip yet.'), style: _body))
           : ListView(
@@ -94,13 +95,7 @@ class TripJoinScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(say('Lịch được gửi', 'A plan for you')),
-        leading: context.canPop()
-            ? null
-            : IconButton(
-                tooltip: say('Về Trang chủ', 'Go to Home'),
-                icon: const Icon(LucideIcons.house),
-                onPressed: () => context.go('/home'),
-              ),
+        leading: homeLeading(context),
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(18, 8, 18, 32),

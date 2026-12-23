@@ -12,6 +12,7 @@ import '../widgets/season_tips.dart';
 import '../../../core/widgets/pressable.dart';
 import '../../../core/widgets/icon_tile.dart';
 import 'package:go_router/go_router.dart';
+import '../../../core/widgets/home_leading.dart';
 
 class HandbookScreen extends StatelessWidget {
   const HandbookScreen({super.key});
@@ -22,7 +23,7 @@ class HandbookScreen extends StatelessWidget {
       backgroundColor: AppColors.ground,
       body: CustomScrollView(
         slivers: [
-          _buildAppBar(),
+          _buildAppBar(context),
           SliverToBoxAdapter(child: _buildIntro()),
           SliverToBoxAdapter(child: _buildSectionCards(context)),
           const SliverToBoxAdapter(
@@ -39,8 +40,8 @@ class HandbookScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildAppBar() {
-    return SliverAppBar(pinned: true, title: Text(say('Cẩm nang Lý Sơn', 'Lý Sơn handbook')));
+  Widget _buildAppBar(BuildContext context) {
+    return SliverAppBar(leading: homeLeading(context), pinned: true, title: Text(say('Cẩm nang Lý Sơn', 'Lý Sơn handbook')));
   }
 
   Widget _buildIntro() {

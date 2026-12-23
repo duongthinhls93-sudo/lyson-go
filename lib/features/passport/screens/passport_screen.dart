@@ -12,6 +12,7 @@ import '../../listen/data/audio_guides.dart';
 import '../../sights/data/sights.dart';
 import '../data/keepsake.dart';
 import '../data/passport.dart';
+import '../../../core/widgets/home_leading.dart';
 
 class PassportScreen extends StatelessWidget {
   const PassportScreen({super.key});
@@ -19,7 +20,7 @@ class PassportScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(say('Hộ chiếu Lý Sơn', 'Lý Sơn Passport'))),
+      appBar: AppBar(leading: homeLeading(context), title: Text(say('Hộ chiếu Lý Sơn', 'Lý Sơn Passport'))),
       body: ListenableBuilder(
         listenable: Passport.instance,
         builder: (context, _) {
@@ -46,7 +47,7 @@ class PassportScreen extends StatelessWidget {
               ElevatedButton.icon(
                 onPressed: () => context.push('/scan'),
                 icon: const Icon(LucideIcons.scanQrCode, size: 19),
-                label: Text(say('Quét mã QR để đóng dấu', 'Scan a QR code to get a stamp')),
+                label: Text(say('Quét mã QR để đóng dấu', 'Scan QR for a stamp')),
               ),
               const SizedBox(height: 26),
               SectionTitle(say('Danh hiệu', 'Titles')),

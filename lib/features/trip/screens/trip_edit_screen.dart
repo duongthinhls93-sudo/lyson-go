@@ -7,6 +7,7 @@ import '../../../core/widgets/choice_pill.dart';
 import '../../../core/widgets/money_field.dart';
 import '../../../core/widgets/pressable.dart';
 import '../data/trip_plan.dart';
+import '../../../core/widgets/home_leading.dart';
 
 const _weekdays = ['Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy', 'Chủ nhật'];
 
@@ -101,7 +102,7 @@ class _TripEditScreenState extends State<TripEditScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(_old == null ? say('Lập chuyến đi',
+      appBar: AppBar(leading: homeLeading(context), title: Text(_old == null ? say('Lập chuyến đi',
           'Plan a trip') : say('Sửa chuyến đi',
           'Edit trip'))),
       body: ListView(

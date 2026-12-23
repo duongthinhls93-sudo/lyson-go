@@ -4,6 +4,7 @@ import '../../../core/utils/sun_times.dart';
 import '../../../core/utils/vi_text.dart';
 import '../../booking/data/places.dart';
 import '../../booking/data/sample_places.dart';
+import '../../booking/widgets/availability_badge.dart' show availabilityText;
 import '../../map/data/map_data.dart';
 import '../../passport/data/passport.dart';
 import '../../sights/data/sights.dart';
@@ -93,10 +94,11 @@ SmartAnswer? smartAnswer(String input, {DateTime? now}) {
 }
 
 SmartAnswer _staysUnder(int limit) {
-  final stays = allPlaces.where((p) => p.category == 'stay').toList();
+  final stays = allPlaces.where((p) => p.category == 'stay' && p.availability != Availability.closed).toList();
   final fits = stays.where((p) => (p.minPrice ?? limit + 1) <= limit).toList()..sort(comparePrice);
   final unknown = stays.where((p) => !p.hasPrice).length;
-  final lines = fits.map((p) => '• ${p.shownName} (${p.shownArea})\n  ${p.shownPrice}${p.hasPhone ? ', ${say('ĐT', 'phone')} ${p.phone}' : ''}');
+  final lines = fits.map((p) => '• ${p.shownName} (${p.shownArea})\n  ${p.shownPrice}${p.hasPhone ? ', ${say('ĐT', 'phone')} ${p.phone}' : ''}'
+      '${p.availability == Availability.full ? '. ${availabilityText(p.availability!, 'stay')}' : ''}');
   return (
     text: [
       fits.isEmpty
@@ -135,7 +137,7 @@ SmartAnswer? _near(String q, {required bool wantsFood}) {
           for (final p in mapPoints)
             if (p.category == 'eat' && p.needsBoat == here.needsBoat) (p, metersBetween(here.position, p.position)),
         ]..sort((a, b) => a.$2.compareTo(b.$2)));
-  final food = allPlaces.where((p) => p.category == 'eat' && p.hasPhone).toList();
+  final food = allPlaces.where((p) => p.category == 'eat' && p.hasPhone && p.availability != Availability.closed).toList();
   final foodText = pinned.isNotEmpty
       ? '${say('Quán ăn gần ${here!.name} (tính đường chim bay)', 'Places to eat near ${here.shownName} (straight-line distance)')}:\n\n'
           '${pinned.take(4).map((o) => '• ${o.$1.shownName}: ${formatMeters(o.$2)}').join('\n')}'

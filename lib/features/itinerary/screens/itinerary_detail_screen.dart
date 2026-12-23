@@ -6,6 +6,7 @@ import '../../booking/screens/booking_screen.dart';
 import '../data/itinerary_data.dart';
 import '../../../core/widgets/pressable.dart';
 import '../../../core/widgets/not_found_view.dart';
+import '../../../core/widgets/home_leading.dart';
 
 class ItineraryDetailScreen extends StatefulWidget {
   final String itineraryId;
@@ -53,6 +54,7 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
 
   Widget _buildAppBar(ItineraryTemplate it) {
     return SliverAppBar(
+      leading: homeLeading(context),
       pinned: true,
       backgroundColor: AppColors.teal,
       foregroundColor: Colors.white,
@@ -242,6 +244,7 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
                           style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
                         ),
                       ),
+                      const SizedBox(width: 8),
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                         decoration: BoxDecoration(
@@ -453,9 +456,10 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
                   onPressed: () => BookingScreen.open(context, 'tau'),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.teal,
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                   ),
-                  child: Text(say('Xem lịch tàu', 'Ferry times')),
+                  child: FittedBox(fit: BoxFit.scaleDown, child: Text(say('Xem lịch tàu', 'Ferry times'))),
                 ),
               ),
             ),

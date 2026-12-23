@@ -68,7 +68,7 @@ String visitDates(Iterable<DateTime> days) {
   final sorted = days.toList()..sort();
   final (a, b) = (sorted.first, sorted.last);
   if (stampDate(a) == stampDate(b)) return stampDate(a);
-  return '${a.year == b.year ? '${a.day}/${a.month}' : stampDate(a)} – ${stampDate(b)}';
+  return '${a.year == b.year ? dayMonth(a.day, a.month) : stampDate(a)} – ${stampDate(b)}';
 }
 
 void _paintPhoto(Canvas canvas, ui.Image logo, ui.Image? back, List<(Sight, DateTime)> visited, String name,

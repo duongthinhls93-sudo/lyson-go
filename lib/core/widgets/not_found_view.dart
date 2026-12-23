@@ -7,7 +7,10 @@ import '../theme/app_theme.dart';
 /// Trang hiện khi đường dẫn hoặc nội dung không còn.
 class NotFoundView extends StatelessWidget {
   final String? message;
-  const NotFoundView({super.key, this.message});
+
+  /// Câu giải thích, khi lý do không phải là nội dung bị gỡ.
+  final String? detail;
+  const NotFoundView({super.key, this.message, this.detail});
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +30,7 @@ class NotFoundView extends StatelessWidget {
               ),
               const SizedBox(height: 6),
               Text(
-                say('Có thể nội dung đã được gỡ hoặc đường dẫn bị sai.',
+                detail ?? say('Có thể nội dung đã được gỡ hoặc đường dẫn bị sai.',
                     'It may have been removed, or the link may be wrong.'),
                 textAlign: TextAlign.center,
                 style: const TextStyle(fontSize: 14, color: AppColors.muted),

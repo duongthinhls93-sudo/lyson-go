@@ -8,6 +8,7 @@ import '../../../core/widgets/money_field.dart';
 import '../../../core/widgets/section_title.dart';
 import '../data/trip_money.dart';
 import 'trip_share_screen.dart' show copyText;
+import '../../../core/widgets/home_leading.dart';
 
 const _small = TextStyle(fontSize: 13, height: 1.5, color: AppColors.muted);
 final _box = BoxDecoration(
@@ -83,6 +84,7 @@ class _TripMoneyScreenState extends State<TripMoneyScreen> {
         final members = _book.members, expenses = _book.expenses;
         return Scaffold(
           appBar: AppBar(
+            leading: homeLeading(context),
             title: Text(say('Chia tiền', 'Split costs')),
             actions: [
               if (members.isNotEmpty)

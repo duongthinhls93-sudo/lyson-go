@@ -80,7 +80,13 @@
     const bar = document.createElement('div');
     bar.id = 'new-version';
     bar.setAttribute('role', 'status');
-    bar.innerHTML = '<span>Có bản mới của app</span><button type="button">Cập nhật</button>';
+    let en = false;
+    try {
+      en = localStorage.getItem('flutter.guide_voice') === '"english"';
+    } catch (e) {}
+    bar.innerHTML = en
+      ? '<span>New version of the app</span><button type="button">Update</button>'
+      : '<span>Có bản mới của app</span><button type="button">Cập nhật</button>';
     bar.querySelector('button').addEventListener('click', () => location.reload());
     document.body.appendChild(bar);
   });

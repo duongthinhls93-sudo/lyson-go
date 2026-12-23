@@ -76,8 +76,9 @@ class _ChatScreenState extends State<ChatScreen> {
         backgroundColor: Colors.white,
         surfaceTintColor: Colors.transparent,
         leading: IconButton(
-          onPressed: () => context.pop(),
-          icon: const Icon(LucideIcons.arrowLeft, size: 18),
+          tooltip: context.canPop() ? say('Quay lại', 'Back') : say('Về Trang chủ', 'Go to Home'),
+          onPressed: () => context.canPop() ? context.pop() : context.go('/home'),
+          icon: Icon(context.canPop() ? LucideIcons.arrowLeft : LucideIcons.house, size: 18),
         ),
         title: Row(
           children: [
@@ -320,8 +321,9 @@ class _ChatScreenState extends State<ChatScreen> {
 
   Widget _buildSuggestions() {
     return Container(
-      padding: const EdgeInsets.fromLTRB(16, 6, 16, 6),
+      padding: const EdgeInsets.symmetric(vertical: 6),
       child: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(horizontal: 16),
         scrollDirection: Axis.horizontal,
         child: Row(
           children: _currentSuggestions.map((s) {

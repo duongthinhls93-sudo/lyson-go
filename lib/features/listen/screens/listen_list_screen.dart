@@ -11,6 +11,7 @@ import '../../../core/widgets/section_title.dart';
 import '../../sights/data/sights.dart';
 import '../data/audio_guides.dart';
 import '../data/stories.dart';
+import '../../../core/widgets/home_leading.dart';
 
 /// Danh sách bài thuyết minh, kèm nút quét mã QR.
 class ListenListScreen extends StatelessWidget {
@@ -23,7 +24,7 @@ class ListenListScreen extends StatelessWidget {
 
   Widget _page(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(say('Nghe thuyết minh', 'Audio guide'))),
+      appBar: AppBar(leading: homeLeading(context), title: Text(say('Nghe thuyết minh', 'Audio guide'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
         children: [

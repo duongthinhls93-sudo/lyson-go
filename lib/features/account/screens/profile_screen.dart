@@ -8,6 +8,7 @@ import '../../../core/services/google/google_login.dart';
 import '../../../core/theme/app_theme.dart';
 import '../data/account_sync.dart';
 import '../widgets/profile_header.dart';
+import '../../../core/widgets/home_leading.dart';
 
 /// Tài khoản của tôi: tên, email, sao lưu, mật khẩu, đăng xuất, xoá.
 class ProfileScreen extends StatefulWidget {
@@ -176,13 +177,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(say('Tài khoản của tôi', 'My account'))),
+      appBar: AppBar(leading: homeLeading(context, to: '/account'), title: Text(say('Tài khoản của tôi', 'My account'))),
       body: ListenableBuilder(
         listenable: Listenable.merge([_account, _sync]),
         builder: (context, _) {
           if (!_account.isSignedIn) {
             return Center(
-              child: ElevatedButton(onPressed: () => context.push('/login'), child: Text(say('Đăng nhập', 'Sign in'))),
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: ElevatedButton(onPressed: () => context.push('/login'), child: Text(say('Đăng nhập', 'Sign in'))),
+              ),
             );
           }
           return ListView(

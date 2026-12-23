@@ -14,6 +14,7 @@ import '../../map/data/map_data.dart';
 import '../../map/data/map_focus.dart';
 import '../../map/data/map_points.dart';
 import '../../map/widgets/place_marker.dart';
+import '../../../core/widgets/home_leading.dart';
 
 /// Admin xem, thêm, sửa và xoá điểm trên bản đồ.
 class MapPointsScreen extends StatefulWidget {
@@ -44,7 +45,7 @@ class _MapPointsScreenState extends State<MapPointsScreen> {
         final signedIn = Account.instance.isSignedIn;
         final hidden = builtInPoints.where((p) => _points.isHidden(p.id)).toList();
         return Scaffold(
-          appBar: AppBar(title: const Text('Điểm trên bản đồ')),
+          appBar: AppBar(leading: homeLeading(context, to: '/admin'), title: const Text('Điểm trên bản đồ')),
           floatingActionButton: signedIn
               ? FloatingActionButton.extended(
                   onPressed: _edit,

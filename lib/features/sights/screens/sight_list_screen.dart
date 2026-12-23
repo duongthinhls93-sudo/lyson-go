@@ -7,6 +7,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/language_switch.dart';
 import '../data/sights.dart';
 import '../widgets/sight_card.dart';
+import '../../../core/widgets/home_leading.dart';
 
 /// Tất cả điểm đến, hoặc chỉ những điểm khách đã lưu.
 class SightListScreen extends StatelessWidget {
@@ -20,9 +21,15 @@ class SightListScreen extends StatelessWidget {
   Widget _page(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(savedOnly
-            ? say('Địa điểm đã lưu', 'Saved places')
-            : say('Điểm đến nổi bật', 'Places to see')),
+        leading: homeLeading(context),
+        titleSpacing: 4,
+        // Máy hẹp: thu nhỏ tên trang thay vì cắt thành "Địa điểm …".
+        title: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(savedOnly
+              ? say('Địa điểm đã lưu', 'Saved places')
+              : say('Điểm đến nổi bật', 'Places to see')),
+        ),
         actions: const [Padding(padding: EdgeInsets.only(right: 14), child: LanguageSwitch())],
       ),
       body: ListenableBuilder(

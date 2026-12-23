@@ -22,6 +22,8 @@ class SeasonTips extends StatelessWidget {
           height: 124 * MediaQuery.textScalerOf(context).scale(13) / 13,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
+            // Thẻ kế tiếp trượt ra tới mép màn hình, không bị cắt ngang ở lề.
+            clipBehavior: Clip.none,
             itemCount: tips.items.length,
             separatorBuilder: (_, __) => const SizedBox(width: 10),
             itemBuilder: (_, i) {

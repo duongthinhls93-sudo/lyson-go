@@ -11,6 +11,7 @@ import '../data/places.dart';
 import '../data/sample_places.dart' show vnTime;
 import '../widgets/availability_badge.dart';
 import '../../../core/widgets/not_found_view.dart';
+import '../../../core/widgets/home_leading.dart';
 
 class PlaceDetailScreen extends StatelessWidget {
   final String placeId;
@@ -29,7 +30,7 @@ class PlaceDetailScreen extends StatelessWidget {
     return Scaffold(
       body: CustomScrollView(
         slivers: [
-          const SliverAppBar(pinned: true, backgroundColor: AppColors.ground),
+          SliverAppBar(leading: homeLeading(context), pinned: true, backgroundColor: AppColors.ground),
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(20, 4, 20, 20),

@@ -79,8 +79,14 @@ class _BookingScreenState extends State<BookingScreen> {
           Row(
             children: [
               Expanded(
-                child: Text(say('Dịch vụ', 'Services'), style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w700, letterSpacing: -0.5)),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Text(say('Dịch vụ', 'Services'),
+                      style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w700, letterSpacing: -0.5)),
+                ),
               ),
+              const SizedBox(width: 8),
               const LanguageSwitch(),
               const SizedBox(width: 8),
               FerryBell(onFindStay: () => _selectSeg('stay')),

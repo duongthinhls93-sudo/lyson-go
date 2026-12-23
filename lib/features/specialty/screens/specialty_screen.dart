@@ -11,6 +11,7 @@ import '../../map/data/map_data.dart';
 import '../../map/data/map_focus.dart';
 import '../../map/data/map_points.dart';
 import '../data/specialties.dart';
+import '../../../core/widgets/home_leading.dart';
 
 /// Đặc sản Lý Sơn: mua gì, mùa nào, xem hàng ra sao, mua ở đâu.
 class SpecialtyScreen extends StatelessWidget {
@@ -19,7 +20,7 @@ class SpecialtyScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(say('Đặc sản Lý Sơn', 'Lý Sơn specialties'))),
+      appBar: AppBar(leading: homeLeading(context), title: Text(say('Đặc sản Lý Sơn', 'Lý Sơn specialties'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(18, 8, 18, 32),
         children: [

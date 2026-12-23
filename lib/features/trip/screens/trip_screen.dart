@@ -17,6 +17,7 @@ import '../data/trip_plan.dart';
 import '../widgets/departure_card.dart';
 import '../widgets/leg_card.dart';
 import 'trip_edit_screen.dart';
+import '../../../core/widgets/home_leading.dart';
 
 /// Chuyến đi của khách: tàu, lịch từng ngày, chi phí và ghi chú vé.
 class TripScreen extends StatefulWidget {
@@ -86,6 +87,7 @@ class _TripScreenState extends State<TripScreen> {
         final plan = TripStore.instance.plan;
         return Scaffold(
           appBar: AppBar(
+            leading: homeLeading(context),
             title: Text(say('Chuyến đi của tôi', 'My trip')),
             actions: [
               if (plan != null) ...[

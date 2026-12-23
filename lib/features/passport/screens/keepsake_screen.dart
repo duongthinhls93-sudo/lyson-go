@@ -11,6 +11,7 @@ import '../../sights/data/sights.dart';
 import '../data/keepsake.dart';
 import '../data/passport.dart';
 import '../services/share_image.dart';
+import '../../../core/widgets/home_leading.dart';
 
 /// Tạo ảnh kỷ niệm hoặc giấy chứng nhận từ các con dấu, xem trước rồi gửi hoặc lưu.
 class KeepsakeScreen extends StatefulWidget {
@@ -137,12 +138,16 @@ class _KeepsakeScreenState extends State<KeepsakeScreen> {
   @override
   Widget build(BuildContext context) {
     if (_stamps.length < widget.kind.need) {
-      return NotFoundView(message: say('Cần ${widget.kind.need} con dấu để tạo ${widget.kind.label.toLowerCase()}',
-          'You need ${widget.kind.need} stamps to make this'));
+      return NotFoundView(
+        message: say('Cần ${widget.kind.need} con dấu để tạo ${widget.kind.label.toLowerCase()}',
+            'You need ${widget.kind.need} ${widget.kind.need == 1 ? 'stamp' : 'stamps'} to make this'),
+        detail: say('Đến điểm tham quan rồi đóng dấu trong Hộ chiếu Lý Sơn.',
+            'Visit a sight, then collect its stamp in the Lý Sơn Passport.'),
+      );
     }
     final png = _png;
     return Scaffold(
-      appBar: AppBar(title: Text(widget.kind.title)),
+      appBar: AppBar(leading: homeLeading(context), title: Text(widget.kind.title)),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
         children: [

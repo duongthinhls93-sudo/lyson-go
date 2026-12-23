@@ -11,6 +11,7 @@ import '../../sights/data/sights.dart';
 import '../../specialty/data/specialties.dart';
 import '../../specialty/widgets/specialty_link.dart';
 import '../../../core/widgets/pressable.dart';
+import '../../../core/widgets/home_leading.dart';
 
 List<Sight> searchSights(String q) =>
     sights.where((s) => matchesVi(s.searchText, q)).toList();
@@ -78,6 +79,7 @@ class _SearchScreenState extends State<SearchScreen> {
     final extra = _specialty ? 1 : 0;
     return Scaffold(
       appBar: AppBar(
+        leading: homeLeading(context),
         title: Text(say('Tìm kiếm', 'Search')),
       ),
       body: Column(

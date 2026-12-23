@@ -10,6 +10,7 @@ import '../../../core/widgets/icon_tile.dart';
 import '../../../core/widgets/pressable.dart';
 import '../../../core/widgets/section_title.dart';
 import '../data/help_topics.dart';
+import '../../../core/widgets/home_leading.dart';
 
 Future<void> _call(BuildContext context, String phone) async {
   final messenger = ScaffoldMessenger.of(context);
@@ -27,7 +28,7 @@ class HelpScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(say('Trợ giúp', 'Help'))),
+      appBar: AppBar(leading: homeLeading(context), title: Text(say('Trợ giúp', 'Help'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(18, 8, 18, 40),
         children: [
