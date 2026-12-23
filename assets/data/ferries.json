@@ -1,8 +1,8 @@
 {
   "source": "cangsaky.com.vn",
-  "scraped_at": "2026-12-23T14:16:07.771Z",
+  "scraped_at": "2026-12-23T14:56:32.475Z",
   "sea_status": {
-    "updated_at": "2026-12-23T14:16:07.771Z",
+    "updated_at": "2026-12-23T14:56:32.475Z",
     "suspended_until": null,
     "resume_estimate": null,
     "notice_image": null,
@@ -91,7 +91,7 @@
           "boat": "Super 2 Biển Đông",
           "duration": "45 phút",
           "price": "180.000đ",
-          "seats": 64
+          "seats": 61
         },
         {
           "depart": "08:00",
