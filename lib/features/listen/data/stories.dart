@@ -19,6 +19,7 @@ class Story {
 
   /// Lời ghi thêm khi các nguồn nói khác nhau.
   final String? note;
+  final String? noteEn;
   final List<SightSource> sources;
 
   const Story({
@@ -29,6 +30,7 @@ class Story {
     this.photoOf,
     this.places = const [],
     this.note,
+    this.noteEn,
     required this.sources,
   });
 
@@ -45,6 +47,8 @@ const stories = <Story>[
     places: ['sight_thoiloi', 'sight_tovo'],
     note: 'Nhiều trang du lịch ghi đảo có tuổi 25–30 triệu năm. Con số này không khớp với kết quả đo tuổi đá, '
         'nên app không dùng.',
+    noteEn: 'Many travel pages say the island is 25 to 30 million years old. That does not match the dating '
+        'of the rocks, so this app does not use it.',
     sources: [
       basaltStudy,
       SightSource('Znews: Đảo Lý Sơn hình thành từ phun trào núi lửa',

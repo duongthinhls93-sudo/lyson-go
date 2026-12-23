@@ -1,4 +1,4 @@
-// File tạo tự động bởi tools/audio/make_audio.py. Sửa lời đọc trong tools/audio/scripts.json.
+// File tạo tự động bởi tools/audio/make_audio.py. Sửa lời đọc trong tools/audio/scripts.json, scripts_en.json.
 import 'audio_guides.dart';
 
 const generatedGuides = <AudioGuide>[
@@ -7,6 +7,7 @@ const generatedGuides = <AudioGuide>[
     seconds: {
       GuideVoice.female: 36,
       GuideVoice.male: 33,
+      GuideVoice.english: 36,
     },
     transcript: [
       'Chào mừng bạn đến với Đảo Bé.',
@@ -17,12 +18,26 @@ const generatedGuides = <AudioGuide>[
       'Khi biển động, tàu qua Đảo Bé có thể tạm dừng. Bạn nhớ hỏi lại giờ tàu về tại cảng, để không bị lỡ chuyến.',
       'Chúc bạn có một ngày thật vui trên Đảo Bé.',
     ],
+    english: EnglishGuide(
+      title: 'Đảo Bé (Small Island)',
+      sub: 'Clear blue water',
+      transcript: [
+        'Welcome to Đảo Bé, the small island.',
+        'Its old name is Bờ Bãi. It lies just north of the main island of Lý Sơn.',
+        'Đảo Bé is known for its clear blue water. Small sandy beaches sit between dark basalt rocks.',
+        'There is also a small rock arch here. Many people call it the little Tò Vò Gate.',
+        'Before you walk along the rocks, put on water shoes. The rocks are sharp and slippery.',
+        'When the sea is rough, boats to Đảo Bé may stop running. Please check the return time at the pier, so you don\'t miss your boat.',
+        'Have a wonderful day on Đảo Bé.',
+      ],
+    ),
   ),
   AudioGuide(
     sightId: 'sight_tovo',
     seconds: {
       GuideVoice.female: 43,
       GuideVoice.male: 39,
+      GuideVoice.english: 53,
     },
     transcript: [
       'Chào mừng bạn đến với Cổng Tò Vò.',
@@ -33,12 +48,26 @@ const generatedGuides = <AudioGuide>[
       'Nhiều người chọn nơi này để ngắm hoàng hôn.',
       'Thềm đá có thể trơn và sắc. Bạn nên mang giày bám tốt, và chú ý sóng khi đứng sát mép đá, nhất là lúc thủy triều lên.',
     ],
+    english: EnglishGuide(
+      title: 'Tò Vò Gate',
+      sub: 'Sunset by the sea',
+      transcript: [
+        'Welcome to Tò Vò Gate.',
+        'You are on the northwest side of the main island. In front of you is a natural rock arch, right at the edge of the sea.',
+        'The arch was made by lava from the Giếng Tiền volcano. Over time, waves wore away the softer rock in the middle. What remains is a gate shaped like the nest of a mud wasp. In Vietnamese, that wasp is called tò vò.',
+        'The arch is about twenty meters long. Its height above the water changes with the tide. Around it are basalt ledges, rocky beaches and coral reefs.',
+        'In September 2025, this place was listed as a national scenic site.',
+        'Many people come here to watch the sunset.',
+        'The rocks can be slippery and sharp. Wear shoes with a good grip, and watch the waves when you stand near the edge, especially when the tide is rising.',
+      ],
+    ),
   ),
   AudioGuide(
     sightId: 'sight_chuahang',
     seconds: {
       GuideVoice.female: 39,
       GuideVoice.male: 36,
+      GuideVoice.english: 48,
     },
     transcript: [
       'Chào mừng bạn đến với Chùa Hang.',
@@ -49,12 +78,26 @@ const generatedGuides = <AudioGuide>[
       'Năm một nghìn chín trăm chín mươi tư, Chùa Hang được xếp hạng thắng cảnh quốc gia.',
       'Đây là nơi thờ tự. Bạn hãy mặc trang phục kín đáo, và giữ yên lặng khi vào trong hang.',
     ],
+    english: EnglishGuide(
+      title: 'Chùa Hang (Cave Pagoda)',
+      sub: 'A pagoda inside a cave',
+      transcript: [
+        'Welcome to Chùa Hang, the Cave Pagoda.',
+        'The pagoda sits inside the largest cave on Lý Sơn, at the foot of Thới Lới mountain.',
+        'Above you is a cliff almost twenty meters high. The cave is about twenty-four meters deep and twenty meters wide. The ceiling is about three meters high.',
+        'According to historical documents, this was once a temple of the Cham people. When Vietnamese settlers came to the island in the seventeenth century, the cave became a place to worship Buddha.',
+        'The courtyard looks straight out to the sea. Around it stand old sea almond trees.',
+        'In 1994, Chùa Hang was listed as a national scenic site.',
+        'This is a place of worship. Please dress modestly, and keep quiet inside the cave.',
+      ],
+    ),
   ),
   AudioGuide(
     sightId: 'sight_thoiloi',
     seconds: {
       GuideVoice.female: 36,
       GuideVoice.male: 33,
+      GuideVoice.english: 43,
     },
     transcript: [
       'Chào mừng bạn đến với đỉnh Thới Lới.',
@@ -65,12 +108,26 @@ const generatedGuides = <AudioGuide>[
       'Ngọn núi này còn gắn với cây tỏi. Người dân lấy sỏi núi Thới Lới rải lên ruộng. Nhờ vậy, tỏi Lý Sơn có vị rất riêng.',
       'Đường lên núi dốc và có nhiều khúc cua gấp. Bạn nhớ đi chậm, mang theo nước uống và mũ che nắng.',
     ],
+    english: EnglishGuide(
+      title: 'Thới Lới Peak',
+      sub: 'The highest volcano on the island',
+      transcript: [
+        'Welcome to the top of Thới Lới.',
+        'Lý Sơn was built by volcanoes. Thới Lới is the largest crater on the main island.',
+        'The peak is about one hundred and sixty-nine meters high, the highest point on the island. From here, you can look out over the whole island and the sea.',
+        'Inside the crater lies Thới Lới lake.',
+        'Dating of the rocks shows that most of the island formed about one million years ago.',
+        'This mountain is also part of the story of garlic. Farmers spread gravel from Thới Lới on their fields. It helps give Lý Sơn garlic its special taste.',
+        'The road up is steep, with many sharp bends. Please go slowly, and bring water and a sun hat.',
+      ],
+    ),
   ),
   AudioGuide(
     sightId: 'sight_toi',
     seconds: {
       GuideVoice.female: 41,
       GuideVoice.male: 36,
+      GuideVoice.english: 50,
     },
     transcript: [
       'Chào mừng bạn đến với ruộng tỏi Lý Sơn.',
@@ -81,12 +138,26 @@ const generatedGuides = <AudioGuide>[
       'Tỏi Lý Sơn được bảo hộ nhãn hiệu tập thể năm hai nghìn không trăm lẻ chín, và chỉ dẫn địa lý năm hai nghìn không trăm hai mươi.',
       'Ruộng là tài sản của người dân. Bạn hãy ngắm và chụp ảnh từ lối đi, đừng bước vào ruộng. Khi mua tỏi, bạn nên hỏi rõ giá theo ký trước khi mua.',
     ],
+    english: EnglishGuide(
+      title: 'Lý Sơn Garlic Fields',
+      sub: 'The island\'s famous crop',
+      transcript: [
+        'Welcome to the garlic fields of Lý Sơn.',
+        'Fields covered with white sand are a familiar sight on the island.',
+        'Each season, farmers spread gravel from Thới Lới mountain and sea sand over the fields. This gives Lý Sơn garlic a mild heat, different from garlic grown in many other places.',
+        'The garlic season runs from the ninth lunar month to the first lunar month.',
+        'You may have heard of lonely garlic. It is a bulb with only one clove.',
+        'Lý Sơn garlic has been a protected collective trademark since 2009, and a protected geographical indication since 2020.',
+        'The fields belong to local families. Please enjoy the view and take photos from the path, and do not step into the fields. When you buy garlic, ask for the price per kilogram first.',
+      ],
+    ),
   ),
   AudioGuide(
     sightId: 'story_nuilua',
     seconds: {
       GuideVoice.female: 49,
       GuideVoice.male: 44,
+      GuideVoice.english: 61,
     },
     transcript: [
       'Câu chuyện thứ nhất. Hòn đảo sinh ra từ lửa.',
@@ -97,12 +168,26 @@ const generatedGuides = <AudioGuide>[
       'Núi lửa không chỉ để lại cảnh đẹp. Đất bazan nuôi ruộng hành, ruộng tỏi. Các ngọn núi còn giữ mạch nước ngầm cho người dân trên đảo.',
       'Khi đi dọc ghềnh đá, bạn nhớ mang giày bám tốt, vì đá núi lửa sắc và trơn.',
     ],
+    english: EnglishGuide(
+      title: 'An Island Born of Fire',
+      sub: 'The volcanoes of Lý Sơn',
+      transcript: [
+        'Story one. An island born of fire.',
+        'The black rocks along the coast of Lý Sơn were once hot, flowing lava. As the lava cooled, it turned into basalt.',
+        'Geologists have measured the age of these rocks. Most of them formed about one million years ago. A younger eruption took place about four hundred thousand years ago.',
+        'The island has five mountains, and all of them are remains of volcanoes. Thới Lới is the largest crater on the main island. Today there is a lake inside it.',
+        'In the west stands Giếng Tiền mountain. Its lava met the sea, and waves wore it down over a very long time. What remains is Tò Vò Gate.',
+        'The volcanoes left more than beautiful scenery. Basalt soil feeds the onion and garlic fields. The mountains also hold the groundwater that people on the island use.',
+        'When you walk along the rocky shore, wear shoes with a good grip, because volcanic rock is sharp and slippery.',
+      ],
+    ),
   ),
   AudioGuide(
     sightId: 'story_hanhtoi',
     seconds: {
       GuideVoice.female: 51,
       GuideVoice.male: 45,
+      GuideVoice.english: 62,
     },
     transcript: [
       'Câu chuyện thứ hai. Cây hành, cây tỏi trên cát.',
@@ -114,12 +199,27 @@ const generatedGuides = <AudioGuide>[
       'Năm hai nghìn không trăm hai mươi, tỏi Lý Sơn được bảo hộ chỉ dẫn địa lý. Nghĩa là chỉ tỏi trồng trên đảo, đúng tiêu chuẩn, mới được mang tên này.',
       'Khi gặp người đang làm ruộng, bạn hãy đứng ở lối đi, và hỏi trước khi chụp ảnh.',
     ],
+    english: EnglishGuide(
+      title: 'Onions and Garlic on Sand',
+      sub: 'Farming on Lý Sơn',
+      transcript: [
+        'Story two. Onions and garlic on sand.',
+        'Lý Sơn has plenty of wind and sun, but very little fresh water. To grow garlic, people had to build their own fields.',
+        'At the bottom is red basalt soil, carried down from the mountains. Next comes manure. On top is a layer of coral sand from the sea.',
+        'The sand is only a few centimeters thick, but it keeps the soil loose, so the bulbs can grow evenly.',
+        'After a few crops, the old sand has to be taken away, and new sand is spread. This is heavy work. And there is less sea sand today than there used to be.',
+        'Each field gives only one garlic crop a year. After the garlic harvest, farmers plant onions.',
+        'In 2020, Lý Sơn garlic became a protected geographical indication. It means that only garlic grown on the island, to the right standard, may carry this name.',
+        'When you see people working in the fields, please stay on the path, and ask before you take a photo.',
+      ],
+    ),
   ),
   AudioGuide(
     sightId: 'story_hoangsa',
     seconds: {
       GuideVoice.female: 65,
       GuideVoice.male: 58,
+      GuideVoice.english: 86,
     },
     transcript: [
       'Câu chuyện thứ ba. Những người lính Hoàng Sa.',
@@ -132,5 +232,20 @@ const generatedGuides = <AudioGuide>[
       'Vào tháng hai, tháng ba âm lịch, người dân làm lễ khao lề thế lính, và thả thuyền giấy ra biển. Năm hai nghìn không trăm mười ba, lễ này được công nhận là di sản văn hóa phi vật thể quốc gia.',
       'Nếu ghé Âm Linh Tự hay các khu mộ gió, bạn hãy giữ yên lặng và ăn mặc lịch sự.',
     ],
+    english: EnglishGuide(
+      title: 'The Sailors of Hoàng Sa',
+      sub: 'The Hoàng Sa fleet and its ceremony',
+      transcript: [
+        'Story three. The sailors of Hoàng Sa.',
+        'In the seventeenth century, the Nguyễn lords set up the Hoàng Sa fleet. It sailed to the Hoàng Sa islands, also known in English as the Paracels. Many men from Lý Sơn served in it.',
+        'The scholar Lê Quý Đôn wrote about the fleet in a book in 1776. He recorded that it had seventy men, chosen from the village of An Vĩnh.',
+        'In the first lunar month, they received their orders. Each man carried food for six months. Five small fishing boats sailed for three days and three nights to reach the islands.',
+        'There, they collected goods from shipwrecks, and gathered sea cucumbers and precious shells. In the eighth month, the fleet came back and handed over what it had found at the city of Phú Xuân.',
+        'Many never returned. A lullaby is still sung on the island. Hoàng Sa, wide sky and wide water. Men go out, but no one sees them come home.',
+        'For those lost at sea, families built wind tombs. These are graves without a body, where relatives can burn incense.',
+        'In the second or third lunar month, people hold a ceremony for the sailors, and send paper boats out to sea. In 2013, it was recognized as national intangible cultural heritage.',
+        'If you visit Âm Linh Temple or the wind tombs, please keep quiet and dress respectfully.',
+      ],
+    ),
   ),
 ];

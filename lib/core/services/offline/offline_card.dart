@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../features/listen/data/audio_guides.dart';
 import '../../theme/app_theme.dart';
 import 'offline_pack.dart';
 
@@ -27,7 +28,10 @@ class _OfflineCardState extends State<OfflineCard> {
   }
 
   @override
-  Widget build(BuildContext context) => ListenableBuilder(listenable: _pack, builder: (_, __) => _card());
+  Widget build(BuildContext context) => ListenableBuilder(
+        listenable: Listenable.merge([_pack, GuideVoice.chosen]),
+        builder: (_, __) => _card(),
+      );
 
   Widget _card() {
     final state = _pack.state;
@@ -55,19 +59,30 @@ class _OfflineCardState extends State<OfflineCard> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(ready ? 'Đã sẵn sàng khi mất mạng' : 'Dùng khi mất mạng',
+                Text(ready ? say('Đã sẵn sàng khi mất mạng', 'Ready to use offline') : say('Dùng khi mất mạng', 'Use offline'),
                     style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 15)),
                 const SizedBox(height: 2),
                 Text(
                   switch (state) {
-                    OfflineState.ready => 'Bài thuyết minh, ảnh và bản đồ đảo đã có trên máy. '
-                        'Lịch tàu và thời tiết vẫn cần mạng để cập nhật.',
-                    OfflineState.downloading => 'Bạn giữ app mở cho tới khi tải xong.',
-                    OfflineState.interrupted => 'Mạng bị ngắt giữa chừng. Phần đã tải vẫn giữ, còn $size MB.',
-                    OfflineState.missing => 'Tải bài thuyết minh, ảnh và bản đồ đảo về máy, khoảng $size MB. '
-                        'Bạn nên tải trước khi ra đảo, lúc mạng khoẻ.',
-                    _ => 'Tải bài thuyết minh, ảnh và bản đồ đảo về máy. '
-                        'Bạn nên tải trước khi ra đảo, lúc mạng khoẻ.',
+                    OfflineState.ready => say(
+                        'Bài thuyết minh, ảnh và bản đồ đảo đã có trên máy. '
+                            'Lịch tàu và thời tiết vẫn cần mạng để cập nhật.',
+                        'Audio guides, photos and the island map are on your phone. '
+                            'Ferry times and weather still need a connection.'),
+                    OfflineState.downloading =>
+                      say('Bạn giữ app mở cho tới khi tải xong.', 'Keep the app open until the download ends.'),
+                    OfflineState.interrupted => say('Mạng bị ngắt giữa chừng. Phần đã tải vẫn giữ, còn $size MB.',
+                        'The connection was lost. What you have is kept, $size MB left.'),
+                    OfflineState.missing => say(
+                        'Tải bài thuyết minh, ảnh và bản đồ đảo về máy, khoảng $size MB. '
+                            'Bạn nên tải trước khi ra đảo, lúc mạng khoẻ.',
+                        'Download audio guides, photos and the island map, about $size MB. '
+                            'Best done before you sail, on a good connection.'),
+                    _ => say(
+                        'Tải bài thuyết minh, ảnh và bản đồ đảo về máy. '
+                            'Bạn nên tải trước khi ra đảo, lúc mạng khoẻ.',
+                        'Download audio guides, photos and the island map. '
+                            'Best done before you sail, on a good connection.'),
                   },
                   style: const TextStyle(fontSize: 13, height: 1.45, color: AppColors.textSecondary),
                 ),
@@ -84,16 +99,16 @@ class _OfflineCardState extends State<OfflineCard> {
                     ),
                   ),
                   const SizedBox(height: 6),
-                  Text('Đã tải ${_pack.done == 0 ? '0' : _mb(_pack.done)}/$size MB',
+                  Text('${say('Đã tải', 'Downloaded')} ${_pack.done == 0 ? '0' : _mb(_pack.done)}/$size MB',
                       style: const TextStyle(fontSize: 13, color: AppColors.textSecondary)),
                 ] else if (!ready) ...[
                   const SizedBox(height: 10),
                   OutlinedButton(
                     onPressed: state == OfflineState.checking ? null : _pack.download,
                     child: Text(switch (state) {
-                      OfflineState.checking => 'Đang chuẩn bị…',
-                      OfflineState.interrupted => 'Tải tiếp',
-                      _ => 'Tải về máy',
+                      OfflineState.checking => say('Đang chuẩn bị…', 'Preparing…'),
+                      OfflineState.interrupted => say('Tải tiếp', 'Continue'),
+                      _ => say('Tải về máy', 'Download'),
                     }),
                   ),
                 ],

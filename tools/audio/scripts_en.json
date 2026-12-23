@@ -1,0 +1,109 @@
+{
+  "sight_daobe": {
+    "title": "Đảo Bé (Small Island)",
+    "sub": "Clear blue water",
+    "text": [
+      "Welcome to Đảo Bé, the small island.",
+      "Its old name is Bờ Bãi. It lies just north of the main island of Lý Sơn.",
+      "Đảo Bé is known for its clear blue water. Small sandy beaches sit between dark basalt rocks.",
+      "There is also a small rock arch here. Many people call it the little Tò Vò Gate.",
+      "Before you walk along the rocks, put on water shoes. The rocks are sharp and slippery.",
+      "When the sea is rough, boats to Đảo Bé may stop running. Please check the return time at the pier, so you don't miss your boat.",
+      "Have a wonderful day on Đảo Bé."
+    ]
+  },
+  "sight_tovo": {
+    "title": "Tò Vò Gate",
+    "sub": "Sunset by the sea",
+    "text": [
+      "Welcome to Tò Vò Gate.",
+      "You are on the northwest side of the main island. In front of you is a natural rock arch, right at the edge of the sea.",
+      "The arch was made by lava from the Giếng Tiền volcano. Over time, waves wore away the softer rock in the middle. What remains is a gate shaped like the nest of a mud wasp. In Vietnamese, that wasp is called tò vò.",
+      "The arch is about twenty meters long. Its height above the water changes with the tide. Around it are basalt ledges, rocky beaches and coral reefs.",
+      "In September 2025, this place was listed as a national scenic site.",
+      "Many people come here to watch the sunset.",
+      "The rocks can be slippery and sharp. Wear shoes with a good grip, and watch the waves when you stand near the edge, especially when the tide is rising."
+    ]
+  },
+  "sight_chuahang": {
+    "title": "Chùa Hang (Cave Pagoda)",
+    "sub": "A pagoda inside a cave",
+    "text": [
+      "Welcome to Chùa Hang, the Cave Pagoda.",
+      "The pagoda sits inside the largest cave on Lý Sơn, at the foot of Thới Lới mountain.",
+      "Above you is a cliff almost twenty meters high. The cave is about twenty-four meters deep and twenty meters wide. The ceiling is about three meters high.",
+      "According to historical documents, this was once a temple of the Cham people. When Vietnamese settlers came to the island in the seventeenth century, the cave became a place to worship Buddha.",
+      "The courtyard looks straight out to the sea. Around it stand old sea almond trees.",
+      "In 1994, Chùa Hang was listed as a national scenic site.",
+      "This is a place of worship. Please dress modestly, and keep quiet inside the cave."
+    ]
+  },
+  "sight_thoiloi": {
+    "title": "Thới Lới Peak",
+    "sub": "The highest volcano on the island",
+    "text": [
+      "Welcome to the top of Thới Lới.",
+      "Lý Sơn was built by volcanoes. Thới Lới is the largest crater on the main island.",
+      "The peak is about one hundred and sixty-nine meters high, the highest point on the island. From here, you can look out over the whole island and the sea.",
+      "Inside the crater lies Thới Lới lake.",
+      "Dating of the rocks shows that most of the island formed about one million years ago.",
+      "This mountain is also part of the story of garlic. Farmers spread gravel from Thới Lới on their fields. It helps give Lý Sơn garlic its special taste.",
+      "The road up is steep, with many sharp bends. Please go slowly, and bring water and a sun hat."
+    ]
+  },
+  "sight_toi": {
+    "title": "Lý Sơn Garlic Fields",
+    "sub": "The island's famous crop",
+    "text": [
+      "Welcome to the garlic fields of Lý Sơn.",
+      "Fields covered with white sand are a familiar sight on the island.",
+      "Each season, farmers spread gravel from Thới Lới mountain and sea sand over the fields. This gives Lý Sơn garlic a mild heat, different from garlic grown in many other places.",
+      "The garlic season runs from the ninth lunar month to the first lunar month.",
+      "You may have heard of lonely garlic. It is a bulb with only one clove.",
+      "Lý Sơn garlic has been a protected collective trademark since 2009, and a protected geographical indication since 2020.",
+      "The fields belong to local families. Please enjoy the view and take photos from the path, and do not step into the fields. When you buy garlic, ask for the price per kilogram first."
+    ]
+  },
+  "story_nuilua": {
+    "title": "An Island Born of Fire",
+    "sub": "The volcanoes of Lý Sơn",
+    "text": [
+      "Story one. An island born of fire.",
+      "The black rocks along the coast of Lý Sơn were once hot, flowing lava. As the lava cooled, it turned into basalt.",
+      "Geologists have measured the age of these rocks. Most of them formed about one million years ago. A younger eruption took place about four hundred thousand years ago.",
+      "The island has five mountains, and all of them are remains of volcanoes. Thới Lới is the largest crater on the main island. Today there is a lake inside it.",
+      "In the west stands Giếng Tiền mountain. Its lava met the sea, and waves wore it down over a very long time. What remains is Tò Vò Gate.",
+      "The volcanoes left more than beautiful scenery. Basalt soil feeds the onion and garlic fields. The mountains also hold the groundwater that people on the island use.",
+      "When you walk along the rocky shore, wear shoes with a good grip, because volcanic rock is sharp and slippery."
+    ]
+  },
+  "story_hanhtoi": {
+    "title": "Onions and Garlic on Sand",
+    "sub": "Farming on Lý Sơn",
+    "text": [
+      "Story two. Onions and garlic on sand.",
+      "Lý Sơn has plenty of wind and sun, but very little fresh water. To grow garlic, people had to build their own fields.",
+      "At the bottom is red basalt soil, carried down from the mountains. Next comes manure. On top is a layer of coral sand from the sea.",
+      "The sand is only a few centimeters thick, but it keeps the soil loose, so the bulbs can grow evenly.",
+      "After a few crops, the old sand has to be taken away, and new sand is spread. This is heavy work. And there is less sea sand today than there used to be.",
+      "Each field gives only one garlic crop a year. After the garlic harvest, farmers plant onions.",
+      "In 2020, Lý Sơn garlic became a protected geographical indication. It means that only garlic grown on the island, to the right standard, may carry this name.",
+      "When you see people working in the fields, please stay on the path, and ask before you take a photo."
+    ]
+  },
+  "story_hoangsa": {
+    "title": "The Sailors of Hoàng Sa",
+    "sub": "The Hoàng Sa fleet and its ceremony",
+    "text": [
+      "Story three. The sailors of Hoàng Sa.",
+      "In the seventeenth century, the Nguyễn lords set up the Hoàng Sa fleet. It sailed to the Hoàng Sa islands, also known in English as the Paracels. Many men from Lý Sơn served in it.",
+      "The scholar Lê Quý Đôn wrote about the fleet in a book in 1776. He recorded that it had seventy men, chosen from the village of An Vĩnh.",
+      "In the first lunar month, they received their orders. Each man carried food for six months. Five small fishing boats sailed for three days and three nights to reach the islands.",
+      "There, they collected goods from shipwrecks, and gathered sea cucumbers and precious shells. In the eighth month, the fleet came back and handed over what it had found at the city of Phú Xuân.",
+      "Many never returned. A lullaby is still sung on the island. Hoàng Sa, wide sky and wide water. Men go out, but no one sees them come home.",
+      "For those lost at sea, families built wind tombs. These are graves without a body, where relatives can burn incense.",
+      "In the second or third lunar month, people hold a ceremony for the sailors, and send paper boats out to sea. In 2013, it was recognized as national intangible cultural heritage.",
+      "If you visit Âm Linh Temple or the wind tombs, please keep quiet and dress respectfully."
+    ]
+  }
+}

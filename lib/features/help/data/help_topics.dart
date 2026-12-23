@@ -184,10 +184,10 @@ const howToTopics = <HelpTopic>[
       'Tại điểm tham quan có mã QR của app, bấm nút quét ở ô tìm kiếm Trang chủ.',
       'Không có mã thì mở danh sách và chọn điểm muốn nghe.',
       'Cuối danh sách có ba câu chuyện của đảo, nghe ở đâu cũng được.',
-      'Chọn giọng nữ hoặc giọng nam ngay trong bài nghe.',
+      'Chọn giọng nữ, giọng nam hoặc English ngay trong bài nghe.',
     ],
     actions: [HelpAction.open('Mở danh sách bài nghe', '/listen'), HelpAction.open('Quét mã', '/scan')],
-    keywords: ['thuyết minh', 'nghe thuyết minh', 'quét mã', 'mã QR', 'giọng đọc'],
+    keywords: ['thuyết minh', 'nghe thuyết minh', 'quét mã', 'mã QR', 'giọng đọc', 'tiếng Anh', 'English', 'audio guide', 'foreigner', 'khách nước ngoài'],
   ),
   HelpTopic(
     icon: LucideIcons.stamp,

@@ -31,7 +31,7 @@ class StoriesLink extends StatelessWidget {
                   Text('Nghe chuyện đảo', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
                   SizedBox(height: 2),
                   Text(
-                    'Núi lửa, nghề hành tỏi, lính Hoàng Sa và các điểm tham quan',
+                    'Núi lửa, nghề hành tỏi, lính Hoàng Sa. English audio available.',
                     style: TextStyle(fontSize: 13, height: 1.4, color: AppColors.muted),
                   ),
                 ],

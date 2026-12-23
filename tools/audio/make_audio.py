@@ -8,6 +8,8 @@ Giọng: VieNeu-TTS v3 Turbo của Phạm Nguyễn Ngọc Bảo, giấy phép Ap
 Mỗi đoạn được phần mềm nhận dạng tiếng nói (Whisper) chép lại và so với lời gốc.
 Chưa đủ rõ thì đọc lại, tối đa TAKES lần, rồi lấy bản rõ nhất.
 
+Bài tiếng Anh: xem make_audio_en.py.
+
 Có người thu giọng thật thì chép file mp3 đè vào assets/audio rồi chạy --only-dart.
 """
 import json, os, re, subprocess, sys, unicodedata, wave
@@ -76,13 +78,17 @@ def speak(only):
                         break
                 print(f'{sight} {key} {best[0]:.2f}' + (f' | {text} | {best[2]}' if best[0] > GOOD else ''), flush=True)
                 parts += [librosa.effects.trim(best[1], top_db=45)[0], np.zeros(int(rate * .65), np.float32)]
-            wav = os.path.join(OUT, f'{sight}_{key}.wav')
-            with wave.open(wav, 'wb') as w:
-                w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate)
-                w.writeframes((np.clip(np.concatenate(parts), -1, 1) * 32767).astype('<i2').tobytes())
-            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', wav, '-af', 'loudnorm=I=-16:TP=-1.5', '-ar', '48000',
-                            '-ac', '1', '-b:a', '80k', wav[:-4] + '.mp3'], check=True)
-            os.remove(wav)
+            save(np.concatenate(parts), rate, f'{sight}_{key}', '80k')
+
+
+def save(audio, rate, name, bitrate):
+    wav = os.path.join(OUT, name + '.wav')
+    with wave.open(wav, 'wb') as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate)
+        w.writeframes((audio.clip(-1, 1) * 32767).astype('<i2').tobytes())
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', wav, '-af', 'loudnorm=I=-16:TP=-1.5', '-ar', '48000',
+                    '-ac', '1', '-b:a', bitrate, wav[:-4] + '.mp3'], check=True)
+    os.remove(wav)
 
 
 def load():
@@ -94,20 +100,32 @@ def seconds(path):
         ['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path])))
 
 
-def main():
-    if sys.argv[1:] != ['--only-dart']:
-        speak(sys.argv[1:])
-    lines = ["// File tạo tự động bởi tools/audio/make_audio.py. Sửa lời đọc trong tools/audio/scripts.json.",
+def write_dart():
+    def text(t):
+        return "'" + t.replace("'", "\\'") + "'"
+
+    english = json.load(open(os.path.join(HERE, 'scripts_en.json'), encoding='utf-8'))
+    lines = ["// File tạo tự động bởi tools/audio/make_audio.py. Sửa lời đọc trong tools/audio/scripts.json, scripts_en.json.",
              "import 'audio_guides.dart';", '', 'const generatedGuides = <AudioGuide>[']
     for sight, paragraphs in load().items():
+        en = english[sight]
         lines += ['  AudioGuide(', f"    sightId: '{sight}',", '    seconds: {']
-        lines += [f"      GuideVoice.{v}: {seconds(os.path.join(OUT, f'{sight}_{v}.mp3'))}," for v in VOICES]
+        lines += [f"      GuideVoice.{v}: {seconds(os.path.join(OUT, f'{sight}_{v}.mp3'))}," for v in [*VOICES, 'english']]
         lines += ['    },', '    transcript: [']
-        lines += [f"      '{p}'," for p in paragraphs]
-        lines += ['    ],', '  ),']
+        lines += [f'      {text(p)},' for p in paragraphs]
+        lines += ['    ],', '    english: EnglishGuide(', f"      title: {text(en['title'])},", f"      sub: {text(en['sub'])},",
+                  '      transcript: [']
+        lines += [f'        {text(p)},' for p in en['text']]
+        lines += ['      ],', '    ),', '  ),']
     lines += ['];', '']
     target = os.path.join(ROOT, 'lib', 'features', 'listen', 'data', 'audio_guides.g.dart')
     open(target, 'w', encoding='utf-8').write('\n'.join(lines))
+
+
+def main():
+    if sys.argv[1:] != ['--only-dart']:
+        speak(sys.argv[1:])
+    write_dart()
 
 
 if __name__ == '__main__':

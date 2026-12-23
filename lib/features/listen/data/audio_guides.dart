@@ -5,7 +5,8 @@ import 'audio_guides.g.dart';
 /// Giọng đọc khách chọn. Tên giá trị trùng với đuôi file trong assets/audio.
 enum GuideVoice {
   female('Giọng nữ'),
-  male('Giọng nam');
+  male('Giọng nam'),
+  english('English');
 
   final String label;
   const GuideVoice(this.label);
@@ -15,10 +16,23 @@ enum GuideVoice {
   /// Giọng đang chọn, nhớ lại cho lần mở app sau.
   static final chosen = ValueNotifier(values.asNameMap()[StorageService.getString(_key)] ?? female);
 
+  static bool get inEnglish => chosen.value == english;
+
   void choose() {
     chosen.value = this;
     StorageService.setString(_key, name);
   }
+}
+
+/// Chữ trên các trang nghe, theo thứ tiếng khách đang chọn nghe.
+String say(String vi, String en) => GuideVoice.inEnglish ? en : vi;
+
+/// Tên và lời đọc tiếng Anh của một bài.
+class EnglishGuide {
+  final String title;
+  final String sub;
+  final List<String> transcript;
+  const EnglishGuide({required this.title, required this.sub, required this.transcript});
 }
 
 /// Bài thuyết minh âm thanh của một điểm tham quan.
@@ -31,11 +45,13 @@ class AudioGuide {
 
   /// Lời đọc, hiện dưới dạng chữ cho người không tiện nghe.
   final List<String> transcript;
+  final EnglishGuide english;
 
   const AudioGuide({
     required this.sightId,
     required this.seconds,
     required this.transcript,
+    required this.english,
   });
 
   String assetFor(GuideVoice voice) => 'assets/audio/${sightId}_${voice.name}.mp3';
