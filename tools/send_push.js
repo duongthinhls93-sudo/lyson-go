@@ -1,12 +1,14 @@
 #!/usr/bin/env node
 // Gửi thông báo đẩy tới các máy đã bật. watch_port.js gọi sendAlert() khi có tin mới.
 //
-// Chạy tay: node tools/send_push.js --check | --test
+// Chạy tay: node tools/send_push.js --check | --test | --message
 // Cần biến môi trường FIREBASE_SERVICE_ACCOUNT = nội dung file khoá tài khoản dịch vụ
 // Firebase (lưu trong GitHub Secrets, KHÔNG để trong code). Thiếu thì chỉ in ra và bỏ qua.
 // --check: thử quyền gửi mà KHÔNG gửi thật. --test: gửi thật một thông báo thử.
+// --message: gửi thật nội dung chủ app tự viết ở ô "message" khi chạy workflow.
 
 const crypto = require('crypto');
+const fs = require('fs');
 
 const PROJECT = 'lyson-go';
 const APP_URL = 'https://duongthinhls93-sudo.github.io/lyson-go/';
@@ -67,23 +69,26 @@ async function listTokens(token) {
 }
 
 function buildMessage(alert, target) {
+  // Tin riêng của chủ app không được đè lên tin tàu đang hiện trên máy.
+  const own = alert.kind === 'message';
+  const tag = own ? 'app-message' : 'ferry-status';
   return {
     message: {
       ...target,
       notification: { title: alert.title, body: alert.body },
       // Bản tiếng Anh đi kèm: máy nào đang dùng tiếng Anh thì tự thay chữ (web/push_language.js).
       data: {
-        type: 'ferry_status',
+        type: own ? 'app_message' : 'ferry_status',
         kind: alert.kind,
         ...(alert.title_en && alert.body_en ? { title_en: alert.title_en, body_en: alert.body_en } : {}),
       },
       webpush: {
         // Urgency high: máy đang ngủ lúc sáng sớm vẫn nhận ngay. Tin cũ quá 12 giờ thì bỏ.
         headers: { Urgency: 'high', TTL: '43200' },
-        notification: { icon: `${APP_URL}icons/Icon-192.png`, tag: 'ferry-status', renotify: true },
-        fcm_options: { link: `${APP_URL}#/ferry` },
+        notification: { icon: `${APP_URL}icons/Icon-192.png`, tag, renotify: true },
+        fcm_options: { link: own ? APP_URL : `${APP_URL}#/ferry` },
       },
-      android: { priority: 'high', notification: { tag: 'ferry-status' } },
+      android: { priority: 'high', notification: { tag } },
       apns: { payload: { aps: { sound: 'default' } } },
     },
   };
@@ -143,9 +148,21 @@ async function sendAlert(alert) {
   return ok > 0 || failed === 0;
 }
 
+/**
+ * Tin chủ app tự viết. Đọc thẳng từ file sự kiện của GitHub, không qua biến môi trường,
+ * vì nhật ký chạy là công khai và sẽ in biến môi trường ra.
+ */
+function ownMessage(event) {
+  const body = String((event && event.inputs && event.inputs.message) || '').trim();
+  if (!body) throw new Error('Chưa nhập nội dung tin');
+  if (body.length > 200) throw new Error('Tin dài quá 200 ký tự');
+  return { kind: 'message', title: 'Lý Sơn Go', body };
+}
+
 async function main() {
-  const test = process.argv.includes('--test');
-  if (!test && !process.argv.includes('--check')) throw new Error('Dùng --check hoặc --test');
+  const own = process.argv.includes('--message');
+  const test = own || process.argv.includes('--test');
+  if (!test && !process.argv.includes('--check')) throw new Error('Dùng --check, --test hoặc --message');
   const raw = process.env.FIREBASE_SERVICE_ACCOUNT;
   if (!raw) throw new Error('Chưa có FIREBASE_SERVICE_ACCOUNT trong GitHub Secrets');
   const sa = JSON.parse(raw);
@@ -154,7 +171,7 @@ async function main() {
   console.log('Lấy quyền gửi: OK');
   const devices = await listTokens(token);
   console.log(`Số máy đã bật thông báo: ${devices.length}`);
-  const sample = {
+  const sample = own ? ownMessage(JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'))) : {
     kind: 'test',
     title: 'Thử thông báo Lý Sơn Go',
     body: 'Nếu bạn thấy tin này, thông báo tàu đã hoạt động.',
@@ -165,7 +182,7 @@ async function main() {
   if (test) {
     let ok = 0;
     for (const d of devices) if ((await send(token, sample, { token: d.token })) === 'ok') ok++;
-    console.log(`Đã gửi thông báo thử tới ${ok}/${devices.length} máy.`);
+    console.log(`Đã gửi ${own ? 'tin tự viết' : 'thông báo thử'} tới ${ok}/${devices.length} máy.`);
   }
 }
 
@@ -176,4 +193,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { signJwt, buildMessage, sendAlert };
+module.exports = { signJwt, buildMessage, ownMessage, sendAlert };

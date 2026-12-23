@@ -22,10 +22,14 @@ on:
         type: boolean
         default: false
       push_check:
-        description: 'Kiểm tra thông báo đẩy: none = chạy bình thường, check = thử quyền (không gửi), test = gửi thông báo thử tới các máy đã bật'
+        description: 'Kiểm tra thông báo đẩy: none = chạy bình thường, check = thử quyền (không gửi), test = gửi thông báo thử tới các máy đã bật, message = gửi nội dung ở ô bên dưới'
         type: choice
-        options: [none, check, test]
+        options: [none, check, test, message]
         default: none
+      message:
+        description: 'Nội dung tin tự viết, gửi tới MỌI máy đã bật thông báo (chỉ dùng khi chọn message)'
+        type: string
+        default: ''
 
 permissions:
   contents: write

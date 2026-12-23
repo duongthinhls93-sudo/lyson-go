@@ -3,7 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 const crypto = require('crypto');
 const { decideAlert } = require('./push_alert');
-const { signJwt, buildMessage } = require('./send_push');
+const { signJwt, buildMessage, ownMessage } = require('./send_push');
 const { buildStatus } = require('./port_status');
 const { nextWait } = require('./watch_port');
 
@@ -198,4 +198,16 @@ test('nội dung gửi tới FCM', () => {
   assert.deepEqual([en.notification.title, en.data.title_en, en.data.body_en], ['T', 'E', 'F']);
   assert.equal(m.webpush.headers.Urgency, 'high');
   assert.equal(m.webpush.fcm_options.link, 'https://duongthinhls93-sudo.github.io/lyson-go/#/ferry');
+});
+
+test('tin chủ app tự viết: giữ nguyên chữ, không đè lên tin tàu', () => {
+  const m = buildMessage(ownMessage({ inputs: { message: ' Chào cả nhà ' } }), { token: 'x' }).message;
+  assert.deepStrictEqual(m.notification, { title: 'Lý Sơn Go', body: 'Chào cả nhà' });
+  assert.notStrictEqual(m.webpush.notification.tag, 'ferry-status');
+  assert.strictEqual(m.data.type, 'app_message');
+  assert.throws(() => ownMessage({ inputs: { message: ' ' } }), /Chưa nhập/);
+  assert.throws(() => ownMessage({ inputs: { message: 'a'.repeat(201) } }), /200/);
+  const ferry = buildMessage({ kind: 'ban', title: 'a', body: 'b' }, { token: 'x' }).message;
+  assert.strictEqual(ferry.webpush.notification.tag, 'ferry-status');
+  assert.match(ferry.webpush.fcm_options.link, /#\/ferry$/);
 });
