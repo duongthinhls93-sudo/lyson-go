@@ -6,6 +6,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../core/services/storage_service.dart';
 import '../../listen/data/stories.dart';
 import '../../map/data/map_data.dart';
+import '../../../core/services/language.dart' show say;
 import '../../sights/data/sights.dart';
 
 /// Con dấu điện tử của từng điểm đến. Lưu trên máy; khách đăng nhập thì có thêm bản sao trong tài khoản.
@@ -150,4 +151,4 @@ int stampRadius(String sightId) => switch (sightId) {
 
 double metersBetween(LatLng a, LatLng b) => const Distance().as(LengthUnit.Meter, a, b);
 
-String formatMeters(double m) => m < 1000 ? '${m.round()} m' : '${(m / 1000).toStringAsFixed(1).replaceAll('.', ',')} km';
+String formatMeters(double m) => m < 1000 ? '${m.round()} m' : '${(m / 1000).toStringAsFixed(1).replaceAll('.', say(',', '.'))} km';

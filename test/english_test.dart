@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lyson_go/core/services/language.dart';
 import 'package:lyson_go/core/services/storage_service.dart';
 import 'package:lyson_go/core/theme/app_theme.dart';
@@ -13,6 +14,15 @@ import 'package:lyson_go/features/home/screens/home_screen.dart';
 import 'package:lyson_go/features/home/widgets/ferry_home_card.dart';
 import 'package:lyson_go/features/home/widgets/weather_card.dart';
 import 'package:lyson_go/features/listen/data/audio_guides.dart';
+import 'package:lyson_go/features/map/data/map_data.dart';
+import 'package:lyson_go/features/map/data/map_points.dart';
+import 'package:lyson_go/features/map/data/road_network.dart';
+import 'package:lyson_go/features/map/screens/map_screen.dart';
+import 'package:lyson_go/features/map/widgets/place_sheet.dart';
+import 'package:lyson_go/features/map/widgets/route_panel.dart';
+import 'package:lyson_go/features/sights/data/sights.dart';
+import 'package:lyson_go/features/sights/screens/sight_detail_screen.dart';
+import 'package:lyson_go/features/sights/screens/sight_list_screen.dart';
 import 'package:lyson_go/features/trip/data/departure.dart';
 import 'package:lyson_go/features/trip/widgets/reminder_sheet.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -79,7 +89,8 @@ Widget _app(Widget child, {double scale = 1, bool scroll = true}) => MaterialApp
 /// Chữ tiếng Việt còn sót, đã bỏ các tên riêng.
 List<String> _leftover(WidgetTester tester) {
   final names = RegExp('Tiếng Việt|Sa Kỳ|Lý Sơn|Bến Đình|Quảng Ngãi|Đảo Bé|ĐẢO BÉ|Tò Vò|Thới Lới|Chùa Hang|Hang Câu|'
-      'Hoàng Sa|Đôi Ta Đi|Thôn [^,]+, [^,]+, tỉnh');
+      'Hoàng Sa|Đôi Ta Đi|Bờ Bãi|Bắc An Bình|Giếng Tiền|tò vò|Thiên Khổng Thạch Tự|Tết|Chùa Đục|Hòn Vung|An Vĩnh|'
+      'Chợ Huyện|Mường Thanh|Đại Dương|Hiệp Sĩ|Thôn [^,]+, [^,]+, tỉnh');
   final viet = RegExp('[ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]', caseSensitive: false);
   return [
     for (final t in tester.widgetList<Text>(find.byType(Text)))
@@ -213,6 +224,164 @@ void main() {
     final file = calendarFile(d, createdUtc: DateTime.utc(2026)).replaceAll('\r\n ', '');
     expect(file, contains(r'SUMMARY:Be at Sa Kỳ port\, ferry 15:00'));
     expect(file, contains('Please check with Sa Kỳ port'));
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 10));
+  });
+
+  test('điểm đến và điểm bản đồ: đủ bản dịch, tên trùng với bài nghe', () {
+    for (final x in sights) {
+      expect(x.english.facts.length, x.facts.length, reason: x.id);
+      expect(x.english.tips.length, x.tips.length, reason: x.id);
+      if (audioGuideFor(x.id) case final g?) {
+        expect([x.english.name, x.english.sub], [g.english.title, g.english.sub], reason: x.id);
+      }
+    }
+    for (final p in builtInPoints) {
+      expect(p.english, isNotNull, reason: p.id);
+      if (sightById(p.id) case final x?) expect(p.english!.name, x.english.name);
+      expect(p.shownName, p.english!.name);
+      expect(p.shownDescription, p.english!.description);
+    }
+    // Số trong bản dịch phải khớp bản tiếng Việt.
+    List<String> numbers(String t) => RegExp(r'\d+(?:[.,]\d+)?').allMatches(t).map((m) => m[0]!.replaceAll(',', '.')).toList()..sort();
+    for (final x in sights) {
+      for (final (vi, en) in [(x.intro, x.english.intro), for (var i = 0; i < x.facts.length; i++) (x.facts[i], x.english.facts[i])]) {
+        // Tháng Chín, tháng Giêng viết bằng chữ ở một bên.
+        if (vi.contains('tháng')) continue;
+        expect(numbers(en), numbers(vi), reason: vi);
+      }
+    }
+  });
+
+  test('điểm admin sửa: phần còn nguyên dùng bản dịch, phần mới ghi rõ là tiếng Việt', () {
+    addTearDown(() => MapPoints.instance.debugSet({}));
+    final fuel = builtInPoints.firstWhere((p) => p.id == 'util_fuel');
+    MapPoints.instance.debugSet({
+      'util_fuel': {...fuel.toJson(), 'description': 'Mở tới 21 giờ.', 'hours': '24/24'},
+      'x1': {...fuel.toJson(), 'name': 'ATM Agribank', 'description': ''},
+    });
+    final edited = mapPoints.firstWhere((p) => p.id == 'util_fuel');
+    expect(edited.shownName, 'Gas station');
+    expect(edited.shownDescription, 'In Vietnamese: Mở tới 21 giờ.');
+    expect(edited.shownHours, '24 hours');
+    final added = mapPoints.firstWhere((p) => p.id == 'x1');
+    expect([added.shownName, added.shownDescription], ['ATM Agribank', '']);
+    AppLanguage.useEnglish(false);
+    expect([edited.shownName, edited.shownDescription, edited.shownHours], ['Cây xăng', 'Mở tới 21 giờ.', '24/24']);
+  });
+
+  for (final scale in [1.0, 1.5]) {
+    testWidgets('trang điểm đến tiếng Anh, chữ ${scale}x: đủ bản dịch, không tràn', (tester) async {
+      size(tester, const Size(320, 4000));
+      await tester.pumpWidget(_app(const SightListScreen(), scale: scale, scroll: false));
+      await tester.pump();
+      expect(find.text('Places to see'), findsOneWidget);
+      expect(find.text('Chùa Hang (Cave Pagoda)'), findsOneWidget);
+      expect(_leftover(tester), isEmpty);
+      for (final x in sights) {
+        await tester.pumpWidget(_app(SightDetailScreen(id: x.id), scale: scale, scroll: false));
+        await tester.pump();
+        expect(tester.takeException(), isNull, reason: x.id);
+        expect(find.text(x.english.intro), findsOneWidget);
+        expect(_leftover(tester), isEmpty, reason: x.id);
+      }
+      await tester.pumpWidget(_app(const SightDetailScreen(id: 'khong_co'), scale: scale, scroll: false));
+      expect(find.text('This place is no longer listed'), findsOneWidget);
+      expect(_leftover(tester), isEmpty);
+    });
+
+    testWidgets('bảng thông tin và chỉ đường tiếng Anh, chữ ${scale}x', (tester) async {
+      size(tester, const Size(320, 1400));
+      for (final p in builtInPoints) {
+        await tester.pumpWidget(_app(
+          PlaceSheet(point: p, onClose: () {}, onDirections: () {}, onShowPort: () {}),
+          scale: scale,
+        ));
+        expect(tester.takeException(), isNull, reason: p.id);
+        expect(_leftover(tester), isEmpty, reason: p.id);
+      }
+      final to = builtInPoints.firstWhere((p) => p.id == 'sight_chuahang');
+      final route = OfflineRouter.findRoute(builtInPoints.firstWhere((p) => p.id == 'sight_cang').position, to.position)!;
+      for (final (r, away) in [(route, 2400.0), (route, 12.0), (null, 29800.0)]) {
+        await tester.pumpWidget(_app(
+          RoutePanel(
+            point: to,
+            route: r,
+            straight: away,
+            accuracy: away == 12 ? 10 : 200,
+            mode: TravelMode.bike,
+            following: false,
+            onMode: (_) {},
+            onClose: () {},
+            onGoogleMaps: () {},
+            onFollow: () {},
+            onRetry: () {},
+          ),
+          scale: scale,
+        ));
+        expect(tester.takeException(), isNull);
+        expect(_leftover(tester), isEmpty);
+        if (r == null) expect(find.textContaining('29.8 km away'), findsOneWidget);
+      }
+    });
+  }
+
+  testWidgets('bấm thẻ điểm đến khi chọn English: mở trang điểm đến, không nhảy sang bài nghe', (tester) async {
+    size(tester, const Size(390, 1400));
+    final router = GoRouter(initialLocation: '/sights', routes: [
+      GoRoute(path: '/sights', builder: (_, __) => const SightListScreen()),
+      GoRoute(path: '/sight/:id', builder: (_, s) => SightDetailScreen(id: s.pathParameters['id']!)),
+    ]);
+    await tester.pumpWidget(MaterialApp.router(theme: AppTheme.light, routerConfig: router));
+    await tester.tap(find.text('Tò Vò Gate'));
+    await tester.pumpAndSettle();
+    expect(find.text('Before you go'), findsOneWidget);
+    // Đổi thứ tiếng ngay trên trang.
+    await tester.tap(find.text('Tiếng Việt'));
+    await tester.pumpAndSettle();
+    expect(find.text('Lưu ý khi đến'), findsOneWidget);
+    expect(find.text('Before you go'), findsNothing);
+  });
+
+  testWidgets('bản đồ tiếng Anh: bộ lọc, danh sách, tìm bằng cả hai thứ tiếng, đổi thứ tiếng', (tester) async {
+    size(tester, const Size(390, 844));
+    await tester.pumpWidget(_app(const MapScreen(), scroll: false));
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('Search the Lý Sơn map'), findsOneWidget);
+    expect(find.text('Sights'), findsOneWidget);
+    expect(find.text('Chùa Hang'), findsOneWidget);
+    expect(_leftover(tester), isEmpty);
+
+    for (final (typed, name) in [('gas', 'Gas station'), ('cây xăng', 'Gas station'), ('cave pagoda', 'Chùa Hang (Cave Pagoda)')]) {
+      await tester.enterText(find.byType(TextField), typed);
+      await tester.pump();
+      expect(find.widgetWithText(ListTile, name), findsOneWidget, reason: typed);
+      expect(_leftover(tester), isEmpty);
+    }
+    await tester.enterText(find.byType(TextField), 'zzzz');
+    await tester.pump();
+    expect(find.text('Not found on the map'), findsOneWidget);
+    await tester.enterText(find.byType(TextField), '');
+    FocusManager.instance.primaryFocus?.unfocus();
+    await tester.pump();
+
+    await tester.tap(find.textContaining(RegExp(r'^\d+ places$')));
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('Places'), findsOneWidget);
+    expect(_leftover(tester), isEmpty);
+    Navigator.of(tester.element(find.text('Places'))).pop();
+    await tester.pump(const Duration(seconds: 1));
+
+    await tester.tap(find.bySemanticsLabel('Map filters'));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('The island map works offline.'), findsOneWidget);
+    expect(_leftover(tester), isEmpty);
+    await tester.tap(find.byType(LanguageSwitch));
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('Bộ lọc bản đồ'), findsOneWidget);
+    expect(find.text('Tìm trên bản đồ Lý Sơn'), findsOneWidget);
+    expect(find.text('Sights'), findsNothing);
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 10));
   });

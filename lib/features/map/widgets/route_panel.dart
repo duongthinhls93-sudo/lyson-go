@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../core/services/language.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/choice_pill.dart';
 import '../../../core/widgets/pressable.dart';
@@ -45,9 +46,10 @@ class RoutePanel extends StatelessWidget {
 
   static String _time(Duration t) {
     final minutes = (t.inSeconds / 60).round();
-    if (minutes < 1) return 'Dưới 1 phút';
-    if (minutes < 60) return '$minutes phút';
-    return minutes % 60 == 0 ? '${minutes ~/ 60} giờ' : '${minutes ~/ 60} giờ ${minutes % 60} phút';
+    if (minutes < 1) return say('Dưới 1 phút', 'Under 1 min');
+    if (minutes < 60) return say('$minutes phút', '$minutes min');
+    final h = minutes ~/ 60, m = minutes % 60;
+    return m == 0 ? say('$h giờ', '$h h') : say('$h giờ $m phút', '$h h $m min');
   }
 
   @override
@@ -70,10 +72,10 @@ class RoutePanel extends StatelessWidget {
             children: [
               Icon(pointIcon(point), color: AppColors.teal, size: 22),
               const SizedBox(width: 10),
-              Expanded(child: Text(point.name, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700))),
+              Expanded(child: Text(point.shownName, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700))),
               Pressable(
                 onTap: onClose,
-                label: 'Đóng chỉ đường',
+                label: say('Đóng chỉ đường', 'Close directions'),
                 child: const SizedBox(
                   width: 44,
                   height: 44,
@@ -85,13 +87,16 @@ class RoutePanel extends StatelessWidget {
           const SizedBox(height: 6),
           if (route == null)
             Text(
-              'Không có đường bộ từ chỗ bạn tới đây (cách ${formatMeters(straight)} đường chim bay). '
-              'Bạn cần đi tàu hoặc ca nô, tới đảo rồi bấm Cập nhật.',
+              say(
+                  'Không có đường bộ từ chỗ bạn tới đây (cách ${formatMeters(straight)} đường chim bay). '
+                      'Bạn cần đi tàu hoặc ca nô, tới đảo rồi bấm Cập nhật.',
+                  'There is no road from where you are (${formatMeters(straight)} away in a straight line). '
+                      'You need a ferry or speedboat. Tap Update when you reach the island.'),
               style: note.copyWith(fontSize: 14),
             )
           else if (arrived)
-            const Text('Bạn đã tới nơi.',
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: AppColors.greenDark))
+            Text(say('Bạn đã tới nơi.', 'You have arrived.'),
+                style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: AppColors.greenDark))
           else ...[
             Wrap(
               spacing: 16,
@@ -115,20 +120,24 @@ class RoutePanel extends StatelessWidget {
                   runSpacing: 8,
                   children: [
                     for (final m in TravelMode.values)
-                      ChoicePill(label: m.label, selected: m == mode, onTap: () => onMode(m)),
+                      ChoicePill(label: m.title, selected: m == mode, onTap: () => onMode(m)),
                   ],
                 ),
               ],
             ),
             if (route.walkAtEnd >= 40) ...[
               const SizedBox(height: 8),
-              Text('Cuối đường phải đi bộ khoảng ${formatMeters(route.walkAtEnd)} (nét đứt).', style: note),
+              Text(
+                  say('Cuối đường phải đi bộ khoảng ${formatMeters(route.walkAtEnd)} (nét đứt).',
+                      'You walk the last ${formatMeters(route.walkAtEnd)} or so (dashed line).'),
+                  style: note),
             ],
           ],
           if (accuracy > 80) ...[
             const SizedBox(height: 8),
             Text(
-              'Vị trí của bạn có thể lệch khoảng ${formatMeters(accuracy)}. Ra chỗ thoáng để máy bắt đúng hơn.',
+              say('Vị trí của bạn có thể lệch khoảng ${formatMeters(accuracy)}. Ra chỗ thoáng để máy bắt đúng hơn.',
+                  'Your location may be off by about ${formatMeters(accuracy)}. Move to an open area for a better fix.'),
               style: note.copyWith(color: AppColors.redText),
             ),
           ],
@@ -148,12 +157,12 @@ class RoutePanel extends StatelessWidget {
                     ? ElevatedButton.icon(
                         onPressed: onRetry,
                         icon: const Icon(LucideIcons.locateFixed, size: 18),
-                        label: const Text('Cập nhật'),
+                        label: Text(say('Cập nhật', 'Update')),
                       )
                     : ElevatedButton.icon(
                         onPressed: onFollow,
                         icon: Icon(following ? LucideIcons.route : LucideIcons.navigation, size: 18),
-                        label: Text(following ? 'Toàn tuyến' : 'Đi theo tôi'),
+                        label: Text(following ? say('Toàn tuyến', 'Full route') : say('Đi theo tôi', 'Follow me')),
                       ),
               ),
             ],

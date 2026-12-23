@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../../../core/services/language.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/widgets/language_switch.dart';
 import '../../map/data/map_focus.dart';
-import '../../listen/data/audio_guides.dart';
+import '../../listen/data/audio_guides.dart' show audioGuideFor, listenFromApp;
 import '../data/sights.dart';
 import '../../../core/widgets/not_found_view.dart';
 
@@ -14,10 +16,13 @@ class SightDetailScreen extends StatelessWidget {
   const SightDetailScreen({super.key, required this.id});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      ValueListenableBuilder(valueListenable: AppLanguage.changes, builder: (context, _, __) => _page(context));
+
+  Widget _page(BuildContext context) {
     final sight = sightById(id);
     if (sight == null) {
-      return const NotFoundView(message: 'Điểm đến này không còn nữa');
+      return NotFoundView(message: say('Điểm đến này không còn nữa', 'This place is no longer listed'));
     }
 
     return Scaffold(
@@ -34,12 +39,15 @@ class SightDetailScreen extends StatelessWidget {
                 color: Colors.white.withValues(alpha: 0.92),
                 shape: const CircleBorder(),
                 child: IconButton(
-                  tooltip: 'Quay lại',
+                  tooltip: say('Quay lại', 'Back'),
                   icon: const Icon(LucideIcons.arrowLeft, color: AppColors.text, size: 20),
                   onPressed: () => context.canPop() ? context.pop() : context.go('/home'),
                 ),
               ),
             ),
+            actions: const [
+              Padding(padding: EdgeInsets.only(right: 14), child: LanguageSwitch(onPhoto: true)),
+            ],
             flexibleSpace: FlexibleSpaceBar(
               background: sight.hasPhoto ? _PhotoPager(photos: sight.photos) : const _NoPhoto(),
             ),
@@ -51,7 +59,7 @@ class SightDetailScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    sight.name,
+                    sight.shownName,
                     style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w700, letterSpacing: -0.4),
                   ),
                   const SizedBox(height: 6),
@@ -61,7 +69,7 @@ class SightDetailScreen extends StatelessWidget {
                       const SizedBox(width: 6),
                       Expanded(
                         child: Text(
-                          sight.area,
+                          sight.shownArea,
                           style: const TextStyle(fontSize: 14, color: AppColors.textSecondary),
                         ),
                       ),
@@ -69,7 +77,7 @@ class SightDetailScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    sight.intro,
+                    sight.shownIntro,
                     style: const TextStyle(fontSize: 15, height: 1.6, color: AppColors.text),
                   ),
                   if (audioGuideFor(sight.id) case final guide?) ...[
@@ -77,7 +85,7 @@ class SightDetailScreen extends StatelessWidget {
                     ElevatedButton.icon(
                       onPressed: () => context.push('/listen/${sight.id}', extra: listenFromApp),
                       icon: const Icon(LucideIcons.headphones, size: 20),
-                      label: Text('Nghe thuyết minh (${guide.length})'),
+                      label: Text(say('Nghe thuyết minh (${guide.length})', 'Audio guide (${guide.length})')),
                       style: ElevatedButton.styleFrom(minimumSize: const Size(double.infinity, 48)),
                     ),
                   ],
@@ -91,7 +99,7 @@ class SightDetailScreen extends StatelessWidget {
                           context.go('/map');
                         },
                         icon: const Icon(LucideIcons.map, size: 18),
-                        label: const Text('Xem trên bản đồ'),
+                        label: Text(say('Xem trên bản đồ', 'Show on map')),
                         style: OutlinedButton.styleFrom(minimumSize: const Size(0, 48)),
                       ),
                     ),
@@ -101,17 +109,17 @@ class SightDetailScreen extends StatelessWidget {
                     OutlinedButton.icon(
                       onPressed: () => context.push('/specialties'),
                       icon: const Icon(LucideIcons.shoppingBasket, size: 18),
-                      label: const Text('Cách chọn mua tỏi, đặc sản'),
+                      label: Text(say('Cách chọn mua tỏi, đặc sản', 'Buying garlic (in Vietnamese)')),
                       style: OutlinedButton.styleFrom(minimumSize: const Size(double.infinity, 48)),
                     ),
                   ],
                   if (sight.facts.isNotEmpty) ...[
                     const SizedBox(height: 24),
-                    _Section(title: 'Thông tin', icon: LucideIcons.info, items: sight.facts),
+                    _Section(title: say('Thông tin', 'Facts'), icon: LucideIcons.info, items: sight.shownFacts),
                   ],
                   if (sight.tips.isNotEmpty) ...[
                     const SizedBox(height: 12),
-                    _Section(title: 'Lưu ý khi đến', icon: LucideIcons.lightbulb, items: sight.tips),
+                    _Section(title: say('Lưu ý khi đến', 'Before you go'), icon: LucideIcons.lightbulb, items: sight.shownTips),
                   ],
                   const SizedBox(height: 24),
                   _Credits(sight: sight),
@@ -148,7 +156,7 @@ class _PhotoPagerState extends State<_PhotoPager> {
           itemBuilder: (_, i) => Image.asset(
             photos[i].asset,
             fit: BoxFit.cover,
-            semanticLabel: 'Ảnh ${i + 1} trên ${photos.length}',
+            semanticLabel: say('Ảnh ${i + 1} trên ${photos.length}', 'Photo ${i + 1} of ${photos.length}'),
             errorBuilder: (_, __, ___) => const _NoPhoto(),
           ),
         ),
@@ -175,7 +183,7 @@ class _PhotoPagerState extends State<_PhotoPager> {
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Text(
-                'Ảnh: ${photos[_index].author}',
+                say('Ảnh: ${photos[_index].author}', 'Photo: ${photos[_index].author}'),
                 style: const TextStyle(fontSize: 11, color: Colors.white),
               ),
             ),
@@ -216,12 +224,12 @@ class _NoPhoto extends StatelessWidget {
     return Container(
       color: AppColors.tealLight,
       alignment: Alignment.center,
-      child: const Column(
+      child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(LucideIcons.image, size: 44, color: AppColors.teal),
-          SizedBox(height: 8),
-          Text('Chưa có ảnh', style: TextStyle(fontSize: 14, color: AppColors.tealDark)),
+          const Icon(LucideIcons.image, size: 44, color: AppColors.teal),
+          const SizedBox(height: 8),
+          Text(say('Chưa có ảnh', 'No photo yet'), style: const TextStyle(fontSize: 14, color: AppColors.tealDark)),
         ],
       ),
     );
@@ -305,7 +313,8 @@ class _Credits extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text('Nguồn ảnh và thông tin', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
+        Text(say('Nguồn ảnh và thông tin', 'Photo and information sources'),
+            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
         const SizedBox(height: 6),
         for (var i = 0; i < sight.photos.length; i++)
           Padding(
@@ -313,8 +322,8 @@ class _Credits extends StatelessWidget {
             child: Wrap(
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                Text('Ảnh ${i + 1}: ${sight.photos[i].author} · ', style: muted),
-                _LinkText(sight.photos[i].license, style: link, onTap: () => _open(sight.photos[i].licenseUrl)),
+                Text('${say('Ảnh', 'Photo')} ${i + 1}: ${sight.photos[i].author} · ', style: muted),
+                _LinkText(sight.photos[i].shownLicense, style: link, onTap: () => _open(sight.photos[i].licenseUrl)),
                 const Text(' · ', style: muted),
                 _LinkText('Wikimedia Commons', style: link, onTap: () => _open(sight.photos[i].sourceUrl)),
               ],
@@ -323,12 +332,13 @@ class _Credits extends StatelessWidget {
         for (final s in sight.sources)
           Padding(
             padding: const EdgeInsets.only(top: 4),
-            child: _LinkText(s.title, style: link, onTap: () => _open(s.url)),
+            child: _LinkText(s.shownTitle, style: link, onTap: () => _open(s.url)),
           ),
         const SizedBox(height: 8),
-        const Text(
-          'Nội dung được tổng hợp từ các nguồn trên và có thể chưa cập nhật.',
-          style: TextStyle(fontSize: 12, height: 1.5, color: AppColors.muted),
+        Text(
+          say('Nội dung được tổng hợp từ các nguồn trên và có thể chưa cập nhật.',
+              'This page is based on the sources above and may be out of date.'),
+          style: const TextStyle(fontSize: 12, height: 1.5, color: AppColors.muted),
         ),
       ],
     );

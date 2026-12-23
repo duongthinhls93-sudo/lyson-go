@@ -2,11 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../../../core/services/language.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/favorite_button.dart';
 import '../../../core/widgets/pressable.dart';
 import '../../booking/screens/booking_screen.dart';
-import '../../listen/data/audio_guides.dart';
+import '../../listen/data/audio_guides.dart' show audioGuideFor, listenFromApp;
 import '../../sights/data/sights.dart';
 import '../data/map_data.dart';
 import 'place_marker.dart';
@@ -36,20 +37,20 @@ class PlaceSheet extends StatelessWidget {
     final open = point.isOpen();
     final detail = point.placeId != null ? '/place/${point.placeId}' : (sight == null ? null : '/sight/${sight.id}');
     final secondary = isPort
-        ? OutlinedButton(onPressed: () => BookingScreen.open(context, 'tau'), child: const Text('Lịch tàu'))
+        ? OutlinedButton(onPressed: () => BookingScreen.open(context, 'tau'), child: Text(say('Lịch tàu', 'Ferry times')))
         : detail == null
             ? null
-            : OutlinedButton(onPressed: () => context.push(detail), child: const Text('Chi tiết'));
+            : OutlinedButton(onPressed: () => context.push(detail), child: Text(say('Chi tiết', 'Details')));
     final primary = point.needsBoat
         ? ElevatedButton.icon(
             onPressed: onShowPort,
             icon: const Icon(LucideIcons.ship, size: 18),
-            label: const Text('Xem bến tàu'),
+            label: Text(say('Xem bến tàu', 'Go to port')),
           )
         : ElevatedButton.icon(
             onPressed: onDirections,
             icon: const Icon(LucideIcons.navigation, size: 18),
-            label: const Text('Chỉ đường'),
+            label: Text(say('Chỉ đường', 'Directions')),
           );
     return GestureDetector(
       onVerticalDragEnd: (d) {
@@ -67,7 +68,7 @@ class PlaceSheet extends StatelessWidget {
           children: [
             Pressable(
               onTap: onClose,
-              label: 'Đóng',
+              label: say('Đóng', 'Close'),
               child: Container(
                 height: 28,
                 alignment: Alignment.center,
@@ -99,7 +100,7 @@ class PlaceSheet extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        point.name,
+                        point.shownName,
                         style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w600, letterSpacing: -0.3),
                       ),
                       const SizedBox(height: 4),
@@ -109,7 +110,7 @@ class PlaceSheet extends StatelessWidget {
                           const SizedBox(width: 6),
                           Expanded(
                             child: Text(
-                              sight?.area ?? mapLayers[point.category]?.label ?? '',
+                              sight?.shownArea ?? point.layerName,
                               style: const TextStyle(fontSize: 13, color: AppColors.muted),
                             ),
                           ),
@@ -129,9 +130,9 @@ class PlaceSheet extends StatelessWidget {
                               Expanded(
                                 child: Text(
                                   switch (open) {
-                                    true => 'Đang mở cửa · ${point.hours}',
-                                    false => 'Đã đóng cửa · ${point.hours}',
-                                    null => point.hours,
+                                    true => '${say('Đang mở cửa', 'Open now')} · ${point.shownHours}',
+                                    false => '${say('Đã đóng cửa', 'Closed')} · ${point.shownHours}',
+                                    null => point.shownHours,
                                   },
                                   style: TextStyle(
                                     fontSize: 13,
@@ -154,7 +155,7 @@ class PlaceSheet extends StatelessWidget {
                                 const SizedBox(width: 6),
                                 Expanded(
                                   child: Text(
-                                    'Nghe thuyết minh · ${guide.length}',
+                                    '${say('Nghe thuyết minh', 'Audio guide')} · ${guide.length}',
                                     style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.teal),
                                   ),
                                 ),
@@ -165,13 +166,13 @@ class PlaceSheet extends StatelessWidget {
                     ],
                   ),
                 ),
-                if (sight != null) FavoriteButton(id: point.id, name: point.name, background: AppColors.ground),
+                if (sight != null) FavoriteButton(id: point.id, name: point.shownName, background: AppColors.ground),
               ],
             ),
             const SizedBox(height: 10),
             if (point.description.isNotEmpty)
               Text(
-                point.description,
+                point.shownDescription,
                 style: const TextStyle(fontSize: 13.5, height: 1.4, color: AppColors.textSecondary),
               ),
             if (point.phone.isNotEmpty)
@@ -185,7 +186,7 @@ class PlaceSheet extends StatelessWidget {
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
-                          'Gọi ${point.phone}',
+                          '${say('Gọi', 'Call')} ${point.phone}',
                           style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.teal),
                         ),
                       ),

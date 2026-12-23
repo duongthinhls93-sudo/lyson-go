@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 import 'package:latlong2/latlong.dart';
+import '../../../core/services/language.dart';
 import 'roads.g.dart';
 
 double _meters(LatLng a, LatLng b) {
@@ -14,12 +15,15 @@ double _meters(LatLng a, LatLng b) {
 }
 
 enum TravelMode {
-  bike('Xe máy', 20),
-  walk('Đi bộ', 4.5);
+  bike('Xe máy', 'Motorbike', 20),
+  walk('Đi bộ', 'On foot', 4.5);
 
   final String label;
+  final String english;
   final double kmh;
-  const TravelMode(this.label, this.kmh);
+  const TravelMode(this.label, this.english, this.kmh);
+
+  String get title => say(label, english);
 }
 
 /// Một chặng của đường đi. [offRoad]: xe máy không vào được, hoặc nối từ mép đường vào nhà.

@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../core/services/favorites.dart';
+import '../../../core/services/language.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/widgets/language_switch.dart';
 import '../data/sights.dart';
 import '../widgets/sight_card.dart';
 
@@ -12,9 +14,17 @@ class SightListScreen extends StatelessWidget {
   const SightListScreen({super.key, this.savedOnly = false});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      ValueListenableBuilder(valueListenable: AppLanguage.changes, builder: (context, _, __) => _page(context));
+
+  Widget _page(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(savedOnly ? 'Địa điểm đã lưu' : 'Điểm đến nổi bật')),
+      appBar: AppBar(
+        title: Text(savedOnly
+            ? say('Địa điểm đã lưu', 'Saved places')
+            : say('Điểm đến nổi bật', 'Places to see')),
+        actions: const [Padding(padding: EdgeInsets.only(right: 14), child: LanguageSwitch())],
+      ),
       body: ListenableBuilder(
         listenable: Favorites.instance,
         builder: (context, _) {
@@ -23,16 +33,17 @@ class SightListScreen extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(18, 8, 18, 32),
             children: [
               if (shown.isEmpty)
-                const Padding(
-                  padding: EdgeInsets.symmetric(vertical: 48, horizontal: 12),
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 48, horizontal: 12),
                   child: Text(
-                    'Bạn chưa lưu địa điểm nào. Bấm hình trái tim trên ảnh để lưu lại đây.',
+                    say('Bạn chưa lưu địa điểm nào. Bấm hình trái tim trên ảnh để lưu lại đây.',
+                        'You have no saved places yet. Tap the heart on a photo to keep it here.'),
                     textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 15, height: 1.5, color: AppColors.muted),
+                    style: const TextStyle(fontSize: 15, height: 1.5, color: AppColors.muted),
                   ),
                 ),
               if (savedOnly && shown.isEmpty)
-                OutlinedButton(onPressed: () => context.push('/sights'), child: const Text('Xem điểm đến')),
+                OutlinedButton(onPressed: () => context.push('/sights'), child: Text(say('Xem điểm đến', 'See places'))),
               LayoutBuilder(
                 builder: (_, box) => Wrap(
                   spacing: 14,
@@ -45,7 +56,7 @@ class SightListScreen extends StatelessWidget {
                 OutlinedButton.icon(
                   onPressed: () => context.push('/listen'),
                   icon: const Icon(LucideIcons.headphones, size: 18),
-                  label: const Text('Các bài nghe thuyết minh'),
+                  label: Text(say('Các bài nghe thuyết minh', 'All audio guides')),
                 ),
               ],
             ],

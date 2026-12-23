@@ -81,7 +81,7 @@ List<PlacedPoint> layoutPoints(
     final dot = Rect.fromCircle(center: c, radius: 14);
     if (!dots.containsKey(p.id) && [...labels, ...dots.values].any(dot.overlaps)) continue;
     dots[p.id] = dot;
-    final w = math.min(p.name.length * 7.2 * textScale + 18, 139.0), h = 25.0 * textScale;
+    final w = math.min(p.mapLabel.length * 7.2 * textScale + 18, 139.0), h = 25.0 * textScale;
     Rect labelAt(AxisDirection side) => switch (side) {
       AxisDirection.up => Rect.fromLTWH(c.dx - w / 2, c.dy - 17 - h, w, h),
       AxisDirection.down => Rect.fromLTWH(c.dx - w / 2, c.dy + 17, w, h),
@@ -201,12 +201,12 @@ class _PlaceMarker extends StatelessWidget {
         ),
       ),
     );
-    if (side == null) return Pressable(onTap: onTap, selected: selected, label: point.name, child: dot);
+    if (side == null) return Pressable(onTap: onTap, selected: selected, label: point.shownName, child: dot);
     final label = Container(
       padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
       decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(9), boxShadow: AppShadows.card),
       child: Text(
-        point.name,
+        point.mapLabel,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.2),

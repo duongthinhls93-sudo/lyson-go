@@ -193,8 +193,8 @@ const howToTopics = <HelpTopic>[
     icon: LucideIcons.languages,
     title: 'Đổi sang tiếng Anh (English)',
     steps: [
-      'Bấm nút English trên ảnh đầu Trang chủ, hoặc cạnh chữ Dịch vụ.',
-      'Đã có tiếng Anh: lịch tàu, thông báo ngừng tàu, thời tiết, bài thuyết minh và số khẩn cấp.',
+      'Bấm nút English trên ảnh đầu Trang chủ, cạnh chữ Dịch vụ, hoặc ở góc trên trang điểm đến. Trên Bản đồ thì nằm trong nút bộ lọc.',
+      'Đã có tiếng Anh: lịch tàu, thông báo ngừng tàu, thời tiết, bản đồ, điểm đến, bài thuyết minh và số khẩn cấp.',
       'Bấm Tiếng Việt ở đúng chỗ đó để quay lại.',
     ],
     actions: [HelpAction.open('Mở lịch tàu', '/booking?seg=tau')],

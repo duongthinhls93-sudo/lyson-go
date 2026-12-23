@@ -37,7 +37,7 @@ class EnglishNote extends StatelessWidget {
           }),
           const SizedBox(height: 12),
           const Text(
-            'In English so far: ferry times and alerts, weather, and the audio guide. Other pages are still in Vietnamese.',
+            'In English so far: ferry times and alerts, weather, the map, places to see and the audio guide. Other pages are still in Vietnamese.',
             style: TextStyle(fontSize: 13, height: 1.45, color: AppColors.muted),
           ),
         ],

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../services/favorites.dart';
+import '../services/language.dart';
 import '../theme/app_theme.dart';
 import 'pressable.dart';
 
@@ -21,7 +22,7 @@ class FavoriteButton extends StatelessWidget {
         return Pressable(
           onTap: () => Favorites.instance.toggle(id),
           selected: saved,
-          label: saved ? 'Bỏ lưu $name' : 'Lưu $name',
+          label: saved ? say('Bỏ lưu $name', 'Remove $name from saved') : say('Lưu $name', 'Save $name'),
           child: SizedBox.square(
             dimension: 44,
             child: Center(

@@ -16,17 +16,13 @@ class SightCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final guide = audioGuideFor(sight.id);
-    final name = say(sight.name, guide?.english.title ?? sight.name);
-    // Trang điểm đến chưa có tiếng Anh: khách chọn English thì mở thẳng bài nghe tiếng Anh.
-    final english = GuideVoice.inEnglish && guide != null;
+    final name = sight.shownName;
     return SizedBox(
       width: width,
       child: Stack(
         children: [
           Pressable(
-            onTap: () => english
-                ? context.push('/listen/${sight.id}', extra: listenFromApp)
-                : context.push('/sight/${sight.id}'),
+            onTap: () => context.push('/sight/${sight.id}'),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -54,7 +50,7 @@ class SightCard extends StatelessWidget {
                 const SizedBox(height: 8),
                 Text(name, style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w600, letterSpacing: -0.2)),
                 const SizedBox(height: 1),
-                Text(say(sight.sub, guide?.english.sub ?? 'In Vietnamese'), style: const TextStyle(fontSize: 13, color: AppColors.muted)),
+                Text(sight.shownSub, style: const TextStyle(fontSize: 13, color: AppColors.muted)),
               ],
             ),
           ),

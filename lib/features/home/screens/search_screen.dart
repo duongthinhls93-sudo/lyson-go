@@ -11,7 +11,7 @@ import '../../specialty/widgets/specialty_link.dart';
 import '../../../core/widgets/pressable.dart';
 
 List<Sight> searchSights(String q) =>
-    sights.where((s) => matchesVi('${s.name} ${s.sub}', q)).toList();
+    sights.where((s) => matchesVi(s.searchText, q)).toList();
 
 /// Nơi khớp tên hoặc đặc điểm xếp trước, khớp trong phần mô tả xếp sau.
 List<Place> searchPlaces(String q) {
