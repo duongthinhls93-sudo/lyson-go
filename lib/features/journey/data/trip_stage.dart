@@ -11,22 +11,22 @@ import '../../map/data/map_data.dart';
 import '../../trip/data/planner.dart';
 import '../../trip/data/trip_plan.dart';
 
-/// Khách đang ở chặng nào của chuyến đi. Trang chủ xếp nội dung theo chặng này.
-enum HomeStage {
+/// Khách đang ở chặng nào của chuyến đi. Tab Hành trình xếp nội dung theo chặng này.
+enum TripStage {
   explore('Chưa lên kế hoạch', 'Not planned yet', LucideIcons.compass),
   planned('Sắp ra đảo', 'Getting ready', LucideIcons.luggage),
   onIsland('Đang ở Lý Sơn', 'On Lý Sơn', LucideIcons.palmtree),
   leaving('Sắp rời đảo', 'Leaving soon', LucideIcons.ship),
   done('Đã về', 'Back home', LucideIcons.bookHeart);
 
-  const HomeStage(this.label, this.english, this.icon);
+  const TripStage(this.label, this.english, this.icon);
   final String label;
   final String english;
   final IconData icon;
 
   String get title => say(label, english);
 
-  /// Trang chủ của chặng này có gì, để khách biết trước khi chọn.
+  /// Chặng này có gì, để khách biết trước khi chọn.
   String get about => switch (this) {
         explore => say('Điểm đến, lịch tàu, dự toán', 'Places, ferry times, costs'),
         planned => say('Đếm ngược, kiểm tra tàu, đồ cần mang', 'Countdown, ferry check, packing list'),
@@ -39,7 +39,7 @@ enum HomeStage {
 /// Trước giờ tàu về chừng này thì chuyển sang chặng rời đảo.
 const leavingHours = 4;
 
-/// Về rồi bao nhiêu ngày thì Trang chủ trở lại như lúc chưa lên kế hoạch.
+/// Về rồi bao nhiêu ngày thì tab Hành trình trở lại như lúc chưa lên kế hoạch.
 const doneDays = 14;
 
 DateTime _at(DateTime day, int minutes) => DateTime(day.year, day.month, day.day, minutes ~/ 60, minutes % 60);
@@ -48,53 +48,53 @@ DateTime _at(DateTime day, int minutes) => DateTime(day.year, day.month, day.day
 int daysUntil(DateTime day, DateTime now) =>
     DateTime.utc(day.year, day.month, day.day).difference(DateTime.utc(now.year, now.month, now.day)).inDays;
 
-HomeStage _byPlan(TripPlan? p, DateTime now) {
-  if (p == null) return HomeStage.explore;
+TripStage _byPlan(TripPlan? p, DateTime now) {
+  if (p == null) return TripStage.explore;
   final back = p.back;
   final leave = minutesOf(back?.depart ?? '');
   // Chưa chọn tàu về thì coi như còn ở đảo tới hết ngày cuối.
   final home = leave == null ? _at(p.end, 24 * 60) : _at(p.end, minutesOf(back!.arrive) ?? leave);
-  if (now.isBefore(_at(p.start, minutesOf(p.out?.arrive ?? '') ?? assumedArrival))) return HomeStage.planned;
-  if (!now.isBefore(home)) return daysUntil(p.end, now) > -doneDays ? HomeStage.done : HomeStage.explore;
+  if (now.isBefore(_at(p.start, minutesOf(p.out?.arrive ?? '') ?? assumedArrival))) return TripStage.planned;
+  if (!now.isBefore(home)) return daysUntil(p.end, now) > -doneDays ? TripStage.done : TripStage.explore;
   final boat = _at(p.end, leave ?? assumedDeparture);
-  return now.isBefore(boat.subtract(const Duration(hours: leavingHours))) ? HomeStage.onIsland : HomeStage.leaving;
+  return now.isBefore(boat.subtract(const Duration(hours: leavingHours))) ? TripStage.onIsland : TripStage.leaving;
 }
 
 /// Chặng theo lịch chuyến đi, chỉnh lại theo vị trí nếu khách cho phép.
 /// [onIsland] null là không biết khách đang ở đâu.
-HomeStage stageFor(TripPlan? p, DateTime now, {bool? onIsland}) {
+TripStage stageFor(TripPlan? p, DateTime now, {bool? onIsland}) {
   final stage = _byPlan(p, now);
   if (onIsland == true) {
     return switch (stage) {
       // Tàu về bị hoãn: khách vẫn ở đảo sau giờ tàu chạy.
-      HomeStage.done when daysUntil(p!.end, now) == 0 => HomeStage.leaving,
-      HomeStage.explore || HomeStage.planned || HomeStage.done => HomeStage.onIsland,
+      TripStage.done when daysUntil(p!.end, now) == 0 => TripStage.leaving,
+      TripStage.explore || TripStage.planned || TripStage.done => TripStage.onIsland,
       _ => stage,
     };
   }
   if (onIsland == false) {
     return switch (stage) {
       // Tàu ra đảo trễ, hoặc khách về sớm.
-      HomeStage.onIsland => daysUntil(p!.start, now) == 0 ? HomeStage.planned : HomeStage.done,
-      HomeStage.leaving => HomeStage.done,
+      TripStage.onIsland => daysUntil(p!.start, now) == 0 ? TripStage.planned : TripStage.done,
+      TripStage.leaving => TripStage.done,
       _ => stage,
     };
   }
   return stage;
 }
 
-/// Lựa chọn của khách cho Trang chủ. Chỉ lưu trên máy; vị trí không lưu và không gửi đi đâu.
-class HomeStageStore extends ChangeNotifier {
-  HomeStageStore._();
-  static final instance = HomeStageStore._();
+/// Lựa chọn của khách cho tab Hành trình. Chỉ lưu trên máy; vị trí không lưu và không gửi đi đâu.
+class TripStageStore extends ChangeNotifier {
+  TripStageStore._();
+  static final instance = TripStageStore._();
   static const _key = 'home_stage_v1';
 
   /// Khách tự chọn thì giữ tối đa bấy nhiêu ngày, bằng chuyến đi dài nhất.
   static const _keep = Duration(days: TripPlan.maxDays);
 
   bool _loaded = false;
-  HomeStage? _chosen;
-  HomeStage? _planThen;
+  TripStage? _chosen;
+  TripStage? _planThen;
   DateTime? _chosenAt;
   bool _byLocation = false;
 
@@ -112,7 +112,7 @@ class HomeStageStore extends ChangeNotifier {
     try {
       final j = jsonDecode(StorageService.getString(_key) ?? '{}') as Map<String, dynamic>;
       _byLocation = j['by_location'] == true;
-      final stages = HomeStage.values.asNameMap();
+      final stages = TripStage.values.asNameMap();
       _chosen = stages[j['stage']];
       _planThen = stages[j['plan']];
       _chosenAt = DateTime.tryParse('${j['at']}');
@@ -132,22 +132,22 @@ class HomeStageStore extends ChangeNotifier {
   }
 
   /// Chặng khách tự chọn, còn hiệu lực. Chuyến đi sang chặng mới thì lựa chọn cũ hết hiệu lực.
-  HomeStage? chosen(TripPlan? p, DateTime now) {
+  TripStage? chosen(TripPlan? p, DateTime now) {
     _load();
     final at = _chosenAt;
     if (_chosen == null || at == null || _planThen != stageFor(p, now)) return null;
     return now.difference(at).abs() < _keep ? _chosen : null;
   }
 
-  HomeStage current(TripPlan? p, DateTime now) => chosen(p, now) ?? automatic(p, now);
+  TripStage current(TripPlan? p, DateTime now) => chosen(p, now) ?? automatic(p, now);
 
-  HomeStage automatic(TripPlan? p, DateTime now) {
+  TripStage automatic(TripPlan? p, DateTime now) {
     final at = byLocation ? here : null;
     return stageFor(p, now, onIsland: at == null ? null : MapConfig.contains(at));
   }
 
   /// [stage] null là trở lại tự động.
-  void choose(HomeStage? stage, TripPlan? p, DateTime now) {
+  void choose(TripStage? stage, TripPlan? p, DateTime now) {
     _load();
     _chosen = stage;
     _planThen = stage == null ? null : stageFor(p, now);

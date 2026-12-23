@@ -153,6 +153,7 @@ void main() {
     for (final p in samplePlaces) 'Cơ sở ${p.id}': () => PlaceDetailScreen(placeId: p.id),
     'Cơ sở không có': () => const PlaceDetailScreen(placeId: 'x'),
     'Chuyến đi': () => const ItineraryScreen(),
+    'Hành trình': () => const ItineraryScreen(journey: true),
     for (final it in sampleItineraries) 'Lịch trình ${it.id}': () => ItineraryDetailScreen(itineraryId: it.id),
     'Lập chuyến đi': () => const TripEditScreen(),
     'Chuyến đi của tôi': () {

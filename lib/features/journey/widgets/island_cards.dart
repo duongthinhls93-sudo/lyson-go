@@ -15,8 +15,8 @@ import '../../map/widgets/place_marker.dart' show pointIcon;
 import '../../passport/data/passport.dart' show formatMeters, metersBetween;
 import '../../trip/data/planner.dart';
 import '../../trip/data/trip_plan.dart';
-import '../data/home_stage.dart';
-import 'home_card.dart';
+import '../data/trip_stage.dart';
+import 'journey_card.dart';
 
 /// Các việc còn lại trong hôm nay, theo lịch app đã xếp.
 class TodayPlanCard extends StatelessWidget {
@@ -29,12 +29,12 @@ class TodayPlanCard extends StatelessWidget {
     final p = plan;
     final day = p == null ? -1 : -daysUntil(p.start, now);
     if (p == null || day < 0 || day >= p.days) {
-      return HomeCard(
+      return JourneyCard(
         icon: LucideIcons.calendarDays,
         title: say('Hôm nay chưa có lịch', 'No plan for today'),
         children: [
           const SizedBox(height: 4),
-          HomeRow(
+          JourneyRow(
             icon: LucideIcons.wandSparkles,
             title: say('Để app xếp lịch', 'Let the app plan your days'),
             subtitle: say('Theo giờ tàu, giờ mặt trời lặn và sở thích của bạn', 'Around ferry times, sunset and what you like'),
@@ -46,7 +46,7 @@ class TodayPlanCard extends StatelessWidget {
     final ready = canSchedule(p);
     final minute = now.hour * 60 + now.minute;
     final left = ready ? buildSchedule(p)[day].where((i) => i.end > minute).toList() : const <PlanItem>[];
-    return HomeCard(
+    return JourneyCard(
       icon: LucideIcons.calendarDays,
       title: say('Lịch trình hôm nay', 'Today\'s plan'),
       trailing: p.days > 1 ? say('Ngày ${day + 1}/${p.days}', 'Day ${day + 1}/${p.days}') : null,
@@ -148,9 +148,9 @@ class _NearbyCardState extends State<NearbyCard> {
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
-        listenable: Listenable.merge([HomeStageStore.instance, Places.instance]),
+        listenable: Listenable.merge([TripStageStore.instance, Places.instance]),
         builder: (context, _) {
-          final here = _found ?? HomeStageStore.instance.here;
+          final here = _found ?? TripStageStore.instance.here;
           final away = here != null && !MapConfig.contains(here);
           final near = here == null || away
               ? const <(MapPoint, double)>[]
@@ -159,7 +159,7 @@ class _NearbyCardState extends State<NearbyCard> {
                     if (p.category != 'stay' && MapConfig.onSmallIsland(p.position) == MapConfig.onSmallIsland(here))
                       (p, metersBetween(here, p.position)),
                 ]..sort((a, b) => a.$2.compareTo(b.$2)));
-          return HomeCard(
+          return JourneyCard(
             icon: LucideIcons.mapPin,
             title: say('Địa điểm gần bạn', 'Places near you'),
             children: [
@@ -171,7 +171,7 @@ class _NearbyCardState extends State<NearbyCard> {
               else if (here == null)
                 _text(say('App cần vị trí của bạn một lần để tìm nơi gần nhất.', 'The app needs your location once to find the nearest places.'), AppColors.textSecondary),
               for (final (p, m) in near.take(4))
-                HomeRow(
+                JourneyRow(
                   icon: pointIcon(p),
                   title: p.shownName,
                   subtitle: p.layerName,
@@ -217,14 +217,14 @@ class EatCard extends StatelessWidget {
           final all = [
             for (final (i, p) in allPlaces.where((p) => p.category == 'eat').indexed) (p, isOpenAt(p.hours, now), i),
           ]..sort((a, b) => rank(a.$2) != rank(b.$2) ? rank(a.$2) - rank(b.$2) : a.$3 - b.$3);
-          return HomeCard(
+          return JourneyCard(
             icon: LucideIcons.utensils,
             color: AppColors.peachText,
             title: say('Ăn uống', 'Where to eat'),
             children: [
               const SizedBox(height: 6),
               for (final (p, open, _) in all.take(3))
-                HomeRow(
+                JourneyRow(
                   icon: LucideIcons.soup,
                   color: AppColors.peachText,
                   title: p.shownName,

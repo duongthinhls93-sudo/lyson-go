@@ -6,7 +6,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/pressable.dart';
 import '../../booking/screens/booking_screen.dart';
 import '../data/trip_notes.dart';
-import 'home_card.dart';
+import 'journey_card.dart';
 
 /// Danh sách việc cần nhớ, bấm để đánh dấu.
 class ChecklistCard extends StatefulWidget {
@@ -33,7 +33,7 @@ class _ChecklistCardState extends State<ChecklistCard> {
         final items = widget.items;
         final done = items.where(notes.isDone).length;
         final shown = _all ? items : items.take(widget.first).toList();
-        return HomeCard(
+        return JourneyCard(
           icon: LucideIcons.listChecks,
           title: widget.title,
           trailing: '$done/${items.length}',

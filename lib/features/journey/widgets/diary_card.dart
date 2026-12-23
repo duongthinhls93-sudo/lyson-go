@@ -9,9 +9,9 @@ import '../../passport/data/passport.dart';
 import '../../sights/data/sights.dart';
 import '../../trip/data/trip_money.dart';
 import '../../trip/data/trip_plan.dart';
-import '../data/home_stage.dart';
+import '../data/trip_stage.dart';
 import '../data/trip_notes.dart';
-import 'home_card.dart';
+import 'journey_card.dart';
 
 /// Nhật ký: tóm tắt từ những gì app đã ghi, và chỗ để khách viết thêm.
 class DiaryCard extends StatefulWidget {
@@ -69,7 +69,7 @@ class _DiaryCardState extends State<DiaryCard> {
             ),
             if (spent > 0) (LucideIcons.wallet, say('Cả nhóm đã ghi chi ${vnd(spent)}', 'Group spending recorded: ${vnd(spent)}')),
           ];
-          return HomeCard(
+          return JourneyCard(
             icon: LucideIcons.bookHeart,
             title: say('Nhật ký chuyến đi', 'Trip diary'),
             children: [
@@ -120,13 +120,13 @@ class KeepsakeCard extends StatelessWidget {
         listenable: Passport.instance,
         builder: (context, _) {
           final have = Passport.instance.stamps.length;
-          return HomeCard(
+          return JourneyCard(
             icon: LucideIcons.image,
             title: say('Kỷ niệm mang về', 'Souvenirs'),
             children: [
               const SizedBox(height: 4),
               for (final k in KeepsakeKind.values)
-                HomeRow(
+                JourneyRow(
                   icon: k.icon,
                   title: k.title,
                   subtitle: have >= k.need
@@ -135,7 +135,7 @@ class KeepsakeCard extends StatelessWidget {
                   onTap: () => context.push(have >= k.need ? '/passport/${k.name}' : '/passport'),
                 ),
               if (TripMoney.instance.members.isNotEmpty)
-                HomeRow(
+                JourneyRow(
                   icon: LucideIcons.wallet,
                   title: say('Chia tiền nhóm', 'Split the costs'),
                   subtitle: say('Xem ai trả lại ai bao nhiêu', 'See who pays whom'),

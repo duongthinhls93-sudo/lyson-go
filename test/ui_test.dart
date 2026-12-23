@@ -88,6 +88,7 @@ void main() {
     'Đã lưu': () => const SightListScreen(savedOnly: true),
     'Dịch vụ': () => const BookingScreen(),
     'Chuyến đi': () => const ItineraryScreen(),
+    'Hành trình': () => const ItineraryScreen(journey: true),
     for (final it in sampleItineraries) 'Lịch trình ${it.id}': () => ItineraryDetailScreen(itineraryId: it.id),
     'Lập chuyến đi': () => const TripEditScreen(),
     'Chuyến đi của tôi': () {

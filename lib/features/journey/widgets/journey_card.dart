@@ -3,14 +3,14 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/pressable.dart';
 
-/// Khung thẻ chung ở Trang chủ: biểu tượng, tiêu đề, rồi nội dung.
-class HomeCard extends StatelessWidget {
+/// Khung thẻ chung ở tab Hành trình: biểu tượng, tiêu đề, rồi nội dung.
+class JourneyCard extends StatelessWidget {
   final IconData icon;
   final String title;
   final String? trailing;
   final Color color;
   final List<Widget> children;
-  const HomeCard({
+  const JourneyCard({
     super.key,
     required this.icon,
     required this.title,
@@ -55,14 +55,14 @@ class HomeCard extends StatelessWidget {
 }
 
 /// Một dòng bấm được trong thẻ.
-class HomeRow extends StatelessWidget {
+class JourneyRow extends StatelessWidget {
   final IconData icon;
   final Color color;
   final String title;
   final String subtitle;
   final String? trailing;
   final VoidCallback onTap;
-  const HomeRow({
+  const JourneyRow({
     super.key,
     required this.icon,
     this.color = AppColors.teal,

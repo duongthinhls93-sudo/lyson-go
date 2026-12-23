@@ -7,13 +7,18 @@ import '../data/itinerary_data.dart';
 import '../../../core/widgets/pressable.dart';
 import '../../../core/widgets/choice_pill.dart';
 import '../../../core/widgets/icon_tile.dart';
+import '../../../core/widgets/pill_tabs.dart';
+import '../../journey/widgets/journey_view.dart';
 import '../../../core/widgets/section_title.dart';
 import '../../passport/data/passport.dart';
 import '../../passport/screens/passport_screen.dart';
 import '../../trip/widgets/my_trip_card.dart';
 
+/// Tab Chuyến đi, gồm hai tab con: Chuyến đi và Hành trình.
 class ItineraryScreen extends StatefulWidget {
-  const ItineraryScreen({super.key});
+  /// Mở sẵn tab Hành trình.
+  final bool journey;
+  const ItineraryScreen({super.key, this.journey = false});
 
   @override
   State<ItineraryScreen> createState() => _ItineraryScreenState();
@@ -21,6 +26,7 @@ class ItineraryScreen extends StatefulWidget {
 
 class _ItineraryScreenState extends State<ItineraryScreen> {
   String _durationFilter = 'all';
+  late int _tab = widget.journey ? 1 : 0;
 
   List<ItineraryTemplate> get _filtered {
     var list = sampleItineraries;
@@ -33,17 +39,34 @@ class _ItineraryScreenState extends State<ItineraryScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final filtered = _filtered;
     return SafeArea(
       bottom: false,
-      child: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 24, 16, 150),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            say('Chuyến đi', 'My trip'),
-            style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700, letterSpacing: -0.5),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(18, 16, 18, 12),
+            child: PillTabs(
+              tabs: [
+                (LucideIcons.luggage, say('Chuyến đi', 'My trip')),
+                (LucideIcons.route, say('Hành trình', 'Journey')),
+              ],
+              index: _tab,
+              onChanged: (i) => setState(() => _tab = i),
+            ),
           ),
-          const SizedBox(height: 16),
+          Expanded(child: _tab == 0 ? _buildTrip() : const JourneyView()),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTrip() {
+    final filtered = _filtered;
+    return ListView(
+        key: const PageStorageKey('trip'),
+        padding: const EdgeInsets.fromLTRB(18, 0, 18, 150),
+        children: [
           const MyTripCard(),
           const SizedBox(height: 12),
           ListenableBuilder(
@@ -60,8 +83,7 @@ class _ItineraryScreenState extends State<ItineraryScreen> {
           const SizedBox(height: 14),
           if (filtered.isEmpty) _buildEmptyFilter() else ...filtered.map(_buildItineraryCard),
         ],
-      ),
-    );
+      );
   }
 
   Widget _buildDurationFilter() {

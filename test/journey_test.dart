@@ -10,14 +10,16 @@ import 'package:lyson_go/core/services/language.dart';
 import 'package:lyson_go/core/services/storage_service.dart';
 import 'package:lyson_go/core/theme/app_theme.dart';
 import 'package:lyson_go/features/booking/data/ferry_service.dart';
-import 'package:lyson_go/features/home/data/home_stage.dart';
-import 'package:lyson_go/features/home/data/trip_notes.dart';
+import 'package:lyson_go/features/journey/data/trip_stage.dart';
+import 'package:lyson_go/features/journey/data/trip_notes.dart';
 import 'package:lyson_go/features/home/screens/home_screen.dart';
-import 'package:lyson_go/features/home/widgets/checklist_card.dart';
-import 'package:lyson_go/features/home/widgets/diary_card.dart';
+import 'package:lyson_go/features/itinerary/screens/itinerary_screen.dart';
+import 'package:lyson_go/features/journey/widgets/journey_view.dart';
+import 'package:lyson_go/features/journey/widgets/checklist_card.dart';
+import 'package:lyson_go/features/journey/widgets/diary_card.dart';
 import 'package:lyson_go/features/home/widgets/ferry_home_card.dart';
-import 'package:lyson_go/features/home/widgets/island_cards.dart';
-import 'package:lyson_go/features/home/widgets/stage_strip.dart';
+import 'package:lyson_go/features/journey/widgets/island_cards.dart';
+import 'package:lyson_go/features/journey/widgets/stage_strip.dart';
 import 'package:lyson_go/features/passport/data/passport.dart';
 import 'package:lyson_go/features/trip/data/trip_plan.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -56,61 +58,61 @@ void main() {
       await StorageService.remove(k);
     }
     AppLanguage.useEnglish(false);
-    HomeStageStore.instance.reload();
+    TripStageStore.instance.reload();
     TripNotes.instance.reload();
     TripStore.instance.clear();
     Passport.instance.reload();
   });
 
   test('chặng theo lịch chuyến đi', () {
-    expect(stageFor(null, _t(24, 9)), HomeStage.explore);
+    expect(stageFor(null, _t(24, 9)), TripStage.explore);
     final p = _plan();
     for (final (at, stage) in [
-      (_t(20, 9), HomeStage.planned),
-      (_t(24, 8, 30), HomeStage.planned),
-      (_t(24, 8, 45), HomeStage.onIsland),
-      (_t(25, 23), HomeStage.onIsland),
-      (_t(26, 10, 59), HomeStage.onIsland),
-      (_t(26, 11), HomeStage.leaving),
-      (_t(26, 15, 30), HomeStage.leaving),
-      (_t(26, 15, 45), HomeStage.done),
-      (DateTime(2027, 1, 8, 9), HomeStage.done),
-      (DateTime(2027, 1, 9, 9), HomeStage.explore),
+      (_t(20, 9), TripStage.planned),
+      (_t(24, 8, 30), TripStage.planned),
+      (_t(24, 8, 45), TripStage.onIsland),
+      (_t(25, 23), TripStage.onIsland),
+      (_t(26, 10, 59), TripStage.onIsland),
+      (_t(26, 11), TripStage.leaving),
+      (_t(26, 15, 30), TripStage.leaving),
+      (_t(26, 15, 45), TripStage.done),
+      (DateTime(2027, 1, 8, 9), TripStage.done),
+      (DateTime(2027, 1, 9, 9), TripStage.explore),
     ]) {
       expect(stageFor(p, at), stage, reason: '$at');
     }
     // Đi trong ngày; và chưa chọn tàu về thì chờ tới hết ngày cuối.
-    expect(stageFor(_plan(days: 1), _t(24, 10)), HomeStage.onIsland);
-    expect(stageFor(_plan(days: 1), _t(24, 12)), HomeStage.leaving);
-    expect(stageFor(_plan(back: null), _t(26, 20)), HomeStage.leaving);
-    expect(stageFor(_plan(back: null), _t(27, 0)), HomeStage.done);
+    expect(stageFor(_plan(days: 1), _t(24, 10)), TripStage.onIsland);
+    expect(stageFor(_plan(days: 1), _t(24, 12)), TripStage.leaving);
+    expect(stageFor(_plan(back: null), _t(26, 20)), TripStage.leaving);
+    expect(stageFor(_plan(back: null), _t(27, 0)), TripStage.done);
   });
 
   test('vị trí chỉnh lại chặng: ra trễ, về sớm, kẹt lại vì hoãn tàu', () {
     final p = _plan();
-    expect(stageFor(null, _t(24, 9), onIsland: true), HomeStage.onIsland);
-    expect(stageFor(null, _t(24, 9), onIsland: false), HomeStage.explore);
-    expect(stageFor(p, _t(24, 11), onIsland: false), HomeStage.planned);
-    expect(stageFor(p, _t(25, 11), onIsland: false), HomeStage.done);
-    expect(stageFor(p, _t(26, 17), onIsland: true), HomeStage.leaving);
-    expect(stageFor(p, _t(27, 9), onIsland: true), HomeStage.onIsland);
+    expect(stageFor(null, _t(24, 9), onIsland: true), TripStage.onIsland);
+    expect(stageFor(null, _t(24, 9), onIsland: false), TripStage.explore);
+    expect(stageFor(p, _t(24, 11), onIsland: false), TripStage.planned);
+    expect(stageFor(p, _t(25, 11), onIsland: false), TripStage.done);
+    expect(stageFor(p, _t(26, 17), onIsland: true), TripStage.leaving);
+    expect(stageFor(p, _t(27, 9), onIsland: true), TripStage.onIsland);
   });
 
   test('khách tự chọn: nhớ lại, hết hiệu lực khi chuyến đi sang chặng mới', () {
-    final store = HomeStageStore.instance, p = _plan();
-    store.choose(HomeStage.onIsland, p, _t(22, 9));
+    final store = TripStageStore.instance, p = _plan();
+    store.choose(TripStage.onIsland, p, _t(22, 9));
     store.reload();
-    expect(store.current(p, _t(22, 10)), HomeStage.onIsland);
-    expect(store.current(p, _t(26, 12)), HomeStage.leaving);
-    store.choose(HomeStage.done, null, _t(1, 9));
-    expect(store.current(null, _t(5, 9)), HomeStage.done);
-    expect(store.current(null, _t(7, 9)), HomeStage.explore);
+    expect(store.current(p, _t(22, 10)), TripStage.onIsland);
+    expect(store.current(p, _t(26, 12)), TripStage.leaving);
+    store.choose(TripStage.done, null, _t(1, 9));
+    expect(store.current(null, _t(5, 9)), TripStage.done);
+    expect(store.current(null, _t(7, 9)), TripStage.explore);
     store.choose(null, null, _t(1, 9));
-    expect(store.current(null, _t(1, 9)), HomeStage.explore);
+    expect(store.current(null, _t(1, 9)), TripStage.explore);
   });
 
   test('vị trí: chỉ dùng khi khách bật, không lưu lại toạ độ', () async {
-    final store = HomeStageStore.instance;
+    final store = TripStageStore.instance;
     var asked = 0;
     Future<LatLng?> island() async {
       asked++;
@@ -122,12 +124,12 @@ void main() {
     expect(await store.useLocation(locate: () async => null), isFalse);
     expect(store.byLocation, isFalse);
     expect(await store.useLocation(locate: island), isTrue);
-    expect(store.current(null, _t(1, 9)), HomeStage.onIsland);
+    expect(store.current(null, _t(1, 9)), TripStage.onIsland);
     expect(StorageService.getString('home_stage_v1'), isNot(contains('15.38')));
     // Mở lại app mà không lấy được vị trí thì theo lịch.
     store.reload();
     await store.refresh(locate: () async => null);
-    expect(store.current(null, _t(1, 9)), HomeStage.explore);
+    expect(store.current(null, _t(1, 9)), TripStage.explore);
     store.forgetLocation();
     expect(store.byLocation, isFalse);
   });
@@ -177,7 +179,7 @@ void main() {
       await tester.pumpWidget(MaterialApp(
         theme: AppTheme.light,
         builder: (c, w) => MediaQuery(data: MediaQuery.of(c).copyWith(textScaler: TextScaler.linear(scale)), child: w!),
-        home: Scaffold(body: HomeScreen(key: UniqueKey(), now: () => now, schedule: schedule)),
+        home: Scaffold(body: JourneyView(key: UniqueKey(), now: () => now, schedule: schedule)),
       ));
       await tester.pump(const Duration(seconds: 1));
     }
@@ -190,8 +192,8 @@ void main() {
     testWidgets('mỗi chặng đúng nội dung ưu tiên', (tester) async {
       await http.runWithClient(() async {
         await show(tester, _t(20, 9));
-        expect(find.text('Khám phá Lý Sơn'), findsOneWidget);
-        expect(find.text('Lập lịch và dự toán'), findsOneWidget);
+        expect(find.text('Lên kế hoạch ra đảo'), findsOneWidget);
+        expect(find.text('Lập chuyến đi của bạn'), findsOneWidget);
         expect(find.byType(ChecklistCard), findsNothing);
 
         TripStore.instance.save(_plan());
@@ -247,7 +249,7 @@ void main() {
         await tester.tap(find.text('App tự nhận biết'));
         await tester.pump(const Duration(milliseconds: 500));
         await tester.pump(const Duration(milliseconds: 500));
-        expect(find.text('Khám phá Lý Sơn'), findsOneWidget);
+        expect(find.text('Lên kế hoạch ra đảo'), findsOneWidget);
         await close(tester);
       }, () => MockClient((_) async => http.Response('', 503)));
     });
@@ -306,19 +308,37 @@ void main() {
       }, () => MockClient((_) async => http.Response('', 503)));
     });
 
-    testWidgets('trong app thật: Trang chủ mở được và đi tới từng nơi', (tester) async {
+    testWidgets('tab Chuyến đi có hai tab con, Trang chủ không còn hành trình', (tester) async {
       await http.runWithClient(() async {
         tester.view.physicalSize = const Size(390, 4000);
         tester.view.devicePixelRatio = 1;
         addTearDown(tester.view.reset);
-        HomeStageStore.instance.choose(HomeStage.leaving, null, DateTime.now());
+        TripStageStore.instance.choose(TripStage.leaving, null, DateTime.now());
         appRouter.go('/home');
         await tester.pumpWidget(MaterialApp.router(theme: AppTheme.light, routerConfig: appRouter));
         await tester.pump(const Duration(seconds: 1));
+        expect(find.byType(HomeScreen), findsOneWidget);
+        expect(find.byType(StageStrip), findsNothing);
+        expect(find.text('Khám phá Lý Sơn'), findsOneWidget);
+
+        appRouter.go('/itinerary');
+        await tester.pump(const Duration(seconds: 1));
+        expect(find.byType(ItineraryScreen), findsOneWidget);
+        expect(find.text('Lịch trình mẫu'), findsOneWidget);
+        expect(find.byType(StageStrip), findsNothing);
+        await tester.tap(find.text('Hành trình'));
+        await tester.pump(const Duration(seconds: 1));
+        expect(find.text('Lịch trình mẫu'), findsNothing);
+        expect(find.byType(StageStrip), findsOneWidget);
         await tester.tap(find.byTooltip('Mở: Mua đặc sản'));
         await tester.pump(const Duration(seconds: 1));
         expect(tester.takeException(), isNull);
         expect(appRouter.routerDelegate.currentConfiguration.last.matchedLocation, '/specialties');
+        // Đóng trang con: vẫn ở tab Hành trình.
+        appRouter.pop();
+        await tester.pump(const Duration(seconds: 1));
+        await tester.pump(const Duration(seconds: 1));
+        expect(find.byType(StageStrip), findsOneWidget);
         appRouter.go('/home');
         await close(tester);
       }, () => MockClient((_) async => http.Response('', 503)));

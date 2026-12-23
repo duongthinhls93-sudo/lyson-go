@@ -4,11 +4,11 @@ import '../../../core/services/language.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/pressable.dart';
 import '../../trip/data/trip_plan.dart';
-import '../data/home_stage.dart';
+import '../data/trip_stage.dart';
 
 /// Năm chặng của chuyến đi trên một đường. Chặng hiện tại có tên; bấm để đổi.
 class StageStrip extends StatelessWidget {
-  final HomeStage stage;
+  final TripStage stage;
   final DateTime now;
   const StageStrip({super.key, required this.stage, required this.now});
 
@@ -16,7 +16,7 @@ class StageStrip extends StatelessWidget {
   Widget build(BuildContext context) {
     return Pressable(
       onTap: () => showStageSheet(context, now),
-      label: say('Trang chủ cho chặng: ${stage.title}. Bấm để đổi', 'Home page for: ${stage.title}. Tap to change'),
+      label: say('Chặng hiện tại: ${stage.title}. Bấm để đổi', 'Current stage: ${stage.title}. Tap to change'),
       child: ExcludeSemantics(
         child: MediaQuery.withClampedTextScaling(
           maxScaleFactor: 1.3,
@@ -26,7 +26,7 @@ class StageStrip extends StatelessWidget {
               final step = box.maxWidth < 320 ? 26.0 : 32.0;
               return Row(
                 children: [
-                  for (final s in HomeStage.values) ...[
+                  for (final s in TripStage.values) ...[
                     if (s.index > 0)
                       Expanded(
                         child: Container(
@@ -38,7 +38,7 @@ class StageStrip extends StatelessWidget {
                     if (s == stage)
                       // Chữ to trên máy nhỏ thì thu lại cho vừa hàng.
                       ConstrainedBox(
-                        constraints: BoxConstraints(maxWidth: box.maxWidth - (step + 4) * (HomeStage.values.length - 1)),
+                        constraints: BoxConstraints(maxWidth: box.maxWidth - (step + 4) * (TripStage.values.length - 1)),
                         child: FittedBox(fit: BoxFit.scaleDown, child: _current(s)),
                       )
                     else
@@ -53,7 +53,7 @@ class StageStrip extends StatelessWidget {
     );
   }
 
-  Widget _step(HomeStage s, double size) {
+  Widget _step(TripStage s, double size) {
     final passed = s.index < stage.index;
     return Container(
       width: size,
@@ -67,7 +67,7 @@ class StageStrip extends StatelessWidget {
     );
   }
 
-  Widget _current(HomeStage s) => Container(
+  Widget _current(TripStage s) => Container(
         height: 40,
         padding: const EdgeInsets.only(left: 12, right: 8),
         decoration: BoxDecoration(color: AppColors.teal, borderRadius: BorderRadius.circular(20)),
@@ -105,7 +105,7 @@ class _StageSheetState extends State<_StageSheet> {
   bool _locating = false, _failed = false;
 
   Future<void> _location(bool on) async {
-    final store = HomeStageStore.instance;
+    final store = TripStageStore.instance;
     if (!on) return store.forgetLocation();
     setState(() {
       _locating = true;
@@ -123,7 +123,7 @@ class _StageSheetState extends State<_StageSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final store = HomeStageStore.instance;
+    final store = TripStageStore.instance;
     return ListenableBuilder(
       listenable: Listenable.merge([store, TripStore.instance]),
       builder: (context, _) {
@@ -145,7 +145,7 @@ class _StageSheetState extends State<_StageSheet> {
               selected: chosen == null,
               onTap: () => _pick(null),
             ),
-            for (final s in HomeStage.values)
+            for (final s in TripStage.values)
               _tile(icon: s.icon, title: s.title, about: s.about, selected: chosen == s, onTap: () => _pick(s)),
             const Divider(height: 17, color: AppColors.border),
             SwitchListTile(
@@ -173,8 +173,8 @@ class _StageSheetState extends State<_StageSheet> {
     );
   }
 
-  void _pick(HomeStage? s) {
-    HomeStageStore.instance.choose(s, TripStore.instance.plan, widget.now);
+  void _pick(TripStage? s) {
+    TripStageStore.instance.choose(s, TripStore.instance.plan, widget.now);
     Navigator.pop(context);
   }
 

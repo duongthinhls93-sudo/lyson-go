@@ -9,8 +9,8 @@ import '../../trip/data/departure.dart';
 import '../../trip/data/trip_fit.dart';
 import '../../trip/data/trip_plan.dart';
 import '../../trip/widgets/reminder_sheet.dart';
-import '../data/home_stage.dart';
-import 'home_card.dart';
+import '../data/trip_stage.dart';
+import 'journey_card.dart';
 
 /// Ngày đi, giờ ra cảng, và hai chuyến tàu đã chọn còn đúng với lịch cảng không.
 class CountdownCard extends StatelessWidget {
@@ -43,7 +43,7 @@ class CountdownCard extends StatelessWidget {
         ? dayMonth(plan.start.day, plan.start.month)
         : '${dayMonth(plan.start.day, plan.start.month)} – ${dayMonth(plan.end.day, plan.end.month)}';
     final wrong = tripProblem(plan, schedule, now) == TripProblem.tooShort;
-    return HomeCard(
+    return JourneyCard(
       icon: LucideIcons.calendarClock,
       title: daysUntil(plan.start, now) == 0 ? say('Hôm nay ra đảo', 'Today is the day') : say('Chuyến đi của bạn', 'Your trip'),
       trailing: range,

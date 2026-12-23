@@ -6,44 +6,20 @@ import '../../../core/widgets/language_switch.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/brand_mark.dart';
 import '../../../core/widgets/pressable.dart';
-import '../../listen/data/audio_guides.dart' show audioGuideFor, listenFromApp;
+import '../../listen/data/audio_guides.dart' show listenFromApp;
 import '../../sights/data/sights.dart';
-import '../data/home_stage.dart';
 import 'weather_chip.dart';
 
-/// Ảnh lớn đầu Trang chủ, ô tìm kiếm nằm đè nửa dưới. Ảnh và tiêu đề đổi theo chặng của khách.
+/// Ảnh lớn đầu Trang chủ, ô tìm kiếm nằm đè nửa dưới.
 class HomeHero extends StatelessWidget {
-  final HomeStage stage;
-
-  /// Trống thì dùng câu chung của chặng.
-  final String? title;
-  const HomeHero({super.key, this.stage = HomeStage.explore, this.title});
-
-  /// Ảnh thật có ghi nguồn: điểm đến, ảnh thứ mấy, phần ảnh cần giữ lại.
-  static (String, int, double) _photo(HomeStage s) => switch (s) {
-        HomeStage.explore => ('sight_daobe', 0, 0.9),
-        HomeStage.planned => ('sight_chuahang', 2, 0.2),
-        HomeStage.onIsland => ('sight_thoiloi', 0, 0),
-        HomeStage.leaving => ('sight_toi', 1, 0.5),
-        HomeStage.done => ('sight_tovo', 0, 0.3),
-      };
-
-  static String _title(HomeStage s) => switch (s) {
-        HomeStage.explore => say('Khám phá Lý Sơn', 'Explore Lý Sơn'),
-        HomeStage.planned => say('Chuẩn bị ra đảo', 'Get ready to go'),
-        HomeStage.onIsland => say('Đang ở Lý Sơn', 'On Lý Sơn'),
-        HomeStage.leaving => say('Sắp rời đảo', 'Leaving soon'),
-        HomeStage.done => say('Hẹn gặp lại Lý Sơn', 'See you again'),
-      };
+  const HomeHero({super.key});
 
   static const _searchHalf = 26.0;
 
   @override
   Widget build(BuildContext context) {
-    final (id, index, focus) = _photo(stage);
-    final sight = sightById(id)!;
-    final photo = sight.photos[index];
-    final place = id == 'sight_daobe' ? say('Đảo Bé / An Bình', 'Đảo Bé islet') : sight.shownName.split(' (').first;
+    final sight = sightById('sight_daobe')!;
+    final photo = sight.photos.first;
     final top = MediaQuery.paddingOf(context).top;
     // Chữ nằm trên ảnh có chỗ giới hạn: phóng to tối đa 1,3 lần.
     return MediaQuery.withClampedTextScaling(
@@ -55,7 +31,7 @@ class HomeHero extends StatelessWidget {
             child: DecoratedBox(
               decoration: BoxDecoration(
                 color: AppColors.tealDark,
-                image: DecorationImage(image: AssetImage(photo.asset), fit: BoxFit.cover, alignment: Alignment(0, focus)),
+                image: DecorationImage(image: AssetImage(photo.asset), fit: BoxFit.cover, alignment: const Alignment(0, 0.9)),
               ),
               child: DecoratedBox(
                 decoration: const BoxDecoration(
@@ -89,16 +65,16 @@ class HomeHero extends StatelessWidget {
                       const Align(alignment: Alignment.centerRight, child: LanguageSwitch(onPhoto: true)),
                       const SizedBox(height: 6),
                       Pressable(
-                        onTap: () => AppLanguage.english && audioGuideFor(id) != null
+                        onTap: () => AppLanguage.english
                             ? context.push('/listen/${sight.id}', extra: listenFromApp)
                             : context.push('/sight/${sight.id}'),
-                        label: say('Ảnh ${sight.name}, chụp bởi ${photo.author}. Xem ${sight.name}',
-                            'Photo of ${sight.shownName} by ${photo.author}. See ${sight.shownName}'),
+                        label: say('Ảnh Đảo Bé, chụp bởi ${photo.author}. Xem Đảo Bé',
+                            'Photo of Đảo Bé by ${photo.author}. See Đảo Bé'),
                         child: ExcludeSemantics(
                           child: Row(
                             children: [
                               Text(
-                                place.toUpperCase(),
+                                say('ĐẢO BÉ / AN BÌNH', 'ĐẢO BÉ ISLET'),
                                 style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, letterSpacing: 1.3, color: Colors.white),
                               ),
                               const SizedBox(width: 10),
@@ -122,7 +98,7 @@ class HomeHero extends StatelessWidget {
                       FittedBox(
                         fit: BoxFit.scaleDown,
                       child: Text(
-                        title ?? _title(stage),
+                        say('Khám phá Lý Sơn', 'Explore Lý Sơn'),
                         style: const TextStyle(
                           fontFamily: AppTheme.displayFamily,
                           fontSize: 34,
