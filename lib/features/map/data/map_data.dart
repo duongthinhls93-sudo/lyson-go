@@ -254,10 +254,10 @@ const builtInPoints = <MapPoint>[
     category: 'health',
     position: LatLng(15.3740, 109.1140),
     phone: IslandNumbers.medicalMobile,
-    description: 'Cơ sở y tế trên Đảo Lớn, gần cảng Bến Đình. Khi nguy cấp hãy gọi 115.',
+    description: 'Bệnh viện trên Đảo Lớn, gần cảng Bến Đình. Khi nguy cấp hãy gọi 115.',
     english: (
       name: 'Medical Center (military and civilian)',
-      description: 'The medical center on the main island, near Bến Đình port. In an emergency, call 115.',
+      description: 'The hospital on the main island, near Bến Đình port. In an emergency, call 115.',
     ),
   ),
   MapPoint(
@@ -334,7 +334,7 @@ const builtInPoints = <MapPoint>[
     name: 'Khách sạn Central Lý Sơn',
     category: 'stay',
     position: LatLng(15.3792, 109.0963),
-    // Cùng một khách sạn: trang đặt phòng cũng ghi thôn Tây, An Vĩnh.
+    // Chủ app xác nhận cùng là một khách sạn (23/12/2026).
     placeId: 'h3',
     description: _askFirst,
     english: (

@@ -18,7 +18,7 @@ const englishTexts = <String, String>{
   'Lịch tàu, vé tàu từ đất liền': 'Ferry times and tickets from the mainland',
   'Cảng Bến Đình (Lý Sơn)': 'Bến Đình port (Lý Sơn)',
   'Lịch tàu, vé tàu từ đảo': 'Ferry times and tickets from the island',
-  'Trung tâm Y tế Lý Sơn': 'Lý Sơn medical center',
+  'Trung tâm Y tế Quân dân y': 'Lý Sơn medical center',
   'Di động': 'Mobile',
   'Máy bàn': 'Landline',
   'Công an Lý Sơn': 'Lý Sơn police',

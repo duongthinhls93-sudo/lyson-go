@@ -95,13 +95,13 @@ class IslandNumbers {
 
 const islandEmergency = <PhoneContact>[
   PhoneContact(
-    name: 'Trung tâm Y tế Lý Sơn',
+    name: 'Trung tâm Y tế Quân dân y',
     phone: IslandNumbers.medicalMobile,
     description: 'Di động',
     icon: LucideIcons.briefcaseMedical,
   ),
   PhoneContact(
-    name: 'Trung tâm Y tế Lý Sơn',
+    name: 'Trung tâm Y tế Quân dân y',
     phone: IslandNumbers.medicalLandline,
     description: 'Máy bàn',
     icon: LucideIcons.briefcaseMedical,

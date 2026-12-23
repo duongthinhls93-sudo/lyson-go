@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:lyson_go/core/data/contacts.dart';
 import 'package:lyson_go/core/data/spots.dart';
 import 'package:lyson_go/core/router/app_router.dart';
 import 'package:lyson_go/core/services/search_keyword.dart';
@@ -76,6 +77,12 @@ void main() {
   test('tìm thấy cả nơi chỉ có trên bản đồ; tên xếp trước mô tả', () {
     expect(searchSpots('cay xang').first.id, 'util_fuel');
     expect(searchSpots('chùa hang').first.sight?.name, 'Chùa Hang');
+    for (final q in ['bệnh viện', 'benh vien']) {
+      expect(searchSpots(q).first.id, 'health_center');
+    }
+    // Danh sách số khẩn cấp và bản đồ gọi nơi này cùng một tên.
+    final center = builtInPoints.firstWhere((p) => p.id == 'health_center');
+    expect(islandEmergency.where((c) => c.name == center.name).map((c) => c.phone), contains(center.phone));
     expect(searchSpots('  '), isEmpty);
     expect({for (final s in searchSpots('hotel')) s.id}, {for (final s in searchSpots('khách sạn')) s.id});
     expect(searchSpots('lưu trú').where((s) => s.category == 'stay').length,
