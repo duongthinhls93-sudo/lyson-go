@@ -1,0 +1,178 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:url_launcher/url_launcher.dart';
+import '../../../core/services/account.dart';
+import '../../../core/services/firebase_rest.dart';
+import '../../../core/theme/app_theme.dart';
+
+/// Đã đăng nhập nhưng không phải chủ app, cũng chưa được thêm vào.
+class NoAdminAccess extends StatefulWidget {
+  const NoAdminAccess({super.key});
+
+  @override
+  State<NoAdminAccess> createState() => _NoAdminAccessState();
+}
+
+class _NoAdminAccessState extends State<NoAdminAccess> {
+  bool _busy = false;
+  String? _note;
+
+  Future<void> _run(Future<String?> Function() action) async {
+    setState(() {
+      _busy = true;
+      _note = null;
+    });
+    String? note;
+    try {
+      note = await action();
+    } on FirebaseRestException catch (e) {
+      note = e.messageVi;
+    }
+    if (mounted) {
+      setState(() {
+        _busy = false;
+        _note = note;
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final account = Account.instance;
+    return ListView(
+      padding: const EdgeInsets.all(24),
+      children: [
+        const Text('Tài khoản này chưa có quyền quản trị', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
+        const SizedBox(height: 8),
+        Text(
+          account.isVerified
+              ? 'Nhờ chủ app thêm email ${account.email}, rồi bấm Kiểm tra lại.'
+              : 'Cần hai việc: chủ app thêm email ${account.email}, và bạn bấm vào đường link trong thư xác minh.',
+          style: const TextStyle(fontSize: 15, height: 1.5),
+        ),
+        const SizedBox(height: 20),
+        ElevatedButton(
+          onPressed: _busy
+              ? null
+              : () => _run(() async {
+                    await account.refresh();
+                    return 'Vẫn chưa có quyền.';
+                  }),
+          child: const Text('Kiểm tra lại'),
+        ),
+        if (!account.isVerified) ...[
+          const SizedBox(height: 8),
+          TextButton(
+            onPressed: _busy
+                ? null
+                : () => _run(() async {
+                      await account.sendVerification();
+                      return 'Đã gửi thư. Không thấy thì xem mục Thư rác.';
+                    }),
+            child: const Text('Gửi lại thư xác minh'),
+          ),
+        ],
+        if (_note case final note?) ...[
+          const SizedBox(height: 12),
+          Text(note, style: const TextStyle(fontSize: 14, color: AppColors.muted)),
+        ],
+      ],
+    );
+  }
+}
+
+/// Điền email chủ app vào quy tắc mẫu. Chỉ làm trên máy, không gửi email đi đâu.
+String rulesFor(String template, String ownerEmail) => template.replaceFirst("'EMAIL-ADMIN'", "'$ownerEmail'");
+
+/// Hiện khi Firebase còn dùng quy tắc bảo mật cũ. App không tự đổi được, chủ app phải dán.
+class UpdateRulesCard extends StatefulWidget {
+  const UpdateRulesCard({super.key});
+
+  @override
+  State<UpdateRulesCard> createState() => _UpdateRulesCardState();
+}
+
+class _UpdateRulesCardState extends State<UpdateRulesCard> {
+  static final _console =
+      Uri.parse('https://console.firebase.google.com/project/${FirebaseConfig.projectId}/firestore/rules');
+  String? _template;
+  bool _copied = false;
+  bool _checking = false;
+
+  @override
+  void initState() {
+    super.initState();
+    // Tải trước: Safari chỉ cho chép ngay trong lúc bấm nút.
+    rootBundle.loadString('docs/firestore.rules').then((t) {
+      if (mounted) setState(() => _template = t);
+    });
+  }
+
+  Future<void> _copy() async {
+    try {
+      await Clipboard.setData(ClipboardData(text: rulesFor(_template!, Account.instance.email)));
+      if (mounted) setState(() => _copied = true);
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text('Máy không cho chép. Thử lại trên trình duyệt Chrome.')));
+      }
+    }
+  }
+
+  Future<void> _check() async {
+    setState(() => _checking = true);
+    await Account.instance.refresh();
+    if (!mounted) return;
+    setState(() => _checking = false);
+    if (Account.instance.rulesReady == false) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Firebase vẫn dùng quy tắc cũ. Đợi một phút rồi thử lại.')));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    const step = TextStyle(fontSize: 14, height: 1.5);
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: AppColors.amberBg,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const Text('Cần cập nhật quy tắc bảo mật',
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.amber)),
+          const SizedBox(height: 6),
+          const Text(
+            'Làm một lần. Xong thì khách sao lưu được dữ liệu, và bạn sửa được điểm trên bản đồ, thêm được người phụ.',
+            style: step,
+          ),
+          const SizedBox(height: 10),
+          Text('1. Chép quy tắc. Chủ app sẽ là ${Account.instance.email}.', style: step),
+          const SizedBox(height: 8),
+          OutlinedButton(
+            onPressed: _template == null ? null : _copy,
+            child: Text(_copied ? 'Đã chép, bấm để chép lại' : 'Chép quy tắc'),
+          ),
+          const SizedBox(height: 10),
+          const Text('2. Mở Firebase, xoá hết chữ cũ trong ô quy tắc, dán vào rồi bấm Publish.', style: step),
+          const SizedBox(height: 8),
+          OutlinedButton(
+            onPressed: () => launchUrl(_console, mode: LaunchMode.externalApplication),
+            child: const Text('Mở Firebase'),
+          ),
+          const SizedBox(height: 10),
+          const Text('3. Quay lại đây.', style: step),
+          const SizedBox(height: 8),
+          ElevatedButton(
+            onPressed: _checking ? null : _check,
+            child: Text(_checking ? 'Đang kiểm tra' : 'Kiểm tra lại'),
+          ),
+        ],
+      ),
+    );
+  }
+}

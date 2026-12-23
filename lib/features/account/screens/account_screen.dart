@@ -3,14 +3,14 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../map/data/map_focus.dart';
-import '../../../core/services/firebase_rest.dart';
+import '../../../core/services/account.dart';
 import '../../../core/data/contacts.dart';
 import '../../../core/theme/app_theme.dart';
-import '../../auth/data/auth_service.dart';
 import '../../handbook/screens/handbook_screen.dart';
 import '../../../core/services/offline/offline_card.dart';
 import '../../../core/services/push/push_opt_in_card.dart';
 import '../../../core/widgets/pressable.dart';
+import '../widgets/profile_header.dart';
 
 class AccountScreen extends StatefulWidget {
   const AccountScreen({super.key});
@@ -26,12 +26,12 @@ class _AccountScreenState extends State<AccountScreen> {
   @override
   void initState() {
     super.initState();
-    AuthService.instance.addListener(_onAuthChanged);
+    Account.instance.addListener(_onAuthChanged);
   }
 
   @override
   void dispose() {
-    AuthService.instance.removeListener(_onAuthChanged);
+    Account.instance.removeListener(_onAuthChanged);
     super.dispose();
   }
 
@@ -41,39 +41,29 @@ class _AccountScreenState extends State<AccountScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final auth = AuthService.instance;
+    final account = Account.instance;
     return SafeArea(
       bottom: false,
       child: ListView(
         padding: const EdgeInsets.fromLTRB(16, 24, 16, 100),
         children: [
-          _buildProfileHeader(auth),
+          const ProfileHeader(),
           const SizedBox(height: 16),
-          if (auth.isLoggedIn) ...[
-            _buildPointsCard(),
-            const SizedBox(height: 16),
-          ],
-          if (AdminAuth.instance.isSignedIn) ...[
+          if (account.isAdmin) ...[
             _buildAdminCard(context),
             const SizedBox(height: 16),
           ],
           const PushOptInCard(),
           const OfflineCard(),
           const SizedBox(height: 16),
-          _buildMenuCard(auth),
+          _buildMenuCard(),
           const SizedBox(height: 16),
           _buildSosButton(context),
-          if (auth.isLoggedIn) ...[
-            const SizedBox(height: 12),
-            _buildLogoutButton(auth),
-          ],
-          if (!AdminAuth.instance.isSignedIn) ...[
+          if (account.role == null) ...[
             const SizedBox(height: 8),
             Center(
               child: TextButton(
-                onPressed: () => context.push('/admin').then((_) {
-                  if (mounted) setState(() {});
-                }),
+                onPressed: () => context.push('/admin'),
                 child: Text(
                   'Dành cho quản trị viên',
                   style: TextStyle(fontSize: 12, color: AppColors.muted),
@@ -83,185 +73,6 @@ class _AccountScreenState extends State<AccountScreen> {
           ],
           if (_build.isNotEmpty)
             Text('Bản $_build', textAlign: TextAlign.center, style: const TextStyle(fontSize: 12, color: AppColors.muted)),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildProfileHeader(AuthService auth) {
-    if (!auth.isLoggedIn) {
-      return Pressable(
-        onTap: () => context.push('/login'),
-        child: Container(
-          padding: const EdgeInsets.all(18),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(20),
-            boxShadow: AppShadows.card,
-          ),
-          child: Row(
-            children: [
-              Container(
-                width: 54,
-                height: 54,
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [AppColors.teal.withValues(alpha: 0.15), AppColors.teal.withValues(alpha: 0.05)],
-                  ),
-                  borderRadius: BorderRadius.circular(18),
-                ),
-                alignment: Alignment.center,
-                child: const Icon(LucideIcons.circleUserRound, color: AppColors.teal, size: 26),
-              ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text('Khách', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
-                    const SizedBox(height: 2),
-                    Text(
-                      'Nhấn để đăng nhập',
-                      style: TextStyle(fontSize: 13, color: AppColors.teal, fontWeight: FontWeight.w500),
-                    ),
-                  ],
-                ),
-              ),
-              Container(
-                width: 32,
-                height: 32,
-                decoration: BoxDecoration(
-                  color: AppColors.teal.withValues(alpha: 0.08),
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: const Icon(LucideIcons.chevronRight, color: AppColors.teal, size: 14),
-              ),
-            ],
-          ),
-        ),
-      );
-    }
-
-    final user = auth.user!;
-    return Container(
-      padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: AppShadows.card,
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: 54,
-            height: 54,
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                colors: auth.isAdmin
-                  ? [AppColors.teal, const Color(0xFF0E8A96)]
-                  : [AppColors.green, const Color(0xFF4CAF50)],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
-              borderRadius: BorderRadius.circular(18),
-              boxShadow: [
-                BoxShadow(
-                  color: (auth.isAdmin ? AppColors.teal : AppColors.green).withValues(alpha: 0.3),
-                  blurRadius: 10,
-                  offset: const Offset(0, 3),
-                ),
-              ],
-            ),
-            alignment: Alignment.center,
-            child: Text(
-              user.initials,
-              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: Colors.white),
-            ),
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(user.name, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
-                const SizedBox(height: 4),
-                Row(
-                  children: [
-                    if (auth.isAdmin)
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                        decoration: BoxDecoration(
-                          color: AppColors.teal.withValues(alpha: 0.1),
-                          borderRadius: BorderRadius.circular(6),
-                        ),
-                        child: const Text(
-                          'Admin',
-                          style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.teal, letterSpacing: 0.5),
-                        ),
-                      ),
-                    if (auth.isAdmin) const SizedBox(width: 6),
-                    Text(user.phone, style: TextStyle(fontSize: 13, color: AppColors.muted)),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildPointsCard() {
-    return Container(
-      padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [Color(0xFFFFF8E7), Color(0xFFFEF0D0)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        borderRadius: BorderRadius.circular(18),
-        boxShadow: [
-          BoxShadow(
-            color: const Color(0xFFD4A843).withValues(alpha: 0.15),
-            blurRadius: 12,
-            offset: const Offset(0, 3),
-          ),
-        ],
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Row(
-            children: [
-              Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  color: AppColors.gold.withValues(alpha: 0.15),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Icon(LucideIcons.star, color: AppColors.gold, size: 22),
-              ),
-              const SizedBox(width: 12),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('Điểm thưởng', style: TextStyle(fontSize: 12, color: AppColors.gold, fontWeight: FontWeight.w500)),
-                  const SizedBox(height: 2),
-                  Text('0 Tỏi xu', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: const Color(0xFF3D3210))),
-                ],
-              ),
-            ],
-          ),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-            decoration: BoxDecoration(
-              color: AppColors.gold.withValues(alpha: 0.15),
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Text('Đổi ưu đãi', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.gold)),
-          ),
         ],
       ),
     );
@@ -310,7 +121,7 @@ class _AccountScreenState extends State<AccountScreen> {
                   ),
                   SizedBox(height: 3),
                   Text(
-                    'Quản lý địa điểm, lịch tàu, đánh giá',
+                    'Bản tin biển, điểm trên bản đồ',
                     style: TextStyle(fontSize: 13, color: Colors.white70),
                   ),
                 ],
@@ -331,7 +142,7 @@ class _AccountScreenState extends State<AccountScreen> {
     );
   }
 
-  Widget _buildMenuCard(AuthService auth) {
+  Widget _buildMenuCard() {
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
@@ -340,10 +151,6 @@ class _AccountScreenState extends State<AccountScreen> {
       ),
       child: Column(
         children: [
-          if (auth.isLoggedIn) ...[
-            _menuItem(LucideIcons.receiptText, 'Đơn đặt chỗ'),
-            _divider(),
-          ],
           _menuItemTap(LucideIcons.lifeBuoy, 'Trợ giúp, cách dùng app', () => context.push('/help')),
           _divider(),
           _menuItemTap(LucideIcons.heart, 'Địa điểm đã lưu', () => context.push('/saved')),
@@ -453,23 +260,6 @@ class _AccountScreenState extends State<AccountScreen> {
       icon: const Icon(Icons.sos_rounded),
       label: const Text('Gọi số khẩn cấp'),
       style: ElevatedButton.styleFrom(backgroundColor: AppColors.red),
-    );
-  }
-
-  Widget _buildLogoutButton(AuthService auth) {
-    return SizedBox(
-      height: 44,
-      child: OutlinedButton(
-        onPressed: () {
-          auth.logout();
-        },
-        style: OutlinedButton.styleFrom(
-          foregroundColor: AppColors.muted,
-          side: const BorderSide(color: AppColors.border),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-        ),
-        child: const Text('Đăng xuất'),
-      ),
     );
   }
 

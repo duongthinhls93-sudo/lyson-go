@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../../../core/services/account.dart';
 import '../../../core/services/firebase_rest.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../auth/widgets/login_form.dart';
 import '../../booking/data/ferry_service.dart';
+import '../widgets/admin_access.dart';
 
 class AdminDashboard extends StatefulWidget {
   const AdminDashboard({super.key});
@@ -12,14 +15,14 @@ class AdminDashboard extends StatefulWidget {
 }
 
 class _AdminDashboardState extends State<AdminDashboard> {
-  final _auth = AdminAuth.instance;
+  final _auth = Account.instance;
   FerrySchedule? _schedule;
 
   @override
   void initState() {
     super.initState();
     _auth.addListener(_onAuth);
-    _auth.restore();
+    _auth.refresh();
     _loadData();
   }
 
@@ -48,19 +51,33 @@ class _AdminDashboardState extends State<AdminDashboard> {
               context.canPop() ? context.pop() : context.go('/account'),
         ),
         title: const Text('Quản trị'),
-        actions: [
-          if (_auth.isSignedIn)
-            TextButton(
-                onPressed: _auth.signOut, child: const Text('Đăng xuất')),
-        ],
       ),
       body: SafeArea(
-        child: _auth.isSignedIn
+        child: !_auth.isSignedIn
             ? ListView(
+                padding: const EdgeInsets.all(24),
+                children: const [
+                  Text('Đăng nhập quản trị', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
+                  SizedBox(height: 6),
+                  Text(
+                    'Dành cho chủ app và người được chủ app thêm vào.',
+                    style: TextStyle(fontSize: 14, color: AppColors.muted),
+                  ),
+                  SizedBox(height: 20),
+                  LoginForm(allowSignUp: false),
+                ],
+              )
+            : _auth.role == AccountRole.guest
+            ? const NoAdminAccess()
+            : ListView(
                 padding: const EdgeInsets.all(16),
                 children: [
                   _buildHeader(),
                   const SizedBox(height: 20),
+                  if (_auth.rulesReady == false) ...[
+                    const UpdateRulesCard(),
+                    const SizedBox(height: 20),
+                  ],
                   _sectionTitle('Trạng thái biển'),
                   const SizedBox(height: 4),
                   Text(
@@ -83,9 +100,24 @@ class _AdminDashboardState extends State<AdminDashboard> {
                     label: const Text('Quản lý điểm trên bản đồ'),
                     style: OutlinedButton.styleFrom(minimumSize: const Size(double.infinity, 48)),
                   ),
+                  if (_auth.isOwner) ...[
+                    const SizedBox(height: 20),
+                    _sectionTitle('Người quản trị'),
+                    const SizedBox(height: 4),
+                    const Text(
+                      'Cho người khác cùng đăng bản tin và sửa bản đồ.',
+                      style: TextStyle(fontSize: 13, color: AppColors.muted),
+                    ),
+                    const SizedBox(height: 10),
+                    OutlinedButton.icon(
+                      onPressed: () => context.push('/admin/people'),
+                      icon: const Icon(Icons.group_add_outlined, size: 20),
+                      label: const Text('Thêm hoặc gỡ người phụ'),
+                      style: OutlinedButton.styleFrom(minimumSize: const Size(double.infinity, 48)),
+                    ),
+                  ],
                 ],
-              )
-            : const _AdminLogin(),
+              ),
       ),
     );
   }
@@ -119,16 +151,20 @@ class _AdminDashboardState extends State<AdminDashboard> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Quản trị viên Lý Sơn Go',
-                  style: TextStyle(
+                Text(
+                  switch (_auth.role) {
+                    AccountRole.owner => 'Chủ app',
+                    AccountRole.helper => 'Người phụ quản trị',
+                    _ => 'Quản trị Lý Sơn Go',
+                  },
+                  style: const TextStyle(
                       fontSize: 17,
                       fontWeight: FontWeight.w700,
                       color: Colors.white),
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  _auth.email ?? '',
+                  _auth.email,
                   style: TextStyle(
                       fontSize: 13, color: Colors.white.withValues(alpha: 0.8)),
                 ),
@@ -419,119 +455,6 @@ class _AdminDashboardState extends State<AdminDashboard> {
           );
         },
       ),
-    );
-  }
-}
-
-class _AdminLogin extends StatefulWidget {
-  const _AdminLogin();
-
-  @override
-  State<_AdminLogin> createState() => _AdminLoginState();
-}
-
-class _AdminLoginState extends State<_AdminLogin> {
-  final _email = TextEditingController();
-  final _password = TextEditingController();
-  bool _loading = false;
-  bool _hide = true;
-  String? _error;
-
-  @override
-  void dispose() {
-    _email.dispose();
-    _password.dispose();
-    super.dispose();
-  }
-
-  Future<void> _submit() async {
-    if (_email.text.trim().isEmpty || _password.text.isEmpty) {
-      setState(() => _error = 'Nhập email và mật khẩu.');
-      return;
-    }
-    setState(() {
-      _loading = true;
-      _error = null;
-    });
-    try {
-      await AdminAuth.instance.signIn(_email.text, _password.text);
-    } on FirebaseRestException catch (e) {
-      if (mounted) setState(() => _error = e.messageVi);
-    } finally {
-      if (mounted) setState(() => _loading = false);
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.all(24),
-      children: [
-        Align(
-          alignment: Alignment.centerLeft,
-          child: Container(
-            width: 64,
-            height: 64,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-                color: AppColors.tealLight,
-                borderRadius: BorderRadius.circular(32)),
-            child: const Icon(Icons.admin_panel_settings,
-                color: AppColors.teal, size: 32),
-          ),
-        ),
-        const SizedBox(height: 16),
-        const Text('Đăng nhập quản trị',
-            style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
-        const SizedBox(height: 6),
-        Text(
-          'Dành cho quản trị viên Lý Sơn Go. Dùng tài khoản đã tạo trong Firebase.',
-          style: TextStyle(fontSize: 14, color: AppColors.muted),
-        ),
-        const SizedBox(height: 24),
-        TextField(
-          controller: _email,
-          keyboardType: TextInputType.emailAddress,
-          autofillHints: const [AutofillHints.email],
-          decoration: const InputDecoration(labelText: 'Email'),
-        ),
-        const SizedBox(height: 12),
-        TextField(
-          controller: _password,
-          obscureText: _hide,
-          autofillHints: const [AutofillHints.password],
-          onSubmitted: (_) => _submit(),
-          decoration: InputDecoration(
-            labelText: 'Mật khẩu',
-            suffixIcon: IconButton(
-              icon: Icon(_hide
-                  ? Icons.visibility_outlined
-                  : Icons.visibility_off_outlined),
-              onPressed: () => setState(() => _hide = !_hide),
-            ),
-          ),
-        ),
-        if (_error != null) ...[
-          const SizedBox(height: 12),
-          Text(_error!,
-              style: const TextStyle(color: AppColors.red, fontSize: 13)),
-        ],
-        const SizedBox(height: 20),
-        SizedBox(
-          height: 52,
-          child: ElevatedButton(
-            onPressed: _loading ? null : _submit,
-            child: _loading
-                ? const SizedBox(
-                    width: 20,
-                    height: 20,
-                    child: CircularProgressIndicator(
-                        strokeWidth: 2, color: Colors.white),
-                  )
-                : const Text('Đăng nhập'),
-          ),
-        ),
-      ],
     );
   }
 }

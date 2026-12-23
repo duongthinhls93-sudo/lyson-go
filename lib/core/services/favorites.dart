@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'storage_service.dart';
 
-/// Địa điểm khách bấm tim. Chỉ lưu trên máy này, không gửi đi đâu.
+/// Địa điểm khách bấm tim. Lưu trên máy; khách đăng nhập thì có thêm bản sao trong tài khoản.
 class Favorites extends ChangeNotifier {
   Favorites._();
   static final instance = Favorites._();
@@ -24,6 +24,16 @@ class Favorites extends ChangeNotifier {
 
   void toggle(String id) {
     if (!ids.remove(id)) ids.add(id);
+    _save();
+  }
+
+  /// Thay toàn bộ bằng bản lấy từ tài khoản.
+  void replace(Set<String> value) {
+    _ids = {...value};
+    _save();
+  }
+
+  void _save() {
     notifyListeners();
     StorageService.setString(_key, jsonEncode(ids.toList()));
   }

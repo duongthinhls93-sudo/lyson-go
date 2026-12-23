@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../core/services/app_refresh.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../account/widgets/kept_where.dart';
 import '../../../core/utils/money.dart';
 import '../../../core/utils/sun_times.dart';
 import '../../../core/widgets/pressable.dart';
@@ -244,10 +245,7 @@ class _TripScreenState extends State<TripScreen> {
           ),
         ),
         const SizedBox(height: 10),
-        const Text(
-          'Chuyến đi chỉ lưu trên điện thoại này.',
-          style: TextStyle(fontSize: 13, color: AppColors.muted),
-        ),
+        const KeptWhere('Chuyến đi'),
       ],
     );
   }

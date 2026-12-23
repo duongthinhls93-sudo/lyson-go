@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../core/services/location_service.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../account/widgets/kept_where.dart';
 import '../../../core/widgets/icon_tile.dart';
 import '../../../core/widgets/pressable.dart';
 import '../../../core/widgets/section_title.dart';
@@ -55,10 +56,7 @@ class PassportScreen extends StatelessWidget {
               const SizedBox(height: 12),
               for (final kind in KeepsakeKind.values) _KeepsakeRow(kind: kind, stamps: stamps.length),
               const SizedBox(height: 8),
-              const Text(
-                'Con dấu chỉ lưu trên điện thoại này. Xoá app hoặc dữ liệu trình duyệt thì con dấu cũng mất.',
-                style: TextStyle(fontSize: 13, height: 1.5, color: AppColors.muted),
-              ),
+              const KeptWhere('Con dấu'),
             ],
           );
         },

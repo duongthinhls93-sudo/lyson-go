@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../core/services/account.dart';
 import '../../../core/services/firebase_rest.dart';
 import '../../../core/services/location_service.dart';
 import '../../../core/theme/app_theme.dart';
@@ -28,7 +29,7 @@ class _MapPointsScreenState extends State<MapPointsScreen> {
   @override
   void initState() {
     super.initState();
-    if (AdminAuth.instance.isSignedIn) _points.refresh(force: true);
+    if (Account.instance.isSignedIn) _points.refresh(force: true);
   }
 
   void _edit([MapPoint? point]) => Navigator.of(context).push(
@@ -38,9 +39,9 @@ class _MapPointsScreenState extends State<MapPointsScreen> {
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: Listenable.merge([AdminAuth.instance, _points]),
+      listenable: Listenable.merge([Account.instance, _points]),
       builder: (context, _) {
-        final signedIn = AdminAuth.instance.isSignedIn;
+        final signedIn = Account.instance.isSignedIn;
         final hidden = builtInPoints.where((p) => _points.isHidden(p.id)).toList();
         return Scaffold(
           appBar: AppBar(title: const Text('Điểm trên bản đồ')),
@@ -103,7 +104,7 @@ class _MapPointsScreenState extends State<MapPointsScreen> {
   Future<void> _restore(MapPoint p) async {
     final messenger = ScaffoldMessenger.of(context);
     try {
-      await _points.restore(p.id, await AdminAuth.instance.idToken());
+      await _points.restore(p.id, await Account.instance.idToken());
     } on FirebaseRestException catch (e) {
       messenger.showSnackBar(SnackBar(content: Text(e.messageVi)));
     }
@@ -209,7 +210,7 @@ class _MapPointFormState extends State<MapPointForm> {
       _error = null;
     });
     try {
-      await action(await AdminAuth.instance.idToken());
+      await action(await Account.instance.idToken());
       navigator.pop();
       messenger.showSnackBar(SnackBar(content: Text(done), backgroundColor: AppColors.green));
     } on FirebaseRestException catch (e) {

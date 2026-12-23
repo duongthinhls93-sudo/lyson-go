@@ -167,7 +167,7 @@ class TripPlan {
       };
 }
 
-/// Chuyến đi đang chuẩn bị. Chỉ lưu trên máy này, không gửi đi đâu.
+/// Chuyến đi đang chuẩn bị. Lưu trên máy; khách đăng nhập thì có thêm bản sao trong tài khoản.
 class TripStore extends ChangeNotifier {
   TripStore._();
   static final instance = TripStore._();

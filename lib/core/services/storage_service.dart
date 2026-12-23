@@ -11,7 +11,8 @@ class StorageService {
 
   static Future<bool> setString(String key, String value) async {
     try {
-      await init();
+      // Đã mở kho thì ghi ngay, để đọc lại liền sau đó là thấy giá trị mới.
+      if (_prefs == null) await init();
       return _prefs!.setString(key, value);
     } catch (_) {
       return false;
@@ -20,7 +21,8 @@ class StorageService {
 
   static Future<bool> remove(String key) async {
     try {
-      await init();
+      // Đã mở kho thì ghi ngay, để đọc lại liền sau đó là thấy giá trị mới.
+      if (_prefs == null) await init();
       return _prefs!.remove(key);
     } catch (_) {
       return false;

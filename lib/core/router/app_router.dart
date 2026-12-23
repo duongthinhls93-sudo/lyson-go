@@ -9,6 +9,8 @@ import '../../features/booking/screens/place_detail_screen.dart';
 import '../../features/chat/screens/chat_screen.dart';
 import '../../features/auth/screens/login_screen.dart';
 import '../../features/admin/screens/admin_dashboard.dart';
+import '../../features/account/screens/profile_screen.dart';
+import '../../features/admin/screens/admin_people_screen.dart';
 import '../../features/admin/screens/map_points_screen.dart';
 import '../../features/home/screens/search_screen.dart';
 import '../../features/itinerary/screens/itinerary_detail_screen.dart';
@@ -186,6 +188,16 @@ final appRouter = GoRouter(
       parentNavigatorKey: _rootNavigatorKey,
       path: '/admin',
       builder: (_, __) => const AdminDashboard(),
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
+      path: '/profile',
+      builder: (_, __) => const ProfileScreen(),
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
+      path: '/admin/people',
+      builder: (_, __) => const AdminPeopleScreen(),
     ),
     GoRoute(
       parentNavigatorKey: _rootNavigatorKey,

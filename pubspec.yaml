@@ -77,6 +77,8 @@ flutter:
     - assets/images/sights/
     - assets/brand/
     - assets/audio/
+    # Trang Quản trị cho chủ app chép quy tắc này sang Firebase
+    - docs/firestore.rules
     # Tile bản đồ đảo (zoom 12-16), © OpenStreetMap contributors
     - assets/tiles/12/3288/
     - assets/tiles/12/3289/

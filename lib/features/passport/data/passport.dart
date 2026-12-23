@@ -8,7 +8,7 @@ import '../../listen/data/stories.dart';
 import '../../map/data/map_data.dart';
 import '../../sights/data/sights.dart';
 
-/// Con dấu điện tử của từng điểm đến. Chỉ lưu trên máy này.
+/// Con dấu điện tử của từng điểm đến. Lưu trên máy; khách đăng nhập thì có thêm bản sao trong tài khoản.
 class Passport extends ChangeNotifier {
   Passport._();
   static final instance = Passport._();
@@ -20,10 +20,7 @@ class Passport extends ChangeNotifier {
   Set<String>? _heard;
 
   /// Các câu chuyện của đảo đã nghe tới cuối bài.
-  Set<String> get heard => _heard ??= {
-        for (final id in (StorageService.getString(_heardKey) ?? '').split(','))
-          if (storyById(id) != null) id,
-      };
+  Set<String> get heard => _heard ??= decodeHeard(StorageService.getString(_heardKey));
 
   void hear(String storyId) {
     if (storyById(storyId) == null || !heard.add(storyId)) return;
@@ -43,13 +40,26 @@ class Passport extends ChangeNotifier {
           if (t.progress(this) case (final have, final need) when have >= need) t,
       ];
 
-  Map<String, DateTime> get stamps => _stamps ??= _read();
+  Map<String, DateTime> get stamps => _stamps ??= decodeStamps(StorageService.getString(_key));
 
-  static Map<String, DateTime> _read() {
+  /// Đóng dấu một điểm. Trả về false nếu đã có dấu từ trước.
+  bool stamp(String sightId, {DateTime? at}) {
+    if (sightById(sightId) == null || stamps.containsKey(sightId)) return false;
+    stamps[sightId] = at ?? DateTime.now();
+    notifyListeners();
+    _saveStamps();
+    return true;
+  }
+
+  void _saveStamps() => StorageService.setString(_key, encodeStamps(stamps));
+
+  static String encodeStamps(Map<String, DateTime> stamps) =>
+      jsonEncode({for (final e in stamps.entries) e.key: e.value.toIso8601String()});
+
+  static Map<String, DateTime> decodeStamps(String? raw) {
     try {
-      final raw = jsonDecode(StorageService.getString(_key) ?? '{}') as Map<String, dynamic>;
       return {
-        for (final e in raw.entries)
+        for (final e in (jsonDecode(raw ?? '{}') as Map<String, dynamic>).entries)
           if (sightById(e.key) != null) e.key: DateTime.parse(e.value as String),
       };
     } catch (_) {
@@ -57,13 +67,18 @@ class Passport extends ChangeNotifier {
     }
   }
 
-  /// Đóng dấu một điểm. Trả về false nếu đã có dấu từ trước.
-  bool stamp(String sightId, {DateTime? at}) {
-    if (sightById(sightId) == null || stamps.containsKey(sightId)) return false;
-    stamps[sightId] = at ?? DateTime.now();
+  static Set<String> decodeHeard(String? raw) => {
+        for (final id in (raw ?? '').split(','))
+          if (storyById(id) != null) id,
+      };
+
+  /// Thay toàn bộ bằng bản lấy từ tài khoản.
+  void replace({required Map<String, DateTime> stamps, required Set<String> heard}) {
+    _stamps = {...stamps};
+    _heard = {...heard};
     notifyListeners();
-    StorageService.setString(_key, jsonEncode({for (final e in stamps.entries) e.key: e.value.toIso8601String()}));
-    return true;
+    _saveStamps();
+    StorageService.setString(_heardKey, heard.join(','));
   }
 
   @visibleForTesting

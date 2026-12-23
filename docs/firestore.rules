@@ -1,11 +1,42 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Thay EMAIL-ADMIN bằng email đăng nhập quản trị (chỉ sửa trên trang Firebase,
+    // Thay EMAIL-ADMIN bằng email đăng nhập của chủ app (chỉ sửa trên trang Firebase,
     // không ghi email thật vào file này vì kho mã nguồn là công khai).
-    function isAdmin() {
+    function isOwner() {
       return request.auth != null
         && request.auth.token.email in ['EMAIL-ADMIN'];
+    }
+    // Người phụ do chủ app thêm. Bắt buộc đã xác minh email, để không ai
+    // đăng ký bằng email của người khác mà có quyền.
+    function isAdmin() {
+      return isOwner() || (request.auth != null
+        && request.auth.token.email_verified == true
+        && exists(/databases/$(database)/documents/admins/$(request.auth.token.email)));
+    }
+    // App đọc thử ba địa chỉ này để biết tài khoản đang có quyền gì. Không chứa dữ liệu.
+    match /meta/public { allow get: if true; }
+    match /meta/admin { allow get: if isAdmin(); }
+    match /meta/owner { allow get: if isOwner(); }
+
+    match /admins/{email} {
+      allow read, delete: if isOwner();
+      allow create, update: if isOwner()
+        && email == email.lower() && email.matches('[^@ /]+@[^@ /]+[.][^@ /]+')
+        && request.resource.data.keys().hasOnly(['added_at'])
+        && request.resource.data.added_at is string;
+    }
+    // Dữ liệu của từng khách: chỉ chính người đó đọc, ghi và xoá được.
+    match /users/{uid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['favorites', 'stamps', 'heard', 'trip', 'updated_at'])
+        && request.resource.data.keys().hasAll(['favorites', 'stamps', 'heard', 'trip', 'updated_at'])
+        && request.resource.data.favorites is string && request.resource.data.favorites.size() <= 20000
+        && request.resource.data.stamps is string && request.resource.data.stamps.size() <= 10000
+        && request.resource.data.heard is string && request.resource.data.heard.size() <= 2000
+        && request.resource.data.trip is string && request.resource.data.trip.size() <= 20000
+        && request.resource.data.updated_at is string && request.resource.data.updated_at.size() <= 40;
     }
     match /status/sea {
       allow read: if true;

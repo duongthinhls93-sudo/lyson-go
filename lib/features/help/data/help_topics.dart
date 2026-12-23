@@ -212,6 +212,18 @@ const howToTopics = <HelpTopic>[
     keywords: ['hộ chiếu', 'con dấu', 'đóng dấu', 'danh hiệu', 'huy hiệu', 'chứng nhận', 'ảnh kỷ niệm', 'check-in'],
   ),
   HelpTopic(
+    icon: LucideIcons.circleUserRound,
+    title: 'Tạo tài khoản để không mất dữ liệu',
+    steps: [
+      'Không có tài khoản vẫn dùng được app. Tài khoản giúp bạn đổi điện thoại mà không mất địa điểm đã lưu, con dấu và chuyến đi.',
+      'Mở Đăng nhập, chọn Tạo tài khoản, nhập email và mật khẩu.',
+      'Mở thư xác minh trong email. Không thấy thì xem mục Thư rác.',
+      'Muốn xoá tài khoản: mở tab Cá nhân, bấm vào tên của bạn.',
+    ],
+    actions: [HelpAction.open('Mở Đăng nhập', '/login')],
+    keywords: ['tạo tài khoản', 'đăng ký', 'đăng kí', 'đăng nhập', 'quên mật khẩu', 'đổi điện thoại', 'xoá tài khoản'],
+  ),
+  HelpTopic(
     icon: LucideIcons.smartphone,
     title: 'Đưa app ra màn hình chính',
     steps: [
