@@ -141,6 +141,8 @@ class Account extends ChangeNotifier {
       'providerId': 'google.com',
       'continueUri': home,
       'authFlowType': 'CODE_FLOW',
+      // Không xin thì Google không cho biết tên của khách.
+      'oauthScope': 'profile',
       'customParameter': {if (email != null) 'login_hint': email else 'prompt': 'select_account'},
     });
     return (data['authUri'] as String, data['sessionId'] as String);
