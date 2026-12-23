@@ -5,6 +5,7 @@ import '../../../core/utils/sun_times.dart';
 import '../../booking/data/ferry_service.dart';
 import '../../map/data/map_data.dart';
 import '../../map/data/road_network.dart';
+import 'trip_fit.dart';
 import 'trip_plan.dart';
 
 /// Có mặt ở cảng trước giờ tàu chạy, phút. Khớp với lịch app xếp cho khách.
@@ -62,11 +63,11 @@ class Departure {
   }
 }
 
-/// Null khi khách chưa chọn tàu về, hoặc tàu đã chạy.
+/// Null khi khách chưa chọn tàu về, tàu đã chạy, hoặc giờ hai chuyến không khớp nhau.
 Departure? departureOf(TripPlan? plan, FerrySchedule? schedule, DateTime now) {
   final leg = plan?.back;
   final at = minutesOf(leg?.depart ?? '');
-  if (plan == null || leg == null || at == null) return null;
+  if (plan == null || leg == null || at == null || !timesFit(plan)) return null;
   final boatAt = DateTime(plan.end.year, plan.end.month, plan.end.day, at ~/ 60, at % 60);
   if (!now.isBefore(boatAt)) return null;
   return Departure(
@@ -98,6 +99,9 @@ String spell(Duration d) {
       '${m ~/ 60} h') : say('${m ~/ 60} giờ ${(m % 60).toString().padLeft(2, '0')} phút',
       '${m ~/ 60} h ${(m % 60).toString().padLeft(2, '0')} min');
 }
+
+/// Thời gian tham quan, làm tròn xuống 5 phút vì chỉ là ước tính.
+String visitText(TripPlan p) => spell(Duration(minutes: visitOf(p) ~/ 5 * 5));
 
 String hm(DateTime t) => clock(t.hour * 60 + t.minute);
 

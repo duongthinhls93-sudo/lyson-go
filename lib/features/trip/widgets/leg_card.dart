@@ -4,6 +4,8 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/sun_times.dart';
 import '../../booking/data/ferry_service.dart';
+import '../data/departure.dart';
+import '../data/trip_fit.dart';
 import '../data/trip_plan.dart';
 
 /// Chuyến tàu đi hoặc về trong chuyến của khách, so với lịch mới nhất của cảng.
@@ -12,6 +14,7 @@ class LegCard extends StatelessWidget {
   final bool outbound;
   final FerrySchedule? schedule;
   final String today;
+  final DateTime now;
   final ValueChanged<FerryLeg?> onChoose;
 
   const LegCard({
@@ -20,6 +23,7 @@ class LegCard extends StatelessWidget {
     required this.outbound,
     required this.schedule,
     required this.today,
+    required this.now,
     required this.onChoose,
   });
 
@@ -96,6 +100,59 @@ class LegCard extends StatelessWidget {
     );
   }
 
+  /// Vì sao không chọn được chuyến [t], hoặc null nếu chọn được.
+  String? _blocked(FerryTrip t) {
+    if (hasLeft(outbound ? plan.start : plan.end, t.depart, now)) return say('Tàu đã chạy', 'Already left');
+    final leg = FerryLeg.of(t);
+    // Đổi tàu đi thì được chọn lại tàu về, nên chỉ chặn khi không còn chuyến về nào hợp.
+    final next = plan.withLegs(outbound ? leg : plan.out, outbound ? null : leg);
+    if (hasFittingTimes(next, schedule)) return null;
+    if (outbound) {
+      return plan.days == 1
+          ? say('Không kịp về trong ngày', 'Too late to return the same day')
+          : say('Không đủ giờ tham quan', 'Not enough time to visit');
+    }
+    final arrive = minutesOf(plan.out?.arrive ?? ''), leave = minutesOf(t.depart);
+    if (plan.days == 1 && arrive != null && leave != null && leave <= arrive) {
+      return say('Rời đảo trước khi bạn tới (${plan.out!.arrive})', 'Leaves before you arrive (${plan.out!.arrive})');
+    }
+    return say('Không đủ giờ tham quan', 'Not enough time to visit');
+  }
+
+  Widget _tile(BuildContext sheet, FerryTrip t) {
+    final blocked = _blocked(t);
+    final next = plan.withLeg(outbound: outbound, leg: FerryLeg.of(t));
+    final both = next.out != null && next.back != null && timesFit(next);
+    return ListTile(
+      enabled: t.seats != 0 && blocked == null,
+      onTap: () => Navigator.pop(sheet, t),
+      title: Text('${t.depart} → ${t.arrive}', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+      subtitle: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text([t.boat, t.price].where((s) => s.isNotEmpty).join(' · '), style: const TextStyle(fontSize: 13)),
+          if (blocked != null)
+            Text(blocked,
+                style: const TextStyle(fontSize: 13, height: 1.5, fontWeight: FontWeight.w600, color: AppColors.redText))
+          else if (both && t.seats != 0)
+            Text(
+              say('Còn khoảng ${visitText(next)} tham quan',
+                  'About ${visitText(next)} to visit'),
+              style: const TextStyle(fontSize: 13, height: 1.5, fontWeight: FontWeight.w600, color: AppColors.tealDark),
+            ),
+        ],
+      ),
+      trailing: Text(
+        switch (t.seats) {
+          0 => say('Hết chỗ', 'Sold out'),
+          < 0 => say('Hỏi cảng', 'Ask the port'),
+          _ => say('Còn ${t.seats} ghế', '${t.seats} ${t.seats == 1 ? 'seat' : 'seats'} left'),
+        },
+        style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+      ),
+    );
+  }
+
   Future<void> _choose(BuildContext context) async {
     final date = isoDate(outbound ? plan.start : plan.end);
     final day = schedule!.days.firstWhere((d) => d.date == date);
@@ -117,21 +174,7 @@ class LegCard extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               for (final t in legTrips(day, outbound: outbound))
-                ListTile(
-                  enabled: t.seats != 0,
-                  onTap: () => Navigator.pop(sheet, t),
-                  title: Text('${t.depart} → ${t.arrive}',
-                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
-                  subtitle: Text([t.boat, t.price].where((s) => s.isNotEmpty).join(' · '),
-                      style: const TextStyle(fontSize: 13)),
-                  trailing: Text(
-                    switch (t.seats) { 0 => say('Hết chỗ',
-                        'Sold out'), < 0 => say('Hỏi cảng',
-                        'Ask the port'), _ => say('Còn ${t.seats} ghế',
-                        '${t.seats} ${t.seats == 1 ? 'seat' : 'seats'} left') },
-                    style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
-                  ),
-                ),
+                _tile(sheet, t),
               Padding(
                 padding: EdgeInsets.fromLTRB(18, 8, 18, 0),
                 child: Text(

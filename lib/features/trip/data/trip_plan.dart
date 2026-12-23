@@ -2,7 +2,6 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import '../../../core/services/language.dart';
 import '../../../core/services/storage_service.dart';
-import '../../../core/utils/sun_times.dart';
 import '../../booking/data/ferry_service.dart';
 
 enum Interest {
@@ -90,17 +89,17 @@ class TripPlan {
 
   int get nights => days - 1;
 
-  /// Đi về trong ngày mà tàu về rời đảo trước khi kịp tham quan.
-  bool get tooShort {
-    final arrive = minutesOf(out?.arrive ?? ''), leave = minutesOf(back?.depart ?? '');
-    return days == 1 && arrive != null && leave != null && leave - arrive < 120;
-  }
   DateTime get end => DateTime(start.year, start.month, start.day + days - 1);
   String get startIso => isoDate(start);
   String get endIso => isoDate(end);
 
   TripPlan withLeg({required bool outbound, required FerryLeg? leg}) =>
       _copy(out: outbound ? leg : out, back: outbound ? back : leg);
+
+  TripPlan withLegs(FerryLeg? out, FerryLeg? back) => _copy(out: out, back: back);
+
+  /// Đổi số ngày. Ngày về khác đi nên tàu về phải chọn lại.
+  TripPlan withDays(int value) => _copy(out: out, back: value == days ? back : null, days: value);
 
   TripPlan withNote(String value) => _copy(out: out, back: back, note: value);
 
@@ -121,9 +120,10 @@ class TripPlan {
         skipped: skipped,
       );
 
-  TripPlan _copy({required FerryLeg? out, required FerryLeg? back, String? note, Set<String>? skipped}) => TripPlan(
+  TripPlan _copy({required FerryLeg? out, required FerryLeg? back, String? note, Set<String>? skipped, int? days}) =>
+      TripPlan(
         start: start,
-        days: days,
+        days: days ?? this.days,
         people: people,
         interests: interests,
         vehicle: vehicle,

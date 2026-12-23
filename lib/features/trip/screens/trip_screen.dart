@@ -13,9 +13,11 @@ import '../../booking/data/ferry_service.dart';
 import '../../booking/screens/booking_screen.dart';
 import '../data/departure.dart';
 import '../data/planner.dart';
+import '../data/trip_fit.dart';
 import '../data/trip_plan.dart';
 import '../widgets/departure_card.dart';
 import '../widgets/leg_card.dart';
+import '../widgets/trip_fit_card.dart';
 import 'trip_edit_screen.dart';
 import '../../../core/widgets/home_leading.dart';
 
@@ -55,6 +57,18 @@ class _TripScreenState extends State<TripScreen> {
   Future<void> _load() async {
     final s = await FerryService.load();
     if (mounted) setState(() => _schedule = s);
+  }
+
+  void _choose(FerryLeg? leg, {required bool outbound}) {
+    var next = TripStore.instance.plan!.withLeg(outbound: outbound, leg: leg);
+    if (outbound && next.back != null && !timesFit(next)) {
+      next = next.withLegs(leg, null);
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(say('Tàu về cũ không còn kịp giờ. Bạn chọn lại tàu về nhé.',
+            'Your old ferry back no longer fits. Please choose another one.')),
+      ));
+    }
+    TripStore.instance.save(next);
   }
 
   Future<void> _delete() async {
@@ -128,7 +142,11 @@ class _TripScreenState extends State<TripScreen> {
 
   Widget _body(TripPlan plan) {
     final today = widget.today ?? isoDate(vnToday());
-    final schedule = buildSchedule(plan);
+    final now = (widget.now ?? vnNow)();
+    final problem = tripProblem(plan, _schedule, now);
+    // Giờ tàu chưa khớp nhau thì chưa xếp lịch từng ngày, tránh khách làm theo.
+    final ready = canSchedule(plan) && problem != TripProblem.tooShort;
+    final schedule = ready ? buildSchedule(plan) : const <List<PlanItem>>[];
     return ListView(
       padding: const EdgeInsets.fromLTRB(18, 4, 18, 32),
       children: [
@@ -152,33 +170,43 @@ class _TripScreenState extends State<TripScreen> {
               (LucideIcons.wallet, say('Chia tiền', 'Split costs'), '/trip/money'),
             ])
               OutlinedButton.icon(
-                onPressed: () => context.push(route),
+                onPressed: route == '/trip/share' && problem != null ? null : () => context.push(route),
                 style: OutlinedButton.styleFrom(minimumSize: const Size(0, 44)),
                 icon: Icon(icon, size: 18),
                 label: Text(label),
               ),
           ],
         ),
+        if (problem != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Text(
+              say('Sửa giờ tàu xong mới gửi được cho nhóm.', 'Fix the ferries first, then you can send the plan.'),
+              style: const TextStyle(fontSize: 13, height: 1.5, color: AppColors.muted),
+            ),
+          ),
         const SizedBox(height: 20),
         SectionTitle(say('Tàu', 'Ferries')),
         const SizedBox(height: 10),
+        TripFitCard(
+          plan: plan,
+          schedule: _schedule,
+          now: now,
+          // Lấy bản mới nhất: khách có thể vừa gõ thêm ghi chú vé.
+          onApply: (p) => TripStore.instance.save(p.withNote(TripStore.instance.plan!.note)),
+        ),
         for (final outbound in [true, false]) ...[
           LegCard(
             plan: plan,
             outbound: outbound,
             schedule: _schedule,
             today: today,
-            onChoose: (leg) => TripStore.instance.save(TripStore.instance.plan!.withLeg(outbound: outbound, leg: leg)),
+            now: now,
+            onChoose: (leg) => _choose(leg, outbound: outbound),
           ),
           const SizedBox(height: 10),
         ],
         DepartureCard(schedule: _schedule, now: widget.now ?? vnNow, gap: 10),
-        if (plan.tooShort)
-          Text(
-            say('Hai chuyến này quá sát giờ nhau, không đủ thời gian trên đảo. Hãy đổi một chuyến hoặc thêm ngày.',
-                'These two ferries are too close together to leave time on the island. Change one of them or add a day.'),
-            style: TextStyle(fontSize: 14, height: 1.5, fontWeight: FontWeight.w600, color: AppColors.redText),
-          ),
         Align(
           alignment: Alignment.centerLeft,
           child: TextButton(
@@ -187,6 +215,15 @@ class _TripScreenState extends State<TripScreen> {
             child: Text(say('Xem lịch tàu và hỏi vé', 'Ferry times and tickets')),
           ),
         ),
+        if (!ready)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Text(
+              say('Chọn đủ tàu đi và tàu về hợp giờ, app sẽ xếp lịch từng ngày cho bạn.',
+                  'Choose ferries that work together and the app will plan each day for you.'),
+              style: const TextStyle(fontSize: 14, height: 1.5, color: AppColors.textSecondary),
+            ),
+          ),
         for (final (i, items) in schedule.indexed) ...[
           const SizedBox(height: 16),
           SectionTitle(say('Ngày ${i + 1}', 'Day ${i + 1}')),

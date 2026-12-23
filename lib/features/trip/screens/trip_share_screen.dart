@@ -5,8 +5,12 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../booking/data/ferry_service.dart';
+import '../data/departure.dart' show vnNow;
+import '../data/trip_fit.dart';
 import '../data/trip_plan.dart';
 import '../data/trip_share.dart';
+import '../widgets/trip_fit_card.dart' show problemText;
 import 'trip_edit_screen.dart' show dayLabel;
 import '../../../core/widgets/home_leading.dart';
 
@@ -27,16 +31,59 @@ Future<void> copyText(BuildContext context, String text, String done) async {
 }
 
 /// Mã QR chứa lịch chuyến đi để cả nhóm có cùng một lịch.
-class TripShareScreen extends StatelessWidget {
-  const TripShareScreen({super.key});
+/// Chuyến đi không thực hiện được thì không có mã, để cả nhóm khỏi làm theo.
+class TripShareScreen extends StatefulWidget {
+  /// Chỉ truyền vào khi kiểm thử.
+  final FerrySchedule? schedule;
+  final DateTime Function() now;
+  const TripShareScreen({super.key, this.schedule, this.now = vnNow});
+
+  @override
+  State<TripShareScreen> createState() => _TripShareScreenState();
+}
+
+class _TripShareScreenState extends State<TripShareScreen> {
+  late FerrySchedule? _schedule = widget.schedule;
+
+  @override
+  void initState() {
+    super.initState();
+    if (_schedule == null) {
+      FerryService.load().then((s) {
+        if (mounted) setState(() => _schedule = s);
+      });
+    }
+  }
+
+  Widget _notYet(BuildContext context, TripPlan plan, TripProblem problem) => ListView(
+        padding: const EdgeInsets.fromLTRB(24, 24, 24, 32),
+        children: [
+          const Icon(LucideIcons.triangleAlert, size: 36, color: AppColors.redText),
+          const SizedBox(height: 14),
+          Text(say('Lịch này chưa gửi được', 'This plan cannot be sent yet'),
+              textAlign: TextAlign.center, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
+          const SizedBox(height: 8),
+          Text(problemText(plan, problem), textAlign: TextAlign.center, style: _body),
+          const SizedBox(height: 20),
+          ElevatedButton(
+            onPressed: () => context.canPop() ? context.pop() : context.go('/trip'),
+            child: Text(say('Sửa chuyến đi', 'Fix the trip')),
+          ),
+        ],
+      );
 
   @override
   Widget build(BuildContext context) {
     final plan = TripStore.instance.plan;
+    final problem = plan == null ? null : tripProblem(plan, _schedule, widget.now());
     return Scaffold(
       appBar: AppBar(leading: homeLeading(context), title: Text(say('Gửi lịch cho nhóm', 'Send the plan to your group'))),
       body: plan == null
           ? Center(child: Text(say('Bạn chưa lập chuyến đi nào.', 'You have not planned a trip yet.'), style: _body))
+          : problem != null
+          ? _notYet(context, plan, problem)
+          : _schedule == null
+          ? Center(child: Text(say('Đang kiểm tra giờ tàu…', 'Checking ferry times…'), style: _body))
           : ListView(
               padding: const EdgeInsets.fromLTRB(24, 8, 24, 32),
               children: [
@@ -121,6 +168,21 @@ class TripJoinScreen extends StatelessWidget {
                 const SizedBox(height: 14),
                 Text(say('Giờ tàu do người gửi chọn. Cần kiểm tra lại với cảng Sa Kỳ trước khi đi.',
                     'The ferry times were chosen by the sender. Please check with Sa Kỳ port before you travel.'), style: _small),
+                if (!timesFit(plan)) ...[
+                  const SizedBox(height: 14),
+                  Container(
+                    padding: const EdgeInsets.all(14),
+                    decoration: BoxDecoration(
+                      color: AppColors.alertBg,
+                      border: Border.all(color: AppColors.alertBorder),
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: Text(
+                      '${problemText(plan, TripProblem.tooShort)} ${say('Lưu xong, bạn cần đổi chuyến tàu.', 'After saving, please change the ferries.')}',
+                      style: const TextStyle(fontSize: 14, height: 1.5, fontWeight: FontWeight.w600, color: AppColors.redText),
+                    ),
+                  ),
+                ],
                 if (old != null) ...[
                   const SizedBox(height: 14),
                   Container(

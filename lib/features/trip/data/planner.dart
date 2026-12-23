@@ -1,8 +1,10 @@
+import 'dart:math' as math;
 import '../../../core/services/language.dart';
 import '../../../core/utils/money.dart';
 import '../../../core/utils/sun_times.dart';
 import '../../booking/data/places.dart';
 import '../../booking/data/sample_places.dart';
+import 'trip_fit.dart';
 import 'trip_plan.dart';
 
 /// Một hoạt động app có thể xếp vào lịch.
@@ -81,6 +83,13 @@ class PlanItem {
 const assumedArrival = 10 * 60;
 const assumedDeparture = 15 * 60;
 
+/// Đủ thông tin để xếp lịch: giờ tàu đã chọn, ghép với giờ tạm tính, vẫn kịp tham quan.
+bool canSchedule(TripPlan p) =>
+    visitMinutes(p,
+        arrive: minutesOf(p.out?.arrive ?? '') ?? assumedArrival,
+        leave: minutesOf(p.back?.depart ?? '') ?? assumedDeparture) >=
+    minVisitMinutes;
+
 /// Xếp lịch từng ngày theo giờ tàu, giờ mặt trời lặn và sở thích.
 /// Cùng một chuyến đi luôn cho cùng một lịch, nên đổi tàu là lịch tự xếp lại.
 List<List<PlanItem>> buildSchedule(TripPlan p) {
@@ -109,19 +118,20 @@ List<List<PlanItem>> buildSchedule(TripPlan p) {
               PlanKind.ferry, say('Tàu Sa Kỳ → Lý Sơn',
                   'Ferry Sa Kỳ → Lý Sơn'), say('${leg.boat}. Có mặt ở cảng trước 1 tiếng.',
                   '${leg.boat}. Be at the port 1 hour early.')));
-      items.add(PlanItem(arrival, 45, PlanKind.port, [if (p.nights > 0) say('Nhận phòng',
+      items.add(PlanItem(arrival, settleMinutes, PlanKind.port, [if (p.nights > 0) say('Nhận phòng',
           'Check in'), bike ? say('nhận xe',
           'pick up the motorbike') : say('gặp xe điện',
           'meet the electric cart')].join(', ').replaceFirstMapped(RegExp('^.'), (m) => m[0]!.toUpperCase())));
     }
-    final start = first ? arrival + 45 : 7 * 60 + 30;
-    final end = last ? departure - 60 : 18 * 60 + 30;
+    final start = first ? arrival + settleMinutes : dayStart;
+    final end = last ? departure - portMinutes : 18 * 60 + 30;
 
     // Các mốc cố định trong ngày: ăn trưa, hoàng hôn, mua đặc sản.
     final fixed = <PlanItem>[];
     final dark = sunTimes(DateTime(p.start.year, p.start.month, p.start.day + d)).sunset;
     if (start <= 11 * 60 + 45 && end >= 12 * 60 + 45) {
-      fixed.add(PlanItem(11 * 60 + 45, 90, PlanKind.meal, say('Ăn trưa, nghỉ ngơi',
+      // Tàu về sớm thì ăn trưa ngắn lại, không lấn vào giờ ra cảng.
+      fixed.add(PlanItem(11 * 60 + 45, math.min(90, end - (11 * 60 + 45)), PlanKind.meal, say('Ăn trưa, nghỉ ngơi',
           'Lunch and a rest'), say('Hỏi giá trước khi gọi hải sản theo kg.',
           'Ask the price before you order seafood by the kilo.')));
     }
@@ -176,8 +186,8 @@ List<List<PlanItem>> buildSchedule(TripPlan p) {
 
     if (last) {
       final leg = p.back;
-      if (departure - 60 >= (first ? arrival : 0)) {
-        items.add(PlanItem(departure - 60, 60, PlanKind.port, bike ? say('Trả xe, có mặt ở cảng Bến Đình',
+      if (departure - portMinutes >= (first ? arrival : 0)) {
+        items.add(PlanItem(departure - portMinutes, portMinutes, PlanKind.port, bike ? say('Trả xe, có mặt ở cảng Bến Đình',
             'Return the motorbike, be at Bến Đình port') : say('Có mặt ở cảng Bến Đình',
             'Be at Bến Đình port')));
       }

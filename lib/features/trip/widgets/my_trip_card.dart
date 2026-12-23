@@ -5,6 +5,7 @@ import '../../../core/services/language.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/icon_tile.dart';
 import '../../../core/widgets/pressable.dart';
+import '../data/trip_fit.dart';
 import '../data/trip_plan.dart';
 
 /// Lối vào chuyến đi của khách, hoặc lời mời lập chuyến đi khi chưa có.
@@ -48,7 +49,7 @@ class MyTripCard extends StatelessWidget {
                         p == null
                             ? say('App xếp lịch theo giờ tàu, sở thích và tính chi phí',
                                 'A plan around ferry times and your interests, with costs')
-                            : '${say('${p.people} người', '${p.people} ${p.people == 1 ? 'person' : 'people'}')} · ${p.out == null || p.back == null ? say('Chưa chọn đủ chuyến tàu', 'Ferries not chosen yet') : say('Đã chọn tàu đi và về', 'Both ferries chosen')}',
+                            : '${say('${p.people} người', '${p.people} ${p.people == 1 ? 'person' : 'people'}')} · ${!timesFit(p) ? say('Giờ tàu chưa ổn, cần đổi chuyến', 'Ferry times do not work, please change') : p.out == null || p.back == null ? say('Chưa chọn đủ chuyến tàu', 'Ferries not chosen yet') : say('Đã chọn tàu đi và về', 'Both ferries chosen')}',
                         style: const TextStyle(fontSize: 13, height: 1.4, color: AppColors.muted),
                       ),
                     ],

@@ -46,6 +46,13 @@ FerrySchedule _stopped() => FerrySchedule.fromJson({
       'days': [],
     });
 
+const _posted = FerrySchedule(
+  source: '',
+  scrapedAt: '',
+  seaStatus: SeaStatus(level: SeaLevel.ok, message: '', detail: '', updatedAt: ''),
+  days: [],
+);
+
 Widget _app(Widget child, {double scale = 1}) => MaterialApp(
       theme: AppTheme.light,
       builder: (context, c) => MediaQuery(
@@ -93,7 +100,7 @@ void main() {
     },
     'Gửi lịch cho nhóm': () {
       TripStore.instance.save(TripPlan(start: DateTime(2026, 12, 22), interests: Interest.values.toSet()));
-      return const TripShareScreen();
+      return TripShareScreen(schedule: _posted, now: () => DateTime(2026, 12, 22, 7));
     },
     'Chia tiền': () {
       final book = TripMoney.instance..clear();

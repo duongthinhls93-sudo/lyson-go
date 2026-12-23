@@ -45,6 +45,7 @@ import 'package:lyson_go/features/specialty/data/specialties.dart';
 import 'package:lyson_go/features/specialty/screens/specialty_screen.dart';
 import 'package:lyson_go/features/trip/data/trip_money.dart';
 import 'package:lyson_go/features/trip/data/trip_plan.dart';
+import 'package:lyson_go/features/trip/data/trip_share.dart';
 import 'package:lyson_go/features/trip/screens/trip_edit_screen.dart';
 import 'package:lyson_go/features/trip/screens/trip_money_screen.dart';
 import 'package:lyson_go/features/trip/screens/trip_screen.dart';
@@ -120,6 +121,8 @@ void _size(WidgetTester tester, Size s) {
   addTearDown(tester.view.reset);
 }
 
+const _late = FerryLeg(depart: '15:00', arrive: '15:45', boat: 'Siêu Tốc Hòa Bình', price: '180.000đ');
+
 void _trip() {
   const leg = FerryLeg(depart: '09:00', arrive: '09:45', boat: 'Siêu Tốc Hòa Bình', price: '180.000đ');
   TripStore.instance.save(TripPlan(
@@ -163,7 +166,21 @@ void main() {
     'Chuyến đi trống': () => const TripScreen(),
     'Gửi lịch': () {
       _trip();
+      return TripShareScreen(schedule: _schedule(), now: () => DateTime(2026, 12, 22, 7));
+    },
+    'Gửi lịch bị chặn': () {
+      _trip();
+      TripStore.instance.save(TripStore.instance.plan!.withDays(1).withLegs(_late, _late));
       return const TripShareScreen();
+    },
+    'Chuyến đi không đủ giờ': () {
+      _trip();
+      TripStore.instance.save(TripStore.instance.plan!.withDays(1).withLegs(_late, _late));
+      return TripScreen(schedule: _schedule(), today: '2026-12-22', now: () => DateTime(2026, 12, 22, 7));
+    },
+    'Nhận lịch không đủ giờ': () {
+      _trip();
+      return TripJoinScreen(code: tripCodeFromQr(tripShareUrl(TripStore.instance.plan!.withDays(1).withLegs(_late, _late)))!);
     },
     'Chia tiền': () {
       final book = TripMoney.instance..clear();
