@@ -87,8 +87,7 @@ const portContacts = <PhoneContact>[
 /// Số trên đảo do chủ app, người sống ở Lý Sơn, cung cấp ngày 23/12/2026.
 /// Số tổng đài 113, 115 vẫn đứng trước trong mọi danh sách.
 class IslandNumbers {
-  static const medicalMobile = '0982 167 392';
-  static const medicalLandline = '0255 3867 211';
+  static const medical = '0255 3867 211';
   static const police = '0255 3867 231';
   static const borderGuard = '0255 3867 233';
 }
@@ -96,14 +95,8 @@ class IslandNumbers {
 const islandEmergency = <PhoneContact>[
   PhoneContact(
     name: 'Trung tâm Y tế Quân dân y',
-    phone: IslandNumbers.medicalMobile,
-    description: 'Di động',
-    icon: LucideIcons.briefcaseMedical,
-  ),
-  PhoneContact(
-    name: 'Trung tâm Y tế Quân dân y',
-    phone: IslandNumbers.medicalLandline,
-    description: 'Máy bàn',
+    phone: IslandNumbers.medical,
+    description: 'Bệnh viện trên đảo',
     icon: LucideIcons.briefcaseMedical,
   ),
   PhoneContact(

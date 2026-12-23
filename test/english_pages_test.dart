@@ -271,14 +271,14 @@ void main() {
   }
 
   test('số trên đảo: đúng dạng, có trong câu trả lời khẩn cấp và trên bản đồ', () {
-    expect(islandEmergency.map((c) => c.dial), ['0982167392', '02553867211', '02553867231', '02553867233']);
+    expect(islandEmergency.map((c) => c.dial), ['02553867211', '02553867231', '02553867233']);
     final points = {for (final p in builtInPoints) p.id: p.phone};
-    expect([points['health_center'], points['util_police']], ['0982 167 392', '0255 3867 231']);
+    expect([points['health_center'], points['util_police']], ['0255 3867 211', '0255 3867 231']);
     final a = emergencyAnswer();
     for (final c in [...nationalEmergency, ...islandEmergency]) {
       expect(a, contains(c.phone));
     }
-    expect(a.indexOf('• 115'), lessThan(a.indexOf('0982 167 392')));
+    expect(a.indexOf('• 115'), lessThan(a.indexOf('0255 3867 211')));
   });
 
   test('mọi chữ trong các tệp dữ liệu đều có bản dịch', () {

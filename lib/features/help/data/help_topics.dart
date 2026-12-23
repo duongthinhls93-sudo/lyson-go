@@ -50,7 +50,7 @@ const troubleTopics = <HelpTopic>[
     ],
     actions: [
       HelpAction.call('Gọi 115', '115'),
-      HelpAction.call('Gọi Trung tâm Y tế', IslandNumbers.medicalMobile),
+      HelpAction.call('Gọi Trung tâm Y tế', IslandNumbers.medical),
       HelpAction.open('Đường tới Trung tâm Y tế', '/map?point=health_center'),
     ],
     keywords: ['bị thương', 'bị bệnh', 'bị ốm', 'bị sốt'],
