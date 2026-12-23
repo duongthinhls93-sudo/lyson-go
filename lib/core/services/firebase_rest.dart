@@ -39,6 +39,15 @@ class FirebaseRestException implements Exception {
     if (code.contains('OPERATION_NOT_ALLOWED') || code.contains('ADMIN_ONLY_OPERATION')) {
       return 'Hiện chưa mở đăng ký tài khoản.';
     }
+    if (code == 'GOOGLE_CANCELLED') return 'Bạn chưa chọn tài khoản Google.';
+    if (code == 'GOOGLE_EXPIRED' || code.contains('INVALID_IDP_RESPONSE') || code.contains('SESSION')) {
+      return 'Lần đăng nhập Google này không dùng được nữa. Bấm lại nút Google.';
+    }
+    if (code == 'GOOGLE_OTHER_ACCOUNT') return 'Bạn vừa chọn một tài khoản Google khác. Hãy chọn đúng tài khoản đang dùng.';
+    if (code == 'GOOGLE_NEEDS_PASSWORD') {
+      return 'Email này đã có tài khoản bằng mật khẩu. Hãy đăng nhập bằng mật khẩu.';
+    }
+    if (code.contains('CREDENTIAL_TOO_OLD')) return 'Hãy đăng nhập lại rồi thử lần nữa.';
     if (code.contains('TOO_MANY_ATTEMPTS')) {
       return 'Thử quá nhiều lần. Đợi ít phút rồi thử lại.';
     }

@@ -2,11 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../core/services/account.dart';
+import '../../../core/services/google/google_login.dart';
 import '../../../core/theme/app_theme.dart';
 import '../widgets/login_form.dart';
 
-class LoginScreen extends StatelessWidget {
+class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
+
+  @override
+  State<LoginScreen> createState() => _LoginScreenState();
+}
+
+class _LoginScreenState extends State<LoginScreen> {
+  final _google = GoogleLogin.takeReturn();
 
   @override
   Widget build(BuildContext context) {
@@ -33,11 +41,13 @@ class LoginScreen extends StatelessWidget {
             ),
             const SizedBox(height: 24),
             LoginForm(
+              google: _google,
+              back: _google?.back,
               onDone: (created) {
                 final messenger = ScaffoldMessenger.of(context);
-                leave();
+                _google?.back == null ? leave() : context.go(_google!.back!);
                 messenger.showSnackBar(SnackBar(
-                  content: Text(created
+                  content: Text(created && !Account.instance.isVerified
                       ? 'Đã tạo tài khoản. Mở email để xác minh, nhớ xem cả mục Thư rác.'
                       : 'Xin chào ${Account.instance.displayName}'),
                 ));

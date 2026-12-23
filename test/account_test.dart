@@ -8,6 +8,7 @@ import 'package:http/testing.dart';
 import 'package:lyson_go/core/services/account.dart';
 import 'package:lyson_go/core/services/favorites.dart';
 import 'package:lyson_go/core/services/firebase_rest.dart';
+import 'package:lyson_go/core/services/google/google_login.dart';
 import 'package:lyson_go/core/services/storage_service.dart';
 import 'package:lyson_go/core/theme/app_theme.dart';
 import 'package:lyson_go/features/account/data/account_sync.dart';
@@ -76,11 +77,34 @@ class FakeFirebase {
           return u == null || u['password'] != b['password']
               ? _err(400, 'INVALID_LOGIN_CREDENTIALS')
               : _ok(_session(b['email'] as String));
+        case 'createAuthUri':
+          return _ok({
+            'authUri': 'https://accounts.google.com/x?login_hint=${b['customParameter']['login_hint']}',
+            'sessionId': 's1'
+          });
+        case 'signInWithIdp':
+          if (b['sessionId'] != 's1') return _err(400, 'INVALID_IDP_RESPONSE');
+          final email = Uri.parse('${b['requestUri']}').queryParameters['code']!;
+          if (email == 'xungdot@vidu.vn') return _ok({'needConfirmation': true, 'email': email});
+          final isNew = !users.containsKey(email);
+          users.putIfAbsent(email, () => {'uid': 'uid$email', 'name': 'Tên Google'});
+          users[email]!['verified'] = true;
+          users[email]!['google'] = true;
+          return _ok({..._session(email), 'isNewUser': isNew});
         case 'lookup':
           final u = users[who]!;
           return _ok({
             'users': [
-              {'localId': u['uid'], 'email': who, 'displayName': u['name'], 'emailVerified': u['verified']}
+              {
+                'localId': u['uid'],
+                'email': who,
+                'displayName': u['name'],
+                'emailVerified': u['verified'],
+                'providerUserInfo': [
+                  if (u['password'] != null) {'providerId': 'password'},
+                  if (u['google'] == true) {'providerId': 'google.com'},
+                ]
+              }
             ]
           });
         case 'update':
@@ -155,155 +179,175 @@ void main() {
 
   Future<void> signUp(String email) => account.signUp(name: 'Lan Anh', email: email, password: 'matkhau123');
 
-  test('tạo tài khoản rồi đăng nhập lại, sai mật khẩu thì báo tiếng Việt', () => run(() async {
-        await signUp('khach@vidu.vn');
-        expect(account.displayName, 'Lan Anh');
-        expect(account.role, AccountRole.guest);
-        expect(account.isAdmin, isFalse);
-        account.signOut();
-        expect(account.isSignedIn, isFalse);
-        await expectLater(
-          account.signIn('khach@vidu.vn', 'sai'),
-          throwsA(isA<FirebaseRestException>().having((e) => e.messageVi, 'lời báo', 'Sai email hoặc mật khẩu.')),
-        );
-        await expectLater(
-          signUp('khach@vidu.vn'),
-          throwsA(isA<FirebaseRestException>().having((e) => e.messageVi, 'lời báo', contains('đã có tài khoản'))),
-        );
-        await account.signIn('khach@vidu.vn', 'matkhau123');
-        expect(account.name, 'Lan Anh');
-      }));
+  test(
+      'tạo tài khoản rồi đăng nhập lại, sai mật khẩu thì báo tiếng Việt',
+      () => run(() async {
+            await signUp('khach@vidu.vn');
+            expect(account.displayName, 'Lan Anh');
+            expect(account.role, AccountRole.guest);
+            expect(account.isAdmin, isFalse);
+            account.signOut();
+            expect(account.isSignedIn, isFalse);
+            await expectLater(
+              account.signIn('khach@vidu.vn', 'sai'),
+              throwsA(isA<FirebaseRestException>().having((e) => e.messageVi, 'lời báo', 'Sai email hoặc mật khẩu.')),
+            );
+            await expectLater(
+              signUp('khach@vidu.vn'),
+              throwsA(isA<FirebaseRestException>().having((e) => e.messageVi, 'lời báo', contains('đã có tài khoản'))),
+            );
+            await account.signIn('khach@vidu.vn', 'matkhau123');
+            expect(account.name, 'Lan Anh');
+          }));
 
-  test('chủ app và người phụ: người phụ phải xác minh email mới có quyền', () => run(() async {
-        await signUp('chu@vidu.vn');
-        expect(account.role, AccountRole.owner);
-        account.signOut();
-        server.helpers.add('phu@vidu.vn');
-        await signUp('phu@vidu.vn');
-        expect(account.role, AccountRole.guest);
-        server.users['phu@vidu.vn']!['verified'] = true;
-        await account.refresh();
-        expect(account.isVerified, isTrue);
-        expect(account.role, AccountRole.helper);
-        server.helpers.clear();
-        await account.refresh();
-        expect(account.role, AccountRole.guest);
-      }));
+  test(
+      'chủ app và người phụ: người phụ phải xác minh email mới có quyền',
+      () => run(() async {
+            await signUp('chu@vidu.vn');
+            expect(account.role, AccountRole.owner);
+            account.signOut();
+            server.helpers.add('phu@vidu.vn');
+            await signUp('phu@vidu.vn');
+            expect(account.role, AccountRole.guest);
+            server.users['phu@vidu.vn']!['verified'] = true;
+            await account.refresh();
+            expect(account.isVerified, isTrue);
+            expect(account.role, AccountRole.helper);
+            server.helpers.clear();
+            await account.refresh();
+            expect(account.role, AccountRole.guest);
+          }));
 
-  test('quy tắc cũ hoặc mất mạng thì không đoán quyền', () => run(() async {
-        server.newRules = false;
-        await signUp('chu@vidu.vn');
-        expect(account.rulesReady, isFalse);
-        expect(account.role, isNull);
-        server.newRules = true;
-        await account.refresh();
-        expect(account.role, AccountRole.owner);
-        server.online = false;
-        await account.refresh();
-        expect(account.role, AccountRole.owner);
-        expect(account.isSignedIn, isTrue);
-      }));
+  test(
+      'quy tắc cũ hoặc mất mạng thì không đoán quyền',
+      () => run(() async {
+            server.newRules = false;
+            await signUp('chu@vidu.vn');
+            expect(account.rulesReady, isFalse);
+            expect(account.role, isNull);
+            server.newRules = true;
+            await account.refresh();
+            expect(account.role, AccountRole.owner);
+            server.online = false;
+            await account.refresh();
+            expect(account.role, AccountRole.owner);
+            expect(account.isSignedIn, isTrue);
+          }));
 
-  test('dữ liệu theo tài khoản sang máy khác, đăng nhập lần đầu thì gộp', () => run(() async {
-        final plan = TripPlan(start: DateTime(2027, 1, 5), note: 'mã vé 123');
-        favorites.replace({'a', 'b'});
-        passport.stamp('sight_tovo', at: DateTime(2026, 12, 20));
-        trips.save(plan);
-        await signUp('khach@vidu.vn');
-        expect(await sync.sync(), isTrue);
+  test(
+      'dữ liệu theo tài khoản sang máy khác, đăng nhập lần đầu thì gộp',
+      () => run(() async {
+            final plan = TripPlan(start: DateTime(2027, 1, 5), note: 'mã vé 123');
+            favorites.replace({'a', 'b'});
+            passport.stamp('sight_tovo', at: DateTime(2026, 12, 20));
+            trips.save(plan);
+            await signUp('khach@vidu.vn');
+            expect(await sync.sync(), isTrue);
 
-        // Máy khác, đã có sẵn vài thứ riêng.
-        clearPhone();
-        favorites.replace({'c'});
-        passport.stamp('sight_tovo', at: DateTime(2026, 12, 22));
-        passport.stamp('sight_hangcau', at: DateTime(2026, 12, 22));
-        await account.signIn('khach@vidu.vn', 'matkhau123');
-        expect(await sync.sync(), isTrue);
-        expect(favorites.ids, {'a', 'b', 'c'});
-        expect(passport.stamps['sight_tovo'], DateTime(2026, 12, 20));
-        expect(passport.stamps.keys, containsAll(['sight_tovo', 'sight_hangcau']));
-        expect(trips.plan?.note, 'mã vé 123');
-      }));
+            // Máy khác, đã có sẵn vài thứ riêng.
+            clearPhone();
+            favorites.replace({'c'});
+            passport.stamp('sight_tovo', at: DateTime(2026, 12, 22));
+            passport.stamp('sight_hangcau', at: DateTime(2026, 12, 22));
+            await account.signIn('khach@vidu.vn', 'matkhau123');
+            expect(await sync.sync(), isTrue);
+            expect(favorites.ids, {'a', 'b', 'c'});
+            expect(passport.stamps['sight_tovo'], DateTime(2026, 12, 20));
+            expect(passport.stamps.keys, containsAll(['sight_tovo', 'sight_hangcau']));
+            expect(trips.plan?.note, 'mã vé 123');
+          }));
 
-  test('bỏ tim ở máy khác thì máy này bỏ theo, không ghi lại khi không có gì đổi', () => run(() async {
-        favorites.replace({'a', 'b'});
-        await signUp('khach@vidu.vn');
-        await sync.sync();
-        final writes = server.writes;
-        final doc = server.docs['users/${account.uid}']!['fields'] as Map<String, dynamic>;
-        doc['favorites'] = {'stringValue': '["b"]'};
-        await sync.sync();
-        expect(favorites.ids, {'b'});
-        expect(server.writes, writes);
-      }));
+  test(
+      'bỏ tim ở máy khác thì máy này bỏ theo, không ghi lại khi không có gì đổi',
+      () => run(() async {
+            favorites.replace({'a', 'b'});
+            await signUp('khach@vidu.vn');
+            await sync.sync();
+            final writes = server.writes;
+            final doc = server.docs['users/${account.uid}']!['fields'] as Map<String, dynamic>;
+            doc['favorites'] = {'stringValue': '["b"]'};
+            await sync.sync();
+            expect(favorites.ids, {'b'});
+            expect(server.writes, writes);
+          }));
 
-  test('đăng xuất: đã sao lưu thì gỡ khỏi máy, chưa sao lưu được thì giữ lại', () => run(() async {
-        favorites.replace({'a'});
-        await signUp('khach@vidu.vn');
-        expect(await sync.signOut(), isTrue);
-        expect(favorites.ids, isEmpty);
-        await account.signIn('khach@vidu.vn', 'matkhau123');
-        await sync.sync();
-        expect(favorites.ids, {'a'});
-        account.signOut();
+  test(
+      'đăng xuất: đã sao lưu thì gỡ khỏi máy, chưa sao lưu được thì giữ lại',
+      () => run(() async {
+            favorites.replace({'a'});
+            await signUp('khach@vidu.vn');
+            expect(await sync.signOut(), isTrue);
+            expect(favorites.ids, isEmpty);
+            await account.signIn('khach@vidu.vn', 'matkhau123');
+            await sync.sync();
+            expect(favorites.ids, {'a'});
+            account.signOut();
 
-        await signUp('khac@vidu.vn');
-        server.online = false;
-        favorites.toggle('b');
-        expect(await sync.signOut(), isFalse);
-        expect(favorites.ids, {'a', 'b'});
-        expect(account.isSignedIn, isFalse);
-      }));
+            await signUp('khac@vidu.vn');
+            server.online = false;
+            favorites.toggle('b');
+            expect(await sync.signOut(), isFalse);
+            expect(favorites.ids, {'a', 'b'});
+            expect(account.isSignedIn, isFalse);
+          }));
 
-  test('phiên bị huỷ rồi sửa tiếp: đăng nhập lại không mất phần vừa sửa', () => run(() async {
-        favorites.replace({'a'});
-        await signUp('khach@vidu.vn');
-        await sync.sync();
-        account.signOut(); // như khi Firebase huỷ phiên
-        favorites.toggle('b');
-        await account.signIn('khach@vidu.vn', 'matkhau123');
-        await sync.sync();
-        expect(favorites.ids, {'a', 'b'});
-      }));
+  test(
+      'phiên bị huỷ rồi sửa tiếp: đăng nhập lại không mất phần vừa sửa',
+      () => run(() async {
+            favorites.replace({'a'});
+            await signUp('khach@vidu.vn');
+            await sync.sync();
+            account.signOut(); // như khi Firebase huỷ phiên
+            favorites.toggle('b');
+            await account.signIn('khach@vidu.vn', 'matkhau123');
+            await sync.sync();
+            expect(favorites.ids, {'a', 'b'});
+          }));
 
-  test('sửa lúc đang đăng nhập, mất mạng: có mạng lại thì gửi lên đủ', () => run(() async {
-        await signUp('khach@vidu.vn');
-        await sync.sync();
-        server.online = false;
-        favorites.toggle('a');
-        expect(await sync.sync(), isFalse);
-        expect(sync.state, SyncState.offline);
-        server.online = true;
-        expect(await sync.sync(), isTrue);
-        expect(favorites.ids, {'a'});
-        expect('${server.docs['users/${account.uid}']}', contains('"a"'));
-      }));
+  test(
+      'sửa lúc đang đăng nhập, mất mạng: có mạng lại thì gửi lên đủ',
+      () => run(() async {
+            await signUp('khach@vidu.vn');
+            await sync.sync();
+            server.online = false;
+            favorites.toggle('a');
+            expect(await sync.sync(), isFalse);
+            expect(sync.state, SyncState.offline);
+            server.online = true;
+            expect(await sync.sync(), isTrue);
+            expect(favorites.ids, {'a'});
+            expect('${server.docs['users/${account.uid}']}', contains('"a"'));
+          }));
 
-  test('xoá tài khoản: cần đúng mật khẩu, xoá cả bản sao, giữ dữ liệu trên máy', () => run(() async {
-        favorites.replace({'a'});
-        await signUp('khach@vidu.vn');
-        await sync.sync();
-        expect(server.docs, isNotEmpty);
-        await expectLater(sync.deleteAccount('sai'), throwsA(isA<FirebaseRestException>()));
-        expect(account.isSignedIn, isTrue);
-        await sync.deleteAccount('matkhau123');
-        expect(server.docs, isEmpty);
-        expect(server.users, isEmpty);
-        expect(account.isSignedIn, isFalse);
-        expect(favorites.ids, {'a'});
-      }));
+  test(
+      'xoá tài khoản: cần đúng mật khẩu, xoá cả bản sao, giữ dữ liệu trên máy',
+      () => run(() async {
+            favorites.replace({'a'});
+            await signUp('khach@vidu.vn');
+            await sync.sync();
+            expect(server.docs, isNotEmpty);
+            await expectLater(sync.deleteAccount('sai'), throwsA(isA<FirebaseRestException>()));
+            expect(account.isSignedIn, isTrue);
+            await sync.deleteAccount('matkhau123');
+            expect(server.docs, isEmpty);
+            expect(server.users, isEmpty);
+            expect(account.isSignedIn, isFalse);
+            expect(favorites.ids, {'a'});
+          }));
 
-  test('máy đang đăng nhập quản trị từ bản cũ không bị thoát ra', () => run(() async {
-        await signUp('chu@vidu.vn');
-        account.signOut();
-        await StorageService.setString('admin_refresh_token', 'chu@vidu.vn');
-        await StorageService.setString('admin_email', 'chu@vidu.vn');
-        account.restore();
-        expect(account.isSignedIn, isTrue);
-        await account.refresh();
-        expect(account.isOwner, isTrue);
-        expect(account.uid, isNotNull);
-      }));
+  test(
+      'máy đang đăng nhập quản trị từ bản cũ không bị thoát ra',
+      () => run(() async {
+            await signUp('chu@vidu.vn');
+            account.signOut();
+            await StorageService.setString('admin_refresh_token', 'chu@vidu.vn');
+            await StorageService.setString('admin_email', 'chu@vidu.vn');
+            account.restore();
+            expect(account.isSignedIn, isTrue);
+            await account.refresh();
+            expect(account.isOwner, isTrue);
+            expect(account.uid, isNotNull);
+          }));
 
   test('quy tắc để chép đã điền email chủ app, file trong kho thì không có email', () async {
     TestWidgetsFlutterBinding.ensureInitialized();
@@ -311,6 +355,82 @@ void main() {
     expect(template, contains("in ['EMAIL-ADMIN']"));
     expect(template.contains('@gmail'), isFalse);
     expect(rulesFor(template, 'chu@vidu.vn'), contains("in ['chu@vidu.vn']"));
+  });
+
+  group('đăng nhập bằng Google', () {
+    const home = 'https://vidu.vn/lyson-go/';
+
+    test(
+        'lần đầu tạo tài khoản, lần sau vào lại, gộp với tài khoản mật khẩu cùng email',
+        () => run(() async {
+              expect((await Account.googleUrl(home)).$2, 's1');
+              expect(await account.signInWithGoogle('$home?state=a&code=lan@vidu.vn', 's1'), isTrue);
+              expect(account.isVerified, isTrue);
+              expect(account.hasPassword, isFalse);
+              expect(account.name, 'Tên Google');
+              account.signOut();
+              expect(account.hasPassword, isTrue);
+              expect(await account.signInWithGoogle('$home?state=a&code=lan@vidu.vn', 's1'), isFalse);
+              account.signOut();
+              await signUp('chu@vidu.vn');
+              final uid = account.uid;
+              account.signOut();
+              await account.signInWithGoogle('$home?state=a&code=chu@vidu.vn', 's1');
+              expect(account.uid, uid);
+              expect(account.isOwner, isTrue);
+              expect(account.hasPassword, isTrue);
+            }));
+
+    test(
+        'sai phiên, email trùng, hoặc chọn nhầm tài khoản thì không vào',
+        () => run(() async {
+              Matcher says(String text) =>
+                  throwsA(isA<FirebaseRestException>().having((e) => e.messageVi, 'lời báo', contains(text)));
+              await expectLater(account.signInWithGoogle('$home?code=a@vidu.vn', 'khac'), says('Bấm lại nút Google'));
+              await expectLater(account.signInWithGoogle('$home?code=xungdot@vidu.vn', 's1'), says('bằng mật khẩu'));
+              expect(account.isSignedIn, isFalse);
+              await signUp('khach@vidu.vn');
+              await expectLater(account.signInWithGoogle('$home?code=la@vidu.vn', 's1'), says('tài khoản Google khác'));
+              expect(account.email, 'khach@vidu.vn');
+              expect(server.users.keys, ['khach@vidu.vn']);
+            }));
+
+    test(
+        'chưa đăng nhập lại thì không xoá được tài khoản Google',
+        () => run(() async {
+              await account.signInWithGoogle('$home?code=lan@vidu.vn', 's1');
+              await sync.sync();
+              await expectLater(sync.deleteAccount(), throwsA(isA<FirebaseRestException>()));
+              expect(server.docs, isNotEmpty);
+              expect(server.users, isNotEmpty);
+            }));
+
+    test('đọc kết quả Google đưa về', () {
+      final now = DateTime(2026, 12, 23, 12);
+      String saved(Duration ago) =>
+          jsonEncode({'session': 's1', 'back': '/admin', 'at': now.subtract(ago).millisecondsSinceEpoch});
+      final ok = GoogleReturn.parse('$home?state=a&code=1', saved(const Duration(minutes: 2)), now: now);
+      expect((ok.session, ok.back, ok.cancelled), ('s1', '/admin', false));
+      expect(GoogleReturn.parse('$home?state=a&code=1', saved(const Duration(hours: 1)), now: now).session, isNull);
+      expect(GoogleReturn.parse('$home?state=a&code=1', null).session, isNull);
+      expect(GoogleReturn.parse('$home?state=a&error=access_denied', null).cancelled, isTrue);
+    });
+
+    test('nhận ra trình duyệt trong Zalo, Facebook; không chặn nhầm Safari, Chrome', () {
+      for (final ua in [
+        'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Zalo iOS/600',
+        'Mozilla/5.0 (Linux; Android 14; SM-A546E; wv) AppleWebKit/537.36 Chrome/130 Mobile Safari/537.36',
+        'Mozilla/5.0 (iPhone) AppleWebKit/605.1.15 Mobile/15E148 [FBAN/FBIOS;FBAV/480.0]',
+      ]) {
+        expect(GoogleLogin.isInAppBrowser(ua), isTrue, reason: ua);
+      }
+      for (final ua in [
+        'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Version/18.0 Mobile/15E148 Safari/604.1',
+        'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Mobile Safari/537.36',
+      ]) {
+        expect(GoogleLogin.isInAppBrowser(ua), isFalse, reason: ua);
+      }
+    });
   });
 
   test('nhận ra email viết sai', () {
@@ -329,62 +449,68 @@ void main() {
       addTearDown(tester.view.reset);
       await tester.pumpWidget(MaterialApp(
         theme: AppTheme.light,
-        builder: (context, c) => MediaQuery(
-            data: MediaQuery.of(context).copyWith(textScaler: const TextScaler.linear(1.5)), child: c!),
+        builder: (context, c) =>
+            MediaQuery(data: MediaQuery.of(context).copyWith(textScaler: const TextScaler.linear(1.5)), child: c!),
         home: child,
       ));
       await tester.pump(const Duration(milliseconds: 300));
     }
 
-    testWidgets('tạo tài khoản kiểm tra từng ô trước khi gửi', (tester) => run(() async {
-          await pump(tester, const LoginScreen());
-          final toSignUp = find.textContaining('Chưa có tài khoản?', skipOffstage: false);
-          await tester.ensureVisible(toSignUp);
-          await tester.pump();
-          await tester.tap(toSignUp);
-          await tester.pump();
-          final submit = find.widgetWithText(ElevatedButton, 'Tạo tài khoản', skipOffstage: false);
-          Future<void> press() async {
-            tester.widget<ElevatedButton>(submit).onPressed!();
-            await tester.pump();
-          }
+    testWidgets(
+        'tạo tài khoản kiểm tra từng ô trước khi gửi',
+        (tester) => run(() async {
+              await pump(tester, const LoginScreen());
+              final toSignUp = find.textContaining('Chưa có tài khoản?', skipOffstage: false);
+              await tester.ensureVisible(toSignUp);
+              await tester.pump();
+              await tester.tap(toSignUp);
+              await tester.pump();
+              final submit = find.widgetWithText(ElevatedButton, 'Tạo tài khoản', skipOffstage: false);
+              Future<void> press() async {
+                tester.widget<ElevatedButton>(submit).onPressed!();
+                await tester.pump();
+              }
 
-          Finder field(String label) => find.widgetWithText(TextField, label, skipOffstage: false);
-          await press();
-          expect(find.text('Nhập tên của bạn.', skipOffstage: false), findsOneWidget);
-          await tester.enterText(field('Tên của bạn'), 'Lan');
-          await tester.enterText(field('Email'), 'lan');
-          await press();
-          expect(find.text('Nhập đúng địa chỉ email.', skipOffstage: false), findsOneWidget);
-          await tester.enterText(field('Email'), 'lan@vidu.vn');
-          await tester.enterText(field('Mật khẩu'), 'ngan');
-          await press();
-          expect(find.text('Mật khẩu cần ít nhất 8 ký tự.', skipOffstage: false), findsOneWidget);
-          expect(server.users, isEmpty);
-          expect(tester.takeException(), isNull);
-        }));
+              Finder field(String label) => find.widgetWithText(TextField, label, skipOffstage: false);
+              await press();
+              expect(find.text('Nhập tên của bạn.', skipOffstage: false), findsOneWidget);
+              await tester.enterText(field('Tên của bạn'), 'Lan');
+              await tester.enterText(field('Email'), 'lan');
+              await press();
+              expect(find.text('Nhập đúng địa chỉ email.', skipOffstage: false), findsOneWidget);
+              await tester.enterText(field('Email'), 'lan@vidu.vn');
+              await tester.enterText(field('Mật khẩu'), 'ngan');
+              await press();
+              expect(find.text('Mật khẩu cần ít nhất 8 ký tự.', skipOffstage: false), findsOneWidget);
+              expect(server.users, isEmpty);
+              expect(tester.takeException(), isNull);
+            }));
 
-    testWidgets('trang tài khoản, trang quản trị theo quyền', (tester) => run(() async {
-          await tester.runAsync(() => signUp('khach@vidu.vn').then((_) => sync.sync()));
-          await pump(tester, const ProfileScreen());
-          expect(find.textContaining('khach@vidu.vn'), findsOneWidget);
-          expect(find.textContaining('Chưa xác minh'), findsOneWidget);
-          expect(tester.takeException(), isNull);
-          await pump(tester, const AdminDashboard());
-          expect(find.text('Tài khoản này chưa có quyền quản trị'), findsOneWidget);
-          expect(find.text('Cập nhật trạng thái'), findsNothing);
-          expect(tester.takeException(), isNull);
-          await pump(tester, const Scaffold(body: ProfileHeader()));
-          expect(find.text('Lan Anh'), findsOneWidget);
-          expect(tester.takeException(), isNull);
-        }));
+    testWidgets(
+        'trang tài khoản, trang quản trị theo quyền',
+        (tester) => run(() async {
+              await tester.runAsync(() => signUp('khach@vidu.vn').then((_) => sync.sync()));
+              await pump(tester, const ProfileScreen());
+              expect(find.textContaining('khach@vidu.vn'), findsOneWidget);
+              expect(find.textContaining('Chưa xác minh'), findsOneWidget);
+              expect(tester.takeException(), isNull);
+              await pump(tester, const AdminDashboard());
+              expect(find.text('Tài khoản này chưa có quyền quản trị'), findsOneWidget);
+              expect(find.text('Cập nhật trạng thái'), findsNothing);
+              expect(tester.takeException(), isNull);
+              await pump(tester, const Scaffold(body: ProfileHeader()));
+              expect(find.text('Lan Anh'), findsOneWidget);
+              expect(tester.takeException(), isNull);
+            }));
 
-    testWidgets('quy tắc cũ thì trang quản trị chỉ cách cập nhật', (tester) => run(() async {
-          server.newRules = false;
-          await tester.runAsync(() => signUp('chu@vidu.vn').then((_) => sync.sync()));
-          await pump(tester, const AdminDashboard());
-          expect(find.text('Cần cập nhật quy tắc bảo mật', skipOffstage: false), findsOneWidget);
-          expect(tester.takeException(), isNull);
-        }));
+    testWidgets(
+        'quy tắc cũ thì trang quản trị chỉ cách cập nhật',
+        (tester) => run(() async {
+              server.newRules = false;
+              await tester.runAsync(() => signUp('chu@vidu.vn').then((_) => sync.sync()));
+              await pump(tester, const AdminDashboard());
+              expect(find.text('Cần cập nhật quy tắc bảo mật', skipOffstage: false), findsOneWidget);
+              expect(tester.takeException(), isNull);
+            }));
   });
 }

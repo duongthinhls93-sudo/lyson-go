@@ -16,7 +16,7 @@ enum AccountRole {
   owner,
 }
 
-/// Tài khoản thật bằng email và mật khẩu, do Firebase Authentication giữ.
+/// Tài khoản thật bằng email và mật khẩu hoặc bằng Google, do Firebase Authentication giữ.
 /// Khách và người quản trị dùng chung một cách đăng nhập. App không lưu mật khẩu.
 class Account extends ChangeNotifier {
   static final instance = Account._();
@@ -27,12 +27,14 @@ class Account extends ChangeNotifier {
   static const _emailKey = 'admin_email';
   static const _uidKey = 'account_uid', _nameKey = 'account_name';
   static const _verifiedKey = 'account_verified', _roleKey = 'account_role';
+  static const _passwordKey = 'account_has_password';
 
   static const minPassword = 8;
 
   String? _uid, _email, _idToken, _refreshToken;
   String _name = '';
   bool _verified = false;
+  bool _hasPassword = true;
   AccountRole? _role;
   bool? _rulesReady;
   DateTime? _expiresAt;
@@ -42,6 +44,9 @@ class Account extends ChangeNotifier {
   String get email => _email ?? '';
   String get name => _name;
   bool get isVerified => _verified;
+
+  /// False: tài khoản chỉ đăng nhập bằng Google, không có mật khẩu.
+  bool get hasPassword => _hasPassword;
 
   /// Null khi chưa hỏi được (mất mạng, hoặc quy tắc trên Firebase còn bản cũ).
   AccountRole? get role => _role;
@@ -93,6 +98,11 @@ class Account extends ChangeNotifier {
     StorageService.setString(_verifiedKey, '$verified');
   }
 
+  void _setHasPassword(bool value) {
+    _hasPassword = value;
+    StorageService.setString(_passwordKey, '$value');
+  }
+
   void _setRole(AccountRole? role) {
     _role = role;
     role == null ? StorageService.remove(_roleKey) : StorageService.setString(_roleKey, role.name);
@@ -125,7 +135,40 @@ class Account extends ChangeNotifier {
     await refresh();
   }
 
-  void _start(Map<String, dynamic> data, String name) {
+  /// Xin Firebase đường dẫn sang trang Google. Trả về (đường dẫn, mã phiên cần giữ lại).
+  static Future<(String, String)> googleUrl(String home, {String? email}) async {
+    final data = await _identity('createAuthUri', {
+      'providerId': 'google.com',
+      'continueUri': home,
+      'authFlowType': 'CODE_FLOW',
+      'customParameter': {if (email != null) 'login_hint': email else 'prompt': 'select_account'},
+    });
+    return (data['authUri'] as String, data['sessionId'] as String);
+  }
+
+  /// [url] là địa chỉ đầy đủ mà Google đưa về. Trả về true nếu tài khoản vừa được tạo.
+  Future<bool> signInWithGoogle(String url, String session) async {
+    final data = await _identity('signInWithIdp', {
+      'requestUri': url,
+      'sessionId': session,
+      'returnSecureToken': true,
+    });
+    final created = data['isNewUser'] == true;
+    if (data['needConfirmation'] == true || data['idToken'] == null) {
+      throw const FirebaseRestException('GOOGLE_NEEDS_PASSWORD');
+    }
+    // Đang đăng nhập mà chọn nhầm tài khoản Google khác: không trộn dữ liệu của hai người.
+    if (isSignedIn && _uid != null && data['localId'] != _uid) {
+      if (created) await _identity('delete', {'idToken': data['idToken']});
+      throw const FirebaseRestException('GOOGLE_OTHER_ACCOUNT');
+    }
+    _start(data, '${data['displayName'] ?? data['fullName'] ?? ''}', hasPassword: false);
+    await refresh();
+    return created;
+  }
+
+  void _start(Map<String, dynamic> data, String name, {bool hasPassword = true}) {
+    _setHasPassword(hasPassword);
     _setRole(null);
     _setTokens(data['idToken'] as String, data['refreshToken'] as String, data['expiresIn']);
     _setProfile(uid: data['localId'] as String, email: data['email'] as String, name: name, verified: false);
@@ -141,6 +184,7 @@ class Account extends ChangeNotifier {
     _email = StorageService.getString(_emailKey);
     _name = StorageService.getString(_nameKey) ?? '';
     _verified = StorageService.getString(_verifiedKey) == 'true';
+    _hasPassword = StorageService.getString(_passwordKey) != 'false';
     _role = AccountRole.values.asNameMap()[StorageService.getString(_roleKey)];
     notifyListeners();
   }
@@ -161,6 +205,8 @@ class Account extends ChangeNotifier {
         name: '${user['displayName'] ?? ''}',
         verified: verified,
       );
+      final providers = [for (final p in user['providerUserInfo'] as List? ?? const []) (p as Map)['providerId']];
+      if (providers.isNotEmpty) _setHasPassword(providers.contains('password'));
       notifyListeners();
       await _refreshRole(await idToken());
     } on FirebaseRestException catch (e) {
@@ -246,7 +292,18 @@ class Account extends ChangeNotifier {
     return _idToken!;
   }
 
-  /// Xoá hẳn tài khoản trên Firebase. Phải gọi [confirmPassword] ngay trước đó.
+  /// Firebase chỉ cho xoá tài khoản trong vài phút sau khi đăng nhập.
+  bool get signedInJustNow {
+    try {
+      final part = base64Url.normalize(_idToken!.split('.')[1]);
+      final at = (jsonDecode(utf8.decode(base64Url.decode(part))) as Map)['auth_time'] as int;
+      return DateTime.now().millisecondsSinceEpoch ~/ 1000 - at < 240;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Xoá hẳn tài khoản trên Firebase. Phải vừa đăng nhập hoặc gọi [confirmPassword] ngay trước đó.
   Future<void> delete() async {
     await _identity('delete', {'idToken': await idToken()});
     signOut();
@@ -256,9 +313,10 @@ class Account extends ChangeNotifier {
     _uid = _email = _idToken = _refreshToken = null;
     _name = '';
     _verified = false;
+    _hasPassword = true;
     _role = null;
     _expiresAt = null;
-    for (final key in [_refreshKey, _emailKey, _uidKey, _nameKey, _verifiedKey, _roleKey]) {
+    for (final key in [_refreshKey, _emailKey, _uidKey, _nameKey, _verifiedKey, _roleKey, _passwordKey]) {
       StorageService.remove(key);
     }
     notifyListeners();

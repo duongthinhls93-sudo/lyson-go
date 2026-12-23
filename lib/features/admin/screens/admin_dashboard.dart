@@ -64,7 +64,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
                     style: TextStyle(fontSize: 14, color: AppColors.muted),
                   ),
                   SizedBox(height: 20),
-                  LoginForm(allowSignUp: false),
+                  LoginForm(allowSignUp: false, back: '/admin'),
                 ],
               )
             : _auth.role == AccountRole.guest

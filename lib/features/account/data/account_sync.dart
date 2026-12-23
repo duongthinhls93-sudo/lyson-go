@@ -193,8 +193,10 @@ class AccountSync extends ChangeNotifier {
   }
 
   /// Xoá tài khoản và bản sao trên Firebase. Dữ liệu trên máy này vẫn còn.
-  Future<void> deleteAccount(String password) async {
-    final token = await _account.confirmPassword(password);
+  /// Tài khoản chỉ có Google thì không có [password], thay vào đó phải vừa đăng nhập lại.
+  Future<void> deleteAccount([String? password]) async {
+    if (password == null && !_account.signedInJustNow) throw const FirebaseRestException('CREDENTIAL_TOO_OLD');
+    final token = password == null ? await _account.idToken() : await _account.confirmPassword(password);
     // Không để lần gửi nào chạy chen vào và tạo lại bản vừa xoá.
     _paused = true;
     _timer?.cancel();

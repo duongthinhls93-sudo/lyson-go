@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../core/services/account.dart';
 import '../../../core/services/firebase_rest.dart';
+import '../../../core/services/google/google_login.dart';
 import '../../../core/theme/app_theme.dart';
 import '../data/account_sync.dart';
 import '../widgets/profile_header.dart';
@@ -95,18 +96,55 @@ class _ProfileScreenState extends State<ProfileScreen> {
     });
   }
 
+  static const _deleteWarning =
+      'Tài khoản và bản sao dữ liệu sẽ mất hẳn, không lấy lại được. Dữ liệu trên máy này vẫn còn.';
+
+  /// Tài khoản Google không có mật khẩu để hỏi lại, nên phải vừa đăng nhập Google xong.
+  Future<void> _deleteGoogle() async {
+    final fresh = _account.signedInJustNow;
+    final yes = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Xoá tài khoản?'),
+        content: Text(fresh
+            ? _deleteWarning
+            : 'Để chắc đúng là bạn, hãy đăng nhập lại bằng Google. Quay về trang này rồi bấm Xoá tài khoản lần nữa.'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Thôi')),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            style: fresh ? TextButton.styleFrom(foregroundColor: AppColors.red) : null,
+            child: Text(fresh ? 'Xoá hẳn' : 'Đăng nhập lại'),
+          ),
+        ],
+      ),
+    );
+    if (yes != true || !mounted) return;
+    if (fresh) return _deleteNow(null);
+    await _run(() async {
+      final google = await GoogleLogin.prepare(email: _account.email);
+      if (google == null) throw const FirebaseRestException('NETWORK');
+      await google.open(back: '/profile');
+    });
+  }
+
   Future<void> _delete() async {
+    if (!_account.hasPassword) return _deleteGoogle();
     final password = await showDialog<String>(
       context: context,
       builder: (_) => const _TextDialog(
         title: 'Xoá tài khoản?',
-        message: 'Tài khoản và bản sao dữ liệu sẽ mất hẳn, không lấy lại được. Dữ liệu trên máy này vẫn còn.',
+        message: _deleteWarning,
         label: 'Nhập mật khẩu để xác nhận',
         action: 'Xoá hẳn',
         secret: true,
       ),
     );
     if (password == null || password.isEmpty || !mounted) return;
+    await _deleteNow(password);
+  }
+
+  Future<void> _deleteNow(String? password) async {
     final messenger = ScaffoldMessenger.of(context);
     await _run(() async {
       await _sync.deleteAccount(password);
@@ -155,7 +193,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   ),
                 ),
               _row(LucideIcons.cloudUpload, 'Sao lưu', syncText(_sync.state), 'Sao lưu ngay', _backUp),
-              _row(LucideIcons.keyRound, 'Mật khẩu', 'Đổi qua thư gửi tới email của bạn', 'Gửi thư', _resetPassword),
+              if (_account.hasPassword)
+                _row(LucideIcons.keyRound, 'Mật khẩu', 'Đổi qua thư gửi tới email của bạn', 'Gửi thư', _resetPassword)
+              else
+                _row(LucideIcons.keyRound, 'Đăng nhập', 'Bằng tài khoản Google, không cần mật khẩu', null, null),
               const SizedBox(height: 24),
               OutlinedButton(
                 onPressed: _busy ? null : _signOut,
@@ -176,8 +217,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   _account.isOwner
                       ? 'Đây là tài khoản chủ app nên không xoá được ở đây.'
                       : _account.rulesReady == false
-                              ? 'Tạm thời chưa xoá được tài khoản. Thử lại sau.'
-                              : 'Cần có mạng để xoá tài khoản.',
+                          ? 'Tạm thời chưa xoá được tài khoản. Thử lại sau.'
+                          : 'Cần có mạng để xoá tài khoản.',
                   textAlign: TextAlign.center,
                   style: const TextStyle(fontSize: 13, color: AppColors.muted),
                 ),

@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../core/services/account.dart';
 import '../../../core/services/firebase_rest.dart';
+import '../../../core/services/google/google_login.dart';
 import '../../../core/theme/app_theme.dart';
 
 bool looksLikeEmail(String s) => RegExp(r'^[^@\s/]+@[^@\s/]+\.[^@\s/]+$').hasMatch(s.trim());
@@ -13,7 +14,13 @@ class LoginForm extends StatefulWidget {
 
   /// Gọi sau khi vào được tài khoản. [created] là true nếu vừa tạo mới.
   final void Function(bool created)? onDone;
-  const LoginForm({super.key, this.allowSignUp = true, this.onDone});
+
+  /// Khách vừa từ trang Google về, cần làm nốt.
+  final GoogleReturn? google;
+
+  /// Trang mở lại sau khi đăng nhập bằng Google.
+  final String? back;
+  const LoginForm({super.key, this.allowSignUp = true, this.onDone, this.google, this.back});
 
   @override
   State<LoginForm> createState() => _LoginFormState();
@@ -28,6 +35,25 @@ class _LoginFormState extends State<LoginForm> {
   bool _hide = true;
   String? _error;
   String? _info;
+
+  GoogleLogin? _google;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.google case final google?) {
+      _run(() async {
+        final created = await google.finish();
+        if (mounted) widget.onDone?.call(created);
+      });
+    }
+    if (!GoogleLogin.blockedHere) _prepareGoogle();
+  }
+
+  Future<void> _prepareGoogle() async {
+    final google = await GoogleLogin.prepare();
+    if (mounted) setState(() => _google = google);
+  }
 
   @override
   void dispose() {
@@ -157,12 +183,7 @@ class _LoginFormState extends State<LoginForm> {
           ],
           if (_signUp) ...[
             const SizedBox(height: 16),
-            const Text(
-              'Khi tạo tài khoản, bạn đồng ý để app lưu tên, email, địa điểm đã lưu, con dấu, bài đã nghe và chuyến đi '
-              '(kể cả ghi chú) trên Firebase của Google. Chỉ dùng để giữ dữ liệu cho bạn khi đổi máy. '
-              'Khách khác không xem được, chỉ người quản lý Firebase của app có thể xem. Bạn xoá được tài khoản bất cứ lúc nào.',
-              style: TextStyle(fontSize: 13, height: 1.5, color: AppColors.muted),
-            ),
+            const _Consent('Khi tạo tài khoản, bạn'),
           ],
           const SizedBox(height: 16),
           SizedBox(
@@ -187,8 +208,57 @@ class _LoginFormState extends State<LoginForm> {
               child: Text(_signUp ? 'Đã có tài khoản? Đăng nhập' : 'Chưa có tài khoản? Tạo tài khoản'),
             ),
           ],
+          if (GoogleLogin.blockedHere) ...[
+            const SizedBox(height: 16),
+            const Text(
+              'Muốn đăng nhập bằng Google, hãy mở app bằng Safari hoặc Chrome. '
+              'Google không cho đăng nhập trong trình duyệt của Zalo, Facebook.',
+              style: TextStyle(fontSize: 13, height: 1.5, color: AppColors.muted),
+            ),
+          ],
+          if (_google case final google?) ...[
+            const SizedBox(height: 12),
+            const Row(children: [
+              Expanded(child: Divider(color: AppColors.border)),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 12),
+                child: Text('hoặc', style: TextStyle(fontSize: 13, color: AppColors.muted)),
+              ),
+              Expanded(child: Divider(color: AppColors.border)),
+            ]),
+            const SizedBox(height: 16),
+            OutlinedButton.icon(
+              onPressed: _busy ? null : () => google.open(back: widget.back),
+              icon: Image.asset('assets/brand/google_g.png', width: 20, height: 20, excludeFromSemantics: true),
+              label: const Text('Đăng nhập bằng Google'),
+              style: OutlinedButton.styleFrom(
+                minimumSize: const Size(double.infinity, 52),
+                backgroundColor: Colors.white,
+                foregroundColor: AppColors.text,
+                side: const BorderSide(color: AppColors.border),
+              ),
+            ),
+            if (widget.allowSignUp && !_signUp) ...[
+              const SizedBox(height: 12),
+              const _Consent('Lần đầu dùng Google, app sẽ tạo tài khoản mới. Khi đó bạn'),
+            ],
+          ],
         ],
       ),
     );
   }
+}
+
+class _Consent extends StatelessWidget {
+  final String start;
+  const _Consent(this.start);
+
+  @override
+  Widget build(BuildContext context) => Text(
+        '$start đồng ý để app lưu tên, email, địa điểm đã lưu, con dấu, bài đã nghe và chuyến đi '
+        '(kể cả ghi chú) trên Firebase của Google. Chỉ dùng để giữ dữ liệu cho bạn khi đổi máy. '
+        'Khách khác không xem được, chỉ người quản lý Firebase của app có thể xem. '
+        'Bạn xoá được tài khoản bất cứ lúc nào.',
+        style: const TextStyle(fontSize: 13, height: 1.5, color: AppColors.muted),
+      );
 }
