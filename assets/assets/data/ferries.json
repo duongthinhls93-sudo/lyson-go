@@ -1,14 +1,16 @@
 {
   "source": "cangsaky.com.vn",
-  "scraped_at": "2026-12-23T02:16:08.217Z",
+  "scraped_at": "2026-12-23T02:45:59.659Z",
   "sea_status": {
-    "updated_at": "2026-12-23T02:16:08.217Z",
+    "updated_at": "2026-12-23T02:45:59.659Z",
     "suspended_until": null,
     "resume_estimate": null,
     "notice_image": "https://cangsaky.com.vn/uploads/banners/76945f88-a592-48c5-9f48-17008071218f.png",
     "level": "ok",
     "message": "Tàu chạy theo lịch cảng Sa Kỳ",
-    "detail": "Cảng Sa Kỳ thông báo tàu chạy trở lại từ ngày 23/12/2026. Lịch lấy tự động từ cangsaky.com.vn. Khi biển động, cần kiểm tra lại với cảng Sa Kỳ. Bấm \"Xem thông báo của cảng Sa Kỳ\" để xem bản gốc."
+    "detail": "Cảng Sa Kỳ thông báo tàu chạy trở lại từ ngày 23/12/2026. Lịch lấy tự động từ cangsaky.com.vn. Khi biển động, cần kiểm tra lại với cảng Sa Kỳ. Bấm \"Xem thông báo của cảng Sa Kỳ\" để xem bản gốc.",
+    "message_en": "Ferries are running to schedule",
+    "detail_en": "Sa Kỳ port says ferries are running again from 23 Dec 2026. Times come from cangsaky.com.vn. Please check with Sa Kỳ port before you travel."
   },
   "port_ban": null,
   "port_resume": {
@@ -106,7 +108,7 @@
           "boat": "Super 2 Biển Đông",
           "duration": "45 phút",
           "price": "180.000đ",
-          "seats": 142
+          "seats": 136
         },
         {
           "depart": "08:00",
@@ -116,7 +118,7 @@
           "boat": "An Vĩnh Express",
           "duration": "45 phút",
           "price": "180.000đ",
-          "seats": 136
+          "seats": 134
         },
         {
           "depart": "15:00",
@@ -126,7 +128,7 @@
           "boat": "An Vĩnh Express",
           "duration": "45 phút",
           "price": "180.000đ",
-          "seats": 144
+          "seats": 142
         },
         {
           "depart": "15:00",
@@ -136,7 +138,7 @@
           "boat": "Siêu Tốc Hòa Bình",
           "duration": "45 phút",
           "price": "180.000đ",
-          "seats": 132
+          "seats": 131
         }
       ]
     },
