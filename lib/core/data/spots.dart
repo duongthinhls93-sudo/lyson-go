@@ -51,6 +51,10 @@ class Spot {
     final area = place?.area ?? '';
     return area.contains('Đảo Bé') || area.contains('An Bình');
   }
+
+  /// Nơi chưa có vị trí mà ghi cả hai đảo (tour) thì tính cho cả hai.
+  bool isOn({required bool smallIsland}) =>
+      onSmallIsland == smallIsland || (!smallIsland && point == null && (place?.area.contains('Đảo Lớn') ?? false));
 }
 
 /// Mọi địa điểm: điểm tham quan, cơ sở dịch vụ, rồi các điểm khác trên bản đồ.

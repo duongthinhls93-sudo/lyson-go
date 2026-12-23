@@ -172,6 +172,8 @@ class _BookingScreenState extends State<BookingScreen> {
     );
   }
 
+  bool? get _smallIsland => switch (_areaFilter) { 'dao_be' => true, 'dao_lon' => false, _ => null };
+
   List<Place> _filteredPlaces(String category, SpotSearch? search) {
     var places = [
       if (search == null)
@@ -180,10 +182,8 @@ class _BookingScreenState extends State<BookingScreen> {
         for (final s in search.found)
           if (s.place case final p? when p.category == category) p,
     ];
-    if (_areaFilter == 'dao_lon') {
-      places = places.where((p) => p.area.contains('Đảo Lớn') || p.area.contains('An Vĩnh') || p.area.contains('An Hải') || p.area.contains('Bến Đình')).toList();
-    } else if (_areaFilter == 'dao_be') {
-      places = places.where((p) => p.area.contains('Đảo Bé') || p.area.contains('An Bình')).toList();
+    if (_smallIsland case final small?) {
+      places = places.where((p) => Spot(place: p, point: pointOf(p.id)).isOn(smallIsland: small)).toList();
     }
     if ((_sortBy ?? _autoSort(search)) == 'name') {
       places.sort((a, b) => a.name.compareTo(b.name));
@@ -242,16 +242,26 @@ class _BookingScreenState extends State<BookingScreen> {
         if (onMap > 0) ...[
           OutlinedButton.icon(
             onPressed: () {
-              if (SearchKeyword.isEmpty) {
-                MapFocus.layer.value = category;
-              } else {
-                MapFocus.results.value = true;
-              }
+              MapFocus.picked.value = PickedPlaces(
+                category: category,
+                smallIsland: _smallIsland,
+                keyword: _search.text.trim(),
+                placeIds: [for (final p in places) p.id],
+              );
               context.go('/map');
             },
             icon: const Icon(LucideIcons.map, size: 18),
             label: Text(say('Xem $onMap nơi trên bản đồ', 'Show $onMap on the map')),
           ),
+          if (places.length - onMap case final left when left > 0)
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Text(
+                say('$left nơi còn lại chưa có vị trí trên bản đồ.',
+                    left == 1 ? '1 other place has no map location yet.' : '$left other places have no map location yet.'),
+                style: const TextStyle(fontSize: 13, color: AppColors.muted),
+              ),
+            ),
           const SizedBox(height: 12),
         ],
         if (places.isEmpty)
