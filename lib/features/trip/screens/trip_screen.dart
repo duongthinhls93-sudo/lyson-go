@@ -9,8 +9,10 @@ import '../../../core/widgets/pressable.dart';
 import '../../../core/widgets/section_title.dart';
 import '../../booking/data/ferry_service.dart';
 import '../../booking/screens/booking_screen.dart';
+import '../data/departure.dart';
 import '../data/planner.dart';
 import '../data/trip_plan.dart';
+import '../widgets/departure_card.dart';
 import '../widgets/leg_card.dart';
 import 'trip_edit_screen.dart';
 
@@ -19,7 +21,8 @@ class TripScreen extends StatefulWidget {
   /// Chỉ truyền vào khi kiểm thử.
   final FerrySchedule? schedule;
   final String? today;
-  const TripScreen({super.key, this.schedule, this.today});
+  final DateTime Function()? now;
+  const TripScreen({super.key, this.schedule, this.today, this.now});
 
   @override
   State<TripScreen> createState() => _TripScreenState();
@@ -160,6 +163,7 @@ class _TripScreenState extends State<TripScreen> {
           ),
           const SizedBox(height: 10),
         ],
+        DepartureCard(schedule: _schedule, now: widget.now ?? vnNow, gap: 10),
         if (plan.tooShort)
           const Text(
             'Hai chuyến này quá sát giờ nhau, không đủ thời gian trên đảo. Hãy đổi một chuyến hoặc thêm ngày.',

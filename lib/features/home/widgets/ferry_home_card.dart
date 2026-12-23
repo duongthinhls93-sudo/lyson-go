@@ -49,15 +49,6 @@ class FerryHomeCardView extends StatelessWidget {
 
   DateTime get _vnNow => now ?? DateTime.now().toUtc().add(const Duration(hours: 7));
 
-  /// Giờ lấy lịch nếu đã quá 3 tiếng (thường do máy mất mạng), để khách không tưởng là tin mới.
-  /// Từ lúc đó cảng có thể đã báo ngừng tàu.
-  String? _oldSince(FerrySchedule s) {
-    final at = DateTime.tryParse(s.scrapedAt)?.toUtc().add(const Duration(hours: 7));
-    if (at == null || _vnNow.difference(at) < const Duration(hours: 3)) return null;
-    String two(int n) => n.toString().padLeft(2, '0');
-    return '${two(at.hour)}:${two(at.minute)} ngày ${at.day}/${at.month}';
-  }
-
   static String _dayMonth(String display) => display.split('/').take(2).join('/');
 
   /// Tiêu đề và dòng bên phải.
@@ -82,7 +73,7 @@ class FerryHomeCardView extends StatelessWidget {
       return (
         !status.isOk
             ? status.message
-            : _oldSince(s) == null
+            : s.oldSince(_vnNow) == null
                 ? 'Hôm nay có tàu ra đảo'
                 : 'Hôm nay có lịch tàu',
         'Chuyến kế ${left.first}'
@@ -106,7 +97,7 @@ class FerryHomeCardView extends StatelessWidget {
     }
     final (title, right) = _content(s);
     final ok = s.seaStatus.level == SeaLevel.ok;
-    final old = _oldSince(s);
+    final old = s.oldSince(_vnNow);
     final accent = !ok ? AppColors.redText : (old == null ? AppColors.greenDark : AppColors.text);
     const strong = TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: AppColors.text);
     const soft = TextStyle(fontSize: 13, color: AppColors.muted);

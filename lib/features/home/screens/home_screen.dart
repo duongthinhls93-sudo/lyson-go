@@ -8,6 +8,7 @@ import '../widgets/home_hero.dart';
 import '../widgets/shortcut_row.dart';
 import '../widgets/today_strip.dart';
 import '../../specialty/widgets/specialty_link.dart';
+import '../../trip/widgets/departure_card.dart';
 import '../../trip/widgets/my_trip_card.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -31,6 +32,7 @@ class HomeScreen extends StatelessWidget {
         const SizedBox(height: 16),
         const Padding(padding: side, child: FerryHomeCard()),
         const SizedBox(height: 10),
+        const Padding(padding: side, child: DepartureCard(soonOnly: true, loadSchedule: true, gap: 10)),
         const Padding(padding: side, child: TodayStrip()),
         const SizedBox(height: 18),
         const Padding(padding: EdgeInsets.symmetric(horizontal: 14), child: ShortcutRow()),

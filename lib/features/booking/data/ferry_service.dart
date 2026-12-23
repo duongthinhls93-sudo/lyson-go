@@ -164,6 +164,18 @@ class PortContact {
 class FerrySchedule {
   final String source;
   final String scrapedAt;
+
+  /// Giờ lấy lịch nếu đã quá 3 tiếng (thường do máy mất mạng), để khách không tưởng là tin mới.
+  /// Từ lúc đó cảng có thể đã báo ngừng tàu. [vnNow] là giờ Việt Nam.
+  String? oldSince(DateTime vnNow) {
+    final u = DateTime.tryParse(scrapedAt)?.toUtc().add(const Duration(hours: 7));
+    if (u == null) return null;
+    final at = DateTime(u.year, u.month, u.day, u.hour, u.minute);
+    final now = DateTime(vnNow.year, vnNow.month, vnNow.day, vnNow.hour, vnNow.minute);
+    if (now.difference(at) < const Duration(hours: 3)) return null;
+    String two(int n) => n.toString().padLeft(2, '0');
+    return '${two(at.hour)}:${two(at.minute)} ngày ${at.day}/${at.month}';
+  }
   final SeaStatus seaStatus;
   final PortContact? saKyPort;
   final PortContact? lySonPort;
