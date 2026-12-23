@@ -71,7 +71,12 @@ function buildMessage(alert, target) {
     message: {
       ...target,
       notification: { title: alert.title, body: alert.body },
-      data: { type: 'ferry_status', kind: alert.kind },
+      // Bản tiếng Anh đi kèm: máy nào đang dùng tiếng Anh thì tự thay chữ (web/push_language.js).
+      data: {
+        type: 'ferry_status',
+        kind: alert.kind,
+        ...(alert.title_en && alert.body_en ? { title_en: alert.title_en, body_en: alert.body_en } : {}),
+      },
       webpush: {
         // Urgency high: máy đang ngủ lúc sáng sớm vẫn nhận ngay. Tin cũ quá 12 giờ thì bỏ.
         headers: { Urgency: 'high', TTL: '43200' },
@@ -153,6 +158,8 @@ async function main() {
     kind: 'test',
     title: 'Thử thông báo Lý Sơn Go',
     body: 'Nếu bạn thấy tin này, thông báo tàu đã hoạt động.',
+    title_en: 'Lý Sơn Go test alert',
+    body_en: 'If you can see this, ferry alerts are working.',
   };
   console.log(`Kiểm tra gửi theo chủ đề (không gửi thật): ${await send(token, sample, { topic: TOPIC }, true)}`);
   if (test) {

@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import '../firebase_rest.dart';
+import '../language.dart';
 import '../storage_service.dart';
 import '../app_refresh.dart';
 import 'push_platform.dart' if (dart.library.js_interop) 'push_platform_web.dart'
@@ -31,6 +32,10 @@ class PushService extends ChangeNotifier {
 
   /// Gọi khi mở app: lấy lại mã (mã có thể đổi) và báo app tải lại khi có thông báo.
   Future<void> init() async {
+    // Thông báo hiện theo thứ tiếng khách đang chọn, kể cả khi app đã đóng.
+    void sync() => platform.pushLanguage(AppLanguage.english ? 'en' : 'vi');
+    sync();
+    AppLanguage.changes.addListener(sync);
     platform.pushOnMessage(() => AppRefresh.instance.tick.value++);
     final saved = _savedToken;
     if (saved == null || saved.isEmpty) return;
@@ -43,20 +48,21 @@ class PushService extends ChangeNotifier {
     }
   }
 
-  /// Bật thông báo. Trả về null nếu thành công, hoặc câu báo lỗi tiếng Việt.
+  /// Bật thông báo. Trả về null nếu thành công, hoặc câu báo lỗi.
   Future<String?> enable() async {
     busy = true;
     notifyListeners();
     try {
       final r = await platform.pushEnable();
-      if (r.startsWith('error:')) return _errorVi(r.substring(6));
+      if (r.startsWith('error:')) return _errorText(r.substring(6));
       await _save(r);
       return null;
     } on FirebaseRestException catch (e) {
       debugPrint('push save failed: $e');
       return e.code.contains('PERMISSION_DENIED')
-          ? 'Máy chủ chưa mở quyền lưu đăng ký nhận thông báo. Vui lòng thử lại sau.'
-          : e.messageVi;
+          ? say('Máy chủ chưa mở quyền lưu đăng ký nhận thông báo. Vui lòng thử lại sau.',
+              'The server could not save your sign-up. Please try again later.')
+          : say(e.messageVi, 'Could not connect. Check your internet and try again.');
     } finally {
       busy = false;
       notifyListeners();
@@ -90,15 +96,17 @@ class PushService extends ChangeNotifier {
     await StorageService.setString(_tokenKey, token);
   }
 
-  static String _errorVi(String code) {
+  static String _errorText(String code) {
     if (code == 'denied') {
-      return 'Bạn đã chặn thông báo. Hãy cho phép thông báo trong cài đặt trình duyệt rồi thử lại.';
+      return say('Bạn đã chặn thông báo. Hãy cho phép thông báo trong cài đặt trình duyệt rồi thử lại.',
+          'Notifications are blocked. Allow them in your browser settings, then try again.');
     }
-    if (code == 'default') return 'Bạn chưa cho phép thông báo.';
-    if (code == 'unsupported') return 'Trình duyệt này chưa hỗ trợ thông báo đẩy.';
+    if (code == 'default') return say('Bạn chưa cho phép thông báo.', 'You have not allowed notifications yet.');
+    if (code == 'unsupported') return say('Trình duyệt này chưa hỗ trợ thông báo đẩy.', 'This browser does not support notifications.');
     if (code.contains('push service') || code.contains('AbortError')) {
-      return 'Trình duyệt này không kết nối được dịch vụ thông báo. Hãy mở app bằng Chrome hoặc Safari.';
+      return say('Trình duyệt này không kết nối được dịch vụ thông báo. Hãy mở app bằng Chrome hoặc Safari.',
+          'This browser cannot reach the notification service. Open the app in Chrome or Safari.');
     }
-    return 'Chưa bật được thông báo ($code). Thử lại sau.';
+    return say('Chưa bật được thông báo ($code). Thử lại sau.', 'Could not turn on alerts ($code). Try again later.');
   }
 }

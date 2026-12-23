@@ -29,14 +29,14 @@
       messaging = firebase.messaging();
       messaging.onMessage((payload) => {
         // App đang mở: tự hiện thông báo và báo app tải lại lịch tàu.
-        const n = payload.notification || {};
-        registration().then((reg) =>
-          reg.showNotification(n.title || 'Lý Sơn Go', {
+        registration().then(async (reg) => {
+          const n = (await self.lysonPushLanguage.english(payload.data)) || payload.notification || {};
+          return reg.showNotification(n.title || 'Lý Sơn Go', {
             body: n.body || '',
             icon: new URL('icons/Icon-192.png', base).href,
             tag: 'ferry-status',
-          })
-        ).catch(() => {});
+          });
+        }).catch(() => {});
         if (typeof window.lysonOnPush === 'function') window.lysonOnPush();
       });
     }
@@ -63,6 +63,8 @@
   }
 
   window.lysonPush = {
+    /** 'vi' | 'en': thứ tiếng hiện trong thông báo. */
+    language: (lang) => self.lysonPushLanguage.save(lang),
     /** 'unsupported' | 'default' | 'granted' | 'denied' */
     status: function () {
       return supported() ? Notification.permission : 'unsupported';

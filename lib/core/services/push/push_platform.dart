@@ -6,3 +6,5 @@ Future<String> pushEnable() async => 'error:unsupported';
 Future<String> pushRefresh() async => '';
 Future<String> pushDisable() async => 'ok';
 void pushOnMessage(void Function() callback) {}
+
+void pushLanguage(String lang) {}

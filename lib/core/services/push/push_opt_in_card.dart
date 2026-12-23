@@ -66,10 +66,10 @@ class _PushOptInCardState extends State<PushOptInCard> {
             'Alerts are blocked. Allow notifications for this page in your browser settings.');
       case PushState.on:
         sub = say('Đang bật. App sẽ báo khi cảng Sa Kỳ thông báo không xuất tàu hoặc tàu chạy lại.',
-            'On. Alerts are sent in Vietnamese. Tap one to open the app and read the status in English.');
+            'On. You will be told when Sa Kỳ port stops ferries or starts them again.');
       case PushState.off:
         sub = say('Nhận thông báo trên điện thoại khi cảng Sa Kỳ thông báo không xuất tàu hoặc tàu chạy lại.',
-            'Get an alert on your phone when ferries stop or start again. Alerts are sent in Vietnamese for now.');
+            'Get an alert on your phone, in English, when Sa Kỳ port stops ferries or starts them again.');
     }
     final canToggle = !_push.busy && (state == PushState.on || state == PushState.off);
 

@@ -28,6 +28,12 @@ function replay(steps, notified = { group: 'run', key: 'ok' }) {
     const s = buildStatus({ days, notices, previous: prev, todayIso: `2026-12-${d}`, now: `t${d}` });
     prev = s;
     const r = decideAlert(notified, s, `2026-12-${d}`, hour);
+    if (r.alert) {
+      // Tin nào cũng phải có bản tiếng Anh đầy đủ.
+      const en = `${r.alert.title_en} ${r.alert.body_en}`.replace(/Sa Kỳ|Lý Sơn/g, '');
+      assert.doesNotMatch(en, /undefined|NaN|[ăâđêôơưàáảãạ]|\d\/\d/i);
+      assert.match(r.alert.body_en, /Please check with Sa Kỳ port\.$/);
+    }
     if (r.alert) out.push({ d, hour, ...r.alert });
     if (!(r.alert && fail)) notified = r.notified;
   }
@@ -56,6 +62,13 @@ test('chuỗi thật 21–23/12: báo cấm từng ngày, báo dự kiến chạ
     'Dự kiến sẽ có tàu vào ngày 23/12/2026, theo thông báo của cảng Sa Kỳ. Cần kiểm tra lại với cảng Sa Kỳ.'
   );
   assert.match(sent[3].body, /Sa Kỳ → Lý Sơn hôm nay: 08:00, 15:00\./);
+  assert.deepEqual(sent.map(a => a.title_en), [
+    'Sa Kỳ – Lý Sơn: no ferries',
+    'Sa Kỳ – Lý Sơn: no ferries',
+    'Sa Kỳ – Lý Sơn ferries expected on 23 Dec 2026',
+    'Sa Kỳ – Lý Sơn ferries are running again',
+  ]);
+  assert.match(sent[3].body_en, /today: 08:00, 15:00\./);
 });
 
 test('cảng đổi ngày dự kiến: báo lại ngày mới', () => {
@@ -179,6 +192,10 @@ test('nội dung gửi tới FCM', () => {
   const m = buildMessage({ title: 'T', body: 'B', kind: 'ban' }, { token: 'abc' }).message;
   assert.equal(m.token, 'abc');
   assert.equal(m.notification.title, 'T');
+  assert.deepEqual(m.data, { type: 'ferry_status', kind: 'ban' });
+  const en = buildMessage({ title: 'T', body: 'B', title_en: 'E', body_en: 'F', kind: 'ban' }, {}).message;
+  // Câu chính luôn là tiếng Việt: máy chưa cập nhật app vẫn hiện đúng.
+  assert.deepEqual([en.notification.title, en.data.title_en, en.data.body_en], ['T', 'E', 'F']);
   assert.equal(m.webpush.headers.Urgency, 'high');
   assert.equal(m.webpush.fcm_options.link, 'https://duongthinhls93-sudo.github.io/lyson-go/#/ferry');
 });
