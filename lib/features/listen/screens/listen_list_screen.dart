@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/services/offline/offline_card.dart';
+import '../../../core/services/language.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/choice_pill.dart';
 import '../../../core/widgets/icon_tile.dart';
@@ -33,11 +34,9 @@ class ListenListScreen extends StatelessWidget {
               ChoicePill(
                 label: 'Tiếng Việt',
                 selected: !GuideVoice.inEnglish,
-                onTap: () {
-                  if (GuideVoice.inEnglish) GuideVoice.female.choose();
-                },
+                onTap: () => AppLanguage.useEnglish(false),
               ),
-              ChoicePill(label: 'English', selected: GuideVoice.inEnglish, onTap: GuideVoice.english.choose),
+              ChoicePill(label: 'English', selected: GuideVoice.inEnglish, onTap: () => AppLanguage.useEnglish(true)),
             ],
           ),
           const SizedBox(height: 14),

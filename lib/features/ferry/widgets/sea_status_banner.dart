@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../../../core/services/language.dart';
 import '../../../core/data/contacts.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../booking/data/ferry_service.dart';
@@ -29,10 +30,10 @@ class SeaStatusBanner extends StatelessWidget {
       SeaLevel.warning => (AppColors.amberBg, AppColors.amber, AppColors.amberBody, LucideIcons.waves),
       SeaLevel.ok => (AppColors.greenBg, AppColors.greenDark, AppColors.greenText, LucideIcons.circleCheck),
     };
-    final resume = status.resumeEstimate;
+    final resume = status.resume;
     // Phần mô tả thường đã có ngày dự kiến: không lặp lại.
-    final date = resume == null ? null : RegExp(r'\d{1,2}/\d{1,2}/\d{4}').firstMatch(resume)?[0];
-    final showResume = resume != null && (date == null || !status.detail.contains(date));
+    final date = resume == null ? null : RegExp(r'\d{1,2}/\d{1,2}/\d{4}|\d{1,2} [A-Z][a-z]{2} \d{4}').firstMatch(resume)?[0];
+    final showResume = resume != null && (date == null || !status.body.contains(date));
     final stopped = status.level != SeaLevel.ok;
 
     return Container(
@@ -48,20 +49,20 @@ class SeaStatusBanner extends StatelessWidget {
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
-                  status.message,
+                  status.title,
                   style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16, color: accent),
                 ),
               ),
             ],
           ),
-          if (status.detail.isNotEmpty) ...[
+          if (status.body.isNotEmpty) ...[
             const SizedBox(height: 6),
-            Text(status.detail, style: TextStyle(fontSize: 14, height: 1.45, color: body)),
+            Text(status.body, style: TextStyle(fontSize: 14, height: 1.45, color: body)),
           ],
           if (showResume) ...[
             const SizedBox(height: 4),
             Text(
-              'Dự kiến chạy lại: $resume',
+              say('Dự kiến chạy lại: $resume', 'Expected to run again: $resume'),
               style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: body),
             ),
           ],
@@ -111,14 +112,14 @@ class _Actions extends StatelessWidget {
         OutlinedButton.icon(
           onPressed: () => showPortNotice(context, noticeUrl!),
           icon: const Icon(LucideIcons.megaphone, size: 18),
-          label: const Text('Xem thông báo'),
+          label: Text(say('Xem thông báo', 'See notice')),
           style: style,
         ),
       if (onCall != null)
         OutlinedButton.icon(
           onPressed: onCall,
           icon: const Icon(LucideIcons.phone, size: 18),
-          label: const Text('Gọi cảng'),
+          label: Text(say('Gọi cảng', 'Call port')),
           style: style,
         ),
     ];
@@ -143,7 +144,7 @@ class _Actions extends StatelessWidget {
             child: TextButton.icon(
               onPressed: onFindStay,
               icon: const Icon(LucideIcons.bedDouble, size: 18),
-              label: const Text('Cần ở lại thêm? Tìm chỗ ở'),
+              label: Text(say('Cần ở lại thêm? Tìm chỗ ở', 'Need to stay longer? Find a room')),
               style: TextButton.styleFrom(
                 foregroundColor: accent,
                 iconColor: accent,

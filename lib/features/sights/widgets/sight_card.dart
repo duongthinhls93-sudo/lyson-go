@@ -16,12 +16,17 @@ class SightCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final guide = audioGuideFor(sight.id);
+    final name = say(sight.name, guide?.english.title ?? sight.name);
+    // Trang điểm đến chưa có tiếng Anh: khách chọn English thì mở thẳng bài nghe tiếng Anh.
+    final english = GuideVoice.inEnglish && guide != null;
     return SizedBox(
       width: width,
       child: Stack(
         children: [
           Pressable(
-            onTap: () => context.push('/sight/${sight.id}'),
+            onTap: () => english
+                ? context.push('/listen/${sight.id}', extra: listenFromApp)
+                : context.push('/sight/${sight.id}'),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -47,13 +52,13 @@ class SightCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 8),
-                Text(sight.name, style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w600, letterSpacing: -0.2)),
+                Text(name, style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w600, letterSpacing: -0.2)),
                 const SizedBox(height: 1),
-                Text(sight.sub, style: const TextStyle(fontSize: 13, color: AppColors.muted)),
+                Text(say(sight.sub, guide?.english.sub ?? 'In Vietnamese'), style: const TextStyle(fontSize: 13, color: AppColors.muted)),
               ],
             ),
           ),
-          Positioned(right: 2, top: 2, child: FavoriteButton(id: sight.id, name: sight.name)),
+          Positioned(right: 2, top: 2, child: FavoriteButton(id: sight.id, name: name)),
         ],
       ),
     );
@@ -67,7 +72,7 @@ class _AudioBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      label: 'Có bài nghe $length',
+      label: say('Có bài nghe $length', 'Audio guide $length'),
       excludeSemantics: true,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),

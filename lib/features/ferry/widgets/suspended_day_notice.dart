@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/services/language.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../booking/data/ferry_service.dart';
 
@@ -15,6 +16,12 @@ class SuspendedDayNotice extends StatelessWidget {
 
   const SuspendedDayNotice({super.key, required this.day, this.brief = false, this.nextLabel, this.onNext});
 
+  String get _title {
+    final d = DateTime.tryParse(day.date);
+    return say('Ngày ${day.display}: không xuất tàu',
+        d == null ? 'No ferries on this day' : 'No ferries on ${dayMonth(d.day, d.month)}');
+  }
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -29,21 +36,22 @@ class SuspendedDayNotice extends StatelessWidget {
       child: Column(
         children: [
           Text(
-            'Ngày ${day.display}: không xuất tàu',
+            _title,
             textAlign: TextAlign.center,
             style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15, color: AppColors.redText),
           ),
           if (!brief) ...[
             const SizedBox(height: 4),
             Text(
-              '${day.note ?? 'Theo thông báo của cảng Sa Kỳ'}. Cần kiểm tra lại với cảng Sa Kỳ trước khi đi.',
+              say('${day.note ?? 'Theo thông báo của cảng Sa Kỳ'}. Cần kiểm tra lại với cảng Sa Kỳ trước khi đi.',
+                  '${day.noteEn ?? 'Sa Kỳ port says ferries are not running'}. Please check with Sa Kỳ port before you travel.'),
               textAlign: TextAlign.center,
               style: const TextStyle(fontSize: 13, height: 1.45, color: AppColors.textSecondary),
             ),
           ],
           if (onNext != null) ...[
             const SizedBox(height: 12),
-            OutlinedButton(onPressed: onNext, child: Text(nextLabel ?? 'Xem ngày có chuyến')),
+            OutlinedButton(onPressed: onNext, child: Text(nextLabel ?? say('Xem ngày có chuyến', 'See the next day with ferries'))),
           ],
         ],
       ),

@@ -187,7 +187,18 @@ const howToTopics = <HelpTopic>[
       'Chọn giọng nữ, giọng nam hoặc English ngay trong bài nghe.',
     ],
     actions: [HelpAction.open('Mở danh sách bài nghe', '/listen'), HelpAction.open('Quét mã', '/scan')],
-    keywords: ['thuyết minh', 'nghe thuyết minh', 'quét mã', 'mã QR', 'giọng đọc', 'tiếng Anh', 'English', 'audio guide', 'foreigner', 'khách nước ngoài'],
+    keywords: ['thuyết minh', 'nghe thuyết minh', 'quét mã', 'mã QR', 'giọng đọc', 'audio guide'],
+  ),
+  HelpTopic(
+    icon: LucideIcons.languages,
+    title: 'Đổi sang tiếng Anh (English)',
+    steps: [
+      'Bấm nút English trên ảnh đầu Trang chủ, hoặc cạnh chữ Dịch vụ.',
+      'Đã có tiếng Anh: lịch tàu, thông báo ngừng tàu, thời tiết, bài thuyết minh và số khẩn cấp.',
+      'Bấm Tiếng Việt ở đúng chỗ đó để quay lại.',
+    ],
+    actions: [HelpAction.open('Mở lịch tàu', '/booking?seg=tau')],
+    keywords: ['tiếng Anh', 'English', 'ngôn ngữ', 'language', 'foreigner', 'khách nước ngoài', 'khách tây'],
   ),
   HelpTopic(
     icon: LucideIcons.stamp,

@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
+import '../../../core/services/language.dart';
 import '../../../core/services/storage_service.dart';
 
 class WeatherNow {
@@ -54,17 +55,22 @@ class WeatherNow {
     return dirs[((windDirection + 22.5) / 45).floor() % 8];
   }
 
+  String get windDirectionEn {
+    const dirs = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+    return dirs[((windDirection + 22.5) / 45).floor() % 8];
+  }
+
   String get description {
     final c = weatherCode;
-    if (c == 0) return 'Trời quang';
-    if (c <= 2) return 'Ít mây';
-    if (c == 3) return 'Nhiều mây';
-    if (c == 45 || c == 48) return 'Sương mù';
-    if (c >= 51 && c <= 57) return 'Mưa phùn';
-    if (c >= 61 && c <= 67) return 'Mưa';
-    if (c >= 80 && c <= 82) return 'Mưa rào';
-    if (c >= 95) return 'Dông';
-    return 'Có mây';
+    if (c == 0) return say('Trời quang', 'Clear');
+    if (c <= 2) return say('Ít mây', 'Partly cloudy');
+    if (c == 3) return say('Nhiều mây', 'Cloudy');
+    if (c == 45 || c == 48) return say('Sương mù', 'Fog');
+    if (c >= 51 && c <= 57) return say('Mưa phùn', 'Drizzle');
+    if (c >= 61 && c <= 67) return say('Mưa', 'Rain');
+    if (c >= 80 && c <= 82) return say('Mưa rào', 'Showers');
+    if (c >= 95) return say('Dông', 'Thunderstorm');
+    return say('Có mây', 'Cloudy');
   }
 
   /// Sóng hoặc gió lớn: có thể ảnh hưởng tàu Sa Kỳ – Lý Sơn.

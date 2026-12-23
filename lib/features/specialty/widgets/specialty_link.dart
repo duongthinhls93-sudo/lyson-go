@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../core/services/language.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/icon_tile.dart';
 import '../../../core/widgets/pressable.dart';
@@ -20,24 +21,24 @@ class SpecialtyLink extends StatelessWidget {
           borderRadius: BorderRadius.circular(16),
           boxShadow: AppShadows.card,
         ),
-        child: const Row(
+        child: Row(
           children: [
-            IconTile(LucideIcons.shoppingBasket, color: AppColors.sandText, background: AppColors.sand),
-            SizedBox(width: 12),
+            const IconTile(LucideIcons.shoppingBasket, color: AppColors.sandText, background: AppColors.sand),
+            const SizedBox(width: 12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Đặc sản, quà mang về', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
-                  SizedBox(height: 2),
+                  Text(say('Đặc sản, quà mang về', 'Local food and gifts'), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+                  const SizedBox(height: 2),
                   Text(
-                    'Tỏi, hành tím, rong biển và cách chọn mua',
-                    style: TextStyle(fontSize: 13, height: 1.4, color: AppColors.muted),
+                    say('Tỏi, hành tím, rong biển và cách chọn mua', 'Garlic, shallots, seaweed (in Vietnamese)'),
+                    style: const TextStyle(fontSize: 13, height: 1.4, color: AppColors.muted),
                   ),
                 ],
               ),
             ),
-            Icon(LucideIcons.chevronRight, size: 20, color: AppColors.muted),
+            const Icon(LucideIcons.chevronRight, size: 20, color: AppColors.muted),
           ],
         ),
       ),

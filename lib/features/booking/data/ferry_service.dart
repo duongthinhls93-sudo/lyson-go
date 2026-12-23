@@ -4,6 +4,7 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import '../../../core/services/firebase_rest.dart';
+import '../../../core/services/language.dart';
 import '../../../core/services/storage_service.dart';
 
 class FerryTrip {
@@ -17,6 +18,10 @@ class FerryTrip {
 
   /// Số ghế còn lại; 0 là hết chỗ, -1 là trang cảng không ghi.
   final int seats;
+
+  /// "35 phút" và "180.000đ" theo thứ tiếng khách chọn.
+  String get durationText => say(duration, duration.replaceAll('phút', 'min').replaceAll('giờ', 'h'));
+  String get priceText => say(price, price.replaceAll('.', ',').replaceAll(RegExp(r'\s*(đ|₫|VNĐ)$'), ' VND'));
 
   const FerryTrip({
     required this.depart,
@@ -51,6 +56,7 @@ class FerryDay {
   /// Cảng Sa Kỳ thông báo không xuất tàu ngày này (đọc từ ảnh thông báo trên cangsaky.com.vn).
   final bool suspended;
   final String? note;
+  final String? noteEn;
 
   const FerryDay({
     required this.date,
@@ -58,6 +64,7 @@ class FerryDay {
     required this.ferries,
     this.suspended = false,
     this.note,
+    this.noteEn,
   });
 
   factory FerryDay.fromJson(Map<String, dynamic> json) {
@@ -74,6 +81,7 @@ class FerryDay {
               [],
       suspended: suspended,
       note: json['note'] as String?,
+      noteEn: json['note_en'] as String?,
     );
   }
 }
@@ -91,6 +99,30 @@ class SeaStatus {
   /// Link ảnh thông báo cảng đăng trên cangsaky.com.vn (nếu có).
   final String? noticeImage;
 
+  /// Bản tiếng Anh do máy chủ soạn cùng lúc. Bản tin admin gõ tay thì không có.
+  final String? messageEn;
+  final String? detailEn;
+  final String? resumeEstimateEn;
+
+  /// Chữ hiện cho khách. Thiếu bản tiếng Anh thì nói chung theo mức độ, kèm nguyên văn tiếng Việt.
+  String get title => say(
+      message,
+      messageEn ??
+          switch (level) {
+            SeaLevel.ok => 'Ferries are running',
+            SeaLevel.warning => 'Ferry warning, please check',
+            SeaLevel.suspended => 'Ferries are not running',
+          });
+
+  String get body => say(
+      detail,
+      messageEn != null
+          ? detailEn ?? ''
+          : 'Please check with Sa Kỳ port before you travel. Original notice, in Vietnamese: '
+              '${[message, detail].where((s) => s.isNotEmpty).join('. ')}');
+
+  String? get resume => resumeEstimate == null ? null : say(resumeEstimate!, resumeEstimateEn ?? resumeEstimate!);
+
   const SeaStatus({
     required this.level,
     required this.message,
@@ -99,6 +131,9 @@ class SeaStatus {
     this.suspendedUntil,
     this.resumeEstimate,
     this.noticeImage,
+    this.messageEn,
+    this.detailEn,
+    this.resumeEstimateEn,
   });
 
   factory SeaStatus.fromJson(Map<String, dynamic>? json) {
@@ -108,6 +143,7 @@ class SeaStatus {
         message: 'Chưa có dữ liệu',
         detail: '',
         updatedAt: '',
+        messageEn: 'No information yet',
       );
     }
     final levelStr = json['level'] as String? ?? 'ok';
@@ -125,6 +161,9 @@ class SeaStatus {
       suspendedUntil: json['suspended_until'] as String?,
       resumeEstimate: json['resume_estimate'] as String?,
       noticeImage: json['notice_image'] as String?,
+      messageEn: json['message_en'] as String?,
+      detailEn: json['detail_en'] as String?,
+      resumeEstimateEn: json['resume_estimate_en'] as String?,
     );
   }
 
@@ -174,7 +213,8 @@ class FerrySchedule {
     final now = DateTime(vnNow.year, vnNow.month, vnNow.day, vnNow.hour, vnNow.minute);
     if (now.difference(at) < const Duration(hours: 3)) return null;
     String two(int n) => n.toString().padLeft(2, '0');
-    return '${two(at.hour)}:${two(at.minute)} ngày ${at.day}/${at.month}';
+    final time = '${two(at.hour)}:${two(at.minute)}', day = dayMonth(at.day, at.month);
+    return say('$time ngày $day', '$time on $day');
   }
   final SeaStatus seaStatus;
   final PortContact? saKyPort;
@@ -391,7 +431,8 @@ class FerryService {
               level: SeaLevel.ok,
               message: 'Chưa có dữ liệu',
               detail: '',
-              updatedAt: ''),
+              updatedAt: '',
+              messageEn: 'No information yet'),
           days: [],
         );
     // Chỉ đánh dấu "vừa tải" khi tải mạng thành công, để lần sau thử lại sớm.

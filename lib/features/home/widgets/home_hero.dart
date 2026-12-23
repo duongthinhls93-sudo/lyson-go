@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../core/services/language.dart';
+import '../../../core/widgets/language_switch.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/brand_mark.dart';
 import '../../../core/widgets/pressable.dart';
+import '../../listen/data/audio_guides.dart' show listenFromApp;
 import '../../sights/data/sights.dart';
 import 'weather_chip.dart';
 
@@ -58,21 +61,26 @@ class HomeHero extends StatelessWidget {
                           WeatherChip(),
                         ],
                       ),
-                      const SizedBox(height: 52),
+                      const SizedBox(height: 2),
+                      const Align(alignment: Alignment.centerRight, child: LanguageSwitch(onPhoto: true)),
+                      const SizedBox(height: 6),
                       Pressable(
-                        onTap: () => context.push('/sight/${sight.id}'),
-                        label: 'Ảnh Đảo Bé, chụp bởi ${photo.author}. Xem Đảo Bé',
+                        onTap: () => AppLanguage.english
+                            ? context.push('/listen/${sight.id}', extra: listenFromApp)
+                            : context.push('/sight/${sight.id}'),
+                        label: say('Ảnh Đảo Bé, chụp bởi ${photo.author}. Xem Đảo Bé',
+                            'Photo of Đảo Bé by ${photo.author}. See Đảo Bé'),
                         child: ExcludeSemantics(
                           child: Row(
                             children: [
-                              const Text(
-                                'ĐẢO BÉ / AN BÌNH',
-                                style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, letterSpacing: 1.3, color: Colors.white),
+                              Text(
+                                say('ĐẢO BÉ / AN BÌNH', 'ĐẢO BÉ ISLET'),
+                                style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, letterSpacing: 1.3, color: Colors.white),
                               ),
                               const SizedBox(width: 10),
                               Expanded(
                                 child: Text(
-                                  'Ảnh: ${photo.author} · ${photo.license}',
+                                  '${say('Ảnh', 'Photo')}: ${photo.author} · ${photo.license}',
                                   textAlign: TextAlign.right,
                                   style: const TextStyle(
                                     fontSize: 10,
@@ -87,11 +95,11 @@ class HomeHero extends StatelessWidget {
                       ),
                       const SizedBox(height: 4),
                       // Máy hẹp: thu chữ lại cho vừa một dòng.
-                      const FittedBox(
+                      FittedBox(
                         fit: BoxFit.scaleDown,
                       child: Text(
-                        'Khám phá Lý Sơn',
-                        style: TextStyle(
+                        say('Khám phá Lý Sơn', 'Explore Lý Sơn'),
+                        style: const TextStyle(
                           fontFamily: AppTheme.displayFamily,
                           fontSize: 34,
                           fontWeight: FontWeight.w700,
@@ -130,18 +138,18 @@ class _SearchBar extends StatelessWidget {
           Expanded(
             child: Pressable(
               onTap: () => context.push('/search'),
-              child: const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                 child: Row(
                   children: [
-                    Icon(LucideIcons.search, size: 20, color: AppColors.teal),
-                    SizedBox(width: 12),
+                    const Icon(LucideIcons.search, size: 20, color: AppColors.teal),
+                    const SizedBox(width: 12),
                     Expanded(
                       child: Text(
-                        'Tìm điểm đến, quán ăn, chỗ ở',
+                        say('Tìm điểm đến, quán ăn, chỗ ở', 'Search places, food, stays'),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: TextStyle(fontSize: 14, color: AppColors.muted),
+                        style: const TextStyle(fontSize: 14, color: AppColors.muted),
                       ),
                     ),
                   ],
@@ -152,7 +160,7 @@ class _SearchBar extends StatelessWidget {
           const SizedBox(height: 24, child: VerticalDivider(width: 1, color: AppColors.border)),
           Pressable(
             onTap: () => context.push('/scan'),
-            label: 'Quét mã QR để nghe thuyết minh',
+            label: say('Quét mã QR để nghe thuyết minh', 'Scan a QR code to listen'),
             child: const SizedBox(
               width: 52,
               height: 52,

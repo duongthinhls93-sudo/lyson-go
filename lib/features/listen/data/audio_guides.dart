@@ -18,13 +18,18 @@ enum GuideVoice {
 
   static bool get inEnglish => chosen.value == english;
 
+  /// Giọng tiếng Việt dùng gần nhất, để quay lại khi khách bỏ tiếng Anh.
+  static GuideVoice get vietnamese => StorageService.getString(_vietnameseKey) == male.name ? male : female;
+  static const _vietnameseKey = 'guide_voice_vi';
+
   void choose() {
     chosen.value = this;
     StorageService.setString(_key, name);
+    if (this != english) StorageService.setString(_vietnameseKey, name);
   }
 }
 
-/// Chữ trên các trang nghe, theo thứ tiếng khách đang chọn nghe.
+/// Chữ trên màn hình, theo thứ tiếng khách đang chọn.
 String say(String vi, String en) => GuideVoice.inEnglish ? en : vi;
 
 /// Tên và lời đọc tiếng Anh của một bài.

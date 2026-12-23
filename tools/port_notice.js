@@ -67,6 +67,35 @@ function fmt(iso) {
   return `${d}/${m}/${y}`;
 }
 
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/** Ngày viết cho khách nước ngoài: "24 Dec 2026", không nhầm ngày với tháng. */
+function fmtEn(iso) {
+  if (!iso) return '';
+  const [y, m, d] = iso.split('-').map(Number);
+  return `${d} ${MONTHS[m - 1]} ${y}`;
+}
+
+/**
+ * Bản tiếng Anh của summary. Dựng từ ngày đã đọc được chứ không dịch chữ,
+ * nên lệnh cấm nhớ từ lần trước cũng có.
+ */
+function summaryEn(n) {
+  if (n.kind === 'ban') {
+    let s = 'Sa Kỳ port says ferries are not running';
+    if (n.from) s += ` from ${fmtEn(n.from)}`;
+    if (n.until) s += ` until the end of ${fmtEn(n.until)}`;
+    else if (n.untilFurtherNotice) s += ', until further notice';
+    if (n.expectedDate) s += `. Ferries are expected to run again on ${fmtEn(n.expectedDate)}`;
+    return s;
+  }
+  if (n.kind !== 'resume') return '';
+  if (n.expected) {
+    return `Sa Kỳ port expects ferries to run again${n.from ? ` on ${fmtEn(n.from)}` : ''}`;
+  }
+  return `Sa Kỳ port says ferries are running again${n.from ? ` from ${fmtEn(n.from)}` : ''}`;
+}
+
 /**
  * @param {string} text  chữ đọc được từ ảnh thông báo
  * @param {string} todayIso  hôm nay theo giờ Việt Nam, dạng yyyy-mm-dd
@@ -225,4 +254,4 @@ function ocrImage(buffer) {
   }
 }
 
-module.exports = { analyzeNotice, banCovers, decideBan, isUnclear, ocrImage, OCR_VERSION, plain, fmt };
+module.exports = { analyzeNotice, banCovers, decideBan, isUnclear, ocrImage, OCR_VERSION, plain, fmt, fmtEn, summaryEn };

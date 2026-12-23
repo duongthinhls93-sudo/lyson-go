@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../core/services/language.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/icon_tile.dart';
 import '../../../core/widgets/pressable.dart';
@@ -19,8 +20,8 @@ class MyTripCard extends StatelessWidget {
         final range = p == null
             ? ''
             : p.days == 1
-                ? '${p.start.day}/${p.start.month}'
-                : '${p.start.day}/${p.start.month} – ${p.end.day}/${p.end.month}';
+                ? dayMonth(p.start.day, p.start.month)
+                : '${dayMonth(p.start.day, p.start.month)} – ${dayMonth(p.end.day, p.end.month)}';
         return Pressable(
           onTap: () => context.push(p == null ? '/trip/edit' : '/trip'),
           child: Container(
@@ -39,14 +40,15 @@ class MyTripCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        p == null ? 'Lập chuyến đi của bạn' : 'Chuyến đi $range',
+                        p == null ? say('Lập chuyến đi của bạn', 'Plan your trip') : say('Chuyến đi $range', 'Your trip $range'),
                         style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
                       ),
                       const SizedBox(height: 2),
                       Text(
                         p == null
-                            ? 'App xếp lịch theo giờ tàu, sở thích và tính chi phí'
-                            : '${p.people} người · ${p.out == null || p.back == null ? 'Chưa chọn đủ chuyến tàu' : 'Đã chọn tàu đi và về'}',
+                            ? say('App xếp lịch theo giờ tàu, sở thích và tính chi phí',
+                                'Itinerary by ferry times and interests (in Vietnamese)')
+                            : '${say('${p.people} người', '${p.people} ${p.people == 1 ? 'person' : 'people'}')} · ${p.out == null || p.back == null ? say('Chưa chọn đủ chuyến tàu', 'Ferries not chosen yet') : say('Đã chọn tàu đi và về', 'Both ferries chosen')}',
                         style: const TextStyle(fontSize: 13, height: 1.4, color: AppColors.muted),
                       ),
                     ],

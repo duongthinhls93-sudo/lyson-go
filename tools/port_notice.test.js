@@ -27,6 +27,42 @@ test('thông báo thật "Không xuất tàu" ngày 20/12/2026', () => {
   assert.equal(banCovers(n, '2026-12-19', '2026-12-19'), false);
 });
 
+test('mọi tình huống đều có bản tiếng Anh, ngày viết bằng chữ tháng', () => {
+  const { buildStatus } = require('./port_status');
+  const viet = /[ăâđêôơưĂÂĐÊÔƠƯ]|[àáảãạèéẻẽẹìíỉĩịòóỏõọùúủũụýỷỹỵ]/i;
+  const trip = { from: 'Sa Kỳ', to: 'Lý Sơn', depart: '09:00' };
+  const run = (text, { today = '2026-12-23', trips = [trip], later = [trip], previous = {} } = {}) => buildStatus({
+    days: [{ date: today, display: 'x', ferries: trips }, { date: '2026-12-24', display: 'y', ferries: later }],
+    notices: text === undefined ? [] : [{ image: 'a.png', text }], previous, todayIso: today, now: 't',
+  });
+  const prevBan = { ...analyzeNotice(REAL_NOTICE, '2026-12-20'), image: 'b.png' };
+  const all = {
+    ban: run(REAL_NOTICE),
+    remembered: run(undefined, { trips: [], previous: { port_ban: prevBan } }),
+    dated: run('Tuyến Sa Kỳ - Lý Sơn KHÔNG XUẤT TÀU từ ngày 23/12/2026 đến hết ngày 24/12/2026'),
+    later: run('Tuyến Sa Kỳ - Lý Sơn KHÔNG XUẤT TÀU từ ngày 24/12/2026'),
+    back: run('Ngày 23/12/2026 HOẠT ĐỘNG TRỞ LẠI'),
+    waiting: run('HOẠT ĐỘNG TRỞ LẠI từ ngày 24/12/2026', { trips: [] }),
+    unread: run(null),
+    ok: run(undefined),
+    none: run(undefined, { trips: [], later: [] }),
+    today: run(undefined, { trips: [] }),
+  };
+  for (const [name, { sea_status: s, days }] of Object.entries(all)) {
+    assert.ok(s.message_en && s.detail_en, name);
+    assert.equal(!!s.resume_estimate, !!s.resume_estimate_en, name);
+    for (const t of [s.message_en, s.detail_en, s.resume_estimate_en || '']) {
+      assert.doesNotMatch(t.replace(/Sa Kỳ|Lý Sơn/g, ''), viet, name);
+      assert.doesNotMatch(t, /undefined|NaN|\d\/\d/, name);
+    }
+    for (const d of days) assert.equal(!!d.note, !!d.note_en, name);
+  }
+  assert.match(all.ban.sea_status.detail_en, /not running from 20 Dec 2026, until further notice/);
+  assert.equal(all.dated.sea_status.resume_estimate_en, 'After 24 Dec 2026');
+  assert.equal(all.waiting.sea_status.level, 'suspended');
+  assert.match(all.remembered.sea_status.detail_en, /has not posted a restart notice/);
+});
+
 test('OCR mất dấu vẫn nhận ra', () => {
   const n = analyzeNotice('THONG BAO Ngay 05/01/2027 KHONG XUAT TAU', '2027-01-04');
   assert.equal(n.kind, 'ban');

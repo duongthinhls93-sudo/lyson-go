@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../core/services/language.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../booking/data/ferry_service.dart';
 
@@ -22,11 +23,11 @@ class TripCard extends StatelessWidget {
     final full = trip.seats == 0;
     const time = TextStyle(fontSize: 21, fontWeight: FontWeight.w700, letterSpacing: -0.3);
     final (String? badge, Color bg, Color fg) = departed
-        ? ('Đã xuất cảng', AppColors.borderLight, AppColors.muted)
+        ? (say('Đã xuất cảng', 'Departed'), AppColors.borderLight, AppColors.muted)
         : full
-            ? ('Hết chỗ', AppColors.alertBg, AppColors.peachText)
+            ? (say('Hết chỗ', 'Sold out'), AppColors.alertBg, AppColors.peachText)
             : trip.seats > 0
-                ? ('Còn ${trip.seats} ghế', AppColors.tealLight, AppColors.teal)
+                ? (say('Còn ${trip.seats} ghế', '${trip.seats} ${trip.seats == 1 ? 'seat' : 'seats'} left'), AppColors.tealLight, AppColors.teal)
                 : (null, Colors.transparent, AppColors.muted);
     final style = ButtonStyle(
       minimumSize: const WidgetStatePropertyAll(Size(0, 44)),
@@ -52,7 +53,7 @@ class TripCard extends StatelessWidget {
               spacing: 8,
               children: [
                 Semantics(
-                  label: 'Khởi hành ${trip.depart}, đến ${trip.arrive}',
+                  label: say('Khởi hành ${trip.depart}, đến ${trip.arrive}', 'Departs ${trip.depart}, arrives ${trip.arrive}'),
                   excludeSemantics: true,
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
@@ -76,7 +77,7 @@ class TripCard extends StatelessWidget {
             ),
             const SizedBox(height: 6),
             Text(
-              [trip.boat, trip.duration].where((s) => s.isNotEmpty).join('  ·  '),
+              [trip.boat, trip.durationText].where((s) => s.isNotEmpty).join('  ·  '),
               style: const TextStyle(fontSize: 13, color: AppColors.muted),
             ),
             const Padding(
@@ -87,10 +88,10 @@ class TripCard extends StatelessWidget {
               final price = Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(trip.price.isEmpty ? 'Hỏi giá tại cảng' : trip.price,
+                  Text(trip.price.isEmpty ? say('Hỏi giá tại cảng', 'Ask the port for the price') : trip.priceText,
                       style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
                   if (trip.price.isNotEmpty)
-                    const Text('mỗi khách', style: TextStyle(fontSize: 13, color: AppColors.muted)),
+                    Text(say('mỗi khách', 'per person'), style: const TextStyle(fontSize: 13, color: AppColors.muted)),
                 ],
               );
               if (departed) return price;
@@ -98,13 +99,13 @@ class TripCard extends StatelessWidget {
                   ? OutlinedButton.icon(
                       onPressed: onOther,
                       icon: const Icon(LucideIcons.arrowRight, size: 17),
-                      label: const Text('Xem chuyến khác'),
+                      label: Text(say('Xem chuyến khác', 'See other trips')),
                       style: style,
                     )
                   : ElevatedButton.icon(
                       onPressed: onAsk,
                       icon: const Icon(LucideIcons.messageCircle, size: 17),
-                      label: const Text('Hỏi vé qua Zalo'),
+                      label: Text(say('Hỏi vé qua Zalo', 'Ask on Zalo')),
                       style: style,
                     );
               // Máy hẹp hoặc chữ phóng to: nút xuống hàng riêng.
@@ -123,7 +124,7 @@ class TripCard extends StatelessWidget {
                 child: TextButton.icon(
                   onPressed: onRemind,
                   icon: const Icon(LucideIcons.alarmClock, size: 17),
-                  label: const Text('Nhắc tôi giờ ra cảng'),
+                  label: Text(say('Nhắc tôi giờ ra cảng', 'Remind me to go to the port')),
                   style: TextButton.styleFrom(padding: const EdgeInsets.only(right: 8), minimumSize: const Size(44, 44)),
                 ),
               ),

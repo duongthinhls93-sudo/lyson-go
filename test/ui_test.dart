@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lyson_go/features/listen/data/audio_guides.dart';
 import 'package:lyson_go/core/theme/app_theme.dart';
 import 'package:lyson_go/core/widgets/choice_pill.dart';
 import 'package:lyson_go/features/account/screens/account_screen.dart';
@@ -68,6 +69,14 @@ void main() {
 
   final screens = <String, Widget Function()>{
     'Trang chủ': () => const HomeScreen(),
+    'Trang chủ tiếng Anh': () {
+      GuideVoice.chosen.value = GuideVoice.english;
+      return const HomeScreen();
+    },
+    'Dịch vụ tiếng Anh': () {
+      GuideVoice.chosen.value = GuideVoice.english;
+      return const BookingScreen();
+    },
     'Điểm đến': () => const SightListScreen(),
     'Đã lưu': () => const SightListScreen(savedOnly: true),
     'Dịch vụ': () => const BookingScreen(),
@@ -108,6 +117,7 @@ void main() {
   for (final MapEntry(key: name, value: build) in screens.entries) {
     for (final scale in [1.0, 1.5]) {
       testWidgets('$name không tràn trên máy rộng 320, chữ ${scale}x', (tester) async {
+        addTearDown(() => GuideVoice.chosen.value = GuideVoice.female);
         // Màn hình rất cao để dựng hết nội dung cuộn.
         tester.view.physicalSize = const Size(320, 6000);
         tester.view.devicePixelRatio = 1;

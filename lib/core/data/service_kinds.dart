@@ -1,21 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../services/language.dart';
 import '../theme/app_theme.dart';
 
 /// Tên, biểu tượng và màu của từng mục chức năng.
 /// Mọi màn hình lấy từ đây, để cùng một mục luôn cùng tên và cùng hình.
 enum ServiceKind {
-  ferry('Lịch tàu', LucideIcons.ship, AppColors.tealLight, AppColors.teal),
-  stay('Lưu trú', LucideIcons.bedDouble, AppColors.tealLight, AppColors.teal),
-  eat('Ăn uống', LucideIcons.utensils, AppColors.peach, AppColors.peachText),
-  bike('Di chuyển', LucideIcons.carFront, AppColors.sky, AppColors.skyText),
-  tour('Tour', LucideIcons.sailboat, AppColors.tealLight, AppColors.teal),
-  handbook('Cẩm nang', LucideIcons.bookOpen, AppColors.sand, AppColors.sandText),
+  ferry('Lịch tàu', 'Ferries', LucideIcons.ship, AppColors.tealLight, AppColors.teal),
+  stay('Lưu trú', 'Stays', LucideIcons.bedDouble, AppColors.tealLight, AppColors.teal),
+  eat('Ăn uống', 'Food', LucideIcons.utensils, AppColors.peach, AppColors.peachText),
+  bike('Di chuyển', 'Transport', LucideIcons.carFront, AppColors.sky, AppColors.skyText),
+  tour('Tour', 'Tours', LucideIcons.sailboat, AppColors.tealLight, AppColors.teal),
+  handbook('Cẩm nang', 'Handbook', LucideIcons.bookOpen, AppColors.sand, AppColors.sandText),
   // Không dùng bong bóng chat: hình đó dành cho nút nhắn Zalo.
-  assistant('Hỏi trợ lý', LucideIcons.circleQuestionMark, AppColors.tealLight, AppColors.teal);
+  assistant('Hỏi trợ lý', 'Ask', LucideIcons.circleQuestionMark, AppColors.tealLight, AppColors.teal);
 
-  const ServiceKind(this.label, this.icon, this.background, this.color);
+  const ServiceKind(this.label, this.english, this.icon, this.background, this.color);
   final String label;
+  final String english;
+
+  /// Tên theo thứ tiếng khách chọn.
+  String get title => say(label, english);
   final IconData icon;
   final Color background;
   final Color color;

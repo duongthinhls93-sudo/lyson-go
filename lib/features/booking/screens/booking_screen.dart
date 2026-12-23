@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../../home/widgets/english_note.dart';
+import '../../../core/services/language.dart';
+import '../../../core/widgets/language_switch.dart';
 import '../../../core/data/service_kinds.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../ferry/widgets/ferry_alerts.dart';
@@ -60,7 +63,10 @@ class _BookingScreenState extends State<BookingScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      ValueListenableBuilder(valueListenable: AppLanguage.changes, builder: (context, _, __) => _page(context));
+
+  Widget _page(BuildContext context) {
     return SafeArea(
       bottom: false,
       child: ListView(
@@ -68,9 +74,11 @@ class _BookingScreenState extends State<BookingScreen> {
         children: [
           Row(
             children: [
-              const Expanded(
-                child: Text('Dịch vụ', style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700, letterSpacing: -0.5)),
+              Expanded(
+                child: Text(say('Dịch vụ', 'Services'), style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w700, letterSpacing: -0.5)),
               ),
+              const LanguageSwitch(),
+              const SizedBox(width: 8),
               FerryBell(onFindStay: () => _selectSeg('stay')),
             ],
           ),
@@ -122,7 +130,7 @@ class _BookingScreenState extends State<BookingScreen> {
                       FittedBox(
                         fit: BoxFit.scaleDown,
                         child: Text(
-                          kind.label,
+                          kind.title,
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
@@ -162,6 +170,7 @@ class _BookingScreenState extends State<BookingScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        if (AppLanguage.english) ...[const VietnameseOnlyNote(), const SizedBox(height: 12)],
         _buildAreaFilter(),
         const SizedBox(height: 8),
         _buildSortChips(),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../theme/app_theme.dart';
+import '../language.dart';
 import 'push_service.dart';
 
 /// Thẻ bật/tắt "Báo khi tàu ngừng chạy".
@@ -38,7 +39,10 @@ class _PushOptInCardState extends State<PushOptInCard> {
       if (mounted) setState(() => _error = err);
       if (err == null && mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Đã bật. App sẽ báo khi cảng thông báo tàu ngừng chạy hoặc chạy lại.')),
+          SnackBar(
+            content: Text(say('Đã bật. App sẽ báo khi cảng thông báo tàu ngừng chạy hoặc chạy lại.',
+                'On. You will be told when ferries stop or start again.')),
+          ),
         );
       }
     } else {
@@ -52,14 +56,20 @@ class _PushOptInCardState extends State<PushOptInCard> {
     final String sub;
     switch (state) {
       case PushState.unsupported:
-        sub = 'Trình duyệt này chưa nhận được thông báo. Trên iPhone: mở bằng Safari, '
-            'bấm Chia sẻ → "Thêm vào MH chính", rồi mở app từ biểu tượng đó.';
+        sub = say(
+            'Trình duyệt này chưa nhận được thông báo. Trên iPhone: mở bằng Safari, '
+                'bấm Chia sẻ → "Thêm vào MH chính", rồi mở app từ biểu tượng đó.',
+            'This browser cannot get alerts yet. On iPhone: open in Safari, tap Share, '
+                'then "Add to Home Screen", and open the app from that icon.');
       case PushState.blocked:
-        sub = 'Thông báo đang bị chặn. Hãy cho phép thông báo cho trang này trong cài đặt trình duyệt.';
+        sub = say('Thông báo đang bị chặn. Hãy cho phép thông báo cho trang này trong cài đặt trình duyệt.',
+            'Alerts are blocked. Allow notifications for this page in your browser settings.');
       case PushState.on:
-        sub = 'Đang bật. App sẽ báo khi cảng Sa Kỳ thông báo không xuất tàu hoặc tàu chạy lại.';
+        sub = say('Đang bật. App sẽ báo khi cảng Sa Kỳ thông báo không xuất tàu hoặc tàu chạy lại.',
+            'On. Alerts are sent in Vietnamese. Tap one to open the app and read the status in English.');
       case PushState.off:
-        sub = 'Nhận thông báo trên điện thoại khi cảng Sa Kỳ thông báo không xuất tàu hoặc tàu chạy lại.';
+        sub = say('Nhận thông báo trên điện thoại khi cảng Sa Kỳ thông báo không xuất tàu hoặc tàu chạy lại.',
+            'Get an alert on your phone when ferries stop or start again. Alerts are sent in Vietnamese for now.');
     }
     final canToggle = !_push.busy && (state == PushState.on || state == PushState.off);
 
@@ -90,8 +100,8 @@ class _PushOptInCardState extends State<PushOptInCard> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('Báo khi tàu ngừng chạy',
-                        style: TextStyle(fontWeight: FontWeight.w600, fontSize: 15)),
+                    Text(say('Báo khi tàu ngừng chạy', 'Tell me when ferries stop'),
+                        style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 15)),
                     const SizedBox(height: 2),
                     Text(sub, style: TextStyle(fontSize: 12.5, color: AppColors.muted)),
                   ],

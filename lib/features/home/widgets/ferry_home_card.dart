@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../core/services/language.dart';
 import '../../../core/services/app_refresh.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/pressable.dart';
@@ -49,14 +50,28 @@ class FerryHomeCardView extends StatelessWidget {
 
   DateTime get _vnNow => now ?? DateTime.now().toUtc().add(const Duration(hours: 7));
 
-  static String _dayMonth(String display) => display.split('/').take(2).join('/');
+  /// "24/12/2026" thành "24/12" hoặc "24 Dec".
+  static String _dayMonth(String display) {
+    final m = RegExp(r'(\d{1,2})/(\d{1,2})').firstMatch(display);
+    if (m == null || !AppLanguage.english) return m?.group(0) ?? display;
+    return dayMonth(int.parse(m[1]!), int.parse(m[2]!));
+  }
 
   /// Tiêu đề và dòng bên phải.
   (String, String) _content(FerrySchedule s) {
     final status = s.seaStatus;
     if (status.isSuspended) {
       final date = RegExp(r'\d{1,2}/\d{1,2}').firstMatch(status.resumeEstimate ?? '')?[0];
-      return (status.message, date == null ? 'Chưa rõ ngày chạy lại' : 'Dự kiến có tàu $date');
+      // "Sau ngày 24/12": hết ngày 24 vẫn chưa có tàu.
+      final after = (status.resumeEstimate ?? '').toLowerCase().contains('sau');
+      return (
+        status.title,
+        date == null
+            ? say('Chưa rõ ngày chạy lại', 'Restart date not known')
+            : after
+                ? say('Chưa có tàu đến hết $date', 'None until after ${_dayMonth(date)}')
+                : say('Dự kiến có tàu $date', 'Expected again ${_dayMonth(date)}')
+      );
     }
     final vn = _vnNow;
     final today = vn.toIso8601String().substring(0, 10);
@@ -72,16 +87,23 @@ class FerryHomeCardView extends StatelessWidget {
     if (left.isNotEmpty) {
       return (
         !status.isOk
-            ? status.message
+            ? status.title
             : s.oldSince(_vnNow) == null
-                ? 'Hôm nay có tàu ra đảo'
-                : 'Hôm nay có lịch tàu',
-        'Chuyến kế ${left.first}'
+                ? say('Hôm nay có tàu ra đảo', 'Ferries to the island today')
+                : say('Hôm nay có lịch tàu', 'Ferries scheduled today'),
+        say('Chuyến kế ${left.first}', 'Next at ${left.first}')
       );
     }
     final next = nextDayWithTrips(s.days, i);
-    final nextText = next < 0 ? 'Chưa có lịch ngày tới' : 'Có lịch ngày ${_dayMonth(s.days[next].display)}';
-    return (trips.isEmpty ? 'Hôm nay chưa có lịch tàu' : 'Hết chuyến ra đảo hôm nay', nextText);
+    final nextText = next < 0
+        ? say('Chưa có lịch ngày tới', 'No later times listed')
+        : say('Có lịch ngày ${_dayMonth(s.days[next].display)}', 'Next listed ${_dayMonth(s.days[next].display)}');
+    return (
+      trips.isEmpty
+          ? say('Hôm nay chưa có lịch tàu', 'No ferries listed today')
+          : say('Hết chuyến ra đảo hôm nay', 'No more ferries out today'),
+      nextText
+    );
   }
 
   @override
@@ -92,7 +114,8 @@ class FerryHomeCardView extends StatelessWidget {
         height: 98,
         alignment: Alignment.center,
         decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(16)),
-        child: const Text('Đang tải tình hình tàu…', style: TextStyle(fontSize: 14, color: AppColors.muted)),
+        child: Text(say('Đang tải tình hình tàu…', 'Loading ferry status…'),
+            style: const TextStyle(fontSize: 14, color: AppColors.muted)),
       );
     }
     final (title, right) = _content(s);
@@ -129,18 +152,18 @@ class FerryHomeCardView extends StatelessWidget {
             ),
             _pair(const Text('Sa Kỳ → Lý Sơn', style: strong), Text(right, style: soft)),
             _pair(
-              const Row(
+              Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text('Xem lịch tàu',
-                      style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: AppColors.teal)),
-                  SizedBox(width: 5),
-                  Icon(LucideIcons.arrowRight, size: 15, color: AppColors.teal),
+                  Text(say('Xem lịch tàu', 'See ferry times'),
+                      style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: AppColors.teal)),
+                  const SizedBox(width: 5),
+                  const Icon(LucideIcons.arrowRight, size: 15, color: AppColors.teal),
                 ],
               ),
-              const Text('Cần kiểm tra lại với cảng', style: soft),
+              Text(say('Cần kiểm tra lại với cảng', 'Please check with the port'), style: soft),
             ),
-            if (old != null) Text('Tin lấy lúc $old, có thể đã thay đổi', style: soft),
+            if (old != null) Text(say('Tin lấy lúc $old, có thể đã thay đổi', 'As of $old, may have changed'), style: soft),
           ],
         ),
       ),

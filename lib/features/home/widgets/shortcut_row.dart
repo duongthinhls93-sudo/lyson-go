@@ -26,7 +26,7 @@ class ShortcutRow extends StatelessWidget {
                   IconTile(kind.icon, size: 46, color: kind.color, background: kind.background),
                   const SizedBox(height: 7),
                   Text(
-                    kind.label,
+                    kind.title,
                     textAlign: TextAlign.center,
                     style: const TextStyle(fontSize: 12.5, height: 1.3, fontWeight: FontWeight.w600),
                   ),

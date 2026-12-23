@@ -1,4 +1,5 @@
 import 'package:latlong2/latlong.dart';
+import '../../../core/services/language.dart';
 import '../../../core/data/contacts.dart';
 import '../../../core/utils/sun_times.dart';
 import '../../booking/data/ferry_service.dart';
@@ -42,7 +43,7 @@ class Departure {
     return now.isBefore(d.portAt) ? d : null;
   }
 
-  String get portName => outbound ? 'cảng Sa Kỳ' : 'cảng Bến Đình';
+  String get portName => outbound ? say('cảng Sa Kỳ', 'Sa Kỳ port') : say('cảng Bến Đình', 'Bến Đình port');
   String get _place => outbound ? PortInfo.saKyAddress : PortInfo.benDinhAddress;
 
   DateTime get portAt => boatAt.subtract(const Duration(minutes: portLeadMinutes));
@@ -98,13 +99,20 @@ String spell(Duration d) {
 
 String hm(DateTime t) => clock(t.hour * 60 + t.minute);
 
-String _title(Departure d) => 'Có mặt ở ${d.portName}, tàu ${d.leg.depart}';
+String _title(Departure d) =>
+    say('Có mặt ở ${d.portName}, tàu ${d.leg.depart}', 'Be at ${d.portName}, ferry ${d.leg.depart}');
 
-String _location(Departure d) => 'C${d.portName.substring(1)}, ${d._place}';
+String _location(Departure d) => '${d.portName[0].toUpperCase()}${d.portName.substring(1)}, ${d._place}';
 
-String _details(Departure d) =>
-    'Tàu ${d.leg.boat}, ${d.outbound ? 'Sa Kỳ → Lý Sơn' : 'Lý Sơn → Sa Kỳ'}, chạy lúc ${d.leg.depart}. Cần kiểm tra lại với cảng Sa Kỳ trước khi đi: '
-    '${PortInfo.saKyPhoneLabel}. Cảng Bến Đình: ${PortInfo.benDinhPhoneLabel}.';
+String _details(Departure d) {
+  final way = d.outbound ? 'Sa Kỳ → Lý Sơn' : 'Lý Sơn → Sa Kỳ';
+  return say(
+    'Tàu ${d.leg.boat}, $way, chạy lúc ${d.leg.depart}. Cần kiểm tra lại với cảng Sa Kỳ trước khi đi: '
+        '${PortInfo.saKyPhoneLabel}. Cảng Bến Đình: ${PortInfo.benDinhPhoneLabel}.',
+    'Ferry ${d.leg.boat}, $way, departs ${d.leg.depart}. Please check with Sa Kỳ port before you travel: '
+        '${PortInfo.saKyPhoneLabel}. Bến Đình port: ${PortInfo.benDinhPhoneLabel}.',
+  );
+}
 
 /// Giờ quốc tế (UTC) theo dạng của file lịch: 20261223T070000Z.
 String _utc(DateTime vn) {

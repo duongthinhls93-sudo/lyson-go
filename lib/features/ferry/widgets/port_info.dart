@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../../trip/data/departure.dart';
+import '../../../core/services/language.dart';
 import '../../../core/data/contacts.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/pressable.dart';
@@ -30,26 +32,30 @@ class _PortInfoSectionState extends State<PortInfoSection> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text('Thông tin cảng', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+        Text(say('Thông tin cảng', 'The two ports'), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
         const SizedBox(height: 10),
         _buildPortCard(
-          name: 'Cảng Sa Kỳ',
+          name: say('Cảng Sa Kỳ', 'Sa Kỳ port (mainland)'),
           address: PortInfo.saKyAddress,
           phone: widget.schedule?.saKyPort?.phone ?? PortInfo.saKyPhone,
           tips: [
-            'Cách TP Quảng Ngãi khoảng 20 km, đi xe khoảng 30 phút',
-            'Gọi cảng để hỏi giờ mở phòng vé và chỗ gửi xe',
+            say('Cách TP Quảng Ngãi khoảng 20 km, đi xe khoảng 30 phút',
+                'About 20 km from Quảng Ngãi city, around 30 minutes by car'),
+            say('Gọi cảng để hỏi giờ mở phòng vé và chỗ gửi xe',
+                'Call the port for ticket office hours and parking'),
           ],
         ),
         const SizedBox(height: 10),
         _buildPortCard(
-          name: 'Cảng Bến Đình (Lý Sơn)',
+          name: say('Cảng Bến Đình (Lý Sơn)', 'Bến Đình port (Lý Sơn)'),
           address: PortInfo.benDinhAddress,
           phone: widget.schedule?.lySonPort?.phone ?? PortInfo.benDinhPhone,
           tips: [
-            'Ngay trung tâm đảo Lớn, đi bộ được đến các homestay',
-            'Nhiều xe ôm và thuê xe máy ngay cổng cảng',
-            'Nhớ giữ vé để xuất trình khi cần',
+            say('Ngay trung tâm đảo Lớn, đi bộ được đến các homestay',
+                'In the centre of the main island, walking distance to homestays'),
+            say('Nhiều xe ôm và thuê xe máy ngay cổng cảng',
+                'Motorbike taxis and motorbike rental at the port gate'),
+            say('Nhớ giữ vé để xuất trình khi cần', 'Keep your ticket, you may be asked for it'),
           ],
         ),
       ],
@@ -96,7 +102,7 @@ class _PortInfoSectionState extends State<PortInfoSection> {
                     children: [
                       Icon(LucideIcons.phone, size: 14, color: AppColors.teal),
                       const SizedBox(width: 4),
-                      Text('Gọi', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.teal)),
+                      Text(say('Gọi', 'Call'), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.teal)),
                     ],
                   ),
                 ),
@@ -151,10 +157,10 @@ class _PortInfoSectionState extends State<PortInfoSection> {
               children: [
                 Icon(LucideIcons.lightbulb, size: 20, color: AppColors.teal),
                 const SizedBox(width: 10),
-                const Expanded(
+                Expanded(
                   child: Text(
-                    'Mẹo đi tàu cao tốc lần đầu',
-                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+                    say('Mẹo đi tàu cao tốc lần đầu', 'First time on the speedboat? Tips'),
+                    style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
                   ),
                 ),
                 Icon(
@@ -169,38 +175,45 @@ class _PortInfoSectionState extends State<PortInfoSection> {
           const SizedBox(height: 10),
           _buildTipItem(
             icon: LucideIcons.clock,
-            title: 'Đến sớm 30 phút',
-            desc: 'Đến sớm để làm thủ tục lên tàu. Dịp lễ và mùa hè nên đến sớm hơn.',
+            title: say('Đến sớm $portLeadMinutes phút', 'Arrive $portLeadMinutes minutes early'),
+            desc: say('Đến sớm để làm thủ tục lên tàu. Dịp lễ và mùa hè nên đến sớm hơn.',
+                'You need time to check in. Come earlier on holidays and in summer.'),
           ),
           _buildTipItem(
             icon: LucideIcons.ticket,
-            title: 'Mua vé',
-            desc: 'Mua tại phòng vé hoặc hỏi qua Zalo của cảng. Mùa cao điểm (hè, lễ) nên đặt trước.',
+            title: say('Mua vé', 'Tickets'),
+            desc: say('Mua tại phòng vé hoặc hỏi qua Zalo của cảng. Mùa cao điểm (hè, lễ) nên đặt trước.',
+                'Buy at the ticket office or ask the port on Zalo. Book ahead in summer and on holidays.'),
           ),
           _buildTipItem(
             icon: LucideIcons.luggage,
-            title: 'Hành lý',
-            desc: 'Hỏi phòng vé về mức hành lý miễn phí, nhất là khi mang đồ cồng kềnh.',
+            title: say('Hành lý', 'Luggage'),
+            desc: say('Hỏi phòng vé về mức hành lý miễn phí, nhất là khi mang đồ cồng kềnh.',
+                'Ask the ticket office about the free allowance, especially for large items.'),
           ),
           _buildTipItem(
             icon: LucideIcons.frown,
-            title: 'Say sóng',
-            desc: 'Uống thuốc chống say 30 phút trước khi lên tàu. Ngồi giữa tàu ít rung hơn.',
+            title: say('Say sóng', 'Seasickness'),
+            desc: say('Uống thuốc chống say 30 phút trước khi lên tàu. Ngồi giữa tàu ít rung hơn.',
+                'Take seasickness medicine 30 minutes before boarding. The middle of the boat moves less.'),
           ),
           _buildTipItem(
             icon: LucideIcons.baby,
-            title: 'Trẻ em',
-            desc: 'Hỏi phòng vé về giá vé trẻ em và giấy tờ cần mang theo.',
+            title: say('Trẻ em', 'Children'),
+            desc: say('Hỏi phòng vé về giá vé trẻ em và giấy tờ cần mang theo.',
+                'Ask the ticket office about child fares and which papers to bring.'),
           ),
           _buildTipItem(
             icon: LucideIcons.cloud,
-            title: 'Thời tiết xấu',
-            desc: 'Biển động cấp 6+ tàu dừng chạy. Theo dõi app để biết trạng thái mới nhất.',
+            title: say('Thời tiết xấu', 'Bad weather'),
+            desc: say('Biển động mạnh thì tàu dừng chạy. Theo dõi app để biết trạng thái mới nhất.',
+                'Ferries stop when the sea is rough. Check the app for the latest status.'),
           ),
           _buildTipItem(
             icon: LucideIcons.carFront,
-            title: 'Gửi xe',
-            desc: 'Hỏi rõ giá gửi xe theo ngày trước khi gửi và giữ phiếu cẩn thận.',
+            title: say('Gửi xe', 'Parking'),
+            desc: say('Hỏi rõ giá gửi xe theo ngày trước khi gửi và giữ phiếu cẩn thận.',
+                'Ask the daily price before you park, and keep the slip safe.'),
           ),
         ],
       ],

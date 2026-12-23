@@ -4,6 +4,9 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 /// Số điện thoại dùng trong app. Chỉ thêm số khi đã có nguồn chính thức.
 class PhoneContact {
   final String name;
+
+  /// Tên tiếng Anh, có ở các số khẩn cấp toàn quốc.
+  final String? english;
   final String phone;
   final String description;
 
@@ -11,6 +14,7 @@ class PhoneContact {
 
   const PhoneContact({
     required this.name,
+    this.english,
     required this.phone,
     required this.description,
     required this.icon,
@@ -25,24 +29,28 @@ class PhoneContact {
 const nationalEmergency = <PhoneContact>[
   PhoneContact(
     name: 'Tìm kiếm cứu nạn',
+    english: 'Search and rescue',
     phone: '112',
     description: 'Tai nạn trên biển, mất tích, thiên tai',
     icon: LucideIcons.lifeBuoy,
   ),
   PhoneContact(
     name: 'Công an',
+    english: 'Police',
     phone: '113',
     description: 'An ninh, trật tự',
     icon: LucideIcons.shield,
   ),
   PhoneContact(
     name: 'Chữa cháy, cứu hộ',
+    english: 'Fire and rescue',
     phone: '114',
     description: 'Cháy nổ, cứu người mắc kẹt',
     icon: LucideIcons.flame,
   ),
   PhoneContact(
     name: 'Cấp cứu y tế',
+    english: 'Ambulance',
     phone: '115',
     description: 'Tai nạn, bệnh nặng',
     icon: LucideIcons.briefcaseMedical,

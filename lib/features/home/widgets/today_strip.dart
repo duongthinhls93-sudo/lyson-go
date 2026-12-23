@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../core/services/language.dart';
 import '../../../core/services/app_refresh.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/sun_times.dart';
@@ -42,10 +43,10 @@ class _TodayStripState extends State<TodayStrip> {
     final sun = sunTimes(DateTime.now().toUtc().add(const Duration(hours: 7)));
     final wave = w?.waveHeight;
     final cells = [
-      if (w != null) (LucideIcons.wind, 'Gió', 'Cấp ${w.beaufort}'),
-      if (wave != null) (LucideIcons.waves, 'Sóng', '${wave.toStringAsFixed(1).replaceAll('.', ',')} m'),
-      (LucideIcons.sunrise, 'Mặt trời mọc', clock(sun.sunrise)),
-      (LucideIcons.sunset, 'Mặt trời lặn', clock(sun.sunset)),
+      if (w != null) (LucideIcons.wind, say('Gió', 'Wind'), say('Cấp ${w.beaufort}', 'Force ${w.beaufort}')),
+      if (wave != null) (LucideIcons.waves, say('Sóng', 'Waves'), '${say(wave.toStringAsFixed(1).replaceAll('.', ','), wave.toStringAsFixed(1))} m'),
+      (LucideIcons.sunrise, say('Mặt trời mọc', 'Sunrise'), clock(sun.sunrise)),
+      (LucideIcons.sunset, say('Mặt trời lặn', 'Sunset'), clock(sun.sunset)),
     ];
     return Pressable(
       onTap: () => showWeatherSheet(context),
