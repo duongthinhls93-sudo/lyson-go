@@ -81,6 +81,13 @@
     <p>Đang tải…</p>
   </div>
   <script>
+    // Vừa từ trang Google quay về: cất kết quả cho app, dọn khỏi thanh địa chỉ rồi mở trang đăng nhập.
+    (function () {
+      var q = new URLSearchParams(location.search);
+      if (!q.has('state') || !(q.has('code') || q.has('error'))) return;
+      try { sessionStorage.setItem('lyson-google', location.href.split('#')[0]); } catch (e) {}
+      history.replaceState(null, '', location.pathname + '#/login');
+    })();
     window.addEventListener('flutter-first-frame', function () {
       var s = document.getElementById('splash');
       if (!s) return;
