@@ -1,11 +1,11 @@
 import '../../../core/services/language.dart';
+import '../../../core/services/search_keyword.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../core/data/service_kinds.dart';
 import '../../../core/theme/app_theme.dart';
-import '../../map/data/map_data.dart';
 import '../../map/data/map_focus.dart';
 import '../data/places.dart';
 import '../data/sample_places.dart' show vnTime;
@@ -13,16 +13,27 @@ import '../widgets/availability_badge.dart';
 import '../../../core/widgets/not_found_view.dart';
 import '../../../core/widgets/home_leading.dart';
 
-class PlaceDetailScreen extends StatelessWidget {
+class PlaceDetailScreen extends StatefulWidget {
   final String placeId;
   const PlaceDetailScreen({super.key, required this.placeId});
+
+  @override
+  State<PlaceDetailScreen> createState() => _PlaceDetailScreenState();
+}
+
+class _PlaceDetailScreenState extends State<PlaceDetailScreen> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => SearchKeyword.clear());
+  }
 
   @override
   Widget build(BuildContext context) =>
       ListenableBuilder(listenable: Places.instance, builder: (context, _) => _page(context));
 
   Widget _page(BuildContext context) {
-    final place = allPlaces.where((p) => p.id == placeId).firstOrNull;
+    final place = placeById(widget.placeId);
     if (place == null) {
       return NotFoundView(message: say('Cơ sở này không còn nữa', 'This place is no longer listed'));
     }
@@ -64,7 +75,7 @@ class PlaceDetailScreen extends StatelessWidget {
                   ],
                   const SizedBox(height: 10),
                   _infoRow(LucideIcons.banknote, place.shownPrice),
-                  if (mapPoints.where((p) => p.placeId == place.id).firstOrNull case final point?) ...[
+                  if (pointOf(place.id) case final point?) ...[
                     const SizedBox(height: 14),
                     OutlinedButton.icon(
                       onPressed: () {

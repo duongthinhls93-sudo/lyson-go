@@ -3,6 +3,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../core/services/language.dart';
+import '../../../core/services/search_keyword.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/language_switch.dart';
 import '../../map/data/map_focus.dart';
@@ -11,16 +12,27 @@ import '../data/sights.dart';
 import '../../../core/widgets/not_found_view.dart';
 
 /// Trang chi tiết một điểm đến: ảnh, giới thiệu, thông tin, lưu ý, nguồn.
-class SightDetailScreen extends StatelessWidget {
+class SightDetailScreen extends StatefulWidget {
   final String id;
   const SightDetailScreen({super.key, required this.id});
+
+  @override
+  State<SightDetailScreen> createState() => _SightDetailScreenState();
+}
+
+class _SightDetailScreenState extends State<SightDetailScreen> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => SearchKeyword.clear());
+  }
 
   @override
   Widget build(BuildContext context) =>
       ValueListenableBuilder(valueListenable: AppLanguage.changes, builder: (context, _, __) => _page(context));
 
   Widget _page(BuildContext context) {
-    final sight = sightById(id);
+    final sight = sightById(widget.id);
     if (sight == null) {
       return NotFoundView(message: say('Điểm đến này không còn nữa', 'This place is no longer listed'));
     }

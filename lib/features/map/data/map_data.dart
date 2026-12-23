@@ -17,7 +17,8 @@ class MapPoint {
   final LatLng position;
   final String description;
 
-  /// Mã cơ sở trong sample_places, nếu điểm này là một cơ sở có trong app.
+  /// Mã cơ sở trong danh sách Dịch vụ. Null mà thuộc nhóm lưu trú, ăn uống, thuê xe
+  /// thì chính điểm này là một cơ sở (xem placeIdOf).
   final String? placeId;
 
   /// Phải đi tàu mới tới được, không chỉ đường bộ thẳng tới đó.
@@ -65,12 +66,6 @@ class MapPoint {
   String get mapLabel => say(name, shownName.split(' (').first);
 
   String get layerName => layerTitle(category);
-
-  /// Chữ để tìm kiếm. Khách chọn English vẫn tìm được bằng tên tiếng Việt.
-  String get searchText {
-    final vi = '$name ${mapLayers[category]?.label} $description';
-    return say(vi, '$vi $shownName $layerName $shownDescription');
-  }
 
   /// Đang mở cửa không. Null nếu chưa có giờ mở cửa.
   bool? isOpen([DateTime? now]) => isOpenAt(hours, now);
@@ -149,8 +144,8 @@ String layerTitle(String category) => say(mapLayers[category]?.label ?? '', mapL
 /// Mọi điểm đang hiện trên bản đồ: có sẵn trong app cộng với điểm admin thêm.
 List<MapPoint> get mapPoints => MapPoints.instance.all;
 
-const _askFirst = 'Vị trí theo OpenStreetMap. Nên gọi hỏi trước khi đến.';
-const _askFirstEn = 'Location from OpenStreetMap. Call before you go.';
+const _askFirst = 'Vị trí theo OpenStreetMap. Nên hỏi lại trước khi đến.';
+const _askFirstEn = 'Location from OpenStreetMap. Please check before you go.';
 
 /// Điểm có sẵn trong app. Chỉ ghim khi có vị trí thật: toạ độ lấy từ
 /// OpenStreetMap ngày 22/12/2026, riêng Chùa Hang đối chiếu thêm GPS trong ảnh.
@@ -336,12 +331,14 @@ const builtInPoints = <MapPoint>[
   ),
   MapPoint(
     id: 'stay_central',
-    name: 'Central Hotel',
+    name: 'Khách sạn Central Lý Sơn',
     category: 'stay',
     position: LatLng(15.3792, 109.0963),
+    // Cùng một khách sạn: trang đặt phòng cũng ghi thôn Tây, An Vĩnh.
+    placeId: 'h3',
     description: _askFirst,
     english: (
-      name: 'Central Hotel',
+      name: 'Central Lý Sơn Hotel',
       description: _askFirstEn,
     ),
   ),

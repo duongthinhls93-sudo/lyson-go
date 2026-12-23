@@ -4,9 +4,12 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../core/services/language.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/utils/open_hours.dart';
 import '../../../core/widgets/favorite_button.dart';
 import '../../../core/widgets/pressable.dart';
+import '../../booking/data/places.dart';
 import '../../booking/screens/booking_screen.dart';
+import '../../booking/widgets/availability_badge.dart';
 import '../../listen/data/audio_guides.dart' show audioGuideFor, listenFromApp;
 import '../../sights/data/sights.dart';
 import '../data/map_data.dart';
@@ -32,26 +35,28 @@ class PlaceSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final sight = sightById(point.id);
+    final place = placeOf(point);
     final guide = audioGuideFor(point.id);
-    final isPort = point.id == 'sight_cang';
-    final open = point.isOpen();
-    final detail = point.placeId != null ? '/place/${point.placeId}' : (sight == null ? null : '/sight/${sight.id}');
-    final secondary = isPort
-        ? OutlinedButton(onPressed: () => BookingScreen.open(context, 'tau'), child: Text(say('Lịch tàu', 'Ferry times')))
-        : detail == null
-            ? null
-            : OutlinedButton(onPressed: () => context.push(detail), child: Text(say('Chi tiết', 'Details')));
-    final primary = point.needsBoat
-        ? ElevatedButton.icon(
-            onPressed: onShowPort,
-            icon: const Icon(LucideIcons.ship, size: 18),
-            label: Text(say('Xem bến tàu', 'Go to port')),
-          )
-        : ElevatedButton.icon(
-            onPressed: onDirections,
-            icon: const Icon(LucideIcons.navigation, size: 18),
-            label: Text(say('Chỉ đường', 'Directions')),
-          );
+    final hours = place == null ? point.shownHours : (place.hasHours ? place.shownHours : '');
+    final open = place == null ? point.isOpen() : isOpenAt(place.hours);
+    final phone = place == null ? point.phone : (place.hasPhone ? place.phone : '');
+    final about = point.shownDescription.isNotEmpty ? point.shownDescription : place?.shownDescription ?? '';
+    final detail = place != null ? '/place/${place.id}' : (sight == null ? null : '/sight/${sight.id}');
+    final actions = [
+      point.needsBoat
+          ? _Action(LucideIcons.ship, say('Xem bến tàu', 'Go to port'), onShowPort, main: true)
+          : _Action(LucideIcons.navigation, say('Chỉ đường', 'Directions'), onDirections, main: true),
+      if (phone.isNotEmpty)
+        _Action(
+          LucideIcons.phone,
+          say('Gọi', 'Call'),
+          () => launchUrl(Uri(scheme: 'tel', path: phone.replaceAll(RegExp(r'[^0-9+]'), ''))),
+        ),
+      if (point.id == 'sight_cang')
+        _Action(LucideIcons.clock, say('Lịch tàu', 'Ferry times'), () => BookingScreen.open(context, 'tau'))
+      else if (detail != null)
+        _Action(LucideIcons.info, say('Chi tiết', 'Details'), () => context.push(detail)),
+    ];
     return GestureDetector(
       onVerticalDragEnd: (d) {
         if ((d.primaryVelocity ?? 0) > 150) onClose();
@@ -110,13 +115,13 @@ class PlaceSheet extends StatelessWidget {
                           const SizedBox(width: 6),
                           Expanded(
                             child: Text(
-                              sight?.shownArea ?? point.layerName,
+                              sight?.shownArea ?? (place == null ? point.layerName : '${point.layerName} · ${place.shownArea}'),
                               style: const TextStyle(fontSize: 13, color: AppColors.muted),
                             ),
                           ),
                         ],
                       ),
-                      if (point.hours.isNotEmpty)
+                      if (hours.isNotEmpty)
                         Padding(
                           padding: const EdgeInsets.only(top: 6),
                           child: Row(
@@ -130,9 +135,9 @@ class PlaceSheet extends StatelessWidget {
                               Expanded(
                                 child: Text(
                                   switch (open) {
-                                    true => '${say('Đang mở cửa', 'Open now')} · ${point.shownHours}',
-                                    false => '${say('Đã đóng cửa', 'Closed')} · ${point.shownHours}',
-                                    null => point.shownHours,
+                                    true => '${say('Đang mở cửa', 'Open now')} · $hours',
+                                    false => '${say('Đã đóng cửa', 'Closed')} · $hours',
+                                    null => hours,
                                   },
                                   style: TextStyle(
                                     fontSize: 13,
@@ -144,6 +149,11 @@ class PlaceSheet extends StatelessWidget {
                             ],
                           ),
                         ),
+                      if (phone.isNotEmpty || place != null)
+                        _line(LucideIcons.phone,
+                            phone.isEmpty ? say('Chưa có số điện thoại', 'No phone number yet') : phone),
+                      if (place != null && place.hasPrice) _line(LucideIcons.banknote, place.shownPrice),
+                      if (place != null) AvailabilityBadge(place),
                       if (guide != null)
                         Pressable(
                           onTap: () => context.push('/listen/${point.id}', extra: listenFromApp),
@@ -170,36 +180,18 @@ class PlaceSheet extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 10),
-            if (point.description.isNotEmpty)
+            if (about.isNotEmpty)
               Text(
-                point.shownDescription,
+                about,
+                maxLines: 3,
+                overflow: TextOverflow.ellipsis,
                 style: const TextStyle(fontSize: 13.5, height: 1.4, color: AppColors.textSecondary),
-              ),
-            if (point.phone.isNotEmpty)
-              Pressable(
-                onTap: () => launchUrl(Uri(scheme: 'tel', path: point.phone.replaceAll(RegExp(r'[^0-9+]'), ''))),
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(minHeight: 44),
-                  child: Row(
-                    children: [
-                      const Icon(LucideIcons.phone, size: 16, color: AppColors.teal),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text(
-                          '${say('Gọi', 'Call')} ${point.phone}',
-                          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.teal),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
               ),
             const SizedBox(height: 14),
             Row(
-              spacing: 10,
+              spacing: 8,
               children: [
-                if (secondary != null) Expanded(flex: 4, child: _sized(secondary)),
-                Expanded(flex: 5, child: _sized(primary)),
+                for (final a in actions) Expanded(child: a),
               ],
             ),
           ],
@@ -208,17 +200,51 @@ class PlaceSheet extends StatelessWidget {
     );
   }
 
-  static Widget _sized(Widget button) => Theme(
-        data: ThemeData(
-          fontFamily: AppTheme.fontFamily,
-          elevatedButtonTheme: ElevatedButtonThemeData(style: _style(AppTheme.light.elevatedButtonTheme.style!)),
-          outlinedButtonTheme: OutlinedButtonThemeData(style: _style(AppTheme.light.outlinedButtonTheme.style!)),
+  static Widget _line(IconData icon, String text) => Padding(
+        padding: const EdgeInsets.only(top: 6),
+        child: Row(
+          children: [
+            Icon(icon, size: 14, color: AppColors.teal),
+            const SizedBox(width: 6),
+            Expanded(child: Text(text, style: const TextStyle(fontSize: 13, color: AppColors.textSecondary))),
+          ],
         ),
-        child: button,
       );
+}
 
-  static ButtonStyle _style(ButtonStyle base) => base.copyWith(
-        minimumSize: const WidgetStatePropertyAll(Size(0, 48)),
-        padding: const WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 10)),
-      );
+/// Nút ở đáy bảng: hình trên, chữ dưới, để ba nút vừa một hàng trên máy hẹp.
+class _Action extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+  final bool main;
+  const _Action(this.icon, this.label, this.onTap, {this.main = false});
+
+  @override
+  Widget build(BuildContext context) {
+    final color = main ? Colors.white : AppColors.teal;
+    return Pressable(
+      onTap: onTap,
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 56),
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+        decoration: BoxDecoration(
+          color: main ? AppColors.teal : AppColors.surface,
+          border: Border.all(color: AppColors.teal),
+          borderRadius: BorderRadius.circular(14),
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(icon, size: 19, color: color),
+            const SizedBox(height: 3),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(label, style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: color)),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }

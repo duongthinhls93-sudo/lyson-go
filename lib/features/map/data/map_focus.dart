@@ -10,4 +10,7 @@ class MapFocus {
 
   /// Yêu cầu mở sẵn một lớp, ví dụ 'util' (Tiện ích).
   static final layer = ValueNotifier<String?>(null);
+
+  /// Yêu cầu đưa mọi nơi khớp với từ khoá đang tìm vào khung nhìn.
+  static final results = ValueNotifier<bool>(false);
 }

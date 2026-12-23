@@ -2,7 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../../../core/data/spots.dart';
 import '../../../core/services/language.dart';
+import '../../../core/services/search_keyword.dart';
+import '../../../core/widgets/search_again.dart';
+import '../../map/data/map_focus.dart';
 import '../../../core/widgets/language_switch.dart';
 import '../../../core/data/service_kinds.dart';
 import '../../../core/theme/app_theme.dart';
@@ -21,7 +25,9 @@ class BookingScreen extends StatefulWidget {
   /// Mục cần mở khi vào tab Dịch vụ từ nơi khác: tau, stay, eat, tour, bike.
   static final requestedSegment = ValueNotifier<String?>(null);
 
-  static void open(BuildContext context, String segment) {
+  /// Mở mục khác thì bỏ từ khoá cũ, trừ khi đi từ kết quả tìm kiếm sang.
+  static void open(BuildContext context, String segment, {bool keepKeyword = false}) {
+    if (!keepKeyword) SearchKeyword.text.value = '';
     requestedSegment.value = segment;
     context.go('/booking');
   }
@@ -34,6 +40,7 @@ class _BookingScreenState extends State<BookingScreen> {
   String _seg = 'tau';
   String _areaFilter = 'all';
   String _sortBy = 'name';
+  final _search = KeywordController();
 
   @override
   void initState() {
@@ -60,13 +67,14 @@ class _BookingScreenState extends State<BookingScreen> {
   @override
   void dispose() {
     BookingScreen.requestedSegment.removeListener(_applyRequestedSegment);
+    _search.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) =>
       ListenableBuilder(
-        listenable: Listenable.merge([AppLanguage.changes, Places.instance]),
+        listenable: Listenable.merge([AppLanguage.changes, Places.instance, SearchKeyword.text]),
         builder: (context, _) => _page(context),
       );
 
@@ -159,7 +167,13 @@ class _BookingScreenState extends State<BookingScreen> {
   }
 
   List<Place> _filteredPlaces(String category) {
-    var places = allPlaces.where((p) => p.category == category).toList();
+    var places = [
+      if (SearchKeyword.isEmpty)
+        ...allPlaces.where((p) => p.category == category)
+      else
+        for (final s in searchSpots(_search.text))
+          if (s.place case final p? when p.category == category) p,
+    ];
     if (_areaFilter == 'dao_lon') {
       places = places.where((p) => p.area.contains('Đảo Lớn') || p.area.contains('An Vĩnh') || p.area.contains('An Hải') || p.area.contains('Bến Đình')).toList();
     } else if (_areaFilter == 'dao_be') {
@@ -177,17 +191,70 @@ class _BookingScreenState extends State<BookingScreen> {
 
   Widget _buildPlaceSection(String category) {
     final places = _filteredPlaces(category);
+    final onMap = places.where((p) => pointOf(p.id) != null).length;
+    final kind = ServiceKind.of(category)?.title ?? '';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        TextField(
+          controller: _search,
+          textInputAction: TextInputAction.search,
+          decoration: InputDecoration(
+            hintText: say('Tìm trong $kind', 'Search in $kind'),
+            prefixIcon: const Icon(LucideIcons.search, size: 20),
+            suffixIcon: _search.text.isEmpty
+                ? null
+                : IconButton(
+                    icon: const Icon(LucideIcons.x, size: 20),
+                    tooltip: say('Xoá chữ đã gõ', 'Clear search'),
+                    onPressed: _search.clear,
+                  ),
+          ),
+        ),
+        if (SearchKeyword.isEmpty && SearchKeyword.last.isNotEmpty)
+          const Padding(padding: EdgeInsets.only(top: 8), child: SearchAgain()),
+        const SizedBox(height: 12),
         _buildAreaFilter(),
         const SizedBox(height: 8),
         _buildSortChips(),
         const SizedBox(height: 12),
+        if (onMap > 0) ...[
+          OutlinedButton.icon(
+            onPressed: () {
+              if (SearchKeyword.isEmpty) {
+                MapFocus.layer.value = category;
+              } else {
+                MapFocus.results.value = true;
+              }
+              context.go('/map');
+            },
+            icon: const Icon(LucideIcons.map, size: 18),
+            label: Text(say('Xem $onMap nơi trên bản đồ', 'Show $onMap on the map')),
+          ),
+          const SizedBox(height: 12),
+        ],
         if (places.isEmpty)
           Padding(
-            padding: const EdgeInsets.all(20),
-            child: Center(child: Text(say('Không có kết quả', 'No results'), style: TextStyle(color: AppColors.muted))),
+            padding: const EdgeInsets.symmetric(vertical: 20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  SearchKeyword.isEmpty
+                      ? say('Không có kết quả', 'No results')
+                      : say('Không có "${_search.text.trim()}" trong $kind', 'No "${_search.text.trim()}" in $kind'),
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(fontSize: 14, color: AppColors.muted),
+                ),
+                if (!SearchKeyword.isEmpty) ...[
+                  const SizedBox(height: 12),
+                  OutlinedButton(
+                    onPressed: () => context.push('/search'),
+                    child: Text(say('Tìm trong cả app', 'Search the whole app')),
+                  ),
+                ],
+              ],
+            ),
           )
         else
           ...places.map((p) => _buildPlaceCard(p)),

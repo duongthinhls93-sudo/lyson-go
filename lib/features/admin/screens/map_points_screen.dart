@@ -9,6 +9,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/open_hours.dart';
 import '../../../core/widgets/choice_pill.dart';
 import '../../booking/data/places.dart';
+import '../../booking/data/sample_places.dart' show Place;
 import '../../map/data/geo_text.dart';
 import '../../map/data/map_data.dart';
 import '../../map/data/map_focus.dart';
@@ -33,16 +34,18 @@ class _MapPointsScreenState extends State<MapPointsScreen> {
     if (Account.instance.isSignedIn) _points.refresh(force: true);
   }
 
-  void _edit([MapPoint? point]) => Navigator.of(context).push(
-        MaterialPageRoute<void>(fullscreenDialog: true, builder: (_) => MapPointForm(point: point)),
+  void _edit([MapPoint? point, Place? place]) => Navigator.of(context).push(
+        MaterialPageRoute<void>(fullscreenDialog: true, builder: (_) => MapPointForm(point: point, place: place)),
       );
 
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: Listenable.merge([Account.instance, _points]),
+      listenable: Listenable.merge([Account.instance, _points, Places.instance]),
       builder: (context, _) {
         final signedIn = Account.instance.isSignedIn;
+        final missing =
+            allPlaces.where((p) => mapLayers.containsKey(p.category) && pointOf(p.id) == null).toList();
         final hidden = builtInPoints.where((p) => _points.isHidden(p.id)).toList();
         return Scaffold(
           appBar: AppBar(leading: homeLeading(context, to: '/admin'), title: const Text('Điểm trên bản đồ')),
@@ -65,6 +68,24 @@ class _MapPointsScreenState extends State<MapPointsScreen> {
               : ListView(
                   padding: const EdgeInsets.fromLTRB(0, 8, 0, 96),
                   children: [
+                    if (missing.isNotEmpty) ...[
+                      _title('Cơ sở chưa có vị trí (${missing.length})'),
+                      const Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 16),
+                        child: Text(
+                          'Đến tận nơi, bấm vào tên rồi bấm "Tôi đang đứng ở đây". Khách sẽ chỉ đường được tới đó.',
+                          style: TextStyle(fontSize: 13, height: 1.4, color: AppColors.muted),
+                        ),
+                      ),
+                      for (final p in missing)
+                        ListTile(
+                          onTap: () => _edit(null, p),
+                          leading: const Icon(LucideIcons.mapPinOff, size: 22, color: AppColors.muted),
+                          title: Text(p.name, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
+                          subtitle: Text(p.address, style: const TextStyle(fontSize: 13, color: AppColors.muted)),
+                          trailing: const Icon(LucideIcons.mapPinPlus, size: 19, color: AppColors.teal),
+                        ),
+                    ],
                     for (final e in mapLayers.entries)
                       if (mapPoints.where((p) => p.category == e.key).toList() case final list when list.isNotEmpty) ...[
                         _title('${e.value.label} (${list.length})'),
@@ -119,7 +140,10 @@ class _MapPointsScreenState extends State<MapPointsScreen> {
 
 class MapPointForm extends StatefulWidget {
   final MapPoint? point;
-  const MapPointForm({super.key, this.point});
+
+  /// Thêm vị trí cho một cơ sở đã có trong app: điền sẵn tên, loại, số điện thoại.
+  final Place? place;
+  const MapPointForm({super.key, this.point, this.place});
 
   @override
   State<MapPointForm> createState() => _MapPointFormState();
@@ -127,7 +151,7 @@ class MapPointForm extends StatefulWidget {
 
 class _MapPointFormState extends State<MapPointForm> {
   late final _old = widget.point;
-  late String _category = _old?.category ?? 'util';
+  late String _category = _old?.category ?? widget.place?.category ?? 'util';
   late String? _placeId = _old?.placeId;
   late LatLng? _position = _old?.position;
   late final _name = TextEditingController(text: _old?.name);
@@ -139,6 +163,12 @@ class _MapPointFormState extends State<MapPointForm> {
   bool _locating = false;
   String? _whereNote;
   String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.place case final place?) _pickPlace(place.id);
+  }
 
   static String _format(LatLng p) => '${p.latitude.toStringAsFixed(6)}, ${p.longitude.toStringAsFixed(6)}';
 
@@ -180,7 +210,7 @@ class _MapPointFormState extends State<MapPointForm> {
 
   void _pickPlace(String? id) => setState(() {
         _placeId = id;
-        final p = allPlaces.where((p) => p.id == id).firstOrNull;
+        final p = id == null ? null : placeById(id);
         if (p == null) return;
         _name.text = p.name;
         if (p.hasPhone) _phone.text = p.phone;
@@ -269,7 +299,10 @@ class _MapPointFormState extends State<MapPointForm> {
 
   @override
   Widget build(BuildContext context) {
-    final places = allPlaces.where((p) => p.category == _category).toList();
+    // Chỉ những cơ sở chưa ghim, để một cơ sở không có hai vị trí.
+    final places = allPlaces
+        .where((p) => p.category == _category && (p.id == _old?.placeId || pointOf(p.id) == null))
+        .toList();
     final p = _position;
     return Scaffold(
       appBar: AppBar(

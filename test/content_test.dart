@@ -10,7 +10,7 @@ import 'package:lyson_go/features/booking/data/ferry_service.dart';
 import 'package:lyson_go/features/booking/data/sample_places.dart';
 import 'package:lyson_go/features/chat/data/chat_knowledge.dart';
 import 'package:lyson_go/features/chat/data/chat_service.dart';
-import 'package:lyson_go/features/home/screens/search_screen.dart';
+import 'package:lyson_go/core/data/spots.dart';
 import 'package:lyson_go/features/map/data/tile_cache.dart';
 
 FerrySchedule _schedule({required String level, bool suspended = false}) => FerrySchedule.fromJson({
@@ -140,10 +140,10 @@ void main() {
 
   test('tìm kiếm không dấu và tìm được điểm đến', () {
     expect(foldVi('Hải Sản ĐẢO'), 'hai san dao');
-    expect(searchPlaces('hai san'), isNotEmpty);
-    expect(searchPlaces('Hải sản').length, searchPlaces('hai san').length);
-    expect(searchSights('chua hang').single.name, 'Chùa Hang');
-    expect(searchSights(''), isEmpty);
+    expect(searchSpots('hai san'), isNotEmpty);
+    expect(searchSpots('Hải sản').length, searchSpots('hai san').length);
+    expect(searchSpots('chua hang').first.sight?.name, 'Chùa Hang');
+    expect(searchSpots(''), isEmpty);
   });
 
   test('gói bản đồ offline đủ ô, gồm cả Đảo Bé', () {

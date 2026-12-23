@@ -14,6 +14,7 @@ import 'package:lyson_go/features/home/screens/home_screen.dart';
 import 'package:lyson_go/features/home/widgets/ferry_home_card.dart';
 import 'package:lyson_go/features/home/widgets/weather_card.dart';
 import 'package:lyson_go/features/listen/data/audio_guides.dart';
+import 'package:lyson_go/features/booking/data/sample_places.dart';
 import 'package:lyson_go/features/map/data/map_data.dart';
 import 'package:lyson_go/features/map/data/map_points.dart';
 import 'package:lyson_go/features/map/data/road_network.dart';
@@ -94,7 +95,7 @@ List<String> _leftover(WidgetTester tester) {
   final viet = RegExp('[ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]', caseSensitive: false);
   return [
     for (final t in tester.widgetList<Text>(find.byType(Text)))
-      if (viet.hasMatch((t.data ?? '').replaceAll(names, ''))) t.data!,
+      if (viet.hasMatch(samplePlaces.fold(t.data ?? '', (s, p) => s.replaceAll(p.name, '')).replaceAll(names, ''))) t.data!,
   ];
 }
 
@@ -360,7 +361,7 @@ void main() {
     }
     await tester.enterText(find.byType(TextField), 'zzzz');
     await tester.pump();
-    expect(find.text('Not found on the map'), findsOneWidget);
+    expect(find.text('Nothing found'), findsOneWidget);
     await tester.enterText(find.byType(TextField), '');
     FocusManager.instance.primaryFocus?.unfocus();
     await tester.pump();

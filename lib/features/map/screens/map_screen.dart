@@ -11,13 +11,14 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/services/location_service.dart';
 import '../data/map_data.dart';
 import '../data/map_focus.dart';
-import '../data/map_points.dart';
-import '../../sights/data/sights.dart';
 import '../data/road_network.dart';
+import '../../booking/data/places.dart';
+import '../../sights/data/sights.dart' show sightById;
 import '../data/tile_cache.dart';
 import '../../../core/services/favorites.dart';
+import '../../../core/data/spots.dart';
 import '../../../core/services/language.dart';
-import '../../../core/utils/vi_text.dart';
+import '../../../core/services/search_keyword.dart';
 import '../../../core/widgets/choice_pill.dart';
 import '../../../core/widgets/language_switch.dart';
 import '../../../core/widgets/pressable.dart';
@@ -57,7 +58,14 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
   @override
   bool get wantKeepAlive => true;
 
+  /// Nơi khớp với từ khoá đang gõ, có hoặc chưa có vị trí.
+  List<Spot> _found = const [];
+
+  /// Đang tìm và có nơi khớp thì bản đồ chỉ hiện những nơi đó.
+  bool get _searching => _found.any((s) => s.point != null);
+
   List<MapPoint> get _filteredPoints {
+    if (_searching) return [for (final s in _found) if (s.point case final p?) p];
     return switch (_filter) {
       'all' => mapPoints,
       'saved' => mapPoints.where((p) => Favorites.instance.contains(p.id)).toList(),
@@ -67,17 +75,23 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
     };
   }
 
-  /// Điểm đến hợp với bộ lọc nhưng chưa có vị trí xác nhận để ghim.
-  List<Sight> get _unpinned => switch (_filter) {
-        'all' || 'sight' => sights.where((s) => !_pinned(s.id)).toList(),
-        'saved' => sights.where((s) => !_pinned(s.id) && Favorites.instance.contains(s.id)).toList(),
-        'audio' => sights.where((s) => !_pinned(s.id) && audioGuideFor(s.id) != null).toList(),
-        _ => const [],
-      };
-
-  static bool _pinned(String id) => mapPoints.any((p) => p.id == id);
+  /// Nơi hợp với bộ lọc nhưng chưa có vị trí xác nhận để ghim.
+  /// Tour không có một chỗ cố định nên không tính.
+  List<Spot> get _unpinned {
+    if (_searching) return _found.where((s) => s.point == null).toList();
+    return allSpots
+        .where((s) => s.point == null && s.category != 'tour')
+        .where((s) => switch (_filter) {
+              'all' => true,
+              'saved' => Favorites.instance.contains(s.id),
+              'audio' => audioGuideFor(s.id) != null,
+              _ => s.category == _filter,
+            })
+        .toList();
+  }
 
   void _setFilter(String value) {
+    SearchKeyword.text.value = '';
     setState(() {
       _filter = value;
       _selected = null;
@@ -93,17 +107,29 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
     if (value == 'all' || points.isEmpty) {
       _mapController.fitCamera(_islandFit);
     } else {
-      _mapController.fitCamera(CameraFit.coordinates(
+      _fitPoints(points);
+    }
+  }
+
+  void _fitPoints(List<MapPoint> points) => _mapController.fitCamera(CameraFit.coordinates(
         coordinates: [for (final p in points) p.position],
         padding: const EdgeInsets.fromLTRB(40, 170, 165, 110),
         maxZoom: 15.5,
       ));
-    }
+
+  /// Khách bấm tìm: một nơi thì mở luôn, nhiều nơi thì đưa hết vào khung nhìn.
+  void _showResults() {
+    _searchFocus.unfocus();
+    if (!_searching) return;
+    final points = _filteredPoints;
+    if (points.length == 1) return _selectPoint(points.single);
+    setState(() => _selected = null);
+    _fitPoints(points);
   }
 
   void _selectPoint(MapPoint point) {
     _searchFocus.unfocus();
-    _search.clear();
+    SearchKeyword.clear();
     setState(() {
       _selected = point;
       if (!_filteredPoints.contains(point)) _filter = 'all';
@@ -261,7 +287,7 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
   static String _formatDistance(double meters) => formatMeters(meters);
 
   bool _mapReady = false;
-  final _search = TextEditingController();
+  final _search = KeywordController();
   final _searchFocus = FocusNode();
 
   @override
@@ -269,9 +295,12 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
     super.initState();
     MapFocus.pointId.addListener(_applyFocus);
     MapFocus.layer.addListener(_applyFocus);
+    MapFocus.results.addListener(_applyFocus);
     Favorites.instance.addListener(_changed);
-    MapPoints.instance.addListener(_pointsChanged);
-    _search.addListener(_changed);
+    // Báo cả khi điểm trên bản đồ đổi, vì cơ sở và điểm dùng chung dữ liệu.
+    Places.instance.addListener(_pointsChanged);
+    _found = searchSpots(_search.text);
+    _search.addListener(_keywordChanged);
     _searchFocus.addListener(_changed);
   }
 
@@ -279,10 +308,22 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
     if (mounted) setState(() {});
   }
 
+  void _keywordChanged() {
+    if (!mounted) return;
+    setState(() {
+      _found = searchSpots(_search.text);
+      if (_searching) {
+        _filter = 'all';
+        if (!_filteredPoints.contains(_selected)) _selected = null;
+      }
+    });
+  }
+
   /// Admin vừa thêm, sửa hoặc xoá điểm: cập nhật cả điểm đang chọn.
   void _pointsChanged() {
     if (!mounted) return;
     setState(() {
+      _found = searchSpots(_search.text);
       _selected = mapPoints.where((p) => p.id == _selected?.id).firstOrNull;
       if (!_filters.followedBy(_moreFilters).any((f) => f.$1 == _filter)) _filter = 'all';
     });
@@ -296,11 +337,17 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
       _clearRoute();
       _setFilter(mapLayers.containsKey(layer) ? layer : 'all');
     }
+    if (MapFocus.results.value) {
+      MapFocus.results.value = false;
+      _clearRoute();
+      _showResults();
+    }
     final id = MapFocus.pointId.value;
     if (id == null) return;
     final point = mapPoints.where((p) => p.id == id).firstOrNull;
     MapFocus.pointId.value = null;
     if (point == null) return;
+    SearchKeyword.clear();
     setState(() {
       _filter = 'all';
       _clearRoute();
@@ -314,8 +361,9 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
     _tracking?.cancel();
     MapFocus.pointId.removeListener(_applyFocus);
     MapFocus.layer.removeListener(_applyFocus);
+    MapFocus.results.removeListener(_applyFocus);
     Favorites.instance.removeListener(_changed);
-    MapPoints.instance.removeListener(_pointsChanged);
+    Places.instance.removeListener(_pointsChanged);
     _search.dispose();
     _searchFocus.dispose();
     super.dispose();
@@ -377,7 +425,7 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
                 PlaceMarkers(
                   points: _filteredPoints,
                   selectedId: _selected?.id,
-                  keepAll: _filter != 'all',
+                  keepAll: _filter != 'all' || _searching,
                   onTap: _selectPoint,
                 ),
                 if (_route case final route?)
@@ -562,10 +610,7 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
               controller: _search,
               focusNode: _searchFocus,
               textInputAction: TextInputAction.search,
-              onSubmitted: (_) {
-                final found = _searchPoints();
-                if (found.isNotEmpty) _selectPoint(found.first);
-              },
+              onSubmitted: (_) => _showResults(),
               style: const TextStyle(fontSize: 14, color: AppColors.text),
               decoration: InputDecoration(
                 hintText: say('Tìm trên bản đồ Lý Sơn', 'Search the Lý Sơn map'),
@@ -595,38 +640,44 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
     );
   }
 
-  List<MapPoint> _searchPoints() =>
-      mapPoints
-      .where((p) => matchesVi(p.searchText, _search.text))
-      .toList();
-
   Widget _buildResults() {
-    final query = _search.text;
-    final found = _searchPoints();
-    final unpinned = sights.where((s) => !_pinned(s.id) && matchesVi(s.searchText, query)).toList();
+    final pinned = [for (final s in _found) if (s.point case final p?) p];
+    final unpinned = _found.where((s) => s.point == null).toList();
     return Material(
       color: AppColors.surface,
       borderRadius: BorderRadius.circular(16),
       clipBehavior: Clip.antiAlias,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          for (final p in found.take(5)) _pointTile(p, () => _selectPoint(p)),
-          for (final s in unpinned) _unpinnedTile(s, () => _openSight(s)),
-          if (found.isEmpty && unpinned.isEmpty)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 14, 16, 4),
-              child: Text(say('Không thấy trên bản đồ', 'Not found on the map'),
-                  style: const TextStyle(fontSize: 14, color: AppColors.muted)),
-            ),
-          TextButton(
-            onPressed: () {
-              _searchFocus.unfocus();
-              context.push('/search');
-            },
-            child: Text(say('Tìm quán ăn, chỗ ở', 'Search food and stays')),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxHeight: 340),
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (pinned.length > 1)
+                TextButton.icon(
+                  onPressed: _showResults,
+                  icon: const Icon(LucideIcons.map, size: 17),
+                  label: Text(say('Xem ${pinned.length} nơi trên bản đồ', 'Show ${pinned.length} places on the map')),
+                ),
+              for (final p in pinned.take(5)) _pointTile(p, () => _selectPoint(p)),
+              for (final s in unpinned.take(3)) _unpinnedTile(s, () => _openDetail(s)),
+              if (_found.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Text(say('Không tìm thấy kết quả', 'Nothing found'),
+                      style: const TextStyle(fontSize: 14, color: AppColors.muted)),
+                )
+              else if (pinned.length > 5 || unpinned.length > 3)
+                TextButton(
+                  onPressed: () {
+                    _searchFocus.unfocus();
+                    context.push('/search');
+                  },
+                  child: Text(say('Xem cả ${_found.length} kết quả', 'See all ${_found.length} results')),
+                ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
@@ -651,17 +702,17 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
         },
       );
 
-  Widget _unpinnedTile(Sight s, VoidCallback onTap) => ListTile(
+  Widget _unpinnedTile(Spot s, VoidCallback onTap) => ListTile(
         onTap: onTap,
         leading: const Icon(LucideIcons.mapPinOff, size: 20, color: AppColors.muted),
         title: Text(s.shownName, style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w600)),
-        subtitle: Text(say('Chưa có vị trí trên bản đồ', 'No map location yet'),
+        subtitle: Text('${s.kindName} · ${say('Chưa có vị trí trên bản đồ', 'No map location yet')}',
             style: const TextStyle(fontSize: 13, color: AppColors.muted)),
       );
 
-  void _openSight(Sight s) {
+  void _openDetail(Spot s) {
     _searchFocus.unfocus();
-    context.push('/sight/${s.id}');
+    if (s.route case final route?) context.push(route);
   }
 
   Future<void> _sheet(List<Widget> Function(BuildContext sheet) children) => showModalBottomSheet<void>(
@@ -721,10 +772,16 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
               Navigator.pop(sheet);
               _selectPoint(p);
             }),
+          if (points.isNotEmpty && unpinned.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(18, 16, 18, 4),
+              child: Text(say('Chưa có vị trí (${unpinned.length})', 'No map location yet (${unpinned.length})'),
+                  style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+            ),
           for (final s in unpinned)
             _unpinnedTile(s, () {
               Navigator.pop(sheet);
-              _openSight(s);
+              _openDetail(s);
             }),
           if (points.isEmpty && unpinned.isEmpty)
             Padding(

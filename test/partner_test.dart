@@ -11,6 +11,8 @@ import 'package:lyson_go/core/theme/app_theme.dart';
 import 'package:lyson_go/core/utils/money.dart';
 import 'package:lyson_go/features/account/data/account_sync.dart';
 import 'package:lyson_go/features/admin/screens/admin_partners_screen.dart';
+import 'package:lyson_go/features/admin/screens/map_points_screen.dart';
+import 'package:lyson_go/features/map/data/map_points.dart';
 import 'package:lyson_go/features/booking/data/places.dart';
 import 'package:lyson_go/features/booking/data/sample_places.dart';
 import 'package:lyson_go/features/booking/screens/place_detail_screen.dart';
@@ -111,10 +113,10 @@ void main() {
         await ask(place: '', name: 'Nhà mới');
         await signIn('chu@vidu.vn');
         final request = (await PartnerAdmin.requests())!.single;
+        final before = allPlaces.map((p) => p.id).toSet();
         await PartnerAdmin.approve(request);
         await PartnerAdmin.approve(request);
-        expect(allPlaces.length, samplePlaces.length + 1);
-        final p = allPlaces.last;
+        final p = allPlaces.where((p) => !before.contains(p.id)).single;
         expect((p.name, p.phone, p.hasPrice, p.priceUnit), ('Nhà mới', '0912 345 678', false, 'đêm'));
         expect((await PartnerAdmin.partners())!['coso@vidu.vn'], ['h1', p.id]);
         expect(RegExp(r'^[A-Za-z0-9_]+$').hasMatch(p.id), isTrue);
@@ -266,6 +268,26 @@ void main() {
           await signIn('coso@vidu.vn');
           await show(t, const PartnerScreen());
           expect(find.text('Phần này chưa mở'), findsOneWidget);
+        }));
+
+    testWidgets('chủ app ghim vị trí cho cơ sở chưa có', (t) => run(() async {
+          await signIn('chu@vidu.vn');
+          await show(t, const MapPointsScreen());
+          final missing = find.textContaining('Cơ sở chưa có vị trí (');
+          expect(missing, findsOneWidget);
+          await t.tap(find.text(placeById('h1')!.name));
+          await t.pumpAndSettle();
+          expect(find.widgetWithText(TextField, placeById('h1')!.name), findsOneWidget);
+          await t.enterText(find.byType(TextField).at(1), '15.3755, 109.1130');
+          await t.pump();
+          await t.ensureVisible(find.text('Lưu lên bản đồ'));
+          await t.pump();
+          await t.tap(find.text('Lưu lên bản đồ'));
+          await t.pumpAndSettle();
+          expect(pointOf('h1')?.position.latitude, 15.3755);
+          expect(placeOf(pointOf('h1')!)?.id, 'h1');
+          expect(t.takeException(), isNull);
+          MapPoints.instance.debugSet({});
         }));
 
     testWidgets('chủ app duyệt trên màn hình nhỏ, chữ to', (t) => run(() async {

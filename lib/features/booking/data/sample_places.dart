@@ -1,5 +1,6 @@
 import '../../../core/services/language.dart';
 import '../../../core/utils/money.dart' as money;
+import '../../map/data/map_data.dart' show MapPoint;
 
 /// Tình trạng do cơ sở tự báo.
 enum Availability { open, full, closed }
@@ -62,6 +63,21 @@ class Place {
       phone: '', description: '', tags: '', priceRange: missing, hours: '', imageUrl: '', //
     );
   }
+
+  /// Cơ sở mới chỉ có trên bản đồ, chưa có giá và giới thiệu.
+  static Place onMap(MapPoint p) {
+    final area = p.needsBoat ? 'Đảo Bé' : 'Đảo Lớn';
+    return Place(
+      id: p.id, name: p.name, category: p.category, area: area, address: area,
+      phone: p.phone, description: p.description, tags: '', priceRange: missing, hours: p.hours, imageUrl: '', //
+    );
+  }
+
+  /// Số điện thoại, giờ mở cửa còn thiếu thì lấy ở điểm trên bản đồ.
+  Place filledFrom(MapPoint p) => withInfo({
+        if (!hasPhone && p.phone.isNotEmpty) 'phone': p.phone,
+        if (!hasHours && p.hours.isNotEmpty) 'hours': p.hours,
+      });
 
   /// Đè phần cơ sở tự cập nhật. Ô cơ sở để trống là không có, không lấy lại thông tin cũ.
   Place withInfo(Map<String, dynamic> j) {
@@ -174,13 +190,13 @@ const samplePlaces = [
     name: 'Khách sạn Central Lý Sơn',
     category: 'stay',
     area: 'An Vĩnh, Đảo Lớn',
-    address: 'Thôn Đông, An Vĩnh, Lý Sơn, Quảng Ngãi',
+    address: 'Thôn Tây, An Vĩnh, Lý Sơn, Quảng Ngãi',
     phone: '[cần cập nhật]',
     description:
-        'Khách sạn tiêu chuẩn tại trung tâm đảo Lớn. '
+        'Khách sạn tiêu chuẩn trên Đảo Lớn. '
         'Phòng có điều hòa, wifi, nước nóng, TV. '
-        'Gần chợ Lý Sơn và các quán ăn. Phù hợp gia đình.',
-    tags: 'Trung tâm · Tiện nghi · Gia đình',
+        'Phù hợp gia đình.',
+    tags: 'Tiện nghi · Gia đình',
     priceRange: '[cần cập nhật]',
     hours: 'Nhận phòng từ 14:00',
     imageUrl: 'assets/images/h3.webp',

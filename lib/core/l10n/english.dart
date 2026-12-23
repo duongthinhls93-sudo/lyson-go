@@ -39,9 +39,14 @@ const englishTexts = <String, String>{
   'Bungalow sát biển · Lặn san hô': 'Seaside bungalows · Snorkeling',
   'Nhận phòng từ 14:00': 'Check-in from 14:00',
   'Khách sạn Central Lý Sơn': 'Central Lý Sơn Hotel',
-  'Khách sạn tiêu chuẩn tại trung tâm đảo Lớn. Phòng có điều hòa, wifi, nước nóng, TV. Gần chợ Lý Sơn và các quán ăn. Phù hợp gia đình.':
-      'A standard hotel in the center of the main island. Rooms have air conditioning, Wi-Fi, hot water and TV. Near Lý Sơn market and places to eat. Good for families.',
-  'Trung tâm · Tiện nghi · Gia đình': 'Central · Comfortable · Family',
+  'Khách sạn tiêu chuẩn trên Đảo Lớn. Phòng có điều hòa, wifi, nước nóng, TV. Phù hợp gia đình.':
+      'A standard hotel on the main island. Rooms have air conditioning, Wi-Fi, hot water and TV. Good for families.',
+  'Tiện nghi · Gia đình': 'Comfortable · Family',
+  'Đảo Lớn': 'Main island',
+  'Vị trí theo OpenStreetMap. Nên hỏi lại trước khi đến.': 'Location from OpenStreetMap. Please check before you go.',
+  'Khách sạn Mường Thanh': 'Mường Thanh Hotel',
+  'Khách sạn Lý Sơn': 'Lý Sơn Hotel',
+  'Khách sạn Hiệp Sĩ': 'Hiệp Sĩ Hotel',
   'An Hải, Đảo Lớn': 'An Hải, main island',
   'Khách sạn mới xây với view biển đẹp phía Nam đảo. Phòng rộng, có ban công hướng biển, bể bơi. Nhà hàng phục vụ hải sản và bữa sáng.':
       'A newly built hotel with a lovely sea view on the south side of the island. Spacious rooms with sea-facing balconies, and a swimming pool. The restaurant serves seafood and breakfast.',

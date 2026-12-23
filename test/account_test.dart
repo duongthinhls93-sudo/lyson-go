@@ -128,6 +128,7 @@ class FakeFirebase {
     final allowed = newRules &&
         switch (doc) {
           'meta/partners' => partnerRules,
+          _ when group == 'map_points' => read || admin,
           _ when group == 'places' => partnerRules && (read || owner),
           _ when group == 'place_info' => partnerRules && (read || admin || runs.contains(id)),
           _ when group == 'partners' => partnerRules && (owner || (id == who && r.method != 'PATCH')),

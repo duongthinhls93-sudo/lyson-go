@@ -26,6 +26,7 @@ import 'package:lyson_go/features/handbook/data/handbook_data.dart';
 import 'package:lyson_go/features/handbook/screens/handbook_screen.dart';
 import 'package:lyson_go/features/help/data/help_topics.dart';
 import 'package:lyson_go/features/help/screens/help_screen.dart';
+import 'package:lyson_go/core/data/spots.dart';
 import 'package:lyson_go/features/home/screens/search_screen.dart';
 import 'package:lyson_go/features/itinerary/data/itinerary_data.dart';
 import 'package:lyson_go/features/itinerary/screens/itinerary_detail_screen.dart';
@@ -325,9 +326,9 @@ void main() {
 
   test('gợi ý tìm kiếm tiếng Anh nào cũng có kết quả', () {
     for (final q in SearchScreen.suggestions) {
-      expect(searchPlaces(q).length + searchSights(q).length, greaterThan(0), reason: q);
+      expect(searchSpots(q), isNotEmpty, reason: q);
     }
-    expect(searchPlaces('hải sản'), isNotEmpty);
+    expect(searchSpots('hải sản'), isNotEmpty);
   });
 
   group('trợ lý', () {
