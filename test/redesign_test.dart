@@ -148,6 +148,14 @@ void main() {
         expect(find.text('Xem chuyến khác'), findsOneWidget);
         expect(find.textContaining('Cần kiểm tra lại với cảng Sa Kỳ'), findsOneWidget);
 
+        expect(find.text('Nhắc tôi giờ ra cảng'), findsNWidgets(2));
+        await tester.tap(find.text('Nhắc tôi giờ ra cảng').first);
+        await tester.pumpAndSettle();
+        expect(find.textContaining('Có mặt ở cảng Sa Kỳ lúc'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+        await tester.tapAt(const Offset(10, 10));
+        await tester.pumpAndSettle();
+
         // Trang cảng không ghi số ghế: không được nói là hết chỗ.
         await tester.tap(find.bySemanticsLabel(RegExp('Đổi chiều')));
         await tester.pump();

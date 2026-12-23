@@ -18,13 +18,32 @@ DateTime vnNow() {
   return DateTime(t.year, t.month, t.day, t.hour, t.minute);
 }
 
-/// Chuyến tàu rời đảo của khách và giờ phải có mặt ở cảng. Mọi giờ là giờ Việt Nam.
+/// Một chuyến tàu của khách và giờ phải có mặt ở cảng. Mọi giờ là giờ Việt Nam.
 class Departure {
   final FerryLeg leg;
   final DateTime boatAt;
   final LegState state;
 
-  const Departure({required this.leg, required this.boatAt, required this.state});
+  /// Chuyến ra đảo, đi từ cảng Sa Kỳ.
+  final bool outbound;
+
+  const Departure({required this.leg, required this.boatAt, required this.state, this.outbound = false});
+
+  /// Từ một chuyến trong lịch tàu. Null khi đã tới giờ có mặt ở cảng hoặc giờ tàu không đọc được.
+  static Departure? ofTrip(FerryTrip trip, String date, DateTime now) {
+    final day = DateTime.tryParse(date), at = minutesOf(trip.depart);
+    if (day == null || at == null) return null;
+    final d = Departure(
+      leg: FerryLeg.of(trip),
+      boatAt: DateTime(day.year, day.month, day.day, at ~/ 60, at % 60),
+      state: LegState.ok,
+      outbound: trip.from == 'Sa Kỳ',
+    );
+    return now.isBefore(d.portAt) ? d : null;
+  }
+
+  String get portName => outbound ? 'cảng Sa Kỳ' : 'cảng Bến Đình';
+  String get _place => outbound ? PortInfo.saKyAddress : PortInfo.benDinhAddress;
 
   DateTime get portAt => boatAt.subtract(const Duration(minutes: portLeadMinutes));
 
@@ -79,10 +98,12 @@ String spell(Duration d) {
 
 String hm(DateTime t) => clock(t.hour * 60 + t.minute);
 
-String _title(Departure d) => 'Có mặt ở cảng Bến Đình, tàu ${d.leg.depart}';
+String _title(Departure d) => 'Có mặt ở ${d.portName}, tàu ${d.leg.depart}';
+
+String _location(Departure d) => 'C${d.portName.substring(1)}, ${d._place}';
 
 String _details(Departure d) =>
-    'Tàu ${d.leg.boat}, Lý Sơn → Sa Kỳ, chạy lúc ${d.leg.depart}. Cần kiểm tra lại với cảng Sa Kỳ trước khi đi: '
+    'Tàu ${d.leg.boat}, ${d.outbound ? 'Sa Kỳ → Lý Sơn' : 'Lý Sơn → Sa Kỳ'}, chạy lúc ${d.leg.depart}. Cần kiểm tra lại với cảng Sa Kỳ trước khi đi: '
     '${PortInfo.saKyPhoneLabel}. Cảng Bến Đình: ${PortInfo.benDinhPhoneLabel}.';
 
 /// Giờ quốc tế (UTC) theo dạng của file lịch: 20261223T070000Z.
@@ -101,12 +122,12 @@ String calendarFile(Departure d, {required DateTime createdUtc}) {
     'PRODID:-//Ly Son Go//VI',
     'BEGIN:VEVENT',
     // Mã theo ngày: thêm lại sau khi đổi tàu thì lịch có thể ghi đè nhắc cũ.
-    'UID:lysongo-ve-${isoDate(d.boatAt)}',
+    'UID:lysongo-${d.outbound ? 'di' : 've'}-${isoDate(d.boatAt)}',
     'DTSTAMP:$stamp',
     'DTSTART:${_utc(d.portAt)}',
     'DTEND:${_utc(d.boatAt)}',
     'SUMMARY:${esc(_title(d))}',
-    'LOCATION:${esc('Cảng Bến Đình, Lý Sơn')}',
+    'LOCATION:${esc(_location(d))}',
     'DESCRIPTION:${esc(_details(d))}',
     for (final before in [60, 30]) ...[
       'BEGIN:VALARM',
@@ -142,5 +163,5 @@ Uri googleCalendarLink(Departure d) => Uri.https('calendar.google.com', '/calend
       'text': _title(d),
       'dates': '${_utc(d.portAt)}/${_utc(d.boatAt)}',
       'details': _details(d),
-      'location': 'Cảng Bến Đình, Lý Sơn',
+      'location': _location(d),
     });

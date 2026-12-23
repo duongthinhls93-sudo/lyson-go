@@ -13,6 +13,8 @@ import 'package:lyson_go/features/booking/screens/place_detail_screen.dart';
 import 'package:lyson_go/features/ferry/widgets/sea_status_banner.dart';
 import 'package:lyson_go/features/ferry/widgets/suspended_day_notice.dart';
 import 'package:lyson_go/features/handbook/screens/handbook_screen.dart';
+import 'package:lyson_go/features/help/data/help_topics.dart';
+import 'package:lyson_go/features/help/screens/help_screen.dart';
 import 'package:lyson_go/features/home/screens/home_screen.dart';
 import 'package:lyson_go/features/itinerary/data/itinerary_data.dart';
 import 'package:lyson_go/features/itinerary/screens/itinerary_detail_screen.dart';
@@ -99,6 +101,7 @@ void main() {
       return const PassportScreen();
     },
     'Cẩm nang': () => const HandbookScreen(),
+    'Trợ giúp': () => const HelpScreen(),
     'Cá nhân': () => const AccountScreen(),
     'Cơ sở': () => PlaceDetailScreen(placeId: samplePlaces.first.id),
   };
@@ -117,6 +120,19 @@ void main() {
       });
     }
   }
+
+  testWidgets('Mở hết các mục Trợ giúp không tràn', (tester) async {
+    tester.view.physicalSize = const Size(320, 12000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(_app(const HelpScreen(), scale: 1.5));
+    for (final t in [...troubleTopics, ...howToTopics]) {
+      await tester.tap(find.text(t.title));
+      await tester.pumpAndSettle();
+      expect(find.text(t.steps.last), findsOneWidget);
+    }
+    expect(tester.takeException(), isNull);
+  });
 
   testWidgets('Mở hết các thẻ đặc sản không tràn', (tester) async {
     tester.view.physicalSize = const Size(320, 9000);

@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
-import '../../map/data/map_focus.dart';
-import '../../booking/screens/booking_screen.dart';
+import '../../../core/router/open_route.dart';
 import '../../../core/theme/app_theme.dart';
 import '../data/chat_service.dart';
 import '../data/chat_knowledge.dart';
@@ -66,22 +65,6 @@ class _ChatScreenState extends State<ChatScreen> {
         );
       }
     });
-  }
-
-  void _openRoute(String route) {
-    final uri = Uri.parse(route);
-    final seg = uri.queryParameters['seg'];
-    const tabs = ['/home', '/map', '/booking', '/itinerary', '/account'];
-    if (uri.path == '/booking' && seg != null) {
-      BookingScreen.open(context, seg);
-    } else if (uri.path == '/map' && uri.queryParameters['layer'] != null) {
-      MapFocus.layer.value = uri.queryParameters['layer'];
-      context.go('/map');
-    } else if (tabs.contains(uri.path)) {
-      context.go(route);
-    } else {
-      context.push(route);
-    }
   }
 
   @override
@@ -266,7 +249,7 @@ class _ChatScreenState extends State<ChatScreen> {
             Padding(
               padding: const EdgeInsets.only(left: 36),
               child: Pressable(
-                onTap: () => _openRoute(msg.route!),
+                onTap: () => openAppRoute(context, msg.route!),
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                   decoration: BoxDecoration(

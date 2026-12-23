@@ -12,7 +12,7 @@ import '../../booking/data/ferry_service.dart';
 import '../../map/data/map_focus.dart';
 import '../data/departure.dart';
 import '../data/trip_plan.dart';
-import '../services/calendar_file.dart';
+import 'reminder_sheet.dart';
 
 /// Nhắc giờ ra cảng cho chuyến tàu về, tự đếm lại mỗi phút khi app đang mở.
 class DepartureCard extends StatefulWidget {
@@ -191,7 +191,7 @@ class _DepartureCardState extends State<DepartureCard> {
                     MapFocus.pointId.value = portPointId;
                     context.go('/map');
                   }),
-                if (!late) _button(LucideIcons.calendarPlus, 'Đặt chuông nhắc', () => _addToCalendar(context, d)),
+                if (!late) _button(LucideIcons.calendarPlus, 'Đặt chuông nhắc', () => showReminderSheet(context, d)),
               ],
             ],
           ),
@@ -205,59 +205,5 @@ class _DepartureCardState extends State<DepartureCard> {
         style: OutlinedButton.styleFrom(minimumSize: const Size(0, 44), padding: const EdgeInsets.symmetric(horizontal: 14)),
         icon: Icon(icon, size: 18),
         label: Text(label),
-      );
-
-  Future<void> _addToCalendar(BuildContext context, Departure d) => showModalBottomSheet<void>(
-        useRootNavigator: true,
-        context: context,
-        backgroundColor: AppColors.surface,
-        showDragHandle: true,
-        isScrollControlled: true,
-        builder: (sheet) => SafeArea(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(18, 0, 18, 16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                const Text('Đặt chuông nhắc', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
-                const SizedBox(height: 6),
-                const Text(
-                  'Khi app đã đóng thì app không tự reo được. Hãy lưu giờ này vào lịch của điện thoại để máy nhắc bạn.',
-                  style: TextStyle(fontSize: 14, height: 1.5, color: AppColors.textSecondary),
-                ),
-                const SizedBox(height: 8),
-                if (calendarFileSupported)
-                  ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: const Icon(LucideIcons.calendarPlus, color: AppColors.teal),
-                    title: const Text('Lịch trên điện thoại', style: TextStyle(fontWeight: FontWeight.w600)),
-                    subtitle: const Text('Tải một file nhỏ, mở ra rồi bấm lưu. Dùng được khi mất mạng.'),
-                    onTap: () {
-                      openCalendarFile(calendarFile(d, createdUtc: DateTime.now().toUtc()), 'ra-cang-${isoDate(d.boatAt)}.ics');
-                      Navigator.pop(sheet);
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Đã tải file lịch. Mở file và bấm lưu để máy nhắc bạn.')),
-                      );
-                    },
-                  ),
-                ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  leading: const Icon(LucideIcons.externalLink, color: AppColors.teal),
-                  title: const Text('Google Lịch', style: TextStyle(fontWeight: FontWeight.w600)),
-                  subtitle: const Text('Cần có mạng. Bấm Lưu trong Google Lịch.'),
-                  onTap: () {
-                    launchUrl(googleCalendarLink(d), mode: LaunchMode.externalApplication);
-                    Navigator.pop(sheet);
-                  },
-                ),
-                const SizedBox(height: 8),
-                const Text(
-                  'Lưu xong, hãy xem lại chuông nhắc đã bật chưa. Nếu bạn đổi tàu, xoá nhắc cũ rồi đặt lại.',
-                  style: TextStyle(fontSize: 13, height: 1.5, color: AppColors.muted),
-                ),
-              ],
-            ),
-          ),
-        ),
       );
 }

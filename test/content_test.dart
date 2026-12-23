@@ -1,3 +1,5 @@
+import 'package:lyson_go/features/help/data/help_topics.dart';
+import 'package:lyson_go/features/map/data/map_data.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -9,7 +11,6 @@ import 'package:lyson_go/features/booking/data/sample_places.dart';
 import 'package:lyson_go/features/chat/data/chat_knowledge.dart';
 import 'package:lyson_go/features/chat/data/chat_service.dart';
 import 'package:lyson_go/features/home/screens/search_screen.dart';
-import 'package:lyson_go/features/map/data/map_data.dart';
 import 'package:lyson_go/features/map/data/tile_cache.dart';
 
 FerrySchedule _schedule({required String level, bool suspended = false}) => FerrySchedule.fromJson({
@@ -69,7 +70,7 @@ void main() {
     });
 
     test('không viết cứng giờ, điểm sao hay số điện thoại', () {
-      for (final e in knowledgeBase) {
+      for (final e in [...knowledgeBase, ...helpEntries]) {
         expect(e.answer, isNot(matches(_clock)), reason: e.answer);
         expect(e.answer, isNot(contains('★')));
         expect(e.answer, isNot(matches(RegExp(r'0\d{2,3}[ .]?\d{3}'))));
@@ -90,8 +91,31 @@ void main() {
       expect(ChatService.findEntry('asdf'), isNull);
     });
 
+    test('chỉ được cách dùng app và cách xử lý sự cố', () {
+      String? route(String q) => ChatService.findEntry(q)?.route;
+      expect(route('Vào đâu để đặt chuông nhắc và cách dùng'), '/booking?seg=tau');
+      expect(route('dat chuong nhac gio ra cang'), '/booking?seg=tau');
+      expect(route('cách dùng app'), '/help');
+      expect(route('tôi bị mất ví'), '/map?point=util_police');
+      expect(route('mất mạng có dùng được không'), '/account');
+      // Câu hỏi cũ không bị đổi câu trả lời.
+      expect(route('lịch tàu hôm nay'), '/booking?seg=tau');
+      expect(ChatService.findEntry('tàu ngừng chạy thì sao')?.live, LiveTopic.ferry);
+      expect(ChatService.findEntry('bị kẹt lại đảo')!.answer, contains('ở thêm đêm'));
+      expect(route('đổ xăng ở đâu'), '/map?layer=util');
+    });
+
+    test('nút trong trang Trợ giúp trỏ tới điểm có thật trên bản đồ', () {
+      for (final t in [...troubleTopics, ...howToTopics]) {
+        for (final a in t.actions) {
+          final point = Uri.parse(a.route ?? '').queryParameters['point'];
+          if (point != null) expect(builtInPoints.map((p) => p.id), contains(point), reason: a.label);
+        }
+      }
+    });
+
     test('mọi câu gợi ý đều có câu trả lời', () {
-      final all = {...defaultSuggestions, for (final e in knowledgeBase) ...e.followUps};
+      final all = {...defaultSuggestions, for (final e in [...knowledgeBase, ...helpEntries]) ...e.followUps};
       for (final q in all) {
         expect(ChatService.findEntry(q), isNotNull, reason: q);
       }

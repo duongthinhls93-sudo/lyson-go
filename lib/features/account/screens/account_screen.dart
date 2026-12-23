@@ -344,6 +344,8 @@ class _AccountScreenState extends State<AccountScreen> {
             _menuItem(LucideIcons.receiptText, 'Đơn đặt chỗ'),
             _divider(),
           ],
+          _menuItemTap(LucideIcons.lifeBuoy, 'Trợ giúp, cách dùng app', () => context.push('/help')),
+          _divider(),
           _menuItemTap(LucideIcons.heart, 'Địa điểm đã lưu', () => context.push('/saved')),
           _divider(),
           _menuItemTap(LucideIcons.headphones, 'Nghe thuyết minh', () => context.push('/listen')),

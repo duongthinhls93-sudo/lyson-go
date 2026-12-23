@@ -63,6 +63,21 @@ void main() {
     expect(wayToPort(const LatLng(15.12, 108.80)).where, Whereabouts.offIsland);
   });
 
+  test('Nhắc từ lịch tàu: đúng cảng theo chiều đi, hết giờ thì thôi', () {
+    FerryTrip trip(String from, String to) => FerryTrip(
+        depart: '8:00', arrive: '08:45', from: from, to: to, boat: 'Tàu A', duration: '', price: '', seats: 5);
+    final go = Departure.ofTrip(trip('Sa Kỳ', 'Lý Sơn'), '2026-12-24', _noon)!;
+    final ics = calendarFile(go, createdUtc: DateTime.utc(2026, 12, 23, 5)).replaceAll('\r\n ', '');
+    expect(ics, contains('DTSTART:20261224T000000Z'));
+    expect(ics, contains(r'SUMMARY:Có mặt ở cảng Sa Kỳ\, tàu 8:00'));
+    expect(ics, contains('Sa Kỳ → Lý Sơn'));
+    expect(ics, contains('UID:lysongo-di-2026-12-24'));
+    final back = Departure.ofTrip(trip('Lý Sơn', 'Sa Kỳ'), '2026-12-24', _noon)!;
+    expect(googleCalendarLink(back).queryParameters['location'], startsWith('Cảng Bến Đình'));
+    expect(Departure.ofTrip(trip('Lý Sơn', 'Sa Kỳ'), '2026-12-24', DateTime(2026, 12, 24, 7)), isNull);
+    expect(Departure.ofTrip(trip('Lý Sơn', 'Sa Kỳ'), '2026-12-24', DateTime(2026, 12, 24, 6, 59)), isNotNull);
+  });
+
   test('File lịch: giờ quốc tế, hai chuông, dòng không quá 75 byte', () {
     final d = departureOf(_plan(), _schedule(), _noon)!;
     final ics = calendarFile(d, createdUtc: DateTime.utc(2026, 12, 23, 5));

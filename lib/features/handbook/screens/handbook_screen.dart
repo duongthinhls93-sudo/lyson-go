@@ -4,6 +4,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../core/data/contacts.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../specialty/data/specialties.dart';
+import '../../help/data/help_topics.dart';
 import '../data/handbook_data.dart';
 import '../widgets/island_stats.dart';
 import '../widgets/season_tips.dart';
@@ -73,6 +74,7 @@ class HandbookScreen extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
       child: Column(
         children: [
+          (icon: LucideIcons.lifeBuoy, title: 'Trợ giúp, cách dùng app', count: troubleTopics.length + howToTopics.length, open: () => context.push('/help')),
           (icon: LucideIcons.shoppingBasket, title: 'Đặc sản, quà mang về', count: specialties.length, open: () => context.push('/specialties')),
           for (final s in handbookSections)
             (icon: _sectionIcon(s.icon), title: s.title, count: s.items.length, open: () => _openSection(context, s)),

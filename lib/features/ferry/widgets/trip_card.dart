@@ -12,7 +12,10 @@ class TripCard extends StatelessWidget {
   /// Bấm khi chuyến này hết chỗ. Null khi không còn chuyến nào khác.
   final VoidCallback? onOther;
 
-  const TripCard({super.key, required this.trip, required this.onAsk, this.onOther, this.departed = false});
+  /// Đặt chuông giờ ra cảng. Null khi đã quá giờ có mặt.
+  final VoidCallback? onRemind;
+
+  const TripCard({super.key, required this.trip, required this.onAsk, this.onOther, this.onRemind, this.departed = false});
 
   @override
   Widget build(BuildContext context) {
@@ -114,6 +117,16 @@ class TripCard extends StatelessWidget {
               }
               return Row(children: [Expanded(child: price), button]);
             }),
+            if (onRemind != null && !departed)
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton.icon(
+                  onPressed: onRemind,
+                  icon: const Icon(LucideIcons.alarmClock, size: 17),
+                  label: const Text('Nhắc tôi giờ ra cảng'),
+                  style: TextButton.styleFrom(padding: const EdgeInsets.only(right: 8), minimumSize: const Size(44, 44)),
+                ),
+              ),
           ],
         ),
       ),

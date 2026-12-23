@@ -1,3 +1,5 @@
+import '../../help/data/help_topics.dart';
+
 /// Nội dung cho trợ lý chat.
 ///
 /// Chỉ ghi điều có nguồn trong app (điểm đến, danh sách cơ sở, lịch cảng) hoặc
@@ -207,6 +209,15 @@ const knowledgeBase = [
     route: '/account',
   ),
 
+  KnowledgeEntry(
+    keywords: ['cách dùng', 'cách dùng app', 'hướng dẫn', 'trợ giúp', 'sử dụng app', 'dùng app'],
+    answer: 'Trang Trợ giúp chỉ cách dùng từng chức năng, kèm nút mở thẳng: đặt chuông nhắc giờ ra cảng, '
+        'dùng khi mất mạng, chỉ đường, chia tiền, nghe thuyết minh.\n\n'
+        'Ở đó cũng có cách xử lý khi mất đồ, hỏng xe hoặc tàu ngừng.',
+    route: '/help',
+    followUps: ['Đặt chuông nhắc', 'Dùng app khi mất mạng', 'Mất đồ thì sao?'],
+  ),
+
   // --- XĂNG, ATM ---
   KnowledgeEntry(
     keywords: ['xăng', 'đổ xăng', 'cây xăng'],
@@ -224,6 +235,17 @@ const knowledgeBase = [
   ),
 ];
 
+/// Các mục của trang Trợ giúp, để trợ lý chỉ được cách dùng app và cách xử lý sự cố.
+final helpEntries = [
+  for (final t in [...troubleTopics, ...howToTopics])
+    KnowledgeEntry(
+      keywords: t.keywords,
+      answer: '${t.title}:\n\n${t.steps.map((s) => '• $s').join('\n')}',
+      route: t.route ?? '/help',
+      followUps: const ['Cách dùng app', 'Số khẩn cấp'],
+    ),
+];
+
 const defaultSuggestions = [
   'Lịch tàu hôm nay',
   'Lần đầu đến Lý Sơn',
@@ -231,4 +253,5 @@ const defaultSuggestions = [
   'Tour Đảo Bé',
   'Thuê xe máy ở đâu?',
   'Đi đâu trên đảo?',
+  'Cách dùng app',
 ];

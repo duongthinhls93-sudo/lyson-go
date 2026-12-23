@@ -13,6 +13,7 @@ import '../../features/admin/screens/map_points_screen.dart';
 import '../../features/home/screens/search_screen.dart';
 import '../../features/itinerary/screens/itinerary_detail_screen.dart';
 import '../../features/handbook/screens/handbook_screen.dart';
+import '../../features/help/screens/help_screen.dart';
 import '../widgets/app_shell.dart';
 import '../../features/sights/screens/sight_detail_screen.dart';
 import '../../features/sights/screens/sight_list_screen.dart';
@@ -157,6 +158,11 @@ final appRouter = GoRouter(
       parentNavigatorKey: _rootNavigatorKey,
       path: '/handbook',
       builder: (_, __) => const HandbookScreen(),
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
+      path: '/help',
+      builder: (_, __) => const HelpScreen(),
     ),
     GoRoute(
       parentNavigatorKey: _rootNavigatorKey,

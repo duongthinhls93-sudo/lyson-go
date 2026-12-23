@@ -6,6 +6,8 @@ import '../../../core/services/app_refresh.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/pressable.dart';
 import '../../booking/data/ferry_service.dart';
+import '../../trip/data/departure.dart';
+import '../../trip/widgets/reminder_sheet.dart';
 import 'ferry_alerts.dart';
 import 'port_info.dart';
 import 'sea_status_banner.dart';
@@ -120,6 +122,13 @@ class _FerryScheduleViewState extends State<FerryScheduleView> {
       if (d.ferries.any((f) => _forDirection(f) && _bookable(f, d))) return () => setState(() => _picked = d.date);
     }
     return null;
+  }
+
+  VoidCallback? _remind(FerryTrip f, FerryDay day) {
+    // So trên cùng dạng giờ: bỏ dấu múi giờ, chỉ giữ giờ Việt Nam.
+    final n = _now;
+    final d = Departure.ofTrip(f, day.date, DateTime(n.year, n.month, n.day, n.hour, n.minute));
+    return d == null ? null : () => showReminderSheet(context, d);
   }
 
   Future<void> _ask() async {
@@ -310,7 +319,7 @@ class _FerryScheduleViewState extends State<FerryScheduleView> {
         Padding(
           key: _tripKeys.putIfAbsent(i, GlobalKey.new),
           padding: const EdgeInsets.only(top: 12),
-          child: TripCard(trip: f, departed: hasDeparted(f, day, _now), onAsk: _ask, onOther: other),
+          child: TripCard(trip: f, departed: hasDeparted(f, day, _now), onAsk: _ask, onOther: other, onRemind: _remind(f, day)),
         ),
     ];
   }

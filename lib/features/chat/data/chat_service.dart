@@ -76,7 +76,7 @@ class ChatService {
   static KnowledgeEntry? findEntry(String input) {
     KnowledgeEntry? best;
     var bestScore = 0;
-    for (final entry in knowledgeBase) {
+    for (final entry in [...knowledgeBase, ...helpEntries]) {
       final score = _score(input, entry.keywords);
       // Hỏi chuyện khẩn cấp thì luôn trả lời số khẩn cấp trước.
       if (score > 0 && entry.live == LiveTopic.emergency) return entry;
