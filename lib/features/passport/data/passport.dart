@@ -1,7 +1,10 @@
 import 'dart:convert';
-import 'package:flutter/foundation.dart';
+import 'dart:math';
+import 'package:flutter/widgets.dart';
 import 'package:latlong2/latlong.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../core/services/storage_service.dart';
+import '../../listen/data/stories.dart';
 import '../../map/data/map_data.dart';
 import '../../sights/data/sights.dart';
 
@@ -11,7 +14,34 @@ class Passport extends ChangeNotifier {
   static final instance = Passport._();
   static const _key = 'passport_v1';
 
+  static const _heardKey = 'stories_heard_v1';
+
   Map<String, DateTime>? _stamps;
+  Set<String>? _heard;
+
+  /// Các câu chuyện của đảo đã nghe tới cuối bài.
+  Set<String> get heard => _heard ??= {
+        for (final id in (StorageService.getString(_heardKey) ?? '').split(','))
+          if (storyById(id) != null) id,
+      };
+
+  void hear(String storyId) {
+    if (storyById(storyId) == null || !heard.add(storyId)) return;
+    notifyListeners();
+    StorageService.setString(_heardKey, heard.join(','));
+  }
+
+  /// Làm một việc rồi cho biết danh hiệu vừa đạt được, null nếu không có.
+  String? titleGainedBy(void Function() act) {
+    final before = earnedTitles;
+    act();
+    return earnedTitles.where((t) => !before.contains(t)).lastOrNull?.name;
+  }
+
+  List<PassportTitle> get earnedTitles => [
+        for (final t in passportTitles)
+          if (t.progress(this) case (final have, final need) when have >= need) t,
+      ];
 
   Map<String, DateTime> get stamps => _stamps ??= _read();
 
@@ -37,7 +67,7 @@ class Passport extends ChangeNotifier {
   }
 
   @visibleForTesting
-  void reload() => _stamps = null;
+  void reload() => _stamps = _heard = null;
 }
 
 /// Danh hiệu theo số con dấu. Số điểm trong app hiện là [sights].length.
@@ -50,6 +80,48 @@ String? levelFor(int count) {
   }
   return name;
 }
+
+/// Danh hiệu khách tự đạt được trong app. [progress] trả về (đã có, cần có).
+class PassportTitle {
+  final String name;
+  final String how;
+  final IconData icon;
+  final (int, int) Function(Passport) progress;
+  const PassportTitle(this.name, this.how, this.icon, this.progress);
+}
+
+final List<PassportTitle> passportTitles = [
+  for (final (need, name) in passportLevels)
+    PassportTitle(
+      name,
+      'Đóng dấu $need điểm',
+      need == passportLevels.first.$1 ? LucideIcons.compass : LucideIcons.binoculars,
+      (p) => (min(p.stamps.length, need), need),
+    ),
+  PassportTitle(
+    'Sứ giả biển đảo',
+    'Đóng dấu 3 điểm và nghe trọn ${stories.length} câu chuyện của đảo',
+    LucideIcons.sailboat,
+    (p) => (min(p.stamps.length, 3) + p.heard.length, 3 + stories.length),
+  ),
+  PassportTitle(
+    'Đại sứ Lý Sơn',
+    'Đạt cả ba danh hiệu trên',
+    LucideIcons.crown,
+    (p) => (passportTitles.take(3).where((t) => t.progress(p).$1 >= t.progress(p).$2).length, 3),
+  ),
+];
+
+const stampIcons = {
+  'sight_daobe': LucideIcons.palmtree,
+  'sight_tovo': LucideIcons.sunset,
+  'sight_chuahang': LucideIcons.landmark,
+  'sight_thoiloi': LucideIcons.mountain,
+  'sight_toi': LucideIcons.sprout,
+  'sight_hangcau': LucideIcons.waves,
+};
+
+String stampDate(DateTime d) => '${d.day}/${d.month}/${d.year}';
 
 /// Điểm có vị trí trên bản đồ mới đóng dấu bằng định vị được.
 LatLng? stampPosition(String sightId) => mapPoints.where((p) => p.id == sightId).firstOrNull?.position;

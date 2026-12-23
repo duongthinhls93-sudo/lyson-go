@@ -3,22 +3,13 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../core/services/location_service.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/widgets/icon_tile.dart';
 import '../../../core/widgets/pressable.dart';
 import '../../../core/widgets/section_title.dart';
 import '../../listen/data/audio_guides.dart';
 import '../../sights/data/sights.dart';
+import '../data/keepsake.dart';
 import '../data/passport.dart';
-
-const _stampIcons = {
-  'sight_daobe': LucideIcons.palmtree,
-  'sight_tovo': LucideIcons.sunset,
-  'sight_chuahang': LucideIcons.landmark,
-  'sight_thoiloi': LucideIcons.mountain,
-  'sight_toi': LucideIcons.sprout,
-  'sight_hangcau': LucideIcons.waves,
-};
-
-String _date(DateTime d) => '${d.day}/${d.month}/${d.year}';
 
 class PassportScreen extends StatelessWidget {
   const PassportScreen({super.key});
@@ -55,7 +46,15 @@ class PassportScreen extends StatelessWidget {
                 icon: const Icon(LucideIcons.scanQrCode, size: 19),
                 label: const Text('Quét mã QR để đóng dấu'),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 26),
+              const SectionTitle('Danh hiệu'),
+              const SizedBox(height: 4),
+              for (final t in passportTitles) _TitleRow(title: t),
+              const SizedBox(height: 22),
+              const SectionTitle('Ảnh để chia sẻ'),
+              const SizedBox(height: 12),
+              for (final kind in KeepsakeKind.values) _KeepsakeRow(kind: kind, stamps: stamps.length),
+              const SizedBox(height: 8),
               const Text(
                 'Con dấu chỉ lưu trên điện thoại này. Xoá app hoặc dữ liệu trình duyệt thì con dấu cũng mất.',
                 style: TextStyle(fontSize: 13, height: 1.5, color: AppColors.muted),
@@ -64,6 +63,99 @@ class PassportScreen extends StatelessWidget {
           );
         },
       ),
+    );
+  }
+}
+
+class _TitleRow extends StatelessWidget {
+  final PassportTitle title;
+  const _TitleRow({required this.title});
+
+  @override
+  Widget build(BuildContext context) {
+    final (have, need) = title.progress(Passport.instance);
+    final got = have >= need;
+    return MergeSemantics(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Row(
+          children: [
+            IconTile(
+              title.icon,
+              color: got ? AppColors.peachText : AppColors.muted,
+              background: got ? AppColors.peach : AppColors.borderLight,
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title.name, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+                  const SizedBox(height: 2),
+                  Text(title.how, style: const TextStyle(fontSize: 13, height: 1.4, color: AppColors.muted)),
+                ],
+              ),
+            ),
+            const SizedBox(width: 10),
+            Text(
+              got ? 'Đã đạt' : '$have/$need',
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+                color: got ? AppColors.peachText : AppColors.textSecondary,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _KeepsakeRow extends StatelessWidget {
+  final KeepsakeKind kind;
+  final int stamps;
+  const _KeepsakeRow({required this.kind, required this.stamps});
+
+  @override
+  Widget build(BuildContext context) {
+    final missing = kind.need - stamps;
+    final open = missing <= 0;
+    final card = Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        border: Border.all(color: AppColors.border),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Row(
+        children: [
+          IconTile(
+            kind.icon,
+            color: open ? AppColors.teal : AppColors.muted,
+            background: open ? AppColors.tealLight : AppColors.borderLight,
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(kind.label, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+                const SizedBox(height: 2),
+                Text(
+                  open ? kind.about : 'Cần thêm $missing con dấu',
+                  style: const TextStyle(fontSize: 13, height: 1.4, color: AppColors.muted),
+                ),
+              ],
+            ),
+          ),
+          Icon(open ? LucideIcons.chevronRight : LucideIcons.lock, size: 20, color: AppColors.muted),
+        ],
+      ),
+    );
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: open ? Pressable(onTap: () => context.push('/passport/${kind.name}'), child: card) : card,
     );
   }
 }
@@ -155,7 +247,7 @@ class _StampTile extends StatelessWidget {
                 textAlign: TextAlign.center, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
             const SizedBox(height: 2),
             Text(
-              got ? _date(at!) : 'Chưa đóng dấu',
+              got ? stampDate(at!) : 'Chưa đóng dấu',
               style: TextStyle(fontSize: 13, color: got ? AppColors.peachText : AppColors.muted),
             ),
           ],
@@ -187,7 +279,7 @@ class StampMark extends StatelessWidget {
             color: got ? AppColors.peach : null,
             border: Border.all(color: color),
           ),
-          child: Icon(_stampIcons[sightId] ?? LucideIcons.mapPin, size: 30, color: color),
+          child: Icon(stampIcons[sightId] ?? LucideIcons.mapPin, size: 30, color: color),
         ),
       ),
     );
@@ -219,8 +311,11 @@ class _StampSheetState extends State<_StampSheet> {
       if (here != null) {
         final away = metersBetween(here, target);
         if (away <= stampRadius(id)) {
-          Passport.instance.stamp(id);
+          final title = Passport.instance.titleGainedBy(() => Passport.instance.stamp(id));
           message = 'Đã đóng dấu ${widget.sight.name}.';
+          if (title != null && mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Bạn vừa đạt danh hiệu "$title".')));
+          }
         } else {
           message = 'Bạn còn cách ${widget.sight.name} khoảng ${formatMeters(away)}. Đến gần hơn rồi thử lại.';
         }
@@ -258,7 +353,7 @@ class _StampSheetState extends State<_StampSheet> {
                 textAlign: TextAlign.center, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
             const SizedBox(height: 8),
             Text(
-              at == null ? how : 'Đã đóng dấu ngày ${_date(at)}.',
+              at == null ? how : 'Đã đóng dấu ngày ${stampDate(at)}.',
               textAlign: at == null ? TextAlign.start : TextAlign.center,
               style: const TextStyle(fontSize: 14, height: 1.5, color: AppColors.textSecondary),
             ),

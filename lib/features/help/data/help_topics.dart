@@ -190,6 +190,17 @@ const howToTopics = <HelpTopic>[
     keywords: ['thuyết minh', 'nghe thuyết minh', 'quét mã', 'mã QR', 'giọng đọc'],
   ),
   HelpTopic(
+    icon: LucideIcons.stamp,
+    title: 'Con dấu, danh hiệu và ảnh kỷ niệm',
+    steps: [
+      'Đến điểm tham quan, mở Hộ chiếu, chọn điểm đó rồi bấm "Tôi đang ở đây" hoặc quét mã QR.',
+      'Có 1 con dấu là tạo được ảnh kỷ niệm. Có 3 con dấu là tạo được giấy chứng nhận.',
+      'Bấm Lưu ảnh hoặc Chia sẻ để đăng lên Facebook, Zalo, TikTok.',
+    ],
+    actions: [HelpAction.open('Mở Hộ chiếu', '/passport')],
+    keywords: ['hộ chiếu', 'con dấu', 'đóng dấu', 'danh hiệu', 'huy hiệu', 'chứng nhận', 'ảnh kỷ niệm', 'check-in'],
+  ),
+  HelpTopic(
     icon: LucideIcons.smartphone,
     title: 'Đưa app ra màn hình chính',
     steps: [

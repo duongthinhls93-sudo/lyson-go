@@ -22,6 +22,8 @@ import '../../features/listen/screens/listen_list_screen.dart';
 import '../../features/listen/data/audio_guides.dart';
 import '../../features/listen/screens/listen_screen.dart';
 import '../../features/listen/screens/scan_screen.dart';
+import '../../features/passport/data/keepsake.dart';
+import '../../features/passport/screens/keepsake_screen.dart';
 import '../../features/passport/screens/passport_screen.dart';
 import '../../features/trip/screens/trip_edit_screen.dart';
 import '../../features/specialty/screens/specialty_screen.dart';
@@ -154,6 +156,12 @@ final appRouter = GoRouter(
       path: '/passport',
       builder: (_, __) => const PassportScreen(),
     ),
+    for (final kind in KeepsakeKind.values)
+      GoRoute(
+        parentNavigatorKey: _rootNavigatorKey,
+        path: '/passport/${kind.name}',
+        builder: (_, __) => KeepsakeScreen(kind: kind),
+      ),
     GoRoute(
       parentNavigatorKey: _rootNavigatorKey,
       path: '/handbook',

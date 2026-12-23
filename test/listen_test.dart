@@ -10,6 +10,7 @@ import 'package:lyson_go/features/listen/screens/listen_list_screen.dart';
 import 'package:lyson_go/features/listen/screens/listen_screen.dart';
 import 'package:lyson_go/features/listen/services/guide_audio.dart';
 import 'package:lyson_go/features/listen/widgets/scan_frame.dart';
+import 'package:lyson_go/features/passport/data/passport.dart';
 import 'package:lyson_go/features/sights/data/sights.dart';
 import 'package:go_router/go_router.dart';
 
@@ -191,6 +192,12 @@ void main() {
       expect(find.text('Xem Cổng Tò Vò'), findsOneWidget);
       expect(find.textContaining('Znews'), findsOneWidget);
       expect(find.text('Xem ảnh, lưu ý và nguồn thông tin'), findsNothing);
+      await tester.tap(find.byTooltip('Nghe'));
+      await tester.pump();
+      expect(Passport.instance.heard, isEmpty, reason: 'mới nghe dở');
+      audio.state.value = audio.state.value.copyWith(status: GuideStatus.ended);
+      await tester.pump();
+      expect(Passport.instance.heard, {'story_nuilua'});
     });
 
     testWidgets('mã của điểm chưa có bài nghe thì báo rõ', (tester) async {

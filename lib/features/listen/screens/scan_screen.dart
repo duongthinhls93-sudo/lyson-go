@@ -73,9 +73,14 @@ class _ScanScreenState extends State<ScanScreen> {
         _done = true;
         _forget?.cancel();
         HapticFeedback.mediumImpact();
-        if (Passport.instance.stamp(id)) {
+        var stamped = false;
+        final title = Passport.instance.titleGainedBy(() => stamped = Passport.instance.stamp(id));
+        if (stamped) {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Đã đóng dấu ${sightById(id)!.name} vào Hộ chiếu Lý Sơn.')),
+            SnackBar(
+              content: Text('Đã đóng dấu ${sightById(id)!.name} vào Hộ chiếu Lý Sơn.'
+                  '${title == null ? '' : ' Bạn vừa đạt danh hiệu "$title".'}'),
+            ),
           );
         }
         context.pushReplacement('/listen/$id', extra: listenFromApp);

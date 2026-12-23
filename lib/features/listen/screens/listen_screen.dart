@@ -6,6 +6,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/choice_pill.dart';
 import '../../../core/widgets/not_found_view.dart';
 import '../../../core/widgets/section_title.dart';
+import '../../passport/data/passport.dart';
 import '../../sights/data/sights.dart';
 import '../data/audio_guides.dart';
 import '../data/stories.dart';
@@ -163,7 +164,25 @@ class _PlayerState extends State<_Player> {
   late GuideAudio _audio = _open();
   double _speed = 1;
 
-  GuideAudio _open() => GuideAudio.create(widget.guide.assetFor(_voice), widget.title);
+  GuideAudio _open() {
+    final audio = GuideAudio.create(widget.guide.assetFor(_voice), widget.title);
+    audio.state.addListener(() {
+      if (audio.state.value.status == GuideStatus.ended) _finished();
+    });
+    return audio;
+  }
+
+  /// Nghe trọn câu chuyện thì tính vào danh hiệu trong Hộ chiếu.
+  void _finished() {
+    final title = Passport.instance.titleGainedBy(() => Passport.instance.hear(widget.guide.sightId));
+    if (title == null || !mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('Bạn vừa đạt danh hiệu "$title".'),
+        action: SnackBarAction(label: 'Xem', onPressed: () => context.push('/passport')),
+      ),
+    );
+  }
 
   /// Đổi giọng: đang nghe thì đọc lại từ đầu bằng giọng mới, đang dừng thì chờ bấm.
   void _changeVoice(GuideVoice voice) {
