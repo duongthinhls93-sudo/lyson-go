@@ -208,6 +208,14 @@ class AccountSync extends ChangeNotifier {
         // Quy tắc cũ chưa cho ghi thì cũng chưa có gì để xoá.
         if (!(_account.rulesReady == false && e.code.contains('PERMISSION_DENIED'))) rethrow;
       }
+      // Yêu cầu nhận cơ sở và quyền quản lý cơ sở, nếu có. Quy tắc cũ chưa có hai mục này.
+      for (final path in ['partner_requests/${_account.uid}', 'partners/${Uri.encodeComponent(_account.email)}']) {
+        try {
+          await FirestoreRest.deleteDoc(path, token);
+        } on FirebaseRestException catch (e) {
+          if (!e.code.contains('PERMISSION_DENIED')) rethrow;
+        }
+      }
       await _account.delete();
       _forget();
     } finally {

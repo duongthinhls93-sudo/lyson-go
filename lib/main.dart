@@ -8,7 +8,9 @@ import 'core/services/app_refresh.dart';
 import 'core/services/language.dart';
 import 'core/services/push/push_service.dart';
 import 'features/account/data/account_sync.dart';
+import 'features/booking/data/places.dart';
 import 'features/map/data/map_points.dart';
+import 'features/partner/data/partner_access.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -21,10 +23,13 @@ void main() async {
   WidgetsBinding.instance.addPostFrameCallback((_) {
     PushService.instance.init();
     MapPoints.instance.refresh();
+    Places.instance.refresh();
+    PartnerAccess.instance.start();
     AccountSync.instance.start();
     Account.instance.refresh();
   });
   AppRefresh.instance.tick.addListener(MapPoints.instance.refresh);
+  AppRefresh.instance.tick.addListener(Places.instance.refresh);
   AppRefresh.instance.tick.addListener(AccountSync.instance.sync);
   runApp(const LySonGoApp());
 }

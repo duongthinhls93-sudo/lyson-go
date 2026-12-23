@@ -37,7 +37,7 @@ class Account extends ChangeNotifier {
   bool _verified = false;
   bool _hasPassword = true;
   AccountRole? _role;
-  bool? _rulesReady;
+  bool? _rulesReady, _partnersReady;
   DateTime? _expiresAt;
 
   bool get isSignedIn => _refreshToken != null;
@@ -56,6 +56,9 @@ class Account extends ChangeNotifier {
 
   /// False: Firebase còn dùng quy tắc cũ, chưa cho lưu dữ liệu theo tài khoản.
   bool? get rulesReady => _rulesReady;
+
+  /// False: quy tắc trên Firebase chưa có phần cho cơ sở dịch vụ.
+  bool? get partnersReady => _partnersReady;
 
   /// Tên để hiện: tên đã đặt, không có thì phần đầu của email.
   String get displayName => _name.isNotEmpty ? _name : email.split('@').first;
@@ -219,13 +222,15 @@ class Account extends ChangeNotifier {
 
   Future<void> _refreshRole(String token) async {
     final who = _uid;
-    final [ready, owner, admin] = await Future.wait([
+    final [ready, owner, admin, partners] = await Future.wait([
       FirestoreRest.canRead('meta/public'),
       FirestoreRest.canRead('meta/owner', token),
       FirestoreRest.canRead('meta/admin', token),
+      FirestoreRest.canRead('meta/partners'),
     ]);
     if (_uid != who || !isSignedIn) return;
     if (ready != null) _rulesReady = ready;
+    if (partners != null) _partnersReady = partners;
     if (ready == false) {
       _setRole(null);
     } else if (owner == true) {

@@ -1,6 +1,15 @@
 import '../../../core/services/language.dart';
 import '../../../core/utils/money.dart' as money;
 
+/// Tình trạng do cơ sở tự báo.
+enum Availability { open, full, closed }
+
+/// Giờ Việt Nam, dù máy khách để múi giờ nào.
+DateTime vnTime(DateTime t) => t.toUtc().add(const Duration(hours: 7));
+
+/// Ngày theo giờ Việt Nam, dạng 2026-12-23.
+String _vnDay(DateTime t) => vnTime(t).toIso8601String().substring(0, 10);
+
 class Place {
   final String id;
   final String name;
@@ -16,6 +25,13 @@ class Place {
   final int reviewCount;
   final String imageUrl;
 
+  /// Tình trạng cơ sở báo, và lúc báo.
+  final Availability? status;
+  final DateTime? statusAt;
+
+  /// Lúc cơ sở cập nhật thông tin. Null nếu chưa lần nào.
+  final DateTime? updatedAt;
+
   const Place({
     required this.id,
     required this.name,
@@ -30,19 +46,77 @@ class Place {
     this.rating,
     this.reviewCount = 0,
     required this.imageUrl,
+    this.status,
+    this.statusAt,
+    this.updatedAt,
   });
+
+  static const missing = '[cần cập nhật]';
+
+  /// Cơ sở mới do chủ app duyệt. Null nếu dữ liệu thiếu tên hoặc sai loại.
+  static Place? added(String id, Map<String, dynamic> j) {
+    final name = '${j['name'] ?? ''}'.trim(), category = '${j['category'] ?? ''}', area = '${j['area'] ?? ''}';
+    if (name.isEmpty || !const ['stay', 'eat', 'tour', 'bike'].contains(category)) return null;
+    return Place(
+      id: id, name: name, category: category, area: area, address: area,
+      phone: '', description: '', tags: '', priceRange: missing, hours: '', imageUrl: '', //
+    );
+  }
+
+  /// Đè phần cơ sở tự cập nhật. Ô cơ sở để trống là không có, không lấy lại thông tin cũ.
+  Place withInfo(Map<String, dynamic> j) {
+    String pick(String key, String old) => j[key] == null ? old : '${j[key]}'.trim();
+
+    return Place(
+      id: id, name: name, category: category, area: area, address: address, tags: tags, imageUrl: imageUrl,
+      rating: rating, reviewCount: reviewCount,
+      phone: pick('phone', phone),
+      description: pick('description', description),
+      hours: pick('hours', hours),
+      priceRange: pick('price', priceRange),
+      status: Availability.values.asNameMap()[j['status']],
+      statusAt: DateTime.tryParse('${j['status_at'] ?? ''}'),
+      updatedAt: DateTime.tryParse('${j['updated_at'] ?? ''}'), //
+    );
+  }
+
+  /// Tình trạng còn dùng được để báo khách. "Còn chỗ", "hết chỗ" chỉ đúng trong ngày báo;
+  /// "tạm nghỉ" giữ tới khi cơ sở mở lại.
+  Availability? availabilityOn(DateTime now) {
+    if (status == Availability.closed) return status;
+    final at = statusAt;
+    return at != null && _vnDay(at) == _vnDay(now) ? status : null;
+  }
+
+  Availability? get availability => availabilityOn(DateTime.now());
+
+  /// Đơn vị tính giá: đêm, ngày, người...
+  String get priceUnit =>
+      RegExp(r'/ (.+)$').firstMatch(priceRange)?[1] ??
+      switch (category) { 'stay' => 'đêm', 'bike' => 'ngày', 'eat' => 'món', _ => 'người' };
 
   // Chữ hiện cho khách theo thứ tiếng đang chọn.
   String get shownName => tr(name);
   String get shownArea => tr(area);
   String get shownAddress => tr(address);
-  String get shownDescription => tr(description);
+  String get shownDescription => _shown(description);
   String get shownTags => tr(tags);
-  String get shownHours => tr(hours);
+  String get shownHours => _shown(hours.replaceFirstMapped(
+      RegExp(r'^Nhận phòng từ (\d.*)$'), (m) => say(m[0]!, 'Check-in from ${m[1]}')));
+
+  /// Chữ cơ sở tự gõ thì app không có bản dịch: nói rõ là tiếng Việt.
+  String _shown(String text) {
+    final translated = tr(text);
+    return AppLanguage.english && translated == text && RegExp('[à-ỹđ]', caseSensitive: false).hasMatch(text)
+        ? 'In Vietnamese: $text'
+        : translated;
+  }
+
   String get shownPrice => hasPrice ? money.shownPrice(priceRange) : say('Chưa cập nhật giá', 'No price yet');
 
   /// Thông tin còn thiếu được ghi dạng "[cần cập nhật]".
   bool get hasPhone => phone.isNotEmpty && !phone.startsWith('[');
+  bool get hasHours => hours.isNotEmpty && !hours.startsWith('[');
   bool get hasPrice => priceRange.isNotEmpty && !priceRange.startsWith('[');
 
   /// Giá thấp nhất trong khoảng giá, tính bằng đồng. Null nếu chưa có giá.

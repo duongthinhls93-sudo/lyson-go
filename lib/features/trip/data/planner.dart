@@ -1,6 +1,7 @@
 import '../../../core/services/language.dart';
 import '../../../core/utils/money.dart';
 import '../../../core/utils/sun_times.dart';
+import '../../booking/data/places.dart';
 import '../../booking/data/sample_places.dart';
 import 'trip_plan.dart';
 
@@ -224,7 +225,7 @@ List<CostLine> estimateCost(TripPlan p, {String? ferryPrice}) {
   final out = priceRangeOf(p.out?.price ?? '') ?? priceRangeOf(ferryPrice ?? '');
   final back = priceRangeOf(p.back?.price ?? '') ?? priceRangeOf(ferryPrice ?? '');
   Iterable<Place> of(String category, String unit) =>
-      samplePlaces.where((x) => x.category == category && x.priceRange.contains(unit));
+      allPlaces.where((x) => x.category == category && x.priceRange.contains(unit));
   final goesDaoBe = buildSchedule(p).any((day) => day.any((i) => i.activity?.id == _daoBe.id));
   final food = p.foodPerDay;
   return [
@@ -248,7 +249,7 @@ List<CostLine> estimateCost(TripPlan p, {String? ferryPrice}) {
           '$n ${n == 1 ? 'person' : 'people'}, once around the island'), _times(_span(of('bike', '/ người')), n)),
     if (goesDaoBe)
       CostLine(say('Đi Đảo Bé', 'Trip to Đảo Bé'), say('$n khách', '$n ${n == 1 ? 'person' : 'people'}'),
-          _times(_span(samplePlaces.where((x) => x.id == 't1')), n)),
+          _times(_span(allPlaces.where((x) => x.id == 't1')), n)),
     CostLine(say('Ăn uống',
         'Food'), food == null ? say('Chưa nhập tiền ăn',
         'Food budget not entered') : say('${vnd(food)} mỗi người mỗi ngày',

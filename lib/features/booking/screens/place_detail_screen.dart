@@ -7,7 +7,9 @@ import '../../../core/data/service_kinds.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../map/data/map_data.dart';
 import '../../map/data/map_focus.dart';
-import '../data/sample_places.dart';
+import '../data/places.dart';
+import '../data/sample_places.dart' show vnTime;
+import '../widgets/availability_badge.dart';
 import '../../../core/widgets/not_found_view.dart';
 
 class PlaceDetailScreen extends StatelessWidget {
@@ -15,8 +17,11 @@ class PlaceDetailScreen extends StatelessWidget {
   const PlaceDetailScreen({super.key, required this.placeId});
 
   @override
-  Widget build(BuildContext context) {
-    final place = samplePlaces.where((p) => p.id == placeId).firstOrNull;
+  Widget build(BuildContext context) =>
+      ListenableBuilder(listenable: Places.instance, builder: (context, _) => _page(context));
+
+  Widget _page(BuildContext context) {
+    final place = allPlaces.where((p) => p.id == placeId).firstOrNull;
     if (place == null) {
       return NotFoundView(message: say('Cơ sở này không còn nữa', 'This place is no longer listed'));
     }
@@ -34,6 +39,7 @@ class PlaceDetailScreen extends StatelessWidget {
                   Text(place.shownName, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700)),
                   const SizedBox(height: 6),
                   _categoryBadge(place.category),
+                  AvailabilityBadge(place),
                   const SizedBox(height: 12),
                   Row(
                     children: [
@@ -51,8 +57,10 @@ class PlaceDetailScreen extends StatelessWidget {
                     const SizedBox(height: 10),
                     _infoRow(LucideIcons.phone, place.phone),
                   ],
-                  const SizedBox(height: 10),
-                  _infoRow(LucideIcons.clock, place.shownHours),
+                  if (place.hours.isNotEmpty) ...[
+                    const SizedBox(height: 10),
+                    _infoRow(LucideIcons.clock, place.shownHours),
+                  ],
                   const SizedBox(height: 10),
                   _infoRow(LucideIcons.banknote, place.shownPrice),
                   if (mapPoints.where((p) => p.placeId == place.id).firstOrNull case final point?) ...[
@@ -67,6 +75,15 @@ class PlaceDetailScreen extends StatelessWidget {
                       style: OutlinedButton.styleFrom(minimumSize: const Size(double.infinity, 48)),
                     ),
                   ],
+                  if (place.updatedAt case final at?) ...[
+                    const SizedBox(height: 10),
+                    Text(
+                      say('Cơ sở tự cập nhật ngày ', 'Updated by the owner on ') +
+                          dayMonth(vnTime(at).day, vnTime(at).month),
+                      style: const TextStyle(fontSize: 13, color: AppColors.muted),
+                    ),
+                  ],
+                  if (place.description.isNotEmpty) ...[
                   const SizedBox(height: 20),
                   Container(
                     padding: const EdgeInsets.all(16),
@@ -87,6 +104,8 @@ class PlaceDetailScreen extends StatelessWidget {
                       ],
                     ),
                   ),
+                  ],
+                  if (place.tags.isNotEmpty) ...[
                   const SizedBox(height: 12),
                   Wrap(
                     spacing: 8,
@@ -100,6 +119,7 @@ class PlaceDetailScreen extends StatelessWidget {
                       child: Text(tag, style: TextStyle(fontSize: 13, color: AppColors.teal, fontWeight: FontWeight.w500)),
                     )).toList(),
                   ),
+                  ],
                   const SizedBox(height: 24),
                   if (place.hasPhone) ...[
                     SizedBox(

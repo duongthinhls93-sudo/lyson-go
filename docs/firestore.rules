@@ -16,6 +16,7 @@ service cloud.firestore {
     }
     // App đọc thử ba địa chỉ này để biết tài khoản đang có quyền gì. Không chứa dữ liệu.
     match /meta/public { allow get: if true; }
+    match /meta/partners { allow get: if true; }
     match /meta/admin { allow get: if isAdmin(); }
     match /meta/owner { allow get: if isOwner(); }
 
@@ -25,6 +26,71 @@ service cloud.firestore {
         && email == email.lower() && email.matches('[^@ /]+@[^@ /]+[.][^@ /]+')
         && request.resource.data.keys().hasOnly(['added_at'])
         && request.resource.data.added_at is string;
+    }
+    // --- Cơ sở dịch vụ: nhà nghỉ, quán ăn, tour, cho thuê xe ---
+    // Đăng nhập bằng email đã xác minh, và đúng là email này.
+    function isMe(email) {
+      return request.auth != null && request.auth.token.email_verified == true
+        && request.auth.token.email == email;
+    }
+    // Người đang đăng nhập có được chủ app giao cơ sở này không.
+    function runsPlace(id) {
+      return request.auth != null && request.auth.token.email_verified == true
+        && exists(/databases/$(database)/documents/partners/$(request.auth.token.email))
+        && id in get(/databases/$(database)/documents/partners/$(request.auth.token.email)).data.places.split(',');
+    }
+    function text(value, most) { return value is string && value.size() <= most; }
+
+    // Ai quản lý cơ sở nào. Chỉ chủ app giao quyền.
+    match /partners/{email} {
+      allow list: if isOwner();
+      allow get, delete: if isOwner() || isMe(email);
+      allow create, update: if isOwner()
+        && request.resource.data.keys().hasOnly(['places', 'added_at'])
+        && request.resource.data.keys().hasAll(['places', 'added_at'])
+        && text(request.resource.data.places, 300)
+        && request.resource.data.places.matches('[A-Za-z0-9_]+(,[A-Za-z0-9_]+)*')
+        && text(request.resource.data.added_at, 40);
+    }
+    // Yêu cầu nhận cơ sở. Có số điện thoại nên chỉ người gửi và chủ app xem được.
+    match /partner_requests/{uid} {
+      allow list: if isOwner();
+      allow get, delete: if isOwner() || (request.auth != null && request.auth.uid == uid);
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && isMe(request.resource.data.email)
+        && request.resource.data.keys().hasOnly(['place', 'name', 'category', 'area', 'phone', 'email', 'created_at'])
+        && request.resource.data.keys().hasAll(['place', 'name', 'category', 'area', 'phone', 'email', 'created_at'])
+        && request.resource.data.place.matches('[A-Za-z0-9_]{0,40}')
+        && text(request.resource.data.name, 60) && request.resource.data.name.size() > 0
+        && request.resource.data.category in ['stay', 'eat', 'tour', 'bike']
+        && text(request.resource.data.area, 60)
+        && request.resource.data.phone.matches('[0-9 ]{9,20}')
+        && text(request.resource.data.created_at, 40);
+    }
+    // Cơ sở mới, chỉ chủ app thêm hoặc bỏ.
+    match /places/{id} {
+      allow read: if true;
+      allow delete: if isOwner();
+      allow create, update: if isOwner()
+        && request.resource.data.keys().hasOnly(['name', 'category', 'area', 'added_at'])
+        && text(request.resource.data.name, 60) && request.resource.data.name.size() > 0
+        && request.resource.data.category in ['stay', 'eat', 'tour', 'bike']
+        && text(request.resource.data.area, 60);
+    }
+    // Phần cơ sở tự cập nhật. Khách nào cũng đọc được, nên không có email ở đây.
+    match /place_info/{id} {
+      allow read: if true;
+      allow delete: if isAdmin();
+      allow create, update: if (isAdmin() || runsPlace(id))
+        && request.resource.data.keys().hasOnly(['phone', 'price', 'hours', 'description', 'status', 'status_at', 'updated_at'])
+        && request.resource.data.keys().hasAll(['phone', 'price', 'hours', 'description', 'status', 'status_at', 'updated_at'])
+        && request.resource.data.phone.matches('[0-9 ]{0,20}')
+        && text(request.resource.data.price, 60)
+        && text(request.resource.data.hours, 40)
+        && text(request.resource.data.description, 600)
+        && request.resource.data.status in ['', 'open', 'full', 'closed']
+        && text(request.resource.data.status_at, 40)
+        && text(request.resource.data.updated_at, 40);
     }
     // Dữ liệu của từng khách: chỉ chính người đó đọc, ghi và xoá được.
     match /users/{uid} {

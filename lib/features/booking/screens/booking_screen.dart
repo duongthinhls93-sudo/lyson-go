@@ -9,6 +9,8 @@ import '../../../core/theme/app_theme.dart';
 import '../../ferry/widgets/ferry_alerts.dart';
 import '../../ferry/widgets/ferry_section.dart';
 import '../../specialty/widgets/specialty_link.dart';
+import '../data/places.dart';
+import '../widgets/availability_badge.dart';
 import '../data/sample_places.dart';
 import '../../../core/widgets/pressable.dart';
 import '../../../core/widgets/choice_pill.dart';
@@ -63,7 +65,10 @@ class _BookingScreenState extends State<BookingScreen> {
 
   @override
   Widget build(BuildContext context) =>
-      ValueListenableBuilder(valueListenable: AppLanguage.changes, builder: (context, _, __) => _page(context));
+      ListenableBuilder(
+        listenable: Listenable.merge([AppLanguage.changes, Places.instance]),
+        builder: (context, _) => _page(context),
+      );
 
   Widget _page(BuildContext context) {
     return SafeArea(
@@ -148,7 +153,7 @@ class _BookingScreenState extends State<BookingScreen> {
   }
 
   List<Place> _filteredPlaces(String category) {
-    var places = samplePlaces.where((p) => p.category == category).toList();
+    var places = allPlaces.where((p) => p.category == category).toList();
     if (_areaFilter == 'dao_lon') {
       places = places.where((p) => p.area.contains('Đảo Lớn') || p.area.contains('An Vĩnh') || p.area.contains('An Hải') || p.area.contains('Bến Đình')).toList();
     } else if (_areaFilter == 'dao_be') {
@@ -259,7 +264,9 @@ class _BookingScreenState extends State<BookingScreen> {
                               const SizedBox(height: 2),
                               Text(p.shownArea, style: const TextStyle(fontSize: 13, color: AppColors.muted)),
                               const SizedBox(height: 4),
-                              Text(p.shownTags, style: const TextStyle(fontSize: 13, color: AppColors.textSecondary)),
+                              if (p.tags.isNotEmpty)
+                                Text(p.shownTags, style: const TextStyle(fontSize: 13, color: AppColors.textSecondary)),
+                              AvailabilityBadge(p),
                             ],
                           ),
                         ),

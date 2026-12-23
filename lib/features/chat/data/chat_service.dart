@@ -4,7 +4,7 @@ import '../../../core/data/contacts.dart';
 import '../../../core/services/language.dart';
 import '../../../core/utils/vi_text.dart';
 import '../../booking/data/ferry_service.dart';
-import '../../booking/data/sample_places.dart';
+import '../../booking/data/places.dart';
 import '../../sights/data/sights.dart';
 import 'chat_knowledge.dart';
 import 'chat_smart.dart';
@@ -203,7 +203,7 @@ String _times(FerryDay day, String from) {
 }
 
 String placesAnswer(String category, String title) {
-  final list = samplePlaces.where((p) => p.category == category && p.hasPhone).toList();
+  final list = allPlaces.where((p) => p.category == category && p.hasPhone).toList();
   if (list.isEmpty) {
     return say(
         'Mình chưa có số liên hệ đã xác nhận cho mục này. '

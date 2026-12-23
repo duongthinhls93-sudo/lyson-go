@@ -5,6 +5,7 @@ import '../../../core/services/firebase_rest.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../auth/widgets/login_form.dart';
 import '../../booking/data/ferry_service.dart';
+import '../../partner/data/partner_access.dart';
 import '../widgets/admin_access.dart';
 
 class AdminDashboard extends StatefulWidget {
@@ -17,6 +18,10 @@ class AdminDashboard extends StatefulWidget {
 class _AdminDashboardState extends State<AdminDashboard> {
   final _auth = Account.instance;
   FerrySchedule? _schedule;
+
+  /// Số cơ sở đang chờ duyệt, chỉ chủ app hỏi được.
+  int _waiting = 0;
+  bool _counted = false;
 
   @override
   void initState() {
@@ -33,7 +38,19 @@ class _AdminDashboardState extends State<AdminDashboard> {
   }
 
   void _onAuth() {
-    if (mounted) setState(() {});
+    if (!mounted) return;
+    setState(() {});
+    if (!_counted && _auth.isOwner && _auth.partnersReady == true) {
+      _counted = true;
+      _countRequests();
+    }
+  }
+
+  Future<void> _countRequests() async {
+    try {
+      final requests = await PartnerAdmin.requests();
+      if (mounted && requests != null) setState(() => _waiting = requests.length);
+    } on FirebaseRestException catch (_) {}
   }
 
   Future<void> _loadData() async {
@@ -74,7 +91,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
                 children: [
                   _buildHeader(),
                   const SizedBox(height: 20),
-                  if (_auth.rulesReady == false) ...[
+                  if (_auth.rulesReady == false || (_auth.isOwner && _auth.partnersReady == false)) ...[
                     const UpdateRulesCard(),
                     const SizedBox(height: 20),
                   ],
@@ -101,6 +118,23 @@ class _AdminDashboardState extends State<AdminDashboard> {
                     style: OutlinedButton.styleFrom(minimumSize: const Size(double.infinity, 48)),
                   ),
                   if (_auth.isOwner) ...[
+                    const SizedBox(height: 20),
+                    _sectionTitle('Cơ sở dịch vụ'),
+                    const SizedBox(height: 4),
+                    const Text(
+                      'Duyệt nhà nghỉ, quán ăn, tour, cho thuê xe muốn tự cập nhật thông tin.',
+                      style: TextStyle(fontSize: 13, color: AppColors.muted),
+                    ),
+                    const SizedBox(height: 10),
+                    OutlinedButton.icon(
+                      onPressed: () async {
+                        await context.push('/admin/partners');
+                        _countRequests();
+                      },
+                      icon: const Icon(Icons.storefront_outlined, size: 20),
+                      label: Text(_waiting == 0 ? 'Duyệt và quản lý cơ sở' : 'Duyệt cơ sở, $_waiting đang chờ'),
+                      style: OutlinedButton.styleFrom(minimumSize: const Size(double.infinity, 48)),
+                    ),
                     const SizedBox(height: 20),
                     _sectionTitle('Người quản trị'),
                     const SizedBox(height: 4),

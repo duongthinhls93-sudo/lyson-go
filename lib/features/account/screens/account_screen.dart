@@ -12,6 +12,7 @@ import '../../handbook/screens/handbook_screen.dart';
 import '../../../core/services/offline/offline_card.dart';
 import '../../../core/services/push/push_opt_in_card.dart';
 import '../../../core/widgets/pressable.dart';
+import '../../partner/data/partner_access.dart';
 import '../widgets/profile_header.dart';
 
 class AccountScreen extends StatefulWidget {
@@ -57,6 +58,19 @@ class _AccountScreenState extends State<AccountScreen> {
             _buildAdminCard(context),
             const SizedBox(height: 16),
           ],
+          ListenableBuilder(
+            listenable: PartnerAccess.instance,
+            builder: (context, _) => PartnerAccess.instance.isPartner
+                ? Padding(
+                    padding: const EdgeInsets.only(bottom: 16),
+                    child: ElevatedButton.icon(
+                      onPressed: () => context.push('/partner'),
+                      icon: const Icon(LucideIcons.store, size: 20),
+                      label: Text(say('Cơ sở của tôi', 'My business')),
+                    ),
+                  )
+                : const SizedBox.shrink(),
+          ),
           const PushOptInCard(),
           const OfflineCard(),
           const SizedBox(height: 16),
@@ -169,6 +183,8 @@ class _AccountScreenState extends State<AccountScreen> {
           _menuItemTap(LucideIcons.bookOpen, say('Cẩm nang an toàn biển đảo', 'Handbook and sea safety'), () {
             Navigator.push(context, MaterialPageRoute(builder: (_) => const HandbookScreen()));
           }),
+          _divider(),
+          _menuItemTap(LucideIcons.store, say('Dành cho cơ sở dịch vụ', 'For local businesses'), () => context.push('/partner')),
           _divider(),
           _menuItemTap(LucideIcons.info, say('Về Lý Sơn Go', 'About Lý Sơn Go'), () => _showAbout(context)),
         ],

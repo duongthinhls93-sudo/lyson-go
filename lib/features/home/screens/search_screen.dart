@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/data/service_kinds.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/vi_text.dart';
+import '../../booking/data/places.dart';
 import '../../booking/data/sample_places.dart';
 import '../../sights/data/sights.dart';
 import '../../specialty/data/specialties.dart';
@@ -24,7 +25,7 @@ bool _matches(String text, String q) =>
 /// Nơi khớp tên hoặc đặc điểm xếp trước, khớp trong phần mô tả xếp sau.
 List<Place> searchPlaces(String q) {
   bool main(Place p) => _matches('${p.name} ${p.tags} ${_english(p.shownName)} ${_english(p.shownTags)}', q);
-  final all = samplePlaces.where((p) => main(p) || _matches('${p.name} ${p.tags} ${p.area} ${p.description} ${_english(p.shownName)} ${_english(p.shownTags)} ${_english(p.shownArea)} ${_english(p.shownDescription)}', q));
+  final all = allPlaces.where((p) => main(p) || _matches('${p.name} ${p.tags} ${p.area} ${p.description} ${_english(p.shownName)} ${_english(p.shownTags)} ${_english(p.shownArea)} ${_english(p.shownDescription)}', q));
   return [...all.where(main), ...all.where((p) => !main(p))];
 }
 
@@ -68,7 +69,7 @@ class _SearchScreenState extends State<SearchScreen> {
     setState(() {
       _specialty = false;
       _sights = [];
-      _results = samplePlaces.where((p) => p.category == cat).toList();
+      _results = allPlaces.where((p) => p.category == cat).toList();
     });
   }
 
@@ -178,7 +179,7 @@ class _SearchScreenState extends State<SearchScreen> {
   }
 
   Widget _buildCategoryTile(ServiceKind kind, String unit) {
-    final count = samplePlaces.where((p) => p.category == kind.name).length;
+    final count = allPlaces.where((p) => p.category == kind.name).length;
     return ListTile(
       contentPadding: EdgeInsets.zero,
       leading: Container(

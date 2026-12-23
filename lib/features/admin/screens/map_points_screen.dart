@@ -8,7 +8,7 @@ import '../../../core/services/location_service.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/open_hours.dart';
 import '../../../core/widgets/choice_pill.dart';
-import '../../booking/data/sample_places.dart';
+import '../../booking/data/places.dart';
 import '../../map/data/geo_text.dart';
 import '../../map/data/map_data.dart';
 import '../../map/data/map_focus.dart';
@@ -179,7 +179,7 @@ class _MapPointFormState extends State<MapPointForm> {
 
   void _pickPlace(String? id) => setState(() {
         _placeId = id;
-        final p = samplePlaces.where((p) => p.id == id).firstOrNull;
+        final p = allPlaces.where((p) => p.id == id).firstOrNull;
         if (p == null) return;
         _name.text = p.name;
         if (p.hasPhone) _phone.text = p.phone;
@@ -268,7 +268,7 @@ class _MapPointFormState extends State<MapPointForm> {
 
   @override
   Widget build(BuildContext context) {
-    final places = samplePlaces.where((p) => p.category == _category).toList();
+    final places = allPlaces.where((p) => p.category == _category).toList();
     final p = _position;
     return Scaffold(
       appBar: AppBar(

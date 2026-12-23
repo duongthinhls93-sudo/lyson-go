@@ -27,7 +27,7 @@ class FakeFirebase {
   final users = <String, Map<String, dynamic>>{}; // theo email
   final docs = <String, Map<String, dynamic>>{};
   final helpers = <String>{};
-  bool online = true, newRules = true;
+  bool online = true, newRules = true, partnerRules = true;
   int writes = 0;
 
   late final client = MockClient(_handle);
@@ -120,8 +120,19 @@ class FakeFirebase {
     final doc = path.split('/documents/').last;
     final [who, verified] = (r.headers['Authorization'] ?? '|').replaceFirst('Bearer ', '').split('|');
     final owner = who == 'chu@vidu.vn', admin = owner || (verified == 'true' && helpers.contains(who));
+    final [group, id] = doc.contains('/') ? doc.split('/') : [doc, ''];
+    final runs = verified == 'true'
+        ? '${docs['partners/$who']?['fields']['places']['stringValue'] ?? ''}'.split(',')
+        : const <String>[];
+    final read = r.method == 'GET';
     final allowed = newRules &&
         switch (doc) {
+          'meta/partners' => partnerRules,
+          _ when group == 'places' => partnerRules && (read || owner),
+          _ when group == 'place_info' => partnerRules && (read || admin || runs.contains(id)),
+          _ when group == 'partners' => partnerRules && (owner || (id == who && r.method != 'PATCH')),
+          _ when group == 'partner_requests' =>
+            partnerRules && (owner || (id == users[who]?['uid'] && (read || verified == 'true'))),
           'meta/public' => true,
           'meta/owner' => owner,
           'meta/admin' => admin,
@@ -137,6 +148,14 @@ class FakeFirebase {
         docs.remove(doc);
         return _ok({});
       default:
+        if (id.isEmpty) {
+          return _ok({
+            'documents': [
+              for (final e in docs.entries)
+                if (e.key.startsWith('$doc/')) {...e.value, 'name': e.key},
+            ]
+          });
+        }
         return docs[doc] == null ? _err(404, 'NOT_FOUND') : _ok(docs[doc]!);
     }
   }

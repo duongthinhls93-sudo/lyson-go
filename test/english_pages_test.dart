@@ -61,7 +61,15 @@ final _names = RegExp(
     'Phủ biên tạp lục|Phở|Cafés');
 final _viet = RegExp('[ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]', caseSensitive: false);
 
+/// Tên tàu trong lịch đóng gói, cảng đổi tàu lúc nào thì theo lúc đó.
+final _boats = {
+  for (final m in RegExp(r'"boat":\s*"([^"]+)"').allMatches(File('assets/data/ferries.json').readAsStringSync())) m[1]!,
+};
+
 String _strip(String s) {
+  for (final b in _boats) {
+    s = s.replaceAll(b, '');
+  }
   for (final p in samplePlaces) {
     s = s.replaceAll(p.name, '');
   }
