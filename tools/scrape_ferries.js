@@ -7,7 +7,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { ocrImage } = require('./port_notice');
+const { ocrImage, OCR_VERSION } = require('./port_notice');
 const { buildStatus } = require('./port_status');
 
 const outPath = path.join(__dirname, '..', 'assets', 'data', 'ferries.json');
@@ -71,7 +71,7 @@ async function scrape() {
   // Đọc chữ trong ảnh thông báo (OCR). Ảnh đã đọc lần trước thì dùng lại kết quả.
   const previous = readPrevious();
   const known = {};
-  for (const n of previous.port_notices || []) if (n.text != null) known[n.image] = n.text;
+  for (const n of previous.port_notices || []) if (n.text != null && n.ocr === OCR_VERSION) known[n.image] = n.text;
   const noticeTexts = [];
   for (const url of noticeImages) {
     let text = known[url];
@@ -83,7 +83,7 @@ async function scrape() {
         console.log(`  Không tải được ảnh thông báo: ${e.message.split('\n')[0]}`);
       }
     }
-    noticeTexts.push({ image: url, text: text ?? null });
+    noticeTexts.push({ image: url, text: text ?? null, ocr: OCR_VERSION });
     if (text) console.log(`  Chữ trong thông báo: ${text.replace(/\s+/g, ' ').trim().slice(0, 200)}`);
   }
 

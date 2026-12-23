@@ -179,16 +179,44 @@ function decideBan({ shownBan, shownResume, prevBan, hasTripsToday, hasUnread, t
   return { ban: null, resume: null, source: '' };
 }
 
+/**
+ * Thông báo về tuyến tàu, còn hiệu lực, nhưng không hiểu được là cấm hay chạy lại
+ * (thường vì máy đọc sai dòng chữ chính). Không được coi như không có gì.
+ */
+function isUnclear(text, notice, todayIso) {
+  if (notice.kind !== 'other') return false;
+  if (notice.from && notice.from < todayIso) return false;
+  return /sa ky.{0,8}ly son|ly son.{0,8}sa ky|hanh khach/.test(plain(text));
+}
+
+/** Tăng số này khi đổi cách đọc, để ảnh đang đăng được đọc lại. */
+const OCR_VERSION = 2;
+
 /** Đọc chữ trong ảnh. Trả về null nếu máy chưa cài Tesseract hoặc đọc lỗi. */
 function ocrImage(buffer) {
   const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'notice-')), 'notice.png');
-  try {
-    fs.writeFileSync(file, buffer);
-    return execFileSync('tesseract', [file, 'stdout', '-l', 'vie'], {
+  const read = image =>
+    execFileSync('tesseract', [image, 'stdout', '-l', 'vie'], {
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'ignore'],
       timeout: 60000,
     });
+  try {
+    fs.writeFileSync(file, buffer);
+    const original = read(file);
+    // Dòng chính hay là chữ vàng hoặc trắng trên nền đỏ, đọc thẳng thì sai.
+    // Trong kênh màu xanh lá, nền đỏ thành đen nên chữ hiện rõ.
+    try {
+      const green = `${file}.green.png`;
+      execFileSync('convert', [file, '-channel', 'G', '-separate', '-resize', '1400x', green], {
+        stdio: 'ignore',
+        timeout: 60000,
+      });
+      return `${read(green)}\n\n${original}`;
+    } catch (e) {
+      console.log(`  Không tách được màu ảnh (${e.code || e.message.split('\n')[0]}), dùng bản đọc thẳng`);
+      return original;
+    }
   } catch (e) {
     console.log(`  Không đọc được chữ trong ảnh (${e.code || e.message.split('\n')[0]})`);
     return null;
@@ -197,4 +225,4 @@ function ocrImage(buffer) {
   }
 }
 
-module.exports = { analyzeNotice, banCovers, decideBan, ocrImage, plain, fmt };
+module.exports = { analyzeNotice, banCovers, decideBan, isUnclear, ocrImage, OCR_VERSION, plain, fmt };

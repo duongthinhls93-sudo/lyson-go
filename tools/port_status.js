@@ -1,6 +1,6 @@
 // Từ lịch chuyến + thông báo của cảng, suy ra trạng thái tàu cho app.
 // Hàm thuần (không gọi mạng) để kiểm tra được bằng test.
-const { analyzeNotice, banCovers, decideBan, fmt } = require('./port_notice');
+const { analyzeNotice, banCovers, decideBan, isUnclear, fmt } = require('./port_notice');
 
 /**
  * @param {object} o
@@ -11,10 +11,12 @@ const { analyzeNotice, banCovers, decideBan, fmt } = require('./port_notice');
  * @param {string} o.now  thời điểm lấy lịch (ISO)
  */
 function buildStatus({ days, notices: raw, previous, todayIso, now }) {
-  const notices = raw.map(n => ({
-    ...n,
-    ...(n.text != null ? analyzeNotice(n.text, todayIso) : { kind: 'unread' }),
-  }));
+  const notices = raw.map(n => {
+    if (n.text == null) return { ...n, kind: 'unread' };
+    const read = analyzeNotice(n.text, todayIso);
+    return { ...n, ...read, ...(isUnclear(n.text, read, todayIso) ? { kind: 'unclear' } : {}) };
+  });
+  const unclear = notices.find(n => n.kind === 'unread' || n.kind === 'unclear');
   const today = days.find(d => d.date === todayIso);
   const hasTripsToday = !!today && today.ferries.length > 0;
   const total = days.reduce((s, d) => s + d.ferries.length, 0);
@@ -23,7 +25,7 @@ function buildStatus({ days, notices: raw, previous, todayIso, now }) {
   const { ban, resume, source } = decideBan({
     shownBan: notices.find(n => n.kind === 'ban'),
     shownResume: notices.find(n => n.kind === 'resume'),
-    hasUnread: notices.some(n => n.kind === 'unread'),
+    hasUnread: !!unclear,
     prevBan,
     hasTripsToday,
     todayIso,
@@ -83,6 +85,15 @@ function buildStatus({ days, notices: raw, previous, todayIso, now }) {
       detail: `${resume.summary}. Cần kiểm tra lại với cảng Sa Kỳ trước khi đi.` + noticeNote,
       resume_estimate: `${resume.expected ? 'Ngày' : 'Từ ngày'} ${fmt(resume.from)}`,
     };
+  } else if (hasTripsToday && unclear && !resume) {
+    // Lịch có chuyến nhưng thông báo có thể là lệnh ngừng tàu: để khách tự xem ảnh gốc.
+    seaStatus = {
+      ...base,
+      level: 'warning',
+      message: 'Cảng có thông báo, cần xem lại',
+      detail: 'App chưa đọc được nội dung thông báo này. Hãy xem ảnh gốc và gọi cảng Sa Kỳ trước khi đi.' + noticeNote,
+      notice_image: unclear.image,
+    };
   } else if (hasTripsToday) {
     seaStatus = {
       ...base,
@@ -116,7 +127,7 @@ function buildStatus({ days, notices: raw, previous, todayIso, now }) {
     sea_status: seaStatus,
     port_ban: ban,
     port_resume: resume,
-    port_notices: notices.map(({ image, text, kind }) => ({ image, text, kind })),
+    port_notices: notices.map(({ image, text, kind, ocr }) => ({ image, text, kind, ocr })),
     days: outDays,
     banSource: source,
   };

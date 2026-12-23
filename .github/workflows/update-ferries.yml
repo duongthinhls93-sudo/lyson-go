@@ -53,7 +53,7 @@ jobs:
       - name: Install OCR (đọc chữ trong ảnh thông báo của cảng)
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-vie
+          sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-vie imagemagick
 
       - name: Test notice reader and push rules
         run: node --test tools/*.test.js

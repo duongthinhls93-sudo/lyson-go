@@ -109,3 +109,26 @@ test('đọc ngày dự kiến ở nhiều cách ghi', () => {
   const no = analyzeNotice('Dự kiến không xuất tàu ngày 24/12/2026', '2026-12-22');
   assert.deepEqual([no.kind, no.from, no.expectedDate], ['ban', '2026-12-24', undefined]);
 });
+
+test('không đọc được dòng chính: cảnh báo chứ không báo có tàu bình thường', () => {
+  const { buildStatus } = require('./port_status');
+  // Chữ máy đọc sai từ thông báo thật ngày 23/12/2026.
+  const garbled = `~ÁÝ#TnônG / BÁO)_\n\nNgày 23/12/2026\nTuyến Sa Kỳ - Lý Sơn\n\n@) DI1A" TP hÔ NI” ThBÀ TAI\n\nKính mong Quý hành khách, doanh nghiệp và các đơn vị liên quan`;
+  const run = (text, todayIso = '2026-12-23', previous = {}) => buildStatus({
+    days: [{ date: todayIso, display: 'x', ferries: [{ from: 'Sa Kỳ', to: 'Lý Sơn', depart: '09:00' }] }],
+    notices: [{ image: 'a.png', text }], previous, todayIso, now: 't',
+  });
+  assert.equal(run(garbled).sea_status.level, 'warning');
+  assert.equal(run(garbled).sea_status.notice_image, 'a.png');
+  assert.equal(run(null).sea_status.level, 'warning');
+  // Đọc được cả hai bản thì hiểu là chạy lại.
+  const both = run(`Ngày 23/12/2026\nTuyến Sa Kỳ - Lý Sơn\n@ HOẠT ĐỘNG TRỞ LẠI\n\n${garbled}`);
+  assert.equal(both.sea_status.level, 'ok');
+  assert.equal(both.port_resume.from, '2026-12-23');
+  // Đang có lệnh cấm mà ảnh mới chưa đọc được: giữ lệnh cấm.
+  const prevBan = { ...analyzeNotice(REAL_NOTICE, '2026-12-20'), image: 'b.png' };
+  assert.equal(run(garbled, '2026-12-23', { port_ban: prevBan }).sea_status.level, 'suspended');
+  // Tin cũ hoặc quảng cáo thì bỏ qua.
+  assert.equal(run(garbled, '2026-12-24').sea_status.level, 'ok');
+  assert.equal(run('Nhiệt liệt chào mừng Tuần văn hóa 24-12').sea_status.level, 'ok');
+});
