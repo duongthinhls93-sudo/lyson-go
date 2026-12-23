@@ -2,7 +2,7 @@ import '../../../core/services/language.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
-import 'package:url_launcher/url_launcher.dart';
+import '../../../core/utils/contact.dart';
 import '../../map/data/map_focus.dart';
 import '../../../core/services/account.dart';
 import '../../../core/data/contacts.dart';
@@ -341,18 +341,7 @@ class _AccountScreenState extends State<AccountScreen> {
 
   Widget _sosOption(BuildContext context, String label, String phone, IconData icon) {
     return InkWell(
-      onTap: () async {
-        final uri = Uri(scheme: 'tel', path: phone.replaceAll(' ', ''));
-        if (await canLaunchUrl(uri)) {
-          await launchUrl(uri);
-        } else {
-          if (context.mounted) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(say('Không thể gọi $phone', 'Could not call $phone'))),
-            );
-          }
-        }
-      },
+      onTap: () => callPhone(context, phone),
       borderRadius: BorderRadius.circular(12),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),

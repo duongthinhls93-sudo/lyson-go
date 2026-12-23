@@ -2,6 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Dùng để hiện vị trí của bạn trên bản đồ và tính khoảng cách tới các nơi trên đảo.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>Dùng máy ảnh để quét mã QR tại điểm tham quan và nghe thuyết minh.</string>
 	<key>CFBundleDevelopmentRegion</key>

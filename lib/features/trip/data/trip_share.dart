@@ -12,7 +12,7 @@ String tripShareUrl(TripPlan p) {
   final data = [
     1, p.startIso, p.days, p.people, //
     [for (final i in p.interests) i.name], p.vehicle.name, leg(p.out), leg(p.back), p.skipped.toList(),
-    if (p.places.isNotEmpty) p.places.toList(),
+    if (p.places.isNotEmpty) p.places.take(maxSharedPlaces).toList(),
   ];
   return '$tripShareBase${base64Url.encode(utf8.encode(jsonEncode(data))).replaceAll('=', '')}';
 }
@@ -22,6 +22,9 @@ String? tripCodeFromQr(String? raw) {
   final text = raw?.trim() ?? '';
   return text.startsWith(tripShareBase) ? text.substring(tripShareBase.length) : null;
 }
+
+/// Nhiều nơi quá thì mã QR dày, máy khó quét.
+const maxSharedPlaces = 20;
 
 /// Đọc chuyến đi người khác gửi. Mã có thể bị sửa, nên giá trị lạ đều bị từ chối.
 TripPlan? tripFromCode(String code) {
@@ -48,7 +51,7 @@ TripPlan? tripFromCode(String code) {
           if (activities.containsKey(id)) id as String,
       },
       places: {
-        for (final id in (j.length > 9 ? j[9] as List : const []).take(20))
+        for (final id in (j.length > 9 ? j[9] as List : const []).take(maxSharedPlaces))
           if (id is String && RegExp(r'^[A-Za-z0-9_]{1,40}$').hasMatch(id)) id,
       },
     );

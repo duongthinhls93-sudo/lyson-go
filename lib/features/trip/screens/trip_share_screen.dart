@@ -7,6 +7,7 @@ import 'package:qr_flutter/qr_flutter.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../booking/data/ferry_service.dart';
 import '../data/departure.dart' show vnNow;
+import '../data/planner.dart' show pickedPlaces;
 import '../data/trip_fit.dart';
 import '../data/trip_plan.dart';
 import '../data/trip_share.dart';
@@ -119,9 +120,9 @@ class _TripShareScreenState extends State<TripShareScreen> {
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  say('Mã gồm ngày đi, số người, chuyến tàu và nơi muốn đến. '
+                  say('Mã gồm ngày đi, số người, chuyến tàu, sở thích và cơ sở bạn đã chọn. '
                   'Ngân sách, tiền ăn và ghi chú vé không gửi theo.\n'
-                  'Sau này bạn sửa lịch thì gửi lại mã mới.', 'The code holds the dates, number of people, ferries and places to visit. Your budget, food money and ticket notes are not sent.\nIf you change the plan later, send a new code.'),
+                  'Sau này bạn sửa lịch thì gửi lại mã mới.', 'The code holds the dates, number of people, ferries, interests and the places you chose. Your budget, food money and ticket notes are not sent.\nIf you change the plan later, send a new code.'),
                   style: _small,
                 ),
               ],
@@ -166,6 +167,9 @@ class TripJoinScreen extends StatelessWidget {
                   Text(say('Muốn xem: ${plan.interests.map((i) => i.title).join(', ')}',
                       'Wants to see: ${plan.interests.map((i) => i.title).join(', ')}'), style: _body),
                 const SizedBox(height: 14),
+                if (pickedPlaces(plan.places) case final picked when picked.isNotEmpty)
+                  Text(say('Cơ sở đã chọn: ${picked.map((x) => x.shownName).join(', ')}',
+                      'Places chosen: ${picked.map((x) => x.shownName).join(', ')}'), style: _body),
                 Text(say('Giờ tàu do người gửi chọn. Cần kiểm tra lại với cảng Sa Kỳ trước khi đi.',
                     'The ferry times were chosen by the sender. Please check with Sa Kỳ port before you travel.'), style: _small),
                 if (!timesFit(plan)) ...[

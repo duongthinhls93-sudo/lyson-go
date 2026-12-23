@@ -379,7 +379,7 @@ class CostCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final lines = estimateCost(plan, ferryPrice: ferryPrice);
     final total = totalOf(lines);
-    final missing = lines.where((l) => l.amount == null).map((l) => l.label.toLowerCase()).toList();
+    final missing = lines.where((l) => l.amount == null).map((l) => l.label.replaceFirstMapped(RegExp('^.'), (m) => m[0]!.toLowerCase())).toList();
     final budget = plan.budget;
     final n = plan.people;
     return Container(

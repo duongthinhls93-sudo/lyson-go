@@ -280,6 +280,37 @@ void main() {
           }));
 
   test(
+      'nơi đang chờ trên máy được thêm vào chuyến lập ở máy khác và gửi lên',
+      () => run(() async {
+            await signUp('khach@vidu.vn');
+            await sync.sync();
+            trips.togglePlace('h1');
+            await sync.sync();
+            final t = DateTime.now().add(const Duration(days: 5));
+            final doc = server.docs['users/${account.uid}']!['fields'] as Map<String, dynamic>;
+            doc['trip'] = {'stringValue': jsonEncode(TripPlan(start: DateTime(t.year, t.month, t.day)).toJson())};
+            expect(await sync.sync(), isTrue);
+            expect(trips.plan!.places, {'h1'});
+            expect('${server.docs['users/${account.uid}']}', contains('h1'));
+            await sync.sync();
+            expect(trips.plan!.places, {'h1'});
+          }));
+
+  test(
+      'máy còn chuyến đã qua thì đăng nhập lấy chuyến sắp tới trong tài khoản',
+      () => run(() async {
+            final t = DateTime.now().add(const Duration(days: 5));
+            trips.save(TripPlan(start: DateTime(t.year, t.month, t.day), note: 'chuyến mới'));
+            await signUp('khach@vidu.vn');
+            await sync.sync();
+            clearPhone();
+            trips.save(TripPlan(start: DateTime(2026, 1, 5), note: 'chuyến cũ'));
+            await account.signIn('khach@vidu.vn', 'matkhau123');
+            expect(await sync.sync(), isTrue);
+            expect(trips.plan?.note, 'chuyến mới');
+          }));
+
+  test(
       'bỏ tim ở máy khác thì máy này bỏ theo, không ghi lại khi không có gì đổi',
       () => run(() async {
             favorites.replace({'a', 'b'});

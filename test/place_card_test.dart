@@ -264,6 +264,31 @@ void main() {
     expect(trips.placeIds, isEmpty);
   });
 
+  test('xoá chuyến cũ không làm mất nơi vừa thêm, đăng xuất thì gỡ hết', () {
+    trips.save(TripPlan(start: DateTime(2026, 1, 5), days: 2));
+    trips.togglePlace('h1');
+    trips.clear();
+    expect(trips.placeIds, {'h1'});
+    trips.clear(everything: true);
+    expect(trips.placeIds, isEmpty);
+  });
+
+  test('ghi đúng nơi thuê xe theo cách đi lại', () {
+    String note(Vehicle v) => buildSchedule(TripPlan(start: trip().start, days: 1, vehicle: v, places: const {'v1', 'v3'}))
+        .first
+        .firstWhere((i) => i.kind == PlanKind.port)
+        .note;
+    final bike = placeById('v1')!.name, cart = placeById('v3')!.name;
+    expect(note(Vehicle.motorbike), allOf(contains(bike), isNot(contains(cart))));
+    expect(note(Vehicle.electric), allOf(contains(cart), isNot(contains(bike))));
+  });
+
+  test('tour khách chọn thêm có trong dự tính, tour Đảo Bé không tính hai lần', () {
+    final lines = estimateCost(trip(chosen: {'t1', 't2'}));
+    expect(lines.where((l) => l.label == placeById('t1')!.name), isEmpty);
+    expect(lines.firstWhere((l) => l.label == placeById('t2')!.name).amount, isNotNull);
+  });
+
   test('chuyến cũ đã qua không nhận thêm nơi mới', () {
     trips.save(TripPlan(start: DateTime(2026, 1, 5), days: 2));
     trips.togglePlace('h1');
@@ -287,6 +312,8 @@ void main() {
     final sent = tripFromCode(tripCodeFromQr(tripShareUrl(trip(chosen: {'h1', 'e2'})))!)!;
     expect(sent.places, {'h1', 'e2'});
     expect(tripFromCode(tripCodeFromQr(tripShareUrl(trip()))!)!.places, isEmpty);
+    final many = {for (var i = 0; i < 200; i++) 'co_so_so_$i'};
+    expect(tripFromCode(tripCodeFromQr(tripShareUrl(trip(chosen: many)))!)!.places, hasLength(maxSharedPlaces));
   });
 
   testWidgets('trang chuyến đi liệt kê nơi đã chọn và bỏ được', (t) async {

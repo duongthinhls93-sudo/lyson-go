@@ -97,8 +97,10 @@ class AccountSync extends ChangeNotifier {
       if (_paused || _account.uid != uid) return false;
       // Đọc sau khi tải xong, để không bỏ sót điều khách vừa bấm.
       final first = !_merged, keepMine = first || _dirty;
-      if (cloud != null) _apply(cloud, merge: keepMine, preferCloudTrip: first && TripStore.instance.plan == null);
-      if (cloud == null || keepMine) {
+      final added = cloud != null && _apply(cloud, merge: keepMine, preferCloudTrip: first && !TripStore.instance.hasOpenTrip);
+      // Ghi dấu trước khi gửi, để mất mạng giữa chừng thì lần sau vẫn gửi.
+      if (added) await StorageService.setString(_dirtyKey, '1');
+      if (cloud == null || keepMine || added) {
         final edits = _edits;
         await FirestoreRest.setDoc(path, _export(), await _account.idToken());
         if (_account.uid != uid) return false;
@@ -124,11 +126,13 @@ class AccountSync extends ChangeNotifier {
     };
   }
 
-  void _apply(Map<String, dynamic> cloud, {required bool merge, required bool preferCloudTrip}) {
+  /// Trả về true nếu chuyến trong tài khoản được thêm nơi đang chờ trên máy này, nên cần gửi lại.
+  bool _apply(Map<String, dynamic> cloud, {required bool merge, required bool preferCloudTrip}) {
     final favorites = _favorites(cloud['favorites']);
     final stamps = Passport.decodeStamps(cloud['stamps'] as String?);
     final heard = Passport.decodeHeard(cloud['heard'] as String?);
     final trip = _trip(cloud['trip']);
+    var added = false;
     _applying = true;
     try {
       if (merge) {
@@ -149,14 +153,18 @@ class AccountSync extends ChangeNotifier {
         final mine = TripStore.instance.plan;
         if (trip == null) {
           // Chỉ xoá khi tài khoản ghi rõ là không có chuyến; bản không đọc được thì giữ của máy.
-          if (mine != null && cloud['trip'] == '') TripStore.instance.clear();
+          if (!merge && mine != null && cloud['trip'] == '') TripStore.instance.clear();
+        } else if (merge && mine != null && TripStore.isOver(trip)) {
+          // Cả hai chuyến đều đã qua thì giữ của máy này.
         } else if (mine == null || jsonEncode(mine.toJson()) != jsonEncode(trip.toJson())) {
           TripStore.instance.save(trip);
+          added = !setEquals(TripStore.instance.plan?.places, trip.places);
         }
       }
     } finally {
       _applying = false;
     }
+    return added;
   }
 
   static Set<String> _favorites(Object? raw) {
@@ -184,7 +192,7 @@ class AccountSync extends ChangeNotifier {
       _applying = true;
       Favorites.instance.replace({});
       Passport.instance.replace(stamps: {}, heard: {});
-      TripStore.instance.clear();
+      TripStore.instance.clear(everything: true);
       _applying = false;
     }
     _forget();

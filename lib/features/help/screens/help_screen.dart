@@ -2,7 +2,7 @@ import '../../../core/services/language.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:url_launcher/url_launcher.dart';
+import '../../../core/utils/contact.dart';
 import '../../../core/data/contacts.dart';
 import '../../../core/router/open_route.dart';
 import '../../../core/theme/app_theme.dart';
@@ -11,15 +11,6 @@ import '../../../core/widgets/pressable.dart';
 import '../../../core/widgets/section_title.dart';
 import '../data/help_topics.dart';
 import '../../../core/widgets/home_leading.dart';
-
-Future<void> _call(BuildContext context, String phone) async {
-  final messenger = ScaffoldMessenger.of(context);
-  final ok = await launchUrl(Uri(scheme: 'tel', path: phone.replaceAll(' ', ''))).catchError((_) => false);
-  if (!ok) {
-    messenger.showSnackBar(SnackBar(content: Text(say('Máy này không gọi được. Số cần gọi: $phone',
-      'This device cannot make calls. The number is $phone'))));
-  }
-}
 
 /// Trợ giúp: số khẩn cấp, cách xử lý sự cố và cách dùng từng chức năng.
 class HelpScreen extends StatelessWidget {
@@ -88,7 +79,7 @@ class _EmergencyTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Pressable(
-      onTap: () => _call(context, contact.dial),
+      onTap: () => callPhone(context, contact.dial),
       label: say('Gọi ${contact.phone}, ${contact.name}', 'Call ${contact.phone}, ${contact.shownName}'),
       child: Container(
         constraints: BoxConstraints(minHeight: detail ? 64 : 90),
@@ -191,7 +182,7 @@ class _Topic extends StatelessWidget {
               children: [
                 for (final a in topic.actions)
                   OutlinedButton.icon(
-                    onPressed: () => a.phone == null ? openAppRoute(context, a.route!) : _call(context, a.phone!),
+                    onPressed: () => a.phone == null ? openAppRoute(context, a.route!) : callPhone(context, a.phone!),
                     style: OutlinedButton.styleFrom(
                       minimumSize: const Size(0, 44),
                       padding: const EdgeInsets.symmetric(horizontal: 14),

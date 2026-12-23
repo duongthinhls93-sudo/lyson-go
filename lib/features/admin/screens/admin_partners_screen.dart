@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:url_launcher/url_launcher.dart';
+import '../../../core/utils/contact.dart';
 import '../../../core/services/account.dart';
 import '../../../core/services/firebase_rest.dart';
 import '../../../core/theme/app_theme.dart';
@@ -174,7 +174,7 @@ class _AdminPartnersScreenState extends State<AdminPartnersScreen> {
             Text('${others.join(', ')} đang quản lý cơ sở này.', style: const TextStyle(fontSize: 14, color: AppColors.red)),
           const SizedBox(height: 10),
           OutlinedButton.icon(
-            onPressed: () => launchUrl(Uri.parse('tel:${r.phone.replaceAll(' ', '')}')),
+            onPressed: () => callPhone(context, r.phone),
             icon: const Icon(LucideIcons.phone, size: 18),
             label: Text('Gọi ${r.phone}'),
           ),

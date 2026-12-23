@@ -1,7 +1,7 @@
 import '../../../core/services/language.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:url_launcher/url_launcher.dart';
+import '../../../core/utils/contact.dart';
 import '../../../core/data/contacts.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../specialty/data/specialties.dart';
@@ -228,7 +228,7 @@ class HandbookScreen extends StatelessWidget {
   Widget _buildEmergencyItem(PhoneContact contact) {
     return Builder(
       builder: (context) => Pressable(
-        onTap: () => _callPhone(context, contact.dial),
+        onTap: () => callPhone(context, contact.dial),
         child: Container(
           margin: const EdgeInsets.only(bottom: 8),
           padding: const EdgeInsets.all(12),
@@ -297,19 +297,6 @@ class HandbookScreen extends StatelessWidget {
         builder: (_) => _SectionDetailPage(section: section),
       ),
     );
-  }
-
-  Future<void> _callPhone(BuildContext context, String phone) async {
-    final uri = Uri(scheme: 'tel', path: phone);
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri);
-    } else {
-      if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(say('Không thể gọi $phone', 'Could not call $phone'))),
-        );
-      }
-    }
   }
 
   IconData _sectionIcon(String icon) {

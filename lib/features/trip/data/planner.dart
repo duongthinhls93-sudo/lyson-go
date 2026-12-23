@@ -102,6 +102,12 @@ String _chosen(Iterable<Place> places) => places.isEmpty
     ? ''
     : say('Đã chọn: ${places.map((p) => p.shownName).join(', ')}. ', 'Chosen: ${places.map((p) => p.shownName).join(', ')}. ');
 
+/// Nơi thuê xe hợp với cách đi lại đã chọn: xe máy tính theo ngày, xe điện tính theo người.
+Iterable<Place> _pickedRides(TripPlan p) {
+  final other = p.vehicle == Vehicle.motorbike ? '/ người' : '/ ngày';
+  return pickedPlaces(p.places, 'bike').where((x) => !x.priceRange.contains(other));
+}
+
 /// Quán đã chọn có mở vào giờ ăn. Chưa rõ giờ thì vẫn nhắc.
 String _chosenFood(TripPlan p, int minute) => _chosen(pickedPlaces(p.places, 'eat').where((x) {
       final h = parseHours(x.hours);
@@ -141,7 +147,7 @@ List<List<PlanItem>> buildSchedule(TripPlan p) {
           'Check in'), bike ? say('nhận xe',
           'pick up the motorbike') : say('gặp xe điện',
           'meet the electric cart')].join(', ').replaceFirstMapped(RegExp('^.'), (m) => m[0]!.toUpperCase()),
-          _chosen([if (p.nights > 0) ...pickedPlaces(p.places, 'stay'), ...pickedPlaces(p.places, 'bike')]).trim()));
+          _chosen([if (p.nights > 0) ...pickedPlaces(p.places, 'stay'), ..._pickedRides(p)]).trim()));
     }
     final start = first ? arrival + settleMinutes : dayStart;
     final end = last ? departure - portMinutes : 18 * 60 + 30;
@@ -284,6 +290,11 @@ List<CostLine> estimateCost(TripPlan p, {String? ferryPrice}) {
     if (goesDaoBe)
       CostLine(say('Đi Đảo Bé', 'Trip to Đảo Bé'), say('$n khách', '$n ${n == 1 ? 'person' : 'people'}'),
           _times(_span(allPlaces.where((x) => x.id == 't1')), n)),
+    // Tour khách tự chọn thêm. Tour Đảo Bé đã tính ở trên.
+    for (final t in pickedPlaces(p.places, 'tour'))
+      if (!(t.id == 't1' && goesDaoBe))
+        CostLine(t.shownName, say('$n khách', '$n ${n == 1 ? 'person' : 'people'}'),
+            t.priceRange.contains('/ người') ? _times(_span([t]), n) : null),
     CostLine(say('Ăn uống',
         'Food'), food == null ? say('Chưa nhập tiền ăn',
         'Food budget not entered') : say('${vnd(food)} mỗi người mỗi ngày',

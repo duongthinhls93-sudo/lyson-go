@@ -250,12 +250,14 @@ class TripStore extends ChangeNotifier {
     StorageService.setString(_key, jsonEncode(plan.toJson()));
   }
 
-  void clear() {
+  /// Xoá chuyến đi. Nơi khách thêm sau khi chuyến cũ đã qua vẫn được giữ chờ chuyến mới,
+  /// trừ khi [everything] (đăng xuất, gỡ hết khỏi máy).
+  void clear({bool everything = false}) {
     _loaded = true;
     _plan = null;
-    notifyListeners();
     StorageService.remove(_key);
-    _keepWaiting(const {});
+    if (everything) _keepWaiting(const {});
+    notifyListeners();
   }
 
   /// Đọc lại từ máy, dùng khi kiểm thử.

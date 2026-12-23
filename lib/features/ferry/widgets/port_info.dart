@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:url_launcher/url_launcher.dart';
+import '../../../core/utils/contact.dart';
 import '../../trip/data/departure.dart';
 import '../../../core/services/language.dart';
 import '../../../core/data/contacts.dart';
@@ -86,11 +86,7 @@ class _PortInfoSectionState extends State<PortInfoSection> {
                 child: Text(name, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
               ),
               Pressable(
-                onTap: () async {
-                  final cleanPhone = phone.replaceAll(RegExp(r'[\s\-]'), '');
-                  final uri = Uri(scheme: 'tel', path: cleanPhone);
-                  if (await canLaunchUrl(uri)) await launchUrl(uri);
-                },
+                onTap: () => callPhone(context, phone),
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                   decoration: BoxDecoration(

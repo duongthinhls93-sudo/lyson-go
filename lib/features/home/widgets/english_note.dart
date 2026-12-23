@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:url_launcher/url_launcher.dart';
+import '../../../core/utils/contact.dart';
 import '../../../core/data/contacts.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/pressable.dart';
@@ -53,7 +53,7 @@ class _Number extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Pressable(
-      onTap: () => launchUrl(Uri(scheme: 'tel', path: contact.dial)),
+      onTap: () => callPhone(context, contact.dial),
       label: 'Call ${contact.phone}, ${contact.shownName}',
       child: ExcludeSemantics(
         child: Container(

@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:url_launcher/url_launcher.dart';
+import '../../../core/utils/contact.dart';
 import '../../../core/data/contacts.dart';
 import '../../../core/services/app_refresh.dart';
 import '../../../core/services/location_service.dart';
@@ -200,7 +200,7 @@ class _DepartureCardState extends State<DepartureCard> {
             children: [
               if (d.blocked || late)
                 _button(LucideIcons.phone, say('Gọi cảng Bến Đình',
-                    'Call Bến Đình port'), () => launchUrl(Uri.parse('tel:${PortInfo.benDinhPhone}'))),
+                    'Call Bến Đình port'), () => callPhone(context, PortInfo.benDinhPhone)),
               if (!d.blocked) ...[
                 if (today && !late)
                   _button(LucideIcons.locateFixed, _locating ? say('Đang lấy vị trí',

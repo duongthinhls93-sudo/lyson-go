@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:url_launcher/url_launcher.dart';
+import '../../../core/utils/contact.dart';
 import '../../../core/services/language.dart';
 import '../../../core/data/contacts.dart';
 import '../../../core/theme/app_theme.dart';
@@ -75,7 +75,7 @@ class SeaStatusBanner extends StatelessWidget {
             _Actions(
               accent: accent,
               noticeUrl: status.noticeImage,
-              onCall: stopped ? _callPort : null,
+              onCall: stopped ? () => _callPort(context) : null,
               onFindStay: status.isSuspended ? onFindStay : null,
             ),
           ],
@@ -84,10 +84,7 @@ class SeaStatusBanner extends StatelessWidget {
     );
   }
 
-  Future<void> _callPort() async {
-    final uri = Uri(scheme: 'tel', path: schedule?.saKyPort?.phone ?? PortInfo.saKyPhone);
-    if (await canLaunchUrl(uri)) await launchUrl(uri);
-  }
+  Future<void> _callPort(BuildContext context) => callPhone(context, schedule?.saKyPort?.phone ?? PortInfo.saKyPhone);
 }
 
 class _Actions extends StatelessWidget {
