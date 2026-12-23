@@ -7,6 +7,13 @@ class LocationService {
     return p == null ? null : LatLng(p.latitude, p.longitude);
   }
 
+  /// Vị trí nếu khách đã cho phép từ trước. Không hiện câu hỏi xin quyền.
+  static Future<LatLng?> ifAllowed() async {
+    final permission = await Geolocator.checkPermission();
+    final allowed = permission == LocationPermission.whileInUse || permission == LocationPermission.always;
+    return allowed ? getCurrentPosition() : null;
+  }
+
   /// Vị trí kèm sai số. Null nếu máy tắt định vị hoặc người dùng không cho phép.
   static Future<Position?> getPosition() async {
     bool serviceEnabled = await Geolocator.isLocationServiceEnabled();

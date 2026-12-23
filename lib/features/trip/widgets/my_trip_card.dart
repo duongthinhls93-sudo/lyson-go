@@ -10,14 +10,16 @@ import '../data/trip_plan.dart';
 
 /// Lối vào chuyến đi của khách, hoặc lời mời lập chuyến đi khi chưa có.
 class MyTripCard extends StatelessWidget {
-  const MyTripCard({super.key});
+  /// Mời lập chuyến mới, kể cả khi còn chuyến cũ đã đi xong.
+  final bool invite;
+  const MyTripCard({super.key, this.invite = false});
 
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
       listenable: TripStore.instance,
       builder: (context, _) {
-        final p = TripStore.instance.plan;
+        final p = invite ? null : TripStore.instance.plan;
         final range = p == null
             ? ''
             : p.days == 1
@@ -41,14 +43,13 @@ class MyTripCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        p == null ? say('Lập chuyến đi của bạn', 'Plan your trip') : say('Chuyến đi $range', 'Your trip $range'),
+                        p == null ? say('Lập lịch và dự toán', 'Trip plan and costs') : say('Chuyến đi $range', 'Your trip $range'),
                         style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
                       ),
                       const SizedBox(height: 2),
                       Text(
                         p == null
-                            ? say('App xếp lịch theo giờ tàu, sở thích và tính chi phí',
-                                'A plan around ferry times and your interests, with costs')
+                            ? say('App xếp lịch theo giờ tàu và sở thích của bạn', 'A plan around ferry times and your interests')
                             : '${say('${p.people} người', '${p.people} ${p.people == 1 ? 'person' : 'people'}')} · ${!timesFit(p) ? say('Giờ tàu chưa ổn, cần đổi chuyến', 'Ferry times do not work, please change') : p.out == null || p.back == null ? say('Chưa chọn đủ chuyến tàu', 'Ferries not chosen yet') : say('Đã chọn tàu đi và về', 'Both ferries chosen')}',
                         style: const TextStyle(fontSize: 13, height: 1.4, color: AppColors.muted),
                       ),

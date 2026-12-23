@@ -10,7 +10,9 @@ import '../../ferry/widgets/suspended_day_notice.dart';
 
 /// Tình hình tàu hôm nay, gọn trong một thẻ. Bấm để xem lịch tàu.
 class FerryHomeCard extends StatefulWidget {
-  const FerryHomeCard({super.key});
+  /// true: tàu ra đảo. false: tàu về đất liền.
+  final bool outbound;
+  const FerryHomeCard({super.key, this.outbound = true});
 
   @override
   State<FerryHomeCard> createState() => _FerryHomeCardState();
@@ -38,7 +40,7 @@ class _FerryHomeCardState extends State<FerryHomeCard> {
   }
 
   @override
-  Widget build(BuildContext context) => FerryHomeCardView(schedule: _schedule);
+  Widget build(BuildContext context) => FerryHomeCardView(schedule: _schedule, outbound: widget.outbound);
 }
 
 class FerryHomeCardView extends StatelessWidget {
@@ -46,7 +48,8 @@ class FerryHomeCardView extends StatelessWidget {
 
   /// Giờ Việt Nam hiện tại, chỉ truyền vào khi kiểm thử.
   final DateTime? now;
-  const FerryHomeCardView({super.key, required this.schedule, this.now});
+  final bool outbound;
+  const FerryHomeCardView({super.key, required this.schedule, this.now, this.outbound = true});
 
   DateTime get _vnNow => now ?? DateTime.now().toUtc().add(const Duration(hours: 7));
 
@@ -81,7 +84,7 @@ class FerryHomeCardView extends StatelessWidget {
         ? const <String>[]
         : [
             for (final f in s.days[i].ferries)
-              if (f.to == 'Lý Sơn') f.depart.padLeft(5, '0')
+              if (f.to == (outbound ? 'Lý Sơn' : 'Sa Kỳ')) f.depart.padLeft(5, '0')
           ];
     final left = trips.where((t) => t.compareTo(hm) > 0).toList()..sort();
     if (left.isNotEmpty) {
@@ -89,7 +92,9 @@ class FerryHomeCardView extends StatelessWidget {
         !status.isOk
             ? status.title
             : s.oldSince(_vnNow) == null
-                ? say('Hôm nay có tàu ra đảo', 'Ferries to the island today')
+                ? outbound
+                    ? say('Hôm nay có tàu ra đảo', 'Ferries to the island today')
+                    : say('Hôm nay có tàu về đất liền', 'Ferries to the mainland today')
                 : say('Hôm nay có lịch tàu', 'Ferries scheduled today'),
         say('Chuyến kế ${left.first}', 'Next at ${left.first}')
       );
@@ -101,7 +106,9 @@ class FerryHomeCardView extends StatelessWidget {
     return (
       trips.isEmpty
           ? say('Hôm nay chưa có lịch tàu', 'No ferries listed today')
-          : say('Hết chuyến ra đảo hôm nay', 'No more ferries out today'),
+          : outbound
+              ? say('Hết chuyến ra đảo hôm nay', 'No more ferries out today')
+              : say('Hết chuyến về hôm nay', 'No more ferries back today'),
       nextText
     );
   }
@@ -150,7 +157,7 @@ class FerryHomeCardView extends StatelessWidget {
                 Icon(LucideIcons.chevronRight, size: 19, color: accent),
               ],
             ),
-            _pair(const Text('Sa Kỳ → Lý Sơn', style: strong), Text(right, style: soft)),
+            _pair(Text(outbound ? 'Sa Kỳ → Lý Sơn' : 'Lý Sơn → Sa Kỳ', style: strong), Text(right, style: soft)),
             _pair(
               Row(
                 mainAxisSize: MainAxisSize.min,
