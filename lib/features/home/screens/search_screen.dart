@@ -171,7 +171,7 @@ class _SearchScreenState extends State<SearchScreen> {
           _buildCategoryTile(ServiceKind.stay, say('cơ sở', 'places')),
           _buildCategoryTile(ServiceKind.eat, say('quán', 'places')),
           _buildCategoryTile(ServiceKind.bike, say('dịch vụ', 'services')),
-          _buildCategoryTile(ServiceKind.tour, 'tour'),
+          _buildCategoryTile(ServiceKind.tour, say('tour', 'tours')),
         ],
       ),
     );
