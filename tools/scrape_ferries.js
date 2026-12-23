@@ -20,6 +20,42 @@ function readPrevious() {
   }
 }
 
+/**
+ * Bấm vào một ngày rồi chờ trang cảng trả về đúng lịch ngày đó.
+ * Trang trả lời chậm mà đọc luôn thì ra "0 chuyến", app sẽ báo nhầm là không có tàu.
+ * Thử 3 lần vẫn không có trả lời thì báo lỗi, để giữ nguyên lịch cũ.
+ */
+async function openDay(page, dateStr) {
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    const answered = page
+      .waitForResponse(
+        r => r.url().includes('fill_lich') && new URLSearchParams(r.request().postData() || '').get('date') === dateStr,
+        { timeout: 20000 },
+      )
+      .catch(() => null);
+    // Bấm bằng JavaScript để nút gọi hotline hay cửa sổ quảng cáo không che mất.
+    await page.evaluate(d => document.querySelector(`span.cal-video-49[data-href="${d}"]`)?.click(), dateStr);
+    const resp = await answered;
+    const body = resp && resp.ok() ? await resp.text().catch(() => null) : null;
+    if (body != null) {
+      // Có chuyến thì chờ chúng hiện ra trên trang rồi mới đọc.
+      if (!body.includes('trip-card')) {
+        await page.waitForTimeout(500);
+        return;
+      }
+      const shown = await page
+        .waitForSelector('#tlm-list-video-49 .trip-card', { state: 'attached', timeout: 10000 })
+        .catch(() => null);
+      if (shown) {
+        await page.waitForTimeout(300);
+        return;
+      }
+    }
+    console.log(`  ${dateStr}: trang cảng chưa trả lịch (lần ${attempt})`);
+  }
+  throw new Error(`Trang cảng không trả lịch ngày ${dateStr} — giữ nguyên dữ liệu cũ`);
+}
+
 async function scrape() {
   const pw = require('playwright');
 
@@ -127,14 +163,7 @@ async function scrape() {
   };
 
   for (const dateStr of dates) {
-    // Bấm bằng JavaScript để nút gọi hotline hay cửa sổ quảng cáo không che mất.
-    const clicked = await page.evaluate(d => {
-      const el = document.querySelector(`span.cal-video-49[data-href="${d}"]`);
-      if (!el) return false;
-      el.click();
-      return true;
-    }, dateStr);
-    if (clicked) await page.waitForTimeout(3000);
+    await openDay(page, dateStr);
 
     const ferries = await page.evaluate(() => {
       const cards = document.querySelectorAll('#tlm-list-video-49 .trip-card');
