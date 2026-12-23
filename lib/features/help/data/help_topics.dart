@@ -50,6 +50,7 @@ const troubleTopics = <HelpTopic>[
     ],
     actions: [
       HelpAction.call('Gọi 115', '115'),
+      HelpAction.call('Gọi Trung tâm Y tế', IslandNumbers.medicalMobile),
       HelpAction.open('Đường tới Trung tâm Y tế', '/map?point=health_center'),
     ],
     keywords: ['bị thương', 'bị bệnh', 'bị ốm', 'bị sốt'],
@@ -83,6 +84,7 @@ const troubleTopics = <HelpTopic>[
     actions: [
       HelpAction.call('Gọi cảng Bến Đình', PortInfo.benDinhPhone),
       HelpAction.call('Gọi cảng Sa Kỳ', PortInfo.saKyPhone),
+      HelpAction.call('Gọi Công an Lý Sơn', IslandNumbers.police),
       HelpAction.open('Đường tới Công an', '/map?point=util_police'),
     ],
     keywords: ['mất đồ', 'bỏ quên', 'quên đồ', 'mất ví', 'mất điện thoại', 'mất giấy tờ', 'thất lạc', 'mất cắp', 'đánh rơi'],

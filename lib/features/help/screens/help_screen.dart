@@ -13,7 +13,7 @@ import '../data/help_topics.dart';
 
 Future<void> _call(BuildContext context, String phone) async {
   final messenger = ScaffoldMessenger.of(context);
-  final ok = await launchUrl(Uri(scheme: 'tel', path: phone)).catchError((_) => false);
+  final ok = await launchUrl(Uri(scheme: 'tel', path: phone.replaceAll(' ', ''))).catchError((_) => false);
   if (!ok) {
     messenger.showSnackBar(SnackBar(content: Text(say('Máy này không gọi được. Số cần gọi: $phone',
       'This device cannot make calls. The number is $phone'))));
@@ -43,10 +43,13 @@ class HelpScreen extends StatelessWidget {
               children: [for (final c in nationalEmergency) SizedBox(width: width, child: _EmergencyTile(c))],
             );
           }),
+          const SizedBox(height: 16),
+          Text(say('Số trên đảo Lý Sơn', 'Numbers on Lý Sơn'), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
           const SizedBox(height: 10),
+          for (final c in islandEmergency) ...[_EmergencyTile(c, detail: true), const SizedBox(height: 10)],
           Text(
-            say('Nói rõ bạn đang ở đảo Lý Sơn, tỉnh Quảng Ngãi, và mốc dễ nhận ra gần đó. $localEmergencyNote',
-                'Say that you are on Lý Sơn island, Quảng Ngãi province, and name a landmark near you. ${tr(localEmergencyNote)}'),
+            say('Nói rõ bạn đang ở đảo Lý Sơn, tỉnh Quảng Ngãi, và mốc dễ nhận ra gần đó.',
+                'Say that you are on Lý Sơn island, Quảng Ngãi province, and name a landmark near you.'),
             style: TextStyle(fontSize: 13, height: 1.5, color: AppColors.muted),
           ),
           const SizedBox(height: 24),
@@ -76,7 +79,10 @@ class HelpScreen extends StatelessWidget {
 
 class _EmergencyTile extends StatelessWidget {
   final PhoneContact contact;
-  const _EmergencyTile(this.contact);
+
+  /// Ghi thêm dòng mô tả, để phân biệt hai số của cùng một nơi.
+  final bool detail;
+  const _EmergencyTile(this.contact, {this.detail = false});
 
   @override
   Widget build(BuildContext context) {
@@ -84,7 +90,7 @@ class _EmergencyTile extends StatelessWidget {
       onTap: () => _call(context, contact.dial),
       label: say('Gọi ${contact.phone}, ${contact.name}', 'Call ${contact.phone}, ${contact.shownName}'),
       child: Container(
-        constraints: const BoxConstraints(minHeight: 90),
+        constraints: BoxConstraints(minHeight: detail ? 64 : 90),
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(color: AppColors.redBg, borderRadius: BorderRadius.circular(16)),
         child: Row(
@@ -97,7 +103,8 @@ class _EmergencyTile extends StatelessWidget {
                 children: [
                   Text(contact.phone,
                       style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: AppColors.redText)),
-                  Text(contact.shownName, style: const TextStyle(fontSize: 13, height: 1.3, color: AppColors.redBody)),
+                  Text(detail ? '${contact.shownName} · ${contact.shownDescription}' : contact.shownName,
+                      style: const TextStyle(fontSize: 13, height: 1.3, color: AppColors.redBody)),
                 ],
               ),
             ),

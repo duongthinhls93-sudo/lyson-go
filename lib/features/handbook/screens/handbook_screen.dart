@@ -218,11 +218,7 @@ class HandbookScreen extends StatelessWidget {
             style: TextStyle(fontSize: 12, color: AppColors.muted),
           ),
           const SizedBox(height: 12),
-          ...[...nationalEmergency, ...portContacts].map(_buildEmergencyItem),
-          Text(
-            tr(localEmergencyNote),
-            style: const TextStyle(fontSize: 12, color: AppColors.muted, height: 1.4),
-          ),
+          ...[...nationalEmergency, ...islandEmergency, ...portContacts].map(_buildEmergencyItem),
         ],
       ),
     );

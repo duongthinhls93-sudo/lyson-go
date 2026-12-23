@@ -258,6 +258,7 @@ const builtInPoints = <MapPoint>[
     name: 'Trung tâm Y tế Quân dân y',
     category: 'health',
     position: LatLng(15.3740, 109.1140),
+    phone: IslandNumbers.medicalMobile,
     description: 'Cơ sở y tế trên Đảo Lớn, gần cảng Bến Đình. Khi nguy cấp hãy gọi 115.',
     english: (
       name: 'Medical Center (military and civilian)',
@@ -291,6 +292,7 @@ const builtInPoints = <MapPoint>[
     name: 'Công an Lý Sơn',
     category: 'util',
     position: LatLng(15.3727, 109.1199),
+    phone: IslandNumbers.police,
     description: 'Gần khu hành chính. Khi cần gấp hãy gọi 113.',
     english: (
       name: 'Lý Sơn Police',

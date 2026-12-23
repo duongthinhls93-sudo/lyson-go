@@ -84,6 +84,38 @@ const portContacts = <PhoneContact>[
   ),
 ];
 
-/// Hiện dưới danh sách khẩn cấp cho tới khi có số được xác nhận.
-const localEmergencyNote =
-    'Số riêng của Trung tâm Y tế và Đồn Biên phòng Lý Sơn đang chờ xác nhận.';
+/// Số trên đảo do chủ app, người sống ở Lý Sơn, cung cấp ngày 23/12/2026.
+/// Số tổng đài 113, 115 vẫn đứng trước trong mọi danh sách.
+class IslandNumbers {
+  static const medicalMobile = '0982 167 392';
+  static const medicalLandline = '0255 3867 211';
+  static const police = '0255 3867 231';
+  static const borderGuard = '0255 3867 233';
+}
+
+const islandEmergency = <PhoneContact>[
+  PhoneContact(
+    name: 'Trung tâm Y tế Lý Sơn',
+    phone: IslandNumbers.medicalMobile,
+    description: 'Di động',
+    icon: LucideIcons.briefcaseMedical,
+  ),
+  PhoneContact(
+    name: 'Trung tâm Y tế Lý Sơn',
+    phone: IslandNumbers.medicalLandline,
+    description: 'Máy bàn',
+    icon: LucideIcons.briefcaseMedical,
+  ),
+  PhoneContact(
+    name: 'Công an Lý Sơn',
+    phone: IslandNumbers.police,
+    description: 'Mất giấy tờ, mất cắp, an ninh trật tự',
+    icon: LucideIcons.shield,
+  ),
+  PhoneContact(
+    name: 'Đồn Biên phòng Lý Sơn',
+    phone: IslandNumbers.borderGuard,
+    description: 'Sự cố ở cảng, trên biển quanh đảo',
+    icon: LucideIcons.lifeBuoy,
+  ),
+];

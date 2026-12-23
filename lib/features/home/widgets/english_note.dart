@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../core/data/contacts.dart';
 import '../../../core/theme/app_theme.dart';
@@ -34,6 +35,11 @@ class EnglishNote extends StatelessWidget {
               ],
             );
           }),
+          const SizedBox(height: 6),
+          TextButton(
+            onPressed: () => context.push('/help'),
+            child: const Text('Medical center, police and border guard on Lý Sơn', textAlign: TextAlign.center),
+          ),
         ],
       ),
     );

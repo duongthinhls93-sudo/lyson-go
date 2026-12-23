@@ -284,10 +284,11 @@ class _AccountScreenState extends State<AccountScreen> {
             Text(say('SOS Lý Sơn', 'Lý Sơn SOS'), style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
           ],
         ),
-        content: Column(
+        content: SingleChildScrollView(
+          child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            for (final c in nationalEmergency) ...[
+            for (final c in [...nationalEmergency, ...islandEmergency]) ...[
               _sosOption(ctx, c.shownName, c.phone, c.icon),
               const SizedBox(height: 10),
             ],
@@ -311,6 +312,7 @@ class _AccountScreenState extends State<AccountScreen> {
             ),
           ],
         ),
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
@@ -324,7 +326,7 @@ class _AccountScreenState extends State<AccountScreen> {
   Widget _sosOption(BuildContext context, String label, String phone, IconData icon) {
     return InkWell(
       onTap: () async {
-        final uri = Uri(scheme: 'tel', path: phone);
+        final uri = Uri(scheme: 'tel', path: phone.replaceAll(' ', ''));
         if (await canLaunchUrl(uri)) {
           await launchUrl(uri);
         } else {

@@ -218,4 +218,6 @@ String placesAnswer(String category, String title) {
 
 String emergencyAnswer() => '${say('Gọi ngay', 'Call now')}:\n\n'
     '${nationalEmergency.map((c) => '• ${c.phone}: ${c.shownName}').join('\n')}\n\n'
+    '${say('Số trên đảo', 'Numbers on the island')}:\n\n'
+    '${islandEmergency.map((c) => '• ${c.phone}: ${c.shownName}').join('\n')}\n\n'
     '${say('Nói rõ bạn đang ở đảo Lý Sơn, tỉnh Quảng Ngãi, và mốc dễ nhận ra gần đó.', 'Say that you are on Lý Sơn island, Quảng Ngãi province, and name a landmark near you.')}';

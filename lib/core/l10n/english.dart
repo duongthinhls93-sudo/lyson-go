@@ -18,8 +18,15 @@ const englishTexts = <String, String>{
   'Lịch tàu, vé tàu từ đất liền': 'Ferry times and tickets from the mainland',
   'Cảng Bến Đình (Lý Sơn)': 'Bến Đình port (Lý Sơn)',
   'Lịch tàu, vé tàu từ đảo': 'Ferry times and tickets from the island',
-  'Số riêng của Trung tâm Y tế và Đồn Biên phòng Lý Sơn đang chờ xác nhận.':
-      'Direct numbers for the Lý Sơn medical center and border guard are still being confirmed.',
+  'Trung tâm Y tế Lý Sơn': 'Lý Sơn medical center',
+  'Di động': 'Mobile',
+  'Máy bàn': 'Landline',
+  'Công an Lý Sơn': 'Lý Sơn police',
+  'Mất giấy tờ, mất cắp, an ninh trật tự': 'Lost documents, theft, public order',
+  'Đồn Biên phòng Lý Sơn': 'Lý Sơn border guard station',
+  'Sự cố ở cảng, trên biển quanh đảo': 'Problems at the port or at sea near the island',
+  'Gọi Trung tâm Y tế': 'Call the medical center',
+  'Gọi Công an Lý Sơn': 'Call Lý Sơn police',
   'Homestay Cô Thuần': 'Homestay Cô Thuần',
   'An Vĩnh, Đảo Lớn': 'An Vĩnh, main island',
   'Homestay bình dân trên Đảo Lớn. Chủ nhà nhiệt tình, hỗ trợ đón cảng, mua vé tàu khứ hồi, cho thuê xe máy. Vị trí gần cảng và chợ, tiện đi lại. Có bữa sáng.':

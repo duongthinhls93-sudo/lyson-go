@@ -34,6 +34,7 @@ import 'package:lyson_go/features/listen/data/audio_guides.dart';
 import 'package:lyson_go/features/listen/screens/listen_list_screen.dart';
 import 'package:lyson_go/features/listen/screens/listen_screen.dart';
 import 'package:lyson_go/features/listen/screens/scan_screen.dart';
+import 'package:lyson_go/features/map/data/map_data.dart';
 import 'package:lyson_go/features/passport/data/keepsake.dart';
 import 'package:lyson_go/features/passport/data/passport.dart';
 import 'package:lyson_go/features/passport/screens/keepsake_screen.dart';
@@ -222,6 +223,38 @@ void main() {
     }
   });
 
+  for (final english in [true, false]) {
+    testWidgets('hộp SOS trên máy nhỏ, chữ to: cuộn được, đủ số trên đảo, tiếng Anh: $english', (tester) async {
+      AppLanguage.useEnglish(english);
+      _size(tester, const Size(320, 568));
+      await tester.pumpWidget(_app(const AccountScreen(), scale: 1.5));
+      await tester.pump(const Duration(seconds: 1));
+      final sos = find.text(say('Gọi số khẩn cấp', 'Emergency numbers'), skipOffstage: false);
+      await tester.scrollUntilVisible(sos, 200, scrollable: find.byType(Scrollable).first);
+      await tester.ensureVisible(sos);
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.tap(sos);
+      await tester.pump(const Duration(seconds: 1));
+      for (final c in [...nationalEmergency, ...islandEmergency]) {
+        expect(find.descendant(of: find.byType(AlertDialog), matching: find.text(c.phone, skipOffstage: false)), findsOneWidget);
+      }
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(minutes: 1));
+    });
+  }
+
+  test('số trên đảo: đúng dạng, có trong câu trả lời khẩn cấp và trên bản đồ', () {
+    expect(islandEmergency.map((c) => c.dial), ['0982167392', '02553867211', '02553867231', '02553867233']);
+    final points = {for (final p in builtInPoints) p.id: p.phone};
+    expect([points['health_center'], points['util_police']], ['0982 167 392', '0255 3867 231']);
+    final a = emergencyAnswer();
+    for (final c in [...nationalEmergency, ...islandEmergency]) {
+      expect(a, contains(c.phone));
+    }
+    expect(a.indexOf('• 115'), lessThan(a.indexOf('0982 167 392')));
+  });
+
   test('mọi chữ trong các tệp dữ liệu đều có bản dịch', () {
     final all = <String>{
       for (final p in samplePlaces) ...[p.description, p.area, p.hours, p.tags],
@@ -237,7 +270,7 @@ void main() {
       ...avoidBuying,
       ocopNote,
       for (final t in passportLevels) t.$2,
-      for (final c in [...nationalEmergency, ...portContacts]) ...[c.name, c.description],
+      for (final c in [...nationalEmergency, ...islandEmergency, ...portContacts]) ...[c.name, c.description],
     }..removeWhere((s) => !_viet.hasMatch(_strip(s)));
     expect(all.where((s) => !englishTexts.containsKey(s)), isEmpty);
   });
