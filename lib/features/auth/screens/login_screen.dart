@@ -1,3 +1,4 @@
+import '../../../core/services/language.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -21,8 +22,9 @@ class _LoginScreenState extends State<LoginScreen> {
     void leave() => context.canPop() ? context.pop() : context.go('/account');
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(icon: const Icon(LucideIcons.arrowLeft), tooltip: 'Quay lại', onPressed: leave),
-        title: const Text('Tài khoản'),
+        leading: IconButton(icon: const Icon(LucideIcons.arrowLeft), tooltip: say('Quay lại',
+            'Back'), onPressed: leave),
+        title: Text(say('Tài khoản', 'Account')),
       ),
       body: SafeArea(
         child: ListView(
@@ -33,10 +35,12 @@ class _LoginScreenState extends State<LoginScreen> {
               child: Image.asset('assets/brand/logo.webp', width: 72, height: 72, semanticLabel: 'Logo Lý Sơn Go'),
             ),
             const SizedBox(height: 16),
-            const Text('Giữ dữ liệu khi đổi máy', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
+            Text(say('Giữ dữ liệu khi đổi máy',
+                'Keep your data when you change phones'), style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
             const SizedBox(height: 6),
-            const Text(
-              'Địa điểm đã lưu, con dấu và chuyến đi sẽ theo tài khoản của bạn. Không có tài khoản vẫn dùng được app.',
+            Text(
+              say('Địa điểm đã lưu, con dấu và chuyến đi sẽ theo tài khoản của bạn. Không có tài khoản vẫn dùng được app.',
+                  'Your saved places, stamps and trip will follow your account. You can use the app without one.'),
               style: TextStyle(fontSize: 14, height: 1.5, color: AppColors.muted),
             ),
             const SizedBox(height: 24),
@@ -48,8 +52,9 @@ class _LoginScreenState extends State<LoginScreen> {
                 _google?.back == null ? leave() : context.go(_google!.back!);
                 messenger.showSnackBar(SnackBar(
                   content: Text(created && !Account.instance.isVerified
-                      ? 'Đã tạo tài khoản. Mở email để xác minh, nhớ xem cả mục Thư rác.'
-                      : 'Xin chào ${Account.instance.displayName}'),
+                      ? say('Đã tạo tài khoản. Mở email để xác minh, nhớ xem cả mục Thư rác.',
+                          'Account created. Open the email we sent to verify it, and check your spam folder too.')
+                      : say('Xin chào ${Account.instance.displayName}', 'Hello ${Account.instance.displayName}')),
                 ));
               },
             ),

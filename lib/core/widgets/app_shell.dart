@@ -22,7 +22,7 @@ class AppShell extends StatelessWidget {
       floatingActionButton: const {0, 3, 4}.contains(navigationShell.currentIndex)
           ? FloatingActionButton(
               onPressed: () => context.push('/chat'),
-              tooltip: say('Hỏi trợ lý Lý Sơn', 'Ask the assistant (in Vietnamese)'),
+              tooltip: say('Hỏi trợ lý Lý Sơn', 'Ask the Lý Sơn assistant'),
               backgroundColor: AppColors.teal,
               foregroundColor: Colors.white,
               shape: const CircleBorder(),

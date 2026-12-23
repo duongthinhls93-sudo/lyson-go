@@ -1,3 +1,4 @@
+import '../../../core/services/language.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../core/theme/app_theme.dart';
@@ -29,7 +30,7 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
   Widget build(BuildContext context) {
     final it = _itinerary;
     if (it == null) {
-      return const NotFoundView(message: 'Lịch trình này không còn nữa');
+      return NotFoundView(message: say('Lịch trình này không còn nữa', 'This itinerary is no longer listed'));
     }
 
     return Scaffold(
@@ -56,7 +57,7 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
       backgroundColor: AppColors.teal,
       foregroundColor: Colors.white,
       title: Text(
-        it.name,
+        tr(it.name),
         style: const TextStyle(
           fontFamily: AppTheme.fontFamily,
           color: Colors.white,
@@ -73,15 +74,15 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(it.subtitle, style: TextStyle(fontSize: 15, color: AppColors.muted, height: 1.4)),
+          Text(tr(it.subtitle), style: TextStyle(fontSize: 15, color: AppColors.muted, height: 1.4)),
           const SizedBox(height: 12),
           Wrap(
             spacing: 8,
             runSpacing: 8,
             children: [
               _infoChip(LucideIcons.clock, it.durationLabel),
-              _infoChip(_themeIcon(it.theme), it.themeLabel),
-              _infoChip(LucideIcons.users, it.bestFor),
+              _infoChip(_themeIcon(it.theme), tr(it.themeLabel)),
+              _infoChip(LucideIcons.users, tr(it.bestFor)),
             ],
           ),
         ],
@@ -136,7 +137,7 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
-                      'Ngày ${i + 1}',
+                      say('Ngày ${i + 1}', 'Day ${i + 1}'),
                       style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
@@ -144,7 +145,7 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
                       ),
                     ),
                     Text(
-                      '${it.dayStops[i].length} điểm',
+                      say('${it.dayStops[i].length} điểm', '${it.dayStops[i].length} stops'),
                       style: TextStyle(
                         fontSize: 12,
                         color: active ? Colors.white70 : AppColors.muted,
@@ -168,7 +169,7 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Lịch trình ngày ${_selectedDay + 1}',
+            say('Lịch trình ngày ${_selectedDay + 1}', 'Day ${_selectedDay + 1} plan'),
             style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 12),
@@ -188,7 +189,7 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
             child: Padding(
               padding: const EdgeInsets.only(top: 10),
               child: Text(
-                stop.isFerry ? 'Theo lịch cảng' : stop.time,
+                stop.isFerry ? say('Theo lịch cảng', 'See ferry times') : stop.time,
                 style: TextStyle(fontSize: stop.isFerry ? 12 : 13, fontWeight: FontWeight.w700, color: AppColors.teal),
               ),
             ),
@@ -237,7 +238,7 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
                     children: [
                       Expanded(
                         child: Text(
-                          stop.name,
+                          tr(stop.name),
                           style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
                         ),
                       ),
@@ -260,7 +261,7 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    stop.description,
+                    tr(stop.description),
                     style: TextStyle(fontSize: 13, color: AppColors.muted, height: 1.3),
                   ),
                   if (stop.tip != null) ...[
@@ -278,7 +279,7 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
                           const SizedBox(width: 6),
                           Expanded(
                             child: Text(
-                              stop.tip!,
+                              tr(stop.tip!),
                               style: const TextStyle(fontSize: 12, color: AppColors.textSecondary, height: 1.3),
                             ),
                           ),
@@ -288,7 +289,7 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
                   ],
                   const SizedBox(height: 4),
                   Text(
-                    'khoảng ${stop.durationMinutes} phút',
+                    say('khoảng ${stop.durationMinutes} phút', 'about ${stop.durationMinutes} min'),
                     style: TextStyle(fontSize: 12, color: AppColors.muted),
                   ),
                 ],
@@ -313,12 +314,12 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Row(
+            Row(
               children: [
                 Icon(LucideIcons.circleCheck, size: 18, color: AppColors.green),
                 SizedBox(width: 8),
                 Expanded(child: Text(
-                  'Các khoản cần chuẩn bị',
+                  say('Các khoản cần chuẩn bị', 'What to budget for'),
                   style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
                 )),
               ],
@@ -335,7 +336,7 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
                   ),
                   const SizedBox(width: 8),
                   Expanded(
-                    child: Text(item, style: const TextStyle(fontSize: 13, height: 1.3)),
+                    child: Text(tr(item), style: const TextStyle(fontSize: 13, height: 1.3)),
                   ),
                 ],
               ),
@@ -359,12 +360,12 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Row(
+            Row(
               children: [
                 Icon(LucideIcons.lightbulb, size: 18, color: AppColors.teal),
                 SizedBox(width: 8),
                 Expanded(child: Text(
-                  'Lưu ý',
+                  say('Lưu ý', 'Good to know'),
                   style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
                 )),
               ],
@@ -382,7 +383,7 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      tip,
+                      tr(tip),
                       style: const TextStyle(fontSize: 13, color: AppColors.textSecondary, height: 1.3),
                     ),
                   ),
@@ -411,8 +412,8 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
             const SizedBox(width: 10),
             Expanded(
               child: Text(
-                'Giờ trong lịch trình, kể cả giờ tàu, chỉ để tham khảo. Xem lịch tàu thật và kiểm tra lại với cảng Sa Kỳ trước khi đi. '
-                'Chi phí cả chuyến chưa được cập nhật, hãy hỏi giá từng dịch vụ trước khi đi.',
+                say('Giờ trong lịch trình, kể cả giờ tàu, chỉ để tham khảo. Xem lịch tàu thật và kiểm tra lại với cảng Sa Kỳ trước khi đi. '
+                'Chi phí cả chuyến chưa được cập nhật, hãy hỏi giá từng dịch vụ trước khi đi.', 'The times here, ferries included, are only a guide. See the real ferry times and check with Sa Kỳ port before you travel. The cost of the whole trip has not been added yet, so ask for prices before you go.'),
                 style: TextStyle(fontSize: 12, color: AppColors.teal, height: 1.3),
               ),
             ),
@@ -437,8 +438,10 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Giờ tàu thay đổi theo ngày', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
-                  const Text('Kiểm tra trước khi đi', style: TextStyle(fontSize: 13, color: AppColors.muted)),
+                  Text(say('Giờ tàu thay đổi theo ngày',
+                      'Ferry times change daily'), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+                  Text(say('Kiểm tra trước khi đi',
+                      'Check before you go'), style: TextStyle(fontSize: 13, color: AppColors.muted)),
                 ],
               ),
             ),
@@ -452,7 +455,7 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
                     backgroundColor: AppColors.teal,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                   ),
-                  child: const Text('Xem lịch tàu'),
+                  child: Text(say('Xem lịch tàu', 'Ferry times')),
                 ),
               ),
             ),
@@ -486,12 +489,12 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
 
   String _categoryLabel(String cat) {
     switch (cat) {
-      case 'transport': return 'Di chuyển';
-      case 'sightseeing': return 'Tham quan';
-      case 'food': return 'Ăn uống';
-      case 'activity': return 'Trải nghiệm';
-      case 'stay': return 'Lưu trú';
-      default: return 'Khác';
+      case 'transport': return say('Di chuyển', 'Transport');
+      case 'sightseeing': return say('Tham quan', 'Sight');
+      case 'food': return say('Ăn uống', 'Food');
+      case 'activity': return say('Trải nghiệm', 'Activity');
+      case 'stay': return say('Lưu trú', 'Stay');
+      default: return say('Khác', 'Other');
     }
   }
 }

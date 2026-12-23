@@ -1,3 +1,4 @@
+import '../../../core/services/language.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -13,7 +14,10 @@ import '../data/help_topics.dart';
 Future<void> _call(BuildContext context, String phone) async {
   final messenger = ScaffoldMessenger.of(context);
   final ok = await launchUrl(Uri(scheme: 'tel', path: phone)).catchError((_) => false);
-  if (!ok) messenger.showSnackBar(SnackBar(content: Text('Máy này không gọi được. Số cần gọi: $phone')));
+  if (!ok) {
+    messenger.showSnackBar(SnackBar(content: Text(say('Máy này không gọi được. Số cần gọi: $phone',
+      'This device cannot make calls. The number is $phone'))));
+  }
 }
 
 /// Trợ giúp: số khẩn cấp, cách xử lý sự cố và cách dùng từng chức năng.
@@ -23,11 +27,11 @@ class HelpScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Trợ giúp')),
+      appBar: AppBar(title: Text(say('Trợ giúp', 'Help'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(18, 8, 18, 40),
         children: [
-          const SectionTitle('Gọi khẩn cấp'),
+          SectionTitle(say('Gọi khẩn cấp', 'Emergency calls')),
           const SizedBox(height: 10),
           LayoutBuilder(builder: (context, box) {
             // Chữ phóng to thì mỗi số một hàng.
@@ -40,28 +44,29 @@ class HelpScreen extends StatelessWidget {
             );
           }),
           const SizedBox(height: 10),
-          const Text(
-            'Nói rõ bạn đang ở đảo Lý Sơn, tỉnh Quảng Ngãi, và mốc dễ nhận ra gần đó. $localEmergencyNote',
+          Text(
+            say('Nói rõ bạn đang ở đảo Lý Sơn, tỉnh Quảng Ngãi, và mốc dễ nhận ra gần đó. $localEmergencyNote',
+                'Say that you are on Lý Sơn island, Quảng Ngãi province, and name a landmark near you. ${tr(localEmergencyNote)}'),
             style: TextStyle(fontSize: 13, height: 1.5, color: AppColors.muted),
           ),
           const SizedBox(height: 24),
-          const SectionTitle('Khi gặp sự cố'),
+          SectionTitle(say('Khi gặp sự cố', 'When something goes wrong')),
           const SizedBox(height: 10),
           const _TopicList(troubleTopics),
           const SizedBox(height: 24),
-          const SectionTitle('Cách dùng app'),
+          SectionTitle(say('Cách dùng app', 'How to use the app')),
           const SizedBox(height: 10),
           const _TopicList(howToTopics),
           const SizedBox(height: 24),
-          const Text(
-            'Chưa thấy điều bạn cần?',
+          Text(
+            say('Chưa thấy điều bạn cần?', 'Did not find what you need?'),
             style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 10),
           OutlinedButton.icon(
             onPressed: () => context.push('/chat'),
             icon: const Icon(LucideIcons.circleQuestionMark, size: 18),
-            label: const Text('Hỏi trợ lý Lý Sơn'),
+            label: Text(say('Hỏi trợ lý Lý Sơn', 'Ask the Lý Sơn assistant')),
           ),
         ],
       ),
@@ -77,7 +82,7 @@ class _EmergencyTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return Pressable(
       onTap: () => _call(context, contact.dial),
-      label: 'Gọi ${contact.phone}, ${contact.name}',
+      label: say('Gọi ${contact.phone}, ${contact.name}', 'Call ${contact.phone}, ${contact.shownName}'),
       child: Container(
         constraints: const BoxConstraints(minHeight: 90),
         padding: const EdgeInsets.all(14),
@@ -92,7 +97,7 @@ class _EmergencyTile extends StatelessWidget {
                 children: [
                   Text(contact.phone,
                       style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: AppColors.redText)),
-                  Text(contact.name, style: const TextStyle(fontSize: 13, height: 1.3, color: AppColors.redBody)),
+                  Text(contact.shownName, style: const TextStyle(fontSize: 13, height: 1.3, color: AppColors.redBody)),
                 ],
               ),
             ),
@@ -147,7 +152,7 @@ class _Topic extends StatelessWidget {
       title: Semantics(
         button: true,
         child: Text(
-          topic.title,
+          tr(topic.title),
           style: const TextStyle(fontSize: 15, height: 1.35, fontWeight: FontWeight.w600, color: AppColors.text),
         ),
       ),
@@ -164,7 +169,7 @@ class _Topic extends StatelessWidget {
                       style: const TextStyle(fontSize: 14, height: 1.5, fontWeight: FontWeight.w700, color: AppColors.teal)),
                 ),
                 Expanded(
-                  child: Text(step, style: const TextStyle(fontSize: 14, height: 1.5, color: AppColors.textSecondary)),
+                  child: Text(tr(step), style: const TextStyle(fontSize: 14, height: 1.5, color: AppColors.textSecondary)),
                 ),
               ],
             ),
@@ -184,7 +189,7 @@ class _Topic extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(horizontal: 14),
                     ),
                     icon: Icon(a.phone == null ? LucideIcons.arrowRight : LucideIcons.phone, size: 17),
-                    label: Text(a.label),
+                    label: Text(tr(a.label)),
                   ),
               ],
             ),

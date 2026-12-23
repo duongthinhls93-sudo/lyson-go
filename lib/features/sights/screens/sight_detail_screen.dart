@@ -109,7 +109,7 @@ class SightDetailScreen extends StatelessWidget {
                     OutlinedButton.icon(
                       onPressed: () => context.push('/specialties'),
                       icon: const Icon(LucideIcons.shoppingBasket, size: 18),
-                      label: Text(say('Cách chọn mua tỏi, đặc sản', 'Buying garlic (in Vietnamese)')),
+                      label: Text(say('Cách chọn mua tỏi, đặc sản', 'How to buy garlic and specialties')),
                       style: OutlinedButton.styleFrom(minimumSize: const Size(double.infinity, 48)),
                     ),
                   ],

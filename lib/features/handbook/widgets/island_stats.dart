@@ -1,3 +1,4 @@
+import '../../../core/services/language.dart';
 import 'package:flutter/material.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/section_title.dart';
@@ -7,16 +8,16 @@ class IslandStats extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const stats = [
-      ('10 km²', 'Diện tích'),
-      ('25.600', 'Dân số (2024)'),
-      ('24 km', 'Vòng đảo (khoảng)'),
-      ('35 phút', 'Tàu nhanh'),
+    final stats = [
+      ('10 km²', say('Diện tích', 'Area')),
+      (say('25.600', '25,600'), say('Dân số (2024)', 'People (2024)')),
+      ('24 km', say('Vòng đảo (khoảng)', 'Around the island (about)')),
+      (say('35 phút', '35 min'), say('Tàu nhanh', 'Fast ferry')),
     ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SectionTitle('Lý Sơn trong con số'),
+        SectionTitle(say('Lý Sơn trong con số', 'Lý Sơn in numbers')),
         const SizedBox(height: 12),
         Container(
           padding: const EdgeInsets.all(16),

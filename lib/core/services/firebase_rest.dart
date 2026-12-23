@@ -1,3 +1,4 @@
+import 'language.dart';
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
@@ -29,39 +30,60 @@ class FirebaseRestException implements Exception {
     if (code.contains('INVALID_LOGIN_CREDENTIALS') ||
         code.contains('INVALID_PASSWORD') ||
         code.contains('EMAIL_NOT_FOUND')) {
-      return 'Sai email hoặc mật khẩu.';
+      return say('Sai email hoặc mật khẩu.', 'Wrong email or password.');
     }
-    if (code.contains('INVALID_EMAIL')) return 'Địa chỉ email chưa đúng.';
-    if (code.contains('EMAIL_EXISTS')) return 'Email này đã có tài khoản. Hãy đăng nhập.';
+    if (code.contains('INVALID_EMAIL')) {
+      return say('Địa chỉ email chưa đúng.',
+        'That email address does not look right.');
+    }
+    if (code.contains('EMAIL_EXISTS')) {
+      return say('Email này đã có tài khoản. Hãy đăng nhập.',
+        'This email already has an account. Please sign in.');
+    }
     if (code.contains('WEAK_PASSWORD') || code.contains('PASSWORD_DOES_NOT_MEET')) {
-      return 'Mật khẩu quá yếu. Hãy đặt mật khẩu dài hơn.';
+      return say('Mật khẩu quá yếu. Hãy đặt mật khẩu dài hơn.',
+          'This password is too weak. Please choose a longer one.');
     }
     if (code.contains('OPERATION_NOT_ALLOWED') || code.contains('ADMIN_ONLY_OPERATION')) {
-      return 'Hiện chưa mở đăng ký tài khoản.';
+      return say('Hiện chưa mở đăng ký tài khoản.', 'New accounts are not open at the moment.');
     }
-    if (code == 'GOOGLE_CANCELLED') return 'Bạn chưa chọn tài khoản Google.';
+    if (code == 'GOOGLE_CANCELLED') {
+      return say('Bạn chưa chọn tài khoản Google.',
+        'You did not choose a Google account.');
+    }
     if (code == 'GOOGLE_EXPIRED' || code.contains('INVALID_IDP_RESPONSE') || code.contains('SESSION')) {
-      return 'Lần đăng nhập Google này không dùng được nữa. Bấm lại nút Google.';
+      return say('Lần đăng nhập Google này không dùng được nữa. Bấm lại nút Google.',
+          'This Google sign-in can no longer be used. Tap the Google button again.');
     }
-    if (code == 'GOOGLE_OTHER_ACCOUNT') return 'Bạn vừa chọn một tài khoản Google khác. Hãy chọn đúng tài khoản đang dùng.';
+    if (code == 'GOOGLE_OTHER_ACCOUNT') {
+      return say('Bạn vừa chọn một tài khoản Google khác. Hãy chọn đúng tài khoản đang dùng.',
+        'You chose a different Google account. Please choose the one you are using here.');
+    }
     if (code == 'GOOGLE_NEEDS_PASSWORD') {
-      return 'Email này đã có tài khoản bằng mật khẩu. Hãy đăng nhập bằng mật khẩu.';
+      return say('Email này đã có tài khoản bằng mật khẩu. Hãy đăng nhập bằng mật khẩu.',
+          'This email already has an account with a password. Please sign in with the password.');
     }
-    if (code.contains('CREDENTIAL_TOO_OLD')) return 'Hãy đăng nhập lại rồi thử lần nữa.';
+    if (code.contains('CREDENTIAL_TOO_OLD')) {
+      return say('Hãy đăng nhập lại rồi thử lần nữa.',
+        'Please sign in again, then try once more.');
+    }
     if (code.contains('TOO_MANY_ATTEMPTS')) {
-      return 'Thử quá nhiều lần. Đợi ít phút rồi thử lại.';
+      return say('Thử quá nhiều lần. Đợi ít phút rồi thử lại.', 'Too many tries. Wait a few minutes and try again.');
     }
-    if (code.contains('USER_DISABLED')) return 'Tài khoản đã bị khóa.';
+    if (code.contains('USER_DISABLED')) return say('Tài khoản đã bị khóa.', 'This account has been locked.');
     if (code.contains('PERMISSION_DENIED')) {
-      return 'Tài khoản này chưa có quyền admin trong quy tắc bảo mật Firestore.';
+      return say('Tài khoản này chưa có quyền admin trong quy tắc bảo mật Firestore.',
+          'This account does not have admin rights in the Firestore security rules.');
     }
     if (code.contains('TOKEN_EXPIRED') || code.contains('UNAUTHENTICATED')) {
-      return 'Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.';
+      return say('Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.',
+          'Your sign-in has expired. Please sign in again.');
     }
     if (code == 'NETWORK') {
-      return 'Không kết nối được. Kiểm tra mạng rồi thử lại.';
+      return say('Không kết nối được. Kiểm tra mạng rồi thử lại.',
+          'Could not connect. Check your internet and try again.');
     }
-    return 'Có lỗi xảy ra ($code).';
+    return say('Có lỗi xảy ra ($code).', 'Something went wrong ($code).');
   }
 
   @override

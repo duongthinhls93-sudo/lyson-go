@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/router/open_route.dart';
+import '../../../core/services/language.dart';
 import '../../../core/theme/app_theme.dart';
 import '../data/chat_service.dart';
 import '../data/chat_knowledge.dart';
@@ -21,7 +22,9 @@ class _ChatScreenState extends State<ChatScreen> {
   final _focusNode = FocusNode();
   final List<ChatMessage> _messages = [];
   bool _isTyping = false;
-  List<String> _currentSuggestions = List.from(defaultSuggestions);
+  /// Null là chưa hỏi gì: hiện gợi ý mặc định theo thứ tiếng đang chọn.
+  List<String>? _suggestions;
+  List<String> get _currentSuggestions => _suggestions ?? defaultSuggestions;
 
   @override
   void dispose() {
@@ -38,7 +41,7 @@ class _ChatScreenState extends State<ChatScreen> {
     setState(() {
       _messages.add(ChatMessage(text: text.trim(), isUser: true));
       _isTyping = true;
-      _currentSuggestions = [];
+      _suggestions = const [];
     });
     _scrollToBottom();
 
@@ -47,9 +50,7 @@ class _ChatScreenState extends State<ChatScreen> {
       setState(() {
         _isTyping = false;
         _messages.add(response);
-        _currentSuggestions = response.followUps.isNotEmpty
-            ? response.followUps
-            : List.from(defaultSuggestions);
+        _suggestions = response.followUps.isNotEmpty ? response.followUps : null;
       });
       _scrollToBottom();
     });
@@ -95,9 +96,12 @@ class _ChatScreenState extends State<ChatScreen> {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('Trợ lý Lý Sơn', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+                Text(say('Trợ lý Lý Sơn',
+                    'Lý Sơn assistant'), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
                 Text(
-                  _isTyping ? 'Đang trả lời...' : 'Luôn sẵn sàng giúp bạn',
+                  _isTyping ? say('Đang trả lời...',
+                      'Typing...') : say('Luôn sẵn sàng giúp bạn',
+                      'Always here to help'),
                   style: TextStyle(fontSize: 11, color: _isTyping ? AppColors.green : AppColors.muted),
                 ),
               ],
@@ -146,13 +150,14 @@ class _ChatScreenState extends State<ChatScreen> {
           ),
         ),
         const SizedBox(height: 16),
-        const Text(
-          'Trợ lý Lý Sơn',
-          style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
+        Text(
+          say('Trợ lý Lý Sơn', 'Lý Sơn assistant'),
+          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
         ),
         const SizedBox(height: 6),
         Text(
-          'Hỏi bất cứ gì về đảo Lý Sơn\nLịch tàu, chỗ ở, ăn uống, tham quan...',
+          say('Hỏi bất cứ gì về đảo Lý Sơn\nLịch tàu, chỗ ở, ăn uống, tham quan...',
+              'Ask anything about Lý Sơn island\nFerries, stays, food, sights...'),
           style: TextStyle(fontSize: 14, color: AppColors.muted, height: 1.5),
           textAlign: TextAlign.center,
         ),
@@ -169,7 +174,8 @@ class _ChatScreenState extends State<ChatScreen> {
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
-                  'Trả lời tự động từ dữ liệu trong app. Lịch tàu lấy từ cảng Sa Kỳ, cần kiểm tra lại với cảng trước khi đi.',
+                  say('Trả lời tự động từ dữ liệu trong app. Lịch tàu lấy từ cảng Sa Kỳ, cần kiểm tra lại với cảng trước khi đi.',
+                      'Automatic answers from the data in the app. Ferry times come from Sa Kỳ port, please check with the port before you travel.'),
                   style: TextStyle(fontSize: 12, color: AppColors.text, height: 1.4),
                 ),
               ),
@@ -262,7 +268,7 @@ class _ChatScreenState extends State<ChatScreen> {
                       Icon(LucideIcons.externalLink, size: 14, color: AppColors.teal),
                       const SizedBox(width: 6),
                       Text(
-                        'Xem trong app',
+                        say('Xem trong app', 'See in the app'),
                         style: TextStyle(fontSize: 13, color: AppColors.teal, fontWeight: FontWeight.w600),
                       ),
                     ],
@@ -360,7 +366,7 @@ class _ChatScreenState extends State<ChatScreen> {
               onSubmitted: _sendMessage,
               style: const TextStyle(fontSize: 15),
               decoration: InputDecoration(
-                hintText: 'Hỏi gì về Lý Sơn…',
+                hintText: say('Hỏi gì về Lý Sơn…', 'Ask about Lý Sơn…'),
                 hintStyle: TextStyle(fontSize: 15, color: AppColors.muted),
                 filled: true,
                 fillColor: AppColors.ground,

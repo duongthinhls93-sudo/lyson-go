@@ -1,3 +1,6 @@
+import '../../../core/services/language.dart';
+import '../../../core/utils/money.dart' as money;
+
 class Place {
   final String id;
   final String name;
@@ -28,6 +31,15 @@ class Place {
     this.reviewCount = 0,
     required this.imageUrl,
   });
+
+  // Chữ hiện cho khách theo thứ tiếng đang chọn.
+  String get shownName => tr(name);
+  String get shownArea => tr(area);
+  String get shownAddress => tr(address);
+  String get shownDescription => tr(description);
+  String get shownTags => tr(tags);
+  String get shownHours => tr(hours);
+  String get shownPrice => hasPrice ? money.shownPrice(priceRange) : say('Chưa cập nhật giá', 'No price yet');
 
   /// Thông tin còn thiếu được ghi dạng "[cần cập nhật]".
   bool get hasPhone => phone.isNotEmpty && !phone.startsWith('[');

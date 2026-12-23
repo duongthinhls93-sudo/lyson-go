@@ -1,3 +1,4 @@
+import '../../../core/services/language.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -7,11 +8,11 @@ import '../../../core/widgets/pressable.dart';
 import '../data/account_sync.dart';
 
 String syncText(SyncState state) => switch (state) {
-      SyncState.idle => 'Chưa sao lưu',
-      SyncState.working => 'Đang sao lưu',
-      SyncState.saved => 'Đã sao lưu',
-      SyncState.offline => 'Chưa sao lưu, sẽ thử lại khi có mạng',
-      SyncState.refused => 'Chưa sao lưu được',
+      SyncState.idle => say('Chưa sao lưu', 'Not backed up yet'),
+      SyncState.working => say('Đang sao lưu', 'Backing up'),
+      SyncState.saved => say('Đã sao lưu', 'Backed up'),
+      SyncState.offline => say('Chưa sao lưu, sẽ thử lại khi có mạng', 'Not backed up yet, will try again when online'),
+      SyncState.refused => say('Chưa sao lưu được', 'Backup did not go through'),
     };
 
 /// Thẻ đầu tab Cá nhân: mời đăng nhập, hoặc tên và tình trạng sao lưu.
@@ -53,7 +54,7 @@ class ProfileHeader extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          signedIn ? account.displayName : 'Đăng nhập',
+                          signedIn ? account.displayName : say('Đăng nhập', 'Sign in'),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
@@ -62,7 +63,8 @@ class ProfileHeader extends StatelessWidget {
                         Text(
                           signedIn
                               ? syncText(AccountSync.instance.state)
-                              : 'Hoặc tạo tài khoản để giữ dữ liệu khi đổi máy',
+                              : say('Hoặc tạo tài khoản để giữ dữ liệu khi đổi máy',
+                                  'Or create an account to keep your data when you change phones'),
                           style: const TextStyle(fontSize: 13, height: 1.4, color: AppColors.muted),
                         ),
                       ],

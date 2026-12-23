@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'firebase_rest.dart';
+import 'language.dart';
 import 'storage_service.dart';
 
 /// Quyền của tài khoản. Quy tắc bảo mật trên Firebase mới là nơi chặn thật,
@@ -66,8 +67,8 @@ class Account extends ChangeNotifier {
     try {
       resp = await http
           .post(Uri.parse('$url?key=${FirebaseConfig.apiKey}'),
-              // Thư xác minh và thư đặt lại mật khẩu gửi bằng tiếng Việt.
-              headers: {'Content-Type': type, 'X-Firebase-Locale': 'vi'},
+              // Thư xác minh và thư đặt lại mật khẩu gửi theo thứ tiếng khách chọn.
+              headers: {'Content-Type': type, 'X-Firebase-Locale': say('vi', 'en')},
               body: body)
           .timeout(const Duration(seconds: 12));
     } catch (_) {

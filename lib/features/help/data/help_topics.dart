@@ -13,6 +13,7 @@ class HelpTopic {
 
   /// Từ khóa để trợ lý chat nhận ra câu hỏi.
   final List<String> keywords;
+  final List<String> englishKeywords;
 
   const HelpTopic({
     required this.icon,
@@ -20,6 +21,7 @@ class HelpTopic {
     required this.steps,
     this.actions = const [],
     required this.keywords,
+    required this.englishKeywords,
   });
 
   String? get route => actions.map((a) => a.route).nonNulls.firstOrNull;
@@ -51,6 +53,7 @@ const troubleTopics = <HelpTopic>[
       HelpAction.open('Đường tới Trung tâm Y tế', '/map?point=health_center'),
     ],
     keywords: ['bị thương', 'bị bệnh', 'bị ốm', 'bị sốt'],
+    englishKeywords: ['injured', 'hurt', 'sick', 'ill', 'fever', 'medical center', 'medicine', 'pharmacy'],
   ),
   HelpTopic(
     icon: LucideIcons.ship,
@@ -67,6 +70,7 @@ const troubleTopics = <HelpTopic>[
     ],
     // Trợ lý đã có câu trả lời riêng cho "kẹt lại đảo".
     keywords: ['tàu ngừng khi đang ở đảo'],
+    englishKeywords: ['ferries stop while i am on the island', 'ferry stopped while i am here'],
   ),
   HelpTopic(
     icon: LucideIcons.searchX,
@@ -82,6 +86,7 @@ const troubleTopics = <HelpTopic>[
       HelpAction.open('Đường tới Công an', '/map?point=util_police'),
     ],
     keywords: ['mất đồ', 'bỏ quên', 'quên đồ', 'mất ví', 'mất điện thoại', 'mất giấy tờ', 'thất lạc', 'mất cắp', 'đánh rơi'],
+    englishKeywords: ['lost', 'i lost', 'lost my', 'lost wallet', 'lost phone', 'lost passport', 'stolen', 'left behind', 'forgot', 'lost and found'],
   ),
   HelpTopic(
     icon: LucideIcons.bike,
@@ -93,6 +98,7 @@ const troubleTopics = <HelpTopic>[
     ],
     actions: [HelpAction.open('Đường tới cây xăng', '/map?point=util_fuel')],
     keywords: ['xe hỏng', 'hỏng xe', 'hư xe', 'xe hư', 'hết xăng', 'thủng lốp', 'xẹp lốp'],
+    englishKeywords: ['broke down', 'breakdown', 'broken bike', 'bike broke', 'flat tire', 'flat tyre', 'puncture', 'out of gas', 'ran out of gas', 'bike problem'],
   ),
   HelpTopic(
     icon: LucideIcons.receiptText,
@@ -105,6 +111,7 @@ const troubleTopics = <HelpTopic>[
     ],
     actions: [HelpAction.call('Gọi $consumerHotlineLabel', consumerHotline)],
     keywords: ['chặt chém', 'phản ánh', 'khiếu nại', 'tố cáo', 'bị lừa', 'tính giá cao'],
+    englishKeywords: ['overcharged', 'rip off', 'ripped off', 'scam', 'scammed', 'complain', 'complaint', 'price not as agreed', 'cheated'],
   ),
 ];
 
@@ -120,6 +127,7 @@ const howToTopics = <HelpTopic>[
     ],
     actions: [HelpAction.open('Mở Lịch tàu', '/booking?seg=tau')],
     keywords: ['chuông', 'đặt chuông', 'chuông nhắc', 'nhắc giờ', 'nhắc tôi', 'giờ ra cảng', 'báo thức'],
+    englishKeywords: ['reminder', 'set a reminder', 'remind me', 'alarm', 'calendar'],
   ),
   HelpTopic(
     icon: LucideIcons.bell,
@@ -131,6 +139,7 @@ const howToTopics = <HelpTopic>[
     ],
     actions: [HelpAction.open('Mở tab Cá nhân', '/account')],
     keywords: ['bật thông báo', 'nhận thông báo', 'nhận tin', 'báo khi tàu ngừng'],
+    englishKeywords: ['notification', 'notifications', 'alert', 'alerts', 'tell me when ferries stop', 'get a message'],
   ),
   HelpTopic(
     icon: LucideIcons.download,
@@ -142,6 +151,7 @@ const howToTopics = <HelpTopic>[
     ],
     actions: [HelpAction.open('Mở tab Cá nhân', '/account')],
     keywords: ['mất mạng', 'không có mạng', 'offline', 'ngoại tuyến', 'mất sóng', 'tải về máy'],
+    englishKeywords: ['offline', 'no internet', 'no signal', 'no connection', 'without internet', 'use the app offline', 'download the map'],
   ),
   HelpTopic(
     icon: LucideIcons.navigation,
@@ -153,6 +163,7 @@ const howToTopics = <HelpTopic>[
     ],
     actions: [HelpAction.open('Mở Bản đồ', '/map')],
     keywords: ['chỉ đường', 'dẫn đường', 'tìm đường', 'lạc đường', 'bị lạc'],
+    englishKeywords: ['directions', 'get directions', 'how do i get to', 'find the way', 'navigate', 'navigation', 'i am lost', 'got lost'],
   ),
   HelpTopic(
     icon: LucideIcons.luggage,
@@ -164,6 +175,7 @@ const howToTopics = <HelpTopic>[
     ],
     actions: [HelpAction.open('Mở Chuyến đi', '/itinerary')],
     keywords: ['lập chuyến đi', 'gửi cho nhóm', 'gửi lịch cho nhóm'],
+    englishKeywords: ['plan a trip', 'plan my trip', 'send to group', 'share the plan', 'send the plan'],
   ),
   HelpTopic(
     icon: LucideIcons.wallet,
@@ -176,6 +188,7 @@ const howToTopics = <HelpTopic>[
     actions: [HelpAction.open('Mở sổ chia tiền', '/trip/money')],
     // Trợ lý đã có câu trả lời riêng cho "chia tiền".
     keywords: ['chia tiền trong nhóm'],
+    englishKeywords: ['split costs in my group', 'split costs in a group'],
   ),
   HelpTopic(
     icon: LucideIcons.headphones,
@@ -188,17 +201,19 @@ const howToTopics = <HelpTopic>[
     ],
     actions: [HelpAction.open('Mở danh sách bài nghe', '/listen'), HelpAction.open('Quét mã', '/scan')],
     keywords: ['thuyết minh', 'nghe thuyết minh', 'quét mã', 'mã QR', 'giọng đọc', 'audio guide'],
+    englishKeywords: ['audio', 'audio guide', 'audio guides', 'listen', 'qr', 'qr code', 'scan', 'scan a code', 'voice'],
   ),
   HelpTopic(
     icon: LucideIcons.languages,
     title: 'Đổi sang tiếng Anh (English)',
     steps: [
-      'Bấm nút English trên ảnh đầu Trang chủ, cạnh chữ Dịch vụ, hoặc ở góc trên trang điểm đến. Trên Bản đồ thì nằm trong nút bộ lọc.',
-      'Đã có tiếng Anh: lịch tàu, thông báo ngừng tàu, thời tiết, bản đồ, điểm đến, bài thuyết minh và số khẩn cấp.',
+      'Bấm nút English trên ảnh đầu Trang chủ, cạnh chữ Dịch vụ, ở tab Cá nhân, hoặc ở góc trên trang điểm đến. Trên Bản đồ thì nằm trong nút bộ lọc.',
+      'Cả app đã có tiếng Anh, trừ các trang dành cho quản trị viên.',
       'Bấm Tiếng Việt ở đúng chỗ đó để quay lại.',
     ],
-    actions: [HelpAction.open('Mở lịch tàu', '/booking?seg=tau')],
+    actions: [HelpAction.open('Mở tab Cá nhân', '/account')],
     keywords: ['tiếng Anh', 'English', 'ngôn ngữ', 'language', 'foreigner', 'khách nước ngoài', 'khách tây'],
+    englishKeywords: ['language', 'english', 'vietnamese', 'change the language', 'switch language'],
   ),
   HelpTopic(
     icon: LucideIcons.stamp,
@@ -210,6 +225,7 @@ const howToTopics = <HelpTopic>[
     ],
     actions: [HelpAction.open('Mở Hộ chiếu', '/passport')],
     keywords: ['hộ chiếu', 'con dấu', 'đóng dấu', 'danh hiệu', 'huy hiệu', 'chứng nhận', 'ảnh kỷ niệm', 'check-in'],
+    englishKeywords: ['stamp', 'stamps', 'ly son passport', 'title', 'titles', 'certificate', 'souvenir photo'],
   ),
   HelpTopic(
     icon: LucideIcons.circleUserRound,
@@ -222,6 +238,7 @@ const howToTopics = <HelpTopic>[
     ],
     actions: [HelpAction.open('Mở Đăng nhập', '/login')],
     keywords: ['tạo tài khoản', 'đăng ký', 'đăng kí', 'đăng nhập', 'quên mật khẩu', 'đổi điện thoại', 'xoá tài khoản'],
+    englishKeywords: ['account', 'create an account', 'sign up', 'register', 'sign in', 'log in', 'login', 'forgot password', 'password', 'change phones', 'new phone', 'delete my account', 'delete account'],
   ),
   HelpTopic(
     icon: LucideIcons.smartphone,
@@ -232,5 +249,6 @@ const howToTopics = <HelpTopic>[
       'Lần sau mở app từ biểu tượng Lý Sơn Go.',
     ],
     keywords: ['màn hình chính', 'cài app', 'cài đặt app', 'tải app'],
+    englishKeywords: ['home screen', 'install', 'install the app', 'add the app', 'download the app'],
   ),
 ];

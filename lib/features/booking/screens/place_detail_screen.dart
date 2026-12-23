@@ -1,3 +1,4 @@
+import '../../../core/services/language.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -17,7 +18,7 @@ class PlaceDetailScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final place = samplePlaces.where((p) => p.id == placeId).firstOrNull;
     if (place == null) {
-      return const NotFoundView(message: 'Cơ sở này không còn nữa');
+      return NotFoundView(message: say('Cơ sở này không còn nữa', 'This place is no longer listed'));
     }
 
     return Scaffold(
@@ -30,7 +31,7 @@ class PlaceDetailScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(place.name, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700)),
+                  Text(place.shownName, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700)),
                   const SizedBox(height: 6),
                   _categoryBadge(place.category),
                   const SizedBox(height: 12),
@@ -39,21 +40,21 @@ class PlaceDetailScreen extends StatelessWidget {
                       Icon(LucideIcons.messageSquareText, size: 18, color: AppColors.muted),
                       const SizedBox(width: 6),
                       Text(
-                        'Chưa có đánh giá',
+                        say('Chưa có đánh giá', 'No reviews yet'),
                         style: TextStyle(fontSize: 14, color: AppColors.muted),
                       ),
                     ],
                   ),
                   const SizedBox(height: 16),
-                  _infoRow(LucideIcons.mapPin, place.address),
+                  _infoRow(LucideIcons.mapPin, place.shownAddress),
                   if (place.hasPhone) ...[
                     const SizedBox(height: 10),
                     _infoRow(LucideIcons.phone, place.phone),
                   ],
                   const SizedBox(height: 10),
-                  _infoRow(LucideIcons.clock, place.hours),
+                  _infoRow(LucideIcons.clock, place.shownHours),
                   const SizedBox(height: 10),
-                  _infoRow(LucideIcons.banknote, place.hasPrice ? place.priceRange : 'Chưa cập nhật giá'),
+                  _infoRow(LucideIcons.banknote, place.shownPrice),
                   if (mapPoints.where((p) => p.placeId == place.id).firstOrNull case final point?) ...[
                     const SizedBox(height: 14),
                     OutlinedButton.icon(
@@ -62,7 +63,7 @@ class PlaceDetailScreen extends StatelessWidget {
                         context.go('/map');
                       },
                       icon: const Icon(LucideIcons.map, size: 18),
-                      label: const Text('Xem trên bản đồ'),
+                      label: Text(say('Xem trên bản đồ', 'See on the map')),
                       style: OutlinedButton.styleFrom(minimumSize: const Size(double.infinity, 48)),
                     ),
                   ],
@@ -77,10 +78,10 @@ class PlaceDetailScreen extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text('Giới thiệu', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+                        Text(say('Giới thiệu', 'About'), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
                         const SizedBox(height: 8),
                         Text(
-                          place.description,
+                          place.shownDescription,
                           style: const TextStyle(fontSize: 14, height: 1.6, color: AppColors.text),
                         ),
                       ],
@@ -90,7 +91,7 @@ class PlaceDetailScreen extends StatelessWidget {
                   Wrap(
                     spacing: 8,
                     runSpacing: 8,
-                    children: place.tags.split(' · ').map((tag) => Container(
+                    children: place.shownTags.split(' · ').map((tag) => Container(
                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                       decoration: BoxDecoration(
                         color: AppColors.teal.withValues(alpha: 0.1),
@@ -106,7 +107,7 @@ class PlaceDetailScreen extends StatelessWidget {
                       child: ElevatedButton.icon(
                         onPressed: () => _openZalo(context, place.phone),
                         icon: const Icon(LucideIcons.messageCircle, size: 18),
-                        label: Text('${_actionLabel(place.category)} qua Zalo'),
+                        label: Text('${_actionLabel(place.category)} ${say('qua', 'on')} Zalo'),
                         style: ElevatedButton.styleFrom(
                           padding: const EdgeInsets.symmetric(vertical: 14),
                           textStyle: const TextStyle(fontFamily: AppTheme.fontFamily, fontSize: 16, fontWeight: FontWeight.w700),
@@ -119,7 +120,7 @@ class PlaceDetailScreen extends StatelessWidget {
                       child: OutlinedButton.icon(
                         onPressed: () => _makeCall(context, place.phone),
                         icon: const Icon(LucideIcons.phone, size: 18),
-                        label: Text('Gọi ${place.phone}'),
+                        label: Text(say('Gọi ${place.phone}', 'Call ${place.phone}')),
                         style: OutlinedButton.styleFrom(
                           padding: const EdgeInsets.symmetric(vertical: 14),
                           side: const BorderSide(color: AppColors.teal),
@@ -136,8 +137,9 @@ class PlaceDetailScreen extends StatelessWidget {
                         color: AppColors.teal.withValues(alpha: 0.06),
                         borderRadius: BorderRadius.circular(14),
                       ),
-                      child: const Text(
-                        'Chưa có số liên hệ đã xác nhận. Thông tin đang được bổ sung.',
+                      child: Text(
+                        say('Chưa có số liên hệ đã xác nhận. Thông tin đang được bổ sung.',
+                            'No confirmed phone number yet. We are working on it.'),
                         style: TextStyle(fontSize: 14, height: 1.4),
                       ),
                     ),
@@ -164,7 +166,7 @@ class PlaceDetailScreen extends StatelessWidget {
         children: [
           Icon(kind?.icon ?? LucideIcons.mapPin, size: 14, color: AppColors.teal),
           const SizedBox(width: 4),
-          Text(kind?.label ?? cat, style: TextStyle(fontSize: 12, color: AppColors.teal, fontWeight: FontWeight.w600)),
+          Text(kind?.title ?? cat, style: TextStyle(fontSize: 12, color: AppColors.teal, fontWeight: FontWeight.w600)),
         ],
       ),
     );
@@ -188,7 +190,7 @@ class PlaceDetailScreen extends StatelessWidget {
       await launchUrl(uri);
     } else if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Gọi $phone'), backgroundColor: AppColors.teal),
+        SnackBar(content: Text(say('Gọi $phone', 'Call $phone')), backgroundColor: AppColors.teal),
       );
     }
   }
@@ -200,18 +202,18 @@ class PlaceDetailScreen extends StatelessWidget {
       await launchUrl(zaloUri, mode: LaunchMode.externalApplication);
     } else if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Mở Zalo: $phone'), backgroundColor: AppColors.teal),
+        SnackBar(content: Text(say('Mở Zalo: $phone', 'Open Zalo: $phone')), backgroundColor: AppColors.teal),
       );
     }
   }
 
   String _actionLabel(String cat) {
     switch (cat) {
-      case 'stay': return 'Đặt phòng';
-      case 'eat': return 'Đặt bàn';
-      case 'tour': return 'Đặt tour';
-      case 'bike': return 'Thuê xe';
-      default: return 'Liên hệ';
+      case 'stay': return say('Đặt phòng', 'Book a room');
+      case 'eat': return say('Đặt bàn', 'Book a table');
+      case 'tour': return say('Đặt tour', 'Book a tour');
+      case 'bike': return say('Thuê xe', 'Rent');
+      default: return say('Liên hệ', 'Contact');
     }
   }
 }

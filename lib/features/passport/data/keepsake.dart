@@ -1,3 +1,4 @@
+import '../../../core/services/language.dart';
 import 'dart:math';
 import 'dart:ui' as ui;
 import 'package:flutter/services.dart';
@@ -13,12 +14,14 @@ enum KeepsakeKind {
   certificate('Chứng nhận khám phá', 'Tên bạn, danh hiệu và các nơi đã đến', 3, LucideIcons.award);
 
   final String label;
-  final String about;
+  final String _about;
+  String get title => tr(label);
+  String get about => tr(_about);
 
   /// Số con dấu cần có.
   final int need;
   final IconData icon;
-  const KeepsakeKind(this.label, this.about, this.need, this.icon);
+  const KeepsakeKind(this.label, this._about, this.need, this.icon);
 }
 
 /// Khổ ảnh 4:5, hợp với bài đăng trên điện thoại.
@@ -93,7 +96,8 @@ void _paintPhoto(Canvas canvas, ui.Image logo, ui.Image? back, List<(Sight, Date
   // Dựng từ dưới lên để chữ luôn sát chân ảnh, dù tên dài hay ngắn.
   const left = 64.0, width = 952.0;
   var y = 1350.0 - 44;
-  final foot = _text(credit == null ? 'Lý Sơn Go' : 'Lý Sơn Go · Ảnh: $credit', 22, const Color(0xCCFFFFFF), width);
+  final foot = _text(credit == null ? 'Lý Sơn Go' : say('Lý Sơn Go · Ảnh: $credit',
+      'Lý Sơn Go · Photo: $credit'), 22, const Color(0xCCFFFFFF), width);
   foot.paint(canvas, Offset(left, y -= foot.height));
   y -= 34 + 120;
   for (final (i, (s, _)) in visited.indexed) {
@@ -106,7 +110,9 @@ void _paintPhoto(Canvas canvas, ui.Image logo, ui.Image? back, List<(Sight, Date
     who.paint(canvas, Offset(left, y -= who.height));
   }
   final heading = _text(
-    visited.length == 1 ? 'Tôi đã đến\n${visited.single.$1.name}' : 'Tôi đã đến ${visited.length} điểm\ntrên đảo Lý Sơn',
+    visited.length == 1 ? say('Tôi đã đến\n${visited.single.$1.name}',
+        'I visited\n${visited.single.$1.shownName}') : say('Tôi đã đến ${visited.length} điểm\ntrên đảo Lý Sơn',
+        'I visited ${visited.length} places\non Lý Sơn island'),
     84,
     const Color(0xFFFFFFFF),
     width,
@@ -132,17 +138,20 @@ void _paintCertificate(Canvas canvas, ui.Image logo, List<(Sight, DateTime)> vis
   }
 
   _contain(canvas, logo, const Rect.fromLTWH(440, 76, 200, 200));
-  var y = center(_text('Chứng nhận khám phá', 72, AppColors.teal, 900, serif: true), 288);
-  y = center(_text('Trao cho', 28, AppColors.muted, 900), y + 14);
+  var y = center(_text(say('Chứng nhận khám phá', 'Explorer Certificate'), 72, AppColors.teal, 900, serif: true), 288);
+  y = center(_text(say('Trao cho', 'Presented to'), 28, AppColors.muted, 900), y + 14);
   y = center(
-      _text(name.isEmpty ? 'Du khách Lý Sơn' : name, 58, AppColors.text, 900, weight: FontWeight.w700), y + 4);
+      _text(name.isEmpty ? say('Du khách Lý Sơn',
+          'Lý Sơn guest') : name, 58, AppColors.text, 900, weight: FontWeight.w700), y + 4);
   if (title != null) {
     y = center(_text(title, 40, AppColors.peachText, 900, weight: FontWeight.w700), y + 14);
   }
-  y = center(_text('Đã đến ${visited.length} điểm trên đảo Lý Sơn', 30, AppColors.textSecondary, 900), y + 8);
+  y = center(_text(say('Đã đến ${visited.length} điểm trên đảo Lý Sơn',
+      'Visited ${visited.length} places on Lý Sơn island'), 30, AppColors.textSecondary, 900), y + 8);
 
   // Mỗi hàng ba con dấu (bốn dấu thì hai hàng đôi), hàng cuối canh giữa.
-  final foot = _text('${visitDates(visited.map((v) => v.$2))}\nẢnh kỷ niệm do app Lý Sơn Go tạo, không phải giấy tờ hành chính.',
+  final foot = _text(say('${visitDates(visited.map((v) => v.$2))}\nẢnh kỷ niệm do app Lý Sơn Go tạo, không phải giấy tờ hành chính.',
+      '${visitDates(visited.map((v) => v.$2))}\nA souvenir made by the Lý Sơn Go app, not an official document.'),
       24, AppColors.muted, 900, lines: 3, align: TextAlign.center);
   final footTop = 1350 - 76 - foot.height;
   center(foot, footTop);
@@ -155,7 +164,7 @@ void _paintCertificate(Canvas canvas, ui.Image logo, List<(Sight, DateTime)> vis
     for (final (i, (s, at)) in items.indexed) {
       final x = 540 + (i - (items.length - 1) / 2) * column;
       _stamp(canvas, s.id, Offset(x, top + 64), 62, AppColors.peachText, AppColors.peach);
-      final label = _text(s.name, 27, AppColors.text, column - 16, weight: FontWeight.w600);
+      final label = _text(s.shownName, 27, AppColors.text, column - 16, weight: FontWeight.w600);
       label.paint(canvas, Offset(x - label.width / 2, top + 138));
       final day = _text(stampDate(at), 24, AppColors.muted, column - 16);
       day.paint(canvas, Offset(x - day.width / 2, top + 138 + label.height));

@@ -3,10 +3,10 @@ import 'dart:math';
 import 'package:flutter/widgets.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../core/services/language.dart';
 import '../../../core/services/storage_service.dart';
 import '../../listen/data/stories.dart';
 import '../../map/data/map_data.dart';
-import '../../../core/services/language.dart' show say;
 import '../../sights/data/sights.dart';
 
 /// Con dấu điện tử của từng điểm đến. Lưu trên máy; khách đăng nhập thì có thêm bản sao trong tài khoản.
@@ -92,37 +92,41 @@ const passportLevels = [(3, 'Người khám phá'), (6, 'Nhà thám hiểm')];
 String? levelFor(int count) {
   String? name;
   for (final (need, title) in passportLevels) {
-    if (count >= need) name = title;
+    if (count >= need) name = tr(title);
   }
   return name;
 }
 
 /// Danh hiệu khách tự đạt được trong app. [progress] trả về (đã có, cần có).
 class PassportTitle {
-  final String name;
-  final String how;
+  final String _name;
+  final String Function() _how;
   final IconData icon;
   final (int, int) Function(Passport) progress;
-  const PassportTitle(this.name, this.how, this.icon, this.progress);
+  const PassportTitle(this._name, this._how, this.icon, this.progress);
+
+  String get name => tr(_name);
+  String get how => _how();
 }
 
 final List<PassportTitle> passportTitles = [
   for (final (need, name) in passportLevels)
     PassportTitle(
       name,
-      'Đóng dấu $need điểm',
+      () => say('Đóng dấu $need điểm', 'Collect $need stamps'),
       need == passportLevels.first.$1 ? LucideIcons.compass : LucideIcons.binoculars,
       (p) => (min(p.stamps.length, need), need),
     ),
   PassportTitle(
     'Sứ giả biển đảo',
-    'Đóng dấu 3 điểm và nghe trọn ${stories.length} câu chuyện của đảo',
+    () => say('Đóng dấu 3 điểm và nghe trọn ${stories.length} câu chuyện của đảo',
+        'Collect 3 stamps and listen to all ${stories.length} island stories'),
     LucideIcons.sailboat,
     (p) => (min(p.stamps.length, 3) + p.heard.length, 3 + stories.length),
   ),
   PassportTitle(
     'Đại sứ Lý Sơn',
-    'Đạt cả ba danh hiệu trên',
+    () => tr('Đạt cả ba danh hiệu trên'),
     LucideIcons.crown,
     (p) => (passportTitles.take(3).where((t) => t.progress(p).$1 >= t.progress(p).$2).length, 3),
   ),
@@ -137,7 +141,7 @@ const stampIcons = {
   'sight_hangcau': LucideIcons.waves,
 };
 
-String stampDate(DateTime d) => '${d.day}/${d.month}/${d.year}';
+String stampDate(DateTime d) => say('${d.day}/${d.month}/${d.year}', '${dayMonth(d.day, d.month)} ${d.year}');
 
 /// Điểm có vị trí trên bản đồ mới đóng dấu bằng định vị được.
 LatLng? stampPosition(String sightId) => mapPoints.where((p) => p.id == sightId).firstOrNull?.position;

@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
+import '../../../core/services/language.dart';
 import '../../../core/services/storage_service.dart';
 import '../../../core/utils/sun_times.dart';
 import '../../booking/data/ferry_service.dart';
@@ -13,6 +14,7 @@ enum Interest {
 
   final String label;
   const Interest(this.label);
+  String get title => tr(label);
 }
 
 enum Vehicle {
@@ -21,6 +23,7 @@ enum Vehicle {
 
   final String label;
   const Vehicle(this.label);
+  String get title => tr(label);
 }
 
 /// Chuyến tàu khách đã chọn, giữ lại để so với lịch mới của cảng.

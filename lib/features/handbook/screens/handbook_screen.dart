@@ -1,3 +1,4 @@
+import '../../../core/services/language.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -39,7 +40,7 @@ class HandbookScreen extends StatelessWidget {
   }
 
   Widget _buildAppBar() {
-    return const SliverAppBar(pinned: true, title: Text('Cẩm nang Lý Sơn'));
+    return SliverAppBar(pinned: true, title: Text(say('Cẩm nang Lý Sơn', 'Lý Sơn handbook')));
   }
 
   Widget _buildIntro() {
@@ -59,7 +60,8 @@ class HandbookScreen extends StatelessWidget {
             const SizedBox(width: 10),
             Expanded(
               child: Text(
-                'Những điều nên biết trước khi ra đảo. Mở sẵn một lần để đọc khi sóng yếu.',
+                say('Những điều nên biết trước khi ra đảo. Mở sẵn một lần để đọc khi sóng yếu.',
+                    'Things to know before you go. Open it once in advance so you can read it on a weak signal.'),
                 style: TextStyle(fontSize: 13, color: AppColors.teal, height: 1.3),
               ),
             ),
@@ -74,10 +76,12 @@ class HandbookScreen extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
       child: Column(
         children: [
-          (icon: LucideIcons.lifeBuoy, title: 'Trợ giúp, cách dùng app', count: troubleTopics.length + howToTopics.length, open: () => context.push('/help')),
-          (icon: LucideIcons.shoppingBasket, title: 'Đặc sản, quà mang về', count: specialties.length, open: () => context.push('/specialties')),
+          (icon: LucideIcons.lifeBuoy, title: say('Trợ giúp, cách dùng app',
+              'Help and how to use the app'), count: troubleTopics.length + howToTopics.length, open: () => context.push('/help')),
+          (icon: LucideIcons.shoppingBasket, title: say('Đặc sản, quà mang về',
+              'Specialties to take home'), count: specialties.length, open: () => context.push('/specialties')),
           for (final s in handbookSections)
-            (icon: _sectionIcon(s.icon), title: s.title, count: s.items.length, open: () => _openSection(context, s)),
+            (icon: _sectionIcon(s.icon), title: tr(s.title), count: s.items.length, open: () => _openSection(context, s)),
         ].map((section) {
           return Pressable(
             onTap: section.open,
@@ -103,7 +107,7 @@ class HandbookScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          '${section.count} mục',
+                          say('${section.count} mục', '${section.count} topics'),
                           style: TextStyle(fontSize: 12, color: AppColors.muted),
                         ),
                       ],
@@ -125,12 +129,12 @@ class HandbookScreen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Row(
+          Row(
             children: [
               Icon(LucideIcons.calendarDays, size: 20, color: AppColors.teal),
               SizedBox(width: 8),
               Expanded(child: Text(
-                'Lịch sự kiện & mùa du lịch',
+                say('Lịch sự kiện & mùa du lịch', 'Events and travel seasons'),
                 style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
               )),
             ],
@@ -167,7 +171,7 @@ class HandbookScreen extends StatelessWidget {
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(
-                        event.time,
+                        tr(event.time),
                         textAlign: TextAlign.end,
                         style: const TextStyle(fontSize: 12, color: AppColors.muted),
                       ),
@@ -176,12 +180,12 @@ class HandbookScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  event.name,
+                  tr(event.name),
                   style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  event.description,
+                  tr(event.description),
                   style: TextStyle(fontSize: 13, color: AppColors.muted, height: 1.4),
                 ),
               ],
@@ -198,26 +202,26 @@ class HandbookScreen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Row(
+          Row(
             children: [
               Icon(LucideIcons.siren, size: 20, color: AppColors.red),
               SizedBox(width: 8),
               Expanded(child: Text(
-                'Liên hệ khẩn cấp',
+                say('Liên hệ khẩn cấp', 'Emergency numbers'),
                 style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
               )),
             ],
           ),
           const SizedBox(height: 4),
           Text(
-            'Nhấn để gọi ngay',
+            say('Nhấn để gọi ngay', 'Tap to call'),
             style: TextStyle(fontSize: 12, color: AppColors.muted),
           ),
           const SizedBox(height: 12),
           ...[...nationalEmergency, ...portContacts].map(_buildEmergencyItem),
-          const Text(
-            localEmergencyNote,
-            style: TextStyle(fontSize: 12, color: AppColors.muted, height: 1.4),
+          Text(
+            tr(localEmergencyNote),
+            style: const TextStyle(fontSize: 12, color: AppColors.muted, height: 1.4),
           ),
         ],
       ),
@@ -257,11 +261,11 @@ class HandbookScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      contact.name,
+                      contact.shownName,
                       style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
                     ),
                     Text(
-                      contact.description,
+                      contact.shownDescription,
                       style: TextStyle(fontSize: 12, color: AppColors.muted),
                     ),
                   ],
@@ -305,7 +309,7 @@ class HandbookScreen extends StatelessWidget {
     } else {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Không thể gọi $phone')),
+          SnackBar(content: Text(say('Không thể gọi $phone', 'Could not call $phone'))),
         );
       }
     }
@@ -324,11 +328,11 @@ class HandbookScreen extends StatelessWidget {
 
   String _eventLabel(String cat) {
     switch (cat) {
-      case 'tradition': return 'Lễ hội';
-      case 'agriculture': return 'Nông nghiệp';
-      case 'tourism': return 'Du lịch';
-      case 'weather': return 'Thời tiết';
-      default: return 'Khác';
+      case 'tradition': return say('Lễ hội', 'Festival');
+      case 'agriculture': return say('Nông nghiệp', 'Farming');
+      case 'tourism': return say('Du lịch', 'Travel');
+      case 'weather': return say('Thời tiết', 'Weather');
+      default: return say('Khác', 'Other');
     }
   }
 }
@@ -342,7 +346,7 @@ class _SectionDetailPage extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.ground,
       appBar: AppBar(
-        title: Text(section.title),
+        title: Text(tr(section.title)),
         backgroundColor: AppColors.ground,
         foregroundColor: AppColors.text,
         elevation: 0,
@@ -391,7 +395,7 @@ class _SectionDetailPage extends StatelessWidget {
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
-                  item.title,
+                  tr(item.title),
                   style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
                 ),
               ),
@@ -399,7 +403,7 @@ class _SectionDetailPage extends StatelessWidget {
           ),
           children: [
             Text(
-              item.content,
+              tr(item.content),
               style: TextStyle(fontSize: 14, color: AppColors.text, height: 1.5),
             ),
             if (item.warning != null) ...[
@@ -418,7 +422,7 @@ class _SectionDetailPage extends StatelessWidget {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        item.warning!,
+                        tr(item.warning!),
                         style: TextStyle(
                           fontSize: 13,
                           color: AppColors.red,

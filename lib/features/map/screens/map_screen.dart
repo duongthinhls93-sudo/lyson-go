@@ -624,7 +624,7 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
               _searchFocus.unfocus();
               context.push('/search');
             },
-            child: Text(say('Tìm quán ăn, chỗ ở', 'Search food and stays (in Vietnamese)')),
+            child: Text(say('Tìm quán ăn, chỗ ở', 'Search food and stays')),
           ),
         ],
       ),

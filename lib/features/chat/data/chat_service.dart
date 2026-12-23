@@ -1,4 +1,7 @@
+import 'dart:math' show min;
+
 import '../../../core/data/contacts.dart';
+import '../../../core/services/language.dart';
 import '../../../core/utils/vi_text.dart';
 import '../../booking/data/ferry_service.dart';
 import '../../booking/data/sample_places.dart';
@@ -44,40 +47,64 @@ class ChatService {
         text: await _answer(entry),
         isUser: false,
         route: entry.route,
-        followUps: entry.followUps,
+        followUps: entry.shownFollowUps,
       );
     }
 
     if (_score(input, _thanks) > 0) {
       return ChatMessage(
-        text: 'Không có gì! Chúc bạn có chuyến đi vui trên đảo Lý Sơn.',
+        text: say('Không có gì! Chúc bạn có chuyến đi vui trên đảo Lý Sơn.',
+            'You are welcome! Have a great trip on Lý Sơn island.'),
         isUser: false,
       );
     }
 
     if (_score(input, _greetings) > 0) {
       return ChatMessage(
-        text: 'Chào bạn! Bạn có thể hỏi mình về lịch tàu, chỗ ở, ăn uống, '
-            'điểm đến, thuê xe hoặc cách chuẩn bị chuyến đi.',
+        text: say(
+            'Chào bạn! Bạn có thể hỏi mình về lịch tàu, chỗ ở, ăn uống, '
+                'điểm đến, thuê xe hoặc cách chuẩn bị chuyến đi.',
+            'Hello! You can ask me about ferry times, stays, food, sights, '
+                'rentals or how to prepare for your trip.'),
         isUser: false,
-        followUps: ['Lịch tàu hôm nay', 'Lập lịch 2 ngày', 'Đi đâu trên đảo?'],
+        followUps: AppLanguage.english
+            ? ['Ferry times today', 'Plan 2 days', 'What should I see on the island?']
+            : ['Lịch tàu hôm nay', 'Lập lịch 2 ngày', 'Đi đâu trên đảo?'],
       );
     }
 
     return ChatMessage(
-      text: 'Mình chưa có thông tin về câu hỏi này. Bạn thử hỏi về lịch tàu, '
-          'điểm đến, quán ăn, chỗ ở, thuê xe, tour hoặc số khẩn cấp.',
+      text: say(
+          'Mình chưa có thông tin về câu hỏi này. Bạn thử hỏi về lịch tàu, '
+              'điểm đến, quán ăn, chỗ ở, thuê xe, tour hoặc số khẩn cấp.',
+          'I do not have information about this yet. Try asking about ferry times, '
+              'sights, food, stays, rentals, tours or emergency numbers.'),
       isUser: false,
-      followUps: ['Lịch tàu hôm nay', 'Đi đâu trên đảo?', 'Số khẩn cấp'],
+      followUps: AppLanguage.english
+          ? ['Ferry times today', 'What should I see on the island?', 'Emergency numbers']
+          : ['Lịch tàu hôm nay', 'Đi đâu trên đảo?', 'Số khẩn cấp'],
     );
   }
 
-  /// Mục khớp nhất với câu hỏi, null nếu không có.
+  /// Mục khớp nhất với câu hỏi, null nếu không có. Hiểu cả câu hỏi bằng thứ tiếng
+  /// không phải thứ tiếng của app; câu trả lời vẫn theo thứ tiếng của app.
   static KnowledgeEntry? findEntry(String input) {
+    KnowledgeEntry? vietnamese() => _best((e) => _score(input, e.keywords));
+    // "hotel on Đảo Bé" là hỏi khách sạn: tên điểm đến chỉ quyết định khi không có ý nào khác.
+    KnowledgeEntry? english() => _best((e) {
+          final score = _score(foldVi(input), e.english.keywords);
+          return e.live == LiveTopic.sight ? min(score, 2) : score;
+        });
+    if (!AppLanguage.english) return vietnamese() ?? english();
+    // Từ tiếng Việt không dấu dễ trùng từ tiếng Anh ("an", "do"), chỉ nhận câu có dấu.
+    return english() ?? (foldVi(input) == input.toLowerCase() ? null : vietnamese());
+  }
+
+  static KnowledgeEntry? _best(int Function(KnowledgeEntry) scoreOf) {
     KnowledgeEntry? best;
     var bestScore = 0;
     for (final entry in [...knowledgeBase, ...helpEntries]) {
-      final score = _score(input, entry.keywords);
+      final score = scoreOf(entry);
       // Hỏi chuyện khẩn cấp thì luôn trả lời số khẩn cấp trước.
       if (score > 0 && entry.live == LiveTopic.emergency) return entry;
       if (score > bestScore) {
@@ -108,7 +135,7 @@ class ChatService {
   Future<String> _answer(KnowledgeEntry e) async {
     switch (e.live) {
       case null:
-        return e.answer;
+        return e.shownAnswer;
       case LiveTopic.ferry:
         try {
           return ferryAnswer(await _loadFerry());
@@ -116,71 +143,79 @@ class ChatService {
           return ferryAnswer(null);
         }
       case LiveTopic.stay:
-        return placesAnswer('stay', 'Nơi ở có số liên hệ trong app:');
+        return placesAnswer('stay', say('Nơi ở có số liên hệ trong app:', 'Stays with a phone number in the app:'));
       case LiveTopic.eat:
-        return placesAnswer('eat', 'Quán ăn có số liên hệ trong app:');
+        return placesAnswer('eat', say('Quán ăn có số liên hệ trong app:',
+            'Places to eat with a phone number in the app:'));
       case LiveTopic.bike:
-        return placesAnswer('bike', 'Nơi thuê xe có số liên hệ trong app:');
+        return placesAnswer('bike', say('Nơi thuê xe có số liên hệ trong app:',
+            'Rentals with a phone number in the app:'));
       case LiveTopic.tour:
-        return placesAnswer('tour', 'Tour có số liên hệ trong app:');
+        return placesAnswer('tour', say('Tour có số liên hệ trong app:', 'Tours with a phone number in the app:'));
       case LiveTopic.emergency:
         return emergencyAnswer();
       case LiveTopic.sight:
         final s = sightById(e.sightId!)!;
         return [
-          s.intro,
-          if (s.tips.isNotEmpty) s.tips.map((t) => '• $t').join('\n'),
+          s.shownIntro,
+          if (s.shownTips.isNotEmpty) s.shownTips.map((t) => '• $t').join('\n'),
         ].join('\n\n');
     }
   }
 }
 
-const _checkPort = 'Cần kiểm tra lại với cảng Sa Kỳ trước khi đi: ${PortInfo.saKyPhoneLabel}.';
+String get _checkPort => say('Cần kiểm tra lại với cảng Sa Kỳ trước khi đi: ${PortInfo.saKyPhoneLabel}.',
+    'Please check with Sa Kỳ port before you travel: ${PortInfo.saKyPhoneLabel}.');
 
 /// Câu trả lời về tàu, tạo từ lịch thật của cảng.
 String ferryAnswer(FerrySchedule? schedule) {
   if (schedule == null || schedule.days.isEmpty) {
-    return 'Mình chưa tải được lịch tàu mới nhất, nên không dám trả lời giờ tàu.\n\n$_checkPort';
+    return '${say('Mình chưa tải được lịch tàu mới nhất, nên không dám trả lời giờ tàu.', 'I could not load the latest ferry times, so I will not guess.')}\n\n$_checkPort';
   }
   final parts = <String>[];
   final sea = schedule.seaStatus;
   if (!sea.isOk) {
-    parts.add([sea.message, sea.detail].where((t) => t.isNotEmpty).join('.\n'));
+    parts.add([sea.title, sea.body].where((t) => t.isNotEmpty).join('.\n'));
   }
   // Đang tạm dừng thì không đưa giờ tàu, tránh khách tưởng vẫn có chuyến.
   if (!sea.isSuspended) {
     for (final day in schedule.days) {
       if (day.suspended) {
-        parts.add('${day.display}: cảng báo không xuất tàu.');
+        parts.add(say('${day.display}: cảng báo không xuất tàu.',
+            '${day.shownDate}: the port says no ferries are running.'));
       } else if (day.ferries.isEmpty) {
-        parts.add('${day.display}: cảng chưa đăng chuyến.');
+        parts.add(say('${day.display}: cảng chưa đăng chuyến.',
+            '${day.shownDate}: the port has not posted any ferries yet.'));
       } else {
-        parts.add('${day.display}:\n${_times(day, 'Sa Kỳ')}${_times(day, 'Lý Sơn')}'.trimRight());
+        parts.add('${day.shownDate}:\n${_times(day, 'Sa Kỳ')}${_times(day, 'Lý Sơn')}'.trimRight());
       }
     }
   }
-  parts.add(parts.join().contains('kiểm tra lại với cảng')
-      ? 'Số cảng Sa Kỳ: ${PortInfo.saKyPhoneLabel}.'
+  parts.add(parts.join().contains(say('kiểm tra lại với cảng', 'check with Sa Kỳ port'))
+      ? say('Số cảng Sa Kỳ: ${PortInfo.saKyPhoneLabel}.', 'Sa Kỳ port: ${PortInfo.saKyPhoneLabel}.')
       : _checkPort);
   return parts.join('\n\n');
 }
 
 String _times(FerryDay day, String from) {
   final t = day.ferries.where((f) => f.from == from).map((f) => f.depart).toList()..sort();
-  return t.isEmpty ? '' : '• Từ $from: ${t.join(', ')}\n';
+  return t.isEmpty ? '' : '• ${say('Từ', 'From')} $from: ${t.join(', ')}\n';
 }
 
 String placesAnswer(String category, String title) {
   final list = samplePlaces.where((p) => p.category == category && p.hasPhone).toList();
   if (list.isEmpty) {
-    return 'Mình chưa có số liên hệ đã xác nhận cho mục này. '
-        'Bạn xem danh sách trong app, hoặc hỏi nơi bạn ở để được giới thiệu.';
+    return say(
+        'Mình chưa có số liên hệ đã xác nhận cho mục này. '
+            'Bạn xem danh sách trong app, hoặc hỏi nơi bạn ở để được giới thiệu.',
+        'I do not have a confirmed phone number for this yet. '
+            'See the list in the app, or ask the place where you are staying.');
   }
-  final lines = list.map((p) => '• ${p.name} (${p.area})\n'
-      '  ${p.hasPrice ? '${p.priceRange}, ' : ''}ĐT ${p.phone}');
-  return '$title\n\n${lines.join('\n')}\n\nGiá để tham khảo, nên gọi hỏi lại trước.';
+  final lines = list.map((p) => '• ${p.shownName} (${p.shownArea})\n'
+      '  ${p.hasPrice ? '${p.shownPrice}, ' : ''}${say('ĐT', 'phone')} ${p.phone}');
+  return '$title\n\n${lines.join('\n')}\n\n${say('Giá để tham khảo, nên gọi hỏi lại trước.', 'Prices are a guide, please call to check first.')}';
 }
 
-String emergencyAnswer() => 'Gọi ngay:\n\n'
-    '${nationalEmergency.map((c) => '• ${c.phone}: ${c.name}').join('\n')}\n\n'
-    'Nói rõ bạn đang ở đảo Lý Sơn, tỉnh Quảng Ngãi, và mốc dễ nhận ra gần đó.';
+String emergencyAnswer() => '${say('Gọi ngay', 'Call now')}:\n\n'
+    '${nationalEmergency.map((c) => '• ${c.phone}: ${c.shownName}').join('\n')}\n\n'
+    '${say('Nói rõ bạn đang ở đảo Lý Sơn, tỉnh Quảng Ngãi, và mốc dễ nhận ra gần đó.', 'Say that you are on Lý Sơn island, Quảng Ngãi province, and name a landmark near you.')}';

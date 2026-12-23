@@ -1,3 +1,4 @@
+import '../../../core/services/language.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -88,7 +89,8 @@ class _DepartureCardState extends State<DepartureCard> {
     setState(() {
       _locating = false;
       _way = here == null ? null : wayToPort(here);
-      _problem = here == null ? 'Chưa lấy được vị trí. Hãy bật định vị rồi thử lại.' : null;
+      _problem = here == null ? say('Chưa lấy được vị trí. Hãy bật định vị rồi thử lại.',
+          'Could not get your location. Turn on location and try again.') : null;
     });
   }
 
@@ -112,23 +114,31 @@ class _DepartureCardState extends State<DepartureCard> {
     final late = !now.isBefore(d.portAt);
     final leave = _way?.travel == null ? null : d.leaveAt(_way!.travel!);
     final alert = d.blocked || late || (leave != null && !now.isBefore(leave));
-    final day = switch (days) { 0 => 'hôm nay', 1 => 'ngày mai', _ => 'ngày ${d.boatAt.day}/${d.boatAt.month}' };
+    final day = switch (days) { 0 => say('hôm nay',
+        'today'), 1 => say('ngày mai',
+        'tomorrow'), _ => say('ngày ${d.boatAt.day}/${d.boatAt.month}',
+        'on ${dayMonth(d.boatAt.day, d.boatAt.month)}') };
     final old = schedule?.oldSince(now);
     final body = TextStyle(fontSize: 14, height: 1.5, color: alert ? AppColors.redText : AppColors.textSecondary);
     const soft = TextStyle(fontSize: 13, height: 1.5, color: AppColors.muted);
 
     final (title, line) = d.blocked
         ? (
-            'Hỏi cảng trước khi ra',
+            say('Hỏi cảng trước khi ra', 'Check with the port first'),
             d.state == LegState.suspended
-                ? 'Cảng báo không xuất tàu $day. Tàu về của bạn là chuyến ${d.leg.depart}.'
-                : 'Chuyến ${d.leg.depart} $day của bạn không còn trong lịch cảng.'
+                ? say('Cảng báo không xuất tàu $day. Tàu về của bạn là chuyến ${d.leg.depart}.',
+                    'The port says no ferries are running $day. Your ferry back is at ${d.leg.depart}.')
+                : say('Chuyến ${d.leg.depart} $day của bạn không còn trong lịch cảng.',
+                    'Your ${d.leg.depart} ferry $day is no longer in the port schedule.')
           )
         : late
-            ? ('Ra cảng ngay', 'Đã tới giờ có mặt ở cảng. Tàu chạy lúc ${d.leg.depart}, còn ${spell(d.boatAt.difference(now))}.')
+            ? (say('Ra cảng ngay',
+                'Go to the port now'), say('Đã tới giờ có mặt ở cảng. Tàu chạy lúc ${d.leg.depart}, còn ${spell(d.boatAt.difference(now))}.',
+                'It is time to be at the port. The ferry leaves at ${d.leg.depart}, in ${spell(d.boatAt.difference(now))}.'))
             : (
-                'Có mặt ở cảng lúc ${hm(d.portAt)}',
-                'Tàu về chạy lúc ${d.leg.depart} $day.${today ? ' Còn ${spell(d.portAt.difference(now))} nữa tới giờ có mặt.' : ''}'
+                say('Có mặt ở cảng lúc ${hm(d.portAt)}', 'Be at the port by ${hm(d.portAt)}'),
+                say('Tàu về chạy lúc ${d.leg.depart} $day.${today ? ' Còn ${spell(d.portAt.difference(now))} nữa tới giờ có mặt.' : ''}',
+                    'Your ferry back leaves at ${d.leg.depart} $day.${today ? ' ${spell(d.portAt.difference(now))} until you need to be there.' : ''}')
               );
 
     final way = _way;
@@ -155,23 +165,31 @@ class _DepartureCardState extends State<DepartureCard> {
           if (!d.blocked) ...[
             if (leave != null && !late) ...[
               const SizedBox(height: 6),
-              Text(now.isBefore(leave) ? 'Nên đi lúc ${hm(leave)}' : 'Nên đi ngay bây giờ',
+              Text(now.isBefore(leave) ? say('Nên đi lúc ${hm(leave)}',
+                  'Leave at ${hm(leave)}') : say('Nên đi ngay bây giờ',
+                  'Leave now'),
                   style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
-              Text('Từ chỗ bạn đi xe khoảng ${spell(Duration(minutes: (way!.travel!.inSeconds / 60).ceil()))}, dự phòng thêm $spareMinutes phút.',
+              Text(say('Từ chỗ bạn đi xe khoảng ${spell(Duration(minutes: (way!.travel!.inSeconds / 60).ceil()))}, dự phòng thêm $spareMinutes phút.',
+                  'About ${spell(Duration(minutes: (way.travel!.inSeconds / 60).ceil()))} by road from where you are, plus $spareMinutes minutes to spare.'),
                   style: soft),
             ],
             if (way?.where == Whereabouts.smallIsland)
-              Text('Bạn đang ở Đảo Bé. Hãy hỏi giờ ca nô về Đảo Lớn để kịp giờ có mặt ở cảng.', style: body),
+              Text(say('Bạn đang ở Đảo Bé. Hãy hỏi giờ ca nô về Đảo Lớn để kịp giờ có mặt ở cảng.',
+                  'You are on Đảo Bé. Ask when the boats go back to the main island so you reach the port in time.'), style: body),
             if (way?.where == Whereabouts.offIsland)
-              Text('Bạn chưa ở trên đảo nên app chưa tính được đường ra cảng.', style: body),
+              Text(say('Bạn chưa ở trên đảo nên app chưa tính được đường ra cảng.',
+                  'You are not on the island yet, so the app cannot work out the way to the port.'), style: body),
             if (_problem != null) Text(_problem!, style: body),
             const SizedBox(height: 6),
             Text(
               d.state == LegState.notPosted
-                  ? 'App chưa so được chuyến này với lịch cảng. Cần kiểm tra lại với cảng Sa Kỳ.'
+                  ? say('App chưa so được chuyến này với lịch cảng. Cần kiểm tra lại với cảng Sa Kỳ.',
+                      'The app could not compare this ferry with the port schedule. Please check with Sa Kỳ port.')
                   : old != null
-                      ? 'Lịch tàu lấy lúc $old, có thể đã thay đổi. Cần kiểm tra lại với cảng Sa Kỳ.'
-                      : 'Tính theo có mặt trước $portLeadMinutes phút. Cần kiểm tra lại với cảng Sa Kỳ.',
+                      ? say('Lịch tàu lấy lúc $old, có thể đã thay đổi. Cần kiểm tra lại với cảng Sa Kỳ.',
+                          'Ferry times are from $old and may have changed. Please check with Sa Kỳ port.')
+                      : say('Tính theo có mặt trước $portLeadMinutes phút. Cần kiểm tra lại với cảng Sa Kỳ.',
+                          'Based on being there $portLeadMinutes minutes early. Please check with Sa Kỳ port.'),
               style: soft,
             ),
           ],
@@ -181,17 +199,22 @@ class _DepartureCardState extends State<DepartureCard> {
             runSpacing: 10,
             children: [
               if (d.blocked || late)
-                _button(LucideIcons.phone, 'Gọi cảng Bến Đình', () => launchUrl(Uri.parse('tel:${PortInfo.benDinhPhone}'))),
+                _button(LucideIcons.phone, say('Gọi cảng Bến Đình',
+                    'Call Bến Đình port'), () => launchUrl(Uri.parse('tel:${PortInfo.benDinhPhone}'))),
               if (!d.blocked) ...[
                 if (today && !late)
-                  _button(LucideIcons.locateFixed, _locating ? 'Đang lấy vị trí' : way == null ? 'Tính giờ đi' : 'Tính lại',
+                  _button(LucideIcons.locateFixed, _locating ? say('Đang lấy vị trí',
+                      'Finding your location') : way == null ? say('Tính giờ đi',
+                      'When should I leave?') : say('Tính lại',
+                      'Work it out again'),
                       _locating ? null : _locate),
                 if (today)
-                  _button(LucideIcons.navigation, 'Đường ra cảng', () {
+                  _button(LucideIcons.navigation, say('Đường ra cảng', 'Way to the port'), () {
                     MapFocus.pointId.value = portPointId;
                     context.go('/map');
                   }),
-                if (!late) _button(LucideIcons.calendarPlus, 'Đặt chuông nhắc', () => showReminderSheet(context, d)),
+                if (!late) _button(LucideIcons.calendarPlus, say('Đặt chuông nhắc',
+                    'Set a reminder'), () => showReminderSheet(context, d)),
               ],
             ],
           ),

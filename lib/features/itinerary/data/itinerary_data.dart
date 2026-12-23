@@ -1,3 +1,5 @@
+import '../../../core/services/language.dart';
+
 class ItineraryStop {
   final String time;
   final String name;
@@ -47,7 +49,9 @@ class ItineraryTemplate {
   });
 
   String get durationLabel =>
-      nights == 0 ? '$days ngày' : '${days}N${nights}Đ';
+      nights == 0 ? say('$days ngày',
+          '$days ${days == 1 ? 'day' : 'days'}') : say('${days}N$nightsĐ',
+          '$days days, $nights ${nights == 1 ? 'night' : 'nights'}');
 }
 
 final sampleItineraries = <ItineraryTemplate>[

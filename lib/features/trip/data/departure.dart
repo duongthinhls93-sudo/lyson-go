@@ -93,8 +93,10 @@ const portPointId = 'sight_cang';
 /// "2 giờ 05 phút", "45 phút".
 String spell(Duration d) {
   final m = d.inMinutes;
-  if (m < 60) return '$m phút';
-  return m % 60 == 0 ? '${m ~/ 60} giờ' : '${m ~/ 60} giờ ${(m % 60).toString().padLeft(2, '0')} phút';
+  if (m < 60) return say('$m phút', '$m min');
+  return m % 60 == 0 ? say('${m ~/ 60} giờ',
+      '${m ~/ 60} h') : say('${m ~/ 60} giờ ${(m % 60).toString().padLeft(2, '0')} phút',
+      '${m ~/ 60} h ${(m % 60).toString().padLeft(2, '0')} min');
 }
 
 String hm(DateTime t) => clock(t.hour * 60 + t.minute);

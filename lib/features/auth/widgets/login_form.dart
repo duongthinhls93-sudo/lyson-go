@@ -1,3 +1,4 @@
+import '../../../core/services/language.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -80,13 +81,14 @@ class _LoginFormState extends State<LoginForm> {
   void _submit() {
     if (_busy) return;
     final problem = _signUp && _name.text.trim().isEmpty
-        ? 'Nhập tên của bạn.'
+        ? say('Nhập tên của bạn.', 'Enter your name.')
         : !looksLikeEmail(_email.text)
-            ? 'Nhập đúng địa chỉ email.'
+            ? say('Nhập đúng địa chỉ email.', 'Enter a valid email address.')
             : _password.text.isEmpty
-                ? 'Nhập mật khẩu.'
+                ? say('Nhập mật khẩu.', 'Enter your password.')
                 : _signUp && _password.text.length < Account.minPassword
-                    ? 'Mật khẩu cần ít nhất ${Account.minPassword} ký tự.'
+                    ? say('Mật khẩu cần ít nhất ${Account.minPassword} ký tự.',
+                        'The password needs at least ${Account.minPassword} characters.')
                     : null;
     if (problem != null) {
       setState(() {
@@ -110,7 +112,8 @@ class _LoginFormState extends State<LoginForm> {
   void _forgot() {
     if (!looksLikeEmail(_email.text)) {
       setState(() {
-        _error = 'Nhập email ở ô trên rồi bấm lại Quên mật khẩu.';
+        _error = say('Nhập email ở ô trên rồi bấm lại Quên mật khẩu.',
+            'Enter your email above, then tap Forgot password again.');
         _info = null;
       });
       return;
@@ -119,7 +122,8 @@ class _LoginFormState extends State<LoginForm> {
       await Account.sendPasswordReset(_email.text);
       if (mounted) {
         setState(() =>
-            _info = 'Nếu email này có tài khoản, thư đặt lại mật khẩu đã được gửi. Không thấy thì xem mục Thư rác.');
+            _info = say('Nếu email này có tài khoản, thư đặt lại mật khẩu đã được gửi. Không thấy thì xem mục Thư rác.',
+                'If this email has an account, we have sent a password reset email. If you do not see it, check your spam folder.'));
       }
     });
   }
@@ -137,7 +141,7 @@ class _LoginFormState extends State<LoginForm> {
               textInputAction: TextInputAction.next,
               maxLength: 40,
               autofillHints: const [AutofillHints.name],
-              decoration: const InputDecoration(labelText: 'Tên của bạn', counterText: ''),
+              decoration: InputDecoration(labelText: say('Tên của bạn', 'Your name'), counterText: ''),
             ),
             const SizedBox(height: 12),
           ],
@@ -156,10 +160,11 @@ class _LoginFormState extends State<LoginForm> {
             autofillHints: [_signUp ? AutofillHints.newPassword : AutofillHints.password],
             onSubmitted: (_) => _submit(),
             decoration: InputDecoration(
-              labelText: 'Mật khẩu',
-              helperText: _signUp ? 'Ít nhất ${Account.minPassword} ký tự' : null,
+              labelText: say('Mật khẩu', 'Password'),
+              helperText: _signUp ? say('Ít nhất ${Account.minPassword} ký tự',
+                  'At least ${Account.minPassword} characters') : null,
               suffixIcon: IconButton(
-                tooltip: _hide ? 'Hiện mật khẩu' : 'Ẩn mật khẩu',
+                tooltip: _hide ? say('Hiện mật khẩu', 'Show password') : say('Ẩn mật khẩu', 'Hide password'),
                 icon: Icon(_hide ? LucideIcons.eye : LucideIcons.eyeOff, size: 20),
                 onPressed: () => setState(() => _hide = !_hide),
               ),
@@ -168,7 +173,8 @@ class _LoginFormState extends State<LoginForm> {
           if (!_signUp)
             Align(
               alignment: Alignment.centerRight,
-              child: TextButton(onPressed: _busy ? null : _forgot, child: const Text('Quên mật khẩu?')),
+              child: TextButton(onPressed: _busy ? null : _forgot, child: Text(say('Quên mật khẩu?',
+                  'Forgot password?'))),
             ),
           if (_error ?? _info case final message?) ...[
             const SizedBox(height: 8),
@@ -183,7 +189,7 @@ class _LoginFormState extends State<LoginForm> {
           ],
           if (_signUp) ...[
             const SizedBox(height: 16),
-            const _Consent('Khi tạo tài khoản, bạn'),
+            _Consent(say('Khi tạo tài khoản, bạn', 'By creating an account, you')),
           ],
           const SizedBox(height: 16),
           SizedBox(
@@ -193,7 +199,7 @@ class _LoginFormState extends State<LoginForm> {
               child: _busy
                   ? const SizedBox(
                       width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
-                  : Text(_signUp ? 'Tạo tài khoản' : 'Đăng nhập'),
+                  : Text(_signUp ? say('Tạo tài khoản', 'Create account') : say('Đăng nhập', 'Sign in')),
             ),
           ),
           if (widget.allowSignUp) ...[
@@ -205,24 +211,26 @@ class _LoginFormState extends State<LoginForm> {
                         _signUp = !_signUp;
                         _error = _info = null;
                       }),
-              child: Text(_signUp ? 'Đã có tài khoản? Đăng nhập' : 'Chưa có tài khoản? Tạo tài khoản'),
+              child: Text(_signUp ? say('Đã có tài khoản? Đăng nhập',
+                  'Already have an account? Sign in') : say('Chưa có tài khoản? Tạo tài khoản',
+                  'No account yet? Create one')),
             ),
           ],
           if (GoogleLogin.blockedHere) ...[
             const SizedBox(height: 16),
-            const Text(
-              'Muốn đăng nhập bằng Google, hãy mở app bằng Safari hoặc Chrome. '
-              'Google không cho đăng nhập trong trình duyệt của Zalo, Facebook.',
+            Text(
+              say('Muốn đăng nhập bằng Google, hãy mở app bằng Safari hoặc Chrome. '
+              'Google không cho đăng nhập trong trình duyệt của Zalo, Facebook.', 'To sign in with Google, open the app in Safari or Chrome. Google does not allow sign-in inside the Zalo or Facebook browser.'),
               style: TextStyle(fontSize: 13, height: 1.5, color: AppColors.muted),
             ),
           ],
           if (_google case final google?) ...[
             const SizedBox(height: 12),
-            const Row(children: [
+            Row(children: [
               Expanded(child: Divider(color: AppColors.border)),
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 12),
-                child: Text('hoặc', style: TextStyle(fontSize: 13, color: AppColors.muted)),
+                child: Text(say('hoặc', 'or'), style: TextStyle(fontSize: 13, color: AppColors.muted)),
               ),
               Expanded(child: Divider(color: AppColors.border)),
             ]),
@@ -230,7 +238,7 @@ class _LoginFormState extends State<LoginForm> {
             OutlinedButton.icon(
               onPressed: _busy ? null : () => google.open(back: widget.back),
               icon: Image.asset('assets/brand/google_g.png', width: 20, height: 20, excludeFromSemantics: true),
-              label: const Text('Đăng nhập bằng Google'),
+              label: Text(say('Đăng nhập bằng Google', 'Sign in with Google')),
               style: OutlinedButton.styleFrom(
                 minimumSize: const Size(double.infinity, 52),
                 backgroundColor: Colors.white,
@@ -240,7 +248,8 @@ class _LoginFormState extends State<LoginForm> {
             ),
             if (widget.allowSignUp && !_signUp) ...[
               const SizedBox(height: 12),
-              const _Consent('Lần đầu dùng Google, app sẽ tạo tài khoản mới. Khi đó bạn'),
+              _Consent(say('Lần đầu dùng Google, app sẽ tạo tài khoản mới. Khi đó bạn',
+                  'The first time you use Google, the app creates a new account. By doing so, you')),
             ],
           ],
         ],
@@ -255,10 +264,10 @@ class _Consent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Text(
-        '$start đồng ý để app lưu tên, email, địa điểm đã lưu, con dấu, bài đã nghe và chuyến đi '
+        say('$start đồng ý để app lưu tên, email, địa điểm đã lưu, con dấu, bài đã nghe và chuyến đi '
         '(kể cả ghi chú) trên Firebase của Google. Chỉ dùng để giữ dữ liệu cho bạn khi đổi máy. '
         'Khách khác không xem được, chỉ người quản lý Firebase của app có thể xem. '
-        'Bạn xoá được tài khoản bất cứ lúc nào.',
+        'Bạn xoá được tài khoản bất cứ lúc nào.', "$start agree that the app stores your name, email, saved places, stamps, audio guides you have heard and your trip (including notes) on Google Firebase. This is only used to keep your data when you change phones. Other guests cannot see it. Only the person who runs the app's Firebase can. You can delete your account at any time."),
         style: const TextStyle(fontSize: 13, height: 1.5, color: AppColors.muted),
       );
 }

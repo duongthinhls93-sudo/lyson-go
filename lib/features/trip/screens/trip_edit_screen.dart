@@ -1,3 +1,4 @@
+import '../../../core/services/language.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -9,7 +10,10 @@ import '../data/trip_plan.dart';
 
 const _weekdays = ['Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy', 'Chủ nhật'];
 
-String dayLabel(DateTime d) => '${_weekdays[d.weekday - 1]}, ${d.day}/${d.month}/${d.year}';
+const _englishDays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+String dayLabel(DateTime d) => say('${_weekdays[d.weekday - 1]}, ${d.day}/${d.month}/${d.year}',
+    '${_englishDays[d.weekday - 1]}, ${dayMonth(d.day, d.month)} ${d.year}');
 
 DateTime vnToday() {
   final t = DateTime.now().toUtc().add(const Duration(hours: 7));
@@ -63,7 +67,7 @@ class _TripEditScreenState extends State<TripEditScreen> {
       initialDate: _start,
       firstDate: today,
       lastDate: DateTime(today.year + 1, today.month, today.day),
-      helpText: 'Chọn ngày ra đảo',
+      helpText: say('Chọn ngày ra đảo', 'Choose the day you go to the island'),
     );
     if (picked != null && mounted) setState(() => _start = picked);
   }
@@ -97,11 +101,13 @@ class _TripEditScreenState extends State<TripEditScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(_old == null ? 'Lập chuyến đi' : 'Sửa chuyến đi')),
+      appBar: AppBar(title: Text(_old == null ? say('Lập chuyến đi',
+          'Plan a trip') : say('Sửa chuyến đi',
+          'Edit trip'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(18, 8, 18, 24),
         children: [
-          const _Label('Ngày ra đảo'),
+          _Label(say('Ngày ra đảo', 'Day you go to the island')),
           Pressable(
             onTap: _pickDate,
             child: Container(
@@ -119,59 +125,66 @@ class _TripEditScreenState extends State<TripEditScreen> {
                   Expanded(
                     child: Text(dayLabel(_start), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
                   ),
-                  const Text('Đổi', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.teal)),
+                  Text(say('Đổi',
+                      'Change'), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.teal)),
                 ],
               ),
             ),
           ),
           const SizedBox(height: 14),
           _Stepper(
-            label: 'Số ngày',
+            label: say('Số ngày', 'Days'),
             value: _days,
-            text: _days == 1 ? 'Đi về trong ngày' : '$_days ngày ${_days - 1} đêm',
+            text: _days == 1 ? say('Đi về trong ngày',
+                'Day trip') : say('$_days ngày ${_days - 1} đêm',
+                '$_days days, ${_days - 1} ${_days == 2 ? 'night' : 'nights'}'),
             max: TripPlan.maxDays,
             onChanged: (v) => setState(() => _days = v),
           ),
           const SizedBox(height: 10),
           _Stepper(
-            label: 'Số người',
+            label: say('Số người', 'People'),
             value: _people,
-            text: '$_people người',
+            text: say('$_people người', '$_people ${_people == 1 ? 'person' : 'people'}'),
             max: TripPlan.maxPeople,
             onChanged: (v) => setState(() => _people = v),
           ),
-          const _Label('Bạn thích gì?', hint: 'Chọn một hoặc nhiều mục'),
+          _Label(say('Bạn thích gì?', 'What do you like?'), hint: say('Chọn một hoặc nhiều mục', 'Choose one or more')),
           Wrap(
             spacing: 8,
             runSpacing: 8,
             children: [
               for (final i in Interest.values)
                 ChoicePill(
-                  label: i.label,
+                  label: i.title,
                   selected: _interests.contains(i),
                   onTap: () => setState(() => _interests.remove(i) || _interests.add(i)),
                 ),
             ],
           ),
-          const _Label('Đi lại trên đảo'),
+          _Label(say('Đi lại trên đảo', 'Getting around the island')),
           Wrap(
             spacing: 8,
             runSpacing: 8,
             children: [
               for (final v in Vehicle.values)
-                ChoicePill(label: v.label, selected: _vehicle == v, onTap: () => setState(() => _vehicle = v)),
+                ChoicePill(label: v.title, selected: _vehicle == v, onTap: () => setState(() => _vehicle = v)),
             ],
           ),
-          const _Label('Ngân sách cả nhóm', hint: 'Không bắt buộc'),
-          MoneyField(controller: _budget, hint: 'Ví dụ 4.000.000'),
-          const _Label('Tiền ăn mỗi người mỗi ngày', hint: 'Không bắt buộc. App chưa có giá trung bình nên bạn tự ước tính.'),
-          MoneyField(controller: _food, hint: 'Nhập số tiền'),
+          _Label(say('Ngân sách cả nhóm', 'Budget for the whole group'), hint: say('Không bắt buộc', 'Optional')),
+          MoneyField(controller: _budget, hint: say('Ví dụ 4.000.000', 'e.g. 4,000,000')),
+          _Label(say('Tiền ăn mỗi người mỗi ngày',
+              'Food per person per day'), hint: say('Không bắt buộc. App chưa có giá trung bình nên bạn tự ước tính.',
+              'Optional. The app has no average price yet, so please use your own estimate.')),
+          MoneyField(controller: _food, hint: say('Nhập số tiền', 'Enter an amount')),
         ],
       ),
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(18, 8, 18, 14),
-          child: ElevatedButton(onPressed: _save, child: Text(_old == null ? 'Xếp lịch cho tôi' : 'Lưu và xếp lại lịch')),
+          child: ElevatedButton(onPressed: _save, child: Text(_old == null ? say('Xếp lịch cho tôi',
+              'Plan it for me') : say('Lưu và xếp lại lịch',
+              'Save and plan again'))),
         ),
       ),
     );
@@ -232,13 +245,13 @@ class _Stepper extends StatelessWidget {
             ),
           ),
           IconButton(
-            tooltip: 'Bớt ${label.toLowerCase()}',
+            tooltip: say('Bớt ${label.toLowerCase()}', 'Fewer ${label.toLowerCase()}'),
             onPressed: value > 1 ? () => onChanged(value - 1) : null,
             icon: const Icon(LucideIcons.circleMinus),
             color: AppColors.teal,
           ),
           IconButton(
-            tooltip: 'Thêm ${label.toLowerCase()}',
+            tooltip: say('Thêm ${label.toLowerCase()}', 'More ${label.toLowerCase()}'),
             onPressed: value < max ? () => onChanged(value + 1) : null,
             icon: const Icon(LucideIcons.circlePlus),
             color: AppColors.teal,

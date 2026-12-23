@@ -1,3 +1,4 @@
+import '../../../core/services/language.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
@@ -6,6 +7,7 @@ import '../../map/data/map_focus.dart';
 import '../../../core/services/account.dart';
 import '../../../core/data/contacts.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/widgets/language_switch.dart';
 import '../../handbook/screens/handbook_screen.dart';
 import '../../../core/services/offline/offline_card.dart';
 import '../../../core/services/push/push_opt_in_card.dart';
@@ -45,8 +47,10 @@ class _AccountScreenState extends State<AccountScreen> {
     return SafeArea(
       bottom: false,
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 24, 16, 100),
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 100),
         children: [
+          const Align(alignment: Alignment.centerRight, child: LanguageSwitch()),
+          const SizedBox(height: 8),
           const ProfileHeader(),
           const SizedBox(height: 16),
           if (account.isAdmin) ...[
@@ -65,14 +69,15 @@ class _AccountScreenState extends State<AccountScreen> {
               child: TextButton(
                 onPressed: () => context.push('/admin'),
                 child: Text(
-                  'Dành cho quản trị viên',
+                  say('Dành cho quản trị viên', 'For administrators'),
                   style: TextStyle(fontSize: 12, color: AppColors.muted),
                 ),
               ),
             ),
           ],
           if (_build.isNotEmpty)
-            Text('Bản $_build', textAlign: TextAlign.center, style: const TextStyle(fontSize: 12, color: AppColors.muted)),
+            Text(say('Bản $_build',
+                'Version $_build'), textAlign: TextAlign.center, style: const TextStyle(fontSize: 12, color: AppColors.muted)),
         ],
       ),
     );
@@ -111,17 +116,17 @@ class _AccountScreenState extends State<AccountScreen> {
               child: const Icon(Icons.admin_panel_settings_rounded, color: Colors.white, size: 22),
             ),
             const SizedBox(width: 14),
-            const Expanded(
+            Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Bảng quản trị',
+                    say('Bảng quản trị', 'Admin panel'),
                     style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Colors.white, letterSpacing: -0.2),
                   ),
                   SizedBox(height: 3),
                   Text(
-                    'Bản tin biển, điểm trên bản đồ',
+                    say('Bản tin biển, điểm trên bản đồ', 'Sea notices, points on the map'),
                     style: TextStyle(fontSize: 13, color: Colors.white70),
                   ),
                 ],
@@ -151,19 +156,21 @@ class _AccountScreenState extends State<AccountScreen> {
       ),
       child: Column(
         children: [
-          _menuItemTap(LucideIcons.lifeBuoy, 'Trợ giúp, cách dùng app', () => context.push('/help')),
+          _menuItemTap(LucideIcons.lifeBuoy, say('Trợ giúp, cách dùng app',
+              'Help and how to use the app'), () => context.push('/help')),
           _divider(),
-          _menuItemTap(LucideIcons.heart, 'Địa điểm đã lưu', () => context.push('/saved')),
+          _menuItemTap(LucideIcons.heart, say('Địa điểm đã lưu', 'Saved places'), () => context.push('/saved')),
           _divider(),
-          _menuItemTap(LucideIcons.headphones, 'Nghe thuyết minh', () => context.push('/listen')),
+          _menuItemTap(LucideIcons.headphones, say('Nghe thuyết minh', 'Audio guides'), () => context.push('/listen')),
           _divider(),
-          _menuItemTap(LucideIcons.circleQuestionMark, 'Hỏi trợ lý Lý Sơn', () => context.push('/chat')),
+          _menuItemTap(LucideIcons.circleQuestionMark, say('Hỏi trợ lý Lý Sơn',
+              'Ask the Lý Sơn assistant'), () => context.push('/chat')),
           _divider(),
-          _menuItemTap(LucideIcons.bookOpen, 'Cẩm nang an toàn biển đảo', () {
+          _menuItemTap(LucideIcons.bookOpen, say('Cẩm nang an toàn biển đảo', 'Handbook and sea safety'), () {
             Navigator.push(context, MaterialPageRoute(builder: (_) => const HandbookScreen()));
           }),
           _divider(),
-          _menuItemTap(LucideIcons.info, 'Về Lý Sơn Go', () => _showAbout(context)),
+          _menuItemTap(LucideIcons.info, say('Về Lý Sơn Go', 'About Lý Sơn Go'), () => _showAbout(context)),
         ],
       ),
     );
@@ -228,13 +235,15 @@ class _AccountScreenState extends State<AccountScreen> {
               child: Text('v1.0.0 MVP', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.teal)),
             ),
             const SizedBox(height: 12),
-            const Text(
-              'App du lịch dành riêng cho đảo Lý Sơn. Gom tàu cao tốc, homestay, ăn uống, tour, bản đồ offline vào một ứng dụng.',
+            Text(
+              say('App du lịch dành riêng cho đảo Lý Sơn. Gom tàu cao tốc, homestay, ăn uống, tour, bản đồ offline vào một ứng dụng.',
+                  'A travel app just for Lý Sơn island. Speedboats, homestays, food, tours and an offline map in one app.'),
               style: TextStyle(fontSize: 14, height: 1.5),
             ),
             const SizedBox(height: 12),
             Text(
-              'Được xây dựng bởi người dân Lý Sơn, với tình yêu dành cho hòn đảo.',
+              say('Được xây dựng bởi người dân Lý Sơn, với tình yêu dành cho hòn đảo.',
+                  'Made by people from Lý Sơn, with love for the island.'),
               style: TextStyle(fontSize: 13, color: AppColors.muted, fontStyle: FontStyle.italic),
             ),
           ],
@@ -243,7 +252,7 @@ class _AccountScreenState extends State<AccountScreen> {
           TextButton(
             onPressed: () => Navigator.pop(ctx),
             style: TextButton.styleFrom(foregroundColor: AppColors.teal),
-            child: const Text('Đóng', style: TextStyle(fontWeight: FontWeight.w600)),
+            child: Text(say('Đóng', 'Close'), style: TextStyle(fontWeight: FontWeight.w600)),
           ),
         ],
       ),
@@ -258,7 +267,7 @@ class _AccountScreenState extends State<AccountScreen> {
     return ElevatedButton.icon(
       onPressed: () => _showSosDialog(context),
       icon: const Icon(Icons.sos_rounded),
-      label: const Text('Gọi số khẩn cấp'),
+      label: Text(say('Gọi số khẩn cấp', 'Emergency numbers')),
       style: ElevatedButton.styleFrom(backgroundColor: AppColors.red),
     );
   }
@@ -268,18 +277,18 @@ class _AccountScreenState extends State<AccountScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: const Row(
+        title: Row(
           children: [
             Icon(LucideIcons.siren, color: Color(0xFFB23A0C), size: 28),
             SizedBox(width: 10),
-            Text('SOS Lý Sơn', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+            Text(say('SOS Lý Sơn', 'Lý Sơn SOS'), style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
           ],
         ),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             for (final c in nationalEmergency) ...[
-              _sosOption(ctx, c.name, c.phone, c.icon),
+              _sosOption(ctx, c.shownName, c.phone, c.icon),
               const SizedBox(height: 10),
             ],
             SizedBox(
@@ -291,12 +300,13 @@ class _AccountScreenState extends State<AccountScreen> {
                   context.go('/map');
                 },
                 icon: const Icon(LucideIcons.map, size: 18),
-                label: const Text('Đường đến Trung tâm Y tế'),
+                label: Text(say('Đường đến Trung tâm Y tế', 'Directions to the medical center')),
               ),
             ),
             const SizedBox(height: 10),
-            const Text(
-              'Nói rõ bạn đang ở đảo Lý Sơn, tỉnh Quảng Ngãi, và mốc dễ nhận ra gần đó.',
+            Text(
+              say('Nói rõ bạn đang ở đảo Lý Sơn, tỉnh Quảng Ngãi, và mốc dễ nhận ra gần đó.',
+                  'Say that you are on Lý Sơn island, Quảng Ngãi province, and name a landmark near you.'),
               style: TextStyle(fontSize: 13, color: AppColors.muted, height: 1.4),
             ),
           ],
@@ -304,7 +314,7 @@ class _AccountScreenState extends State<AccountScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Đóng'),
+            child: Text(say('Đóng', 'Close')),
           ),
         ],
       ),
@@ -320,7 +330,7 @@ class _AccountScreenState extends State<AccountScreen> {
         } else {
           if (context.mounted) {
             ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text('Không thể gọi $phone')),
+              SnackBar(content: Text(say('Không thể gọi $phone', 'Could not call $phone'))),
             );
           }
         }

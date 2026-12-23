@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../../../core/services/language.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/choice_pill.dart';
 import '../../../core/widgets/not_found_view.dart';
@@ -30,7 +31,7 @@ class ListenScreen extends StatelessWidget {
     final guide = audioGuideFor(sightId);
     final story = storyById(sightId);
     if (guide == null || (sight == null && story == null)) {
-      return const NotFoundView(message: 'Điểm này chưa có bài nghe');
+      return NotFoundView(message: say('Điểm này chưa có bài nghe', 'There is no audio guide here yet'));
     }
     final vietnamese = sight?.name ?? story!.title;
     final title = say(vietnamese, guide.english.title);
@@ -58,7 +59,7 @@ class ListenScreen extends StatelessWidget {
             ),
             const SizedBox(height: 6),
             Text(
-              '${say('Ảnh', 'Photo')}: ${photo.author} · ${photo.license}',
+              '${say('Ảnh', 'Photo')}: ${photo.author} · ${photo.shownLicense}',
               style: const TextStyle(fontSize: 12, color: AppColors.muted),
             ),
             const SizedBox(height: 12),
@@ -86,7 +87,7 @@ class ListenScreen extends StatelessWidget {
             if (story == null)
               OutlinedButton(
                 onPressed: () => context.push('/sight/$sightId'),
-                child: Text(say('Xem ảnh, lưu ý và nguồn thông tin', 'Photos, tips and sources (in Vietnamese)')),
+                child: Text(say('Xem ảnh, lưu ý và nguồn thông tin', 'Photos, tips and sources')),
               )
             else
               ..._aboutStory(context, story),
@@ -121,7 +122,7 @@ class ListenScreen extends StatelessWidget {
             child: OutlinedButton.icon(
               onPressed: () => context.push('/sight/$id'),
               icon: const Icon(LucideIcons.mapPin, size: 18),
-              label: Text(say('Xem ${sightById(id)!.name}', '${audioGuideFor(id)?.english.title ?? sightById(id)!.name} (in Vietnamese)')),
+              label: Text(say('Xem ${sightById(id)!.shownName}', audioGuideFor(id)?.english.title ?? sightById(id)!.shownName)),
             ),
           ),
         const SizedBox(height: 8),
@@ -136,17 +137,19 @@ class ListenScreen extends StatelessWidget {
                 minimumSize: const Size(44, 44),
                 alignment: Alignment.centerLeft,
               ),
-              child: Text(s.title, style: const TextStyle(fontSize: 13, decoration: TextDecoration.underline)),
+              child: Text(s.shownTitle, style: const TextStyle(fontSize: 13, decoration: TextDecoration.underline)),
             ),
           ),
       ];
 
   List<Widget> _invite(BuildContext context) => [
-        const Text(
-          'Bài thuyết minh nghe trong app Lý Sơn Go. Bạn bấm nút dưới đây, rồi đưa mã trên bảng vào khung quét.',
-          style: TextStyle(fontSize: 15, height: 1.55),
-        ),
-        const SizedBox(height: 10),
+        if (!AppLanguage.english) ...[
+          const Text(
+            'Bài thuyết minh nghe trong app Lý Sơn Go. Bạn bấm nút dưới đây, rồi đưa mã trên bảng vào khung quét.',
+            style: TextStyle(fontSize: 15, height: 1.55),
+          ),
+          const SizedBox(height: 10),
+        ],
         const Text(
           'English audio is available. Tap the button below and point your camera at the sign again.',
           style: TextStyle(fontSize: 15, height: 1.55, color: AppColors.textSecondary),
@@ -155,12 +158,14 @@ class ListenScreen extends StatelessWidget {
         ElevatedButton.icon(
           onPressed: () => context.push('/scan'),
           icon: const Icon(LucideIcons.scanQrCode, size: 20),
-          label: const Text('Quét mã để nghe (Scan)'),
+          label: Text(say('Quét mã để nghe (Scan)', 'Scan to listen')),
         ),
         const SizedBox(height: 10),
         OutlinedButton(
           onPressed: () => context.push(sightById(sightId) == null ? '/listen' : '/sight/$sightId'),
-          child: Text(sightById(sightId) == null ? 'Xem danh sách bài nghe' : 'Xem ảnh và thông tin'),
+          child: Text(sightById(sightId) == null ? say('Xem danh sách bài nghe',
+              'See all audio guides') : say('Xem ảnh và thông tin',
+              'See photos and details')),
         ),
       ];
 }
@@ -195,8 +200,8 @@ class _PlayerState extends State<_Player> {
     if (title == null || !mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('Bạn vừa đạt danh hiệu "$title".'),
-        action: SnackBarAction(label: 'Xem', onPressed: () => context.push('/passport')),
+        content: Text(say('Bạn vừa đạt danh hiệu "$title".', 'You just earned the title "$title".')),
+        action: SnackBarAction(label: say('Xem', 'See'), onPressed: () => context.push('/passport')),
       ),
     );
   }
@@ -343,7 +348,7 @@ class _PlayerState extends State<_Player> {
                 alignment: WrapAlignment.center,
                 children: [
                   for (final v in GuideVoice.values)
-                    ChoicePill(label: v.label, selected: _voice == v, onTap: () => _changeVoice(v)),
+                    ChoicePill(label: say(v.label, switch (v) { GuideVoice.female => 'Vietnamese (female)', GuideVoice.male => 'Vietnamese (male)', GuideVoice.english => 'English' }), selected: _voice == v, onTap: () => _changeVoice(v)),
                 ],
               ),
               const SizedBox(height: 10),

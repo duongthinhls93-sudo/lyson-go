@@ -1,3 +1,4 @@
+import '../../../core/services/language.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
@@ -13,19 +14,31 @@ import '../../../core/widgets/pressable.dart';
 List<Sight> searchSights(String q) =>
     sights.where((s) => matchesVi(s.searchText, q)).toList();
 
+/// Khi khách chọn English thì tìm được bằng cả hai thứ tiếng.
+String _english(String shown) => AppLanguage.english ? shown : '';
+
+/// Tiếng Anh: đủ các từ là khớp, không cần đúng thứ tự ("Đảo Bé tour", "tour to Đảo Bé").
+bool _matches(String text, String q) =>
+    AppLanguage.english ? q.trim().split(RegExp(r'\s+')).every((w) => matchesVi(text, w)) : matchesVi(text, q);
+
 /// Nơi khớp tên hoặc đặc điểm xếp trước, khớp trong phần mô tả xếp sau.
 List<Place> searchPlaces(String q) {
-  bool main(Place p) => matchesVi('${p.name} ${p.tags}', q);
-  final all = samplePlaces.where((p) => main(p) || matchesVi('${p.area} ${p.description}', q));
+  bool main(Place p) => _matches('${p.name} ${p.tags} ${_english(p.shownName)} ${_english(p.shownTags)}', q);
+  final all = samplePlaces.where((p) => main(p) || _matches('${p.name} ${p.tags} ${p.area} ${p.description} ${_english(p.shownName)} ${_english(p.shownTags)} ${_english(p.shownArea)} ${_english(p.shownDescription)}', q));
   return [...all.where(main), ...all.where((p) => !main(p))];
 }
 
 /// Từ khoá có chạm tới trang Đặc sản không.
 bool matchesSpecialty(String q) =>
-    q.trim().length > 1 && specialties.any((s) => matchesVi('đặc sản quà ${s.name} ${s.sub}', q));
+    q.trim().length > 1 && specialties.any((s) => matchesVi('đặc sản quà ${s.name} ${s.sub} ${_english('specialty gift ${tr(s.name)} ${tr(s.sub)}')}', q));
 
 class SearchScreen extends StatefulWidget {
   const SearchScreen({super.key});
+
+  /// Gợi ý lúc chưa gõ gì. Câu nào cũng phải tìm ra kết quả.
+  static List<String> get suggestions => AppLanguage.english
+      ? const ['Chùa Hang', 'Homestay', 'Seafood', 'Đảo Bé tour', 'Motorbike', 'Garlic salad', 'Snorkeling']
+      : const ['Chùa Hang', 'Homestay', 'Hải sản', 'Tour Đảo Bé', 'Xe máy', 'Gỏi tỏi', 'Lặn san hô'];
 
   @override
   State<SearchScreen> createState() => _SearchScreenState();
@@ -64,7 +77,7 @@ class _SearchScreenState extends State<SearchScreen> {
     final extra = _specialty ? 1 : 0;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Tìm kiếm'),
+        title: Text(say('Tìm kiếm', 'Search')),
       ),
       body: Column(
         children: [
@@ -75,7 +88,7 @@ class _SearchScreenState extends State<SearchScreen> {
               autofocus: true,
               onChanged: _search,
               decoration: InputDecoration(
-                hintText: 'Tìm điểm đến, quán ăn, homestay...',
+                hintText: say('Tìm điểm đến, quán ăn, homestay...', 'Find sights, food, homestays...'),
                 prefixIcon: const Icon(LucideIcons.search),
                 suffixIcon: _controller.text.isNotEmpty
                     ? IconButton(
@@ -99,7 +112,8 @@ class _SearchScreenState extends State<SearchScreen> {
                   children: [
                     Icon(LucideIcons.searchX, size: 48, color: AppColors.muted),
                     const SizedBox(height: 10),
-                    Text('Không tìm thấy kết quả', style: TextStyle(fontSize: 15, color: AppColors.muted)),
+                    Text(say('Không tìm thấy kết quả',
+                        'Nothing found'), style: TextStyle(fontSize: 15, color: AppColors.muted)),
                   ],
                 ),
               ),
@@ -123,18 +137,18 @@ class _SearchScreenState extends State<SearchScreen> {
   }
 
   Widget _buildSuggestions() {
-    final popular = ['Chùa Hang', 'Homestay', 'Hải sản', 'Tour Đảo Bé', 'Xe máy', 'Gỏi tỏi', 'Lặn san hô'];
     return Padding(
       padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Tìm kiếm phổ biến', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: AppColors.muted)),
+          Text(say('Tìm kiếm phổ biến',
+              'Popular searches'), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: AppColors.muted)),
           const SizedBox(height: 10),
           Wrap(
             spacing: 8,
             runSpacing: 8,
-            children: popular.map((s) => Pressable(
+            children: SearchScreen.suggestions.map((s) => Pressable(
               onTap: () {
                 _controller.text = s;
                 _search(s);
@@ -151,11 +165,12 @@ class _SearchScreenState extends State<SearchScreen> {
             )).toList(),
           ),
           const SizedBox(height: 24),
-          Text('Danh mục', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: AppColors.muted)),
+          Text(say('Danh mục',
+              'Categories'), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: AppColors.muted)),
           const SizedBox(height: 10),
-          _buildCategoryTile(ServiceKind.stay, 'cơ sở'),
-          _buildCategoryTile(ServiceKind.eat, 'quán'),
-          _buildCategoryTile(ServiceKind.bike, 'dịch vụ'),
+          _buildCategoryTile(ServiceKind.stay, say('cơ sở', 'places')),
+          _buildCategoryTile(ServiceKind.eat, say('quán', 'places')),
+          _buildCategoryTile(ServiceKind.bike, say('dịch vụ', 'services')),
           _buildCategoryTile(ServiceKind.tour, 'tour'),
         ],
       ),
@@ -174,11 +189,11 @@ class _SearchScreenState extends State<SearchScreen> {
         ),
         child: Icon(kind.icon, size: 20, color: AppColors.teal),
       ),
-      title: Text(kind.label, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+      title: Text(kind.title, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
       subtitle: Text('$count $unit', style: TextStyle(fontSize: 12, color: AppColors.muted)),
       trailing: Icon(LucideIcons.chevronRight, size: 18, color: AppColors.muted),
       onTap: () {
-        _controller.text = kind.label;
+        _controller.text = kind.title;
         _showCategory(kind.name);
       },
     );
@@ -198,9 +213,9 @@ class _SearchScreenState extends State<SearchScreen> {
             ? const Icon(LucideIcons.mountain, color: AppColors.muted)
             : Image.asset(s.thumb!, fit: BoxFit.cover),
       ),
-      title: Text(s.name, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+      title: Text(s.shownName, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
       subtitle: Text(
-        'Điểm đến · ${s.area}',
+        say('Điểm đến · ${s.area}', 'Sight · ${s.shownArea}'),
         style: const TextStyle(fontSize: 12, color: AppColors.muted),
         overflow: TextOverflow.ellipsis,
       ),
@@ -224,7 +239,7 @@ class _SearchScreenState extends State<SearchScreen> {
           errorBuilder: (_, __, ___) => Icon(ServiceKind.of(p.category)?.icon ?? LucideIcons.mapPin, color: AppColors.muted),
         ),
       ),
-      title: Text(p.name, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+      title: Text(p.shownName, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
       subtitle: Row(
         children: [
           Container(
@@ -234,13 +249,13 @@ class _SearchScreenState extends State<SearchScreen> {
               borderRadius: BorderRadius.circular(4),
             ),
             child: Text(
-              ServiceKind.of(p.category)?.label ?? '',
+              ServiceKind.of(p.category)?.title ?? '',
               style: TextStyle(fontSize: 11, color: AppColors.teal, fontWeight: FontWeight.w500),
             ),
           ),
           const SizedBox(width: 6),
           Expanded(
-            child: Text(p.area, style: TextStyle(fontSize: 12, color: AppColors.muted), overflow: TextOverflow.ellipsis),
+            child: Text(p.shownArea, style: TextStyle(fontSize: 12, color: AppColors.muted), overflow: TextOverflow.ellipsis),
           ),
         ],
       ),

@@ -5,6 +5,7 @@ import 'core/router/app_router.dart';
 import 'core/services/storage_service.dart';
 import 'core/services/account.dart';
 import 'core/services/app_refresh.dart';
+import 'core/services/language.dart';
 import 'core/services/push/push_service.dart';
 import 'features/account/data/account_sync.dart';
 import 'features/map/data/map_points.dart';
@@ -28,8 +29,30 @@ void main() async {
   runApp(const LySonGoApp());
 }
 
-class LySonGoApp extends StatelessWidget {
+class LySonGoApp extends StatefulWidget {
   const LySonGoApp({super.key});
+
+  @override
+  State<LySonGoApp> createState() => _LySonGoAppState();
+}
+
+class _LySonGoAppState extends State<LySonGoApp> {
+  @override
+  void initState() {
+    super.initState();
+    AppLanguage.changes.addListener(_languageChanged);
+  }
+
+  @override
+  void dispose() {
+    AppLanguage.changes.removeListener(_languageChanged);
+    super.dispose();
+  }
+
+  void _languageChanged() {
+    setState(() {});
+    AppLanguage.redraw(context);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -38,9 +61,9 @@ class LySonGoApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       routerConfig: appRouter,
-      // Chữ có sẵn của Flutter (lịch chọn ngày, nút quay lại) cũng là tiếng Việt.
-      locale: const Locale('vi'),
-      supportedLocales: const [Locale('vi')],
+      // Chữ có sẵn của Flutter (lịch chọn ngày, nút quay lại) cũng theo thứ tiếng khách chọn.
+      locale: Locale(say('vi', 'en')),
+      supportedLocales: const [Locale('vi'), Locale('en')],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
     );
   }

@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../core/data/contacts.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/pressable.dart';
 
-/// Chỉ hiện khi khách chọn English: phần nào đã có tiếng Anh và các số khẩn cấp.
+/// Chỉ hiện khi khách chọn English: các số khẩn cấp.
 class EnglishNote extends StatelessWidget {
   const EnglishNote({super.key});
 
@@ -35,11 +34,6 @@ class EnglishNote extends StatelessWidget {
               ],
             );
           }),
-          const SizedBox(height: 12),
-          const Text(
-            'In English so far: ferry times and alerts, weather, the map, places to see and the audio guide. Other pages are still in Vietnamese.',
-            style: TextStyle(fontSize: 13, height: 1.45, color: AppColors.muted),
-          ),
         ],
       ),
     );
@@ -54,7 +48,7 @@ class _Number extends StatelessWidget {
   Widget build(BuildContext context) {
     return Pressable(
       onTap: () => launchUrl(Uri(scheme: 'tel', path: contact.dial)),
-      label: 'Call ${contact.phone}, ${contact.english}',
+      label: 'Call ${contact.phone}, ${contact.shownName}',
       child: ExcludeSemantics(
         child: Container(
           constraints: const BoxConstraints(minHeight: 52),
@@ -70,7 +64,7 @@ class _Number extends StatelessWidget {
                   children: [
                     Text(contact.phone,
                         style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.redText)),
-                    Text(contact.english ?? '', style: const TextStyle(fontSize: 12.5, color: AppColors.text)),
+                    Text(contact.shownName, style: const TextStyle(fontSize: 12.5, color: AppColors.text)),
                   ],
                 ),
               ),
@@ -80,24 +74,4 @@ class _Number extends StatelessWidget {
       ),
     );
   }
-}
-
-/// Đầu các mục chưa dịch, để khách không tưởng app bị lỗi.
-class VietnameseOnlyNote extends StatelessWidget {
-  const VietnameseOnlyNote({super.key});
-
-  @override
-  Widget build(BuildContext context) => const Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(LucideIcons.info, size: 17, color: AppColors.teal),
-          SizedBox(width: 8),
-          Expanded(
-            child: Text(
-              'This list is in Vietnamese for now. Names and phone numbers work as they are.',
-              style: TextStyle(fontSize: 13.5, height: 1.4, color: AppColors.textSecondary),
-            ),
-          ),
-        ],
-      );
 }

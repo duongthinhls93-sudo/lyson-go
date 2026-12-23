@@ -32,7 +32,7 @@ class SpecialtyLink extends StatelessWidget {
                   Text(say('Đặc sản, quà mang về', 'Local food and gifts'), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
                   const SizedBox(height: 2),
                   Text(
-                    say('Tỏi, hành tím, rong biển và cách chọn mua', 'Garlic, shallots, seaweed (in Vietnamese)'),
+                    say('Tỏi, hành tím, rong biển và cách chọn mua', 'Garlic, shallots, seaweed and how to choose'),
                     style: const TextStyle(fontSize: 13, height: 1.4, color: AppColors.muted),
                   ),
                 ],

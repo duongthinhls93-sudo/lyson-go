@@ -1,3 +1,4 @@
+import '../../../core/services/language.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
@@ -38,8 +39,8 @@ class _ItineraryScreenState extends State<ItineraryScreen> {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(16, 24, 16, 150),
         children: [
-          const Text(
-            'Chuyến đi',
+          Text(
+            say('Chuyến đi', 'My trip'),
             style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700, letterSpacing: -0.5),
           ),
           const SizedBox(height: 16),
@@ -53,7 +54,7 @@ class _ItineraryScreenState extends State<ItineraryScreen> {
             ),
           ),
           const SizedBox(height: 24),
-          const SectionTitle('Lịch trình mẫu'),
+          SectionTitle(say('Lịch trình mẫu', 'Sample itineraries')),
           const SizedBox(height: 12),
           _buildDurationFilter(),
           const SizedBox(height: 14),
@@ -68,7 +69,11 @@ class _ItineraryScreenState extends State<ItineraryScreen> {
       spacing: 8,
       runSpacing: 8,
       children: [
-        for (final (value, label) in const [('all', 'Tất cả'), ('1', '1 ngày'), ('2', '2N1Đ'), ('3', '3N2Đ')])
+        for (final (value, label) in [('all', say('Tất cả',
+            'All')), ('1', say('1 ngày',
+            '1 day')), ('2', say('2N1Đ',
+            '2 days')), ('3', say('3N2Đ',
+            '3 days'))])
           ChoicePill(
             label: label,
             selected: _durationFilter == value,
@@ -101,9 +106,9 @@ class _ItineraryScreenState extends State<ItineraryScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(it.name, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+                        Text(tr(it.name), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
                         const SizedBox(height: 2),
-                        Text(it.subtitle, style: const TextStyle(fontSize: 13, color: AppColors.muted)),
+                        Text(tr(it.subtitle), style: const TextStyle(fontSize: 13, color: AppColors.muted)),
                       ],
                     ),
                   ),
@@ -112,11 +117,11 @@ class _ItineraryScreenState extends State<ItineraryScreen> {
               ),
               const SizedBox(height: 12),
               Text(
-                '${it.durationLabel} · ${it.themeLabel}',
+                '${it.durationLabel} · ${tr(it.themeLabel)}',
                 style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.textSecondary),
               ),
               const SizedBox(height: 2),
-              Text(it.bestFor, style: const TextStyle(fontSize: 13, color: AppColors.muted)),
+              Text(tr(it.bestFor), style: const TextStyle(fontSize: 13, color: AppColors.muted)),
             ],
           ),
         ),
@@ -137,7 +142,7 @@ class _ItineraryScreenState extends State<ItineraryScreen> {
           Icon(LucideIcons.searchX, size: 40, color: AppColors.muted),
           const SizedBox(height: 10),
           Text(
-            'Chưa có lịch trình phù hợp',
+            say('Chưa có lịch trình phù hợp', 'No matching itinerary yet'),
             style: TextStyle(fontSize: 15, color: AppColors.muted),
           ),
           const SizedBox(height: 6),
@@ -146,7 +151,7 @@ class _ItineraryScreenState extends State<ItineraryScreen> {
               _durationFilter = 'all';
             }),
             child: Text(
-              'Xem tất cả',
+              say('Xem tất cả', 'See all'),
               style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.teal),
             ),
           ),

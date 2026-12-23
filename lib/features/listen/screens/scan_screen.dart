@@ -78,8 +78,8 @@ class _ScanScreenState extends State<ScanScreen> {
         if (stamped) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text('Đã đóng dấu ${sightById(id)!.name} vào Hộ chiếu Lý Sơn.'
-                  '${title == null ? '' : ' Bạn vừa đạt danh hiệu "$title".'}'),
+              content: Text(say('Đã đóng dấu ${sightById(id)!.name} vào Hộ chiếu Lý Sơn.'
+                  '${title == null ? '' : ' Bạn vừa đạt danh hiệu "$title".'}', '${sightById(id)!.shownName} is now stamped in your Lý Sơn Passport.${title == null ? '' : ' You just earned the title "$title".'}')),
             ),
           );
         }
@@ -111,7 +111,7 @@ class _ScanScreenState extends State<ScanScreen> {
           color: Colors.white,
         ),
         leading: IconButton(
-          tooltip: context.canPop() ? 'Quay lại' : 'Về Trang chủ',
+          tooltip: context.canPop() ? say('Quay lại', 'Back') : say('Về Trang chủ', 'Go to Home'),
           icon: Icon(context.canPop() ? LucideIcons.arrowLeft : LucideIcons.house),
           onPressed: () => context.canPop() ? context.pop() : context.go('/home'),
         ),

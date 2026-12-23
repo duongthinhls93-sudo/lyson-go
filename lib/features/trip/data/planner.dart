@@ -1,3 +1,4 @@
+import '../../../core/services/language.dart';
 import '../../../core/utils/money.dart';
 import '../../../core/utils/sun_times.dart';
 import '../../booking/data/sample_places.dart';
@@ -100,10 +101,17 @@ List<List<PlanItem>> buildSchedule(TripPlan p) {
     if (first) {
       final leg = p.out;
       items.add(leg == null
-          ? const PlanItem(assumedArrival - 45, 45, PlanKind.ferry, 'Tàu Sa Kỳ → Lý Sơn', 'Chưa chọn chuyến, giờ tạm tính.')
+          ? PlanItem(assumedArrival - 45, 45, PlanKind.ferry, say('Tàu Sa Kỳ → Lý Sơn',
+              'Ferry Sa Kỳ → Lý Sơn'), say('Chưa chọn chuyến, giờ tạm tính.',
+              'No ferry chosen yet, the time is a guess.'))
           : PlanItem(minutesOf(leg.depart) ?? arrival - 45, arrival - (minutesOf(leg.depart) ?? arrival - 45),
-              PlanKind.ferry, 'Tàu Sa Kỳ → Lý Sơn', '${leg.boat}. Có mặt ở cảng trước 1 tiếng.'));
-      items.add(PlanItem(arrival, 45, PlanKind.port, [if (p.nights > 0) 'Nhận phòng', bike ? 'nhận xe' : 'gặp xe điện'].join(', ').replaceFirstMapped(RegExp('^.'), (m) => m[0]!.toUpperCase())));
+              PlanKind.ferry, say('Tàu Sa Kỳ → Lý Sơn',
+                  'Ferry Sa Kỳ → Lý Sơn'), say('${leg.boat}. Có mặt ở cảng trước 1 tiếng.',
+                  '${leg.boat}. Be at the port 1 hour early.')));
+      items.add(PlanItem(arrival, 45, PlanKind.port, [if (p.nights > 0) say('Nhận phòng',
+          'Check in'), bike ? say('nhận xe',
+          'pick up the motorbike') : say('gặp xe điện',
+          'meet the electric cart')].join(', ').replaceFirstMapped(RegExp('^.'), (m) => m[0]!.toUpperCase())));
     }
     final start = first ? arrival + 45 : 7 * 60 + 30;
     final end = last ? departure - 60 : 18 * 60 + 30;
@@ -112,20 +120,22 @@ List<List<PlanItem>> buildSchedule(TripPlan p) {
     final fixed = <PlanItem>[];
     final dark = sunTimes(DateTime(p.start.year, p.start.month, p.start.day + d)).sunset;
     if (start <= 11 * 60 + 45 && end >= 12 * 60 + 45) {
-      fixed.add(const PlanItem(11 * 60 + 45, 90, PlanKind.meal, 'Ăn trưa, nghỉ ngơi', 'Hỏi giá trước khi gọi hải sản theo kg.'));
+      fixed.add(PlanItem(11 * 60 + 45, 90, PlanKind.meal, say('Ăn trưa, nghỉ ngơi',
+          'Lunch and a rest'), say('Hỏi giá trước khi gọi hải sản theo kg.',
+          'Ask the price before you order seafood by the kilo.')));
     }
     if (needSunset) {
       final at = dark ~/ 5 * 5 - 45;
       if (at >= start && at + _sunset.minutes <= end) {
         needSunset = false;
-        fixed.add(PlanItem(at, _sunset.minutes, PlanKind.activity, _sunset.name, _sunset.note, _sunset));
+        fixed.add(PlanItem(at, _sunset.minutes, PlanKind.activity, tr(_sunset.name), tr(_sunset.note), _sunset));
       }
     }
     if (last && !p.skipped.contains(_shopping.id)) {
       final at = end - _shopping.minutes;
       final free = fixed.every((f) => f.end <= at || f.start >= end);
       if (at >= start && free) {
-        fixed.add(PlanItem(at, _shopping.minutes, PlanKind.activity, _shopping.name, _shopping.note, _shopping));
+        fixed.add(PlanItem(at, _shopping.minutes, PlanKind.activity, tr(_shopping.name), tr(_shopping.note), _shopping));
       }
     }
     fixed.sort((a, b) => a.start.compareTo(b.start));
@@ -148,12 +158,14 @@ List<List<PlanItem>> buildSchedule(TripPlan p) {
             ? _daoBe
             : fits.reduce((a, b) => score(b) > score(a) ? b : a);
         left.remove(next);
-        items.add(PlanItem(cursor, next.minutes, PlanKind.activity, next.name, next.note, next));
+        items.add(PlanItem(cursor, next.minutes, PlanKind.activity, tr(next.name), tr(next.note), next));
         cursor += next.minutes + 15;
         placed++;
       }
       if (placed == 0 && until - cursor >= 90) {
-        items.add(PlanItem(cursor, until - cursor, PlanKind.free, 'Thời gian tự do', 'Nghỉ ngơi, tắm biển hoặc đi lại nơi bạn thích.'));
+        items.add(PlanItem(cursor, until - cursor, PlanKind.free, say('Thời gian tự do',
+            'Free time'), say('Nghỉ ngơi, tắm biển hoặc đi lại nơi bạn thích.',
+            'Rest, swim or go back to a place you like.')));
       }
       if (stop != null) {
         items.add(stop);
@@ -164,14 +176,20 @@ List<List<PlanItem>> buildSchedule(TripPlan p) {
     if (last) {
       final leg = p.back;
       if (departure - 60 >= (first ? arrival : 0)) {
-        items.add(PlanItem(departure - 60, 60, PlanKind.port, bike ? 'Trả xe, có mặt ở cảng Bến Đình' : 'Có mặt ở cảng Bến Đình'));
+        items.add(PlanItem(departure - 60, 60, PlanKind.port, bike ? say('Trả xe, có mặt ở cảng Bến Đình',
+            'Return the motorbike, be at Bến Đình port') : say('Có mặt ở cảng Bến Đình',
+            'Be at Bến Đình port')));
       }
       items.add(leg == null
-          ? const PlanItem(assumedDeparture, 45, PlanKind.ferry, 'Tàu Lý Sơn → Sa Kỳ', 'Chưa chọn chuyến, giờ tạm tính.')
+          ? PlanItem(assumedDeparture, 45, PlanKind.ferry, say('Tàu Lý Sơn → Sa Kỳ',
+              'Ferry Lý Sơn → Sa Kỳ'), say('Chưa chọn chuyến, giờ tạm tính.',
+              'No ferry chosen yet, the time is a guess.'))
           : PlanItem(departure, (minutesOf(leg.arrive) ?? departure + 45) - departure, PlanKind.ferry,
-              'Tàu Lý Sơn → Sa Kỳ', leg.boat));
+              say('Tàu Lý Sơn → Sa Kỳ', 'Ferry Lý Sơn → Sa Kỳ'), leg.boat));
     } else {
-      items.add(const PlanItem(18 * 60 + 30, 90, PlanKind.meal, 'Ăn tối', 'Hỏi giá trước khi gọi hải sản theo kg.'));
+      items.add(PlanItem(18 * 60 + 30, 90, PlanKind.meal, say('Ăn tối',
+          'Dinner'), say('Hỏi giá trước khi gọi hải sản theo kg.',
+          'Ask the price before you order seafood by the kilo.')));
     }
     result.add(items);
   }
@@ -210,20 +228,31 @@ List<CostLine> estimateCost(TripPlan p, {String? ferryPrice}) {
   final goesDaoBe = buildSchedule(p).any((day) => day.any((i) => i.activity?.id == _daoBe.id));
   final food = p.foodPerDay;
   return [
-    CostLine('Vé tàu khứ hồi', '$n khách', out == null || back == null
+    CostLine(say('Vé tàu khứ hồi',
+        'Return ferry tickets'), say('$n khách',
+        '$n ${n == 1 ? 'person' : 'people'}'), out == null || back == null
         ? null
         : (low: (out.low + back.low) * n, high: (out.high + back.high) * n)),
     if (p.nights > 0)
-      CostLine('Lưu trú', '${p.nights} đêm, $pairs phòng (2 người một phòng)',
+      CostLine(say('Lưu trú',
+          'Stay'), say('${p.nights} đêm, $pairs phòng (2 người một phòng)',
+          '${p.nights} ${p.nights == 1 ? 'night' : 'nights'}, $pairs ${pairs == 1 ? 'room' : 'rooms'} (2 people per room)'),
           _times(_span(of('stay', '/ đêm')), p.nights * pairs)),
     if (p.vehicle == Vehicle.motorbike)
-      CostLine('Thuê xe máy', '$pairs xe, ${p.days} ngày', _times(_span(of('bike', '/ ngày')), pairs * p.days))
+      CostLine(say('Thuê xe máy',
+          'Motorbike rental'), say('$pairs xe, ${p.days} ngày',
+          '$pairs ${pairs == 1 ? 'motorbike' : 'motorbikes'}, ${p.days} ${p.days == 1 ? 'day' : 'days'}'), _times(_span(of('bike', '/ ngày')), pairs * p.days))
     else
-      CostLine('Xe điện', '$n khách, một vòng đảo', _times(_span(of('bike', '/ người')), n)),
+      CostLine(say('Xe điện',
+          'Electric cart'), say('$n khách, một vòng đảo',
+          '$n ${n == 1 ? 'person' : 'people'}, once around the island'), _times(_span(of('bike', '/ người')), n)),
     if (goesDaoBe)
-      CostLine('Đi Đảo Bé', '$n khách',
+      CostLine(say('Đi Đảo Bé', 'Trip to Đảo Bé'), say('$n khách', '$n ${n == 1 ? 'person' : 'people'}'),
           _times(_span(samplePlaces.where((x) => x.id == 't1')), n)),
-    CostLine('Ăn uống', food == null ? 'Chưa nhập tiền ăn' : '${vnd(food)} mỗi người mỗi ngày',
+    CostLine(say('Ăn uống',
+        'Food'), food == null ? say('Chưa nhập tiền ăn',
+        'Food budget not entered') : say('${vnd(food)} mỗi người mỗi ngày',
+        '${vnd(food)} per person per day'),
         food == null ? null : (low: food * n * p.days, high: food * n * p.days)),
   ];
 }

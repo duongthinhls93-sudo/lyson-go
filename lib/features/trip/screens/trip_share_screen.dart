@@ -1,3 +1,4 @@
+import '../../../core/services/language.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
@@ -20,7 +21,8 @@ Future<void> copyText(BuildContext context, String text, String done) async {
   }
   if (!context.mounted) return;
   ScaffoldMessenger.of(context)
-      .showSnackBar(SnackBar(content: Text(ok ? done : 'Trình duyệt không cho chép. Bạn thử lại sau.')));
+      .showSnackBar(SnackBar(content: Text(ok ? done : say('Trình duyệt không cho chép. Bạn thử lại sau.',
+          'Your browser did not allow copying. Please try again later.'))));
 }
 
 /// Mã QR chứa lịch chuyến đi để cả nhóm có cùng một lịch.
@@ -31,13 +33,14 @@ class TripShareScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final plan = TripStore.instance.plan;
     return Scaffold(
-      appBar: AppBar(title: const Text('Gửi lịch cho nhóm')),
+      appBar: AppBar(title: Text(say('Gửi lịch cho nhóm', 'Send the plan to your group'))),
       body: plan == null
-          ? const Center(child: Text('Bạn chưa lập chuyến đi nào.', style: _body))
+          ? Center(child: Text(say('Bạn chưa lập chuyến đi nào.', 'You have not planned a trip yet.'), style: _body))
           : ListView(
               padding: const EdgeInsets.fromLTRB(24, 8, 24, 32),
               children: [
-                const Text('Bạn cùng đi mở Lý Sơn Go, bấm Quét QR rồi đưa máy vào mã này.', style: _body),
+                Text(say('Bạn cùng đi mở Lý Sơn Go, bấm Quét QR rồi đưa máy vào mã này.',
+                    'Your friends open Lý Sơn Go, tap Scan QR and point the camera at this code.'), style: _body),
                 const SizedBox(height: 18),
                 Center(
                   child: Container(
@@ -54,22 +57,23 @@ class TripShareScreen extends StatelessWidget {
                         data: tripShareUrl(plan),
                         padding: EdgeInsets.zero,
                         errorCorrectionLevel: QrErrorCorrectLevel.L,
-                        semanticsLabel: 'Mã QR chứa lịch chuyến đi',
+                        semanticsLabel: say('Mã QR chứa lịch chuyến đi', 'QR code with the trip plan'),
                       ),
                     ),
                   ),
                 ),
                 const SizedBox(height: 18),
                 OutlinedButton.icon(
-                  onPressed: () => copyText(context, tripShareUrl(plan), 'Đã chép đường dẫn. Dán vào nhóm Zalo để gửi.'),
+                  onPressed: () => copyText(context, tripShareUrl(plan), say('Đã chép đường dẫn. Dán vào nhóm Zalo để gửi.',
+                      'Link copied. Paste it into your group chat.')),
                   icon: const Icon(LucideIcons.copy, size: 18),
-                  label: const Text('Chép đường dẫn'),
+                  label: Text(say('Chép đường dẫn', 'Copy link')),
                 ),
                 const SizedBox(height: 16),
-                const Text(
-                  'Mã gồm ngày đi, số người, chuyến tàu và nơi muốn đến. '
+                Text(
+                  say('Mã gồm ngày đi, số người, chuyến tàu và nơi muốn đến. '
                   'Ngân sách, tiền ăn và ghi chú vé không gửi theo.\n'
-                  'Sau này bạn sửa lịch thì gửi lại mã mới.',
+                  'Sau này bạn sửa lịch thì gửi lại mã mới.', 'The code holds the dates, number of people, ferries and places to visit. Your budget, food money and ticket notes are not sent.\nIf you change the plan later, send a new code.'),
                   style: _small,
                 ),
               ],
@@ -89,11 +93,11 @@ class TripJoinScreen extends StatelessWidget {
     final old = TripStore.instance.plan;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Lịch được gửi'),
+        title: Text(say('Lịch được gửi', 'A plan for you')),
         leading: context.canPop()
             ? null
             : IconButton(
-                tooltip: 'Về Trang chủ',
+                tooltip: say('Về Trang chủ', 'Go to Home'),
                 icon: const Icon(LucideIcons.house),
                 onPressed: () => context.go('/home'),
               ),
@@ -101,22 +105,27 @@ class TripJoinScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(18, 8, 18, 32),
         children: plan == null
-            ? const [
-                Text('Mã này không đọc được. Bạn nhờ người gửi mở lại chuyến đi và gửi mã mới.', style: _body),
+            ? [
+                Text(say('Mã này không đọc được. Bạn nhờ người gửi mở lại chuyến đi và gửi mã mới.',
+                    'This code cannot be read. Ask the sender to open the trip and send a new one.'), style: _body),
               ]
             : [
                 Text(
-                  plan.days == 1 ? 'Đi về trong ngày' : '${plan.days} ngày ${plan.nights} đêm, ${plan.people} người',
+                  plan.days == 1 ? say('Đi về trong ngày',
+                      'Day trip') : say('${plan.days} ngày ${plan.nights} đêm, ${plan.people} người',
+                      '${plan.days} days, ${plan.nights} ${plan.nights == 1 ? 'night' : 'nights'}, ${plan.people} ${plan.people == 1 ? 'person' : 'people'}'),
                   style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
                 ),
                 const SizedBox(height: 10),
-                Text('Ra đảo: ${dayLabel(plan.start)}', style: _body),
-                Text(_leg('Tàu đi', plan.out), style: _body),
-                Text(_leg('Tàu về', plan.back), style: _body),
+                Text(say('Ra đảo: ${dayLabel(plan.start)}', 'To the island: ${dayLabel(plan.start)}'), style: _body),
+                Text(_leg(say('Tàu đi', 'Ferry out'), plan.out), style: _body),
+                Text(_leg(say('Tàu về', 'Ferry back'), plan.back), style: _body),
                 if (plan.interests.isNotEmpty)
-                  Text('Muốn xem: ${plan.interests.map((i) => i.label).join(', ')}', style: _body),
+                  Text(say('Muốn xem: ${plan.interests.map((i) => i.title).join(', ')}',
+                      'Wants to see: ${plan.interests.map((i) => i.title).join(', ')}'), style: _body),
                 const SizedBox(height: 14),
-                const Text('Giờ tàu do người gửi chọn. Cần kiểm tra lại với cảng Sa Kỳ trước khi đi.', style: _small),
+                Text(say('Giờ tàu do người gửi chọn. Cần kiểm tra lại với cảng Sa Kỳ trước khi đi.',
+                    'The ferry times were chosen by the sender. Please check with Sa Kỳ port before you travel.'), style: _small),
                 if (old != null) ...[
                   const SizedBox(height: 14),
                   Container(
@@ -127,8 +136,8 @@ class TripJoinScreen extends StatelessWidget {
                       borderRadius: BorderRadius.circular(14),
                     ),
                     child: Text(
-                      'Máy này đang có chuyến đi ngày ${old.start.day}/${old.start.month}. '
-                      'Lưu lịch mới sẽ thay chuyến đó. Ghi chú vé và ngân sách của bạn vẫn giữ.',
+                      say('Máy này đang có chuyến đi ngày ${old.start.day}/${old.start.month}. '
+                      'Lưu lịch mới sẽ thay chuyến đó. Ghi chú vé và ngân sách của bạn vẫn giữ.', 'This phone already has a trip on ${dayMonth(old.start.day, old.start.month)}. Saving the new plan will replace it. Your ticket notes and budget stay.'),
                       style: const TextStyle(fontSize: 14, height: 1.5, color: AppColors.redText),
                     ),
                   ),
@@ -139,7 +148,9 @@ class TripJoinScreen extends StatelessWidget {
                     TripStore.instance.save(plan.keepingPrivate(old));
                     context.pushReplacement('/trip');
                   },
-                  child: Text(old == null ? 'Lưu vào máy tôi' : 'Thay bằng lịch này'),
+                  child: Text(old == null ? say('Lưu vào máy tôi',
+                      'Save to my phone') : say('Thay bằng lịch này',
+                      'Replace with this plan')),
                 ),
               ],
       ),
@@ -147,5 +158,5 @@ class TripJoinScreen extends StatelessWidget {
   }
 
   static String _leg(String label, FerryLeg? l) =>
-      l == null ? '$label: chưa chọn' : '$label: ${l.depart}, ${l.boat}';
+      l == null ? say('$label: chưa chọn', '$label: not chosen yet') : '$label: ${l.depart}, ${l.boat}';
 }

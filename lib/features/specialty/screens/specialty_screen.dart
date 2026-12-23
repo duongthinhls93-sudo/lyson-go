@@ -1,3 +1,4 @@
+import '../../../core/services/language.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -18,21 +19,21 @@ class SpecialtyScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Đặc sản Lý Sơn')),
+      appBar: AppBar(title: Text(say('Đặc sản Lý Sơn', 'Lý Sơn specialties'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(18, 8, 18, 32),
         children: [
           for (final (i, s) in specialties.indexed) _SpecialtyCard(s, open: i == 0),
           const SizedBox(height: 14),
-          const SectionTitle('Mua ở đâu'),
+          SectionTitle(say('Mua ở đâu', 'Where to buy')),
           const SizedBox(height: 10),
           ListenableBuilder(listenable: MapPoints.instance, builder: (context, _) => _shops(context)),
           const SizedBox(height: 24),
-          const SectionTitle('Xem sao OCOP'),
+          SectionTitle(say('Xem sao OCOP', 'OCOP star ratings')),
           const SizedBox(height: 8),
-          const Text(ocopNote, style: _body),
+          Text(tr(ocopNote), style: _body),
           const SizedBox(height: 24),
-          const SectionTitle('Không nên mua'),
+          SectionTitle(say('Không nên mua', 'What not to buy')),
           const SizedBox(height: 10),
           Container(
             padding: const EdgeInsets.all(14),
@@ -46,13 +47,13 @@ class SpecialtyScreen extends StatelessWidget {
               children: [
                 for (final (i, t) in avoidBuying.indexed) ...[
                   if (i > 0) const SizedBox(height: 6),
-                  Text(t, style: _body.copyWith(color: AppColors.redText)),
+                  Text(tr(t), style: _body.copyWith(color: AppColors.redText)),
                 ],
               ],
             ),
           ),
           const SizedBox(height: 24),
-          const Text('Nguồn thông tin', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
+          Text(say('Nguồn thông tin', 'Sources'), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
           const SizedBox(height: 4),
           for (final s in specialtySources)
             Semantics(
@@ -62,7 +63,7 @@ class SpecialtyScreen extends StatelessWidget {
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 6),
                   child: Text(
-                    s.title,
+                    tr(s.title),
                     style: const TextStyle(
                       fontSize: 13,
                       height: 1.5,
@@ -75,8 +76,9 @@ class SpecialtyScreen extends StatelessWidget {
               ),
             ),
           const SizedBox(height: 6),
-          const Text(
-            'Tổng hợp từ báo chí, có thể chưa cập nhật. Mùa vụ thay đổi theo thời tiết từng năm.',
+          Text(
+            say('Tổng hợp từ báo chí, có thể chưa cập nhật. Mùa vụ thay đổi theo thời tiết từng năm.',
+                'Put together from news reports and may be out of date. Seasons shift with the weather each year.'),
             style: TextStyle(fontSize: 13, height: 1.5, color: AppColors.muted),
           ),
         ],
@@ -90,8 +92,9 @@ class SpecialtyScreen extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         for (final p in shops) _ShopRow(p),
-        const Text(
-          'App chưa có cửa hàng nào được kiểm tra nguồn gốc và giá. Bạn nên hỏi giá ở vài nơi trước khi mua.',
+        Text(
+          say('App chưa có cửa hàng nào được kiểm tra nguồn gốc và giá. Bạn nên hỏi giá ở vài nơi trước khi mua.',
+              'No shop in the app has been checked for origin and price yet. Ask for prices in a few places before you buy.'),
           style: TextStyle(fontSize: 14, height: 1.5, color: AppColors.muted),
         ),
       ],
@@ -127,13 +130,13 @@ class _SpecialtyCard extends StatelessWidget {
         iconColor: AppColors.muted,
         collapsedIconColor: AppColors.muted,
         leading: IconTile(item.icon),
-        title: Text(item.name,
+        title: Text(tr(item.name),
             style: const TextStyle(fontSize: 16, letterSpacing: 0, fontWeight: FontWeight.w700, color: AppColors.text)),
-        subtitle: Text(item.sub, style: const TextStyle(fontSize: 13, letterSpacing: 0, height: 1.4, color: AppColors.muted)),
+        subtitle: Text(tr(item.sub), style: const TextStyle(fontSize: 13, letterSpacing: 0, height: 1.4, color: AppColors.muted)),
         children: [
-          if (item.season.isNotEmpty) ..._part('Mùa', [item.season]),
-          ..._part('Nên biết', item.about),
-          ..._part('Khi mua', item.buying),
+          if (item.season.isNotEmpty) ..._part(say('Mùa', 'Season'), [tr(item.season)]),
+          ..._part(say('Nên biết', 'Good to know'), item.about.map(tr).toList()),
+          ..._part(say('Khi mua', 'When you buy'), item.buying.map(tr).toList()),
         ],
       ),
     );
@@ -186,9 +189,11 @@ class _ShopRow extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(point.name, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+                    Text(point.shownName, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
                     Text(
-                      point.hours.isEmpty ? 'Xem trên bản đồ' : '${point.hours} · Xem trên bản đồ',
+                      point.hours.isEmpty ? say('Xem trên bản đồ',
+                          'See on the map') : say('${point.hours} · Xem trên bản đồ',
+                          '${point.shownHours} · See on the map'),
                       style: const TextStyle(fontSize: 13, height: 1.4, color: AppColors.muted),
                     ),
                   ],

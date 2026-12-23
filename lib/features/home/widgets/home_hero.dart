@@ -80,7 +80,7 @@ class HomeHero extends StatelessWidget {
                               const SizedBox(width: 10),
                               Expanded(
                                 child: Text(
-                                  '${say('Ảnh', 'Photo')}: ${photo.author} · ${photo.license}',
+                                  '${say('Ảnh', 'Photo')}: ${photo.author} · ${photo.shownLicense}',
                                   textAlign: TextAlign.right,
                                   style: const TextStyle(
                                     fontSize: 10,

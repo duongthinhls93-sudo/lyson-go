@@ -24,7 +24,7 @@ class _OfflineCardState extends State<OfflineCard> {
 
   static String _mb(int bytes) {
     final mb = bytes / 1e6;
-    return mb < 0.1 ? '0,1' : mb.toStringAsFixed(1).replaceAll('.', ',');
+    return mb < 0.1 ? say('0,1', '0.1') : mb.toStringAsFixed(1).replaceAll('.', say(',', '.'));
   }
 
   @override
@@ -95,7 +95,7 @@ class _OfflineCardState extends State<OfflineCard> {
                       minHeight: 6,
                       color: AppColors.teal,
                       backgroundColor: AppColors.border,
-                      semanticsLabel: 'Đang tải về máy',
+                      semanticsLabel: say('Đang tải về máy', 'Downloading'),
                     ),
                   ),
                   const SizedBox(height: 6),

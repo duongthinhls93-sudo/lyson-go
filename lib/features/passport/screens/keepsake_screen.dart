@@ -1,3 +1,4 @@
+import '../../../core/services/language.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -78,7 +79,7 @@ class _KeepsakeScreenState extends State<KeepsakeScreen> {
         name: _name.text,
         title: Passport.instance.earnedTitles.lastOrNull?.name,
         photo: photo,
-        credit: own != null || _photo == null ? null : '${_photo!.author}, ${_photo!.license}',
+        credit: own != null || _photo == null ? null : '${_photo!.author}, ${_photo!.shownLicense}',
       );
       if (!mounted || turn != _turn) return;
       setState(() {
@@ -115,7 +116,10 @@ class _KeepsakeScreenState extends State<KeepsakeScreen> {
       _own = bytes;
       _use(own: true);
     } catch (_) {
-      if (mounted) setState(() => _photoError = 'Không mở được ảnh này. Bạn chọn ảnh khác giúp nhé.');
+      if (mounted) {
+        setState(() => _photoError = say('Không mở được ảnh này. Bạn chọn ảnh khác giúp nhé.',
+          'This photo could not be opened. Please choose another one.'));
+      }
     }
   }
 
@@ -125,18 +129,20 @@ class _KeepsakeScreenState extends State<KeepsakeScreen> {
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text('Chưa gửi được ảnh. Bạn bấm Lưu ảnh rồi đăng từ máy.')));
+          .showSnackBar(SnackBar(content: Text(say('Chưa gửi được ảnh. Bạn bấm Lưu ảnh rồi đăng từ máy.',
+              'The image was not sent. Tap Save image, then post it from your phone.'))));
     }
   }
 
   @override
   Widget build(BuildContext context) {
     if (_stamps.length < widget.kind.need) {
-      return NotFoundView(message: 'Cần ${widget.kind.need} con dấu để tạo ${widget.kind.label.toLowerCase()}');
+      return NotFoundView(message: say('Cần ${widget.kind.need} con dấu để tạo ${widget.kind.label.toLowerCase()}',
+          'You need ${widget.kind.need} stamps to make this'));
     }
     final png = _png;
     return Scaffold(
-      appBar: AppBar(title: Text(widget.kind.label)),
+      appBar: AppBar(title: Text(widget.kind.title)),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
         children: [
@@ -156,16 +162,19 @@ class _KeepsakeScreenState extends State<KeepsakeScreen> {
                               child: Column(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  const Text('Chưa tạo được ảnh.', style: TextStyle(fontSize: 15)),
-                                  TextButton(onPressed: _draw, child: const Text('Thử lại')),
+                                  Text(say('Chưa tạo được ảnh.',
+                                      'The image was not made.'), style: TextStyle(fontSize: 15)),
+                                  TextButton(onPressed: _draw, child: Text(say('Thử lại', 'Try again'))),
                                 ],
                               ),
                             ),
                           )
                         : png == null
-                            ? const Center(child: CircularProgressIndicator(semanticsLabel: 'Đang tạo ảnh'))
+                            ? Center(child: CircularProgressIndicator(semanticsLabel: say('Đang tạo ảnh',
+                                'Making the image')))
                             : Image.memory(png,
-                                fit: BoxFit.cover, semanticLabel: '${widget.kind.label}, ${_stamps.length} con dấu'),
+                                fit: BoxFit.cover, semanticLabel: say('${widget.kind.label}, ${_stamps.length} con dấu',
+                                    '${widget.kind.title}, ${_stamps.length} stamps')),
                   ),
                 ),
               ),
@@ -177,17 +186,18 @@ class _KeepsakeScreenState extends State<KeepsakeScreen> {
               ElevatedButton.icon(
                 onPressed: png == null ? null : () => _share(png),
                 icon: const Icon(LucideIcons.share2, size: 19),
-                label: const Text('Chia sẻ'),
+                label: Text(say('Chia sẻ', 'Share')),
               ),
               const SizedBox(height: 10),
             ],
             OutlinedButton.icon(
               onPressed: png == null ? null : () => saveImage(png, _fileName),
               icon: const Icon(LucideIcons.download, size: 19),
-              label: const Text('Lưu ảnh'),
+              label: Text(say('Lưu ảnh', 'Save image')),
             ),
           ] else
-            const Text('Bạn chụp màn hình để giữ ảnh này.', style: TextStyle(fontSize: 14, height: 1.5)),
+            Text(say('Bạn chụp màn hình để giữ ảnh này.',
+                'Take a screenshot to keep this image.'), style: TextStyle(fontSize: 14, height: 1.5)),
           const SizedBox(height: 22),
           TextField(
             controller: _name,
@@ -195,13 +205,15 @@ class _KeepsakeScreenState extends State<KeepsakeScreen> {
             maxLength: 40,
             textCapitalization: TextCapitalization.words,
             decoration: InputDecoration(
-              labelText: 'Tên trên ảnh',
-              hintText: _isPhoto ? 'Có thể để trống' : 'Du khách Lý Sơn',
+              labelText: say('Tên trên ảnh', 'Name on the image'),
+              hintText: _isPhoto ? say('Có thể để trống',
+                  'You can leave this empty') : say('Du khách Lý Sơn',
+                  'Lý Sơn guest'),
             ),
           ),
           if (_isPhoto) ...[
             const SizedBox(height: 12),
-            const Text('Ảnh nền', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+            Text(say('Ảnh nền', 'Background photo'), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
             const SizedBox(height: 10),
             Wrap(
               spacing: 10,
@@ -210,14 +222,14 @@ class _KeepsakeScreenState extends State<KeepsakeScreen> {
                 if (_own case final own?)
                   _PhotoChoice(
                     image: MemoryImage(own),
-                    label: 'Ảnh của bạn',
+                    label: say('Ảnh của bạn', 'Your photo'),
                     selected: _useOwn,
                     onTap: () => _use(own: true),
                   ),
                 for (final (i, p) in _photos.indexed)
                   _PhotoChoice(
                     image: AssetImage(p.asset),
-                    label: 'Ảnh đảo số ${i + 1}, của ${p.author}',
+                    label: say('Ảnh đảo số ${i + 1}, của ${p.author}', 'Island photo ${i + 1}, by ${p.author}'),
                     selected: !_useOwn && p == _photo,
                     onTap: () => _use(photo: p),
                   ),
@@ -228,7 +240,9 @@ class _KeepsakeScreenState extends State<KeepsakeScreen> {
               OutlinedButton.icon(
                 onPressed: _pick,
                 icon: const Icon(LucideIcons.imagePlus, size: 19),
-                label: Text(_own == null ? 'Chọn ảnh của bạn' : 'Chọn ảnh khác'),
+                label: Text(_own == null ? say('Chọn ảnh của bạn',
+                    'Choose your photo') : say('Chọn ảnh khác',
+                    'Choose another photo')),
               ),
             ],
             if (_photoError case final e?) ...[
@@ -240,8 +254,9 @@ class _KeepsakeScreenState extends State<KeepsakeScreen> {
             ],
           ],
           const SizedBox(height: 18),
-          const Text(
-            'Ảnh được tạo ngay trên máy bạn. Tên và ảnh của bạn không gửi đi đâu, cho tới khi bạn tự chia sẻ.',
+          Text(
+            say('Ảnh được tạo ngay trên máy bạn. Tên và ảnh của bạn không gửi đi đâu, cho tới khi bạn tự chia sẻ.',
+                'The image is made on your phone. Your name and photo are not sent anywhere until you share them yourself.'),
             style: TextStyle(fontSize: 13, height: 1.5, color: AppColors.muted),
           ),
         ],

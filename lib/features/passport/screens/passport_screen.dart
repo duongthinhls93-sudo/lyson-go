@@ -1,3 +1,4 @@
+import '../../../core/services/language.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -18,7 +19,7 @@ class PassportScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Hộ chiếu Lý Sơn')),
+      appBar: AppBar(title: Text(say('Hộ chiếu Lý Sơn', 'Lý Sơn Passport'))),
       body: ListenableBuilder(
         listenable: Passport.instance,
         builder: (context, _) {
@@ -28,7 +29,7 @@ class PassportScreen extends StatelessWidget {
             children: [
               PassportProgress(count: stamps.length),
               const SizedBox(height: 22),
-              const SectionTitle('Con dấu'),
+              SectionTitle(say('Con dấu', 'Stamps')),
               const SizedBox(height: 12),
               LayoutBuilder(builder: (_, box) {
                 final width = (box.maxWidth - 12) / 2;
@@ -45,18 +46,18 @@ class PassportScreen extends StatelessWidget {
               ElevatedButton.icon(
                 onPressed: () => context.push('/scan'),
                 icon: const Icon(LucideIcons.scanQrCode, size: 19),
-                label: const Text('Quét mã QR để đóng dấu'),
+                label: Text(say('Quét mã QR để đóng dấu', 'Scan a QR code to get a stamp')),
               ),
               const SizedBox(height: 26),
-              const SectionTitle('Danh hiệu'),
+              SectionTitle(say('Danh hiệu', 'Titles')),
               const SizedBox(height: 4),
               for (final t in passportTitles) _TitleRow(title: t),
               const SizedBox(height: 22),
-              const SectionTitle('Ảnh để chia sẻ'),
+              SectionTitle(say('Ảnh để chia sẻ', 'Images to share')),
               const SizedBox(height: 12),
               for (final kind in KeepsakeKind.values) _KeepsakeRow(kind: kind, stamps: stamps.length),
               const SizedBox(height: 8),
-              const KeptWhere('Con dấu'),
+              KeptWhere(say('Con dấu', 'Stamps')),
             ],
           );
         },
@@ -96,7 +97,7 @@ class _TitleRow extends StatelessWidget {
             ),
             const SizedBox(width: 10),
             Text(
-              got ? 'Đã đạt' : '$have/$need',
+              got ? say('Đã đạt', 'Earned') : '$have/$need',
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
@@ -138,10 +139,11 @@ class _KeepsakeRow extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(kind.label, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+                Text(kind.title, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
                 const SizedBox(height: 2),
                 Text(
-                  open ? kind.about : 'Cần thêm $missing con dấu',
+                  open ? kind.about : say('Cần thêm $missing con dấu',
+                      '$missing more ${missing == 1 ? 'stamp' : 'stamps'} needed'),
                   style: const TextStyle(fontSize: 13, height: 1.4, color: AppColors.muted),
                 ),
               ],
@@ -177,7 +179,9 @@ class PassportProgress extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  onTap == null ? (levelFor(count) ?? 'Chưa có danh hiệu') : 'Hộ chiếu Lý Sơn',
+                  onTap == null ? (levelFor(count) ?? say('Chưa có danh hiệu',
+                      'No title yet')) : say('Hộ chiếu Lý Sơn',
+                      'Lý Sơn Passport'),
                   style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: Colors.white),
                 ),
               ),
@@ -197,14 +201,15 @@ class PassportProgress extends StatelessWidget {
               minHeight: 8,
               color: const Color(0xFFF2A27E),
               backgroundColor: const Color(0xFF1B5458),
-              semanticsLabel: 'Số con dấu đã có',
+              semanticsLabel: say('Số con dấu đã có', 'Stamps collected'),
             ),
           ),
           const SizedBox(height: 10),
           Text(
             next == null
-                ? 'Bạn đã đến đủ các điểm trong app.'
-                : 'Thêm ${next.$1 - count} con dấu để thành "${next.$2}".',
+                ? say('Bạn đã đến đủ các điểm trong app.', 'You have been to every place in the app.')
+                : say('Thêm ${next.$1 - count} con dấu để thành "${next.$2}".',
+                    '${next.$1 - count} more to become "${tr(next.$2)}".'),
             style: const TextStyle(fontSize: 13, height: 1.4, color: Color(0xFFC9DEDB)),
           ),
         ],
@@ -241,11 +246,11 @@ class _StampTile extends StatelessWidget {
           children: [
             StampMark(sightId: sight.id, got: got),
             const SizedBox(height: 10),
-            Text(sight.name,
+            Text(sight.shownName,
                 textAlign: TextAlign.center, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
             const SizedBox(height: 2),
             Text(
-              got ? stampDate(at!) : 'Chưa đóng dấu',
+              got ? stampDate(at!) : say('Chưa đóng dấu', 'No stamp yet'),
               style: TextStyle(fontSize: 13, color: got ? AppColors.peachText : AppColors.muted),
             ),
           ],
@@ -303,19 +308,22 @@ class _StampSheetState extends State<_StampSheet> {
     });
     final id = widget.sight.id;
     final target = stampPosition(id)!;
-    var message = 'Không lấy được vị trí. Hãy cho phép app dùng vị trí rồi thử lại.';
+    var message = say('Không lấy được vị trí. Hãy cho phép app dùng vị trí rồi thử lại.',
+        'Could not get your location. Allow the app to use it, then try again.');
     try {
       final here = await LocationService.getCurrentPosition();
       if (here != null) {
         final away = metersBetween(here, target);
         if (away <= stampRadius(id)) {
           final title = Passport.instance.titleGainedBy(() => Passport.instance.stamp(id));
-          message = 'Đã đóng dấu ${widget.sight.name}.';
+          message = say('Đã đóng dấu ${widget.sight.name}.', 'Stamped: ${widget.sight.shownName}.');
           if (title != null && mounted) {
-            ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Bạn vừa đạt danh hiệu "$title".')));
+            ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(say('Bạn vừa đạt danh hiệu "$title".',
+                'You just earned the title "$title".'))));
           }
         } else {
-          message = 'Bạn còn cách ${widget.sight.name} khoảng ${formatMeters(away)}. Đến gần hơn rồi thử lại.';
+          message = say('Bạn còn cách ${widget.sight.name} khoảng ${formatMeters(away)}. Đến gần hơn rồi thử lại.',
+              'You are about ${formatMeters(away)} from ${widget.sight.shownName}. Get closer and try again.');
         }
       }
     } catch (_) {
@@ -336,8 +344,10 @@ class _StampSheetState extends State<_StampSheet> {
     final hasQr = audioGuideFor(s.id) != null;
     final hasPosition = stampPosition(s.id) != null;
     final how = [
-      if (hasPosition) 'Đứng tại ${s.name} rồi bấm nút bên dưới. App chỉ dùng vị trí để so khoảng cách, không gửi đi đâu.',
-      if (hasQr) '${hasPosition ? 'Hoặc quét' : 'Quét'} mã QR Lý Sơn Go của ${s.name} bằng nút quét trong app.',
+      if (hasPosition) say('Đứng tại ${s.name} rồi bấm nút bên dưới. App chỉ dùng vị trí để so khoảng cách, không gửi đi đâu.',
+          'Stand at ${s.shownName} and tap the button below. Your location is only used to measure the distance and is not sent anywhere.'),
+      if (hasQr) say('${hasPosition ? 'Hoặc quét' : 'Quét'} mã QR Lý Sơn Go của ${s.name} bằng nút quét trong app.',
+          '${hasPosition ? 'Or scan' : 'Scan'} the Lý Sơn Go QR code at ${s.shownName} with the scan button in the app.'),
     ].join('\n\n');
     return SafeArea(
       child: SingleChildScrollView(
@@ -347,11 +357,11 @@ class _StampSheetState extends State<_StampSheet> {
           children: [
             Center(child: StampMark(sightId: s.id, got: at != null)),
             const SizedBox(height: 12),
-            Text(s.name,
+            Text(s.shownName,
                 textAlign: TextAlign.center, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
             const SizedBox(height: 8),
             Text(
-              at == null ? how : 'Đã đóng dấu ngày ${stampDate(at)}.',
+              at == null ? how : say('Đã đóng dấu ngày ${stampDate(at)}.', 'Stamped on ${stampDate(at)}.'),
               textAlign: at == null ? TextAlign.start : TextAlign.center,
               style: const TextStyle(fontSize: 14, height: 1.5, color: AppColors.textSecondary),
             ),
@@ -367,7 +377,9 @@ class _StampSheetState extends State<_StampSheet> {
               ElevatedButton.icon(
                 onPressed: _checking ? null : _checkIn,
                 icon: const Icon(LucideIcons.stamp, size: 19),
-                label: Text(_checking ? 'Đang tìm vị trí' : 'Tôi đang ở đây'),
+                label: Text(_checking ? say('Đang tìm vị trí',
+                    'Finding your location') : say('Tôi đang ở đây',
+                    'I am here')),
               ),
               const SizedBox(height: 10),
             ],
@@ -376,7 +388,7 @@ class _StampSheetState extends State<_StampSheet> {
                 Navigator.pop(context);
                 context.push('/sight/${s.id}');
               },
-              child: const Text('Xem điểm đến'),
+              child: Text(say('Xem điểm đến', 'See this place')),
             ),
           ],
         ),

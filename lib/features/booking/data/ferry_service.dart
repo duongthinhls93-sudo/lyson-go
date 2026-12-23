@@ -51,6 +51,13 @@ class FerryTrip {
 class FerryDay {
   final String date;
   final String display;
+
+  /// Ngày hiện cho khách: "24/12/2026" hoặc "24 Dec".
+  String get shownDate {
+    final d = DateTime.tryParse(date);
+    return d == null ? display : say(display, dayMonth(d.day, d.month));
+  }
+
   final List<FerryTrip> ferries;
 
   /// Cảng Sa Kỳ thông báo không xuất tàu ngày này (đọc từ ảnh thông báo trên cangsaky.com.vn).

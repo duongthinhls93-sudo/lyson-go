@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
-import '../../home/widgets/english_note.dart';
 import '../../../core/services/language.dart';
 import '../../../core/widgets/language_switch.dart';
 import '../../../core/data/service_kinds.dart';
@@ -170,7 +169,6 @@ class _BookingScreenState extends State<BookingScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (AppLanguage.english) ...[const VietnameseOnlyNote(), const SizedBox(height: 12)],
         _buildAreaFilter(),
         const SizedBox(height: 8),
         _buildSortChips(),
@@ -178,7 +176,7 @@ class _BookingScreenState extends State<BookingScreen> {
         if (places.isEmpty)
           Padding(
             padding: const EdgeInsets.all(20),
-            child: Center(child: Text('Không có kết quả', style: TextStyle(color: AppColors.muted))),
+            child: Center(child: Text(say('Không có kết quả', 'No results'), style: TextStyle(color: AppColors.muted))),
           )
         else
           ...places.map((p) => _buildPlaceCard(p)),
@@ -190,7 +188,10 @@ class _BookingScreenState extends State<BookingScreen> {
     return Wrap(
       spacing: 8,
       runSpacing: 8,
-      children: [_areaChip('Tất cả', 'all'), _areaChip('Đảo Lớn', 'dao_lon'), _areaChip('Đảo Bé', 'dao_be')],
+      children: [_areaChip(say('Tất cả',
+          'All'), 'all'), _areaChip(say('Đảo Lớn',
+          'Main island'), 'dao_lon'), _areaChip(say('Đảo Bé',
+          'Đảo Bé'), 'dao_be')],
     );
   }
 
@@ -206,9 +207,9 @@ class _BookingScreenState extends State<BookingScreen> {
       runSpacing: 8,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        const Text('Sắp xếp', style: TextStyle(fontSize: 13, color: AppColors.muted)),
-        _sortChip('Tên A–Z', 'name'),
-        _sortChip('Giá thấp trước', 'price_low'),
+        Text(say('Sắp xếp', 'Sort'), style: TextStyle(fontSize: 13, color: AppColors.muted)),
+        _sortChip(say('Tên A–Z', 'Name A–Z'), 'name'),
+        _sortChip(say('Giá thấp trước', 'Lowest price'), 'price_low'),
       ],
     );
   }
@@ -221,11 +222,11 @@ class _BookingScreenState extends State<BookingScreen> {
 
   Widget _buildPlaceCard(Place p) {
     final actionLabel = switch (p.category) {
-      'stay' => 'Đặt phòng',
-      'eat' => 'Đặt bàn',
-      'tour' => 'Đặt tour',
-      'bike' => 'Thuê xe',
-      _ => 'Liên hệ',
+      'stay' => say('Đặt phòng', 'Book a room'),
+      'eat' => say('Đặt bàn', 'Book a table'),
+      'tour' => say('Đặt tour', 'Book a tour'),
+      'bike' => say('Thuê xe', 'Rent'),
+      _ => say('Liên hệ', 'Contact'),
     };
 
     return Padding(
@@ -254,11 +255,11 @@ class _BookingScreenState extends State<BookingScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(p.name, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+                              Text(p.shownName, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
                               const SizedBox(height: 2),
-                              Text(p.area, style: const TextStyle(fontSize: 13, color: AppColors.muted)),
+                              Text(p.shownArea, style: const TextStyle(fontSize: 13, color: AppColors.muted)),
                               const SizedBox(height: 4),
-                              Text(p.tags, style: const TextStyle(fontSize: 13, color: AppColors.textSecondary)),
+                              Text(p.shownTags, style: const TextStyle(fontSize: 13, color: AppColors.textSecondary)),
                             ],
                           ),
                         ),
@@ -267,7 +268,7 @@ class _BookingScreenState extends State<BookingScreen> {
                     ),
                     const SizedBox(height: 12),
                     Text(
-                      p.hasPrice ? p.priceRange : 'Chưa cập nhật giá',
+                      p.shownPrice,
                       style: TextStyle(
                         fontSize: 14,
                         fontWeight: p.hasPrice ? FontWeight.w700 : FontWeight.w500,
@@ -289,7 +290,7 @@ class _BookingScreenState extends State<BookingScreen> {
                           Expanded(
                             child: _quickActionButton(
                               icon: LucideIcons.phone,
-                              label: 'Gọi',
+                              label: say('Gọi', 'Call'),
                               onTap: () => _makeCall(p.phone),
                               outlined: true,
                             ),

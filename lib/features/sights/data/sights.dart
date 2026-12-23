@@ -103,11 +103,11 @@ class SightSource {
   final String title;
   final String url;
 
-  /// Tên tiếng Anh. Null thì giữ tên gốc: nguồn là trang tiếng Việt.
+  /// Tên tiếng Anh. Null thì tra trong bảng dịch chung.
   final String? english;
   const SightSource(this.title, this.url, [this.english]);
 
-  String get shownTitle => say(title, english ?? title);
+  String get shownTitle => say(title, english ?? tr(title));
 }
 
 const _ccBy3 = 'https://creativecommons.org/licenses/by/3.0/';

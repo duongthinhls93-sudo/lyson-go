@@ -47,7 +47,7 @@ class MyTripCard extends StatelessWidget {
                       Text(
                         p == null
                             ? say('App xếp lịch theo giờ tàu, sở thích và tính chi phí',
-                                'Itinerary by ferry times and interests (in Vietnamese)')
+                                'A plan around ferry times and your interests, with costs')
                             : '${say('${p.people} người', '${p.people} ${p.people == 1 ? 'person' : 'people'}')} · ${p.out == null || p.back == null ? say('Chưa chọn đủ chuyến tàu', 'Ferries not chosen yet') : say('Đã chọn tàu đi và về', 'Both ferries chosen')}',
                         style: const TextStyle(fontSize: 13, height: 1.4, color: AppColors.muted),
                       ),
