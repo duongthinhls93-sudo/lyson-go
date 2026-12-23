@@ -31878,7 +31878,7 @@ n=A.G(o,o)
 if(b!=null)n.p(0,"login_hint",b)
 else n.p(0,"prompt","select_account")
 s=3
-return A.p(A.iR("https://identitytoolkit.googleapis.com/v1/accounts:createAuthUri",B.T.f0(A.ak(["providerId","google.com","continueUri",a,"authFlowType","CODE_FLOW","customParameter",n],o,t.z),null),"application/json"),$async$afN)
+return A.p(A.iR("https://identitytoolkit.googleapis.com/v1/accounts:createAuthUri",B.T.f0(A.ak(["providerId","google.com","continueUri",a,"authFlowType","CODE_FLOW","oauthScope","profile","customParameter",n],o,t.z),null),"application/json"),$async$afN)
 case 3:p=d
 q=new A.c(A.bm(p.h(0,"authUri")),A.bm(p.h(0,"sessionId")))
 s=1
@@ -114363,7 +114363,7 @@ p.push(this.ajn())
 p.push(B.aw)
 p.push(this.ajI(a))
 if(r.w==null)B.b.H(p,A.a([B.aj,A.db(A.cG(!1,A.m("D\xe0nh cho qu\u1ea3n tr\u1ecb vi\xean",s,s,s,A.b3(s,s,B.z,s,s,s,s,s,s,s,s,12,s,s,s,s,s,!0,s,s,s,s,s,s,s,s),s,s,s),s,s,B.D,s,s,s,s,new A.aFy(a),s,s),s,s)],q))
-p.push(A.m("B\u1ea3n 11:04 23/12/2026",s,s,s,B.kg,B.bg,s,s))
+p.push(A.m("B\u1ea3n 11:17 23/12/2026",s,s,s,B.kg,B.bg,s,s))
 return A.eX(!1,A.eB(p,B.Y_,s,!1),B.a6,!0)},
 aj0(a){var s=null,r=A.ac(18),q=A.a([new A.bM(0,B.a3,B.o.ct(0.3),B.nm,14)],t.V)
 return new A.b5(new A.aFi(a),A.ab(s,A.ao(A.a([A.ab(B.K,B.a0x,B.l,s,s,new A.a5(B.h.ct(0.15),s,s,A.ac(14),s,s,B.r),s,44,s,s,s,s,44),B.ka,B.Z5,A.ab(s,B.a1r,B.l,s,s,new A.a5(B.h.ct(0.1),s,s,A.ac(8),s,s,B.r),s,30,s,s,s,s,30)],t.p),B.p,B.f,B.i,0),B.l,s,s,new A.a5(s,s,s,r,q,B.a3D,B.r),s,s,s,B.q4,s,s,s),s,s,s)},
