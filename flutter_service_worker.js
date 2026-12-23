@@ -83,7 +83,7 @@ const RESOURCES = {"firebase-messaging-sw.js": "6fbde053b427b11269addec427e38d45
 "assets/assets/audio/sight_toi_female.mp3": "b7676cc1db57879bf67403f9d80d2a14",
 "assets/assets/audio/sight_tovo_english.mp3": "5996edea8c8e1458a47fb8139e1ee447",
 "assets/assets/audio/story_hoangsa_male.mp3": "6a868a22f363526c838b9241b5d846ca",
-"assets/assets/data/ferries.json": "3eec9d4f388fbac908bfce41f1077629",
+"assets/assets/data/ferries.json": "0cf41b42a8e76e1de7e14d05cb2306f8",
 "assets/assets/fonts/BeVietnamPro-SemiBold.ttf": "112495fcfeba9b4e78100927b0840ec7",
 "assets/assets/fonts/LySonSerif-Bold.ttf": "1d73799a669bc1577b9ffcf96d8f4835",
 "assets/assets/fonts/BeVietnamPro-Regular.ttf": "18e226c5cc29201a40e4829c00a2b6ad",
@@ -382,7 +382,7 @@ const RESOURCES = {"firebase-messaging-sw.js": "6fbde053b427b11269addec427e38d45
 "index.html": "3553821dc8e668a44bc28452b3576394",
 "/": "3553821dc8e668a44bc28452b3576394",
 "flutter.js": "4b2350e14c6650ba82871f60906437ea",
-"main.dart.js": "a64f279ea318cb4b2e68a66c999f5d9d",
+"main.dart.js": "b61a2f9000c60b7e4813c91da7b152f1",
 "manifest.json": "77f6787fb59c1bf07e27e5e7001a862f",
 "icons/Icon-512.png": "87d852c367bd1f29b9142bdd063e6b63",
 "icons/splash.webp": "b1a9820178b3f4e2ce1b95b1a5b83d67",
@@ -391,7 +391,7 @@ const RESOURCES = {"firebase-messaging-sw.js": "6fbde053b427b11269addec427e38d45
 "icons/Icon-192.png": "a55a0cca1883d93bb5e4f976f418d570",
 "icons/apple-touch-icon.png": "ecfd63aa3fd51310f8c18c8491d58b39",
 "version.json": "33320e2277c544addb596d4aad65c9a4",
-"offline.js": "1c68fb8249f3e49dab18227f1decb080",
+"offline.js": "f3dc901a1cdb069d6f8f4751857de5a0",
 "zxing/zxing.min.js": "bc4aee4e60193999c1917a1e14715007",
 "zxing/LICENSE": "c0d136eb115307c4b00b55c527952fd5"};
 // The application shell files that are downloaded before a service worker can
