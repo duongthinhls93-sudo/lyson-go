@@ -43,7 +43,26 @@ void saveImage(Uint8List image, String name) {
 
 /// Cho khách chọn một ảnh trong máy, thu nhỏ rồi trả về. Ảnh không rời khỏi máy.
 /// Trả về null nếu khách không chọn; báo lỗi nếu file không đọc được.
-Future<Uint8List?> pickPhoto() {
+Future<Uint8List?> pickPhoto() => _pick(_shrink);
+
+/// Chọn một ảnh, cắt giữa theo đúng khổ và nén cho tới khi không quá [maxBytes].
+/// Vẽ lại nên vị trí chụp ghi trong file gốc cũng mất theo.
+Future<Uint8List?> pickCover(int width, int height, int maxBytes) => _pick((file) async {
+      final bitmap = await web.window.createImageBitmap(file).toDart;
+      final scale = min(bitmap.width / width, bitmap.height / height);
+      final w = width * scale, h = height * scale;
+      try {
+        for (final quality in const [.85, .75, .65, .5, .35]) {
+          final jpeg = await _jpeg(bitmap, ((bitmap.width - w) / 2, (bitmap.height - h) / 2, w, h), width, height, quality);
+          if (jpeg.length <= maxBytes) return jpeg;
+        }
+      } finally {
+        bitmap.close();
+      }
+      throw StateError('Ảnh quá nặng');
+    });
+
+Future<Uint8List?> _pick(Future<Uint8List> Function(web.File) read) {
   final done = Completer<Uint8List?>();
   final input = web.HTMLInputElement()
     ..type = 'file'
@@ -59,7 +78,7 @@ Future<Uint8List?> pickPhoto() {
       'change',
       ((web.Event _) {
         final file = input.files?.item(0);
-        finish(file == null ? null : _shrink(file));
+        finish(file == null ? null : read(file));
       }).toJS);
   input.addEventListener('cancel', ((web.Event _) => finish(null)).toJS);
   input.click();
@@ -94,14 +113,15 @@ Future<Uint8List> finishImage(Uint8List png, int width, int height) async {
 }
 
 /// Vẽ phần [from] (trái, trên, rộng, cao) của ảnh vào khổ mới.
-Future<Uint8List> _jpeg(web.ImageBitmap bitmap, (double, double, double, double) from, int width, int height) async {
+Future<Uint8List> _jpeg(web.ImageBitmap bitmap, (double, double, double, double) from, int width, int height,
+    [double quality = .92]) async {
   final canvas = web.HTMLCanvasElement()
     ..width = width
     ..height = height;
   (canvas.getContext('2d')! as web.CanvasRenderingContext2D)
       .drawImage(bitmap, from.$1, from.$2, from.$3, from.$4, 0, 0, width.toDouble(), height.toDouble());
   final blob = Completer<web.Blob?>();
-  canvas.toBlob(((web.Blob? b) => blob.complete(b)).toJS, 'image/jpeg', .92.toJS);
+  canvas.toBlob(((web.Blob? b) => blob.complete(b)).toJS, 'image/jpeg', quality.toJS);
   final result = await blob.future;
   canvas.width = canvas.height = 0; // Safari giữ bộ nhớ của khung vẽ nếu không thu về 0.
   if (result == null) throw StateError('Không tạo được ảnh');

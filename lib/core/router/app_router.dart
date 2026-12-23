@@ -12,6 +12,7 @@ import '../../features/admin/screens/admin_dashboard.dart';
 import '../../features/account/screens/profile_screen.dart';
 import '../../features/admin/screens/admin_people_screen.dart';
 import '../../features/admin/screens/admin_partners_screen.dart';
+import '../../features/admin/screens/admin_places_screen.dart';
 import '../../features/admin/screens/map_points_screen.dart';
 import '../../features/partner/screens/partner_screen.dart';
 import '../../features/home/screens/search_screen.dart';
@@ -210,6 +211,11 @@ final appRouter = GoRouter(
       parentNavigatorKey: _rootNavigatorKey,
       path: '/admin/partners',
       builder: (_, __) => const AdminPartnersScreen(),
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
+      path: '/admin/places',
+      builder: (_, __) => const AdminPlacesScreen(),
     ),
     GoRoute(
       parentNavigatorKey: _rootNavigatorKey,

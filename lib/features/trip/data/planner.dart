@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import '../../../core/services/language.dart';
 import '../../../core/utils/money.dart';
+import '../../../core/utils/open_hours.dart';
 import '../../../core/utils/sun_times.dart';
 import '../../booking/data/places.dart';
 import '../../booking/data/sample_places.dart';
@@ -90,6 +91,24 @@ bool canSchedule(TripPlan p) =>
         leave: minutesOf(p.back?.depart ?? '') ?? assumedDeparture) >=
     minVisitMinutes;
 
+/// Cơ sở khách đã thêm vào chuyến, bỏ qua nơi không còn trong app.
+List<Place> pickedPlaces(Iterable<String> ids, [String? category]) => [
+      for (final id in ids)
+        if (placeById(id) case final p? when category == null || p.category == category) p,
+    ];
+
+/// "Đã chọn: A, B. " để ghi vào lịch, rỗng nếu chưa chọn nơi nào.
+String _chosen(Iterable<Place> places) => places.isEmpty
+    ? ''
+    : say('Đã chọn: ${places.map((p) => p.shownName).join(', ')}. ', 'Chosen: ${places.map((p) => p.shownName).join(', ')}. ');
+
+/// Quán đã chọn có mở vào giờ ăn. Chưa rõ giờ thì vẫn nhắc.
+String _chosenFood(TripPlan p, int minute) => _chosen(pickedPlaces(p.places, 'eat').where((x) {
+      final h = parseHours(x.hours);
+      if (h == null) return true;
+      return h.close > h.open ? minute >= h.open && minute < h.close : minute >= h.open || minute < h.close;
+    }));
+
 /// Xếp lịch từng ngày theo giờ tàu, giờ mặt trời lặn và sở thích.
 /// Cùng một chuyến đi luôn cho cùng một lịch, nên đổi tàu là lịch tự xếp lại.
 List<List<PlanItem>> buildSchedule(TripPlan p) {
@@ -121,7 +140,8 @@ List<List<PlanItem>> buildSchedule(TripPlan p) {
       items.add(PlanItem(arrival, settleMinutes, PlanKind.port, [if (p.nights > 0) say('Nhận phòng',
           'Check in'), bike ? say('nhận xe',
           'pick up the motorbike') : say('gặp xe điện',
-          'meet the electric cart')].join(', ').replaceFirstMapped(RegExp('^.'), (m) => m[0]!.toUpperCase())));
+          'meet the electric cart')].join(', ').replaceFirstMapped(RegExp('^.'), (m) => m[0]!.toUpperCase()),
+          _chosen([if (p.nights > 0) ...pickedPlaces(p.places, 'stay'), ...pickedPlaces(p.places, 'bike')]).trim()));
     }
     final start = first ? arrival + settleMinutes : dayStart;
     final end = last ? departure - portMinutes : 18 * 60 + 30;
@@ -132,7 +152,7 @@ List<List<PlanItem>> buildSchedule(TripPlan p) {
     if (start <= 11 * 60 + 45 && end >= 12 * 60 + 45) {
       // Tàu về sớm thì ăn trưa ngắn lại, không lấn vào giờ ra cảng.
       fixed.add(PlanItem(11 * 60 + 45, math.min(90, end - (11 * 60 + 45)), PlanKind.meal, say('Ăn trưa, nghỉ ngơi',
-          'Lunch and a rest'), say('Hỏi giá trước khi gọi hải sản theo kg.',
+          'Lunch and a rest'), _chosenFood(p, 12 * 60) + say('Hỏi giá trước khi gọi hải sản theo kg.',
           'Ask the price before you order seafood by the kilo.')));
     }
     if (needSunset) {
@@ -199,7 +219,7 @@ List<List<PlanItem>> buildSchedule(TripPlan p) {
               say('Tàu Lý Sơn → Sa Kỳ', 'Ferry Lý Sơn → Sa Kỳ'), leg.boat));
     } else {
       items.add(PlanItem(18 * 60 + 30, 90, PlanKind.meal, say('Ăn tối',
-          'Dinner'), say('Hỏi giá trước khi gọi hải sản theo kg.',
+          'Dinner'), _chosenFood(p, 18 * 60 + 30) + say('Hỏi giá trước khi gọi hải sản theo kg.',
           'Ask the price before you order seafood by the kilo.')));
     }
     result.add(items);
@@ -234,8 +254,12 @@ List<CostLine> estimateCost(TripPlan p, {String? ferryPrice}) {
   final pairs = (n + 1) ~/ 2;
   final out = priceRangeOf(p.out?.price ?? '') ?? priceRangeOf(ferryPrice ?? '');
   final back = priceRangeOf(p.back?.price ?? '') ?? priceRangeOf(ferryPrice ?? '');
-  Iterable<Place> of(String category, String unit) =>
-      allPlaces.where((x) => x.category == category && x.priceRange.contains(unit));
+  // Đã chọn nơi cụ thể thì tính theo giá nơi đó. Nơi đó chưa có giá thì để "chưa có giá".
+  final mine = pickedPlaces(p.places);
+  Iterable<Place> of(String category, String unit) {
+    final picked = mine.where((x) => x.category == category && (!x.hasPrice || x.priceRange.contains(unit))).toList();
+    return picked.isNotEmpty ? picked : allPlaces.where((x) => x.category == category && x.priceRange.contains(unit));
+  }
   final goesDaoBe = buildSchedule(p).any((day) => day.any((i) => i.activity?.id == _daoBe.id));
   final food = p.foodPerDay;
   return [

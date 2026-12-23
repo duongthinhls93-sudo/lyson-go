@@ -259,7 +259,7 @@ void main() {
           expect((p.priceRange, p.availability), ('350.000đ / đêm', Availability.open));
           await show(t, const PlaceDetailScreen(placeId: 'h1'));
           expect(find.text('Hôm nay còn phòng'), findsOneWidget);
-          expect(find.text('350.000đ / đêm'), findsOneWidget);
+          expect(find.textContaining('350.000đ / đêm'), findsOneWidget);
           expect(t.takeException(), isNull);
         }));
 

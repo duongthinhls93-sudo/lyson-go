@@ -15,6 +15,7 @@ import '../data/departure.dart';
 import '../data/planner.dart';
 import '../data/trip_fit.dart';
 import '../data/trip_plan.dart';
+import '../widgets/chosen_places.dart';
 import '../widgets/departure_card.dart';
 import '../widgets/leg_card.dart';
 import '../widgets/trip_fit_card.dart';
@@ -215,6 +216,10 @@ class _TripScreenState extends State<TripScreen> {
             child: Text(say('Xem lịch tàu và hỏi vé', 'Ferry times and tickets')),
           ),
         ),
+        const SizedBox(height: 10),
+        SectionTitle(say('Nơi bạn đã chọn', 'Places you chose')),
+        const SizedBox(height: 10),
+        ChosenPlaces(plan),
         if (!ready)
           Padding(
             padding: const EdgeInsets.only(top: 8),

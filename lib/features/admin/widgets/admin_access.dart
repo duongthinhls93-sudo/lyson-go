@@ -125,7 +125,7 @@ class _UpdateRulesCardState extends State<UpdateRulesCard> {
     await Account.instance.refresh();
     if (!mounted) return;
     setState(() => _checking = false);
-    if (Account.instance.rulesReady == false || Account.instance.partnersReady == false) {
+    if ([Account.instance.rulesReady, Account.instance.partnersReady, Account.instance.cardsReady].contains(false)) {
       ScaffoldMessenger.of(context)
           .showSnackBar(const SnackBar(content: Text('Firebase vẫn dùng quy tắc cũ. Đợi một phút rồi thử lại.')));
     }
@@ -147,7 +147,7 @@ class _UpdateRulesCardState extends State<UpdateRulesCard> {
               style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.amber)),
           const SizedBox(height: 6),
           const Text(
-            'App vừa có thêm phần đăng nhập cho cơ sở dịch vụ. Làm ba bước dưới đây thì phần đó mới chạy.',
+            'App vừa có thêm ảnh cơ sở và dấu đã xác minh. Làm ba bước dưới đây thì hai phần đó mới lưu được.',
             style: step,
           ),
           const SizedBox(height: 10),

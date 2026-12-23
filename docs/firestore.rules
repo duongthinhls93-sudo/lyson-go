@@ -14,9 +14,10 @@ service cloud.firestore {
         && request.auth.token.email_verified == true
         && exists(/databases/$(database)/documents/admins/$(request.auth.token.email)));
     }
-    // App đọc thử ba địa chỉ này để biết tài khoản đang có quyền gì. Không chứa dữ liệu.
+    // App đọc thử các địa chỉ này để biết tài khoản đang có quyền gì. Không chứa dữ liệu.
     match /meta/public { allow get: if true; }
     match /meta/partners { allow get: if true; }
+    match /meta/cards { allow get: if true; }
     match /meta/admin { allow get: if isAdmin(); }
     match /meta/owner { allow get: if isOwner(); }
 
@@ -90,6 +91,25 @@ service cloud.firestore {
         && text(request.resource.data.description, 600)
         && request.resource.data.status in ['', 'open', 'full', 'closed']
         && text(request.resource.data.status_at, 40)
+        && text(request.resource.data.updated_at, 40);
+    }
+    // Cơ sở đã được kiểm tra. Chỉ quản trị đánh dấu, cơ sở không tự nhận được.
+    match /place_checks/{id} {
+      allow read: if true;
+      allow delete: if isAdmin();
+      allow create, update: if isAdmin()
+        && request.resource.data.keys().hasOnly(['verified_at'])
+        && request.resource.data.keys().hasAll(['verified_at'])
+        && text(request.resource.data.verified_at, 40);
+    }
+    // Ảnh của cơ sở, đã thu nhỏ. Mỗi cơ sở một ảnh.
+    match /place_photos/{id} {
+      allow read: if true;
+      allow delete: if isAdmin() || runsPlace(id);
+      allow create, update: if (isAdmin() || runsPlace(id))
+        && request.resource.data.keys().hasOnly(['jpeg', 'updated_at'])
+        && request.resource.data.keys().hasAll(['jpeg', 'updated_at'])
+        && text(request.resource.data.jpeg, 160000)
         && text(request.resource.data.updated_at, 40);
     }
     // Dữ liệu của từng khách: chỉ chính người đó đọc, ghi và xoá được.

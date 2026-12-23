@@ -20,6 +20,7 @@ class MyTripCard extends StatelessWidget {
       listenable: TripStore.instance,
       builder: (context, _) {
         final p = invite ? null : TripStore.instance.plan;
+        final kept = p == null ? TripStore.instance.placeIds.length : 0;
         final range = p == null
             ? ''
             : p.days == 1
@@ -48,7 +49,10 @@ class MyTripCard extends StatelessWidget {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        p == null
+                        kept > 0
+                            ? say('Đang giữ $kept nơi bạn đã thêm. Lập chuyến để app xếp lịch.',
+                                '$kept ${kept == 1 ? 'place' : 'places'} kept. Plan a trip and the app will use ${kept == 1 ? 'it' : 'them'}.')
+                            : p == null
                             ? say('App xếp lịch theo giờ tàu, sở thích và tính chi phí',
                                 'A plan around ferry times and your interests, with costs')
                             : '${say('${p.people} người', '${p.people} ${p.people == 1 ? 'person' : 'people'}')} · ${!timesFit(p) ? say('Giờ tàu chưa ổn, cần đổi chuyến', 'Ferry times do not work, please change') : p.out == null || p.back == null ? say('Chưa chọn đủ chuyến tàu', 'Ferries not chosen yet') : say('Đã chọn tàu đi và về', 'Both ferries chosen')}',

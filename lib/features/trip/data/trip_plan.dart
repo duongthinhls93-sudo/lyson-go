@@ -73,6 +73,9 @@ class TripPlan {
   /// Hoạt động khách đã bỏ khỏi lịch trình.
   final Set<String> skipped;
 
+  /// Mã các cơ sở khách đã thêm: chỗ ở, quán ăn, tour, thuê xe.
+  final Set<String> places;
+
   const TripPlan({
     required this.start,
     this.days = 2,
@@ -85,6 +88,7 @@ class TripPlan {
     this.back,
     this.note = '',
     this.skipped = const {},
+    this.places = const {},
   });
 
   int get nights => days - 1;
@@ -105,6 +109,8 @@ class TripPlan {
 
   TripPlan withSkipped(Set<String> value) => _copy(out: out, back: back, skipped: value);
 
+  TripPlan withPlaces(Set<String> value) => _copy(out: out, back: back, places: value);
+
   /// Lịch người khác gửi, giữ lại ngân sách và ghi chú vé của chính máy này.
   TripPlan keepingPrivate(TripPlan? mine) => TripPlan(
         start: start,
@@ -118,9 +124,17 @@ class TripPlan {
         back: back,
         note: mine?.note ?? '',
         skipped: skipped,
+        places: places,
       );
 
-  TripPlan _copy({required FerryLeg? out, required FerryLeg? back, String? note, Set<String>? skipped, int? days}) =>
+  TripPlan _copy({
+    required FerryLeg? out,
+    required FerryLeg? back,
+    String? note,
+    Set<String>? skipped,
+    Set<String>? places,
+    int? days,
+  }) =>
       TripPlan(
         start: start,
         days: days ?? this.days,
@@ -133,6 +147,7 @@ class TripPlan {
         back: back,
         note: note ?? this.note,
         skipped: skipped ?? this.skipped,
+        places: places ?? this.places,
       );
 
   factory TripPlan.fromJson(Map<String, dynamic> j) {
@@ -152,6 +167,7 @@ class TripPlan {
       back: leg('back'),
       note: j['note'] as String? ?? '',
       skipped: {...(j['skipped'] as List? ?? const []).cast<String>()},
+      places: {...(j['places'] as List? ?? const []).cast<String>()},
     );
   }
 
@@ -167,6 +183,7 @@ class TripPlan {
         'back': back?.toJson(),
         'note': note,
         'skipped': skipped.toList(),
+        if (places.isNotEmpty) 'places': places.toList(),
       };
 }
 
@@ -174,7 +191,7 @@ class TripPlan {
 class TripStore extends ChangeNotifier {
   TripStore._();
   static final instance = TripStore._();
-  static const _key = 'my_trip_v1';
+  static const _key = 'my_trip_v1', _waitingKey = 'trip_waiting_v1';
 
   bool _loaded = false;
   TripPlan? _plan;
@@ -192,7 +209,41 @@ class TripStore extends ChangeNotifier {
     return _plan;
   }
 
+  /// Chuyến cũ đã qua thì không nhận thêm nơi mới nữa.
+  static bool isOver(TripPlan p) =>
+      p.endIso.compareTo(isoDate(DateTime.now().toUtc().add(const Duration(hours: 7)))) < 0;
+
+  TripPlan? get _open => switch (plan) { final p? when !isOver(p) => p, _ => null };
+
+  /// Nơi khách thêm trước khi lập chuyến đi. Lập xong thì chuyển vào chuyến.
+  Set<String> get _waiting =>
+      {...(StorageService.getString(_waitingKey) ?? '').split(',').where((s) => s.isNotEmpty)};
+
+  bool get hasOpenTrip => _open != null;
+  Set<String> get placeIds => _open?.places ?? _waiting;
+
+  /// Thêm hoặc bỏ một cơ sở. Chưa lập chuyến thì giữ lại chờ.
+  void togglePlace(String id) {
+    final ids = {...placeIds};
+    if (!ids.remove(id)) ids.add(id);
+    if (_open case final p?) return save(p.withPlaces(ids));
+    _keepWaiting(ids);
+    notifyListeners();
+  }
+
+  void _keepWaiting(Set<String> ids) {
+    if (ids.isEmpty) {
+      StorageService.remove(_waitingKey);
+    } else {
+      StorageService.setString(_waitingKey, ids.join(','));
+    }
+  }
+
   void save(TripPlan plan) {
+    if (_open == null && !isOver(plan) && _waiting.isNotEmpty) {
+      plan = plan.withPlaces({...plan.places, ..._waiting});
+      _keepWaiting(const {});
+    }
     _loaded = true;
     _plan = plan;
     notifyListeners();
@@ -204,6 +255,7 @@ class TripStore extends ChangeNotifier {
     _plan = null;
     notifyListeners();
     StorageService.remove(_key);
+    _keepWaiting(const {});
   }
 
   /// Đọc lại từ máy, dùng khi kiểm thử.

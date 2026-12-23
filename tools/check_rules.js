@@ -97,6 +97,28 @@ const call = async (method, path, who, data) => {
   await expect('cơ sở ghi giới thiệu quá dài', false, call('PATCH', 'place_info/h1', lam, { ...info, description: 'x'.repeat(601) }));
   await expect('cơ sở xoá thông tin', false, call('DELETE', 'place_info/h1', lam));
   await expect('ai cũng đọc thông tin cơ sở', true, call('GET', 'place_info'));
+  // Dấu xác minh và ảnh cơ sở
+  const check = { verified_at: 'x' }, photo = { jpeg: '/9j/', updated_at: 'x' };
+  await expect('ai cũng đọc meta/cards', true, call('GET', 'meta/cards'));
+  await expect('chủ đánh dấu xác minh', true, call('PATCH', 'place_checks/h1', owner, check));
+  await expect('người phụ đánh dấu xác minh', true, call('PATCH', 'place_checks/h2', helper, check));
+  await expect('cơ sở tự nhận đã xác minh', false, call('PATCH', 'place_checks/h1', lam, check));
+  await expect('khách đánh dấu xác minh', false, call('PATCH', 'place_checks/h1', guest, check));
+  await expect('dấu xác minh có mục lạ', false, call('PATCH', 'place_checks/h1', owner, { ...check, by: 'x' }));
+  await expect('ai cũng đọc dấu xác minh', true, call('GET', 'place_checks'));
+  await expect('cơ sở bỏ dấu xác minh', false, call('DELETE', 'place_checks/h1', lam));
+  await expect('chủ bỏ dấu xác minh', true, call('DELETE', 'place_checks/h1', owner));
+  await expect('cơ sở đưa ảnh của mình', true, call('PATCH', 'place_photos/h1', lam, photo));
+  await expect('cơ sở đưa ảnh vào chỗ người khác', false, call('PATCH', 'place_photos/h2', lam, photo));
+  await expect('chưa xác minh email mà đưa ảnh', false, call('PATCH', 'place_photos/h1', ngheo, photo));
+  await expect('khách đưa ảnh', false, call('PATCH', 'place_photos/h1', guest, photo));
+  await expect('người phụ đưa ảnh', true, call('PATCH', 'place_photos/h2', helper, photo));
+  await expect('ảnh nặng nhất cho phép', true, call('PATCH', 'place_photos/h1', lam, { ...photo, jpeg: 'x'.repeat(160000) }));
+  await expect('ảnh quá nặng', false, call('PATCH', 'place_photos/h1', lam, { ...photo, jpeg: 'x'.repeat(160001) }));
+  await expect('ảnh có mục lạ', false, call('PATCH', 'place_photos/h1', lam, { ...photo, email: 'x' }));
+  await expect('ai cũng đọc ảnh, chỉ lấy giờ đổi', true, call('GET', 'place_photos?mask.fieldPaths=updated_at'));
+  await expect('khách xoá ảnh', false, call('DELETE', 'place_photos/h1', guest));
+  await expect('cơ sở xoá ảnh của mình', true, call('DELETE', 'place_photos/h1', lam));
   const place = { name: 'Nhà B', category: 'stay', area: 'An Hải', added_at: 'x' };
   await expect('cơ sở tự thêm vào app', false, call('PATCH', 'places/c9', lam, place));
   await expect('chủ thêm cơ sở mới', true, call('PATCH', 'places/c9', owner, place));

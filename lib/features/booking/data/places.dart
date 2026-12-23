@@ -40,12 +40,16 @@ class Places extends ChangeNotifier {
   /// Phần cơ sở tự sửa, mỗi cơ sở một tài liệu.
   static const infoCollection = 'place_info';
 
+  /// Cơ sở đã được Lý Sơn Go kiểm tra, chỉ quản trị ghi được.
+  static const checksCollection = 'place_checks';
+
   static const _addedKey = 'places_added_v1', _infoKey = 'places_info_v1', _timeKey = 'places_at';
+  static const _checksKey = 'places_checks_v1', _photosKey = 'places_photos_v1';
 
   /// "Còn phòng" đổi trong ngày, nên tải lại thường hơn bản đồ.
   static const _every = Duration(minutes: 30);
 
-  Map<String, Map<String, dynamic>>? _added, _info;
+  Map<String, Map<String, dynamic>>? _added, _info, _checks, _photos;
   List<Place>? _all;
 
   static Map<String, Map<String, dynamic>> _read(String key) {
@@ -59,6 +63,10 @@ class Places extends ChangeNotifier {
 
   Map<String, Map<String, dynamic>> get _addedDocs => _added ??= _read(_addedKey);
   Map<String, Map<String, dynamic>> get _infoDocs => _info ??= _read(_infoKey);
+  Map<String, Map<String, dynamic>> get _checkDocs => _checks ??= _read(_checksKey);
+
+  /// Chỉ có giờ đổi ảnh, không có ảnh.
+  Map<String, Map<String, dynamic>> get _photoDocs => _photos ??= _read(_photosKey);
 
   List<Place> get all => _all ??= List.unmodifiable(_merge());
 
@@ -77,11 +85,23 @@ class Places extends ChangeNotifier {
     }
   }
 
-  Place _withInfo(Place p) => _infoDocs[p.id] == null ? p : p.withInfo(_infoDocs[p.id]!);
+  Place _withInfo(Place p) {
+    final own = _infoDocs[p.id] == null ? p : p.withInfo(_infoDocs[p.id]!);
+    final checked = DateTime.tryParse('${_checkDocs[p.id]?['verified_at'] ?? ''}');
+    final photo = '${_photoDocs[p.id]?['updated_at'] ?? ''}';
+    return checked == null && photo.isEmpty
+        ? own
+        : own.withCheck(verifiedAt: checked, photoAt: photo.isEmpty ? null : photo);
+  }
 
   bool isAdded(String id) => _addedDocs.containsKey(id);
 
-  void _set({Map<String, Map<String, dynamic>>? added, Map<String, Map<String, dynamic>>? info}) {
+  void _set({
+    Map<String, Map<String, dynamic>>? added,
+    Map<String, Map<String, dynamic>>? info,
+    Map<String, Map<String, dynamic>>? checks,
+    Map<String, Map<String, dynamic>>? photos,
+  }) {
     if (added != null) {
       _added = added;
       StorageService.setString(_addedKey, jsonEncode(added));
@@ -90,6 +110,14 @@ class Places extends ChangeNotifier {
       _info = info;
       StorageService.setString(_infoKey, jsonEncode(info));
     }
+    if (checks != null) {
+      _checks = checks;
+      StorageService.setString(_checksKey, jsonEncode(checks));
+    }
+    if (photos != null) {
+      _photos = photos;
+      StorageService.setString(_photosKey, jsonEncode(photos));
+    }
     _all = null;
     notifyListeners();
   }
@@ -97,20 +125,41 @@ class Places extends ChangeNotifier {
   Future<void> refresh({bool force = false}) async {
     final last = DateTime.tryParse(StorageService.getString(_timeKey) ?? '');
     if (!force && last != null && DateTime.now().difference(last).abs() < _every) return;
-    final [added, info] = await Future.wait([
+    final [added, info, checks, photos] = await Future.wait([
       FirestoreRest.list(collection),
       FirestoreRest.list(infoCollection),
+      FirestoreRest.list(checksCollection),
+      FirestoreRest.list('place_photos', only: 'updated_at'),
     ]);
     // Mất mạng, hoặc Firebase còn quy tắc cũ: giữ bản đã lưu.
     if (added == null || info == null) return;
     StorageService.setString(_timeKey, DateTime.now().toIso8601String());
-    _set(added: added, info: info);
+    // Hai phần sau có thể chưa đọc được khi Firebase chưa dán quy tắc mới.
+    _set(added: added, info: info, checks: checks, photos: photos);
   }
 
   Future<void> saveInfo(String id, Map<String, dynamic> info, String idToken) async {
     await FirestoreRest.setDoc('$infoCollection/$id', info, idToken);
     _set(info: {..._infoDocs, id: info});
   }
+
+  /// Đánh dấu đã kiểm tra hôm nay, hoặc bỏ dấu.
+  Future<void> setVerified(String id, bool verified, String idToken) async {
+    final checks = {..._checkDocs}..remove(id);
+    if (verified) {
+      final data = {'verified_at': DateTime.now().toUtc().toIso8601String()};
+      await FirestoreRest.setDoc('$checksCollection/$id', data, idToken);
+      checks[id] = data;
+    } else {
+      await FirestoreRest.deleteDoc('$checksCollection/$id', idToken);
+    }
+    _set(checks: checks);
+  }
+
+  void setPhoto(String id, String? at) => _set(photos: {
+        ...{..._photoDocs}..remove(id),
+        if (at != null) id: {'updated_at': at},
+      });
 
   Future<void> add(String id, Map<String, dynamic> data, String idToken) async {
     await FirestoreRest.setDoc('$collection/$id', data, idToken);
@@ -125,6 +174,11 @@ class Places extends ChangeNotifier {
   }
 
   @visibleForTesting
-  void debugSet({Map<String, Map<String, dynamic>> added = const {}, Map<String, Map<String, dynamic>> info = const {}}) =>
-      _set(added: {...added}, info: {...info});
+  void debugSet({
+    Map<String, Map<String, dynamic>> added = const {},
+    Map<String, Map<String, dynamic>> info = const {},
+    Map<String, Map<String, dynamic>> checks = const {},
+    Map<String, Map<String, dynamic>> photos = const {},
+  }) =>
+      _set(added: {...added}, info: {...info}, checks: {...checks}, photos: {...photos});
 }

@@ -70,7 +70,7 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
     if (_searching) return [for (final s in _found) if (s.point case final p?) p];
     return switch (_filter) {
       'all' => mapPoints,
-      'saved' => mapPoints.where((p) => Favorites.instance.contains(p.id)).toList(),
+      'saved' => mapPoints.where((p) => Favorites.instance.contains(p.id) || Favorites.instance.contains(placeOf(p)?.id ?? '')).toList(),
       'audio' => mapPoints.where((p) => audioGuideFor(p.id) != null).toList(),
       'open' => mapPoints.where((p) => p.isOpen() == true).toList(),
       _ => mapPoints.where((p) => p.category == _filter).toList(),
@@ -376,6 +376,8 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
     }
     final id = MapFocus.pointId.value;
     if (id == null) return;
+    final directions = MapFocus.directions;
+    MapFocus.directions = false;
     final point = mapPoints.where((p) => p.id == id).firstOrNull;
     MapFocus.pointId.value = null;
     if (point == null) return;
@@ -386,6 +388,8 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
       _selected = point;
     });
     _mapController.move(point.position, math.max(_mapController.camera.zoom, 15.5), offset: const Offset(0, -90));
+    // Đảo Bé phải đi tàu: chỉ mở bảng có nút xem bến.
+    if (directions && !point.needsBoat) _startNavigation(point);
   }
 
   @override

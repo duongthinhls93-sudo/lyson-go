@@ -3,13 +3,14 @@ import '../../../core/services/search_keyword.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:url_launcher/url_launcher.dart';
 import '../../../core/data/service_kinds.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../map/data/map_focus.dart';
 import '../data/places.dart';
-import '../data/sample_places.dart' show vnTime;
-import '../widgets/availability_badge.dart';
+import '../widgets/place_card.dart';
+import '../widgets/place_facts.dart';
+import '../../../core/services/here.dart';
+import '../../../core/widgets/favorite_button.dart';
 import '../../../core/widgets/not_found_view.dart';
 import '../../../core/widgets/home_leading.dart';
 
@@ -26,6 +27,7 @@ class _PlaceDetailScreenState extends State<PlaceDetailScreen> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) => SearchKeyword.clear());
+    Here.instance.refresh();
   }
 
   @override
@@ -41,7 +43,30 @@ class _PlaceDetailScreenState extends State<PlaceDetailScreen> {
     return Scaffold(
       body: CustomScrollView(
         slivers: [
-          SliverAppBar(leading: homeLeading(context), pinned: true, backgroundColor: AppColors.ground),
+          SliverAppBar(
+            leading: homeLeading(context),
+            pinned: true,
+            backgroundColor: AppColors.ground,
+            actions: [
+              Padding(
+                padding: const EdgeInsets.only(right: 10),
+                child: FavoriteButton(id: place.id, name: place.shownName),
+              ),
+            ],
+          ),
+          if (place.photoAt != null)
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 4, 20, 14),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(18),
+                  child: AspectRatio(
+                    aspectRatio: 4 / 3,
+                    child: PlacePhoto(place, empty: const ColoredBox(color: AppColors.placeholder)),
+                  ),
+                ),
+              ),
+            ),
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(20, 4, 20, 20),
@@ -51,53 +76,47 @@ class _PlaceDetailScreenState extends State<PlaceDetailScreen> {
                   Text(place.shownName, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700)),
                   const SizedBox(height: 6),
                   _categoryBadge(place.category),
-                  AvailabilityBadge(place),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 10),
+                  VerifiedLine(place, full: true),
+                  const SizedBox(height: 14),
+                  PriceLine(place),
+                  const SizedBox(height: 10),
+                  PlaceStatus(place),
+                  const SizedBox(height: 16),
+                  PlaceActions(place),
+                  const SizedBox(height: 8),
+                  AddToTripButton(place),
+                  const SizedBox(height: 18),
                   Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Icon(LucideIcons.messageSquareText, size: 18, color: AppColors.muted),
-                      const SizedBox(width: 6),
-                      Text(
-                        say('Chưa có đánh giá', 'No reviews yet'),
-                        style: TextStyle(fontSize: 14, color: AppColors.muted),
-                      ),
+                      const Icon(LucideIcons.mapPin, size: 18, color: AppColors.muted),
+                      const SizedBox(width: 8),
+                      Expanded(child: PlaceWhere(place, text: place.shownAddress)),
                     ],
                   ),
-                  const SizedBox(height: 16),
-                  _infoRow(LucideIcons.mapPin, place.shownAddress),
                   if (place.hasPhone) ...[
                     const SizedBox(height: 10),
                     _infoRow(LucideIcons.phone, place.phone),
                   ],
-                  if (place.hours.isNotEmpty) ...[
-                    const SizedBox(height: 10),
-                    _infoRow(LucideIcons.clock, place.shownHours),
-                  ],
                   const SizedBox(height: 10),
-                  _infoRow(LucideIcons.banknote, place.shownPrice),
+                  _infoRow(LucideIcons.messageSquareText, say('Chưa có đánh giá', 'No reviews yet')),
                   if (pointOf(place.id) case final point?) ...[
-                    const SizedBox(height: 14),
-                    OutlinedButton.icon(
+                    const SizedBox(height: 6),
+                    TextButton.icon(
                       onPressed: () {
                         MapFocus.pointId.value = point.id;
                         context.go('/map');
                       },
+                      style: TextButton.styleFrom(padding: EdgeInsets.zero, minimumSize: const Size(44, 44)),
                       icon: const Icon(LucideIcons.map, size: 18),
                       label: Text(say('Xem trên bản đồ', 'See on the map')),
-                      style: OutlinedButton.styleFrom(minimumSize: const Size(double.infinity, 48)),
-                    ),
-                  ],
-                  if (place.updatedAt case final at?) ...[
-                    const SizedBox(height: 10),
-                    Text(
-                      say('Cơ sở tự cập nhật ngày ', 'Updated by the owner on ') +
-                          dayMonth(vnTime(at).day, vnTime(at).month),
-                      style: const TextStyle(fontSize: 13, color: AppColors.muted),
                     ),
                   ],
                   if (place.description.isNotEmpty) ...[
                   const SizedBox(height: 20),
                   Container(
+                    width: double.infinity,
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
                       color: Colors.white,
@@ -132,49 +151,6 @@ class _PlaceDetailScreenState extends State<PlaceDetailScreen> {
                     )).toList(),
                   ),
                   ],
-                  const SizedBox(height: 24),
-                  if (place.hasPhone) ...[
-                    SizedBox(
-                      width: double.infinity,
-                      child: ElevatedButton.icon(
-                        onPressed: () => _openZalo(context, place.phone),
-                        icon: const Icon(LucideIcons.messageCircle, size: 18),
-                        label: Text('${_actionLabel(place.category)} ${say('qua', 'on')} Zalo'),
-                        style: ElevatedButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(vertical: 14),
-                          textStyle: const TextStyle(fontFamily: AppTheme.fontFamily, fontSize: 16, fontWeight: FontWeight.w700),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-                    SizedBox(
-                      width: double.infinity,
-                      child: OutlinedButton.icon(
-                        onPressed: () => _makeCall(context, place.phone),
-                        icon: const Icon(LucideIcons.phone, size: 18),
-                        label: Text(say('Gọi ${place.phone}', 'Call ${place.phone}')),
-                        style: OutlinedButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(vertical: 14),
-                          side: const BorderSide(color: AppColors.teal),
-                          foregroundColor: AppColors.teal,
-                          textStyle: const TextStyle(fontFamily: AppTheme.fontFamily, fontSize: 14, fontWeight: FontWeight.w600),
-                        ),
-                      ),
-                    ),
-                  ] else
-                    Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.all(14),
-                      decoration: BoxDecoration(
-                        color: AppColors.teal.withValues(alpha: 0.06),
-                        borderRadius: BorderRadius.circular(14),
-                      ),
-                      child: Text(
-                        say('Chưa có số liên hệ đã xác nhận. Thông tin đang được bổ sung.',
-                            'No confirmed phone number yet. We are working on it.'),
-                        style: TextStyle(fontSize: 14, height: 1.4),
-                      ),
-                    ),
                   const SizedBox(height: 40),
                 ],
               ),
@@ -213,39 +189,5 @@ class _PlaceDetailScreenState extends State<PlaceDetailScreen> {
         Expanded(child: Text(text, style: const TextStyle(fontSize: 14, height: 1.4))),
       ],
     );
-  }
-
-  Future<void> _makeCall(BuildContext context, String phone) async {
-    final cleaned = phone.replaceAll(RegExp(r'\s+'), '');
-    final uri = Uri.parse('tel:$cleaned');
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri);
-    } else if (context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(say('Gọi $phone', 'Call $phone')), backgroundColor: AppColors.teal),
-      );
-    }
-  }
-
-  Future<void> _openZalo(BuildContext context, String phone) async {
-    final cleaned = phone.replaceAll(RegExp(r'\s+'), '');
-    final zaloUri = Uri.parse('https://zalo.me/$cleaned');
-    if (await canLaunchUrl(zaloUri)) {
-      await launchUrl(zaloUri, mode: LaunchMode.externalApplication);
-    } else if (context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(say('Mở Zalo: $phone', 'Open Zalo: $phone')), backgroundColor: AppColors.teal),
-      );
-    }
-  }
-
-  String _actionLabel(String cat) {
-    switch (cat) {
-      case 'stay': return say('Đặt phòng', 'Book a room');
-      case 'eat': return say('Đặt bàn', 'Book a table');
-      case 'tour': return say('Đặt tour', 'Book a tour');
-      case 'bike': return say('Thuê xe', 'Rent');
-      default: return say('Liên hệ', 'Contact');
-    }
   }
 }

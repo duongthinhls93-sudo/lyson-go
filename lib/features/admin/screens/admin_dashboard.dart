@@ -91,7 +91,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
                 children: [
                   _buildHeader(),
                   const SizedBox(height: 20),
-                  if (_auth.rulesReady == false || (_auth.isOwner && _auth.partnersReady == false)) ...[
+                  if (_auth.rulesReady == false || (_auth.isOwner && [_auth.partnersReady, _auth.cardsReady].contains(false))) ...[
                     const UpdateRulesCard(),
                     const SizedBox(height: 20),
                   ],
@@ -115,6 +115,20 @@ class _AdminDashboardState extends State<AdminDashboard> {
                     onPressed: () => context.push('/admin/map'),
                     icon: const Icon(Icons.add_location_alt_outlined, size: 20),
                     label: const Text('Quản lý điểm trên bản đồ'),
+                    style: OutlinedButton.styleFrom(minimumSize: const Size(double.infinity, 48)),
+                  ),
+                  const SizedBox(height: 20),
+                  _sectionTitle('Xác minh và ảnh cơ sở'),
+                  const SizedBox(height: 4),
+                  const Text(
+                    'Gọi kiểm tra rồi đánh dấu đã xác minh. Đưa ảnh thật của cơ sở lên.',
+                    style: TextStyle(fontSize: 13, color: AppColors.muted),
+                  ),
+                  const SizedBox(height: 10),
+                  OutlinedButton.icon(
+                    onPressed: () => context.push('/admin/places'),
+                    icon: const Icon(Icons.verified_outlined, size: 20),
+                    label: const Text('Xác minh và thêm ảnh'),
                     style: OutlinedButton.styleFrom(minimumSize: const Size(double.infinity, 48)),
                   ),
                   if (_auth.isOwner) ...[

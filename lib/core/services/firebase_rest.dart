@@ -176,13 +176,14 @@ class FirestoreRest {
   }
 
   /// Mọi tài liệu trong một collection, theo mã. Null nếu không tải được.
-  static Future<Map<String, Map<String, dynamic>>?> list(String collection, {String? idToken}) async {
+  /// [only]: chỉ lấy mục này của mỗi tài liệu, để khỏi tải phần nặng.
+  static Future<Map<String, Map<String, dynamic>>?> list(String collection, {String? idToken, String? only}) async {
     final docs = <String, Map<String, dynamic>>{};
     var page = '';
     try {
       do {
         final resp = await http
-            .get(Uri.parse('${_docUrl(collection)}?key=${FirebaseConfig.apiKey}&pageSize=300'
+            .get(Uri.parse('${_docUrl(collection)}?key=${FirebaseConfig.apiKey}&pageSize=300${only == null ? '' : '&mask.fieldPaths=$only'}'
                 '${page.isEmpty ? '' : '&pageToken=${Uri.encodeQueryComponent(page)}'}'),
                 headers: _auth(idToken))
             .timeout(const Duration(seconds: 10));

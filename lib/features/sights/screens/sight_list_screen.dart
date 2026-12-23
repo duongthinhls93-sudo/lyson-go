@@ -5,6 +5,10 @@ import '../../../core/services/favorites.dart';
 import '../../../core/services/language.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/language_switch.dart';
+import '../../../core/widgets/section_title.dart';
+import '../../booking/data/places.dart';
+import '../../booking/data/sample_places.dart' show Place;
+import '../../booking/widgets/place_card.dart';
 import '../data/sights.dart';
 import '../widgets/sight_card.dart';
 import '../../../core/widgets/home_leading.dart';
@@ -33,23 +37,25 @@ class SightListScreen extends StatelessWidget {
         actions: const [Padding(padding: EdgeInsets.only(right: 14), child: LanguageSwitch())],
       ),
       body: ListenableBuilder(
-        listenable: Favorites.instance,
+        listenable: Listenable.merge([Favorites.instance, Places.instance]),
         builder: (context, _) {
           final shown = savedOnly ? sights.where((s) => Favorites.instance.contains(s.id)).toList() : sights;
+          final places = savedOnly ? allPlaces.where((p) => Favorites.instance.contains(p.id)).toList() : const <Place>[];
+          final none = shown.isEmpty && places.isEmpty;
           return ListView(
             padding: const EdgeInsets.fromLTRB(18, 8, 18, 32),
             children: [
-              if (shown.isEmpty)
+              if (none)
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 48, horizontal: 12),
                   child: Text(
-                    say('Bạn chưa lưu địa điểm nào. Bấm hình trái tim trên ảnh để lưu lại đây.',
-                        'You have no saved places yet. Tap the heart on a photo to keep it here.'),
+                    say('Bạn chưa lưu địa điểm nào. Bấm hình trái tim để lưu lại đây.',
+                        'You have no saved places yet. Tap a heart to keep it here.'),
                     textAlign: TextAlign.center,
                     style: const TextStyle(fontSize: 15, height: 1.5, color: AppColors.muted),
                   ),
                 ),
-              if (savedOnly && shown.isEmpty)
+              if (savedOnly && none)
                 OutlinedButton(onPressed: () => context.push('/sights'), child: Text(say('Xem điểm đến', 'See places'))),
               LayoutBuilder(
                 builder: (_, box) => Wrap(
@@ -58,6 +64,12 @@ class SightListScreen extends StatelessWidget {
                   children: [for (final s in shown) SightCard(sight: s, width: (box.maxWidth - 14) / 2)],
                 ),
               ),
+              if (places.isNotEmpty) ...[
+                if (shown.isNotEmpty) const SizedBox(height: 26),
+                SectionTitle(say('Cơ sở dịch vụ', 'Stays, food and services')),
+                const SizedBox(height: 12),
+                for (final p in places) Padding(padding: const EdgeInsets.only(bottom: 14), child: PlaceCard(p)),
+              ],
               if (!savedOnly) ...[
                 const SizedBox(height: 24),
                 OutlinedButton.icon(

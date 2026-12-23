@@ -14,3 +14,5 @@ Future<void> shareImage(Uint8List png, String name) async {}
 void saveImage(Uint8List png, String name) {}
 
 Future<Uint8List?> pickPhoto() async => null;
+
+Future<Uint8List?> pickCover(int width, int height, int maxBytes) async => null;

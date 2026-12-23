@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:url_launcher/url_launcher.dart';
 import '../../../core/services/language.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/utils/contact.dart';
 import '../../../core/utils/open_hours.dart';
 import '../../../core/widgets/favorite_button.dart';
 import '../../../core/widgets/pressable.dart';
 import '../../booking/data/places.dart';
 import '../../booking/screens/booking_screen.dart';
 import '../../booking/widgets/availability_badge.dart';
+import '../../booking/widgets/place_facts.dart';
 import '../../listen/data/audio_guides.dart' show audioGuideFor, listenFromApp;
 import '../../sights/data/sights.dart';
 import '../data/map_data.dart';
@@ -42,6 +43,10 @@ class PlaceSheet extends StatelessWidget {
     final phone = place == null ? point.phone : (place.hasPhone ? place.phone : '');
     final about = point.shownDescription.isNotEmpty ? point.shownDescription : place?.shownDescription ?? '';
     final detail = place != null ? '/place/${place.id}' : (sight == null ? null : '/sight/${sight.id}');
+    final icon = ColoredBox(
+      color: AppColors.tealLight,
+      child: Icon(pointIcon(point), size: 30, color: AppColors.teal),
+    );
     final actions = [
       point.needsBoat
           ? _Action(LucideIcons.ship, say('Xem bến tàu', 'Go to port'), onShowPort, main: true)
@@ -50,7 +55,7 @@ class PlaceSheet extends StatelessWidget {
         _Action(
           LucideIcons.phone,
           say('Gọi', 'Call'),
-          () => launchUrl(Uri(scheme: 'tel', path: phone.replaceAll(RegExp(r'[^0-9+]'), ''))),
+          () => callPhone(context, phone),
         ),
       if (point.id == 'sight_cang')
         _Action(LucideIcons.clock, say('Lịch tàu', 'Ferry times'), () => BookingScreen.open(context, 'tau'))
@@ -87,17 +92,24 @@ class PlaceSheet extends StatelessWidget {
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(14),
-                  child: SizedBox.square(
-                    dimension: 88,
-                    child: sight?.thumb == null
-                        ? ColoredBox(
-                            color: AppColors.tealLight,
-                            child: Icon(pointIcon(point), size: 30, color: AppColors.teal),
-                          )
-                        : Image.asset(sight!.thumb!, fit: BoxFit.cover, excludeFromSemantics: true),
-                  ),
+                Stack(
+                  children: [
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(14),
+                      child: SizedBox.square(
+                        dimension: 88,
+                        child: sight?.thumb == null
+                            ? (place == null ? icon : PlacePhoto(place, empty: icon))
+                            : Image.asset(sight!.thumb!, fit: BoxFit.cover, excludeFromSemantics: true),
+                      ),
+                    ),
+                    if (sight != null || place != null)
+                      Positioned(
+                        top: 0,
+                        right: 0,
+                        child: FavoriteButton(id: place?.id ?? point.id, name: point.shownName),
+                      ),
+                  ],
                 ),
                 const SizedBox(width: 14),
                 Expanded(
@@ -154,6 +166,8 @@ class PlaceSheet extends StatelessWidget {
                             phone.isEmpty ? say('Chưa có số điện thoại', 'No phone number yet') : phone),
                       if (place != null && place.hasPrice) _line(LucideIcons.banknote, place.shownPrice),
                       if (place != null) AvailabilityBadge(place),
+                      if (place?.verifiedAt != null)
+                        Padding(padding: const EdgeInsets.only(top: 6), child: VerifiedLine(place!)),
                       if (guide != null)
                         Pressable(
                           onTap: () => context.push('/listen/${point.id}', extra: listenFromApp),
@@ -176,7 +190,6 @@ class PlaceSheet extends StatelessWidget {
                     ],
                   ),
                 ),
-                if (sight != null) FavoriteButton(id: point.id, name: point.shownName, background: AppColors.ground),
               ],
             ),
             const SizedBox(height: 10),

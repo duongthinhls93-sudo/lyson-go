@@ -127,10 +127,12 @@ class FakeFirebase {
     final read = r.method == 'GET';
     final allowed = newRules &&
         switch (doc) {
-          'meta/partners' => partnerRules,
+          'meta/partners' || 'meta/cards' => partnerRules,
           _ when group == 'map_points' => read || admin,
           _ when group == 'places' => partnerRules && (read || owner),
           _ when group == 'place_info' => partnerRules && (read || admin || runs.contains(id)),
+          _ when group == 'place_checks' => partnerRules && (read || admin),
+          _ when group == 'place_photos' => partnerRules && (read || admin || runs.contains(id)),
           _ when group == 'partners' => partnerRules && (owner || (id == who && r.method != 'PATCH')),
           _ when group == 'partner_requests' =>
             partnerRules && (owner || (id == users[who]?['uid'] && (read || verified == 'true'))),

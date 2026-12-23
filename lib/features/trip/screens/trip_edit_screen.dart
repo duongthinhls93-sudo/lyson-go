@@ -90,6 +90,8 @@ class _TripEditScreenState extends State<TripEditScreen> {
       back: keepBack ? _old.back : null,
       note: _old?.note ?? '',
       skipped: _old?.skipped ?? const {},
+      // Chuyến cũ đã đi xong thì chuyến mới không mang theo nơi cũ.
+      places: _old == null || TripStore.isOver(_old) ? const {} : _old.places,
     ));
     // Sửa từ trang chuyến đi thì quay lại đó, còn lại mở trang chuyến đi.
     if (_old != null && context.canPop() && widget.query.isEmpty) {

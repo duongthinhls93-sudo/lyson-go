@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
-import 'package:url_launcher/url_launcher.dart';
 import '../../../core/data/spots.dart';
+import '../../../core/services/here.dart';
 import '../../../core/services/language.dart';
 import '../../../core/services/search_keyword.dart';
 import '../../../core/widgets/search_notes.dart';
@@ -15,7 +15,8 @@ import '../../ferry/widgets/ferry_alerts.dart';
 import '../../ferry/widgets/ferry_section.dart';
 import '../../specialty/widgets/specialty_link.dart';
 import '../data/places.dart';
-import '../widgets/availability_badge.dart';
+import '../widgets/place_card.dart';
+import '../widgets/place_facts.dart' show metersTo;
 import '../data/sample_places.dart';
 import '../../../core/widgets/pressable.dart';
 import '../../../core/widgets/choice_pill.dart';
@@ -43,6 +44,7 @@ class _BookingScreenState extends State<BookingScreen> {
 
   /// Null là để app tự xếp: theo tên, hoặc theo đúng ý khách vừa tìm.
   String? _sortBy;
+  bool _locating = false;
   final _search = KeywordController();
 
   @override
@@ -50,6 +52,7 @@ class _BookingScreenState extends State<BookingScreen> {
     super.initState();
     BookingScreen.requestedSegment.addListener(_applyRequestedSegment);
     _applyRequestedSegment();
+    Here.instance.refresh();
   }
 
   void _applyRequestedSegment() {
@@ -77,7 +80,7 @@ class _BookingScreenState extends State<BookingScreen> {
   @override
   Widget build(BuildContext context) =>
       ListenableBuilder(
-        listenable: Listenable.merge([AppLanguage.changes, Places.instance, SearchKeyword.text]),
+        listenable: Listenable.merge([AppLanguage.changes, Places.instance, SearchKeyword.text, Here.instance]),
         builder: (context, _) => _page(context),
       );
 
@@ -186,8 +189,13 @@ class _BookingScreenState extends State<BookingScreen> {
       places.sort((a, b) => a.name.compareTo(b.name));
     } else if (_sortBy == 'price_low') {
       places.sort(comparePrice);
-    } else if (_sortBy == 'reviews') {
-      places.sort((a, b) => b.reviewCount.compareTo(a.reviewCount));
+    } else if (_sortBy == 'near') {
+      // Nơi chưa có vị trí xếp cuối, theo tên.
+      final away = {for (final p in places) p.id: metersTo(p) ?? double.infinity};
+      places.sort((a, b) {
+        final byDistance = away[a.id]!.compareTo(away[b.id]!);
+        return byDistance != 0 ? byDistance : a.name.compareTo(b.name);
+      });
     }
     return places;
   }
@@ -222,7 +230,13 @@ class _BookingScreenState extends State<BookingScreen> {
         const SizedBox(height: 12),
         _buildAreaFilter(),
         const SizedBox(height: 8),
-        _buildSortChips(_sortBy ?? _autoSort(search)),
+        _buildSortChips(_sortBy ?? _autoSort(search), near: onMap > 0),
+        if (Here.instance.onIsland != null && onMap > 0)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Text(say('Khoảng cách tính theo đường thẳng, đường đi thật sẽ dài hơn.', 'Distances are in a straight line. The road is longer.'),
+                style: const TextStyle(fontSize: 12.5, color: AppColors.muted)),
+          ),
         const SizedBox(height: 12),
         if (search != null) SearchNotes(search),
         if (onMap > 0) ...[
@@ -264,7 +278,7 @@ class _BookingScreenState extends State<BookingScreen> {
             ),
           )
         else
-          ...places.map((p) => _buildPlaceCard(p)),
+          for (final p in places) Padding(padding: const EdgeInsets.only(bottom: 14), child: PlaceCard(p)),
       ],
     );
   }
@@ -286,7 +300,29 @@ class _BookingScreenState extends State<BookingScreen> {
         onTap: () => setState(() => _areaFilter = value),
       );
 
-  Widget _buildSortChips(String current) {
+  /// Bấm "Gần nhất" mới hỏi quyền xem vị trí.
+  Future<void> _sortNear() async {
+    final messenger = ScaffoldMessenger.of(context);
+    if (Here.instance.onIsland == null) {
+      setState(() => _locating = true);
+      final found = await Here.instance.ask();
+      if (!mounted) return;
+      setState(() => _locating = false);
+      if (Here.instance.onIsland == null) {
+        messenger.showSnackBar(SnackBar(
+          content: Text(found
+              ? say('Bạn đang không ở Lý Sơn, nên app chưa tính khoảng cách.',
+                  'You are not on Lý Sơn, so distances are not shown.')
+              : say('Chưa lấy được vị trí. Bạn bật định vị và cho phép app dùng vị trí rồi thử lại.',
+                  'Could not find your location. Turn on location and allow the app to use it, then try again.')),
+        ));
+        return;
+      }
+    }
+    setState(() => _sortBy = 'near');
+  }
+
+  Widget _buildSortChips(String current, {required bool near}) {
     return Wrap(
       spacing: 8,
       runSpacing: 8,
@@ -295,6 +331,14 @@ class _BookingScreenState extends State<BookingScreen> {
         Text(say('Sắp xếp', 'Sort'), style: TextStyle(fontSize: 13, color: AppColors.muted)),
         _sortChip(say('Tên A–Z', 'Name A–Z'), 'name', current),
         _sortChip(say('Giá thấp trước', 'Lowest price'), 'price_low', current),
+        if (near)
+          ChoicePill(
+            label: _locating ? say('Đang tìm vị trí', 'Finding you') : say('Gần nhất', 'Nearest'),
+            selected: current == 'near',
+            onTap: () {
+              if (!_locating) _sortNear();
+            },
+          ),
       ],
     );
   }
@@ -304,126 +348,4 @@ class _BookingScreenState extends State<BookingScreen> {
         selected: current == value,
         onTap: () => setState(() => _sortBy = value),
       );
-
-  Widget _buildPlaceCard(Place p) {
-    final actionLabel = switch (p.category) {
-      'stay' => say('Đặt phòng', 'Book a room'),
-      'eat' => say('Đặt bàn', 'Book a table'),
-      'tour' => say('Đặt tour', 'Book a tour'),
-      'bike' => say('Thuê xe', 'Rent'),
-      _ => say('Liên hệ', 'Contact'),
-    };
-
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: Pressable(
-        onTap: () => context.push('/place/${p.id}'),
-        child: Container(
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(18),
-            boxShadow: AppShadows.card,
-          ),
-          clipBehavior: Clip.antiAlias,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(p.shownName, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
-                              const SizedBox(height: 2),
-                              Text(p.shownArea, style: const TextStyle(fontSize: 13, color: AppColors.muted)),
-                              const SizedBox(height: 4),
-                              if (p.tags.isNotEmpty)
-                                Text(p.shownTags, style: const TextStyle(fontSize: 13, color: AppColors.textSecondary)),
-                              AvailabilityBadge(p),
-                            ],
-                          ),
-                        ),
-                        const Icon(LucideIcons.chevronRight, color: AppColors.muted),
-                      ],
-                    ),
-                    const SizedBox(height: 12),
-                    Text(
-                      p.shownPrice,
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: p.hasPrice ? FontWeight.w700 : FontWeight.w500,
-                        color: p.hasPrice ? AppColors.text : AppColors.muted,
-                      ),
-                    ),
-                    if (p.hasPhone) ...[
-                      const SizedBox(height: 10),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: _quickActionButton(
-                              icon: LucideIcons.messageCircle,
-                              label: actionLabel,
-                              onTap: () => _openZalo(p.phone),
-                            ),
-                          ),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: _quickActionButton(
-                              icon: LucideIcons.phone,
-                              label: say('Gọi', 'Call'),
-                              onTap: () => _makeCall(p.phone),
-                              outlined: true,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _quickActionButton({
-    required IconData icon,
-    required String label,
-    required VoidCallback onTap,
-    bool outlined = false,
-  }) {
-    final style = ButtonStyle(
-      minimumSize: const WidgetStatePropertyAll(Size(0, 44)),
-      padding: const WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 10, vertical: 8)),
-    );
-    final leading = Icon(icon, size: 18);
-    return outlined
-        ? OutlinedButton.icon(onPressed: onTap, icon: leading, label: Text(label), style: style)
-        : ElevatedButton.icon(onPressed: onTap, icon: leading, label: Text(label), style: style);
-  }
-
-  Future<void> _openZalo(String phone) async {
-    final cleaned = phone.replaceAll(RegExp(r'\s+'), '');
-    final uri = Uri.parse('https://zalo.me/$cleaned');
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri, mode: LaunchMode.externalApplication);
-    }
-  }
-
-  Future<void> _makeCall(String phone) async {
-    final cleaned = phone.replaceAll(RegExp(r'\s+'), '');
-    final uri = Uri(scheme: 'tel', path: cleaned);
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri);
-    }
-  }
 }

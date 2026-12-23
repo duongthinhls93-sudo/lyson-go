@@ -9,6 +9,7 @@ import '../../auth/widgets/login_form.dart';
 import '../../booking/data/places.dart';
 import '../../booking/data/sample_places.dart';
 import '../../booking/widgets/availability_badge.dart';
+import '../widgets/place_photo_editor.dart';
 import '../data/partner_access.dart';
 import 'partner_edit_screen.dart';
 
@@ -259,6 +260,8 @@ class _PartnerScreenState extends State<PartnerScreen> {
             },
             style: const TextStyle(fontSize: 13, height: 1.4, color: AppColors.muted),
           ),
+          const Divider(height: 28),
+          PlacePhotoEditor(p),
           const Divider(height: 28),
           _line(LucideIcons.banknote, p.hasPrice ? p.priceRange : 'Chưa có giá'),
           _line(LucideIcons.phone, p.hasPhone ? p.phone : 'Chưa có số điện thoại'),

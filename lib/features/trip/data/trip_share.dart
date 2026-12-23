@@ -12,6 +12,7 @@ String tripShareUrl(TripPlan p) {
   final data = [
     1, p.startIso, p.days, p.people, //
     [for (final i in p.interests) i.name], p.vehicle.name, leg(p.out), leg(p.back), p.skipped.toList(),
+    if (p.places.isNotEmpty) p.places.toList(),
   ];
   return '$tripShareBase${base64Url.encode(utf8.encode(jsonEncode(data))).replaceAll('=', '')}';
 }
@@ -45,6 +46,10 @@ TripPlan? tripFromCode(String code) {
       skipped: {
         for (final id in j[8] as List)
           if (activities.containsKey(id)) id as String,
+      },
+      places: {
+        for (final id in (j.length > 9 ? j[9] as List : const []).take(20))
+          if (id is String && RegExp(r'^[A-Za-z0-9_]{1,40}$').hasMatch(id)) id,
       },
     );
   } catch (_) {

@@ -8,6 +8,9 @@ class MapFocus {
   MapFocus._();
   static final pointId = ValueNotifier<String?>(null);
 
+  /// Đặt true trước khi đặt [pointId] để chỉ đường luôn, khỏi bấm thêm lần nữa.
+  static bool directions = false;
+
   /// Yêu cầu mở sẵn một lớp, ví dụ 'util' (Tiện ích).
   static final layer = ValueNotifier<String?>(null);
 
