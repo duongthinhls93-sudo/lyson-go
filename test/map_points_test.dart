@@ -81,28 +81,33 @@ void main() {
     expect(mapPoints.any((p) => p.id == 'shop_market'), isFalse);
   });
 
-  test('tên trên bản đồ không đè nhau; đang lọc thì không giấu điểm nào', () {
+  test('điểm sát nhau gom thành cụm, không mất điểm nào, tên không đè nhau', () {
     for (final scale in [4000.0, 12000.0, 90000.0]) {
       Offset at(MapPoint p) => Offset(p.position.longitude * scale, -p.position.latitude * scale);
-      final all = layoutPoints(mapPoints, at: at, keepAll: false);
-      final ids = all.map((e) => e.point.id).toSet();
-      for (final p in mapPoints.where((p) => p.category == 'sight')) {
-        expect(ids, contains(p.id));
+      final all = layoutPoints(mapPoints, at: at);
+      final ids = [for (final g in all) for (final p in g.points) p.id];
+      expect(ids.length, mapPoints.length);
+      expect(ids.toSet(), mapPoints.map((p) => p.id).toSet());
+      // Hai chấm bất kỳ cách nhau đủ để bấm trúng.
+      for (final (i, a) in all.indexed) {
+        for (final b in all.skip(i + 1)) {
+          expect((groupCenter(a.points, at) - groupCenter(b.points, at)).distance, greaterThanOrEqualTo(28));
+        }
       }
-      expect(layoutPoints(mapPoints, at: at, keepAll: true).length, mapPoints.length);
     }
     // Khung nhìn ban đầu trên điện thoại 390 px: các điểm chính đều có tên.
     Offset start(MapPoint p) => Offset((p.position.longitude - 109.0713) * 4405, -p.position.latitude * 4569);
-    final named = layoutPoints(mapPoints, at: start, keepAll: false, screenWidth: 390).where((e) => e.side != null);
+    final named = layoutPoints(mapPoints, at: start, screenWidth: 390).where((e) => e.side != null);
     expect(
-      named.map((e) => e.point.id),
+      named.map((e) => e.points.first.id),
       containsAll(['sight_daobe', 'sight_tovo', 'sight_chuahang', 'sight_thoiloi', 'sight_hangcau', 'sight_cang']),
     );
     Offset far(MapPoint p) => Offset(p.position.longitude * 1e6, -p.position.latitude * 1e6);
-    expect(layoutPoints(mapPoints, at: far, keepAll: false).every((e) => e.side != null), isTrue);
+    expect(layoutPoints(mapPoints, at: far).every((e) => e.side != null && e.points.length == 1), isTrue);
     Offset same(MapPoint p) => const Offset(200, 200);
-    final stacked = layoutPoints(mapPoints, at: same, keepAll: true, selectedId: 'util_fuel');
-    expect(stacked.last.point.id, 'util_fuel');
+    final stacked = layoutPoints(mapPoints, at: same, selectedId: 'util_fuel');
+    expect(stacked.length, 2, reason: 'điểm đang chọn đứng riêng, còn lại một cụm');
+    expect(stacked.last.points.single.id, 'util_fuel');
     expect(stacked.last.side, isNotNull);
   });
 

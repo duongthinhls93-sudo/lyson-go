@@ -61,7 +61,7 @@ void main() {
       'p2': _pin('Khách sạn Thử', 'stay', place: 'h4', phone: '0987 654 321'),
     });
     expect((placeById('p1')!.phone, placeById('p1')!.category), ('0912 345 678', 'eat'));
-    expect(searchSpots('quan thu').single.point?.id, 'p1');
+    expect(searchSpots('quan thu').first.point?.id, 'p1');
     // Đã gắn với cơ sở có sẵn: bổ sung số điện thoại còn thiếu, không thêm cơ sở mới.
     expect(placeById('p2'), isNull);
     expect(placeById('h4')!.phone, '0987 654 321');
@@ -87,6 +87,119 @@ void main() {
     expect({for (final s in searchSpots('hotel')) s.id}, {for (final s in searchSpots('khách sạn')) s.id});
     expect(searchSpots('lưu trú').where((s) => s.category == 'stay').length,
         allPlaces.where((p) => p.category == 'stay').length);
+  });
+
+  test('tìm kiếm hiểu ý, không cần đúng thứ tự từ', () {
+    List<String> ids(String q) => [for (final s in searchSpots(q)) s.id];
+    // Đảo từ, có dấu hay không dấu đều ra như nhau.
+    for (final group in [
+      ['tour đảo bé', 'Đảo Bé tour', 'dao be tour', 'TOUR DAO BE'],
+      ['Khách sạn gần cảng', 'gần cảng khách sạn', 'khach san gan cang'],
+      ['Homestay Đảo Bé giá rẻ', 'giá rẻ homestay đảo bé', 'homestay dao be gia re'],
+      ['Quán ăn hải sản', 'hải sản quán ăn', 'quan an hai san'],
+      ['Chỗ ngắm hoàng hôn', 'hoàng hôn', 'cho ngam hoang hon', 'nơi xem mặt trời lặn'],
+      ['Thuê xe dưới 150 nghìn', 'thuê xe dưới 150k', 'thue xe duoi 150.000d', 'dưới 150 nghìn thuê xe'],
+      ['Địa điểm phù hợp với trẻ em', 'cho trẻ nhỏ', 'dia diem phu hop voi tre em'],
+      ['lặn san hô', 'san hô lặn'],
+    ]) {
+      expect(ids(group.first), isNotEmpty, reason: group.first);
+      for (final q in group) {
+        expect(ids(q), unorderedEquals(ids(group.first)), reason: q);
+      }
+    }
+    expect(ids('Đảo Bé tour').first, 't1');
+    expect(ids('Khách sạn gần cảng'), ['stay_muongthanh']);
+    expect(ids('Homestay Đảo Bé giá rẻ'), ['h5']);
+    expect(ids('Quán ăn hải sản'), unorderedEquals(['e1', 'e2']));
+    expect(ids('Chỗ ngắm hoàng hôn'), containsAll(['sight_tovo', 't4']));
+    expect(ids('Địa điểm phù hợp với trẻ em'), containsAll(['h3', 'v3', 'sight_toi']));
+    expect(ids('hồ bơi đảo bé khách sạn'), isEmpty);
+  });
+
+  test('tìm theo giá: không nhận bừa nơi chưa có giá', () {
+    final cheap = findSpots('phòng dưới 300 nghìn')!;
+    expect(cheap.found.map((s) => s.id), ['h1']);
+    expect(cheap.found.every((s) => s.place!.minPrice! <= 300000), isTrue);
+    expect(cheap.noPrice, allPlaces.where((p) => p.category == 'stay' && !p.hasPrice).length);
+    expect(cheap.similar.map((s) => s.id), isNot(contains('h2')), reason: 'BeEcolodge chắc chắn quá giá');
+    // Rẻ xếp trước, chưa có giá xếp sau cùng.
+    final prices = [for (final s in searchSpots('nhà nghỉ giá rẻ')) s.place!.minPrice];
+    expect(prices.first, 250000);
+    expect(prices.skipWhile((p) => p != null).every((p) => p == null), isTrue);
+    final bikes = findSpots('Thuê xe dưới 150 nghìn')!;
+    expect(bikes.query.maxPrice, 150000);
+    expect(bikes.found.map((s) => s.id), unorderedEquals(['v1', 'v2', 'v3']));
+    for (final (text, low, high) in [
+      ('phòng từ 200k đến 1,5 triệu', 200000, 1500000),
+      ('phòng 200-500k', 200000, 500000),
+      ('phòng dưới 300', null, 300000),
+      ('phòng cho 2 người 3 ngày', null, null),
+    ]) {
+      final q = findSpots(text)!.query;
+      expect((q.minPrice, q.maxPrice), (low, high), reason: text);
+    }
+  });
+
+  test('gần cảng: đo khoảng cách thật, đảo bên kia không tính là gần', () {
+    final near = findSpots('gần cảng')!;
+    final meters = [for (final s in near.found) near.metersOf(s)];
+    expect(meters.nonNulls.every((m) => m <= nearMeters), isTrue);
+    expect(meters.takeWhile((m) => m != null).length, meters.nonNulls.length, reason: 'nơi chưa ghim đứng sau');
+    expect(near.found.where((s) => s.onSmallIsland), isEmpty);
+    expect(near.factOf(near.found.first), startsWith('Cách Cảng Bến Đình'));
+    // Không có nơi khớp đủ thì gợi ý nơi cùng loại, tách riêng.
+    final none = findSpots('khách sạn đảo bé có hồ bơi')!;
+    expect(none.found, isEmpty);
+    expect(none.similar.every((s) => s.category == 'stay' && s.onSmallIsland), isTrue);
+    expect(none.similar, isNotEmpty);
+  });
+
+  testWidgets('bấm cụm trên bản đồ: phóng to, các điểm tách ra', (tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await http.runWithClient(() async {
+      appRouter.go('/map');
+      await tester.pumpWidget(MaterialApp.router(theme: AppTheme.light, routerConfig: appRouter));
+      Future<void> settle() async {
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 600));
+      }
+
+      await settle();
+      await tester.enterText(find.byType(TextField), 'khách sạn');
+      await tester.testTextInput.receiveAction(TextInputAction.search);
+      await settle();
+      final group = find.bySemanticsLabel(RegExp(r'^Cụm \d+ địa điểm'));
+      final handle = tester.ensureSemantics();
+      await settle();
+      expect(group, findsOneWidget);
+      await tester.tap(group);
+      await settle();
+      expect(group, findsNothing);
+      expect(find.byType(PlaceSheet), findsNothing);
+      for (final name in ['Khách sạn Central Lý Sơn', 'Đại Dương Hotel', 'Khách sạn Lý Sơn', 'Khách sạn Hiệp Sĩ']) {
+        expect(find.bySemanticsLabel(name), findsWidgets, reason: name);
+      }
+      expect(tester.takeException(), isNull);
+
+      // Hai điểm trùng chỗ: phóng to không tách được thì mở danh sách để chọn.
+      SearchKeyword.text.value = '';
+      MapPoints.instance.debugSet({'p1': _pin('Chỗ Một', 'bike'), 'p2': _pin('Chỗ Hai', 'bike')});
+      await tester.enterText(find.byType(TextField), 'chỗ');
+      await tester.enterText(find.byType(TextField), '');
+      await settle();
+      tester.widget<PlaceMarkers>(find.byType(PlaceMarkers)).onTapGroup(
+          mapPoints.where((p) => p.id == 'p1' || p.id == 'p2').toList());
+      await settle();
+      expect(find.text('2 địa điểm ở đây'), findsOneWidget);
+      await tester.tap(find.widgetWithText(ListTile, 'Chỗ Hai'));
+      await settle();
+      expect(find.byType(PlaceSheet), findsOneWidget);
+      handle.dispose();
+    }, () => MockClient((_) async => http.Response('', 503)));
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(minutes: 1));
   });
 
   testWidgets('bảng trên bản đồ: gọi, chi tiết, chỉ đường ngay tại chỗ', (tester) async {

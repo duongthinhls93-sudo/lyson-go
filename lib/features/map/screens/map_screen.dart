@@ -22,6 +22,7 @@ import '../../../core/services/search_keyword.dart';
 import '../../../core/widgets/choice_pill.dart';
 import '../../../core/widgets/language_switch.dart';
 import '../../../core/widgets/pressable.dart';
+import '../../../core/widgets/search_notes.dart';
 import '../../listen/data/audio_guides.dart' show audioGuideFor;
 import '../../passport/data/passport.dart';
 import '../widgets/place_marker.dart';
@@ -59,7 +60,8 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
   bool get wantKeepAlive => true;
 
   /// Nơi khớp với từ khoá đang gõ, có hoặc chưa có vị trí.
-  List<Spot> _found = const [];
+  SpotSearch? _results;
+  List<Spot> get _found => _results?.found ?? const [];
 
   /// Đang tìm và có nơi khớp thì bản đồ chỉ hiện những nơi đó.
   bool get _searching => _found.any((s) => s.point != null);
@@ -125,6 +127,36 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
     if (points.length == 1) return _selectPoint(points.single);
     setState(() => _selected = null);
     _fitPoints(points);
+  }
+
+  /// Bấm vào cụm: phóng to vừa đủ để các điểm tách ra. Các điểm gần như trùng chỗ
+  /// thì phóng to mấy cũng dính nhau, nên mở danh sách để chọn.
+  void _openGroup(List<MapPoint> group) {
+    _searchFocus.unfocus();
+    final before = _mapController.camera.zoom;
+    final spread = [
+      for (final a in group) for (final b in group) _distanceMeters(a.position, b.position),
+    ].reduce(math.max);
+    if (spread > inseparableMeters) {
+      setState(() {
+        _following = false;
+        _selected = null;
+      });
+      _mapController.fitCamera(CameraFit.coordinates(
+        coordinates: [for (final p in group) p.position],
+        padding: const EdgeInsets.fromLTRB(50, 180, 90, 120),
+        maxZoom: MapConfig.maxZoom,
+      ));
+      if (_mapController.camera.zoom > before + 0.3) return;
+    }
+    _sheet((sheet) => [
+          _sheetTitle(say('${group.length} địa điểm ở đây', '${group.length} places here')),
+          for (final p in group)
+            _pointTile(p, () {
+              Navigator.pop(sheet);
+              _selectPoint(p);
+            }),
+        ]);
   }
 
   void _selectPoint(MapPoint point) {
@@ -299,7 +331,7 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
     Favorites.instance.addListener(_changed);
     // Báo cả khi điểm trên bản đồ đổi, vì cơ sở và điểm dùng chung dữ liệu.
     Places.instance.addListener(_pointsChanged);
-    _found = searchSpots(_search.text);
+    _results = findSpots(_search.text);
     _search.addListener(_keywordChanged);
     _searchFocus.addListener(_changed);
   }
@@ -311,7 +343,7 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
   void _keywordChanged() {
     if (!mounted) return;
     setState(() {
-      _found = searchSpots(_search.text);
+      _results = findSpots(_search.text);
       if (_searching) {
         _filter = 'all';
         if (!_filteredPoints.contains(_selected)) _selected = null;
@@ -323,7 +355,7 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
   void _pointsChanged() {
     if (!mounted) return;
     setState(() {
-      _found = searchSpots(_search.text);
+      _results = findSpots(_search.text);
       _selected = mapPoints.where((p) => p.id == _selected?.id).firstOrNull;
       if (!_filters.followedBy(_moreFilters).any((f) => f.$1 == _filter)) _filter = 'all';
     });
@@ -424,9 +456,9 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
                 ),
                 PlaceMarkers(
                   points: _filteredPoints,
-                  selectedId: _selected?.id,
-                  keepAll: _filter != 'all' || _searching,
+                  selectedId: _navigatingTo?.id ?? _selected?.id,
                   onTap: _selectPoint,
+                  onTapGroup: _openGroup,
                 ),
                 if (_route case final route?)
                   PolylineLayer(
@@ -643,6 +675,7 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
   Widget _buildResults() {
     final pinned = [for (final s in _found) if (s.point case final p?) p];
     final unpinned = _found.where((s) => s.point == null).toList();
+    final similar = _results?.similar ?? const <Spot>[];
     return Material(
       color: AppColors.surface,
       borderRadius: BorderRadius.circular(16),
@@ -653,15 +686,29 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              if (_results case final r? when r.query.detailed || r.noPrice > 0)
+                Padding(padding: const EdgeInsets.fromLTRB(16, 12, 16, 0), child: SearchNotes(r)),
               if (pinned.length > 1)
                 TextButton.icon(
                   onPressed: _showResults,
                   icon: const Icon(LucideIcons.map, size: 17),
                   label: Text(say('Xem ${pinned.length} nơi trên bản đồ', 'Show ${pinned.length} places on the map')),
                 ),
-              for (final p in pinned.take(5)) _pointTile(p, () => _selectPoint(p)),
-              for (final s in unpinned.take(3)) _unpinnedTile(s, () => _openDetail(s)),
-              if (_found.isEmpty)
+              for (final s in _found.where((s) => s.point != null).take(5))
+                _pointTile(s.point!, () => _selectPoint(s.point!), fact: _results!.factOf(s)),
+              for (final s in unpinned.take(3)) _unpinnedTile(s, () => _openDetail(s), fact: _results!.factOf(s)),
+              if (_found.isEmpty && similar.isNotEmpty) ...[
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 14, 16, 2),
+                  child: Text(similarTitle(),
+                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.muted)),
+                ),
+                for (final s in similar.take(3))
+                  s.point == null
+                      ? _unpinnedTile(s, () => _openDetail(s), fact: _results!.factOf(s))
+                      : _pointTile(s.point!, () => _selectPoint(s.point!), fact: _results!.factOf(s)),
+              ],
+              if (_found.isEmpty && similar.isEmpty)
                 Padding(
                   padding: const EdgeInsets.all(16),
                   child: Text(say('Không tìm thấy kết quả', 'Nothing found'),
@@ -684,13 +731,15 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
 
   double? _away(MapPoint p) => _userLocation == null ? null : _distanceMeters(_userLocation!, p.position);
 
-  Widget _pointTile(MapPoint p, VoidCallback onTap) => ListTile(
+  /// [fact] là điều khách vừa hỏi tới: cách cảng bao xa, giá bao nhiêu.
+  Widget _pointTile(MapPoint p, VoidCallback onTap, {String fact = ''}) => ListTile(
         onTap: onTap,
         leading: Icon(pointIcon(p), size: 20, color: mapLayers[p.category]?.color ?? AppColors.teal),
         title: Text(p.shownName, style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w600)),
         subtitle: Text(
-          sightById(p.id)?.shownArea ??
-              '${p.layerName}${MapConfig.onSmallIsland(p.position) ? ' · Đảo Bé' : ''}',
+          (sightById(p.id)?.shownArea ??
+                  '${p.layerName}${MapConfig.onSmallIsland(p.position) ? ' · Đảo Bé' : ''}') +
+              (fact.isEmpty ? '' : '\n$fact'),
           style: const TextStyle(fontSize: 13, color: AppColors.muted),
         ),
         trailing: switch (_away(p)) {
@@ -702,11 +751,11 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
         },
       );
 
-  Widget _unpinnedTile(Spot s, VoidCallback onTap) => ListTile(
+  Widget _unpinnedTile(Spot s, VoidCallback onTap, {String fact = ''}) => ListTile(
         onTap: onTap,
         leading: const Icon(LucideIcons.mapPinOff, size: 20, color: AppColors.muted),
         title: Text(s.shownName, style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w600)),
-        subtitle: Text('${s.kindName} · ${say('Chưa có vị trí trên bản đồ', 'No map location yet')}',
+        subtitle: Text('${s.kindName} · ${say('Chưa có vị trí trên bản đồ', 'No map location yet')}${fact.isEmpty ? '' : '\n$fact'}',
             style: const TextStyle(fontSize: 13, color: AppColors.muted)),
       );
 

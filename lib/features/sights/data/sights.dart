@@ -53,8 +53,6 @@ class Sight {
   List<String> get shownFacts => AppLanguage.english ? english.facts : facts;
   List<String> get shownTips => AppLanguage.english ? english.tips : tips;
 
-  /// Chữ để tìm kiếm. Khách chọn English vẫn tìm được bằng tên tiếng Việt.
-  String get searchText => say('$name $sub', '$name $sub ${english.name} ${english.sub}');
 }
 
 /// Bản tiếng Anh. Khi sửa tiếng Việt phải sửa cả ở đây.

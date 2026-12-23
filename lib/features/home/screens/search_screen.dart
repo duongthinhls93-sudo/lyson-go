@@ -3,6 +3,7 @@ import '../../../core/services/language.dart';
 import '../../../core/services/search_keyword.dart';
 import '../../../core/widgets/choice_pill.dart';
 import '../../../core/widgets/search_again.dart';
+import '../../../core/widgets/search_notes.dart';
 import '../../booking/screens/booking_screen.dart';
 import '../../map/data/map_focus.dart';
 import '../../map/widgets/place_marker.dart' show pointIcon;
@@ -30,8 +31,8 @@ class SearchScreen extends StatefulWidget {
 
   /// Gợi ý lúc chưa gõ gì. Câu nào cũng phải tìm ra kết quả.
   static List<String> get suggestions => AppLanguage.english
-      ? const ['Chùa Hang', 'Homestay', 'Seafood', 'Đảo Bé tour', 'Motorbike', 'Garlic salad', 'Snorkeling']
-      : const ['Chùa Hang', 'Homestay', 'Hải sản', 'Tour Đảo Bé', 'Xe máy', 'Gỏi tỏi', 'Lặn san hô'];
+      ? const ['Chùa Hang', 'Hotel near the port', 'Seafood', 'Đảo Bé tour', 'Motorbike under 150k', 'Sunset', 'Good for kids']
+      : const ['Chùa Hang', 'Khách sạn gần cảng', 'Quán ăn hải sản', 'Tour Đảo Bé', 'Thuê xe dưới 150 nghìn', 'Ngắm hoàng hôn', 'Hợp với trẻ em'];
 
   @override
   State<SearchScreen> createState() => _SearchScreenState();
@@ -70,7 +71,8 @@ class _SearchScreenState extends State<SearchScreen> {
   Widget build(BuildContext context) {
     final query = _controller.text;
     final specialty = matchesSpecialty(query);
-    final found = searchSpots(query);
+    final search = findSpots(query);
+    final found = search?.found ?? const <Spot>[], similar = search?.similar ?? const <Spot>[];
     return Scaffold(
       appBar: AppBar(
         leading: homeLeading(context),
@@ -98,7 +100,7 @@ class _SearchScreenState extends State<SearchScreen> {
           ),
           if (query.trim().isEmpty)
             Expanded(child: _buildSuggestions())
-          else if (found.isEmpty && !specialty)
+          else if (found.isEmpty && similar.isEmpty && !specialty)
             Expanded(
               child: Center(
                 child: Column(
@@ -118,10 +120,24 @@ class _SearchScreenState extends State<SearchScreen> {
                 padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
                 children: [
                   _buildShortcuts(found),
+                  SearchNotes(search!),
                   if (specialty) const Padding(padding: EdgeInsets.only(bottom: 10), child: SpecialtyLink()),
                   for (final s in found) ...[
                     if (s != found.first) const Divider(height: 1),
-                    _buildResultItem(s),
+                    _buildResultItem(s, search),
+                  ],
+                  if (similar.isNotEmpty) ...[
+                    if (found.isEmpty && !specialty)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 4),
+                        child: Text(say('Chưa có nơi nào khớp đủ các ý.', 'No place matches everything you asked for.'),
+                            style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
+                      ),
+                    Padding(
+                      padding: const EdgeInsets.only(top: 16, bottom: 4),
+                      child: Text(similarTitle(), style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.muted)),
+                    ),
+                    for (final s in similar) _buildResultItem(s, search),
                   ],
                 ],
               ),
@@ -219,7 +235,8 @@ class _SearchScreenState extends State<SearchScreen> {
     );
   }
 
-  Widget _buildResultItem(Spot s) {
+  Widget _buildResultItem(Spot s, SpotSearch search) {
+    final fact = search.factOf(s);
     final icon = Icon(
       s.point != null ? pointIcon(s.point!) : ServiceKind.of(s.category)?.icon ?? LucideIcons.mapPin,
       color: AppColors.muted,
@@ -236,10 +253,18 @@ class _SearchScreenState extends State<SearchScreen> {
         child: s.sight?.thumb == null ? icon : Image.asset(s.sight!.thumb!, fit: BoxFit.cover),
       ),
       title: Text(s.shownName, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
-      subtitle: Text(
-        s.shownArea == s.kindName ? s.kindName : '${s.kindName} · ${s.shownArea}',
-        style: const TextStyle(fontSize: 13, color: AppColors.muted),
-        overflow: TextOverflow.ellipsis,
+      subtitle: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            s.shownArea == s.kindName ? s.kindName : '${s.kindName} · ${s.shownArea}',
+            style: const TextStyle(fontSize: 13, color: AppColors.muted),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+          if (fact.isNotEmpty)
+            Text(fact, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.teal)),
+        ],
       ),
       trailing: s.point == null
           ? null

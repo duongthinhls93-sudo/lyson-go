@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../core/data/spots.dart';
 import '../../../core/services/language.dart';
 import '../../../core/services/search_keyword.dart';
+import '../../../core/widgets/search_notes.dart';
 import '../../../core/widgets/search_again.dart';
 import '../../map/data/map_focus.dart';
 import '../../../core/widgets/language_switch.dart';
@@ -39,7 +40,9 @@ class BookingScreen extends StatefulWidget {
 class _BookingScreenState extends State<BookingScreen> {
   String _seg = 'tau';
   String _areaFilter = 'all';
-  String _sortBy = 'name';
+
+  /// Null là để app tự xếp: theo tên, hoặc theo đúng ý khách vừa tìm.
+  String? _sortBy;
   final _search = KeywordController();
 
   @override
@@ -60,7 +63,7 @@ class _BookingScreenState extends State<BookingScreen> {
     setState(() {
       _seg = seg;
       _areaFilter = 'all';
-      _sortBy = 'name';
+      _sortBy = null;
     });
   }
 
@@ -166,12 +169,12 @@ class _BookingScreenState extends State<BookingScreen> {
     );
   }
 
-  List<Place> _filteredPlaces(String category) {
+  List<Place> _filteredPlaces(String category, SpotSearch? search) {
     var places = [
-      if (SearchKeyword.isEmpty)
+      if (search == null)
         ...allPlaces.where((p) => p.category == category)
       else
-        for (final s in searchSpots(_search.text))
+        for (final s in search.found)
           if (s.place case final p? when p.category == category) p,
     ];
     if (_areaFilter == 'dao_lon') {
@@ -179,7 +182,7 @@ class _BookingScreenState extends State<BookingScreen> {
     } else if (_areaFilter == 'dao_be') {
       places = places.where((p) => p.area.contains('Đảo Bé') || p.area.contains('An Bình')).toList();
     }
-    if (_sortBy == 'name') {
+    if ((_sortBy ?? _autoSort(search)) == 'name') {
       places.sort((a, b) => a.name.compareTo(b.name));
     } else if (_sortBy == 'price_low') {
       places.sort(comparePrice);
@@ -189,8 +192,11 @@ class _BookingScreenState extends State<BookingScreen> {
     return places;
   }
 
+  static String _autoSort(SpotSearch? search) => search != null && search.ordered ? '' : 'name';
+
   Widget _buildPlaceSection(String category) {
-    final places = _filteredPlaces(category);
+    final search = findSpots(_search.text);
+    final places = _filteredPlaces(category, search);
     final onMap = places.where((p) => pointOf(p.id) != null).length;
     final kind = ServiceKind.of(category)?.title ?? '';
     return Column(
@@ -216,8 +222,9 @@ class _BookingScreenState extends State<BookingScreen> {
         const SizedBox(height: 12),
         _buildAreaFilter(),
         const SizedBox(height: 8),
-        _buildSortChips(),
+        _buildSortChips(_sortBy ?? _autoSort(search)),
         const SizedBox(height: 12),
+        if (search != null) SearchNotes(search),
         if (onMap > 0) ...[
           OutlinedButton.icon(
             onPressed: () {
@@ -279,22 +286,22 @@ class _BookingScreenState extends State<BookingScreen> {
         onTap: () => setState(() => _areaFilter = value),
       );
 
-  Widget _buildSortChips() {
+  Widget _buildSortChips(String current) {
     return Wrap(
       spacing: 8,
       runSpacing: 8,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         Text(say('Sắp xếp', 'Sort'), style: TextStyle(fontSize: 13, color: AppColors.muted)),
-        _sortChip(say('Tên A–Z', 'Name A–Z'), 'name'),
-        _sortChip(say('Giá thấp trước', 'Lowest price'), 'price_low'),
+        _sortChip(say('Tên A–Z', 'Name A–Z'), 'name', current),
+        _sortChip(say('Giá thấp trước', 'Lowest price'), 'price_low', current),
       ],
     );
   }
 
-  Widget _sortChip(String label, String value) => ChoicePill(
+  Widget _sortChip(String label, String value, String current) => ChoicePill(
         label: label,
-        selected: _sortBy == value,
+        selected: current == value,
         onTap: () => setState(() => _sortBy = value),
       );
 

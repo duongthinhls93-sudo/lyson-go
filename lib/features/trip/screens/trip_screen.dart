@@ -426,7 +426,11 @@ class CostCard extends StatelessWidget {
                 style: const TextStyle(fontSize: 13, height: 1.5, color: AppColors.textSecondary)),
           if (budget != null) ...[
             const SizedBox(height: 10),
-            _BudgetNote(budget: budget, low: total.low, high: total.high),
+            BudgetNote(
+              budget: budget,
+              low: total.low, high: total.high, missing: missing,
+              onAddFood: plan.foodPerDay == null ? () => context.push('/trip/edit') : null,
+            ),
           ],
           const SizedBox(height: 10),
           Text(
@@ -440,37 +444,100 @@ class CostCard extends StatelessWidget {
   }
 }
 
-class _BudgetNote extends StatelessWidget {
+enum BudgetState { within, unknown, over }
+
+/// So tổng dự tính với ngân sách. Còn khoản chưa có giá thì chưa kết luận là đủ tiền,
+/// nhưng các khoản đã biết mà vượt rồi thì chắc chắn vượt.
+BudgetState budgetState({required int budget, required int low, required int high, required bool complete}) => low > budget
+    ? BudgetState.over
+    : complete && high <= budget
+        ? BudgetState.within
+        : BudgetState.unknown;
+
+class BudgetNote extends StatelessWidget {
   final int budget;
   final int low;
   final int high;
-  const _BudgetNote({required this.budget, required this.low, required this.high});
+
+  /// Các khoản chưa có số tiền, viết thường.
+  final List<String> missing;
+
+  /// Mở chỗ nhập tiền ăn, khi khoản này còn thiếu.
+  final VoidCallback? onAddFood;
+  const BudgetNote({
+    super.key,
+    required this.budget,
+    required this.low,
+    required this.high,
+    required this.missing,
+    this.onAddFood,
+  });
 
   @override
   Widget build(BuildContext context) {
-    final over = low > budget;
-    final text = over
-        ? say('Vượt ngân sách ${vnd(budget)} ít nhất ${vnd(low - budget)}.',
-            'Over your ${vnd(budget)} budget by at least ${vnd(low - budget)}.')
-        : high <= budget
-            ? say('Trong ngân sách ${vnd(budget)}, còn khoảng ${vnd(budget - high)}.',
-                'Within your ${vnd(budget)} budget, about ${vnd(budget - high)} left.')
-            : say('Vừa ngân sách ${vnd(budget)} nếu chọn mức giá thấp.',
-                'Fits your ${vnd(budget)} budget if you choose the lower prices.');
+    final names = missing.join(', ');
+    final (icon, background, color, title, text) =
+        switch (budgetState(budget: budget, low: low, high: high, complete: missing.isEmpty)) {
+      BudgetState.within => (
+          LucideIcons.circleCheck,
+          AppColors.greenBg,
+          AppColors.greenDark,
+          say('Trong ngân sách', 'Within budget'),
+          say('Đã tính đủ các khoản ở trên. Còn khoảng ${vnd(budget - high)} so với ngân sách ${vnd(budget)}.',
+              'Every cost above is included. About ${vnd(budget - high)} left of your ${vnd(budget)} budget.'),
+        ),
+      BudgetState.over => (
+          LucideIcons.circleX,
+          AppColors.redBg,
+          AppColors.redText,
+          say('Vượt ngân sách', 'Over budget'),
+          say('Cao hơn ngân sách ${vnd(budget)} ít nhất ${vnd(low - budget)}${missing.isEmpty ? '' : ', chưa kể $names'}.',
+              'At least ${vnd(low - budget)} over your ${vnd(budget)} budget${missing.isEmpty ? '' : ', not counting $names'}.'),
+        ),
+      BudgetState.unknown => (
+          LucideIcons.circleQuestionMark,
+          AppColors.goldBg,
+          AppColors.gold,
+          say('Chưa đủ dữ liệu để kết luận', 'Not enough information yet'),
+          missing.isEmpty
+              ? say('Tổng có thể thấp hoặc cao hơn ngân sách ${vnd(budget)}, tuỳ mức giá bạn chọn. Gọi hỏi giá để biết chắc.',
+                  'The total may be under or over your ${vnd(budget)} budget, depending on the prices you choose. Call to confirm prices.')
+              : say('Ngân sách ${vnd(budget)}, nhưng còn thiếu tiền $names. Bổ sung khoản này rồi mới biết đủ hay không.',
+                  'Your budget is ${vnd(budget)}, but the cost of $names is missing. Add it to see if the budget is enough.'),
+        ),
+    };
     return Container(
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: over ? AppColors.alertBg : AppColors.tealLight,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Text(
-        text,
-        style: TextStyle(
-          fontSize: 14,
-          height: 1.4,
-          fontWeight: FontWeight.w600,
-          color: over ? AppColors.redText : AppColors.tealDark,
-        ),
+      decoration: BoxDecoration(color: background, borderRadius: BorderRadius.circular(12)),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, size: 20, color: color),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, style: TextStyle(fontSize: 14, height: 1.4, fontWeight: FontWeight.w700, color: color)),
+                Text(text, style: TextStyle(fontSize: 13, height: 1.5, color: color)),
+                if (onAddFood case final add?)
+                  TextButton(
+                    onPressed: add,
+                    style: TextButton.styleFrom(
+                      padding: EdgeInsets.zero,
+                      minimumSize: const Size(44, 44),
+                      foregroundColor: color,
+                    ),
+                    child: Text(
+                      say('Nhập tiền ăn', 'Enter food cost'),
+                      style: const TextStyle(
+                          fontSize: 14, fontWeight: FontWeight.w700, decoration: TextDecoration.underline),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

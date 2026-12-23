@@ -1,4 +1,7 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lyson_go/core/theme/app_theme.dart';
+import 'package:lyson_go/features/trip/screens/trip_screen.dart';
 import 'package:lyson_go/core/utils/money.dart';
 import 'package:lyson_go/core/utils/sun_times.dart';
 import 'package:lyson_go/features/booking/data/ferry_service.dart';
@@ -123,6 +126,43 @@ void main() {
     expect(estimateCost(day).map((l) => l.label), isNot(contains('Lưu trú')));
     expect(line(day, 'Ăn uống').amount, (low: 400000, high: 400000));
     expect(line(day, 'Xe điện').amount, (low: 100000, high: 160000));
+  });
+
+  testWidgets('Ngân sách: ba trạng thái, thiếu khoản chi thì chưa kết luận', (tester) async {
+    BudgetState state(int low, int high, {bool complete = true}) =>
+        budgetState(budget: 900000, low: low, high: high, complete: complete);
+    expect(state(800000, 870000, complete: false), BudgetState.unknown, reason: 'chưa có tiền ăn');
+    expect(state(800000, 870000), BudgetState.within);
+    expect(state(800000, 970000), BudgetState.unknown, reason: 'tuỳ mức giá');
+    expect(state(1000000, 1070000), BudgetState.over);
+    expect(state(910000, 950000, complete: false), BudgetState.over, reason: 'chưa kể ăn uống đã vượt');
+
+    // Đúng ví dụ: 900.000đ, 2 người, đi trong ngày.
+    TripPlan day({int? food, int budget = 900000}) => TripPlan(
+          start: DateTime(2026, 12, 23), days: 1, people: 2, budget: budget, foodPerDay: food,
+          out: _leg('09:00', '09:35'), back: _leg('15:00', '15:35'), skipped: const {'daobe'}, //
+        );
+    tester.view.physicalSize = const Size(320, 1400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    Future<void> show(TripPlan p) => tester.pumpWidget(MaterialApp(
+          theme: AppTheme.light,
+          builder: (c, w) =>
+              MediaQuery(data: MediaQuery.of(c).copyWith(textScaler: const TextScaler.linear(1.5)), child: w!),
+          home: Scaffold(body: SingleChildScrollView(child: CostCard(plan: p))),
+        ));
+    await show(day());
+    expect(find.text('Chưa đủ dữ liệu để kết luận'), findsOneWidget);
+    expect(find.textContaining('còn thiếu tiền ăn uống'), findsOneWidget);
+    expect(find.textContaining('Còn khoảng'), findsNothing);
+    expect(find.text('Nhập tiền ăn'), findsOneWidget);
+    await show(day(food: 100000));
+    expect(find.text('Vượt ngân sách'), findsOneWidget);
+    expect(find.text('Nhập tiền ăn'), findsNothing);
+    await show(day(food: 100000, budget: 1200000));
+    expect(find.text('Trong ngân sách'), findsOneWidget);
+    expect(find.textContaining('Còn khoảng 130.000đ'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   test('So chuyến đã chọn với lịch cảng', () {
