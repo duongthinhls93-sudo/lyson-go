@@ -28,11 +28,7 @@ class ProfileHeader extends StatelessWidget {
             onTap: () => context.push(signedIn ? '/profile' : '/login'),
             child: Container(
               padding: const EdgeInsets.all(18),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(20),
-                boxShadow: AppShadows.card,
-              ),
+              decoration: AppCard.box,
               child: Row(
                 children: [
                   Container(

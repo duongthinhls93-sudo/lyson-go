@@ -22,11 +22,7 @@ class IslandStats extends StatelessWidget {
         const SizedBox(height: 12),
         Container(
           padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: AppColors.surface,
-            borderRadius: BorderRadius.circular(16),
-            boxShadow: AppShadows.soft,
-          ),
+          decoration: AppCard.box,
           child: Column(
             children: [
               for (var i = 0; i < stats.length; i += 2)

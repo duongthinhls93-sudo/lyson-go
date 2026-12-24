@@ -40,13 +40,9 @@ class _OfflineCardState extends State<OfflineCard> {
     final downloading = state == OfflineState.downloading;
     final size = _mb(_pack.total);
     return Container(
-      margin: const EdgeInsets.only(top: 10),
-      padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.border),
-      ),
+      margin: const EdgeInsets.only(top: 12),
+      padding: const EdgeInsets.fromLTRB(16, 13, 16, 14),
+      decoration: AppCard.box,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -54,7 +50,7 @@ class _OfflineCardState extends State<OfflineCard> {
             padding: const EdgeInsets.only(top: 2),
             child: Icon(ready ? LucideIcons.circleCheck : LucideIcons.download, color: AppColors.teal, size: 22),
           ),
-          const SizedBox(width: 10),
+          const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

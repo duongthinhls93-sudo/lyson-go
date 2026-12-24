@@ -118,7 +118,7 @@ class _AdminPlacesScreenState extends State<AdminPlacesScreen> {
       key: ValueKey(p.id),
       margin: const EdgeInsets.only(bottom: 14),
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16), boxShadow: AppShadows.card),
+      decoration: AppCard.box,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

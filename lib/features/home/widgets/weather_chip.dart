@@ -61,7 +61,7 @@ class _WeatherChipState extends State<WeatherChip> {
         alignment: Alignment.center,
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-          decoration: BoxDecoration(color: const Color(0xB3073D42), borderRadius: BorderRadius.circular(18)),
+          decoration: BoxDecoration(color: AppColors.onPhoto, borderRadius: BorderRadius.circular(18)),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [

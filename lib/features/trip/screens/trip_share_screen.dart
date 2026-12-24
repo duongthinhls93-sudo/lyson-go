@@ -95,11 +95,7 @@ class _TripShareScreenState extends State<TripShareScreen> {
                   child: Container(
                     constraints: const BoxConstraints(maxWidth: 320),
                     padding: const EdgeInsets.all(16),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      border: Border.all(color: AppColors.border),
-                      borderRadius: BorderRadius.circular(16),
-                    ),
+                    decoration: AppCard.box,
                     child: AspectRatio(
                       aspectRatio: 1,
                       child: QrImageView(

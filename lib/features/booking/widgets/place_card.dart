@@ -10,7 +10,7 @@ import '../data/sample_places.dart';
 import 'place_facts.dart';
 
 /// Thẻ khách sạn, quán ăn, tour, thuê xe. Có ảnh thật thì ảnh lớn nằm trên cùng;
-/// chưa có thì chỉ chừa một ô nhỏ bên trái.
+/// chưa có thì chỉ để biểu tượng của nhóm, không để ô ảnh trống.
 class PlaceCard extends StatelessWidget {
   final Place place;
   const PlaceCard(this.place, {super.key});
@@ -22,11 +22,7 @@ class PlaceCard extends StatelessWidget {
     return Pressable(
       onTap: () => context.push('/place/${p.id}'),
       child: Container(
-        decoration: BoxDecoration(
-          color: AppColors.surface,
-          borderRadius: BorderRadius.circular(18),
-          boxShadow: AppShadows.card,
-        ),
+        decoration: AppCard.box,
         clipBehavior: Clip.antiAlias,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -50,25 +46,21 @@ class PlaceCard extends StatelessWidget {
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      if (!hasPhoto) ...[
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(14),
-                          child: SizedBox.square(dimension: 84, child: NoPhoto(p.category)),
-                        ),
-                        const SizedBox(width: 12),
-                      ],
+                      if (!hasPhoto) ...[KindTile(p.category), const SizedBox(width: 12)],
                       Expanded(child: _Title(p)),
                       if (!hasPhoto) Transform.translate(offset: const Offset(6, -6), child: heart),
                     ],
                   ),
-                  const SizedBox(height: 12),
-                  PriceLine(p),
+                  if (p.tags.isNotEmpty) ...[
+                    const SizedBox(height: 10),
+                    Text(p.shownTags, style: const TextStyle(fontSize: 13, height: 1.4, color: AppColors.textSecondary)),
+                  ],
                   const SizedBox(height: 8),
+                  PriceLine(p),
+                  const SizedBox(height: 6),
                   PlaceStatus(p),
                   const SizedBox(height: 12),
-                  PlaceActions(p),
-                  const SizedBox(height: 8),
-                  AddToTripButton(p),
+                  PlaceActions(p, trip: true),
                 ],
               ),
             ),
@@ -90,14 +82,10 @@ class _Title extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(p.shownName, style: const TextStyle(fontSize: 16, height: 1.3, fontWeight: FontWeight.w700)),
-        const SizedBox(height: 3),
-        VerifiedLine(p),
-        const SizedBox(height: 3),
+        const SizedBox(height: 2),
         PlaceWhere(p),
-        if (p.tags.isNotEmpty) ...[
-          const SizedBox(height: 3),
-          Text(p.shownTags, style: const TextStyle(fontSize: 13, height: 1.4, color: AppColors.textSecondary)),
-        ],
+        const SizedBox(height: 2),
+        VerifiedLine(p),
       ],
     );
   }
@@ -107,7 +95,10 @@ class _Title extends StatelessWidget {
 class PlaceWhere extends StatelessWidget {
   final Place place;
   final String? text;
-  const PlaceWhere(this.place, {super.key, this.text});
+
+  /// Cỡ chữ cho trang chi tiết.
+  final bool large;
+  const PlaceWhere(this.place, {super.key, this.text, this.large = false});
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
@@ -126,7 +117,9 @@ class PlaceWhere extends StatelessWidget {
                   ),
               ],
             ),
-            style: const TextStyle(fontSize: 13, height: 1.4, color: AppColors.muted),
+            style: large
+                ? const TextStyle(fontSize: 15, height: 1.4, color: AppColors.text)
+                : const TextStyle(fontSize: 13, height: 1.4, color: AppColors.muted),
           );
         },
       );
@@ -137,20 +130,17 @@ class PriceLine extends StatelessWidget {
   const PriceLine(this.place, {super.key});
 
   @override
-  Widget build(BuildContext context) => Text.rich(
-        TextSpan(
-          text: place.hasPrice ? '${say('Giá tham khảo', 'Guide price')}  ' : '',
-          style: const TextStyle(fontSize: 13, color: AppColors.muted),
+  Widget build(BuildContext context) => place.hasPrice
+      // Dài quá thì cả cụm "Giá tham khảo" xuống hàng, giá không bị ngắt giữa chừng.
+      ? Wrap(
+          spacing: 8,
+          crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            TextSpan(
-              text: place.shownPrice,
-              style: TextStyle(
-                fontSize: place.hasPrice ? 15 : 13.5,
-                fontWeight: place.hasPrice ? FontWeight.w700 : FontWeight.w500,
-                color: place.hasPrice ? AppColors.text : AppColors.muted,
-              ),
-            ),
+            Text(place.shownPrice, style: const TextStyle(fontSize: 15, height: 1.4, fontWeight: FontWeight.w700)),
+            Text(say('Giá tham khảo', 'Guide price'),
+                style: const TextStyle(fontSize: 13, height: 1.4, color: AppColors.muted)),
           ],
-        ),
-      );
+        )
+      : Text(place.shownPrice,
+          style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w500, color: AppColors.muted));
 }

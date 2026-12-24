@@ -7,6 +7,7 @@ import '../../../core/services/language.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/contact.dart';
 import '../../../core/utils/open_hours.dart';
+import '../../../core/widgets/icon_tile.dart';
 import '../../../core/widgets/pressable.dart';
 import '../../map/data/map_data.dart';
 import '../../map/data/map_focus.dart';
@@ -51,30 +52,20 @@ class PlacePhoto extends StatelessWidget {
       );
 }
 
-/// Ô thay cho ảnh khi cơ sở chưa gửi ảnh.
-class NoPhoto extends StatelessWidget {
+/// Biểu tượng của nhóm dịch vụ, đứng thay ảnh khi cơ sở chưa gửi ảnh thật.
+class KindTile extends StatelessWidget {
   final String category;
-  const NoPhoto(this.category, {super.key});
+  final double size;
+  const KindTile(this.category, {super.key, this.size = 56});
 
   @override
   Widget build(BuildContext context) {
     final kind = ServiceKind.of(category);
-    return Container(
-      color: kind?.background ?? AppColors.tealLight,
-      alignment: Alignment.center,
-      padding: const EdgeInsets.all(4),
-      child: FittedBox(
-        fit: BoxFit.scaleDown,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(kind?.icon ?? LucideIcons.mapPin, size: 26, color: kind?.color ?? AppColors.teal),
-            const SizedBox(height: 5),
-            Text(say('Chưa có ảnh', 'No photo yet'),
-                style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w500, color: AppColors.textSecondary)),
-          ],
-        ),
-      ),
+    return IconTile(
+      kind?.icon ?? LucideIcons.mapPin,
+      size: size,
+      color: kind?.color ?? AppColors.teal,
+      background: kind?.background ?? AppColors.tealLight,
     );
   }
 }
@@ -133,7 +124,10 @@ String freshText(DateTime at, [DateTime? now]) {
 /// Đang mở hay đóng, còn chỗ hay hết, và tin đó có từ lúc nào.
 class PlaceStatus extends StatelessWidget {
   final Place place;
-  const PlaceStatus(this.place, {super.key});
+
+  /// Hình đồng hồ trước giờ mở cửa. Trang chi tiết đã có sẵn ở đầu dòng.
+  final bool icon;
+  const PlaceStatus(this.place, {super.key, this.icon = true});
 
   @override
   Widget build(BuildContext context) {
@@ -148,11 +142,13 @@ class PlaceStatus extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Padding(
-                padding: const EdgeInsets.only(top: 2),
-                child: Icon(LucideIcons.clock, size: 14, color: open == false ? AppColors.red : AppColors.green),
-              ),
-              const SizedBox(width: 6),
+              if (icon) ...[
+                Padding(
+                  padding: const EdgeInsets.only(top: 2),
+                  child: Icon(LucideIcons.clock, size: 14, color: open == false ? AppColors.red : AppColors.green),
+                ),
+                const SizedBox(width: 6),
+              ],
               Expanded(
                 child: Text(
                   switch (open) {
@@ -161,7 +157,7 @@ class PlaceStatus extends StatelessWidget {
                     null => place.shownHours,
                   },
                   style: TextStyle(
-                    fontSize: 13,
+                    fontSize: icon ? 13 : 15,
                     height: 1.4,
                     fontWeight: FontWeight.w600,
                     color: open == false ? AppColors.red : AppColors.greenDark,
@@ -186,10 +182,20 @@ class PlaceStatus extends StatelessWidget {
   }
 }
 
-/// Gọi, Zalo, chỉ đường. Thiếu số hoặc vị trí thì nói rõ thay vì để nút không bấm được.
+/// Gọi, Zalo, chỉ đường, thêm vào hành trình.
+/// Thiếu số hoặc vị trí thì nói rõ thay vì để nút không bấm được.
 class PlaceActions extends StatelessWidget {
   final Place place;
-  const PlaceActions(this.place, {super.key});
+
+  /// Kèm nút thêm vào hành trình trong cùng hàng, dùng cho thẻ ở danh sách.
+  final bool trip;
+
+  /// Nói rõ còn thiếu gì. Trang chi tiết đã ghi ở phần thông tin.
+  final bool note;
+  const PlaceActions(this.place, {super.key, this.trip = false, this.note = true});
+
+  /// Có gì để bấm ngoài việc thêm vào hành trình.
+  static bool any(Place p) => p.hasPhone || pointOf(p.id) != null;
 
   @override
   Widget build(BuildContext context) {
@@ -199,31 +205,41 @@ class PlaceActions extends StatelessWidget {
       // Tour không có một chỗ cố định để chỉ đường tới.
       if (point == null && place.category != 'tour') say('vị trí trên bản đồ', 'map location'),
     ];
+    final zalo = place.hasPhone && hasZalo(place.phone);
+    final count = [place.hasPhone, zalo, point != null, trip].where((on) => on).length;
+    // Một hai nút thì hình và chữ cùng hàng, nhiều hơn thì hình trên chữ dưới cho vừa máy hẹp.
+    final flat = count < 3;
     final buttons = [
       if (place.hasPhone)
-        PlaceAction(LucideIcons.phone, say('Gọi điện', 'Call'), () => callPhone(context, place.phone), main: true),
-      if (place.hasPhone && hasZalo(place.phone))
-        PlaceAction(LucideIcons.messageCircle, 'Zalo', () => openZalo(context, place.phone)),
+        PlaceAction(LucideIcons.phone, say('Gọi điện', 'Call'), () => callPhone(context, place.phone),
+            main: true, oneLine: flat),
+      if (zalo) PlaceAction(LucideIcons.messageCircle, 'Zalo', () => openZalo(context, place.phone), oneLine: flat),
       if (point != null)
         PlaceAction(LucideIcons.navigation, say('Chỉ đường', 'Directions'), () {
           MapFocus.directions = true;
           MapFocus.pointId.value = point.id;
           context.go('/map');
-        }),
+        }, main: !place.hasPhone, oneLine: flat),
+      if (trip) AddToTripButton(place, compact: count > 1, oneLine: flat),
     ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (buttons.isNotEmpty) Row(
-            spacing: 8,
-            children: [for (final b in buttons) Expanded(child: buttons.length > 1 ? b : b.wide())],
-          ),
-        if (missing.isNotEmpty)
+        if (note && missing.isNotEmpty)
           Padding(
-            padding: EdgeInsets.only(top: buttons.isEmpty ? 0 : 8),
+            padding: EdgeInsets.only(bottom: buttons.isEmpty ? 0 : 10),
             child: Text(
               say('Chưa có ${missing.join(' và ')}.', 'No ${missing.join(' or ')} yet.'),
-              style: const TextStyle(fontSize: 12.5, color: AppColors.muted),
+              style: const TextStyle(fontSize: 12.5, height: 1.4, color: AppColors.muted),
+            ),
+          ),
+        if (buttons.isNotEmpty)
+          // Các nút cao bằng nhau, kể cả khi có nút phải thu nhỏ chữ.
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: 8,
+              children: [for (final b in buttons) Expanded(child: b)],
             ),
           ),
       ],
@@ -231,46 +247,64 @@ class PlaceActions extends StatelessWidget {
   }
 }
 
-/// Nút hình trên chữ dưới, để ba nút vừa một hàng trên máy hẹp.
+/// Một nút trong hàng nút của cơ sở.
 class PlaceAction extends StatelessWidget {
   final IconData icon;
   final String label;
   final VoidCallback onTap;
   final bool main;
 
-  /// Chỉ có một nút thì hình và chữ nằm cùng hàng cho thẻ đỡ cao.
-  final bool oneLine;
-  const PlaceAction(this.icon, this.label, this.onTap, {super.key, this.main = false, this.oneLine = false});
+  /// Việc đã làm rồi, như nơi đã có trong hành trình.
+  final bool done;
 
-  PlaceAction wide() => PlaceAction(icon, label, onTap, main: main, oneLine: true);
+  /// Hình và chữ cùng hàng; không thì hình trên chữ dưới.
+  final bool oneLine;
+
+  /// Tên đầy đủ cho trình đọc màn hình, khi chữ trên nút phải viết ngắn.
+  final String? fullLabel;
+  const PlaceAction(
+    this.icon,
+    this.label,
+    this.onTap, {
+    super.key,
+    this.main = false,
+    this.done = false,
+    this.oneLine = false,
+    this.fullLabel,
+  });
 
   @override
   Widget build(BuildContext context) {
     final color = main ? Colors.white : AppColors.teal;
     return Pressable(
       onTap: onTap,
-      child: Container(
-        constraints: BoxConstraints(minHeight: oneLine ? 46 : 54),
-        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
-        decoration: BoxDecoration(
-          color: main ? AppColors.teal : AppColors.surface,
-          border: Border.all(color: AppColors.teal),
-          borderRadius: BorderRadius.circular(14),
-        ),
-        child: Flex(
-          direction: oneLine ? Axis.horizontal : Axis.vertical,
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(icon, size: 18, color: color),
-            SizedBox.square(dimension: oneLine ? 8 : 3),
-            Flexible(
-              flex: oneLine ? 1 : 0,
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(label, style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: color)),
+      label: fullLabel,
+      child: ExcludeSemantics(
+        excluding: fullLabel != null,
+        child: Container(
+          constraints: BoxConstraints(minHeight: oneLine ? 46 : 54),
+          padding: EdgeInsets.symmetric(horizontal: oneLine ? 8 : 4, vertical: 7),
+          decoration: BoxDecoration(
+            color: main ? AppColors.teal : done ? AppColors.tealLight : AppColors.surface,
+            border: Border.all(color: main ? AppColors.teal : done ? AppColors.tealLight : AppColors.outline),
+            borderRadius: BorderRadius.circular(14),
+          ),
+          child: Flex(
+            direction: oneLine ? Axis.horizontal : Axis.vertical,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(icon, size: 18, color: color),
+              SizedBox.square(dimension: oneLine ? 8 : 3),
+              Flexible(
+                flex: oneLine ? 1 : 0,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(label,
+                      style: TextStyle(fontSize: oneLine ? 14 : 13, fontWeight: FontWeight.w700, color: color)),
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -280,7 +314,11 @@ class PlaceAction extends StatelessWidget {
 /// Thêm hoặc bỏ cơ sở khỏi chuyến đi của khách.
 class AddToTripButton extends StatelessWidget {
   final Place place;
-  const AddToTripButton(this.place, {super.key});
+
+  /// Chữ ngắn, khi nằm chung hàng với nút khác.
+  final bool compact;
+  final bool oneLine;
+  const AddToTripButton(this.place, {super.key, this.compact = false, this.oneLine = true});
 
   void _toggle(BuildContext context, bool added) {
     final store = TripStore.instance, messenger = ScaffoldMessenger.of(context), router = GoRouter.of(context);
@@ -307,15 +345,14 @@ class AddToTripButton extends StatelessWidget {
         listenable: TripStore.instance,
         builder: (context, _) {
           final added = TripStore.instance.placeIds.contains(place.id);
-          return OutlinedButton.icon(
-            onPressed: () => _toggle(context, added),
-            style: OutlinedButton.styleFrom(
-              minimumSize: const Size(double.infinity, 46),
-              backgroundColor: added ? AppColors.tealLight : null,
-              side: BorderSide(color: added ? AppColors.tealLight : AppColors.border),
-            ),
-            icon: Icon(added ? LucideIcons.check : LucideIcons.calendarPlus, size: 18),
-            label: Text(added ? say('Đã có trong hành trình', 'In your trip') : say('Thêm vào hành trình', 'Add to my trip')),
+          final full = added ? say('Đã có trong hành trình', 'In your trip') : say('Thêm vào hành trình', 'Add to my trip');
+          return PlaceAction(
+            added ? LucideIcons.check : LucideIcons.calendarPlus,
+            !compact ? full : added ? say('Đã thêm', 'Added') : say('Hành trình', 'My trip'),
+            () => _toggle(context, added),
+            done: added,
+            oneLine: oneLine,
+            fullLabel: compact ? full : null,
           );
         },
       );

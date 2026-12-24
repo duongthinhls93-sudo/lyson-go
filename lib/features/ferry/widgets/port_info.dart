@@ -5,6 +5,7 @@ import '../../trip/data/departure.dart';
 import '../../../core/services/language.dart';
 import '../../../core/data/contacts.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/widgets/icon_tile.dart';
 import '../../../core/widgets/pressable.dart';
 import '../../booking/data/ferry_service.dart';
 
@@ -70,11 +71,7 @@ class _PortInfoSectionState extends State<PortInfoSection> {
   }) {
     return Container(
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        border: Border.all(color: AppColors.border),
-        borderRadius: BorderRadius.circular(14),
-      ),
+      decoration: AppCard.box,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -143,11 +140,7 @@ class _PortInfoSectionState extends State<PortInfoSection> {
           onTap: () => setState(() => _showTips = !_showTips),
           child: Container(
             padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              color: AppColors.teal.withValues(alpha: 0.05),
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: AppColors.teal.withValues(alpha: 0.15)),
-            ),
+            decoration: const BoxDecoration(color: AppColors.tealLight, borderRadius: AppCard.radius),
             child: Row(
               children: [
                 Icon(LucideIcons.lightbulb, size: 20, color: AppColors.teal),
@@ -158,10 +151,7 @@ class _PortInfoSectionState extends State<PortInfoSection> {
                     style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
                   ),
                 ),
-                Icon(
-                  _showTips ? LucideIcons.chevronUp : LucideIcons.chevronDown,
-                  color: AppColors.teal,
-                ),
+                Icon(_showTips ? LucideIcons.chevronUp : LucideIcons.chevronDown, size: 20, color: AppColors.teal),
               ],
             ),
           ),
@@ -234,23 +224,12 @@ class _PortInfoSectionState extends State<PortInfoSection> {
       padding: const EdgeInsets.only(bottom: 10),
       child: Container(
         padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          border: Border.all(color: AppColors.border),
-          borderRadius: BorderRadius.circular(12),
-        ),
+        decoration: AppCard.box,
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Container(
-              width: 36, height: 36,
-              decoration: BoxDecoration(
-                color: AppColors.teal.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: Icon(icon, size: 18, color: AppColors.teal),
-            ),
-            const SizedBox(width: 10),
+            IconTile(icon, size: 38),
+            const SizedBox(width: 12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

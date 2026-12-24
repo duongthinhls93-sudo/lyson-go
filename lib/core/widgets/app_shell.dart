@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
-import '../data/service_kinds.dart';
 import '../services/language.dart';
 import '../theme/app_theme.dart';
 import 'pressable.dart';
@@ -18,17 +17,6 @@ class AppShell extends StatelessWidget {
     return Scaffold(
       extendBody: true,
       body: navigationShell,
-      // Bản đồ và Dịch vụ có nút riêng ở góc phải nên không đặt nút trợ lý ở đó.
-      floatingActionButton: const {0, 3, 4}.contains(navigationShell.currentIndex)
-          ? FloatingActionButton(
-              onPressed: () => context.push('/chat'),
-              tooltip: say('Hỏi trợ lý Lý Sơn', 'Ask the Lý Sơn assistant'),
-              backgroundColor: AppColors.teal,
-              foregroundColor: Colors.white,
-              shape: const CircleBorder(),
-              child: Icon(ServiceKind.assistant.icon, size: 24),
-            )
-          : null,
       bottomNavigationBar: DecoratedBox(
         decoration: const BoxDecoration(
           color: AppColors.surface,

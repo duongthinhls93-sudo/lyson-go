@@ -3,7 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../core/services/favorites.dart';
 import '../../../core/services/language.dart';
-import '../../../core/theme/app_theme.dart';
+import '../../../core/widgets/empty_view.dart';
 import '../../../core/widgets/language_switch.dart';
 import '../../../core/widgets/section_title.dart';
 import '../../booking/data/places.dart';
@@ -26,7 +26,6 @@ class SightListScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         leading: homeLeading(context),
-        titleSpacing: 4,
         // Máy hẹp: thu nhỏ tên trang thay vì cắt thành "Địa điểm …".
         title: FittedBox(
           fit: BoxFit.scaleDown,
@@ -46,17 +45,13 @@ class SightListScreen extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(18, 8, 18, 32),
             children: [
               if (none)
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 48, horizontal: 12),
-                  child: Text(
-                    say('Bạn chưa lưu địa điểm nào. Bấm hình trái tim để lưu lại đây.',
-                        'You have no saved places yet. Tap a heart to keep it here.'),
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(fontSize: 15, height: 1.5, color: AppColors.muted),
-                  ),
+                EmptyView(
+                  icon: LucideIcons.heart,
+                  title: say('Bạn chưa lưu địa điểm nào', 'You have no saved places yet'),
+                  text: say('Bấm hình trái tim ở một nơi bạn thích để giữ lại đây.', 'Tap a heart on a place you like to keep it here.'),
+                  action: say('Xem điểm đến', 'See places'),
+                  onAction: () => context.push('/sights'),
                 ),
-              if (savedOnly && none)
-                OutlinedButton(onPressed: () => context.push('/sights'), child: Text(say('Xem điểm đến', 'See places'))),
               LayoutBuilder(
                 builder: (_, box) => Wrap(
                   spacing: 14,

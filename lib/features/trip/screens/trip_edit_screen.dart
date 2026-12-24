@@ -120,11 +120,7 @@ class _TripEditScreenState extends State<TripEditScreen> {
             child: Container(
               constraints: const BoxConstraints(minHeight: 52),
               padding: const EdgeInsets.symmetric(horizontal: 14),
-              decoration: BoxDecoration(
-                color: AppColors.surface,
-                border: Border.all(color: AppColors.border),
-                borderRadius: BorderRadius.circular(14),
-              ),
+              decoration: AppCard.box,
               child: Row(
                 children: [
                   const Icon(LucideIcons.calendarDays, size: 20, color: AppColors.teal),
@@ -237,11 +233,7 @@ class _Stepper extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.fromLTRB(14, 6, 6, 6),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        border: Border.all(color: AppColors.border),
-        borderRadius: BorderRadius.circular(14),
-      ),
+      decoration: AppCard.box,
       child: Row(
         children: [
           Expanded(

@@ -102,11 +102,7 @@ class _GuideRow extends StatelessWidget {
         onTap: () => context.push('/listen/${guide.sightId}', extra: listenFromApp),
         child: Container(
           padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            color: AppColors.surface,
-            borderRadius: BorderRadius.circular(16),
-            boxShadow: AppShadows.soft,
-          ),
+          decoration: AppCard.box,
           child: Row(
             children: [
               if (thumb == null)

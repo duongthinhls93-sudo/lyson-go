@@ -2,6 +2,9 @@ import '../../../core/data/spots.dart';
 import '../../../core/services/language.dart';
 import '../../../core/services/search_keyword.dart';
 import '../../../core/widgets/choice_pill.dart';
+import '../../../core/widgets/empty_view.dart';
+import '../../../core/widgets/link_card.dart';
+import '../../../core/widgets/section_title.dart';
 import '../../../core/widgets/search_again.dart';
 import '../../../core/widgets/search_notes.dart';
 import '../../booking/screens/booking_screen.dart';
@@ -15,7 +18,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/vi_text.dart';
 import '../../booking/data/places.dart';
 import '../../specialty/data/specialties.dart';
-import '../../specialty/widgets/specialty_link.dart';
+import '../widgets/link_rows.dart';
 import '../../../core/widgets/pressable.dart';
 import '../../../core/widgets/home_leading.dart';
 
@@ -81,7 +84,7 @@ class _SearchScreenState extends State<SearchScreen> {
       body: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+            padding: const EdgeInsets.fromLTRB(18, 8, 18, 12),
             child: TextField(
               controller: _controller,
               autofocus: true,
@@ -102,26 +105,25 @@ class _SearchScreenState extends State<SearchScreen> {
             Expanded(child: _buildSuggestions())
           else if (found.isEmpty && similar.isEmpty && !specialty)
             Expanded(
-              child: Center(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(LucideIcons.searchX, size: 48, color: AppColors.muted),
-                    const SizedBox(height: 10),
-                    Text(say('Không tìm thấy kết quả',
-                        'Nothing found'), style: TextStyle(fontSize: 15, color: AppColors.muted)),
-                  ],
+              child: SingleChildScrollView(
+                child: EmptyView(
+                  icon: LucideIcons.searchX,
+                  title: say('Không tìm thấy kết quả', 'Nothing found'),
+                  text: say('Thử gõ ngắn hơn, hoặc hỏi trợ lý Lý Sơn.', 'Try a shorter search, or ask the Lý Sơn assistant.'),
+                  action: say('Hỏi trợ lý Lý Sơn', 'Ask the Lý Sơn assistant'),
+                  onAction: () => context.push('/chat'),
                 ),
               ),
             )
           else
             Expanded(
               child: ListView(
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+                padding: const EdgeInsets.fromLTRB(18, 0, 18, 24),
                 children: [
                   _buildShortcuts(found),
                   SearchNotes(search!),
-                  if (specialty) const Padding(padding: EdgeInsets.only(bottom: 10), child: SpecialtyLink()),
+                  if (specialty)
+                    Padding(padding: const EdgeInsets.only(bottom: 10), child: LinkCard([specialtyRow(context)])),
                   for (final s in found) ...[
                     if (s != found.first) const Divider(height: 1),
                     _buildResultItem(s, search),
@@ -179,14 +181,13 @@ class _SearchScreenState extends State<SearchScreen> {
 
   Widget _buildSuggestions() {
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.fromLTRB(18, 8, 18, 24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (SearchKeyword.last.isNotEmpty) ...[const SearchAgain(), const SizedBox(height: 20)],
-          Text(say('Tìm kiếm phổ biến',
-              'Popular searches'), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: AppColors.muted)),
-          const SizedBox(height: 10),
+          SectionTitle(say('Tìm kiếm phổ biến', 'Popular searches')),
+          const SizedBox(height: 12),
           Wrap(
             spacing: 8,
             runSpacing: 8,
@@ -204,56 +205,51 @@ class _SearchScreenState extends State<SearchScreen> {
               ),
             )).toList(),
           ),
-          const SizedBox(height: 24),
-          Text(say('Danh mục',
-              'Categories'), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: AppColors.muted)),
-          const SizedBox(height: 10),
-          _buildCategoryTile(ServiceKind.stay, say('cơ sở', 'places')),
-          _buildCategoryTile(ServiceKind.eat, say('quán', 'places')),
-          _buildCategoryTile(ServiceKind.bike, say('dịch vụ', 'services')),
-          _buildCategoryTile(ServiceKind.tour, say('tour', 'tours')),
+          const SizedBox(height: 28),
+          SectionTitle(say('Danh mục', 'Categories')),
+          const SizedBox(height: 12),
+          LinkCard([
+            _category(ServiceKind.stay, say('cơ sở', 'places')),
+            _category(ServiceKind.eat, say('quán', 'places')),
+            _category(ServiceKind.bike, say('dịch vụ', 'services')),
+            _category(ServiceKind.tour, say('tour', 'tours')),
+          ]),
+          const SizedBox(height: 12),
+          LinkCard([assistantRow(context)]),
         ],
       ),
     );
   }
 
-  Widget _buildCategoryTile(ServiceKind kind, String unit) {
-    final count = allPlaces.where((p) => p.category == kind.name).length;
-    return ListTile(
-      contentPadding: EdgeInsets.zero,
-      leading: Container(
-        width: 40, height: 40,
-        decoration: BoxDecoration(
-          color: AppColors.teal.withValues(alpha: 0.1),
-          borderRadius: BorderRadius.circular(10),
-        ),
-        child: Icon(kind.icon, size: 20, color: AppColors.teal),
-      ),
-      title: Text(kind.title, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
-      subtitle: Text('$count $unit', style: TextStyle(fontSize: 12, color: AppColors.muted)),
-      trailing: Icon(LucideIcons.chevronRight, size: 18, color: AppColors.muted),
-      onTap: () => BookingScreen.open(context, kind.name),
-    );
-  }
+  LinkRow _category(ServiceKind kind, String unit) => LinkRow(
+        kind.icon,
+        kind.title,
+        () => BookingScreen.open(context, kind.name),
+        sub: '${allPlaces.where((p) => p.category == kind.name).length} $unit',
+        color: kind.color,
+        background: kind.background,
+      );
 
   Widget _buildResultItem(Spot s, SpotSearch search) {
     final fact = search.factOf(s);
+    final kind = ServiceKind.of(s.category);
     final icon = Icon(
-      s.point != null ? pointIcon(s.point!) : ServiceKind.of(s.category)?.icon ?? LucideIcons.mapPin,
-      color: AppColors.muted,
+      s.point != null ? pointIcon(s.point!) : kind?.icon ?? LucideIcons.mapPin,
+      size: 24,
+      color: kind?.color ?? AppColors.teal,
     );
     return ListTile(
       contentPadding: const EdgeInsets.symmetric(vertical: 6),
       leading: Container(
         width: 56, height: 56,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(10),
-          color: AppColors.placeholder,
+          borderRadius: BorderRadius.circular(14),
+          color: kind?.background ?? AppColors.tealLight,
         ),
         clipBehavior: Clip.antiAlias,
         child: s.sight?.thumb == null ? icon : Image.asset(s.sight!.thumb!, fit: BoxFit.cover),
       ),
-      title: Text(s.shownName, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+      title: Text(s.shownName, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
       subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

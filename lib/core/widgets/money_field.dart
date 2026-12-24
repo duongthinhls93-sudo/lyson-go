@@ -17,7 +17,6 @@ class MoneyField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const side = BorderSide(color: AppColors.border);
     return TextField(
       controller: controller,
       keyboardType: TextInputType.number,
@@ -27,7 +26,6 @@ class MoneyField extends StatelessWidget {
         hintText: hint,
         hintStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w400, color: AppColors.muted),
         suffixText: say('đ', 'VND'),
-        enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: side),
       ),
     );
   }

@@ -733,7 +733,10 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
               decoration: InputDecoration(
                 hintText: say('Tìm trên bản đồ Lý Sơn', 'Search the Lý Sơn map'),
                 hintStyle: const TextStyle(fontSize: 14, color: AppColors.muted),
+                // Cả thanh đã là một khung trắng, ô chữ không vẽ thêm khung nữa.
                 filled: false,
+                border: InputBorder.none,
+                enabledBorder: InputBorder.none,
                 contentPadding: const EdgeInsets.symmetric(horizontal: 12),
               ),
             ),

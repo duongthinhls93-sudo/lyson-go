@@ -123,11 +123,7 @@ class _KeepsakeRow extends StatelessWidget {
     final open = missing <= 0;
     final card = Container(
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        border: Border.all(color: AppColors.border),
-        borderRadius: BorderRadius.circular(16),
-      ),
+      decoration: AppCard.box,
       child: Row(
         children: [
           IconTile(
@@ -211,7 +207,7 @@ class PassportProgress extends StatelessWidget {
                 ? say('Bạn đã đến đủ các điểm trong app.', 'You have been to every place in the app.')
                 : say('Thêm ${next.$1 - count} con dấu để thành "${next.$2}".',
                     '${next.$1 - count} more to become "${tr(next.$2)}".'),
-            style: const TextStyle(fontSize: 13, height: 1.4, color: Color(0xFFC9DEDB)),
+            style: const TextStyle(fontSize: 13, height: 1.4, color: AppColors.onDark),
           ),
         ],
       ),
@@ -238,11 +234,7 @@ class _StampTile extends StatelessWidget {
       ),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 16),
-        decoration: BoxDecoration(
-          color: AppColors.surface,
-          border: Border.all(color: AppColors.border),
-          borderRadius: BorderRadius.circular(16),
-        ),
+        decoration: AppCard.box,
         child: Column(
           children: [
             StampMark(sightId: sight.id, got: got),

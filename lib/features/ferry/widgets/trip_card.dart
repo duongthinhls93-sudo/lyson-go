@@ -38,11 +38,7 @@ class TripCard extends StatelessWidget {
       opacity: departed ? 0.6 : 1,
       child: Container(
         padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: AppColors.surface,
-          border: Border.all(color: AppColors.border),
-          borderRadius: BorderRadius.circular(18),
-        ),
+        decoration: AppCard.box,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [

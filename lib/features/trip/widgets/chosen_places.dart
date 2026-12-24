@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import '../../../core/data/service_kinds.dart';
 import '../../../core/services/language.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/contact.dart';
-import '../../../core/widgets/icon_tile.dart';
 import '../../../core/widgets/pressable.dart';
 import '../../booking/data/places.dart';
+import '../../booking/widgets/place_facts.dart' show KindTile;
 import '../../booking/screens/booking_screen.dart';
 import '../data/planner.dart';
 import '../data/trip_plan.dart';
@@ -28,15 +27,11 @@ class ChosenPlaces extends StatelessWidget {
               if (places.isNotEmpty)
                 Container(
                   padding: const EdgeInsets.fromLTRB(12, 4, 2, 4),
-                  decoration: BoxDecoration(
-                    color: AppColors.surface,
-                    border: Border.all(color: AppColors.border),
-                    borderRadius: BorderRadius.circular(16),
-                  ),
+                  decoration: AppCard.box,
                   child: Column(
                     children: [
                       for (final (i, p) in places.indexed) ...[
-                        if (i > 0) const Divider(height: 1, color: AppColors.borderLight),
+                        if (i > 0) const Divider(height: 1, endIndent: 10, color: AppColors.borderLight),
                         Row(
                           children: [
                             Expanded(
@@ -46,7 +41,7 @@ class ChosenPlaces extends StatelessWidget {
                                   padding: const EdgeInsets.symmetric(vertical: 10),
                                   child: Row(
                                     children: [
-                                      IconTile(ServiceKind.of(p.category)?.icon ?? LucideIcons.mapPin),
+                                      KindTile(p.category, size: 44),
                                       const SizedBox(width: 10),
                                       Expanded(
                                         child: Column(

@@ -84,13 +84,9 @@ class _PushOptInCardState extends State<PushOptInCard> {
     final canToggle = !_push.busy && (state == PushState.on || state == PushState.off);
 
     return Container(
-      margin: const EdgeInsets.only(top: 10),
-      padding: const EdgeInsets.fromLTRB(14, 12, 8, 12),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.border),
-      ),
+      margin: const EdgeInsets.only(top: 12),
+      padding: const EdgeInsets.fromLTRB(16, 13, 8, 13),
+      decoration: AppCard.box,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -105,7 +101,7 @@ class _PushOptInCardState extends State<PushOptInCard> {
                   size: 22,
                 ),
               ),
-              const SizedBox(width: 10),
+              const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -113,7 +109,7 @@ class _PushOptInCardState extends State<PushOptInCard> {
                     Text(_ferry ? say('Báo khi tàu ngừng chạy', 'Tell me when ferries stop') : 'Báo khi có yêu cầu mới',
                         style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 15)),
                     const SizedBox(height: 2),
-                    Text(sub, style: TextStyle(fontSize: 12.5, color: AppColors.muted)),
+                    Text(sub, style: const TextStyle(fontSize: 13, height: 1.45, color: AppColors.muted)),
                   ],
                 ),
               ),
@@ -134,7 +130,7 @@ class _PushOptInCardState extends State<PushOptInCard> {
           ),
           if (_error != null)
             Padding(
-              padding: const EdgeInsets.only(top: 6, left: 32, right: 6),
+              padding: const EdgeInsets.only(top: 6, left: 34, right: 6),
               child: Text(_error!, style: const TextStyle(fontSize: 12.5, color: AppColors.red)),
             ),
         ],

@@ -2,12 +2,12 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import '../../../core/services/app_refresh.dart';
 import '../../../core/services/language.dart';
+import '../../../core/widgets/link_card.dart';
 import '../../booking/data/ferry_service.dart';
 import '../../home/widgets/ferry_home_card.dart';
+import '../../home/widgets/link_rows.dart';
 import '../../home/widgets/today_strip.dart';
-import '../../listen/widgets/stories_link.dart';
 import '../../sights/widgets/featured_sights.dart';
-import '../../specialty/widgets/specialty_link.dart';
 import '../../trip/data/departure.dart' show vnNow;
 import '../../trip/data/trip_plan.dart';
 import '../../trip/widgets/departure_card.dart';
@@ -77,7 +77,7 @@ class _JourneyViewState extends State<JourneyView> {
     return ListView(
       // Đổi chặng thì trang mới bắt đầu từ đầu.
       key: ValueKey(stage),
-      padding: const EdgeInsets.only(bottom: 150),
+      padding: const EdgeInsets.only(bottom: 100),
       children: [
         card(JourneyBanner(stage: stage, plan: plan, now: now), gap: 10),
         card(StageStrip(stage: stage, now: now), gap: 10),
@@ -86,6 +86,8 @@ class _JourneyViewState extends State<JourneyView> {
               card(const FerryHomeCard()),
               card(MyTripCard(invite: over)),
               const FeaturedSights(),
+              const SizedBox(height: 20),
+              card(LinkCard([assistantRow(context)])),
             ],
           TripStage.planned => [
               card(plan == null || over
@@ -93,6 +95,7 @@ class _JourneyViewState extends State<JourneyView> {
                   : CountdownCard(plan: plan, schedule: _schedule, now: now)),
               card(const FerryHomeCard()),
               card(ChecklistCard(title: say('Danh sách chuẩn bị', 'Packing list'), items: packingList(over ? null : plan))),
+              card(LinkCard([assistantRow(context)])),
             ],
           TripStage.onIsland => [
               card(DepartureCard(soonOnly: true, schedule: _schedule, now: widget.now, gap: 12), gap: 0),
@@ -101,19 +104,19 @@ class _JourneyViewState extends State<JourneyView> {
               card(const NearbyCard()),
               card(EatCard(now: now)),
               card(const FerryHomeCard(outbound: false)),
-              card(const StoriesLink()),
+              card(LinkCard([storiesRow(context), assistantRow(context)])),
             ],
           TripStage.leaving => [
               card(DepartureCard(schedule: _schedule, now: widget.now, gap: 12), gap: 0),
               card(const FerryHomeCard(outbound: false)),
               card(ChecklistCard(title: say('Trước khi rời đảo', 'Before you leave'), items: leavingList(plan))),
-              card(const SpecialtyLink()),
+              card(LinkCard([specialtyRow(context), assistantRow(context)])),
             ],
           TripStage.done => [
               card(DiaryCard(plan: plan)),
               card(const KeepsakeCard()),
               card(const MyTripCard(invite: true)),
-              card(const SpecialtyLink()),
+              card(LinkCard([specialtyRow(context), assistantRow(context)])),
             ],
         },
       ],

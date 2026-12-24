@@ -124,7 +124,7 @@ class FerryHomeCardView extends StatelessWidget {
       return Container(
         height: 98,
         alignment: Alignment.center,
-        decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(16)),
+        decoration: AppCard.box,
         child: Text(say('Đang tải tình hình tàu…', 'Loading ferry status…'),
             style: const TextStyle(fontSize: 14, color: AppColors.muted)),
       );
@@ -164,7 +164,7 @@ class FerryHomeCardView extends StatelessWidget {
                 Icon(LucideIcons.chevronRight, size: 19, color: accent),
               ],
             ),
-            _pair(Text(outbound ? 'Sa Kỳ → Lý Sơn' : 'Lý Sơn → Sa Kỳ', style: strong), Text(right, style: soft)),
+            _pair(Text(outbound ? 'Sa Kỳ → Lý Sơn' : 'Lý Sơn → Sa Kỳ', style: strong), _when(right, soft)),
             _pair(
               Row(
                 mainAxisSize: MainAxisSize.min,
@@ -181,6 +181,24 @@ class FerryHomeCardView extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+
+  /// "Chuyến kế 09:00": giờ hoặc ngày đậm lên để liếc là thấy.
+  static Widget _when(String text, TextStyle style) {
+    final at = text.indexOf(RegExp(r'\d'));
+    return Text.rich(
+      TextSpan(
+        text: at < 0 ? text : text.substring(0, at),
+        children: [
+          if (at >= 0)
+            TextSpan(
+              text: text.substring(at),
+              style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.text),
+            ),
+        ],
+      ),
+      style: style,
     );
   }
 

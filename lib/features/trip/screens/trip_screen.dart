@@ -20,6 +20,7 @@ import '../widgets/departure_card.dart';
 import '../widgets/leg_card.dart';
 import '../widgets/trip_fit_card.dart';
 import 'trip_edit_screen.dart';
+import '../../../core/widgets/empty_view.dart';
 import '../../../core/widgets/home_leading.dart';
 
 /// Chuyến đi của khách: tàu, lịch từng ngày, chi phí và ghi chú vé.
@@ -126,17 +127,14 @@ class _TripScreenState extends State<TripScreen> {
   }
 
   Widget _empty(BuildContext context) => Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(say('Bạn chưa lập chuyến đi nào.',
-                  'You have not planned a trip yet.'), style: TextStyle(fontSize: 15)),
-              const SizedBox(height: 16),
-              ElevatedButton(onPressed: () => context.push('/trip/edit'), child: Text(say('Lập chuyến đi',
-                  'Plan a trip'))),
-            ],
+        child: SingleChildScrollView(
+          child: EmptyView(
+            icon: LucideIcons.luggage,
+            title: say('Bạn chưa lập chuyến đi nào', 'You have not planned a trip yet'),
+            text: say('App xếp lịch theo giờ tàu, sở thích và tính chi phí cả nhóm.',
+                'The app plans each day around ferry times and your interests, with costs for the group.'),
+            action: say('Lập chuyến đi', 'Plan a trip'),
+            onAction: () => context.push('/trip/edit'),
           ),
         ),
       );
@@ -239,15 +237,11 @@ class _TripScreenState extends State<TripScreen> {
           const SizedBox(height: 10),
           Container(
             padding: const EdgeInsets.fromLTRB(14, 4, 4, 4),
-            decoration: BoxDecoration(
-              color: AppColors.surface,
-              border: Border.all(color: AppColors.border),
-              borderRadius: BorderRadius.circular(16),
-            ),
+            decoration: AppCard.box,
             child: Column(
               children: [
                 for (final (k, item) in items.indexed) ...[
-                  if (k > 0) const Divider(height: 1, color: AppColors.borderLight),
+                  if (k > 0) const Divider(height: 1, endIndent: 10, color: AppColors.borderLight),
                   _ItemRow(
                     item: item,
                     onSkip: item.activity == null
@@ -292,10 +286,6 @@ class _TripScreenState extends State<TripScreen> {
             hintText: say('Mã đặt vé, số phòng, số điện thoại chủ nhà',
                 "Booking codes, room number, your host's phone"),
             hintStyle: const TextStyle(fontSize: 14, color: AppColors.muted),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(14),
-              borderSide: const BorderSide(color: AppColors.border),
-            ),
           ),
         ),
         const SizedBox(height: 10),
@@ -384,11 +374,7 @@ class CostCard extends StatelessWidget {
     final n = plan.people;
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        border: Border.all(color: AppColors.border),
-        borderRadius: BorderRadius.circular(16),
-      ),
+      decoration: AppCard.box,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

@@ -96,10 +96,6 @@ class _DiaryCardState extends State<DiaryCard> {
                 decoration: InputDecoration(
                   hintText: say('Điều bạn nhớ nhất ở Lý Sơn', 'What will you remember most about Lý Sơn?'),
                   hintStyle: const TextStyle(fontSize: 14, color: AppColors.muted),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(14),
-                    borderSide: const BorderSide(color: AppColors.border),
-                  ),
                 ),
               ),
               const SizedBox(height: 8),

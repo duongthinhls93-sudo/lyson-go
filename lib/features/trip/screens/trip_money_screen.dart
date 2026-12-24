@@ -11,19 +11,11 @@ import 'trip_share_screen.dart' show copyText;
 import '../../../core/widgets/home_leading.dart';
 
 const _small = TextStyle(fontSize: 13, height: 1.5, color: AppColors.muted);
-final _box = BoxDecoration(
-  color: AppColors.surface,
-  border: Border.all(color: AppColors.border),
-  borderRadius: BorderRadius.circular(16),
-);
+const _box = AppCard.box;
 
 InputDecoration _input(String hint) => InputDecoration(
       hintText: hint,
       hintStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w400, color: AppColors.muted),
-      enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: const BorderSide(color: AppColors.border),
-      ),
     );
 
 /// Sổ chi tiêu chung: ghi ai trả khoản nào, app tính ai chuyển cho ai.
@@ -135,7 +127,7 @@ class _TripMoneyScreenState extends State<TripMoneyScreen> {
                   const SizedBox(width: 10),
                   OutlinedButton(
                     onPressed: _addMember,
-                    style: OutlinedButton.styleFrom(minimumSize: const Size(72, 50)),
+                    style: OutlinedButton.styleFrom(minimumSize: const Size(72, 52)),
                     child: Text(say('Thêm', 'Add')),
                   ),
                 ],
@@ -154,7 +146,7 @@ class _TripMoneyScreenState extends State<TripMoneyScreen> {
                     child: Column(
                       children: [
                         for (final (i, e) in expenses.indexed) ...[
-                          if (i > 0) const Divider(height: 1, color: AppColors.borderLight),
+                          if (i > 0) const Divider(height: 1, endIndent: 10, color: AppColors.borderLight),
                           _ExpenseRow(e, everyone: members.length, onDelete: () => _book.removeExpense(e)),
                         ],
                       ],

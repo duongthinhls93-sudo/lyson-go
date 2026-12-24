@@ -18,52 +18,43 @@ class SeasonTips extends StatelessWidget {
       children: [
         SectionTitle(tips.title),
         const SizedBox(height: 12),
-        SizedBox(
-          height: 124 * MediaQuery.textScalerOf(context).scale(13) / 13,
-          child: ListView.separated(
-            scrollDirection: Axis.horizontal,
-            // Thẻ kế tiếp trượt ra tới mép màn hình, không bị cắt ngang ở lề.
-            clipBehavior: Clip.none,
-            itemCount: tips.items.length,
-            separatorBuilder: (_, __) => const SizedBox(width: 10),
-            itemBuilder: (_, i) {
-              final item = tips.items[i];
-              return Container(
-                width: 236,
-                padding: const EdgeInsets.all(14),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(16),
-                  boxShadow: AppShadows.soft,
-                ),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    item.color == AppColors.red
-                        ? IconTile.danger(item.icon, size: 36)
-                        : IconTile(item.icon, size: 36),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(item.title, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
-                          const SizedBox(height: 3),
-                          Expanded(
-                            child: Text(
-                              item.desc,
-                              style: TextStyle(fontSize: 13, color: AppColors.muted, height: 1.35),
-                              maxLines: 3,
-                              overflow: TextOverflow.ellipsis,
-                            ),
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          // Thẻ kế tiếp trượt ra tới mép màn hình, không bị cắt ngang ở lề.
+          clipBehavior: Clip.none,
+          // Mọi thẻ cao bằng thẻ nhiều chữ nhất, không chừa đáy trống.
+          child: IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: 10,
+              children: [
+                for (final item in tips.items)
+                  Container(
+                    width: 244,
+                    padding: const EdgeInsets.all(14),
+                    decoration: AppCard.box,
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        item.color == AppColors.red
+                            ? IconTile.danger(item.icon, size: 38)
+                            : IconTile(item.icon, size: 38),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(item.title, style: const TextStyle(fontSize: 15, height: 1.35, fontWeight: FontWeight.w700)),
+                              const SizedBox(height: 2),
+                              Text(item.desc, style: const TextStyle(fontSize: 13, color: AppColors.muted, height: 1.4)),
+                            ],
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
-                  ],
-                ),
-              );
-            },
+                  ),
+              ],
+            ),
           ),
         ),
       ],

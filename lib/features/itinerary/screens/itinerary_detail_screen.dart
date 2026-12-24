@@ -228,11 +228,7 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
             child: Container(
               margin: const EdgeInsets.only(bottom: 12),
               padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                border: Border.all(color: AppColors.border),
-                borderRadius: BorderRadius.circular(12),
-              ),
+              decoration: AppCard.box,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -309,11 +305,7 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
       child: Container(
         padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          border: Border.all(color: AppColors.border),
-          borderRadius: BorderRadius.circular(14),
-        ),
+        decoration: AppCard.box,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -404,12 +396,9 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
       child: Container(
         padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
-          color: AppColors.teal.withValues(alpha: 0.06),
-          border: Border.all(color: AppColors.teal.withValues(alpha: 0.2)),
-          borderRadius: BorderRadius.circular(14),
-        ),
+        decoration: const BoxDecoration(color: AppColors.tealLight, borderRadius: AppCard.radius),
         child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Icon(LucideIcons.info, size: 18, color: AppColors.teal),
             const SizedBox(width: 10),
@@ -417,7 +406,7 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
               child: Text(
                 say('Giờ trong lịch trình, kể cả giờ tàu, chỉ để tham khảo. Xem lịch tàu thật và kiểm tra lại với cảng Sa Kỳ trước khi đi. '
                 'Chi phí cả chuyến chưa được cập nhật, hãy hỏi giá từng dịch vụ trước khi đi.', 'The times here, ferries included, are only a guide. See the real ferry times and check with Sa Kỳ port before you travel. The cost of the whole trip has not been added yet, so ask for prices before you go.'),
-                style: TextStyle(fontSize: 12, color: AppColors.teal, height: 1.3),
+                style: const TextStyle(fontSize: 13, color: AppColors.tealDark, height: 1.45),
               ),
             ),
           ],

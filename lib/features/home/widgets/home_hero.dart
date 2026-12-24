@@ -15,6 +15,9 @@ class HomeHero extends StatelessWidget {
 
   static const _searchHalf = 26.0;
 
+  /// Viền tối mờ quanh chữ nhỏ, để đọc được trên cả chỗ ảnh sáng.
+  static const _glow = [Shadow(color: Color(0xCC073D42), blurRadius: 4)];
+
   @override
   Widget build(BuildContext context) {
     final sight = sightById('sight_daobe')!;
@@ -33,16 +36,21 @@ class HomeHero extends StatelessWidget {
                 image: DecorationImage(image: AssetImage(photo.asset), fit: BoxFit.cover, alignment: const Alignment(0, 0.9)),
               ),
               child: DecoratedBox(
+                // Chỉ tối ở chỗ có chữ, để giữa ảnh còn rõ màu nước.
                 decoration: const BoxDecoration(
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
-                    colors: [Color(0xB3073D42), Color(0x59073D42), Color(0xB3073D42)],
-                    stops: [0, 0.45, 1],
+                    colors: [Color(0xBF073D42), Color(0x33073D42), Color(0x33073D42), Color(0xD9073D42)],
+                    stops: [0, 0.3, 0.36, 0.82],
                   ),
                 ),
-                child: Padding(
-                  padding: EdgeInsets.fromLTRB(20, top + 14, 20, _searchHalf + 18),
+                child: Container(
+                  // Tối thêm bên trái, sau dòng chữ nhỏ; bên phải ảnh vẫn sáng.
+                  decoration: const BoxDecoration(
+                    gradient: LinearGradient(colors: [Color(0x8C073D42), Color(0x00073D42)], stops: [0, 0.7]),
+                  ),
+                  padding: EdgeInsets.fromLTRB(20, top + 10, 20, _searchHalf + 12),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -51,18 +59,23 @@ class HomeHero extends StatelessWidget {
                           BrandMark(),
                           SizedBox(width: 8),
                           Expanded(
-                            child: Text(
-                              'Lý Sơn Go',
-                              style: TextStyle(fontSize: 19, fontWeight: FontWeight.w600, color: Colors.white),
+                            // Máy hẹp: tên app thu nhỏ lại, hai nút bên phải giữ nguyên cỡ.
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              alignment: Alignment.centerLeft,
+                              child: Text(
+                                'Lý Sơn Go',
+                                style: TextStyle(fontSize: 19, fontWeight: FontWeight.w600, color: Colors.white),
+                              ),
                             ),
                           ),
                           SizedBox(width: 8),
+                          LanguageSwitch(onPhoto: true),
+                          SizedBox(width: 6),
                           WeatherChip(),
                         ],
                       ),
-                      const SizedBox(height: 2),
-                      const Align(alignment: Alignment.centerRight, child: LanguageSwitch(onPhoto: true)),
-                      const SizedBox(height: 6),
+                      const SizedBox(height: 50),
                       Pressable(
                         onTap: () => context.push('/sight/${sight.id}'),
                         label: say('Khám phá Lý Sơn. Ảnh Đảo Bé, chụp bởi ${photo.author}. Xem Đảo Bé',
@@ -71,27 +84,17 @@ class HomeHero extends StatelessWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Row(
-                                children: [
-                                  Text(
-                                    say('ĐẢO BÉ / AN BÌNH', 'ĐẢO BÉ ISLET'),
-                                    style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, letterSpacing: 1.3, color: Colors.white),
-                                  ),
-                                  const SizedBox(width: 10),
-                                  Expanded(
-                                    child: Text(
-                                      '${say('Ảnh', 'Photo')}: ${photo.author} · ${photo.shownLicense}',
-                                      textAlign: TextAlign.right,
-                                      style: const TextStyle(
-                                        fontSize: 10,
-                                        color: Colors.white,
-                                        shadows: [Shadow(color: Color(0xCC073D42), blurRadius: 4)],
-                                      ),
-                                    ),
-                                  ),
-                                ],
+                              Text(
+                                say('ĐẢO BÉ / AN BÌNH', 'ĐẢO BÉ ISLET'),
+                                style: const TextStyle(
+                                  fontSize: 11.5,
+                                  fontWeight: FontWeight.w700,
+                                  letterSpacing: 1.3,
+                                  color: Colors.white,
+                                  shadows: _glow,
+                                ),
                               ),
-                              const SizedBox(height: 4),
+                              const SizedBox(height: 2),
                               // Máy hẹp: thu chữ lại cho vừa một dòng.
                               FittedBox(
                                 fit: BoxFit.scaleDown,
@@ -99,12 +102,17 @@ class HomeHero extends StatelessWidget {
                                   say('Khám phá Lý Sơn', 'Explore Lý Sơn'),
                                   style: const TextStyle(
                                     fontFamily: AppTheme.displayFamily,
-                                    fontSize: 34,
+                                    fontSize: 36,
                                     fontWeight: FontWeight.w700,
                                     height: 1.25,
                                     color: Colors.white,
                                   ),
                                 ),
+                              ),
+                              const SizedBox(height: 2),
+                              Text(
+                                '${say('Ảnh', 'Photo')}: ${photo.author} · ${photo.shownLicense}',
+                                style: const TextStyle(fontSize: 11, height: 1.35, color: Colors.white, shadows: _glow),
                               ),
                             ],
                           ),
@@ -141,7 +149,7 @@ class _SearchBar extends StatelessWidget {
             child: Pressable(
               onTap: () => context.push('/search'),
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                padding: const EdgeInsets.fromLTRB(16, 14, 8, 14),
                 child: Row(
                   children: [
                     const Icon(LucideIcons.search, size: 20, color: AppColors.teal),

@@ -3,6 +3,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../data/weather_service.dart';
 import '../../../core/services/language.dart';
 import '../../../core/services/app_refresh.dart';
+import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/pressable.dart';
 
 /// Biểu tượng cho mã thời tiết WMO; chưa có mã thì theo ngày hay đêm.
@@ -73,40 +74,20 @@ class _WeatherCardState extends State<WeatherCard> {
   @override
   Widget build(BuildContext context) {
     final vn = DateTime.now().toUtc().add(const Duration(hours: 7));
-    final hour = vn.hour;
     final w = _result?.data;
-    final isDay = (w != null && !_result!.fromCache) ? w.isDay : (hour >= 6 && hour < 18);
-    final greeting = hour < 12
-        ? say('Buổi sáng', 'Morning')
-        : (hour < 18 ? say('Buổi chiều', 'Afternoon') : say('Buổi tối', 'Evening'));
-
+    final isDay = (w != null && !_result!.fromCache) ? w.isDay : (vn.hour >= 6 && vn.hour < 18);
     final tip = _getSeasonTip(vn.month);
     final rough = w != null && w.isRoughSea;
     final calm = w != null && !_result!.fromCache && w.isCalmSea;
     final icon = weatherIcon(w?.weatherCode, isDay);
-    final sunny = icon == LucideIcons.sun;
 
     return Pressable(
       onTap: _loading ? null : _load,
       child: Container(
         padding: const EdgeInsets.all(18),
         decoration: BoxDecoration(
-          gradient: LinearGradient(
-            colors: isDay
-                ? [const Color(0xFF074E56), const Color(0xFF006E6F), const Color(0xFF0E7A85)]
-                : [const Color(0xFF0E1412), const Color(0xFF1C2321), const Color(0xFF2D4A4F)],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            stops: isDay ? [0, 0.5, 1] : [0, 0.4, 1],
-          ),
+          color: isDay ? AppColors.teal : AppColors.tealDark,
           borderRadius: BorderRadius.circular(20),
-          boxShadow: [
-            BoxShadow(
-              color: (isDay ? const Color(0xFF006E6F) : const Color(0xFF1C2321)).withValues(alpha: 0.25),
-              blurRadius: 20,
-              offset: const Offset(0, 6),
-            ),
-          ],
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -118,108 +99,118 @@ class _WeatherCardState extends State<WeatherCard> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        greeting,
-                        style: TextStyle(fontSize: 13, color: Colors.white.withValues(alpha: 0.85)),
-                      ),
+                      const Text('Lý Sơn, Quảng Ngãi',
+                          style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: Colors.white)),
                       const SizedBox(height: 2),
-                      Text(
-                        'Lý Sơn, Quảng Ngãi',
-                        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Colors.white),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        _formatDate(vn),
-                        style: TextStyle(fontSize: 12, color: Colors.white.withValues(alpha: 0.85)),
-                      ),
+                      Text(_formatDate(vn), style: const TextStyle(fontSize: 13, color: Colors.white)),
                     ],
                   ),
                 ),
-                Icon(
-                  icon,
-                  color: sunny ? const Color(0xFFFFC107) : const Color(0xFFE0E6E8),
-                  size: 36,
-                ),
+                const SizedBox(width: 12),
+                Icon(icon, color: icon == LucideIcons.sun ? const Color(0xFFFFC107) : Colors.white, size: 40),
               ],
             ),
+            if (w != null) ...[
+              const SizedBox(height: 10),
+              Wrap(
+                spacing: 12,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  Text('${w.temp.round()}°C',
+                      style: const TextStyle(
+                          fontSize: 42, height: 1.15, fontWeight: FontWeight.w700, letterSpacing: -1, color: Colors.white)),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(w.description,
+                          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: Colors.white)),
+                      Text(
+                        say('${w.tempMin.round()}° đến ${w.tempMax.round()}° trong ngày',
+                            '${w.tempMin.round()}° to ${w.tempMax.round()}° today'),
+                        style: const TextStyle(fontSize: 13, color: Colors.white),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+              const SizedBox(height: 14),
+              IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: 10,
+                  children: [
+                    _cell(
+                      LucideIcons.wind,
+                      say('Gió', 'Wind'),
+                      say('${w.windDirectionVi} cấp ${w.beaufort}', '${w.windDirectionEn}, force ${w.beaufort}'),
+                    ),
+                    _cell(
+                      LucideIcons.waves,
+                      say('Sóng', 'Waves'),
+                      w.waveHeight == null ? say('Chưa có số liệu', 'No data yet') : '${_num(w.waveHeight!)} m',
+                    ),
+                  ],
+                ),
+              ),
+            ],
             const SizedBox(height: 12),
-            Row(
-              children: [
-                _buildWeatherItem(
-                  LucideIcons.thermometer,
-                  w == null ? '—' : '${w.temp.round()}°C',
-                  w?.description ?? say('Nhiệt độ', 'Temperature'),
-                ),
-                const SizedBox(width: 8),
-                _buildWeatherItem(
-                  LucideIcons.wind,
-                  w == null ? '—' : say('${w.windDirectionVi} cấp ${w.beaufort}', '${w.windDirectionEn}, force ${w.beaufort}'),
-                  say('Gió', 'Wind'),
-                ),
-                const SizedBox(width: 8),
-                _buildWeatherItem(
-                  LucideIcons.waves,
-                  w?.waveHeight == null ? '—' : '${_num(w!.waveHeight!)} m',
-                  say('Sóng', 'Waves'),
-                ),
-              ],
-            ),
-            const SizedBox(height: 10),
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+              padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: rough ? const Color(0xFFB23A0C).withValues(alpha: 0.85) : Colors.white.withValues(alpha: 0.15),
-                borderRadius: BorderRadius.circular(8),
+                color: rough ? AppColors.redBg : Colors.white.withValues(alpha: 0.12),
+                borderRadius: BorderRadius.circular(12),
               ),
               child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Icon(
-                    rough ? LucideIcons.triangleAlert : LucideIcons.lightbulb,
-                    size: 14,
-                    color: Colors.white.withValues(alpha: rough ? 1 : 0.8),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 1),
+                    child: Icon(rough ? LucideIcons.triangleAlert : LucideIcons.lightbulb,
+                        size: 17, color: rough ? AppColors.red : Colors.white),
                   ),
-                  const SizedBox(width: 6),
+                  const SizedBox(width: 10),
                   Expanded(
                     child: Text(
                       rough
                           ? say('Sóng gió lớn, tàu có thể tạm dừng. Cần kiểm tra lại với cảng Sa Kỳ.',
                               'Rough sea, ferries may stop. Please check with Sa Kỳ port.')
                           : (calm ? '${say('Hôm nay biển khá êm.', 'The sea is fairly calm today.')} $tip' : tip),
-                      style: TextStyle(fontSize: 12, color: Colors.white.withValues(alpha: 0.95)),
+                      style: TextStyle(fontSize: 13.5, height: 1.45, color: rough ? AppColors.redText : Colors.white),
                     ),
                   ),
                 ],
               ),
             ),
-            const SizedBox(height: 8),
-            Text(
-              _footer(),
-              style: TextStyle(fontSize: 12, color: Colors.white.withValues(alpha: 0.85)),
-            ),
+            const SizedBox(height: 10),
+            Text(_footer(), style: const TextStyle(fontSize: 12.5, height: 1.4, color: Colors.white)),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildWeatherItem(IconData icon, String value, String label) {
-    return Expanded(
-      child: Row(
-        children: [
-          Icon(icon, size: 16, color: Colors.white.withValues(alpha: 0.85)),
-          const SizedBox(width: 4),
-          Expanded(
-              child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+  Widget _cell(IconData icon, String label, String value) => Expanded(
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+          decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(12)),
+          child: Row(
             children: [
-              Text(value, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: Colors.white)),
-              Text(label, style: TextStyle(fontSize: 12, color: Colors.white.withValues(alpha: 0.85))),
+              Icon(icon, size: 20, color: Colors.white),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(value,
+                        style: const TextStyle(fontSize: 15, height: 1.3, fontWeight: FontWeight.w700, color: Colors.white)),
+                    Text(label, style: const TextStyle(fontSize: 12.5, color: Colors.white)),
+                  ],
+                ),
+              ),
             ],
-          )),
-        ],
-      ),
-    );
-  }
+          ),
+        ),
+      );
 
   String _formatDate(DateTime vn) {
     if (AppLanguage.english) {

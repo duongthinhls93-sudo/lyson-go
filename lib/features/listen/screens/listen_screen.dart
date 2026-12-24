@@ -255,11 +255,7 @@ class _PlayerState extends State<_Player> {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: AppShadows.card,
-      ),
+      decoration: AppCard.box,
       child: ValueListenableBuilder(
         valueListenable: _audio.state,
         builder: (context, s, _) {

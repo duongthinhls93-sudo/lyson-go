@@ -20,6 +20,7 @@ import 'package:lyson_go/features/booking/data/sample_places.dart';
 import 'package:lyson_go/features/booking/screens/booking_screen.dart';
 import 'package:lyson_go/features/booking/screens/place_detail_screen.dart';
 import 'package:lyson_go/features/booking/widgets/place_card.dart';
+import 'package:lyson_go/features/booking/widgets/place_facts.dart';
 import 'package:lyson_go/features/map/data/map_focus.dart';
 import 'package:lyson_go/features/partner/widgets/place_photo_editor.dart';
 import 'package:lyson_go/features/sights/screens/sight_list_screen.dart';
@@ -162,15 +163,29 @@ void main() {
   testWidgets('thẻ đủ thông tin, chưa có thì nói rõ', (t) async {
     final p = withPoint();
     givePhone(p.id);
+    final semantics = t.ensureSemantics();
     await show(t, card(p.id));
-    expect(find.text('Chưa có ảnh'), findsOneWidget);
+    expect(find.byType(KindTile), findsOneWidget);
     expect(find.text('Chưa xác minh'), findsOneWidget);
     expect(find.text('Gọi điện'), findsOneWidget);
     expect(find.text('Chỉ đường'), findsOneWidget);
-    expect(find.text('Thêm vào hành trình'), findsOneWidget);
+    // Chữ trên nút viết ngắn cho vừa một hàng, trình đọc màn hình vẫn đọc tên đầy đủ.
+    expect(find.text('Hành trình'), findsOneWidget);
+    expect(find.bySemanticsLabel('Thêm vào hành trình'), findsOneWidget);
     expect(find.textContaining('Cơ sở chưa cập nhật'), findsOneWidget);
     expect(find.textContaining('cách\u00A0bạn'), findsNothing);
+    // Bốn nút cùng một hàng, đủ lớn để bấm.
+    final buttons = [for (final b in find.byType(PlaceAction).evaluate()) t.getRect(find.byWidget(b.widget))];
+    expect((buttons.length, {for (final r in buttons) r.top}.length, buttons.every((r) => r.height >= 44 && r.width >= 44)), (4, 1, true));
     expect(t.takeException(), isNull);
+    semantics.dispose();
+  });
+
+  testWidgets('cơ sở chỉ có vị trí: chỉ đường là nút chính', (t) async {
+    final p = allPlaces.firstWhere((p) => pointOf(p.id) != null && !p.hasPhone);
+    await show(t, card(p.id));
+    final main = [for (final b in t.widgetList<PlaceAction>(find.byType(PlaceAction))) if (b.main) b.label];
+    expect(main, ['Chỉ đường']);
   });
 
   testWidgets('chưa có vị trí thì không hiện nút chỉ đường', (t) async {
@@ -200,7 +215,7 @@ void main() {
     expect(find.textContaining('Giá tham khảo'), findsOneWidget);
     expect(find.text('Zalo'), findsOneWidget);
     expect(find.byType(Image), findsOneWidget);
-    expect(find.text('Chưa có ảnh'), findsNothing);
+    expect(find.byType(KindTile), findsNothing);
     expect(t.takeException(), isNull);
   });
 
@@ -248,9 +263,9 @@ void main() {
 
   testWidgets('thêm vào hành trình khi chưa lập chuyến thì giữ lại, lập xong thì vào chuyến', (t) async {
     await show(t, card('h1'));
-    await t.tap(find.text('Thêm vào hành trình'));
+    await t.tap(find.text('Hành trình'));
     await t.pump();
-    expect(find.text('Đã có trong hành trình'), findsOneWidget);
+    expect(find.text('Đã thêm'), findsOneWidget);
     expect(trips.plan, isNull);
     expect(trips.placeIds, {'h1'});
     trips.save(trip());
@@ -356,8 +371,10 @@ void main() {
     BookingScreen.requestedSegment.value = p.category;
     Here.instance.debugSet(pointOf(p.id)!.position);
     await show(t, const BookingScreen(), size: const Size(390, 6000));
+    await t.tap(find.byTooltip('Sắp xếp'));
+    await t.pumpAndSettle();
     await t.tap(find.text('Gần nhất'));
-    await t.pump();
+    await t.pumpAndSettle();
     expect(t.widget<PlaceCard>(find.byType(PlaceCard).first).place.id, p.id);
     expect(find.textContaining('đường thẳng'), findsOneWidget);
   });

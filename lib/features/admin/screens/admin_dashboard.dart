@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/services/account.dart';
 import '../../../core/services/firebase_rest.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/widgets/icon_tile.dart';
 import '../../auth/widgets/login_form.dart';
 import '../../booking/data/ferry_service.dart';
 import '../../partner/data/partner_access.dart';
@@ -48,7 +50,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
+          icon: const Icon(LucideIcons.arrowLeft),
           onPressed: () =>
               context.canPop() ? context.pop() : context.go('/account'),
         ),
@@ -99,7 +101,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
                   const SizedBox(height: 10),
                   OutlinedButton.icon(
                     onPressed: () => context.push('/admin/map'),
-                    icon: const Icon(Icons.add_location_alt_outlined, size: 20),
+                    icon: const Icon(LucideIcons.mapPinPlus, size: 20),
                     label: const Text('Quản lý điểm trên bản đồ'),
                     style: OutlinedButton.styleFrom(minimumSize: const Size(double.infinity, 48)),
                   ),
@@ -113,7 +115,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
                   const SizedBox(height: 10),
                   OutlinedButton.icon(
                     onPressed: () => context.push('/admin/places'),
-                    icon: const Icon(Icons.verified_outlined, size: 20),
+                    icon: const Icon(LucideIcons.badgeCheck, size: 20),
                     label: const Text('Xác minh và thêm ảnh'),
                     style: OutlinedButton.styleFrom(minimumSize: const Size(double.infinity, 48)),
                   ),
@@ -128,7 +130,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
                     const SizedBox(height: 10),
                     OutlinedButton.icon(
                       onPressed: () => context.push('/admin/partners'),
-                      icon: const Icon(Icons.storefront_outlined, size: 20),
+                      icon: const Icon(LucideIcons.store, size: 20),
                       label: ValueListenableBuilder(
                         valueListenable: PartnerAdmin.waiting,
                         builder: (_, waiting, __) =>
@@ -146,7 +148,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
                     const SizedBox(height: 10),
                     OutlinedButton.icon(
                       onPressed: () => context.push('/admin/people'),
-                      icon: const Icon(Icons.group_add_outlined, size: 20),
+                      icon: const Icon(LucideIcons.userPlus, size: 20),
                       label: const Text('Thêm hoặc gỡ người phụ'),
                       style: OutlinedButton.styleFrom(minimumSize: const Size(double.infinity, 48)),
                     ),
@@ -160,27 +162,10 @@ class _AdminDashboardState extends State<AdminDashboard> {
   Widget _buildHeader() {
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [AppColors.teal, Color(0xFF0A5A63)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        borderRadius: BorderRadius.circular(16),
-      ),
+      decoration: const BoxDecoration(color: AppColors.tealDark, borderRadius: AppCard.radius),
       child: Row(
         children: [
-          Container(
-            width: 48,
-            height: 48,
-            decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.2),
-              borderRadius: BorderRadius.circular(24),
-            ),
-            alignment: Alignment.center,
-            child: const Icon(Icons.admin_panel_settings,
-                color: Colors.white, size: 26),
-          ),
+          IconTile(LucideIcons.shieldUser, size: 48, color: Colors.white, background: Colors.white.withValues(alpha: 0.14)),
           const SizedBox(width: 14),
           Expanded(
             child: Column(
@@ -231,11 +216,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
     if (sea == null) {
       return Container(
         padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          border: Border.all(color: AppColors.border),
-          borderRadius: BorderRadius.circular(14),
-        ),
+        decoration: AppCard.box,
         child: const Center(child: CircularProgressIndicator(strokeWidth: 2)),
       );
     }
@@ -244,19 +225,19 @@ class _AdminDashboardState extends State<AdminDashboard> {
       SeaLevel.ok => (
           AppColors.greenBg,
           AppColors.green,
-          Icons.check_circle,
+          LucideIcons.circleCheck,
           sea.message.isEmpty ? 'Biển êm' : sea.message
         ),
       SeaLevel.warning => (
           AppColors.amberBg,
           AppColors.amber,
-          Icons.warning_amber,
+          LucideIcons.triangleAlert,
           'Cảnh báo — ${sea.message}'
         ),
       SeaLevel.suspended => (
           AppColors.redBg,
           AppColors.red,
-          Icons.dangerous,
+          LucideIcons.octagonX,
           'Tạm dừng — ${sea.message}'
         ),
     };
@@ -293,7 +274,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
             height: 44,
             child: OutlinedButton.icon(
               onPressed: () => _showUpdateSeaStatus(context),
-              icon: const Icon(Icons.edit, size: 18),
+              icon: const Icon(LucideIcons.pencil, size: 18),
               label: const Text('Cập nhật trạng thái'),
             ),
           ),

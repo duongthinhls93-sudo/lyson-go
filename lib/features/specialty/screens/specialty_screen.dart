@@ -179,11 +179,7 @@ class _ShopRow extends StatelessWidget {
         },
         child: Container(
           padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
-            color: AppColors.surface,
-            border: Border.all(color: AppColors.border),
-            borderRadius: BorderRadius.circular(16),
-          ),
+          decoration: AppCard.box,
           child: Row(
             children: [
               const IconTile(LucideIcons.shoppingBasket, color: AppColors.sandText, background: AppColors.sand),

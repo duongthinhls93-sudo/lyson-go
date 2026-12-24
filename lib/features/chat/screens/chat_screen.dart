@@ -73,12 +73,10 @@ class _ChatScreenState extends State<ChatScreen> {
     return Scaffold(
       backgroundColor: AppColors.ground,
       appBar: AppBar(
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.transparent,
         leading: IconButton(
           tooltip: context.canPop() ? say('Quay lại', 'Back') : say('Về Trang chủ', 'Go to Home'),
           onPressed: () => context.canPop() ? context.pop() : context.go('/home'),
-          icon: Icon(context.canPop() ? LucideIcons.arrowLeft : LucideIcons.house, size: 18),
+          icon: Icon(context.canPop() ? LucideIcons.arrowLeft : LucideIcons.house),
         ),
         title: Row(
           children: [
@@ -108,7 +106,7 @@ class _ChatScreenState extends State<ChatScreen> {
                         : say('Luôn sẵn sàng giúp bạn', 'Always here to help'),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: 11, color: _isTyping ? AppColors.green : AppColors.muted),
+                    style: TextStyle(fontSize: 12.5, color: _isTyping ? AppColors.green : AppColors.muted),
                   ),
                 ],
               ),
@@ -172,7 +170,7 @@ class _ChatScreenState extends State<ChatScreen> {
         Container(
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
-            color: const Color(0xFFD7E9EA),
+            color: AppColors.tealLight,
             borderRadius: BorderRadius.circular(14),
           ),
           child: Row(
@@ -183,7 +181,7 @@ class _ChatScreenState extends State<ChatScreen> {
                 child: Text(
                   say('Trả lời tự động từ dữ liệu trong app. Lịch tàu lấy từ cảng Sa Kỳ, cần kiểm tra lại với cảng trước khi đi.',
                       'Automatic answers from the data in the app. Ferry times come from Sa Kỳ port, please check with the port before you travel.'),
-                  style: TextStyle(fontSize: 12, color: AppColors.text, height: 1.4),
+                  style: const TextStyle(fontSize: 13, color: AppColors.tealDark, height: 1.45),
                 ),
               ),
             ],
@@ -266,8 +264,8 @@ class _ChatScreenState extends State<ChatScreen> {
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFD7E9EA),
-                    borderRadius: BorderRadius.circular(10),
+                    color: AppColors.tealLight,
+                    borderRadius: BorderRadius.circular(12),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
@@ -384,10 +382,6 @@ class _ChatScreenState extends State<ChatScreen> {
                 filled: true,
                 fillColor: AppColors.ground,
                 contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(24),
-                  borderSide: BorderSide.none,
-                ),
               ),
             ),
           ),

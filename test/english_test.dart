@@ -13,6 +13,7 @@ import 'package:lyson_go/features/ferry/widgets/sea_status_banner.dart';
 import 'package:lyson_go/features/home/screens/home_screen.dart';
 import 'package:lyson_go/features/home/widgets/ferry_home_card.dart';
 import 'package:lyson_go/features/home/widgets/weather_card.dart';
+import 'package:lyson_go/features/home/widgets/weather_chip.dart';
 import 'package:lyson_go/features/listen/data/audio_guides.dart';
 import 'package:lyson_go/features/booking/data/sample_places.dart';
 import 'package:lyson_go/features/map/data/map_data.dart';
@@ -193,7 +194,9 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     expect(find.text('Khám phá Lý Sơn'), findsOneWidget);
     expect(find.text('Emergency numbers'), findsNothing);
-    expect(tester.getRect(find.byType(LanguageSwitch)), isA<Rect>().having((r) => r.right, 'sát phải', 370).having((r) => r.width, 'rộng', lessThan(130)));
+    // Tên app, nút đổi thứ tiếng và thời tiết nằm chung một hàng, thời tiết sát phải.
+    final lang = tester.getRect(find.byType(LanguageSwitch)), weather = tester.getRect(find.byType(WeatherChip));
+    expect((weather.right, lang.right < weather.left, (lang.center.dy - weather.center.dy).abs() < 1), (370.0, true, true));
     await tester.tap(find.byType(LanguageSwitch));
     await tester.pump(const Duration(seconds: 1));
     expect(find.text('Explore Lý Sơn'), findsOneWidget);
@@ -338,7 +341,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Before you go'), findsOneWidget);
     // Đổi thứ tiếng ngay trên trang.
-    await tester.tap(find.text('Tiếng Việt'));
+    await tester.tap(find.byType(LanguageSwitch));
     await tester.pumpAndSettle();
     expect(find.text('Lưu ý khi đến'), findsOneWidget);
     expect(find.text('Before you go'), findsNothing);

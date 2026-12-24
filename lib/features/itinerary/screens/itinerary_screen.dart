@@ -6,6 +6,9 @@ import '../../../core/theme/app_theme.dart';
 import '../data/itinerary_data.dart';
 import '../../../core/widgets/pressable.dart';
 import '../../../core/widgets/choice_pill.dart';
+import '../../../core/widgets/empty_view.dart';
+import '../../../core/widgets/link_card.dart';
+import '../../home/widgets/link_rows.dart';
 import '../../../core/widgets/icon_tile.dart';
 import '../../../core/widgets/pill_tabs.dart';
 import '../../journey/widgets/journey_view.dart';
@@ -65,7 +68,7 @@ class _ItineraryScreenState extends State<ItineraryScreen> {
     final filtered = _filtered;
     return ListView(
         key: const PageStorageKey('trip'),
-        padding: const EdgeInsets.fromLTRB(18, 0, 18, 150),
+        padding: const EdgeInsets.fromLTRB(18, 0, 18, 100),
         children: [
           const MyTripCard(),
           const SizedBox(height: 12),
@@ -82,6 +85,7 @@ class _ItineraryScreenState extends State<ItineraryScreen> {
           _buildDurationFilter(),
           const SizedBox(height: 14),
           if (filtered.isEmpty) _buildEmptyFilter() else ...filtered.map(_buildItineraryCard),
+          LinkCard([assistantRow(context)]),
         ],
       );
   }
@@ -112,11 +116,7 @@ class _ItineraryScreenState extends State<ItineraryScreen> {
         onTap: () => context.push('/itinerary/${it.id}'),
         child: Container(
           padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: AppColors.surface,
-            borderRadius: BorderRadius.circular(16),
-            boxShadow: AppShadows.card,
-          ),
+          decoration: AppCard.box,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -134,7 +134,8 @@ class _ItineraryScreenState extends State<ItineraryScreen> {
                       ],
                     ),
                   ),
-                  const Icon(LucideIcons.chevronRight, color: AppColors.muted),
+                  const SizedBox(width: 8),
+                  const Icon(LucideIcons.chevronRight, size: 20, color: AppColors.muted),
                 ],
               ),
               const SizedBox(height: 12),
@@ -151,36 +152,12 @@ class _ItineraryScreenState extends State<ItineraryScreen> {
     );
   }
 
-  Widget _buildEmptyFilter() {
-    return Container(
-      padding: const EdgeInsets.all(24),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        border: Border.all(color: AppColors.border),
-        borderRadius: BorderRadius.circular(14),
-      ),
-      child: Column(
-        children: [
-          Icon(LucideIcons.searchX, size: 40, color: AppColors.muted),
-          const SizedBox(height: 10),
-          Text(
-            say('Chưa có lịch trình phù hợp', 'No matching itinerary yet'),
-            style: TextStyle(fontSize: 15, color: AppColors.muted),
-          ),
-          const SizedBox(height: 6),
-          Pressable(
-            onTap: () => setState(() {
-              _durationFilter = 'all';
-            }),
-            child: Text(
-              say('Xem tất cả', 'See all'),
-              style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.teal),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+  Widget _buildEmptyFilter() => EmptyView(
+        icon: LucideIcons.searchX,
+        title: say('Chưa có lịch trình phù hợp', 'No matching itinerary yet'),
+        action: say('Xem tất cả', 'See all'),
+        onAction: () => setState(() => _durationFilter = 'all'),
+      );
 
   IconData _themeIcon(String theme) {
     switch (theme) {

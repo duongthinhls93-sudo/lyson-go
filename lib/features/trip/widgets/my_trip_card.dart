@@ -12,7 +12,10 @@ import '../data/trip_plan.dart';
 class MyTripCard extends StatelessWidget {
   /// Mời lập chuyến mới, kể cả khi còn chuyến cũ đã đi xong.
   final bool invite;
-  const MyTripCard({super.key, this.invite = false});
+
+  /// Nền xanh đậm, để nổi lên giữa các thẻ trắng ở Trang chủ.
+  final bool dark;
+  const MyTripCard({super.key, this.invite = false, this.dark = false});
 
   @override
   Widget build(BuildContext context) {
@@ -30,14 +33,13 @@ class MyTripCard extends StatelessWidget {
           onTap: () => context.push(p == null ? '/trip/edit' : '/trip'),
           child: Container(
             padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: AppColors.surface,
-              borderRadius: BorderRadius.circular(16),
-              boxShadow: AppShadows.card,
-            ),
+            decoration:
+                dark ? const BoxDecoration(color: AppColors.tealDark, borderRadius: AppCard.radius) : AppCard.box,
             child: Row(
               children: [
-                const IconTile(LucideIcons.luggage),
+                dark
+                    ? IconTile(LucideIcons.luggage, color: Colors.white, background: Colors.white.withValues(alpha: 0.14))
+                    : const IconTile(LucideIcons.luggage),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(
@@ -45,7 +47,8 @@ class MyTripCard extends StatelessWidget {
                     children: [
                       Text(
                         p == null ? say('Lập chuyến đi của bạn', 'Plan your trip') : say('Chuyến đi $range', 'Your trip $range'),
-                        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                        style: TextStyle(
+                            fontSize: 16, fontWeight: FontWeight.w700, color: dark ? Colors.white : AppColors.text),
                       ),
                       const SizedBox(height: 2),
                       Text(
@@ -56,12 +59,13 @@ class MyTripCard extends StatelessWidget {
                             ? say('App xếp lịch theo giờ tàu, sở thích và tính chi phí',
                                 'A plan around ferry times and your interests, with costs')
                             : '${say('${p.people} người', '${p.people} ${p.people == 1 ? 'person' : 'people'}')} · ${!timesFit(p) ? say('Giờ tàu chưa ổn, cần đổi chuyến', 'Ferry times do not work, please change') : p.out == null || p.back == null ? say('Chưa chọn đủ chuyến tàu', 'Ferries not chosen yet') : say('Đã chọn tàu đi và về', 'Both ferries chosen')}',
-                        style: const TextStyle(fontSize: 13, height: 1.4, color: AppColors.muted),
+                        style: TextStyle(fontSize: 13, height: 1.4, color: dark ? AppColors.onDark : AppColors.muted),
                       ),
                     ],
                   ),
                 ),
-                const Icon(LucideIcons.chevronRight, size: 20, color: AppColors.muted),
+                const SizedBox(width: 8),
+                Icon(LucideIcons.chevronRight, size: 20, color: dark ? Colors.white : AppColors.muted),
               ],
             ),
           ),

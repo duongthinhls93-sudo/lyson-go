@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class AppColors {
   static const teal = Color(0xFF006E6F);
@@ -11,6 +12,9 @@ class AppColors {
   static const muted = Color(0xFF5B6461);
   static const border = Color(0xFFDFE7E2);
   static const borderLight = Color(0xFFEAF0EC);
+
+  /// Viền của nút phụ, đậm hơn viền thẻ để nhận ra là bấm được.
+  static const outline = Color(0xFF5B9993);
   static const green = Color(0xFF2F7D4F);
   static const greenBg = Color(0xFFE6F2EA);
   static const greenText = Color(0xFF3E5246);
@@ -44,6 +48,24 @@ class AppColors {
   static const coral = Color(0xFFD0592F);
   static const mapBg = Color(0xFFCFE6EA);
   static const placeholder = Color(0xFFDDF1EC);
+
+  /// Nền các nút nhỏ nằm trên ảnh.
+  static const onPhoto = Color(0xB3073D42);
+
+  /// Chữ phụ trên nền xanh đậm.
+  static const onDark = Color(0xFFC9DEDB);
+}
+
+/// Khung thẻ dùng chung cho cả app: nền trắng, viền mảnh, góc bo 16.
+/// Bóng đổ chỉ dành cho thứ nổi trên nội dung khác, như ô tìm kiếm trên ảnh hay nút trên bản đồ.
+class AppCard {
+  static const radius = BorderRadius.all(Radius.circular(16));
+  static const line = BorderSide(color: AppColors.border);
+  static const box = BoxDecoration(
+    color: AppColors.surface,
+    border: Border.fromBorderSide(line),
+    borderRadius: radius,
+  );
 }
 
 class AppShadows {
@@ -126,6 +148,8 @@ class AppTheme {
         foregroundColor: AppColors.text,
         elevation: 0,
         scrolledUnderElevation: 0,
+        // Chữ sát nút quay lại, để mọi trang có tiêu đề thẳng hàng nhau.
+        titleSpacing: 4,
         titleTextStyle: TextStyle(
           fontFamily: fontFamily,
           fontSize: 20,
@@ -134,12 +158,28 @@ class AppTheme {
           letterSpacing: -0.3,
         ),
       ),
-      cardTheme: CardThemeData(
+      actionIconTheme: ActionIconThemeData(
+        backButtonIconBuilder: (_) => const Icon(LucideIcons.arrowLeft),
+        closeButtonIconBuilder: (_) => const Icon(LucideIcons.x),
+      ),
+      cardTheme: const CardThemeData(
         color: AppColors.surface,
         elevation: 0,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(18),
+        shape: RoundedRectangleBorder(side: AppCard.line, borderRadius: AppCard.radius),
+      ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: AppColors.surface,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        titleTextStyle: const TextStyle(
+          fontFamily: fontFamily,
+          fontSize: 18,
+          fontWeight: FontWeight.w700,
+          color: AppColors.text,
         ),
+      ),
+      popupMenuTheme: const PopupMenuThemeData(
+        color: AppColors.surface,
+        shape: RoundedRectangleBorder(side: AppCard.line, borderRadius: AppCard.radius),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
@@ -162,11 +202,11 @@ class AppTheme {
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           foregroundColor: AppColors.teal,
-          minimumSize: const Size(double.infinity, 44),
+          minimumSize: const Size(double.infinity, 46),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(14),
           ),
-          side: const BorderSide(color: AppColors.teal, width: 1.5),
+          side: const BorderSide(color: AppColors.outline),
           textStyle: const TextStyle(
             fontFamily: fontFamily,
             fontSize: 14,
@@ -177,14 +217,8 @@ class AppTheme {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: AppColors.surface,
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: BorderSide.none,
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: BorderSide.none,
-        ),
+        border: const OutlineInputBorder(borderRadius: AppCard.radius, borderSide: AppCard.line),
+        enabledBorder: const OutlineInputBorder(borderRadius: AppCard.radius, borderSide: AppCard.line),
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       ),
       textButtonTheme: TextButtonThemeData(

@@ -229,7 +229,7 @@ class _PartnerScreenState extends State<PartnerScreen> {
     final now = p.availability;
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(18), boxShadow: AppShadows.card),
+      decoration: AppCard.box,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

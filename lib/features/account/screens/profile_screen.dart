@@ -8,6 +8,7 @@ import '../../../core/services/google/google_login.dart';
 import '../../../core/theme/app_theme.dart';
 import '../data/account_sync.dart';
 import '../widgets/profile_header.dart';
+import '../../../core/widgets/empty_view.dart';
 import '../../../core/widgets/home_leading.dart';
 
 /// Tài khoản của tôi: tên, email, sao lưu, mật khẩu, đăng xuất, xoá.
@@ -182,10 +183,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
         listenable: Listenable.merge([_account, _sync]),
         builder: (context, _) {
           if (!_account.isSignedIn) {
-            return Center(
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: ElevatedButton(onPressed: () => context.push('/login'), child: Text(say('Đăng nhập', 'Sign in'))),
+            return SingleChildScrollView(
+              child: EmptyView(
+                icon: LucideIcons.circleUserRound,
+                title: say('Bạn chưa đăng nhập', 'You are not signed in'),
+                text: say('Đăng nhập để giữ địa điểm đã lưu, con dấu và chuyến đi khi đổi máy.',
+                    'Sign in to keep your saved places, stamps and trip when you change phones.'),
+                action: say('Đăng nhập', 'Sign in'),
+                onAction: () => context.push('/login'),
               ),
             );
           }
