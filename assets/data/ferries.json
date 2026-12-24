@@ -1,8 +1,8 @@
 {
   "source": "cangsaky.com.vn",
-  "scraped_at": "2026-12-24T04:16:29.987Z",
+  "scraped_at": "2026-12-24T04:46:11.392Z",
   "sea_status": {
-    "updated_at": "2026-12-24T04:16:29.987Z",
+    "updated_at": "2026-12-24T04:46:11.392Z",
     "suspended_until": null,
     "resume_estimate": null,
     "notice_image": null,
@@ -65,7 +65,7 @@
           "boat": "An Vĩnh Express",
           "duration": "45 phút",
           "price": "180.000đ",
-          "seats": 62
+          "seats": 56
         },
         {
           "depart": "15:00",
@@ -75,7 +75,7 @@
           "boat": "Siêu Tốc Hòa Bình",
           "duration": "45 phút",
           "price": "180.000đ",
-          "seats": 14
+          "seats": 7
         }
       ]
     },
@@ -86,42 +86,22 @@
         {
           "depart": "08:00",
           "arrive": "08:45",
-          "from": "Sa Kỳ",
-          "to": "Lý Sơn",
-          "boat": "Siêu Tốc Hòa Bình",
-          "duration": "45 phút",
-          "price": "180.000đ",
-          "seats": 133
-        },
-        {
-          "depart": "08:00",
-          "arrive": "08:45",
-          "from": "Lý Sơn",
-          "to": "Sa Kỳ",
-          "boat": "Super 2 Biển Đông",
-          "duration": "45 phút",
-          "price": "180.000đ",
-          "seats": 73
-        },
-        {
-          "depart": "15:00",
-          "arrive": "15:45",
-          "from": "Sa Kỳ",
-          "to": "Lý Sơn",
-          "boat": "Super 2 Biển Đông",
-          "duration": "45 phút",
-          "price": "180.000đ",
-          "seats": 152
-        },
-        {
-          "depart": "15:00",
-          "arrive": "15:45",
           "from": "Lý Sơn",
           "to": "Sa Kỳ",
           "boat": "An Vĩnh Express",
           "duration": "45 phút",
           "price": "180.000đ",
-          "seats": 152
+          "seats": 65
+        },
+        {
+          "depart": "09:00",
+          "arrive": "09:45",
+          "from": "Sa Kỳ",
+          "to": "Lý Sơn",
+          "boat": "Siêu Tốc Hòa Bình",
+          "duration": "45 phút",
+          "price": "180.000đ",
+          "seats": 126
         }
       ]
     },
