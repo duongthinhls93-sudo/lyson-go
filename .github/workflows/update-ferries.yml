@@ -78,7 +78,7 @@ jobs:
         continue-on-error: true
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-        run: node tools/partner_alert.js
+        run: node tools/partner_alert.js ${{ inputs.push_check == 'check' && '--check' || '' }}
 
       - name: Check push setup (chỉ khi chạy tay với push_check)
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.push_check != 'none' }}

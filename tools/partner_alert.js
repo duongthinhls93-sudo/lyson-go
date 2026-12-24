@@ -4,6 +4,8 @@
 //
 // Nhật ký chạy là CÔNG KHAI: chỉ in số lượng, không in tên, số điện thoại, email hay mã máy.
 // Vì vậy cũng không tải số điện thoại và email về đây.
+//
+// --check: thử đủ quyền đọc và ghi mà không gửi gì, chạy được cả ban đêm.
 
 const { FS_BASE, serviceAccount, accessToken, listDocs, listTokens, sendToAll } = require('./send_push');
 
@@ -84,11 +86,21 @@ async function main(now = Date.now()) {
   }
 }
 
+async function check() {
+  const sa = serviceAccount();
+  if (!sa) throw new Error('chưa có FIREBASE_SERVICE_ACCOUNT trong GitHub Secrets');
+  const token = await accessToken(sa);
+  const devices = await listTokens(token, 'owner_devices');
+  const requests = await listDocs(token, 'partner_requests', ['created_at']);
+  await saveTold(token, await readTold(token));
+  console.log(`Đọc, ghi được. Máy của chủ app: ${devices.length}, yêu cầu đang chờ: ${requests.length}.`);
+}
+
 if (require.main === module) {
-  main().catch(err => {
+  (process.argv.includes('--check') ? check() : main()).catch(err => {
     console.error('Báo yêu cầu mới bị lỗi:', err.message);
     process.exitCode = 1;
   });
 }
 
-module.exports = { compose, decide, isNight, main };
+module.exports = { compose, decide, isNight, main, check };

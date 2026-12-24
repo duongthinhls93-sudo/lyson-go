@@ -2,7 +2,7 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const crypto = require('crypto');
-const { compose, decide, isNight, main } = require('./partner_alert');
+const { compose, decide, isNight, main, check } = require('./partner_alert');
 const { buildMessage } = require('./send_push');
 
 const DB = 'projects/lyson-go/databases/(default)/documents';
@@ -46,14 +46,14 @@ function fakeServer({ devices = ['may-1'], broken = {} } = {}) {
   s.ask = (uid, name, at, category = 'stay') => docs.set(`partner_requests/${uid}`, {
     place: '', name, category, area: 'An Hải', phone: '0912 345 678', email: `${uid}@vidu.vn`, created_at: at,
   });
-  s.run = async (now = NOON) => {
+  s.run = async (now = NOON, job = main) => {
     const real = { fetch: global.fetch, log: console.log, sa: process.env.FIREBASE_SERVICE_ACCOUNT };
     global.fetch = s.fetch;
     console.log = (...a) => s.log.push(a.join(' '));
     process.env.FIREBASE_SERVICE_ACCOUNT = JSON.stringify({ client_email: 'a@b.c', private_key: key });
     const before = s.sent.length;
     try {
-      await main(now);
+      await job(now);
     } finally {
       global.fetch = real.fetch;
       console.log = real.log;
@@ -127,6 +127,18 @@ test('nhật ký công khai không lộ tên, số điện thoại, email, mã m
   assert.doesNotMatch(log, /Lan|0912|vidu|bi-mat|may-hong/);
   // Số điện thoại và email cũng không đi theo tin.
   assert.doesNotMatch(JSON.stringify(s.sent), /0912|vidu/);
+});
+
+test('--check chỉ thử quyền: không gửi tin, không ghi là đã báo', async () => {
+  const s = fakeServer();
+  s.ask('u1', 'Nhà Lan', 'x');
+  assert.deepEqual(await s.run(NOON, check), []);
+  assert.match(s.log.join(), /Máy của chủ app: 1, yêu cầu đang chờ: 1/);
+  assert.equal((await s.run()).length, 1);
+  await s.run(NOON, check);
+  assert.equal((await s.run()).length, 0);
+  s.saveFails = true;
+  await assert.rejects(s.run(NOON, check), /Không ghi được sổ/);
 });
 
 test('khoá hỏng thì báo lỗi mà không in đoạn khoá nào', async () => {
