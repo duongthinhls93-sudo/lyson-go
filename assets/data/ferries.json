@@ -1,20 +1,27 @@
 {
   "source": "cangsaky.com.vn",
-  "scraped_at": "2026-12-24T04:46:11.392Z",
+  "scraped_at": "2026-12-24T05:16:05.000Z",
   "sea_status": {
-    "updated_at": "2026-12-24T04:46:11.392Z",
+    "updated_at": "2026-12-24T05:16:05.000Z",
     "suspended_until": null,
     "resume_estimate": null,
-    "notice_image": null,
-    "level": "ok",
-    "message": "Tàu chạy theo lịch cảng Sa Kỳ",
-    "detail": "Lịch lấy tự động từ cangsaky.com.vn. Khi biển động, cần kiểm tra lại với cảng Sa Kỳ.",
-    "message_en": "Ferries are running to schedule",
-    "detail_en": "Times come from cangsaky.com.vn. Please check with Sa Kỳ port before you travel."
+    "notice_image": "https://cangsaky.com.vn/uploads/banners/06d90482-4091-4de0-9a5b-c07ebb63a6e5.png",
+    "level": "warning",
+    "message": "Cảng có thông báo, cần xem lại",
+    "detail": "App chưa đọc được nội dung thông báo này. Hãy xem ảnh gốc và gọi cảng Sa Kỳ trước khi đi. Bấm \"Xem thông báo của cảng Sa Kỳ\" để xem bản gốc.",
+    "message_en": "The port has posted a notice",
+    "detail_en": "The app could not read this notice, and it may be about ferries stopping. Open the original and call Sa Kỳ port before you travel."
   },
   "port_ban": null,
   "port_resume": null,
-  "port_notices": [],
+  "port_notices": [
+    {
+      "image": "https://cangsaky.com.vn/uploads/banners/06d90482-4091-4de0-9a5b-c07ebb63a6e5.png",
+      "text": "CẾ`* °“ THÔNG BẢO\nĐIỀU CHỈNH LỊCH TÀU\n—— ——\n\nDo ảnh hưởng của thời tiết, lịch tàu tuyến Sa Kỳ - Lý Sơn và ngược lại\nngày 25/12/2026 được điều chỉnh và tổ chức 02 chuyến buổi sáng,\ncụ thể như sau:\n\n[_ Ngày | Thứ) Tuyến hành trình Giờ khởi hành\n\nSŠ LýSơn>SaKỳ  AnVĩnh Express 08:00\n\n25/12/2026. T6\nS SaKỳ = Lý Sơn Siêu Tốc Hòa Bình 09:00\n\nKính mong Quý hành khách, doanh nghiệp và các đơn vị liên quan\nthông cảm và chủ động sắp xếp kế hoạch đi lại.\nTrân trọng thông báo!\n\nse. U0-Á/1J0/ 514 (CC) cangsaky.com.vn ¬š\n\n\n\nDo ảnh hưởng của thời tiết, lịch tàu tuyến Sa Kỳ - Lý Sơn và ngược lại\nngày 25/12/2026 được điều chỉnh và tổ chức 02 chuyến buổi sáng,\ncụ thể như sau:\n\n| Bà | Thứ | — Tuyế \" | tì R s ê n tà U _6 ời hở nà nh.\nLý Sơn => SaKỳ An Vĩnh Express _ 08:00 -\nSa Kỳ —> Lý Sơn, SiêuTốcHòaBình ({ 09:00...\n\n25/12/2026. T6\n\nKính mong Quý hành khách, doanh nghiệp và các đơn vị liên quan\nthông cảm và chủ động sắp xếp kế hoạch đi lại.\nTrân trọng thông báo!\n\n| '6ÕÖ. Mua vé online tại: 7071 12)/-1-14 () cangsaky.com.vn Bo\n",
+      "kind": "unclear",
+      "ocr": 2
+    }
+  ],
   "notified": {
     "group": "run",
     "key": "ok",
@@ -65,7 +72,7 @@
           "boat": "An Vĩnh Express",
           "duration": "45 phút",
           "price": "180.000đ",
-          "seats": 56
+          "seats": 48
         },
         {
           "depart": "15:00",
@@ -75,7 +82,7 @@
           "boat": "Siêu Tốc Hòa Bình",
           "duration": "45 phút",
           "price": "180.000đ",
-          "seats": 7
+          "seats": 0
         }
       ]
     },
@@ -91,7 +98,7 @@
           "boat": "An Vĩnh Express",
           "duration": "45 phút",
           "price": "180.000đ",
-          "seats": 65
+          "seats": 63
         },
         {
           "depart": "09:00",
@@ -101,7 +108,7 @@
           "boat": "Siêu Tốc Hòa Bình",
           "duration": "45 phút",
           "price": "180.000đ",
-          "seats": 126
+          "seats": 124
         }
       ]
     },
