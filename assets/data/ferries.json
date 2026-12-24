@@ -1,8 +1,8 @@
 {
   "source": "cangsaky.com.vn",
-  "scraped_at": "2026-12-24T12:16:17.333Z",
+  "scraped_at": "2026-12-24T12:46:22.494Z",
   "sea_status": {
-    "updated_at": "2026-12-24T12:16:17.333Z",
+    "updated_at": "2026-12-24T12:46:22.494Z",
     "suspended_until": null,
     "resume_estimate": null,
     "notice_image": "https://cangsaky.com.vn/uploads/banners/06d90482-4091-4de0-9a5b-c07ebb63a6e5.png",
@@ -108,7 +108,7 @@
           "boat": "Siêu Tốc Hòa Bình",
           "duration": "45 phút",
           "price": "180.000đ",
-          "seats": 88
+          "seats": 85
         }
       ]
     },
