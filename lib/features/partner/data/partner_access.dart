@@ -74,7 +74,7 @@ class PartnerAccess extends ChangeNotifier {
   List<String> _placeIds = const [];
   PartnerRequest? _request;
   bool _loaded = false;
-  (String?, bool, bool?)? _seen;
+  (String?, bool, bool?, bool)? _seen;
 
   /// Mã các cơ sở được giao, còn có trong app.
   List<String> get placeIds => _placeIds;
@@ -91,7 +91,7 @@ class PartnerAccess extends ChangeNotifier {
   }
 
   void _onAccount() {
-    final now = (_account.uid, _account.isVerified, _account.partnersReady);
+    final now = (_account.uid, _account.isVerified, _account.partnersReady, _account.isOwner);
     if (now == _seen) return;
     final changed = _seen?.$1 != now.$1;
     _seen = now;
@@ -104,6 +104,7 @@ class PartnerAccess extends ChangeNotifier {
       if (uid == null) _save();
       notifyListeners();
     }
+    PartnerAdmin.count();
     refresh();
   }
 
@@ -171,13 +172,27 @@ class PartnerAccess extends ChangeNotifier {
 
 /// Việc duyệt, chỉ chủ app làm được.
 class PartnerAdmin {
+  /// Số yêu cầu đang chờ duyệt, để nhắc ở tab Cá nhân và Bảng quản trị.
+  static final waiting = ValueNotifier<int>(0);
+
+  /// Đếm lại số đang chờ. Mất mạng thì giữ số cũ, không phải chủ app thì luôn là 0.
+  static Future<void> count() async {
+    if (!Account.instance.isOwner) {
+      waiting.value = 0;
+    } else if (Account.instance.partnersReady == true) {
+      try {
+        await requests();
+      } on FirebaseRestException catch (_) {}
+    }
+  }
+
   /// Null nếu không tải được.
   static Future<List<PartnerRequest>?> requests() async {
     final docs = await FirestoreRest.list('partner_requests', idToken: await Account.instance.idToken());
-    return docs == null
-        ? null
-        : ([for (final e in docs.entries) PartnerRequest.fromJson(e.key, e.value)]
-          ..sort((a, b) => a.createdAt.compareTo(b.createdAt)));
+    if (docs == null) return null;
+    waiting.value = docs.length;
+    return [for (final e in docs.entries) PartnerRequest.fromJson(e.key, e.value)]
+      ..sort((a, b) => a.createdAt.compareTo(b.createdAt));
   }
 
   /// Email → các mã cơ sở. Null nếu không tải được.

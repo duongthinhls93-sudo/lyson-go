@@ -72,6 +72,14 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           node tools/watch_port.js $WATCH
 
+      - name: Tell the owner about new provider requests
+        # Trang cảng lỗi thì vẫn báo; phần này lỗi thì không làm hỏng lượt cập nhật lịch tàu.
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: node tools/partner_alert.js
+
       - name: Check push setup (chỉ khi chạy tay với push_check)
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.push_check != 'none' }}
         env:

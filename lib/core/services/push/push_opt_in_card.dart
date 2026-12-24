@@ -4,9 +4,10 @@ import '../../theme/app_theme.dart';
 import '../language.dart';
 import 'push_service.dart';
 
-/// Thẻ bật/tắt "Báo khi tàu ngừng chạy".
+/// Thẻ bật/tắt thông báo đẩy: tin tàu cho khách, hoặc tin có yêu cầu mới cho chủ app.
 class PushOptInCard extends StatefulWidget {
-  const PushOptInCard({super.key});
+  final PushKind kind;
+  const PushOptInCard({super.key, this.kind = PushKind.ferry});
 
   @override
   State<PushOptInCard> createState() => _PushOptInCardState();
@@ -15,6 +16,8 @@ class PushOptInCard extends StatefulWidget {
 class _PushOptInCardState extends State<PushOptInCard> {
   final _push = PushService.instance;
   String? _error;
+
+  bool get _ferry => widget.kind == PushKind.ferry;
 
   @override
   void initState() {
@@ -35,24 +38,27 @@ class _PushOptInCardState extends State<PushOptInCard> {
   Future<void> _toggle(bool on) async {
     setState(() => _error = null);
     if (on) {
-      final err = await _push.enable();
+      final err = await _push.enable(widget.kind);
       if (mounted) setState(() => _error = err);
       if (err == null && mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(say('Đã bật. App sẽ báo khi cảng thông báo tàu ngừng chạy, đổi lịch hoặc chạy lại.',
-                'On. You will be told when ferries stop, change times or start again.')),
+            content: Text(_ferry
+                ? say('Đã bật. App sẽ báo khi cảng thông báo tàu ngừng chạy, đổi lịch hoặc chạy lại.',
+                    'On. You will be told when ferries stop, change times or start again.')
+                : 'Đã bật. Có cơ sở gửi yêu cầu thì điện thoại này sẽ báo.'),
           ),
         );
       }
     } else {
-      await _push.disable();
+      final err = await _push.disable(widget.kind);
+      if (mounted) setState(() => _error = err);
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final state = _push.state;
+    final state = _push.state(widget.kind);
     final String sub;
     switch (state) {
       case PushState.unsupported:
@@ -65,11 +71,15 @@ class _PushOptInCardState extends State<PushOptInCard> {
         sub = say('Thông báo đang bị chặn. Hãy cho phép thông báo cho trang này trong cài đặt trình duyệt.',
             'Alerts are blocked. Allow notifications for this page in your browser settings.');
       case PushState.on:
-        sub = say('Đang bật. App sẽ báo khi cảng Sa Kỳ thông báo không xuất tàu, đổi lịch hoặc tàu chạy lại.',
-            'On. You will be told when Sa Kỳ port stops ferries, changes the times or starts them again.');
+        sub = _ferry
+            ? say('Đang bật. App sẽ báo khi cảng Sa Kỳ thông báo không xuất tàu, đổi lịch hoặc tàu chạy lại.',
+                'On. You will be told when Sa Kỳ port stops ferries, changes the times or starts them again.')
+            : 'Đang bật trên máy này. Bạn nhận tin trong khoảng 30 phút sau khi có yêu cầu. Yêu cầu gửi ban đêm thì 7 giờ sáng báo.';
       case PushState.off:
-        sub = say('Nhận thông báo trên điện thoại khi cảng Sa Kỳ thông báo không xuất tàu, đổi lịch hoặc tàu chạy lại.',
-            'Get an alert on your phone, in English, when Sa Kỳ port stops ferries, changes the times or starts them again.');
+        sub = _ferry
+            ? say('Nhận thông báo trên điện thoại khi cảng Sa Kỳ thông báo không xuất tàu, đổi lịch hoặc tàu chạy lại.',
+                'Get an alert on your phone, in English, when Sa Kỳ port stops ferries, changes the times or starts them again.')
+            : 'Nhận tin trên điện thoại này khi có nhà nghỉ, quán ăn, tour hoặc nơi cho thuê xe gửi yêu cầu.';
     }
     final canToggle = !_push.busy && (state == PushState.on || state == PushState.off);
 
@@ -100,7 +110,7 @@ class _PushOptInCardState extends State<PushOptInCard> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(say('Báo khi tàu ngừng chạy', 'Tell me when ferries stop'),
+                    Text(_ferry ? say('Báo khi tàu ngừng chạy', 'Tell me when ferries stop') : 'Báo khi có yêu cầu mới',
                         style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 15)),
                     const SizedBox(height: 2),
                     Text(sub, style: TextStyle(fontSize: 12.5, color: AppColors.muted)),

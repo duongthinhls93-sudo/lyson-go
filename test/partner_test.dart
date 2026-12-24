@@ -4,12 +4,17 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:lyson_go/core/services/account.dart';
+import 'package:lyson_go/core/services/app_refresh.dart';
 import 'package:lyson_go/core/services/firebase_rest.dart';
 import 'package:lyson_go/core/services/language.dart';
+import 'package:lyson_go/core/services/push/push_platform.dart';
+import 'package:lyson_go/core/services/push/push_service.dart';
 import 'package:lyson_go/core/services/storage_service.dart';
 import 'package:lyson_go/core/theme/app_theme.dart';
 import 'package:lyson_go/core/utils/money.dart';
 import 'package:lyson_go/features/account/data/account_sync.dart';
+import 'package:lyson_go/features/account/screens/account_screen.dart';
+import 'package:lyson_go/features/admin/screens/admin_dashboard.dart';
 import 'package:lyson_go/features/admin/screens/admin_partners_screen.dart';
 import 'package:lyson_go/features/admin/screens/map_points_screen.dart';
 import 'package:lyson_go/features/map/data/map_points.dart';
@@ -198,6 +203,115 @@ void main() {
     expect(p.shownHours, 'Check-in from 12:00');
   });
 
+  group('báo vào điện thoại chủ app', () {
+    final push = PushService.instance;
+    const ferry = PushKind.ferry, requests = PushKind.requests;
+    List<String> phones() => [
+          for (final k in server.docs.keys)
+            if (k.startsWith('push_tokens/') || k.startsWith('owner_devices/')) k,
+        ];
+
+    setUp(() async {
+      debugPushToken = 'may1';
+      for (final k in PushKind.values) {
+        await StorageService.remove(k.key);
+      }
+    });
+    tearDown(() {
+      debugPushToken = null;
+      debugPushStuck = false;
+    });
+
+    test('chỉ chủ app bật được, đăng xuất thì máy không nhận nữa', () => run(() async {
+          await push.init();
+          await signIn('khach@vidu.vn');
+          expect(await push.enable(requests), contains('chưa mở quyền'));
+          expect(push.state(requests), PushState.off);
+          await signIn('chu@vidu.vn');
+          expect(await push.enable(requests), isNull);
+          expect((push.state(requests), push.state(ferry)), (PushState.on, PushState.off));
+          expect(phones(), ['owner_devices/may1']);
+          account.signOut();
+          await pumpEventQueue();
+          expect(phones(), isEmpty);
+          expect(debugPushToken, isNull);
+        }));
+
+    test('đăng xuất lúc mất mạng thì lần mở app sau gỡ tiếp', () => run(() async {
+          await signIn('chu@vidu.vn');
+          await push.init();
+          await push.enable(ferry);
+          await push.enable(requests);
+          server.online = false;
+          account.signOut();
+          await pumpEventQueue();
+          expect(phones(), hasLength(2));
+          server.online = true;
+          await push.init();
+          await pumpEventQueue();
+          expect(phones(), ['push_tokens/may1']);
+          expect(push.state(ferry), PushState.on);
+        }));
+
+    test('mất mạng, không bỏ được mã của máy: giữ lại để gỡ sau, không ghi là đã tắt', () => run(() async {
+          await signIn('chu@vidu.vn');
+          await push.init();
+          await push.enable(requests);
+          server.online = false;
+          debugPushStuck = true;
+          account.signOut();
+          await pumpEventQueue();
+          expect(push.state(requests), PushState.on);
+          server.online = true;
+          debugPushStuck = false;
+          await push.init();
+          await pumpEventQueue();
+          expect(phones(), isEmpty);
+          expect(debugPushToken, isNull);
+        }));
+
+    test('hai loại tin bật, tắt riêng, dù máy chỉ có một mã', () => run(() async {
+          await signIn('chu@vidu.vn');
+          await push.enable(ferry);
+          await push.enable(requests);
+          server.online = false;
+          expect(await push.disable(ferry), contains('Chưa tắt được'));
+          expect(push.state(ferry), PushState.on);
+          server.online = true;
+          expect(await push.disable(ferry), isNull);
+          // Bỏ mã của máy lúc này thì tin có yêu cầu mới cũng mất theo.
+          expect(debugPushToken, 'may1');
+          expect((push.state(ferry), push.state(requests)), (PushState.off, PushState.on));
+          expect(await push.disable(requests), isNull);
+          expect(phones(), isEmpty);
+          expect(debugPushToken, isNull);
+        }));
+
+    test('mã của máy đổi thì đăng ký lại cả hai loại', () => run(() async {
+          await signIn('chu@vidu.vn');
+          await push.enable(ferry);
+          await push.enable(requests);
+          debugPushToken = 'may2';
+          await push.init();
+          expect(phones()..sort(), ['owner_devices/may2', 'push_tokens/may2']);
+        }));
+
+    test('đếm số đang chờ cho chủ app, tài khoản khác thì không', () => run(() async {
+          await signIn('coso@vidu.vn');
+          await ask();
+          expect(PartnerAdmin.waiting.value, 0);
+          await signIn('chu@vidu.vn');
+          await pumpEventQueue();
+          expect(PartnerAdmin.waiting.value, 1);
+          server.online = false;
+          await PartnerAdmin.count();
+          expect(PartnerAdmin.waiting.value, 1);
+          server.online = true;
+          account.signOut();
+          expect(PartnerAdmin.waiting.value, 0);
+        }));
+  });
+
   group('màn hình', () {
     Future<void> show(WidgetTester t, Widget page, {double width = 320, double scale = 1.5}) async {
       t.view.physicalSize = Size(width, 5200);
@@ -302,6 +416,52 @@ void main() {
           await t.pumpAndSettle();
           expect(find.text('Không có yêu cầu nào.'), findsOneWidget);
           expect(find.text('coso@vidu.vn'), findsOneWidget);
+          expect(t.takeException(), isNull);
+        }));
+
+    testWidgets('chủ app được nhắc ở tab Cá nhân, bật báo trên máy, thấy yêu cầu vừa tới', (t) => run(() async {
+          debugPushToken = 'may1';
+          addTearDown(() => debugPushToken = null);
+          await signIn('coso@vidu.vn');
+          await ask();
+          await signIn('chu@vidu.vn');
+          await show(t, const Scaffold(body: AccountScreen()));
+          expect(find.text('1 cơ sở đang chờ duyệt'), findsOneWidget);
+          await show(t, const AdminDashboard());
+          expect(find.text('Duyệt cơ sở, 1 đang chờ'), findsOneWidget);
+          expect(find.text('Cần cập nhật quy tắc bảo mật'), findsNothing);
+
+          await show(t, const AdminPartnersScreen());
+          await t.tap(find.byType(Switch));
+          await t.pumpAndSettle();
+          expect(server.docs, contains('owner_devices/may1'));
+          expect(find.textContaining('Đang bật trên máy này'), findsOneWidget);
+
+          // Bấm thông báo lúc trang đang mở: danh sách tự có yêu cầu mới. Mất mạng thì giữ danh sách cũ.
+          server.docs['partner_requests/x'] = {
+            'fields': {
+              for (final e in {'name': 'Nhà mới tới', 'category': 'stay', 'phone': '0912 345 678', 'area': 'An Hải'}.entries)
+                e.key: {'stringValue': e.value}
+            }
+          };
+          AppRefresh.instance.tick.value++;
+          await t.pumpAndSettle();
+          expect(find.text('Nhà mới tới'), findsOneWidget);
+          server.online = false;
+          AppRefresh.instance.tick.value++;
+          await t.pumpAndSettle();
+          expect(find.text('Nhà mới tới'), findsOneWidget);
+          server.online = true;
+          expect(t.takeException(), isNull);
+        }));
+
+    testWidgets('Firebase chưa có phần báo tin: chưa hiện nút bật, chỉ cách cập nhật quy tắc', (t) => run(() async {
+          server.alertRules = false;
+          await signIn('chu@vidu.vn');
+          await show(t, const AdminPartnersScreen());
+          expect(find.byType(Switch), findsNothing);
+          await show(t, const AdminDashboard());
+          expect(find.textContaining('App vừa có thêm tin báo khi có cơ sở gửi yêu cầu.'), findsOneWidget);
           expect(t.takeException(), isNull);
         }));
 

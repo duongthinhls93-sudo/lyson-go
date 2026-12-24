@@ -56,20 +56,27 @@ const own = {
   data: { type: 'app_message' },
   fcmOptions: { link: 'https://vidu.vn/lyson-go/' },
 };
+const request = {
+  notification: { title: 'Có cơ sở gửi yêu cầu', body: 'Nhà Lan' },
+  data: { type: 'partner_request' },
+  fcmOptions: { link: 'https://vidu.vn/lyson-go/#/admin/partners' },
+};
 
 test('app đang mở: hiện thông báo, tải lại lịch, giữ đủ dữ liệu để bấm vào được', async () => {
   const p = openPage();
   assert.equal(await p.go.lysonPush.enable(), 'ma-may');
   p.receive(ferry);
   p.receive(own);
+  p.receive(request);
   await settle();
   assert.deepEqual(p.shown.map((n) => [n.title, n.body, n.tag]), [
     ['Cảng đổi lịch tàu', 'Có 2 chuyến', 'ferry-status'],
     // Tin của chủ app có nhãn riêng nên không đè lên tin tàu.
     ['Lý Sơn Go', 'Chào bạn', 'app-message'],
+    ['Có cơ sở gửi yêu cầu', 'Nhà Lan', 'partner-request'],
   ]);
   assert.equal(p.shown[0].data.FCM_MSG, ferry);
-  assert.equal(p.reloads, 2);
+  assert.equal(p.reloads, 3);
 });
 
 test('khách dùng tiếng Anh thì thông báo cũng tiếng Anh', async () => {
@@ -89,9 +96,13 @@ test('bấm thông báo tàu: app mở Lịch tàu và lấy tin mới', () => {
   p.go.location.hash = '#/map';
   clicked(own);
   assert.deepEqual([p.go.location.hash, p.reloads], ['#/map', 2]);
+  // Tin có yêu cầu mới thì mở trang duyệt.
+  clicked(request);
+  assert.deepEqual([p.go.location.hash, p.reloads], ['#/admin/partners', 3]);
+  p.go.location.hash = '#/map';
   // Tin khác từ service worker thì bỏ qua.
   p.fromWorker({ isFirebaseMessaging: true, messageType: 'push-received', ...ferry });
   p.fromWorker('gì đó');
   p.fromWorker(null);
-  assert.deepEqual([p.go.location.hash, p.reloads], ['#/map', 2]);
+  assert.deepEqual([p.go.location.hash, p.reloads], ['#/map', 3]);
 });

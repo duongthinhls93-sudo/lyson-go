@@ -22,6 +22,9 @@
     return e.message || e.name || String(e);
   }
 
+  // Mỗi loại tin một nhãn, để tin này không đè lên tin kia. Giống KINDS trong tools/send_push.js.
+  const tags = { app_message: 'app-message', partner_request: 'partner-request' };
+
   let messaging = null;
   function getMessaging() {
     if (!messaging) {
@@ -31,12 +34,10 @@
         // App đang mở: tự hiện thông báo và báo app tải lại lịch tàu.
         registration().then(async (reg) => {
           const n = (await self.lysonPushLanguage.english(payload.data)) || payload.notification || {};
-          // Tin riêng của chủ app không được đè lên tin tàu đang hiện.
-          const own = (payload.data || {}).type === 'app_message';
           return reg.showNotification(n.title || 'Lý Sơn Go', {
             body: n.body || '',
             icon: new URL('icons/Icon-192.png', base).href,
-            tag: own ? 'app-message' : 'ferry-status',
+            tag: tags[(payload.data || {}).type] || 'ferry-status',
             // Để bấm vào thông báo này cũng mở app như khi app đang đóng.
             data: { FCM_MSG: payload },
           });

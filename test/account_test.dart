@@ -27,7 +27,7 @@ class FakeFirebase {
   final users = <String, Map<String, dynamic>>{}; // theo email
   final docs = <String, Map<String, dynamic>>{};
   final helpers = <String>{};
-  bool online = true, newRules = true, partnerRules = true;
+  bool online = true, newRules = true, partnerRules = true, alertRules = true;
   int writes = 0;
 
   late final client = MockClient(_handle);
@@ -128,6 +128,10 @@ class FakeFirebase {
     final allowed = newRules &&
         switch (doc) {
           'meta/partners' || 'meta/cards' => partnerRules,
+          'meta/alerts' => partnerRules && alertRules,
+          _ when group == 'push_tokens' => !read,
+          _ when group == 'owner_devices' =>
+            partnerRules && alertRules && (r.method == 'DELETE' || (owner && r.method == 'PATCH')),
           _ when group == 'map_points' => read || admin,
           _ when group == 'places' => partnerRules && (read || owner),
           _ when group == 'place_info' => partnerRules && (read || admin || runs.contains(id)),

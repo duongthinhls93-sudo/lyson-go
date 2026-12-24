@@ -139,9 +139,18 @@ class _AccountScreenState extends State<AccountScreen> {
                     style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Colors.white, letterSpacing: -0.2),
                   ),
                   SizedBox(height: 3),
-                  Text(
-                    say('Bản tin biển, điểm trên bản đồ', 'Sea notices, points on the map'),
-                    style: TextStyle(fontSize: 13, color: Colors.white70),
+                  ValueListenableBuilder(
+                    valueListenable: PartnerAdmin.waiting,
+                    builder: (_, waiting, __) => waiting == 0
+                        ? Text(
+                            say('Bản tin biển, điểm trên bản đồ', 'Sea notices, points on the map'),
+                            style: const TextStyle(fontSize: 13, color: Colors.white70),
+                          )
+                        : Text(
+                            say('$waiting cơ sở đang chờ duyệt',
+                                '$waiting ${waiting == 1 ? 'business is' : 'businesses are'} waiting for approval'),
+                            style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Colors.white),
+                          ),
                   ),
                 ],
               ),

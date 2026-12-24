@@ -34,6 +34,7 @@ void main() async {
   AppRefresh.instance.tick.addListener(MapPoints.instance.refresh);
   AppRefresh.instance.tick.addListener(Places.instance.refresh);
   AppRefresh.instance.tick.addListener(AccountSync.instance.sync);
+  AppRefresh.instance.tick.addListener(PartnerAdmin.count);
   runApp(const LySonGoApp());
 }
 

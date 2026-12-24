@@ -19,15 +19,12 @@ class _AdminDashboardState extends State<AdminDashboard> {
   final _auth = Account.instance;
   FerrySchedule? _schedule;
 
-  /// Số cơ sở đang chờ duyệt, chỉ chủ app hỏi được.
-  int _waiting = 0;
-  bool _counted = false;
-
   @override
   void initState() {
     super.initState();
     _auth.addListener(_onAuth);
     _auth.refresh();
+    PartnerAdmin.count();
     _loadData();
   }
 
@@ -38,19 +35,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
   }
 
   void _onAuth() {
-    if (!mounted) return;
-    setState(() {});
-    if (!_counted && _auth.isOwner && _auth.partnersReady == true) {
-      _counted = true;
-      _countRequests();
-    }
-  }
-
-  Future<void> _countRequests() async {
-    try {
-      final requests = await PartnerAdmin.requests();
-      if (mounted && requests != null) setState(() => _waiting = requests.length);
-    } on FirebaseRestException catch (_) {}
+    if (mounted) setState(() {});
   }
 
   Future<void> _loadData() async {
@@ -91,7 +76,8 @@ class _AdminDashboardState extends State<AdminDashboard> {
                 children: [
                   _buildHeader(),
                   const SizedBox(height: 20),
-                  if (_auth.rulesReady == false || (_auth.isOwner && [_auth.partnersReady, _auth.cardsReady].contains(false))) ...[
+                  if (_auth.rulesReady == false ||
+                      (_auth.isOwner && [_auth.partnersReady, _auth.cardsReady, _auth.alertsReady].contains(false))) ...[
                     const UpdateRulesCard(),
                     const SizedBox(height: 20),
                   ],
@@ -141,12 +127,13 @@ class _AdminDashboardState extends State<AdminDashboard> {
                     ),
                     const SizedBox(height: 10),
                     OutlinedButton.icon(
-                      onPressed: () async {
-                        await context.push('/admin/partners');
-                        _countRequests();
-                      },
+                      onPressed: () => context.push('/admin/partners'),
                       icon: const Icon(Icons.storefront_outlined, size: 20),
-                      label: Text(_waiting == 0 ? 'Duyệt và quản lý cơ sở' : 'Duyệt cơ sở, $_waiting đang chờ'),
+                      label: ValueListenableBuilder(
+                        valueListenable: PartnerAdmin.waiting,
+                        builder: (_, waiting, __) =>
+                            Text(waiting == 0 ? 'Duyệt và quản lý cơ sở' : 'Duyệt cơ sở, $waiting đang chờ'),
+                      ),
                       style: OutlinedButton.styleFrom(minimumSize: const Size(double.infinity, 48)),
                     ),
                     const SizedBox(height: 20),

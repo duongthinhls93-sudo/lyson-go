@@ -125,7 +125,8 @@ class _UpdateRulesCardState extends State<UpdateRulesCard> {
     await Account.instance.refresh();
     if (!mounted) return;
     setState(() => _checking = false);
-    if ([Account.instance.rulesReady, Account.instance.partnersReady, Account.instance.cardsReady].contains(false)) {
+    final a = Account.instance;
+    if ([a.rulesReady, a.partnersReady, a.cardsReady, a.alertsReady].contains(false)) {
       ScaffoldMessenger.of(context)
           .showSnackBar(const SnackBar(content: Text('Firebase vẫn dùng quy tắc cũ. Đợi một phút rồi thử lại.')));
     }
@@ -134,6 +135,10 @@ class _UpdateRulesCardState extends State<UpdateRulesCard> {
   @override
   Widget build(BuildContext context) {
     const step = TextStyle(fontSize: 14, height: 1.5);
+    final missing = [
+      if (Account.instance.cardsReady == false) 'ảnh cơ sở và dấu đã xác minh',
+      if (Account.instance.alertsReady == false) 'tin báo khi có cơ sở gửi yêu cầu',
+    ].join(', ');
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -146,8 +151,10 @@ class _UpdateRulesCardState extends State<UpdateRulesCard> {
           const Text('Cần cập nhật quy tắc bảo mật',
               style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.amber)),
           const SizedBox(height: 6),
-          const Text(
-            'App vừa có thêm ảnh cơ sở và dấu đã xác minh. Làm ba bước dưới đây thì hai phần đó mới lưu được.',
+          Text(
+            missing.isEmpty
+                ? 'Firebase đang dùng quy tắc cũ. Làm ba bước dưới đây để app lưu được đủ.'
+                : 'App vừa có thêm $missing. Làm ba bước dưới đây thì mới dùng được.',
             style: step,
           ),
           const SizedBox(height: 10),

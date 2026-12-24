@@ -18,6 +18,7 @@ service cloud.firestore {
     match /meta/public { allow get: if true; }
     match /meta/partners { allow get: if true; }
     match /meta/cards { allow get: if true; }
+    match /meta/alerts { allow get: if true; }
     match /meta/admin { allow get: if isAdmin(); }
     match /meta/owner { allow get: if isOwner(); }
 
@@ -143,6 +144,18 @@ service cloud.firestore {
         && request.resource.data.category in ['sight', 'service', 'health', 'util', 'shop', 'eat', 'stay', 'bike']
         && request.resource.data.lat > 15.3 && request.resource.data.lat < 15.5
         && request.resource.data.lng > 109.0 && request.resource.data.lng < 109.2;
+    }
+    // Điện thoại của chủ app, để báo khi có cơ sở gửi yêu cầu. Chỉ chủ app thêm được và
+    // không ai xem được. Xoá thì cần biết đúng mã của máy, để đăng xuất rồi vẫn gỡ được.
+    match /owner_devices/{token} {
+      allow read: if false;
+      allow create, update: if isOwner()
+        && request.resource.data.keys().hasOnly(['token', 'platform', 'updated_at'])
+        && request.resource.data.token == token
+        && token.size() >= 20 && token.size() <= 400
+        && request.resource.data.platform in ['web', 'android', 'iOS']
+        && text(request.resource.data.updated_at, 40);
+      allow delete: if true;
     }
     match /push_tokens/{token} {
       allow read: if false;

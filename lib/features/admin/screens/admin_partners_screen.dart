@@ -2,7 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../core/utils/contact.dart';
 import '../../../core/services/account.dart';
+import '../../../core/services/app_refresh.dart';
 import '../../../core/services/firebase_rest.dart';
+import '../../../core/services/push/push_opt_in_card.dart';
+import '../../../core/services/push/push_service.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../booking/data/places.dart';
 import '../../partner/data/partner_access.dart';
@@ -26,10 +29,23 @@ class _AdminPartnersScreenState extends State<AdminPartnersScreen> {
   void initState() {
     super.initState();
     _load();
+    // Có tin mới lúc trang này đang mở, hoặc vừa quay lại app.
+    AppRefresh.instance.tick.addListener(_reload);
   }
 
-  Future<void> _load() async {
-    setState(() => _failed = false);
+  @override
+  void dispose() {
+    AppRefresh.instance.tick.removeListener(_reload);
+    super.dispose();
+  }
+
+  void _reload() {
+    if (!_busy) _load(quiet: true);
+  }
+
+  /// [quiet]: app tự tải lại, hỏng thì giữ danh sách đang hiện.
+  Future<void> _load({bool quiet = false}) async {
+    if (!quiet) setState(() => _failed = false);
     List<PartnerRequest>? requests;
     Map<String, List<String>>? partners;
     try {
@@ -37,7 +53,7 @@ class _AdminPartnersScreenState extends State<AdminPartnersScreen> {
       requests = await PartnerAdmin.requests();
       partners = await PartnerAdmin.partners();
     } on FirebaseRestException catch (_) {}
-    if (!mounted) return;
+    if (!mounted || (quiet && (requests == null || partners == null))) return;
     setState(() {
       _failed = requests == null || partners == null;
       if (!_failed) {
@@ -111,6 +127,12 @@ class _AdminPartnersScreenState extends State<AdminPartnersScreen> {
                     'Chủ cơ sở mở tab Cá nhân, bấm Dành cho cơ sở dịch vụ, đăng nhập rồi gửi yêu cầu. Yêu cầu hiện ở đây.',
                     style: TextStyle(fontSize: 14, height: 1.5, color: AppColors.muted),
                   ),
+                  ListenableBuilder(
+                    listenable: Account.instance,
+                    builder: (_, __) => Account.instance.alertsReady == true
+                        ? const PushOptInCard(kind: PushKind.requests)
+                        : const SizedBox.shrink(),
+                  ),
                   const SizedBox(height: 20),
                   if (_error case final error?) ...[
                     Text(error, style: const TextStyle(fontSize: 14, color: AppColors.red)),
@@ -177,6 +199,7 @@ class _AdminPartnersScreenState extends State<AdminPartnersScreen> {
             onPressed: () => callPhone(context, r.phone),
             icon: const Icon(LucideIcons.phone, size: 18),
             label: Text('Gọi ${r.phone}'),
+            style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(44)),
           ),
           const SizedBox(height: 8),
           Row(

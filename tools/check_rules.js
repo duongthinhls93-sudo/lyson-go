@@ -119,6 +119,22 @@ const call = async (method, path, who, data) => {
   await expect('ai cũng đọc ảnh, chỉ lấy giờ đổi', true, call('GET', 'place_photos?mask.fieldPaths=updated_at'));
   await expect('khách xoá ảnh', false, call('DELETE', 'place_photos/h1', guest));
   await expect('cơ sở xoá ảnh của mình', true, call('DELETE', 'place_photos/h1', lam));
+  // Điện thoại của chủ app nhận tin có yêu cầu mới
+  const phone = 'ma-may-cua-chu-app-0001', device = { token: phone, platform: 'web', updated_at: 'x' };
+  const at = `owner_devices/${phone}`;
+  await expect('ai cũng đọc meta/alerts', true, call('GET', 'meta/alerts'));
+  await expect('khách tự thêm máy nhận tin', false, call('PATCH', at, guest, device));
+  await expect('người phụ tự thêm máy nhận tin', false, call('PATCH', at, helper, device));
+  await expect('chưa đăng nhập mà thêm máy nhận tin', false, call('PATCH', at, null, device));
+  await expect('chủ thêm máy nhận tin', true, call('PATCH', at, owner, device));
+  await expect('chủ thêm máy với mã khác tên', false, call('PATCH', at, owner, { ...device, token: 'x'.repeat(30) }));
+  await expect('chủ thêm máy có mục lạ', false, call('PATCH', at, owner, { ...device, email: 'x' }));
+  await expect('chủ thêm mã quá ngắn', false, call('PATCH', 'owner_devices/ngan', owner, { ...device, token: 'ngan' }));
+  await expect('xem máy của chủ', false, call('GET', at));
+  await expect('liệt kê máy của chủ', false, call('GET', 'owner_devices', helper));
+  await expect('đăng xuất rồi vẫn gỡ được máy', true, call('DELETE', at));
+  await expect('khách đọc sổ của máy chủ', false, call('GET', 'bot/partner_alerts', guest));
+  await expect('khách ghi sổ của máy chủ', false, call('PATCH', 'bot/partner_alerts', guest, { told: '{}' }));
   const place = { name: 'Nhà B', category: 'stay', area: 'An Hải', added_at: 'x' };
   await expect('cơ sở tự thêm vào app', false, call('PATCH', 'places/c9', lam, place));
   await expect('chủ thêm cơ sở mới', true, call('PATCH', 'places/c9', owner, place));
