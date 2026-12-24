@@ -227,6 +227,7 @@ async function scrape() {
   } else if (previous.port_ban) {
     console.log('Lệnh cấm tàu trước đó đã hết hiệu lực.');
   }
+  if (status.port_change) console.log(`Cảng đổi lịch: ${status.port_change.detail || status.port_change.summary}`);
 
   const output = {
     source: result.source,
@@ -234,6 +235,7 @@ async function scrape() {
     sea_status: status.sea_status,
     port_ban: status.port_ban,
     port_resume: status.port_resume,
+    port_change: status.port_change,
     port_notices: status.port_notices,
     notified: previous.notified || null, // tin đã báo gần nhất, xem push_alert.js
     port_contacts: previous.port_contacts || {},
