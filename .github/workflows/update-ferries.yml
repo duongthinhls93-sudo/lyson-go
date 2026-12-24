@@ -1,7 +1,7 @@
 name: Update Ferry Schedule
 
 # Lấy lịch tàu hôm nay + 2 ngày tới từ cangsaky.com.vn và gửi thông báo đẩy khi
-# cảng báo không xuất tàu hoặc chạy lại.
+# cảng báo không xuất tàu, đổi lịch hoặc chạy lại.
 #
 # - Cả ngày: hẹn 2 giờ một lần (GitHub có thể chạy trễ hoặc bỏ lượt).
 # - Sáng sớm (giờ Việt Nam): cảng hay đăng tin khoảng 4–6 giờ. Hẹn nhiều mốc từ 2 giờ;

@@ -25,8 +25,9 @@ function stateOf(schedule, todayIso) {
     const plan = ban.expectedDate ? `|${ban.expectedDate}` : '';
     return { kind: 'ban', group: 'stop', key: `ban|${id}${plan}` };
   }
-  const level = schedule.sea_status.level;
-  if (level === 'ok') return { kind: 'ok', group: 'run', key: 'ok' };
+  const { level, topic } = schedule.sea_status;
+  // Đổi lịch là tàu vẫn chạy: tin đổi lịch báo riêng, xem decideAlert.
+  if (level === 'ok' || topic === 'change') return { kind: 'ok', group: 'run', key: 'ok' };
   const resume = schedule.port_resume;
   if (resume && (!resume.from || !todayIso || resume.from >= todayIso)) {
     return { kind: 'resume_notice', group: 'run', key: `resume|${resume.from || resume.image || ''}` };
@@ -43,7 +44,8 @@ function todayTrips(schedule, todayIso) {
 }
 
 /**
- * @param {{group:string,key:string}|null} notified  tin đã báo gần nhất
+ * @param {{group:string,key:string,change?:string}|null} notified  tin đã báo gần nhất;
+ *   change: lần đổi lịch đã báo
  * @param {object} next  lịch tàu mới
  * @param {string} todayIso
  * @param {number} vnHour  giờ Việt Nam hiện tại (0–23)
@@ -51,10 +53,31 @@ function todayTrips(schedule, todayIso) {
  *   notified: trạng thái cần ghi lại (sau khi gửi xong, nếu có alert).
  */
 function decideAlert(notified, next, todayIso, vnHour) {
+  const main = decideRunning(notified, next, todayIso, vnHour);
+  const told = main.notified;
+  const c = next.port_change;
+  const key = c ? (c.from ? `${c.from}|${c.until || ''}` : c.image) : null;
+  if (!key || !told || told.change === key) return main;
+  // Tin chạy lại đã nói luôn các chuyến. Tin cấm tàu thì gửi trước, lần kiểm tra sau mới tới tin đổi lịch.
+  if (main.alert) return main.alert.kind === 'resume' ? { ...main, notified: { ...told, change: key } } : main;
+  return {
+    notified: { ...told, change: key },
+    alert: {
+      kind: 'change',
+      title: c.summary,
+      body: `${c.detail} Cần kiểm tra lại với cảng Sa Kỳ.`,
+      title_en: summaryEn(c),
+      body_en: `${c.detail_en} Please check with Sa Kỳ port.`,
+    },
+  };
+}
+
+/** Tin tàu ngừng, sắp chạy lại hoặc đã chạy lại. */
+function decideRunning(notified, next, todayIso, vnHour) {
   const s = stateOf(next, todayIso);
   const keep = { alert: null, notified };
   if (!s.key || (notified && notified.key === s.key)) return keep;
-  const mark = { group: s.group, key: s.key };
+  const mark = { group: s.group, key: s.key, ...(notified && notified.change ? { change: notified.change } : {}) };
   const check = ' Cần kiểm tra lại với cảng Sa Kỳ.';
   const checkEn = ' Please check with Sa Kỳ port.';
 

@@ -1,6 +1,32 @@
 // Từ lịch chuyến + thông báo của cảng, suy ra trạng thái tàu cho app.
 // Hàm thuần (không gọi mạng) để kiểm tra được bằng test.
-const { analyzeNotice, banCovers, decideBan, isUnclear, fmt, fmtEn, summaryEn } = require('./port_notice');
+const {
+  analyzeNotice, banCovers, changeActive, changedTrips, decideBan, isUnclear, fmt, fmtEn, summaryEn,
+} = require('./port_notice');
+
+/**
+ * Nội dung tin đổi lịch: "Do thời tiết, ngày 25/12 có 2 chuyến: 08:00 Lý Sơn → Sa Kỳ, ...".
+ * Chỉ nêu giờ khi lịch trên trang cảng khớp với ảnh thông báo.
+ */
+function changeDetail(change, days) {
+  const lists = days
+    .filter(d => change.from && d.date >= change.from && d.date <= (change.until || change.from))
+    .map(d => ({ date: d.date, trips: changedTrips(change, d) }))
+    .filter(x => x.trips);
+  if (!lists.length) {
+    return {
+      detail: `${change.weather ? 'Do thời tiết, c' : 'C'}ảng Sa Kỳ điều chỉnh lịch tàu. Hãy xem ảnh thông báo để biết giờ mới.`,
+      detail_en: `Sa Kỳ port has changed the ferry times${change.weather ? ' because of the weather' : ''}. See the port notice for the new times.`,
+    };
+  }
+  const list = trips => trips.map(f => `${f.depart} ${f.from} → ${f.to}`).join(', ');
+  const vi = lists.map(l => `ngày ${fmt(l.date).slice(0, 5)} có ${l.trips.length} chuyến: ${list(l.trips)}`).join('. ');
+  const en = lists.map(l => `${l.trips.length} ${l.trips.length === 1 ? 'ferry' : 'ferries'} on ${fmtEn(l.date).slice(0, -5)}: ${list(l.trips)}`).join('. ');
+  return {
+    detail: change.weather ? `Do thời tiết, ${vi}.` : `N${vi.slice(1)}.`,
+    detail_en: change.weather ? `Because of the weather, ${en}.` : `${en}.`,
+  };
+}
 
 /**
  * @param {object} o
@@ -13,7 +39,12 @@ const { analyzeNotice, banCovers, decideBan, isUnclear, fmt, fmtEn, summaryEn } 
 function buildStatus({ days, notices: raw, previous, todayIso, now }) {
   const notices = raw.map(n => {
     if (n.text == null) return { ...n, kind: 'unread' };
-    const read = analyzeNotice(n.text, todayIso);
+    let read = analyzeNotice(n.text, todayIso);
+    if (read.partial) {
+      // Ảnh ghi vừa bỏ chuyến vừa còn chuyến: lịch trên trang cảng có đúng số chuyến đó thì là đổi lịch.
+      const { partial, ...ban } = read;
+      read = changedTrips(partial, days.find(d => d.date === partial.from)) ? partial : ban;
+    }
     return { ...n, ...read, ...(isUnclear(n.text, read, todayIso) ? { kind: 'unclear' } : {}) };
   });
   const unclear = notices.find(n => n.kind === 'unread' || n.kind === 'unclear');
@@ -22,15 +53,28 @@ function buildStatus({ days, notices: raw, previous, todayIso, now }) {
   const total = days.reduce((s, d) => s + d.ferries.length, 0);
 
   const prevBan = previous.port_ban && previous.port_ban.kind === 'ban' ? previous.port_ban : null;
+  const shownBan = notices.find(n => n.kind === 'ban');
+  const read = notices
+    .filter(n => changeActive(n, todayIso))
+    .sort((a, b) => (a.from || '').localeCompare(b.from || ''))[0];
+  const found = read ? { ...read, text: undefined, ...changeDetail(read, days) } : null;
+  // Đang ngừng tàu mà cảng đăng lịch điều chỉnh cho một ngày: ngày đó tàu chạy lại.
+  const stopped = !!shownBan || !!prevBan || (!!previous.sea_status && previous.sea_status.level === 'suspended');
+  const back = found && found.from && stopped
+    ? { ...found, kind: 'resume', expected: false, summary: `Cảng Sa Kỳ thông báo có tàu trở lại từ ngày ${fmt(found.from)}, theo lịch điều chỉnh` }
+    : null;
   const { ban, resume, source } = decideBan({
-    shownBan: notices.find(n => n.kind === 'ban'),
-    shownResume: notices.find(n => n.kind === 'resume'),
+    shownBan,
+    shownResume: notices.find(n => n.kind === 'resume') || back,
     hasUnread: !!unclear,
     prevBan,
     hasTripsToday,
     todayIso,
     now,
   });
+
+  // Ngày đổi lịch mà cũng bị cấm tàu thì lệnh cấm thắng.
+  const change = found && !(ban && banCovers(ban, found.from || todayIso, todayIso)) ? found : null;
 
   // Cảng hẹn ngày chạy lại ở tương lai: từ nay tới ngày đó vẫn chưa có tàu.
   const waiting = !!resume && !!resume.from && resume.from > todayIso && !hasTripsToday;
@@ -45,7 +89,8 @@ function buildStatus({ days, notices: raw, previous, todayIso, now }) {
     return d;
   });
 
-  const noticeImage = (ban && ban.image) || (resume && resume.image) || (raw[0] && raw[0].image) || null;
+  const noticeImage =
+    (ban && ban.image) || (resume && resume.image) || (change && change.image) || (raw[0] && raw[0].image) || null;
   const noticeNote = noticeImage ? ' Bấm "Xem thông báo của cảng Sa Kỳ" để xem bản gốc.' : '';
   const base = { updated_at: now, suspended_until: null, resume_estimate: null, notice_image: noticeImage };
 
@@ -95,10 +140,10 @@ function buildStatus({ days, notices: raw, previous, todayIso, now }) {
       ...base,
       level: 'suspended',
       message: 'Hôm nay chưa xuất tàu',
-      detail: `${resume.summary}. Cần kiểm tra lại với cảng Sa Kỳ trước khi đi.` + noticeNote,
+      detail: `${resume.summary}. ${resume === back ? `${back.detail} ` : ''}Cần kiểm tra lại với cảng Sa Kỳ trước khi đi.` + noticeNote,
       resume_estimate: `${resume.expected ? 'Ngày' : 'Từ ngày'} ${fmt(resume.from)}`,
       message_en: 'No ferries today',
-      detail_en: `${summaryEn(resume)}. ${checkEn}`,
+      detail_en: `${summaryEn(resume)}. ${resume === back ? `${back.detail_en} ` : ''}${checkEn}`,
       resume_estimate_en: `${resume.expected ? '' : 'From '}${fmtEn(resume.from)}`,
     };
   } else if (hasTripsToday && unclear && !resume) {
@@ -111,6 +156,18 @@ function buildStatus({ days, notices: raw, previous, todayIso, now }) {
       notice_image: unclear.image,
       message_en: 'The port has posted a notice',
       detail_en: 'The app could not read this notice, and it may be about ferries stopping. Open the original and call Sa Kỳ port before you travel.',
+    };
+  } else if (hasTripsToday && change) {
+    seaStatus = {
+      ...base,
+      level: 'warning',
+      // push_alert.js cần biết: tàu vẫn chạy, chỉ đổi giờ.
+      topic: 'change',
+      message: change.summary,
+      detail: `${change.detail} Cần kiểm tra lại với cảng Sa Kỳ trước khi đi.` + noticeNote,
+      notice_image: change.image,
+      message_en: summaryEn(change),
+      detail_en: `${change.detail_en} ${checkEn}`,
     };
   } else if (hasTripsToday) {
     seaStatus = {
@@ -147,10 +204,17 @@ function buildStatus({ days, notices: raw, previous, todayIso, now }) {
     };
   }
 
+  // Còn tin quan trọng hơn thì tin đổi lịch ghi thêm bên dưới, không bỏ mất.
+  if (change && !seaStatus.topic && !(resume && resume === back)) {
+    seaStatus.detail = `${change.summary}. ${change.detail} ${seaStatus.detail}`;
+    seaStatus.detail_en = `${summaryEn(change)}. ${change.detail_en} ${seaStatus.detail_en}`;
+  }
+
   return {
     sea_status: seaStatus,
     port_ban: ban,
     port_resume: resume,
+    port_change: change,
     port_notices: notices.map(({ image, text, kind, ocr }) => ({ image, text, kind, ocr })),
     days: outDays,
     banSource: source,

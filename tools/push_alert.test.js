@@ -211,3 +211,45 @@ test('tin chủ app tự viết: giữ nguyên chữ, không đè lên tin tàu'
   assert.strictEqual(ferry.webpush.notification.tag, 'ferry-status');
   assert.match(ferry.webpush.fcm_options.link, /#\/ferry$/);
 });
+
+const CHANGE = d => `ĐIỀU CHỈNH LỊCH TÀU. Do ảnh hưởng của thời tiết, lịch tàu tuyến Sa Kỳ - Lý Sơn ngày ${d}/12/2026 ` +
+  'được điều chỉnh và tổ chức 02 chuyến buổi sáng: Lý Sơn - Sa Kỳ 08:00, Sa Kỳ - Lý Sơn 09:00';
+const two = [{ depart: '08:00', from: 'Lý Sơn', to: 'Sa Kỳ' }, { depart: '09:00', from: 'Sa Kỳ', to: 'Lý Sơn' }];
+
+test('cảng đổi lịch: báo một lần, qua ngày đó không báo "chạy lại"', () => {
+  const on24 = { d: 24, hour: 13, notices: [notice('n', CHANGE(25))], days: [day(24, trips), day(25, two)] };
+  const sent = replay([
+    on24, on24,
+    { ...on24, notices: [notice('n2', CHANGE(25))] },
+    { d: 25, hour: 5, notices: [notice('n', CHANGE(25))], days: [day(25, two), day(26, trips)] },
+    { d: 26, hour: 9, days: [day(26, trips)] },
+    { d: 27, hour: 9, notices: [notice('n3', CHANGE(28))], days: [day(27, trips), day(28, two)] },
+  ]);
+  assert.deepEqual(sent.map(a => [a.d, a.kind, a.title]), [
+    [24, 'change', 'Cảng đổi lịch tàu ngày 25/12/2026'],
+    [27, 'change', 'Cảng đổi lịch tàu ngày 28/12/2026'],
+  ]);
+  assert.equal(sent[0].body, 'Do thời tiết, ngày 25/12 có 2 chuyến: 08:00 Lý Sơn → Sa Kỳ, 09:00 Sa Kỳ → Lý Sơn. Cần kiểm tra lại với cảng Sa Kỳ.');
+  assert.equal(sent[0].title_en, 'Ferry times changed for 25 Dec 2026');
+});
+
+test('đổi lịch rồi cấm tàu đúng ngày đó: báo cấm, có tàu lại thì báo', () => {
+  const sent = replay([
+    { d: 24, hour: 13, notices: [notice('n', CHANGE(25))], days: [day(24, trips), day(25, two)] },
+    { d: 25, hour: 5, notices: [notice('b', BAN(25))], days: [day(25, two)] },
+    { d: 25, hour: 9, notices: [notice('b', BAN(25))], days: [day(25)] },
+    { d: 26, hour: 9, days: [day(26, trips)] },
+  ]);
+  assert.deepEqual(sent.map(a => a.kind), ['change', 'ban', 'resume']);
+});
+
+test('đang ngừng tàu mà cảng đăng lịch điều chỉnh cho ngày mai: báo sắp chạy lại, không báo lặp', () => {
+  const sent = replay([
+    { d: 24, notices: [notice('b', BAN(24))], days: [day(24), day(25)] },
+    { d: 24, hour: 14, notices: [notice('n', CHANGE(25))], days: [day(24), day(25, two)] },
+    { d: 24, hour: 15, notices: [notice('n', CHANGE(25))], days: [day(24), day(25, two)] },
+    { d: 25, hour: 7, notices: [notice('n', CHANGE(25))], days: [day(25, two)] },
+    { d: 25, hour: 8, notices: [notice('n', CHANGE(25))], days: [day(25, two)] },
+  ]);
+  assert.deepEqual(sent.map(a => [a.d, a.hour, a.kind]), [[24, 9, 'ban'], [24, 14, 'resume'], [25, 7, 'resume']]);
+});
