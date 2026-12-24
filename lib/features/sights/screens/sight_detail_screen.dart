@@ -46,7 +46,7 @@ class _SightDetailScreenState extends State<SightDetailScreen> {
             backgroundColor: AppColors.teal,
             foregroundColor: Colors.white,
             leading: Padding(
-              padding: const EdgeInsets.all(8),
+              padding: const EdgeInsets.all(6),
               child: Material(
                 color: Colors.white.withValues(alpha: 0.92),
                 shape: const CircleBorder(),

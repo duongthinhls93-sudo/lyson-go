@@ -99,7 +99,7 @@ class _JourneyViewState extends State<JourneyView> {
               card(TodayPlanCard(plan: plan, now: now)),
               card(const TodayStrip()),
               card(const NearbyCard()),
-              card(const EatCard()),
+              card(EatCard(now: now)),
               card(const FerryHomeCard(outbound: false)),
               card(const StoriesLink()),
             ],

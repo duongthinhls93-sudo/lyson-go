@@ -33,6 +33,9 @@ class TripEditScreen extends StatefulWidget {
 
 class _TripEditScreenState extends State<TripEditScreen> {
   final _old = TripStore.instance.plan;
+
+  /// Chuyến cũ đã đi xong thì đây là lập chuyến mới, chỉ điền sẵn số người, sở thích, xe.
+  late final bool _editing = _old != null && !TripStore.isOver(_old);
   late DateTime _start = _firstStart();
   late int _days = (int.tryParse(widget.query['days'] ?? '') ?? _old?.days ?? 2).clamp(1, TripPlan.maxDays);
   late int _people = _old?.people ?? 2;
@@ -44,11 +47,10 @@ class _TripEditScreenState extends State<TripEditScreen> {
   late final _budget = _money(int.tryParse(widget.query['budget'] ?? '') ?? _old?.budget);
   late final _food = _money(_old?.foodPerDay);
 
-  /// Ngày đi cũ, hoặc ngày mai nếu chưa có hay đã qua.
+  /// Ngày đi cũ, kể cả khi khách đang ở giữa chuyến. Chưa có hoặc đã đi xong thì là ngày mai.
   DateTime _firstStart() {
     final today = vnToday();
-    final old = _old?.start;
-    return old != null && !old.isBefore(today) ? old : DateTime(today.year, today.month, today.day + 1);
+    return _editing ? _old!.start : DateTime(today.year, today.month, today.day + 1);
   }
 
   static TextEditingController _money(int? v) =>
@@ -66,7 +68,8 @@ class _TripEditScreenState extends State<TripEditScreen> {
     final picked = await showDatePicker(
       context: context,
       initialDate: _start,
-      firstDate: today,
+      // Đang ở giữa chuyến thì ngày đi nằm trước hôm nay.
+      firstDate: _start.isBefore(today) ? _start : today,
       lastDate: DateTime(today.year + 1, today.month, today.day),
       helpText: say('Chọn ngày ra đảo', 'Choose the day you go to the island'),
     );
@@ -75,9 +78,11 @@ class _TripEditScreenState extends State<TripEditScreen> {
 
   void _save() {
     final draft = TripPlan(start: _start, days: _days);
+    // Chuyến cũ đã đi xong thì chuyến mới không mang theo tàu, nơi đã chọn và nơi đã bỏ.
+    final old = _editing ? _old : null;
     // Đổi ngày thì chuyến tàu cũ không còn đúng, khách chọn lại.
-    final keepOut = _old != null && _old.startIso == draft.startIso;
-    final keepBack = _old != null && _old.endIso == draft.endIso;
+    final keepOut = old != null && old.startIso == draft.startIso;
+    final keepBack = old != null && old.endIso == draft.endIso;
     TripStore.instance.save(TripPlan(
       start: _start,
       days: _days,
@@ -86,12 +91,11 @@ class _TripEditScreenState extends State<TripEditScreen> {
       vehicle: _vehicle,
       budget: MoneyField.read(_budget),
       foodPerDay: MoneyField.read(_food),
-      out: keepOut ? _old.out : null,
-      back: keepBack ? _old.back : null,
+      out: keepOut ? old.out : null,
+      back: keepBack ? old.back : null,
       note: _old?.note ?? '',
-      skipped: _old?.skipped ?? const {},
-      // Chuyến cũ đã đi xong thì chuyến mới không mang theo nơi cũ.
-      places: _old == null || TripStore.isOver(_old) ? const {} : _old.places,
+      skipped: old?.skipped ?? const {},
+      places: old?.places ?? const {},
     ));
     // Sửa từ trang chuyến đi thì quay lại đó, còn lại mở trang chuyến đi.
     if (_old != null && context.canPop() && widget.query.isEmpty) {
@@ -104,9 +108,9 @@ class _TripEditScreenState extends State<TripEditScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(leading: homeLeading(context), title: Text(_old == null ? say('Lập chuyến đi',
-          'Plan a trip') : say('Sửa chuyến đi',
-          'Edit trip'))),
+      appBar: AppBar(
+          leading: homeLeading(context),
+          title: Text(_editing ? say('Sửa chuyến đi', 'Edit trip') : say('Lập chuyến đi', 'Plan a trip'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(18, 8, 18, 24),
         children: [
@@ -185,9 +189,11 @@ class _TripEditScreenState extends State<TripEditScreen> {
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(18, 8, 18, 14),
-          child: ElevatedButton(onPressed: _save, child: Text(_old == null ? say('Xếp lịch cho tôi',
-              'Plan it for me') : say('Lưu và xếp lại lịch',
-              'Save and plan again'))),
+          child: ElevatedButton(
+              onPressed: _save,
+              child: Text(_editing
+                  ? say('Lưu và xếp lại lịch', 'Save and plan again')
+                  : say('Xếp lịch cho tôi', 'Plan it for me'))),
         ),
       ),
     );

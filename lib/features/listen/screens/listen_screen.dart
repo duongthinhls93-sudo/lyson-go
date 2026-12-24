@@ -180,6 +180,10 @@ class _Player extends StatefulWidget {
 }
 
 class _PlayerState extends State<_Player> {
+  /// Bài đang phát. Trang nghe mở trước vẫn nằm bên dưới, nên phải dừng bài cũ
+  /// trước khi phát bài mới, nếu không hai giọng nói chồng lên nhau.
+  static GuideAudio? _current;
+
   GuideVoice _voice = GuideVoice.chosen.value;
   late GuideAudio _audio = _open();
   double _speed = 1;
@@ -192,6 +196,12 @@ class _PlayerState extends State<_Player> {
       if (audio.state.value.status == GuideStatus.ended) _finished();
     });
     return audio;
+  }
+
+  void _play() {
+    if (_current case final other? when other != _audio) other.pause();
+    _current = _audio;
+    _audio.play();
   }
 
   /// Nghe trọn câu chuyện thì tính vào danh hiệu trong Hộ chiếu.
@@ -218,9 +228,10 @@ class _PlayerState extends State<_Player> {
     });
     voice.choose();
     if (_speed != 1) _audio.setSpeed(_speed);
-    if (status == GuideStatus.playing || status == GuideStatus.loading) _audio.play();
     // Khung hình này còn đang nghe trạng thái cũ, dựng xong mới bỏ.
     old.pause();
+    if (_current == old) _current = null;
+    if (status == GuideStatus.playing || status == GuideStatus.loading) _play();
     WidgetsBinding.instance.addPostFrameCallback((_) => old.dispose());
   }
 
@@ -235,6 +246,7 @@ class _PlayerState extends State<_Player> {
 
   @override
   void dispose() {
+    if (_current == _audio) _current = null;
     _audio.dispose();
     super.dispose();
   }
@@ -305,7 +317,7 @@ class _PlayerState extends State<_Player> {
                       foregroundColor: Colors.white,
                       fixedSize: const Size(72, 72),
                     ),
-                    onPressed: playing ? _audio.pause : _audio.play,
+                    onPressed: playing ? _audio.pause : _play,
                     icon: busy
                         ? const SizedBox(
                             width: 28,

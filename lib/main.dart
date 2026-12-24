@@ -8,6 +8,7 @@ import 'core/services/app_refresh.dart';
 import 'core/services/language.dart';
 import 'core/services/push/push_service.dart';
 import 'features/account/data/account_sync.dart';
+import 'features/booking/data/ferry_service.dart';
 import 'features/booking/data/places.dart';
 import 'features/map/data/map_points.dart';
 import 'features/partner/data/partner_access.dart';
@@ -28,6 +29,8 @@ void main() async {
     AccountSync.instance.start();
     Account.instance.refresh();
   });
+  // Đứng đầu danh sách: các thẻ tải lại ngay sau đó phải nhận lịch tàu mới, không phải bản trong bộ nhớ.
+  AppRefresh.instance.tick.addListener(FerryService.clearCache);
   AppRefresh.instance.tick.addListener(MapPoints.instance.refresh);
   AppRefresh.instance.tick.addListener(Places.instance.refresh);
   AppRefresh.instance.tick.addListener(AccountSync.instance.sync);

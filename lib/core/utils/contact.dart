@@ -5,15 +5,18 @@ import '../theme/app_theme.dart';
 
 String _digits(String phone) => phone.replaceAll(RegExp(r'[^0-9+]'), '');
 
-/// Số bàn (mã vùng 02…) không có Zalo.
-bool hasZalo(String phone) => _digits(phone).isNotEmpty && !_digits(phone).startsWith('02');
+/// "+84 912…" và "0912…" là một số.
+String _local(String phone) => _digits(phone).replaceFirst(RegExp(r'^\+84'), '0');
+
+/// Zalo mở theo số di động. Số bàn (02…) và tổng đài (1800, 1900) không có Zalo.
+bool hasZalo(String phone) => RegExp(r'^0[35789]\d{8}$').hasMatch(_local(phone));
 
 Future<void> callPhone(BuildContext context, String phone) =>
     _open(context, Uri(scheme: 'tel', path: _digits(phone)), say('Máy này không gọi được. Số cần gọi: $phone',
         'This device cannot make calls. The number is $phone'));
 
 Future<void> openZalo(BuildContext context, String phone) => _open(
-    context, Uri.parse('https://zalo.me/${_digits(phone)}'), say('Mở Zalo: $phone', 'Open Zalo: $phone'),
+    context, Uri.parse('https://zalo.me/${_local(phone)}'), say('Mở Zalo: $phone', 'Open Zalo: $phone'),
     mode: LaunchMode.externalApplication);
 
 /// Máy không mở được thì hiện số để khách tự gọi.

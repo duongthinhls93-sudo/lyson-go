@@ -338,12 +338,12 @@ class _SectionDetailPage extends StatelessWidget {
       body: ListView.builder(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
         itemCount: section.items.length,
-        itemBuilder: (_, i) => _buildItem(section.items[i], i),
+        itemBuilder: (context, i) => _buildItem(context, section.items[i], i),
       ),
     );
   }
 
-  Widget _buildItem(HandbookItem item, int index) {
+  Widget _buildItem(BuildContext context, HandbookItem item, int index) {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       decoration: BoxDecoration(
@@ -352,8 +352,11 @@ class _SectionDetailPage extends StatelessWidget {
         borderRadius: BorderRadius.circular(14),
       ),
       child: Theme(
-        data: ThemeData(dividerColor: Colors.transparent),
+        // Chỉ bỏ đường kẻ, phông chữ và màu vẫn theo app.
+        data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
         child: ExpansionTile(
+          // Có khoá thì cuộn đi rồi quay lại, mục đang mở vẫn mở.
+          key: PageStorageKey('${section.title}-$index'),
           initiallyExpanded: index == 0,
           tilePadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
           childrenPadding: const EdgeInsets.fromLTRB(14, 0, 14, 14),

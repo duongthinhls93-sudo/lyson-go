@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -27,6 +28,7 @@ import 'package:lyson_go/features/handbook/screens/handbook_screen.dart';
 import 'package:lyson_go/features/help/data/help_topics.dart';
 import 'package:lyson_go/features/help/screens/help_screen.dart';
 import 'package:lyson_go/core/data/spots.dart';
+import 'package:lyson_go/features/home/screens/home_screen.dart';
 import 'package:lyson_go/features/home/screens/search_screen.dart';
 import 'package:lyson_go/features/itinerary/data/itinerary_data.dart';
 import 'package:lyson_go/features/itinerary/screens/itinerary_detail_screen.dart';
@@ -41,6 +43,8 @@ import 'package:lyson_go/features/passport/data/passport.dart';
 import 'package:lyson_go/features/passport/screens/keepsake_screen.dart';
 import 'package:lyson_go/features/passport/screens/passport_screen.dart';
 import 'package:lyson_go/features/sights/data/sights.dart';
+import 'package:lyson_go/features/sights/screens/sight_detail_screen.dart';
+import 'package:lyson_go/features/sights/screens/sight_list_screen.dart';
 import 'package:lyson_go/features/specialty/data/specialties.dart';
 import 'package:lyson_go/features/specialty/screens/specialty_screen.dart';
 import 'package:lyson_go/features/trip/data/trip_money.dart';
@@ -84,6 +88,34 @@ List<String> _leftover(WidgetTester tester) => {
       for (final s in tester.widgetList<Semantics>(find.byType(Semantics))) ...[s.properties.label ?? '', s.properties.hint ?? ''],
       for (final t in tester.widgetList<Tooltip>(find.byType(Tooltip))) t.message ?? '',
     }.where((t) => _viet.hasMatch(_strip(t))).toList();
+
+/// Nút khó bấm: nhỏ hơn 44 px, hoặc không có tên cho trình đọc màn hình.
+/// Bỏ qua dòng chữ dẫn nguồn và thẻ bị mép màn hình che một phần.
+List<String> _hardToTap(WidgetTester tester) {
+  final found = <String>[];
+  void walk(SemanticsNode node, Matrix4 parent) {
+    final at = node.transform == null ? parent : parent.multiplied(node.transform!);
+    final data = node.getSemanticsData();
+    final r = MatrixUtils.transformRect(at, node.rect);
+    final cut = r.left < 1 || r.right > tester.view.physicalSize.width / tester.view.devicePixelRatio - 1;
+    if (data.hasAction(SemanticsAction.tap) && !node.isMergedIntoParent && !data.hasFlag(SemanticsFlag.isLink)) {
+      final name = [data.label, data.tooltip, data.value, data.hint].firstWhere((t) => t.isNotEmpty, orElse: () => '');
+      if (name.isEmpty) found.add('không có tên, ${r.width.round()}x${r.height.round()}');
+      if (r.height < 43.5 || (r.width < 43.5 && !cut)) found.add('$name ${r.width.round()}x${r.height.round()}');
+    }
+    node.visitChildren((c) {
+      walk(c, at);
+      return true;
+    });
+  }
+
+  var root = tester.getSemantics(find.byType(Material).first);
+  while (root.parent != null) {
+    root = root.parent!;
+  }
+  walk(root, Matrix4.identity());
+  return found;
+}
 
 FerrySchedule _schedule({bool stopped = false}) => FerrySchedule(
       source: 'cangsaky.com.vn',
@@ -228,8 +260,28 @@ void main() {
     }
   }
 
+  final tapPages = {
+    ...pages,
+    'Trang chủ': () => const HomeScreen(),
+    'Điểm tham quan': () => const SightListScreen(),
+    'Chi tiết điểm': () => const SightDetailScreen(id: 'sight_tovo'),
+  };
+  for (final MapEntry(key: name, value: build) in tapPages.entries) {
+    testWidgets('$name: nút nào cũng đủ to và có tên', (tester) async {
+      AppLanguage.useEnglish(false);
+      final semantics = tester.ensureSemantics();
+      _size(tester, const Size(390, 7000));
+      await tester.pumpWidget(_app(build()));
+      await tester.pump(const Duration(seconds: 1));
+      expect(_hardToTap(tester), isEmpty);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(minutes: 1));
+      semantics.dispose();
+    });
+  }
+
   testWidgets('mở hết các mục Trợ giúp, Cẩm nang', (tester) async {
-    _size(tester, const Size(320, 12000));
+    _size(tester, const Size(320, 16000));
     await tester.pumpWidget(_app(const HelpScreen(), scale: 1.5));
     for (final t in [...troubleTopics, ...howToTopics]) {
       final title = find.text(tr(t.title));
@@ -352,7 +404,7 @@ void main() {
   group('trợ lý', () {
     final clock = RegExp(r'\d{1,2}[:h]\d{2}');
     Future<String> ask(String q, {bool stopped = false}) async =>
-        (await ChatService(loadFerry: () async => _schedule(stopped: stopped)).getResponse(q)).text;
+        (await ChatService(loadFerry: () async => _schedule(stopped: stopped), now: () => DateTime(2026, 12, 22, 5)).getResponse(q)).text;
 
     test('mọi câu gợi ý tiếng Anh đều có câu trả lời, không cứng giờ hay số điện thoại', () {
       final all = [...knowledgeBase, ...helpEntries];

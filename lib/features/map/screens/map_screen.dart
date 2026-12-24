@@ -653,7 +653,7 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
               onTap: () => _setFilter(value),
               selected: value == _filter,
               child: Container(
-                constraints: const BoxConstraints(minHeight: 40),
+                constraints: const BoxConstraints(minHeight: 44),
                 alignment: Alignment.center,
                 padding: const EdgeInsets.symmetric(horizontal: 15),
                 decoration: BoxDecoration(
@@ -686,7 +686,7 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
       label: say('Đang lọc: $label. Bấm để bỏ lọc', 'Filter: $label. Tap to remove'),
       child: ExcludeSemantics(
         child: Container(
-          constraints: BoxConstraints(minHeight: 40, maxWidth: MediaQuery.sizeOf(context).width - 72),
+          constraints: BoxConstraints(minHeight: 44, maxWidth: MediaQuery.sizeOf(context).width - 72),
           padding: const EdgeInsets.fromLTRB(15, 0, 11, 0),
           decoration: BoxDecoration(
             color: AppColors.teal,
@@ -1017,7 +1017,7 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
     return Pressable(
       onTap: _showList,
       child: Container(
-        constraints: const BoxConstraints(minHeight: 40),
+        constraints: const BoxConstraints(minHeight: 44),
         padding: const EdgeInsets.symmetric(horizontal: 13),
         decoration: BoxDecoration(
           color: AppColors.surface,

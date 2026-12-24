@@ -154,11 +154,26 @@ class TripJoinScreen extends StatelessWidget {
               ]
             : [
                 Text(
-                  plan.days == 1 ? say('Đi về trong ngày',
-                      'Day trip') : say('${plan.days} ngày ${plan.nights} đêm, ${plan.people} người',
-                      '${plan.days} days, ${plan.nights} ${plan.nights == 1 ? 'night' : 'nights'}, ${plan.people} ${plan.people == 1 ? 'person' : 'people'}'),
+                  say('${plan.days == 1 ? 'Đi về trong ngày' : '${plan.days} ngày ${plan.nights} đêm'}, ${plan.people} người',
+                      '${plan.days == 1 ? 'Day trip' : '${plan.days} days, ${plan.nights} ${plan.nights == 1 ? 'night' : 'nights'}'}, ${plan.people} ${plan.people == 1 ? 'person' : 'people'}'),
                   style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
                 ),
+                if (TripStore.isOver(plan)) ...[
+                  const SizedBox(height: 10),
+                  Container(
+                    padding: const EdgeInsets.all(14),
+                    decoration: BoxDecoration(
+                      color: AppColors.alertBg,
+                      border: Border.all(color: AppColors.alertBorder),
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: Text(
+                      say('Ngày đi trong lịch này đã qua. Bạn nhờ người gửi đổi ngày rồi gửi mã mới.',
+                          'The dates in this plan have passed. Ask the sender to change them and send a new code.'),
+                      style: const TextStyle(fontSize: 14, height: 1.5, fontWeight: FontWeight.w600, color: AppColors.redText),
+                    ),
+                  ),
+                ],
                 const SizedBox(height: 10),
                 Text(say('Ra đảo: ${dayLabel(plan.start)}', 'To the island: ${dayLabel(plan.start)}'), style: _body),
                 Text(_leg(say('Tàu đi', 'Ferry out'), plan.out), style: _body),

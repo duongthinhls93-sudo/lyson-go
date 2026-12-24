@@ -28,7 +28,7 @@ List<CheckItem> packingList(TripPlan? p) => [
             route: 'stay'),
       CheckItem('papers', say('Giấy tờ tuỳ thân', 'Passport or ID'),
           say('Bắt buộc khi mua vé tàu', 'You must have it to buy ferry tickets')),
-      CheckItem('cash', say('Tiền mặt', 'Cash'), say('ATM trên đảo ít, nhiều quán chưa nhận chuyển khoản', 'There are few ATMs and many places only take cash')),
+      CheckItem('cash', say('Tiền mặt', 'Cash'), say('ATM trên đảo ít, có nơi chỉ nhận tiền mặt', 'There are few ATMs and some places only take cash')),
       CheckItem('medicine', say('Thuốc say sóng, thuốc cá nhân', 'Seasickness pills, your medicine'),
           say('Uống thuốc say sóng trước 30 phút lên tàu', 'Take the pills 30 minutes before boarding')),
       CheckItem('sun', say('Kem chống nắng, mũ, áo dài tay', 'Sunscreen, hat, long sleeves'),

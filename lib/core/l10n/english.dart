@@ -185,11 +185,11 @@ const englishTexts = <String, String>{
       'Tiền Phong: you can be fined for picking up dead coral (in Vietnamese)',
   'Chuẩn bị hành lý': 'What to pack',
   'Giấy tờ': 'ID and papers',
-  'CMND/CCCD hoặc hộ chiếu (bắt buộc khi mua vé tàu). Ảnh chụp lưu trên điện thoại phòng mất.':
-      'Your passport (or Vietnamese ID card), which you must have to buy ferry tickets. Keep a photo of it on your phone in case you lose it.',
+  'Căn cước hoặc hộ chiếu, cần khi mua vé và khi lên tàu. Chụp ảnh lưu trong điện thoại phòng khi mất.':
+      'Your passport (or Vietnamese ID card). You need it to buy ferry tickets and to board. Keep a photo of it on your phone in case you lose it.',
   'Thuốc cá nhân': 'Your own medicine',
-  'Thuốc say sóng (uống trước 30 phút lên tàu), thuốc chống nắng, thuốc tiêu hóa. Trạm y tế trên đảo chỉ có thuốc cơ bản.':
-      'Seasickness pills (take them 30 minutes before boarding), sunscreen and stomach medicine. The health station on the island only has basic medicine.',
+  'Thuốc say sóng (uống trước khi lên tàu 30 phút), thuốc tiêu hóa và thuốc bạn đang dùng hằng ngày.':
+      'Seasickness pills (take them 30 minutes before boarding), stomach medicine and any medicine you take every day.',
   'Người có bệnh nền nên mang đủ thuốc cho cả chuyến, không trông chờ mua trên đảo.':
       'If you have a health condition, bring enough medicine for the whole trip. Do not count on buying it on the island.',
   'Chống nắng': 'Sun protection',
@@ -199,10 +199,9 @@ const englishTexts = <String, String>{
   'Dép sandal bám tốt cho đi biển và leo đá. Giày thể thao cho leo Đỉnh Thới Lới. Tránh giày cao gót hoặc dép trơn.':
       'Sandals with a good grip for the beach and rocks. Sports shoes for climbing Thới Lới Peak. Avoid high heels and slippery sandals.',
   'Tiền mặt': 'Cash',
-  'Mang đủ tiền mặt. ATM trên đảo ít và hay hết tiền mùa cao điểm. Nhiều quán ăn, chợ chưa nhận chuyển khoản.':
-      'Bring enough cash. There are few ATMs on the island and they often run out in high season. Many eateries and market stalls do not take bank transfers yet.',
-  'Chỉ có 1–2 cây ATM trên Đảo Lớn, không có ATM trên Đảo Bé.':
-      'There are only 1–2 ATMs on the main island and none on Đảo Bé.',
+  'Mang đủ tiền mặt. ATM trên đảo ít và có lúc hết tiền. Có nơi chỉ nhận tiền mặt.':
+      'Bring enough cash. There are few ATMs on the island and they sometimes run out. Some places only take cash.',
+  'Sang Đảo Bé nhớ mang sẵn tiền mặt.': 'Bring cash with you when you go to Đảo Bé.',
   'Túi chống nước': 'Waterproof bag',
   'Túi chống nước cho điện thoại (bắt buộc khi lặn, chèo SUP). Túi ni-lông zip cho giấy tờ và tiền.':
       'A waterproof pouch for your phone (a must for snorkeling or SUP). Zip bags for your papers and money.',
@@ -211,8 +210,8 @@ const englishTexts = <String, String>{
       'A power bank of 10,000–20,000 mAh. The signal is weak in some places, which drains your phone battery quickly.',
   'An toàn biển đảo': 'Sea and island safety',
   'Tắm biển an toàn': 'Swim safely',
-  'Chỉ tắm ở bãi có người. Bãi An Hải là bãi chính, nước nông, an toàn. Tránh tắm ở vùng đá ngầm, dòng chảy xiết.':
-      'Only swim where there are other people. An Hải is the main beach, shallow and safe. Avoid submerged rocks and strong currents.',
+  'Chỉ tắm ở bãi có người. Hỏi người dân chỗ nào tắm được hôm đó. Tránh vùng đá ngầm, dòng chảy xiết.':
+      'Only swim where there are other people. Ask islanders where it is safe to swim that day. Avoid submerged rocks and strong currents.',
   'Không tắm biển khi sóng lớn trên 1,5m hoặc khi có cờ đỏ cảnh báo.':
       'Do not swim when waves are over 1.5 m or when a red flag is up.',
   'Dòng chảy xa bờ (rip current)': 'Rip currents',
@@ -227,8 +226,8 @@ const englishTexts = <String, String>{
   'Mặc áo phao, không đi một mình. Kiểm tra kính lặn trước khi xuống nước. Không lặn khi mệt hoặc vừa uống rượu.':
       'Wear a life jacket and do not go alone. Check your mask before you get in the water. Do not dive when you are tired or have been drinking.',
   'Sóng điện thoại': 'Phone signal',
-  'Viettel phủ sóng tốt nhất. Đảo Bé sóng yếu hơn Đảo Lớn. Trước khi ra đảo, bạn mở tab Cá nhân, bấm "Tải về máy" để dùng bản đồ và thuyết minh khi mất mạng.':
-      'Viettel has the best coverage. The signal on Đảo Bé is weaker than on the main island. Before you go, open the Profile tab and tap "Download" to use the map and audio guides offline.',
+  'Có nơi trên đảo sóng yếu hoặc mất sóng. Trước khi ra đảo, bạn mở tab Cá nhân, bấm "Tải về máy" để dùng bản đồ và thuyết minh khi mất mạng.':
+      'Some places on the island have a weak signal or none. Before you go, open the Profile tab and tap "Download" to use the map and audio guides offline.',
   'Thời tiết thay đổi': 'Changing weather',
   'Thời tiết biển thay đổi nhanh. Luôn kiểm tra dự báo trước khi đi Đảo Bé hoặc lặn. Mùa gió (tháng 9–11) sóng lớn, nhiều tour biển tạm dừng.':
       'The weather at sea changes fast. Always check the forecast before you go to Đảo Bé or go diving. In the windy season (September–November) waves are high and many sea tours stop.',
@@ -260,8 +259,8 @@ const englishTexts = <String, String>{
   'Mang túi đựng rác khi đi tham quan. Đảo nhỏ, bãi rác hạn chế. Hạn chế dùng đồ nhựa một lần.':
       'Bring a bag for your rubbish when you go out. It is a small island with little space for waste. Use fewer single-use plastics.',
   'Điện': 'Electricity',
-  'Lý Sơn đã có điện lưới quốc gia ổn định. Tuy nhiên, Đảo Bé vẫn hay cúp điện vào giờ cao điểm.':
-      'Lý Sơn has a stable supply from the national grid. Đảo Bé still often has power cuts at peak hours.',
+  'Cả Đảo Lớn và Đảo Bé đều có điện lưới quốc gia. Nên sạc đầy pin trước ngày mưa bão, phòng khi mất điện.':
+      'Both the main island and Đảo Bé are on the national grid. Charge your devices before a storm in case the power goes out.',
   'Đi lại trên đảo': 'Getting around',
   'Xe máy là phương tiện chính. Đường hẹp, nhiều dốc. Đi chậm, bật đèn, không uống rượu khi lái xe. Mũ bảo hiểm bắt buộc.':
       'Most people ride motorbikes. Roads are narrow with many slopes. Go slowly, use your lights and never drink and ride. Helmets are required.',
@@ -275,30 +274,30 @@ const englishTexts = <String, String>{
       'Seafood: ask the price before you order, especially lobster, squid and snails sold by the kilo. Motorbikes: agree on the price first. Check guide prices in the Lý Sơn Go app.',
   'Thông tin hữu ích': 'Useful information',
   'ATM & ngân hàng': 'ATMs and banks',
-  'Agribank và BIDV có cây ATM gần trung tâm Đảo Lớn (khu vực An Vĩnh). Giới hạn rút: 2–5 triệu/lần. Hay hết tiền cuối tuần và lễ.':
-      'Agribank and BIDV have ATMs near the center of the main island (An Vĩnh area). Withdrawal limit: 2–5 million VND each time. They often run out of cash on weekends and holidays.',
+  'Agribank có chi nhánh và cây ATM trên Đảo Lớn. Máy có lúc hết tiền, nhất là cuối tuần và dịp lễ.':
+      'Agribank has a branch and an ATM on the main island. It sometimes runs out of cash, mostly on weekends and holidays.',
   'Trạm xăng': 'Gas stations',
-  'Có 2 trạm xăng trên Đảo Lớn. Đảo Bé mua xăng lẻ tại nhà dân. Đổ đầy bình trước khi vòng đảo.':
-      'There are 2 gas stations on the main island. On Đảo Bé, people sell gas from their homes. Fill up before you ride around the island.',
+  'Trên Đảo Lớn có cây xăng, xem vị trí ở tab Bản đồ, nhóm Tiện ích. Đổ đầy bình trước khi đi vòng đảo.':
+      'There is gas on the main island. See where on the Map tab, under Useful places. Fill up before you ride around the island.',
   'Y tế': 'Medical care',
   'Trung tâm Y tế Quân dân y Lý Sơn nằm trên Đảo Lớn, xử lý được cấp cứu cơ bản. Ca nặng sẽ chuyển về đất liền bằng tàu hoặc trực thăng.':
       'The Lý Sơn military-civilian medical center is on the main island and can handle basic emergencies. Serious cases are taken to the mainland by boat or helicopter.',
   'Nhà vệ sinh công cộng': 'Public toilets',
-  'Có tại cảng Bến Đình, khu vực Chùa Hang, Đỉnh Thới Lới. Mang theo giấy vệ sinh dự phòng khi đi xa.':
-      'At Bến Đình port, near Chùa Hang and at Thới Lới Peak. Bring your own toilet paper when you go far.',
+  'Ít nơi có nhà vệ sinh công cộng. Nên đi ở cảng hoặc nơi bạn nghỉ trước khi đi chơi xa, và mang theo giấy vệ sinh.':
+      'There are few public toilets. Go at the port or where you are staying before a long trip, and bring toilet paper.',
   'Chợ': 'Markets',
-  'Chợ Lý Sơn (gần cảng Bến Đình): hải sản tươi, rau, tỏi, hành. Mở sáng sớm 5h–9h. Chợ chiều nhỏ hơn.':
-      'Lý Sơn market (near Bến Đình port): fresh seafood, vegetables, garlic and shallots. Open early, 5:00–9:00. The afternoon market is smaller.',
+  'Chợ ở An Vĩnh, gần bưu điện, bán hải sản tươi, rau, tỏi, hành. Nên đi sáng sớm, hỏi người dân giờ họp chợ.':
+      'The market in An Vĩnh, near the post office, sells fresh seafood, vegetables, garlic and shallots. Go early, and ask islanders for the market hours.',
   'Hầu hết homestay có Wi-Fi. Tốc độ trung bình, có thể chậm giờ cao điểm. Quán cà phê gần cảng thường có Wi-Fi mạnh.':
       'Most homestays have Wi-Fi. The speed is average and can be slow at peak hours. Cafés near the port often have good Wi-Fi.',
   'Lễ Khao lề thế lính Hoàng Sa': 'Khao lề thế lính ceremony for the Hoàng Sa sailors',
   'Tháng 3 âm lịch (khoảng tháng 4 dương lịch)': 'Third lunar month (around April)',
   'Lễ hội lớn nhất Lý Sơn, tưởng nhớ những người lính Hải đội Hoàng Sa. Tái hiện nghi lễ truyền thống tại Đình làng An Vĩnh. Di sản văn hóa phi vật thể quốc gia.':
       'The biggest festival on Lý Sơn, in memory of the sailors of the Hoàng Sa fleet. Traditional rites are held at An Vĩnh communal house. It is a national intangible cultural heritage.',
-  'Lễ hội Đua thuyền truyền thống': 'Traditional boat race',
-  'Mùng 4 Tết Nguyên đán': '4th day of the Lunar New Year (Tết)',
-  'Đua thuyền trên vùng biển quanh đảo, thu hút đông đảo ngư dân và du khách. Không khí sôi động, nhiều hoạt động văn hóa đi kèm.':
-      'Boats race in the sea around the island, drawing many fishermen and visitors. A lively day with many cultural activities.',
+  'Lễ hội đua thuyền Tứ linh': 'Boat race of the Four Sacred Animals',
+  'Mùng 4 đến mùng 7 Tết Nguyên đán': '4th to 7th day of the Lunar New Year (Tết)',
+  'Các làng đua thuyền mang tên bốn linh vật Long, Lân, Quy, Phụng. Di sản văn hóa phi vật thể quốc gia.':
+      'Villages race boats named after the four sacred animals: dragon, qilin, turtle and phoenix. It is a national intangible cultural heritage.',
   'Mùa tỏi Lý Sơn': 'Lý Sơn garlic season',
   'Thu hoạch: khoảng tháng 2–3': 'Harvest: around February–March',
   'Cánh đồng tỏi xanh mướt chuyển vàng, nông dân nhổ tỏi phơi trên bãi cát. Cơ hội trải nghiệm trồng và thu hoạch tỏi cùng người dân.':
@@ -472,7 +471,7 @@ const englishTexts = <String, String>{
   'Tàu cao tốc 35–45 phút': 'Speedboat, 35–45 minutes',
   'Có mặt tại cảng trước 1 tiếng': 'Be at the port 1 hour early',
   'Nhận phòng & thuê xe': 'Check in & rent a motorbike',
-  'Homestay đón tại cảng, gửi đồ': 'The homestay meets you at the port, drop your bags',
+  'Gửi đồ ở nơi nghỉ rồi nhận xe máy': 'Drop your bags, then pick up the motorbike',
   'Vách đá núi lửa, cảnh biển tuyệt đẹp': 'Volcanic cliffs and beautiful sea views',
   'Đi sớm tránh nắng gắt': 'Go early to avoid the strong sun',
   'Ăn trưa gỏi tỏi': 'Garlic salad for lunch',
@@ -493,7 +492,7 @@ const englishTexts = <String, String>{
   'Không chạm, không bẻ san hô. Mang kính bơi riêng nếu có':
       'Do not touch or break the coral. Bring your own goggles if you have them',
   'Khám phá Đảo Bé': 'Explore Đảo Bé',
-  'Bãi biển hoang sơ, giếng Vua': 'Wild beaches and the Vua well',
+  'Bãi biển hoang sơ, đường làng': 'Wild beaches and village lanes',
   'Ăn trưa trên Đảo Bé': 'Lunch on Đảo Bé',
   'Hải sản tươi, cơm gia đình': 'Fresh seafood and home cooking',
   'Về Đảo Lớn': 'Back to the main island',
@@ -515,8 +514,8 @@ const englishTexts = <String, String>{
   'Tâm linh': 'Spiritual',
   'Người lớn tuổi, gia đình, quan tâm lịch sử': 'Older travelers, families, history lovers',
   'Đình làng An Vĩnh': 'Đình làng An Vĩnh (communal house)',
-  'Đình cổ hơn 400 năm, nơi tổ chức Lễ Khao lề thế lính Hoàng Sa':
-      'A communal house over 400 years old, where the Khao lề thế lính ceremony for the Hoàng Sa sailors is held',
+  'Di tích quốc gia, nơi tổ chức Lễ Khao lề thế lính Hoàng Sa':
+      'A national heritage site, where the Khao lề thế lính ceremony for the Hoàng Sa sailors is held',
   'Ăn mặc lịch sự khi vào đình': 'Dress modestly inside',
   'Nhà trưng bày Hải đội Hoàng Sa': 'Hoàng Sa Fleet museum',
   'Hiện vật, tư liệu về Hải đội Hoàng Sa kiêm quản Bắc Hải':
@@ -524,19 +523,19 @@ const englishTexts = <String, String>{
   'Ăn trưa cơm gia đình': 'Home-style lunch',
   'Cơm quê với gỏi tỏi, canh rong biển': 'Country cooking with garlic salad and seaweed soup',
   'Âm Linh Tự': 'Âm Linh Tự (temple)',
-  'Miếu thờ cá Ông và những người lính Hoàng Sa': 'A temple to the whale god and the Hoàng Sa sailors',
+  'Di tích quốc gia, nơi thờ những người lính Hoàng Sa': 'A national heritage site that honors the Hoàng Sa sailors',
   'Chùa Đục': 'Chùa Đục (pagoda)',
-  'Chùa trên vách đá, tượng Phật lớn nhìn ra biển': 'A pagoda on the cliff with a large Buddha looking out to sea',
-  'Leo khoảng 100 bậc thang': 'A climb of about 100 steps',
+  'Chùa trên sườn núi Giếng Tiền, có tượng Quan Âm lớn nhìn ra biển':
+      'A pagoda on the side of Giếng Tiền mountain, with a large statue of the Goddess of Mercy looking out to sea',
+  'Phải leo hơn 100 bậc đá': 'There are over 100 stone steps to climb',
   'Chùa Hang': 'Chùa Hang (Cave Pagoda)',
   'Chùa trong hang đá tự nhiên, cảnh biển tuyệt đẹp': 'A pagoda in a natural cave, with beautiful sea views',
   'Hoàng hôn tại Cổng Tò Vò': 'Sunset at Tò Vò Gate',
   'Ngắm mặt trời lặn qua vòm đá': 'Watch the sun set through the rock arch',
   'Ăn tối & nghỉ ngơi': 'Dinner & rest',
   'Hải sản tươi, cà phê buổi tối': 'Fresh seafood and an evening coffee',
-  'Thắp hương Cột cờ Tổ quốc': 'Incense at the national flagpole',
   'Cột cờ chủ quyền, nhìn ra Biển Đông': "The flagpole that marks Vietnam's sovereignty, looking out to the sea",
-  'Mộ gió & Nghĩa trang Hải đội': 'Wind tombs & the fleet cemetery',
+  'Khu mộ gió lính Hoàng Sa': 'Wind tombs of the Hoàng Sa sailors',
   'Nơi yên nghỉ tượng trưng của lính Hoàng Sa': 'Symbolic graves of the Hoàng Sa sailors',
   'Nơi linh thiêng, giữ im lặng': 'A sacred place, please keep quiet',
   'Đình làng An Hải': 'Đình làng An Hải (communal house)',
@@ -547,7 +546,7 @@ const englishTexts = <String, String>{
       'Planted from around September, harvested around February–March',
   'Ăn trưa & mua đặc sản': 'Lunch & specialties',
   'Ăn trưa nhẹ, mua tỏi Lý Sơn chính gốc': 'A light lunch, then buy real Lý Sơn garlic',
-  'Chuyến trưa, kết thúc hành trình tâm linh': 'Midday ferry, end of the spiritual tour',
+  'Kết thúc hành trình tâm linh': 'The end of the spiritual tour',
   'Thuê xe máy / xe điện': 'Motorbike or electric cart',
   '2 bữa trưa, 1 bữa tối': '2 lunches, 1 dinner',
   'Ăn mặc lịch sự khi thăm chùa và đình': 'Dress modestly when you visit pagodas and communal houses',
@@ -561,8 +560,8 @@ const englishTexts = <String, String>{
   'Tàu cao tốc, bắt đầu hành trình 3 ngày': 'Speedboat, the start of 3 days',
   'Nhận phòng homestay': 'Check in at the homestay',
   'Gửi đồ, thuê xe máy': 'Drop your bags and rent a motorbike',
-  'Vòng Đảo Lớn phía Tây': 'Around the west of the main island',
-  'Chùa Hang → Hang Câu → Cổng Tò Vò': 'Chùa Hang → Hang Câu → Tò Vò Gate',
+  'Vòng bờ Bắc Đảo Lớn': 'Along the north coast of the main island',
+  'Hang Câu → Chùa Hang → Cổng Tò Vò': 'Hang Câu → Chùa Hang → Tò Vò Gate',
   'Thử gỏi tỏi và ốc biển': 'Try garlic salad and sea snails',
   'Tìm hiểu lịch sử oai hùng': 'Learn about a proud history',
   'Chùa Đục & Đỉnh Thới Lới': 'Chùa Đục & Thới Lới Peak',
@@ -574,7 +573,7 @@ const englishTexts = <String, String>{
   'Tour trọn ngày Đảo Bé': 'Full-day Đảo Bé tour',
   'Nước trong vắt, san hô nguyên sơ': 'Very clear water and untouched coral',
   'Dùng kem chống nắng sinh học để bảo vệ san hô': 'Use reef-safe sunscreen to protect the coral',
-  'Bãi biển, giếng Vua, đường làng': 'Beaches, the Vua well and village lanes',
+  'Bãi biển, ghềnh đá, đường làng': 'Beaches, rocky shore and village lanes',
   'Hải sản tươi ngay tại đảo': 'Fresh seafood right on the island',
   'Chèo SUP / Kayak': 'SUP / kayak',
   'Chèo quanh Đảo Bé, ngắm đáy biển': 'Paddle around Đảo Bé and look at the seabed',
@@ -606,26 +605,28 @@ const englishTexts = <String, String>{
   'Gia đình': 'Family',
   'Gia đình có trẻ nhỏ, người lớn tuổi': 'Families with small children, older people',
   'Chọn tàu lớn, ít lắc hơn cho trẻ em': 'Choose a larger ferry, it moves less for children',
-  'Vé trẻ em dưới 6 tuổi thường miễn phí': 'Tickets for children under 6 are often free',
+  'Trẻ từ 6 tuổi phải có vé riêng. Hỏi phòng vé về giá vé trẻ em':
+      'Children aged 6 and over need their own ticket. Ask the ticket office about child fares',
   'Nhận phòng khách sạn': 'Check in at the hotel',
   'Chọn nơi có điều hòa, nước ngọt ổn định': 'Choose a place with air conditioning and a steady water supply',
   'Hỏi trước về nôi / giường phụ cho trẻ': 'Ask ahead about a cot or an extra bed',
   'Chùa Đục (xe điện)': 'Chùa Đục (by electric cart)',
-  'Đi xe điện, leo vừa phải, view đẹp': 'Go by electric cart, a moderate climb with good views',
+  'Đi xe điện đến chân núi, rồi leo hơn 100 bậc đá':
+      'Take the electric cart to the foot, then climb over 100 stone steps',
   'Có thể thuê xe điện cho cả gia đình': 'You can rent an electric cart for the whole family',
   'Chọn quán có chỗ ngồi rộng, phù hợp trẻ': 'Choose a place with plenty of space, good for children',
-  'Tắm biển bãi An Hải': 'Swim at An Hải beach',
-  'Bãi cát phẳng, nước nông, an toàn cho trẻ': 'Flat sand and shallow water, safe for children',
-  'Mang phao cho trẻ nhỏ': 'Bring a float for small children',
+  'Tắm biển': 'Swim in the sea',
+  'Hỏi nơi bạn nghỉ bãi nào nước nông và lặng sóng hôm đó':
+      'Ask where you stay which beach is shallow and calm that day',
+  'Người lớn luôn ở sát bên, trẻ mặc áo phao': 'Stay within reach of children, and put life jackets on them',
   'Cổng Tò Vò ngắm hoàng hôn': 'Sunset at Tò Vò Gate',
   'Chụp ảnh gia đình với vòm đá biểu tượng': 'Family photos at the famous rock arch',
   'Ăn tối sớm': 'Early dinner',
   'Hải sản tươi, để trẻ nghỉ sớm': 'Fresh seafood, and an early night for the children',
   'Ăn sáng tại chỗ': 'Breakfast where you stay',
   'Phở, bánh, sữa cho trẻ': 'Phở, bread and milk for the children',
-  'Tàu đáy kính ngắm san hô': 'Glass-bottom boat over the coral',
-  'An toàn cho mọi lứa tuổi, không cần biết bơi': 'Safe for all ages, no swimming needed',
-  'Phù hợp cả người lớn tuổi': 'Good for older people too',
+  'Hang đá ven biển dưới chân núi Thới Lới': 'A seaside cave at the foot of Thới Lới mountain',
+  'Đá trơn, nắm tay trẻ nhỏ': 'The rocks are slippery, hold small children by the hand',
   'Trẻ em thích thú khi nhổ tỏi, hành': 'Children love pulling up garlic and shallots',
   'Ăn nhẹ, mua quà về cho bà con': 'A light meal, then buy gifts for home',
   'Trả phòng, ra cảng': 'Check out & go to the port',
@@ -635,7 +636,6 @@ const englishTexts = <String, String>{
   'Vé tàu khứ hồi (cả gia đình)': 'Return ferry tickets (whole family)',
   '1 đêm khách sạn / homestay có điều hòa': '1 night in a hotel or homestay with air conditioning',
   'Thuê xe điện': 'Electric cart',
-  'Tàu đáy kính': 'Glass-bottom boat',
   'Mang theo thuốc say sóng cho trẻ': 'Bring seasickness medicine for the children',
   'Chọn homestay / khách sạn có điều hòa và nước ngọt':
       'Choose a homestay or hotel with air conditioning and fresh water',

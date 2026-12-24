@@ -200,7 +200,7 @@ void main() {
         await show(tester, _t(20, 9));
         expect(find.text('Còn 4 ngày nữa'), findsOneWidget);
         expect(find.text('Có trong lịch cảng'), findsOneWidget);
-        expect(find.text('Cảng chưa đăng lịch ngày này'), findsOneWidget);
+        expect(find.text('Cảng chưa đăng chuyến ngày này'), findsOneWidget);
         expect(find.text('Danh sách chuẩn bị'), findsOneWidget);
         expect(find.text('1/8'), findsOneWidget);
         await tester.tap(find.text('Giấy tờ tuỳ thân'));

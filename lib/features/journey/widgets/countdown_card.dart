@@ -99,8 +99,8 @@ class CountdownCard extends StatelessWidget {
       LegState.soldOut => (LucideIcons.triangleAlert, AppColors.redText, say('Đã hết chỗ. Có vé rồi thì không sao', 'Sold out. Fine if you have a ticket')),
       LegState.open => (LucideIcons.circleDashed, AppColors.peachText, say('Cảng đã có lịch, bạn chọn chuyến nhé', 'Times are posted, please choose a ferry')),
       LegState.notPosted when leg != null => (LucideIcons.clock, AppColors.muted,
-          schedule == null ? say('Chưa tải được lịch cảng', 'Could not load the port schedule') : say('Cảng chưa đăng lịch ngày này', 'The port has not posted this day')),
-      LegState.notPosted => (LucideIcons.clock, AppColors.muted, say('Chưa chọn. Cảng chưa đăng lịch ngày này', 'Not chosen. The port has not posted this day')),
+          schedule == null ? say('Chưa tải được lịch cảng', 'Could not load the port schedule') : say('Cảng chưa đăng chuyến ngày này', 'The port has not posted this day')),
+      LegState.notPosted => (LucideIcons.clock, AppColors.muted, say('Chưa chọn. Cảng chưa đăng chuyến ngày này', 'Not chosen. The port has not posted this day')),
       LegState.past => (LucideIcons.clock, AppColors.muted, say('Ngày này đã qua', 'This day has passed')),
     };
     final way = outbound ? say('Tàu đi', 'Ferry out') : say('Tàu về', 'Ferry back');

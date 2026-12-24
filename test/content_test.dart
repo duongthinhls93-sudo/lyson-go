@@ -57,7 +57,7 @@ void main() {
     });
 
     test('tàu chạy thì đọc đúng giờ trong lịch', () {
-      final a = ferryAnswer(_schedule(level: 'ok'));
+      final a = ferryAnswer(_schedule(level: 'ok'), now: DateTime(2026, 12, 22, 5));
       expect(a, contains('Từ Sa Kỳ: 07:15, 10:30'));
       expect(a, contains('kiểm tra lại với cảng'));
     });

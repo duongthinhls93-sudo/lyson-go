@@ -6,7 +6,6 @@ import '../../../core/widgets/language_switch.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/brand_mark.dart';
 import '../../../core/widgets/pressable.dart';
-import '../../listen/data/audio_guides.dart' show listenFromApp;
 import '../../sights/data/sights.dart';
 import 'weather_chip.dart';
 
@@ -65,48 +64,51 @@ class HomeHero extends StatelessWidget {
                       const Align(alignment: Alignment.centerRight, child: LanguageSwitch(onPhoto: true)),
                       const SizedBox(height: 6),
                       Pressable(
-                        onTap: () => AppLanguage.english
-                            ? context.push('/listen/${sight.id}', extra: listenFromApp)
-                            : context.push('/sight/${sight.id}'),
-                        label: say('Ảnh Đảo Bé, chụp bởi ${photo.author}. Xem Đảo Bé',
-                            'Photo of Đảo Bé by ${photo.author}. See Đảo Bé'),
+                        onTap: () => context.push('/sight/${sight.id}'),
+                        label: say('Khám phá Lý Sơn. Ảnh Đảo Bé, chụp bởi ${photo.author}. Xem Đảo Bé',
+                            'Explore Lý Sơn. Photo of Đảo Bé by ${photo.author}. See Đảo Bé'),
                         child: ExcludeSemantics(
-                          child: Row(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(
-                                say('ĐẢO BÉ / AN BÌNH', 'ĐẢO BÉ ISLET'),
-                                style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, letterSpacing: 1.3, color: Colors.white),
+                              Row(
+                                children: [
+                                  Text(
+                                    say('ĐẢO BÉ / AN BÌNH', 'ĐẢO BÉ ISLET'),
+                                    style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, letterSpacing: 1.3, color: Colors.white),
+                                  ),
+                                  const SizedBox(width: 10),
+                                  Expanded(
+                                    child: Text(
+                                      '${say('Ảnh', 'Photo')}: ${photo.author} · ${photo.shownLicense}',
+                                      textAlign: TextAlign.right,
+                                      style: const TextStyle(
+                                        fontSize: 10,
+                                        color: Colors.white,
+                                        shadows: [Shadow(color: Color(0xCC073D42), blurRadius: 4)],
+                                      ),
+                                    ),
+                                  ),
+                                ],
                               ),
-                              const SizedBox(width: 10),
-                              Expanded(
+                              const SizedBox(height: 4),
+                              // Máy hẹp: thu chữ lại cho vừa một dòng.
+                              FittedBox(
+                                fit: BoxFit.scaleDown,
                                 child: Text(
-                                  '${say('Ảnh', 'Photo')}: ${photo.author} · ${photo.shownLicense}',
-                                  textAlign: TextAlign.right,
+                                  say('Khám phá Lý Sơn', 'Explore Lý Sơn'),
                                   style: const TextStyle(
-                                    fontSize: 10,
+                                    fontFamily: AppTheme.displayFamily,
+                                    fontSize: 34,
+                                    fontWeight: FontWeight.w700,
+                                    height: 1.25,
                                     color: Colors.white,
-                                    shadows: [Shadow(color: Color(0xCC073D42), blurRadius: 4)],
                                   ),
                                 ),
                               ),
                             ],
                           ),
                         ),
-                      ),
-                      const SizedBox(height: 4),
-                      // Máy hẹp: thu chữ lại cho vừa một dòng.
-                      FittedBox(
-                        fit: BoxFit.scaleDown,
-                      child: Text(
-                        say('Khám phá Lý Sơn', 'Explore Lý Sơn'),
-                        style: const TextStyle(
-                          fontFamily: AppTheme.displayFamily,
-                          fontSize: 34,
-                          fontWeight: FontWeight.w700,
-                          height: 1.25,
-                          color: Colors.white,
-                        ),
-                      ),
                       ),
                     ],
                   ),

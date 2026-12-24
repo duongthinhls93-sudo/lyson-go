@@ -117,7 +117,7 @@ class KeepsakeCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
-        listenable: Passport.instance,
+        listenable: Listenable.merge([Passport.instance, TripMoney.instance]),
         builder: (context, _) {
           final have = Passport.instance.stamps.length;
           return JourneyCard(

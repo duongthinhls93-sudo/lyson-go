@@ -152,7 +152,7 @@ final sampleItineraries = <ItineraryTemplate>[
         ItineraryStop(
           time: '09:00',
           name: 'Nhận phòng & thuê xe',
-          description: 'Homestay đón tại cảng, gửi đồ',
+          description: 'Gửi đồ ở nơi nghỉ rồi nhận xe máy',
           category: 'stay',
           durationMinutes: 30,
         ),
@@ -222,7 +222,7 @@ final sampleItineraries = <ItineraryTemplate>[
         ItineraryStop(
           time: '09:30',
           name: 'Khám phá Đảo Bé',
-          description: 'Bãi biển hoang sơ, giếng Vua',
+          description: 'Bãi biển hoang sơ, đường làng',
           category: 'sightseeing',
           durationMinutes: 60,
         ),
@@ -292,7 +292,7 @@ final sampleItineraries = <ItineraryTemplate>[
         ItineraryStop(
           time: '09:30',
           name: 'Đình làng An Vĩnh',
-          description: 'Đình cổ hơn 400 năm, nơi tổ chức Lễ Khao lề thế lính Hoàng Sa',
+          description: 'Di tích quốc gia, nơi tổ chức Lễ Khao lề thế lính Hoàng Sa',
           category: 'sightseeing',
           tip: 'Ăn mặc lịch sự khi vào đình',
           durationMinutes: 60,
@@ -314,16 +314,16 @@ final sampleItineraries = <ItineraryTemplate>[
         ItineraryStop(
           time: '13:30',
           name: 'Âm Linh Tự',
-          description: 'Miếu thờ cá Ông và những người lính Hoàng Sa',
+          description: 'Di tích quốc gia, nơi thờ những người lính Hoàng Sa',
           category: 'sightseeing',
           durationMinutes: 45,
         ),
         ItineraryStop(
           time: '14:30',
           name: 'Chùa Đục',
-          description: 'Chùa trên vách đá, tượng Phật lớn nhìn ra biển',
+          description: 'Chùa trên sườn núi Giếng Tiền, có tượng Quan Âm lớn nhìn ra biển',
           category: 'sightseeing',
-          tip: 'Leo khoảng 100 bậc thang',
+          tip: 'Phải leo hơn 100 bậc đá',
           durationMinutes: 45,
         ),
         ItineraryStop(
@@ -351,14 +351,14 @@ final sampleItineraries = <ItineraryTemplate>[
       [
         ItineraryStop(
           time: '06:00',
-          name: 'Thắp hương Cột cờ Tổ quốc',
+          name: 'Cột cờ Tổ quốc',
           description: 'Cột cờ chủ quyền, nhìn ra Biển Đông',
           category: 'sightseeing',
           durationMinutes: 30,
         ),
         ItineraryStop(
           time: '07:00',
-          name: 'Mộ gió & Nghĩa trang Hải đội',
+          name: 'Khu mộ gió lính Hoàng Sa',
           description: 'Nơi yên nghỉ tượng trưng của lính Hoàng Sa',
           category: 'sightseeing',
           tip: 'Nơi linh thiêng, giữ im lặng',
@@ -387,9 +387,9 @@ final sampleItineraries = <ItineraryTemplate>[
           durationMinutes: 60,
         ),
         ItineraryStop(
-          time: '13:00',
+          time: '15:00',
           name: 'Tàu Lý Sơn → Sa Kỳ',
-          description: 'Chuyến trưa, kết thúc hành trình tâm linh',
+          description: 'Kết thúc hành trình tâm linh',
           category: 'transport',
           tip: 'Cần kiểm tra lại với cảng Sa Kỳ',
           durationMinutes: 45,
@@ -435,8 +435,8 @@ final sampleItineraries = <ItineraryTemplate>[
         ),
         ItineraryStop(
           time: '10:00',
-          name: 'Vòng Đảo Lớn phía Tây',
-          description: 'Chùa Hang → Hang Câu → Cổng Tò Vò',
+          name: 'Vòng bờ Bắc Đảo Lớn',
+          description: 'Hang Câu → Chùa Hang → Cổng Tò Vò',
           category: 'sightseeing',
           durationMinutes: 150,
         ),
@@ -495,7 +495,7 @@ final sampleItineraries = <ItineraryTemplate>[
         ItineraryStop(
           time: '10:30',
           name: 'Khám phá Đảo Bé',
-          description: 'Bãi biển, giếng Vua, đường làng',
+          description: 'Bãi biển, ghềnh đá, đường làng',
           category: 'sightseeing',
           durationMinutes: 60,
         ),
@@ -614,7 +614,7 @@ final sampleItineraries = <ItineraryTemplate>[
           name: 'Tàu Sa Kỳ → Lý Sơn',
           description: 'Chọn tàu lớn, ít lắc hơn cho trẻ em',
           category: 'transport',
-          tip: 'Vé trẻ em dưới 6 tuổi thường miễn phí',
+          tip: 'Trẻ từ 6 tuổi phải có vé riêng. Hỏi phòng vé về giá vé trẻ em',
           durationMinutes: 45,
         ),
         ItineraryStop(
@@ -628,7 +628,7 @@ final sampleItineraries = <ItineraryTemplate>[
         ItineraryStop(
           time: '10:30',
           name: 'Chùa Đục (xe điện)',
-          description: 'Đi xe điện, leo vừa phải, view đẹp',
+          description: 'Đi xe điện đến chân núi, rồi leo hơn 100 bậc đá',
           category: 'sightseeing',
           tip: 'Có thể thuê xe điện cho cả gia đình',
           durationMinutes: 60,
@@ -642,10 +642,10 @@ final sampleItineraries = <ItineraryTemplate>[
         ),
         ItineraryStop(
           time: '14:00',
-          name: 'Tắm biển bãi An Hải',
-          description: 'Bãi cát phẳng, nước nông, an toàn cho trẻ',
+          name: 'Tắm biển',
+          description: 'Hỏi nơi bạn nghỉ bãi nào nước nông và lặng sóng hôm đó',
           category: 'activity',
-          tip: 'Mang phao cho trẻ nhỏ',
+          tip: 'Người lớn luôn ở sát bên, trẻ mặc áo phao',
           durationMinutes: 120,
         ),
         ItineraryStop(
@@ -673,10 +673,10 @@ final sampleItineraries = <ItineraryTemplate>[
         ),
         ItineraryStop(
           time: '08:30',
-          name: 'Tàu đáy kính ngắm san hô',
-          description: 'An toàn cho mọi lứa tuổi, không cần biết bơi',
+          name: 'Hang Câu',
+          description: 'Hang đá ven biển dưới chân núi Thới Lới',
           category: 'activity',
-          tip: 'Phù hợp cả người lớn tuổi',
+          tip: 'Đá trơn, nắm tay trẻ nhỏ',
           durationMinutes: 60,
         ),
         ItineraryStop(
@@ -694,14 +694,14 @@ final sampleItineraries = <ItineraryTemplate>[
           durationMinutes: 60,
         ),
         ItineraryStop(
-          time: '13:00',
+          time: '13:30',
           name: 'Trả phòng, ra cảng',
           description: 'Từ từ, không vội, phù hợp nhịp gia đình',
           category: 'transport',
           durationMinutes: 30,
         ),
         ItineraryStop(
-          time: '14:00',
+          time: '15:00',
           name: 'Tàu Lý Sơn → Sa Kỳ',
           description: 'Về đất liền an toàn',
           category: 'transport',
@@ -714,7 +714,6 @@ final sampleItineraries = <ItineraryTemplate>[
       'Vé tàu khứ hồi (cả gia đình)',
       '1 đêm khách sạn / homestay có điều hòa',
       'Thuê xe điện',
-      'Tàu đáy kính',
     ],
     tips: [
       'Mang theo thuốc say sóng cho trẻ',

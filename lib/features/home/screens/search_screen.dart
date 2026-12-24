@@ -193,13 +193,14 @@ class _SearchScreenState extends State<SearchScreen> {
             children: SearchScreen.suggestions.map((s) => Pressable(
               onTap: () => _controller.text = s,
               child: Container(
+                constraints: const BoxConstraints(minHeight: 44),
                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                 decoration: BoxDecoration(
                   color: Colors.white,
                   border: Border.all(color: AppColors.border),
                   borderRadius: BorderRadius.circular(20),
                 ),
-                child: Text(s, style: const TextStyle(fontSize: 13)),
+                child: Center(widthFactor: 1, heightFactor: 1, child: Text(s, style: const TextStyle(fontSize: 13))),
               ),
             )).toList(),
           ),

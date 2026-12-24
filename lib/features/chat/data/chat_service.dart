@@ -7,7 +7,10 @@ import '../../booking/data/ferry_service.dart';
 import '../../booking/data/places.dart';
 import '../../booking/data/sample_places.dart' show Availability;
 import '../../booking/widgets/availability_badge.dart' show availabilityText;
+import '../../ferry/widgets/ferry_section.dart' show hasDeparted;
 import '../../sights/data/sights.dart';
+import '../../trip/data/departure.dart' show vnNow;
+import '../../trip/data/trip_plan.dart' show isoDate;
 import 'chat_knowledge.dart';
 import 'chat_smart.dart';
 
@@ -28,10 +31,13 @@ class ChatMessage {
 }
 
 class ChatService {
-  ChatService({Future<FerrySchedule> Function()? loadFerry})
-      : _loadFerry = loadFerry ?? FerryService.load;
+  /// [now] là giờ Việt Nam, chỉ truyền vào khi kiểm thử.
+  ChatService({Future<FerrySchedule> Function()? loadFerry, DateTime Function() now = vnNow})
+      : _loadFerry = loadFerry ?? FerryService.load,
+        _now = now;
 
   final Future<FerrySchedule> Function() _loadFerry;
+  final DateTime Function() _now;
 
   static const _greetings = ['xin chào', 'chào', 'chào bạn', 'hello', 'hi', 'hey', 'alo'];
   static const _thanks = ['cảm ơn', 'cám ơn', 'thanks', 'thank you', 'tks'];
@@ -140,7 +146,7 @@ class ChatService {
         return e.shownAnswer;
       case LiveTopic.ferry:
         try {
-          return ferryAnswer(await _loadFerry());
+          return ferryAnswer(await _loadFerry(), now: _now());
         } catch (_) {
           return ferryAnswer(null);
         }
@@ -169,9 +175,15 @@ class ChatService {
 String get _checkPort => say('Cần kiểm tra lại với cảng Sa Kỳ trước khi đi: ${PortInfo.saKyPhoneLabel}.',
     'Please check with Sa Kỳ port before you travel: ${PortInfo.saKyPhoneLabel}.');
 
-/// Câu trả lời về tàu, tạo từ lịch thật của cảng.
-String ferryAnswer(FerrySchedule? schedule) {
-  if (schedule == null || schedule.days.isEmpty) {
+/// Câu trả lời về tàu, tạo từ lịch thật của cảng. [now] là giờ Việt Nam, chỉ truyền vào khi kiểm thử.
+String ferryAnswer(FerrySchedule? schedule, {DateTime? now}) {
+  final vn = now ?? vnNow();
+  // Lịch lưu từ hôm trước: ngày đã qua thì không kể nữa.
+  final days = [
+    for (final d in schedule?.days ?? const <FerryDay>[])
+      if (d.date.compareTo(isoDate(vn)) >= 0) d,
+  ];
+  if (schedule == null || (days.isEmpty && !schedule.seaStatus.isSuspended)) {
     return '${say('Mình chưa tải được lịch tàu mới nhất, nên không dám trả lời giờ tàu.', 'I could not load the latest ferry times, so I will not guess.')}\n\n$_checkPort';
   }
   final parts = <String>[];
@@ -181,7 +193,10 @@ String ferryAnswer(FerrySchedule? schedule) {
   }
   // Đang tạm dừng thì không đưa giờ tàu, tránh khách tưởng vẫn có chuyến.
   if (!sea.isSuspended) {
-    for (final day in schedule.days) {
+    if (schedule.oldSince(vn) case final old?) {
+      parts.add(say('Lịch này lấy lúc $old, có thể đã thay đổi.', 'These times are from $old and may have changed.'));
+    }
+    for (final day in days) {
       if (day.suspended) {
         parts.add(say('${day.display}: cảng báo không xuất tàu.',
             '${day.shownDate}: the port says no ferries are running.'));
@@ -189,7 +204,7 @@ String ferryAnswer(FerrySchedule? schedule) {
         parts.add(say('${day.display}: cảng chưa đăng chuyến.',
             '${day.shownDate}: the port has not posted any ferries yet.'));
       } else {
-        parts.add('${day.shownDate}:\n${_times(day, 'Sa Kỳ')}${_times(day, 'Lý Sơn')}'.trimRight());
+        parts.add('${day.shownDate}:\n${_times(day, 'Sa Kỳ', vn)}${_times(day, 'Lý Sơn', vn)}'.trimRight());
       }
     }
   }
@@ -199,9 +214,16 @@ String ferryAnswer(FerrySchedule? schedule) {
   return parts.join('\n\n');
 }
 
-String _times(FerryDay day, String from) {
-  final t = day.ferries.where((f) => f.from == from).map((f) => f.depart).toList()..sort();
-  return t.isEmpty ? '' : '• ${say('Từ', 'From')} $from: ${t.join(', ')}\n';
+/// Các chuyến còn đi được, "10:30 (hết chỗ)" khi cảng ghi hết vé.
+String _times(FerryDay day, String from, DateTime vnNow) {
+  final trips = day.ferries.where((f) => f.from == from).toList()
+    ..sort((a, b) => a.depart.padLeft(5, '0').compareTo(b.depart.padLeft(5, '0')));
+  if (trips.isEmpty) return '• ${say('Từ', 'From')} $from: ${say('cảng chưa đăng chuyến', 'not posted yet')}\n';
+  final left = [
+    for (final f in trips)
+      if (!hasDeparted(f, day, vnNow)) f.seats == 0 ? '${f.depart} (${say('hết chỗ', 'sold out')})' : f.depart,
+  ];
+  return '• ${say('Từ', 'From')} $from: ${left.isEmpty ? say('đã hết chuyến', 'no more ferries') : left.join(', ')}\n';
 }
 
 String placesAnswer(String category, String title) {

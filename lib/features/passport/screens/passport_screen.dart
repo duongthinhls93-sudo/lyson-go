@@ -302,6 +302,9 @@ class _StampSheetState extends State<_StampSheet> {
   bool _checking = false;
   String? _message;
 
+  /// Danh hiệu vừa đạt khi đóng dấu này.
+  String? _title;
+
   Future<void> _checkIn() async {
     setState(() {
       _checking = true;
@@ -316,12 +319,8 @@ class _StampSheetState extends State<_StampSheet> {
       if (here != null) {
         final away = metersBetween(here, target);
         if (away <= stampRadius(id)) {
-          final title = Passport.instance.titleGainedBy(() => Passport.instance.stamp(id));
+          _title = Passport.instance.titleGainedBy(() => Passport.instance.stamp(id));
           message = say('Đã đóng dấu ${widget.sight.name}.', 'Stamped: ${widget.sight.shownName}.');
-          if (title != null && mounted) {
-            ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(say('Bạn vừa đạt danh hiệu "$title".',
-                'You just earned the title "$title".'))));
-          }
         } else {
           message = say('Bạn còn cách ${widget.sight.name} khoảng ${formatMeters(away)}. Đến gần hơn rồi thử lại.',
               'You are about ${formatMeters(away)} from ${widget.sight.shownName}. Get closer and try again.');
@@ -371,6 +370,18 @@ class _StampSheetState extends State<_StampSheet> {
               Semantics(
                 liveRegion: true,
                 child: Text(m, style: const TextStyle(fontSize: 14, height: 1.5, color: AppColors.peachText)),
+              ),
+            ],
+            if (_title case final title?) ...[
+              const SizedBox(height: 12),
+              Semantics(
+                liveRegion: true,
+                child: Text(
+                  say('Bạn vừa đạt danh hiệu "$title".', 'You just earned the title "$title".'),
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                      fontSize: 15, height: 1.5, fontWeight: FontWeight.w700, color: AppColors.peachText),
+                ),
               ),
             ],
             const SizedBox(height: 18),

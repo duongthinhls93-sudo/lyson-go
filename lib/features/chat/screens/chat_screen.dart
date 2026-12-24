@@ -94,18 +94,24 @@ class _ChatScreenState extends State<ChatScreen> {
               ),
             ),
             const SizedBox(width: 10),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(say('Trợ lý Lý Sơn',
-                    'Lý Sơn assistant'), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
-                Text(
-                  _isTyping ? say('Đang trả lời...',
-                      'Typing...') : say('Luôn sẵn sàng giúp bạn',
-                      'Always here to help'),
-                  style: TextStyle(fontSize: 11, color: _isTyping ? AppColors.green : AppColors.muted),
-                ),
-              ],
+            Flexible(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(say('Trợ lý Lý Sơn', 'Lý Sơn assistant'),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+                  Text(
+                    _isTyping
+                        ? say('Đang trả lời...', 'Typing...')
+                        : say('Luôn sẵn sàng giúp bạn', 'Always here to help'),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontSize: 11, color: _isTyping ? AppColors.green : AppColors.muted),
+                  ),
+                ],
+              ),
             ),
           ],
         ),
@@ -332,15 +338,20 @@ class _ChatScreenState extends State<ChatScreen> {
               child: Pressable(
                 onTap: () => _sendMessage(s),
                 child: Container(
+                  constraints: const BoxConstraints(minHeight: 44),
                   padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                   decoration: BoxDecoration(
                     color: Colors.white,
                     border: Border.all(color: AppColors.border),
                     borderRadius: BorderRadius.circular(20),
                   ),
-                  child: Text(
-                    s,
-                    style: TextStyle(fontSize: 13, color: AppColors.teal, fontWeight: FontWeight.w500),
+                  child: Center(
+                    widthFactor: 1,
+                    heightFactor: 1,
+                    child: Text(
+                      s,
+                      style: TextStyle(fontSize: 13, color: AppColors.teal, fontWeight: FontWeight.w500),
+                    ),
                   ),
                 ),
               ),
@@ -383,6 +394,7 @@ class _ChatScreenState extends State<ChatScreen> {
           const SizedBox(width: 10),
           Pressable(
             onTap: () => _sendMessage(_controller.text),
+            label: say('Gửi câu hỏi', 'Send'),
             child: Container(
               width: 44,
               height: 44,

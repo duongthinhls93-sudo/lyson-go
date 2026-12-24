@@ -1,0 +1,97 @@
+// Kiểm tra web/push.js: thông báo lúc app đang mở, và bấm vào thông báo thì mở đúng trang.
+const test = require('node:test');
+const assert = require('node:assert');
+const fs = require('fs');
+const path = require('path');
+const vm = require('node:vm');
+
+const code = fs.readFileSync(path.join(__dirname, '../web/push.js'), 'utf8');
+const settle = () => new Promise((r) => setTimeout(r, 20));
+
+/** Một trang giả, đủ những gì push.js cần. */
+function openPage(english = false) {
+  const page = { shown: [], reloads: 0 };
+  const registration = {
+    active: {},
+    showNotification: async (title, options) => page.shown.push({ title, ...options }),
+  };
+  const messaging = {
+    onMessage: (f) => (page.receive = f),
+    getToken: async () => 'ma-may',
+    deleteToken: async () => true,
+  };
+  const g = {
+    URL, setTimeout,
+    document: { baseURI: 'https://vidu.vn/lyson-go/' },
+    location: { hash: '#/home' },
+    navigator: {
+      serviceWorker: {
+        register: async () => registration,
+        addEventListener: (type, f) => type === 'message' && (page.fromWorker = (data) => f({ data })),
+      },
+    },
+    Notification: { permission: 'granted', requestPermission: async () => 'granted' },
+    PushManager: class {},
+    isSecureContext: true,
+    firebase: { apps: [], initializeApp() {}, messaging: () => messaging },
+    lysonPushLanguage: {
+      save() {},
+      english: async (d) => (english && d && d.title_en ? { title: d.title_en, body: d.body_en } : null),
+    },
+    lysonOnPush: () => page.reloads++,
+  };
+  g.window = g.self = g;
+  vm.runInContext(code, vm.createContext(g));
+  page.go = g;
+  return page;
+}
+
+const ferry = {
+  notification: { title: 'Cảng đổi lịch tàu', body: 'Có 2 chuyến' },
+  data: { title_en: 'Ferry times changed', body_en: '2 ferries' },
+  fcmOptions: { link: 'https://vidu.vn/lyson-go/#/ferry' },
+};
+const own = {
+  notification: { title: 'Lý Sơn Go', body: 'Chào bạn' },
+  data: { type: 'app_message' },
+  fcmOptions: { link: 'https://vidu.vn/lyson-go/' },
+};
+
+test('app đang mở: hiện thông báo, tải lại lịch, giữ đủ dữ liệu để bấm vào được', async () => {
+  const p = openPage();
+  assert.equal(await p.go.lysonPush.enable(), 'ma-may');
+  p.receive(ferry);
+  p.receive(own);
+  await settle();
+  assert.deepEqual(p.shown.map((n) => [n.title, n.body, n.tag]), [
+    ['Cảng đổi lịch tàu', 'Có 2 chuyến', 'ferry-status'],
+    // Tin của chủ app có nhãn riêng nên không đè lên tin tàu.
+    ['Lý Sơn Go', 'Chào bạn', 'app-message'],
+  ]);
+  assert.equal(p.shown[0].data.FCM_MSG, ferry);
+  assert.equal(p.reloads, 2);
+});
+
+test('khách dùng tiếng Anh thì thông báo cũng tiếng Anh', async () => {
+  const p = openPage(true);
+  await p.go.lysonPush.enable();
+  p.receive(ferry);
+  await settle();
+  assert.deepEqual([p.shown[0].title, p.shown[0].body], ['Ferry times changed', '2 ferries']);
+});
+
+test('bấm thông báo tàu: app mở Lịch tàu và lấy tin mới', () => {
+  const p = openPage();
+  const clicked = (m) => p.fromWorker({ ...m, isFirebaseMessaging: true, messageType: 'notification-clicked' });
+  clicked(ferry);
+  assert.deepEqual([p.go.location.hash, p.reloads], ['#/ferry', 1]);
+  // Tin của chủ app không có trang riêng: giữ nguyên trang đang xem.
+  p.go.location.hash = '#/map';
+  clicked(own);
+  assert.deepEqual([p.go.location.hash, p.reloads], ['#/map', 2]);
+  // Tin khác từ service worker thì bỏ qua.
+  p.fromWorker({ isFirebaseMessaging: true, messageType: 'push-received', ...ferry });
+  p.fromWorker('gì đó');
+  p.fromWorker(null);
+  assert.deepEqual([p.go.location.hash, p.reloads], ['#/map', 2]);
+});

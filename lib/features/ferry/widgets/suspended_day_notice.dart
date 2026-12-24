@@ -60,5 +60,6 @@ class SuspendedDayNotice extends StatelessWidget {
 }
 
 /// Ngày gần nhất sau [from] có chuyến theo lịch cảng, -1 nếu chưa có.
-int nextDayWithTrips(List<FerryDay> days, int from) =>
-    days.indexWhere((d) => !d.suspended && d.ferries.isNotEmpty, from + 1);
+/// Có [to] ("Lý Sơn" hoặc "Sa Kỳ") thì chỉ tính chuyến tới đó: cảng có khi mới đăng một chiều.
+int nextDayWithTrips(List<FerryDay> days, int from, {String? to}) =>
+    days.indexWhere((d) => !d.suspended && d.ferries.any((f) => to == null || f.to == to), from + 1);

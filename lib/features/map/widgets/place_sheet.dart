@@ -172,7 +172,7 @@ class PlaceSheet extends StatelessWidget {
                         Pressable(
                           onTap: () => context.push('/listen/${point.id}', extra: listenFromApp),
                           child: ConstrainedBox(
-                            constraints: const BoxConstraints(minHeight: 40),
+                            constraints: const BoxConstraints(minHeight: 44),
                             child: Row(
                               children: [
                                 const Icon(LucideIcons.headphones, size: 14, color: AppColors.teal),

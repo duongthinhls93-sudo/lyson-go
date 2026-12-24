@@ -32,9 +32,15 @@ class LegCard extends StatelessWidget {
     final date = outbound ? plan.start : plan.end;
     final leg = outbound ? plan.out : plan.back;
     final state = checkLeg(schedule, isoDate(date), leg, outbound: outbound, today: today);
-    final alert = state == LegState.suspended || state == LegState.changed || state == LegState.soldOut;
+    // Qua giờ chạy thì so với lịch cảng không còn ý nghĩa, trừ khi cảng báo không xuất tàu cả ngày.
+    final gone = leg != null && state != LegState.suspended && hasLeft(date, leg.depart, now);
+    final listed = schedule?.days.where((d) => d.date == isoDate(date)).firstOrNull;
+    final choices = listed == null ? 0 : legTrips(listed, outbound: outbound).length;
+    final alert = !gone && (state == LegState.suspended || state == LegState.changed || state == LegState.soldOut);
     final (message, action) = switch (state) {
       LegState.past => (say('Ngày này đã qua.', 'This day has passed.'), null),
+      _ when gone => (say('Đã qua giờ tàu chạy.', 'The departure time has passed.'),
+          _laterToday(date) ? say('Đổi chuyến', 'Change ferry') : null),
       LegState.notPosted when leg != null => (
           schedule == null
               ? say('Chưa tải được lịch cảng để kiểm tra lại chuyến này.',
@@ -43,6 +49,9 @@ class LegCard extends StatelessWidget {
                   'The port has not posted this day yet. The app will check your ferry when it does.'),
           null
         ),
+      // Cảng có khi mới đăng một chiều của ngày này.
+      LegState.notPosted when listed != null => (say('Cảng chưa đăng chuyến chiều này. App tự cập nhật khi cảng đăng.',
+          'The port has not posted this direction yet. The app updates when it does.'), null),
       LegState.notPosted => (say('Cảng chưa đăng lịch ngày này. App thường có lịch trước 2 ngày.',
           'The port has not posted this day yet. The app usually has times 2 days ahead.'), null),
       LegState.suspended => (say('Cảng báo không xuất tàu ngày này. Bạn có thể đổi ngày đi.',
@@ -50,6 +59,8 @@ class LegCard extends StatelessWidget {
       LegState.open => (say('Cảng đã có lịch ngày này.',
           'The port has posted times for this day.'), say('Chọn chuyến',
           'Choose a ferry')),
+      LegState.changed when choices == 0 => (say('Chuyến bạn chọn không còn trong lịch cảng, và cảng chưa đăng chuyến nào khác chiều này.',
+          'The ferry you chose is no longer in the port schedule, and no other ferry this way is posted yet.'), null),
       LegState.changed => (say('Chuyến bạn chọn không còn trong lịch cảng.',
           'The ferry you chose is no longer in the port schedule.'), say('Chọn chuyến khác',
           'Choose another ferry')),
@@ -98,6 +109,12 @@ class LegCard extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  /// Trong ngày còn chuyến khác chưa chạy không.
+  bool _laterToday(DateTime date) {
+    final day = schedule?.days.where((d) => d.date == isoDate(date)).firstOrNull;
+    return day != null && legTrips(day, outbound: outbound).any((t) => !hasLeft(date, t.depart, now));
   }
 
   /// Vì sao không chọn được chuyến [t], hoặc null nếu chọn được.

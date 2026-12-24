@@ -278,23 +278,21 @@ class _PhotoChoice extends StatelessWidget {
   const _PhotoChoice({required this.image, required this.label, required this.selected, required this.onTap});
 
   @override
-  Widget build(BuildContext context) => Semantics(
+  Widget build(BuildContext context) => Pressable(
+        onTap: onTap,
+        selected: selected,
         label: label,
-        child: Pressable(
-          onTap: onTap,
-          selected: selected,
-          child: Container(
-            width: 72,
-            height: 72,
-            padding: const EdgeInsets.all(3),
-            decoration: BoxDecoration(
-              border: Border.all(color: selected ? AppColors.teal : Colors.transparent, width: 2.5),
-              borderRadius: BorderRadius.circular(14),
-            ),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(9),
-              child: Image(image: image, fit: BoxFit.cover, excludeFromSemantics: true),
-            ),
+        child: Container(
+          width: 72,
+          height: 72,
+          padding: const EdgeInsets.all(3),
+          decoration: BoxDecoration(
+            border: Border.all(color: selected ? AppColors.teal : Colors.transparent, width: 2.5),
+            borderRadius: BorderRadius.circular(14),
+          ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(9),
+            child: Image(image: image, fit: BoxFit.cover, excludeFromSemantics: true),
           ),
         ),
       );

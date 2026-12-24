@@ -122,6 +122,8 @@ class _SpecialtyCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
       ),
       child: ExpansionTile(
+        // Có khoá thì cuộn đi rồi quay lại, mục đang mở vẫn mở.
+        key: PageStorageKey(item.id),
         initiallyExpanded: open,
         shape: const Border(),
         collapsedShape: const Border(),

@@ -31,16 +31,31 @@
         // App đang mở: tự hiện thông báo và báo app tải lại lịch tàu.
         registration().then(async (reg) => {
           const n = (await self.lysonPushLanguage.english(payload.data)) || payload.notification || {};
+          // Tin riêng của chủ app không được đè lên tin tàu đang hiện.
+          const own = (payload.data || {}).type === 'app_message';
           return reg.showNotification(n.title || 'Lý Sơn Go', {
             body: n.body || '',
             icon: new URL('icons/Icon-192.png', base).href,
-            tag: 'ferry-status',
+            tag: own ? 'app-message' : 'ferry-status',
+            // Để bấm vào thông báo này cũng mở app như khi app đang đóng.
+            data: { FCM_MSG: payload },
           });
         }).catch(() => {});
         if (typeof window.lysonOnPush === 'function') window.lysonOnPush();
       });
     }
     return messaging;
+  }
+
+  // Bấm vào thông báo khi app còn mở: Firebase chỉ đưa app ra trước, nên tự mở đúng trang và lấy tin mới.
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.addEventListener('message', (event) => {
+      const m = event.data;
+      if (!m || !m.isFirebaseMessaging || m.messageType !== 'notification-clicked') return;
+      if (typeof window.lysonOnPush === 'function') window.lysonOnPush();
+      const hash = new URL((m.fcmOptions && m.fcmOptions.link) || '', base).hash;
+      if (hash) location.hash = hash;
+    });
   }
 
   async function registration() {

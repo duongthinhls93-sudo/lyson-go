@@ -87,28 +87,32 @@ class FerryHomeCardView extends StatelessWidget {
               if (f.to == (outbound ? 'Lý Sơn' : 'Sa Kỳ')) f.depart.padLeft(5, '0')
           ];
     final left = trips.where((t) => t.compareTo(hm) > 0).toList()..sort();
+    // Cảng có thông báo thì luôn hiện tiêu đề của thông báo, kể cả khi đã hết chuyến hôm nay.
+    final notice = status.isOk ? null : status.title;
     if (left.isNotEmpty) {
       return (
-        !status.isOk
-            ? status.title
-            : s.oldSince(_vnNow) == null
+        notice ??
+            (s.oldSince(_vnNow) == null
                 ? outbound
                     ? say('Hôm nay có tàu ra đảo', 'Ferries to the island today')
                     : say('Hôm nay có tàu về đất liền', 'Ferries to the mainland today')
-                : say('Hôm nay có lịch tàu', 'Ferries scheduled today'),
+                : say('Hôm nay có lịch tàu', 'Ferries scheduled today')),
         say('Chuyến kế ${left.first}', 'Next at ${left.first}')
       );
     }
-    final next = nextDayWithTrips(s.days, i);
+    final next = nextDayWithTrips(s.days, i, to: outbound ? 'Lý Sơn' : 'Sa Kỳ');
     final nextText = next < 0
         ? say('Chưa có lịch ngày tới', 'No later times listed')
         : say('Có lịch ngày ${_dayMonth(s.days[next].display)}', 'Next listed ${_dayMonth(s.days[next].display)}');
     return (
-      trips.isEmpty
-          ? say('Hôm nay chưa có lịch tàu', 'No ferries listed today')
-          : outbound
-              ? say('Hết chuyến ra đảo hôm nay', 'No more ferries out today')
-              : say('Hết chuyến về hôm nay', 'No more ferries back today'),
+      notice ??
+          (trips.isEmpty
+              ? outbound
+                  ? say('Hôm nay chưa có lịch tàu ra đảo', 'No ferries out listed today')
+                  : say('Hôm nay chưa có lịch tàu về', 'No ferries back listed today')
+              : outbound
+                  ? say('Hết chuyến ra đảo hôm nay', 'No more ferries out today')
+                  : say('Hết chuyến về hôm nay', 'No more ferries back today')),
       nextText
     );
   }
@@ -126,9 +130,15 @@ class FerryHomeCardView extends StatelessWidget {
       );
     }
     final (title, right) = _content(s);
-    final ok = s.seaStatus.level == SeaLevel.ok;
+    final ok = s.seaStatus.isOk;
     final old = s.oldSince(_vnNow);
-    final accent = !ok ? AppColors.redText : (old == null ? AppColors.greenDark : AppColors.text);
+    // Đỏ khi tàu ngừng chạy, vàng khi chỉ cần lưu ý, xanh khi tàu chạy bình thường.
+    final (Color accent, Color background, Color border) = switch (s.seaStatus.level) {
+      SeaLevel.suspended => (AppColors.redText, AppColors.alertBg, AppColors.alertBorder),
+      SeaLevel.warning => (AppColors.amber, AppColors.amberBg, AppColors.amber.withValues(alpha: 0.25)),
+      SeaLevel.ok when old == null => (AppColors.greenDark, AppColors.greenBg, AppColors.green.withValues(alpha: 0.2)),
+      SeaLevel.ok => (AppColors.text, AppColors.surface, AppColors.border),
+    };
     const strong = TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: AppColors.text);
     const soft = TextStyle(fontSize: 13, color: AppColors.muted);
     return Pressable(
@@ -136,11 +146,8 @@ class FerryHomeCardView extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.fromLTRB(15, 13, 13, 13),
         decoration: BoxDecoration(
-          color: !ok ? AppColors.alertBg : (old == null ? AppColors.greenBg : AppColors.surface),
-          border: Border.all(
-            color:
-                !ok ? AppColors.alertBorder : (old == null ? AppColors.green.withValues(alpha: 0.2) : AppColors.border),
-          ),
+          color: background,
+          border: Border.all(color: border),
           borderRadius: BorderRadius.circular(16),
         ),
         child: Column(

@@ -50,7 +50,7 @@ SmartAnswer? smartAnswer(String input, {DateTime? now}) {
   }
 
   if (has(['hoang hon', 'mat troi lan', 'sunset'])) {
-    final sun = sunTimes(now ?? DateTime.now());
+    final sun = sunTimes(vnTime(now ?? DateTime.now()));
     return (
       text: say(
           'Hôm nay mặt trời lặn khoảng ${clock(sun.sunset)}. Nhiều người ngắm hoàng hôn ở Cổng Tò Vò.\n\n'
@@ -63,7 +63,7 @@ SmartAnswer? smartAnswer(String input, {DateTime? now}) {
   }
 
   if (has(['binh minh', 'mat troi moc', 'sunrise'])) {
-    final sun = sunTimes(now ?? DateTime.now());
+    final sun = sunTimes(vnTime(now ?? DateTime.now()));
     return (
       text: say('Hôm nay mặt trời mọc khoảng ${clock(sun.sunrise)}.',
           'Today the sun rises at about ${clock(sun.sunrise)}.'),

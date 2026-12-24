@@ -40,8 +40,8 @@ class _PushOptInCardState extends State<PushOptInCard> {
       if (err == null && mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(say('Đã bật. App sẽ báo khi cảng thông báo tàu ngừng chạy hoặc chạy lại.',
-                'On. You will be told when ferries stop or start again.')),
+            content: Text(say('Đã bật. App sẽ báo khi cảng thông báo tàu ngừng chạy, đổi lịch hoặc chạy lại.',
+                'On. You will be told when ferries stop, change times or start again.')),
           ),
         );
       }
@@ -65,11 +65,11 @@ class _PushOptInCardState extends State<PushOptInCard> {
         sub = say('Thông báo đang bị chặn. Hãy cho phép thông báo cho trang này trong cài đặt trình duyệt.',
             'Alerts are blocked. Allow notifications for this page in your browser settings.');
       case PushState.on:
-        sub = say('Đang bật. App sẽ báo khi cảng Sa Kỳ thông báo không xuất tàu hoặc tàu chạy lại.',
-            'On. You will be told when Sa Kỳ port stops ferries or starts them again.');
+        sub = say('Đang bật. App sẽ báo khi cảng Sa Kỳ thông báo không xuất tàu, đổi lịch hoặc tàu chạy lại.',
+            'On. You will be told when Sa Kỳ port stops ferries, changes the times or starts them again.');
       case PushState.off:
-        sub = say('Nhận thông báo trên điện thoại khi cảng Sa Kỳ thông báo không xuất tàu hoặc tàu chạy lại.',
-            'Get an alert on your phone, in English, when Sa Kỳ port stops ferries or starts them again.');
+        sub = say('Nhận thông báo trên điện thoại khi cảng Sa Kỳ thông báo không xuất tàu, đổi lịch hoặc tàu chạy lại.',
+            'Get an alert on your phone, in English, when Sa Kỳ port stops ferries, changes the times or starts them again.');
     }
     final canToggle = !_push.busy && (state == PushState.on || state == PushState.off);
 

@@ -179,7 +179,7 @@ class SearchQuery {
   /// [phraseCount]: bao nhiêu nơi có hai từ này đi liền nhau, như "hải sản". Có thì phải khớp cả cụm.
   factory SearchQuery.parse(String input, {required int Function(List<String>) phraseCount}) {
     // "100 - 200k" là từ 100k đến 200k.
-    var text = input.toLowerCase().replaceAllMapped(
+    var text = fullMoney(input.toLowerCase()).replaceAllMapped(
         RegExp(r'(\d+)\s*[-–]\s*(\d+)\s*(k|nghìn|nghin|ngàn|ngan|triệu|trieu|tr)(?![\p{L}])', unicode: true),
         (m) => 'từ ${m[1]}${m[3]} đến ${m[2]}${m[3]}');
     int? low, high;

@@ -24,10 +24,13 @@ bool hasDeparted(FerryTrip f, FerryDay day, DateTime vnNow) =>
     '${day.date} ${f.depart.padLeft(5, '0')}'.compareTo('${_iso(vnNow)} ${vnNow.toIso8601String().substring(11, 16)}') <= 0;
 
 /// Ngày mở sẵn: hôm nay nếu còn chuyến, không thì ngày gần nhất có chuyến.
-int defaultDay(List<FerryDay> days, DateTime vnNow) {
+/// Có [to] thì chỉ xét chuyến tới đó.
+int defaultDay(List<FerryDay> days, DateTime vnNow, {String? to}) {
   final today = days.indexWhere((d) => d.date == _iso(vnNow));
-  if (today >= 0 && days[today].ferries.any((f) => !hasDeparted(f, days[today], vnNow))) return today;
-  final next = nextDayWithTrips(days, today);
+  if (today >= 0 && days[today].ferries.any((f) => (to == null || f.to == to) && !hasDeparted(f, days[today], vnNow))) {
+    return today;
+  }
+  final next = nextDayWithTrips(days, today, to: to);
   return next >= 0 ? next : (today < 0 ? 0 : today);
 }
 
@@ -92,7 +95,9 @@ class _FerryScheduleViewState extends State<FerryScheduleView> {
 
   DateTime get _now => widget.now ?? _vnNow();
 
-  bool _forDirection(FerryTrip f) => f.to == (_toIsland ? 'Lý Sơn' : 'Sa Kỳ');
+  String get _to => _toIsland ? 'Lý Sơn' : 'Sa Kỳ';
+
+  bool _forDirection(FerryTrip f) => f.to == _to;
 
   String _dayLabel(FerryDay day) {
     final dt = DateTime.tryParse(day.date);
@@ -159,7 +164,7 @@ class _FerryScheduleViewState extends State<FerryScheduleView> {
     final s = widget.schedule;
     final days = s.days;
     final pickedIndex = days.indexWhere((d) => d.date == _picked);
-    final index = pickedIndex >= 0 ? pickedIndex : defaultDay(days, _now);
+    final index = pickedIndex >= 0 ? pickedIndex : defaultDay(days, _now, to: _to);
     final day = days.isEmpty ? null : days[index];
     final isToday = day?.date == _iso(_now);
     final alert = s.seaStatus.level != SeaLevel.ok;
@@ -270,28 +275,31 @@ class _FerryScheduleViewState extends State<FerryScheduleView> {
     );
   }
 
-  /// Đang xem ngày khác: vẫn nhắc hôm nay tàu ngừng, trong một dòng.
+  /// Đang xem ngày khác: vẫn nhắc thông báo của cảng, trong một dòng.
   Widget _alertStrip(FerrySchedule s) {
+    final stopped = s.seaStatus.isSuspended;
+    final accent = stopped ? AppColors.redText : AppColors.amber;
     return Pressable(
       onTap: () => showFerryAlerts(context, s, onFindStay: widget.onFindStay),
       child: Container(
+        constraints: const BoxConstraints(minHeight: 44),
         padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 11),
         decoration: BoxDecoration(
-          color: AppColors.alertBg,
-          border: Border.all(color: AppColors.alertBorder),
+          color: stopped ? AppColors.alertBg : AppColors.amberBg,
+          border: Border.all(color: stopped ? AppColors.alertBorder : AppColors.amber.withValues(alpha: 0.25)),
           borderRadius: BorderRadius.circular(13),
         ),
         child: Row(
           children: [
-            const Icon(LucideIcons.triangleAlert, size: 17, color: AppColors.redText),
+            Icon(LucideIcons.triangleAlert, size: 17, color: accent),
             const SizedBox(width: 8),
             Expanded(
               child: Text(
                 s.seaStatus.title,
-                style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: AppColors.redText),
+                style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: accent),
               ),
             ),
-            const Icon(LucideIcons.chevronRight, size: 17, color: AppColors.redText),
+            Icon(LucideIcons.chevronRight, size: 17, color: accent),
           ],
         ),
       ),
@@ -302,13 +310,14 @@ class _FerryScheduleViewState extends State<FerryScheduleView> {
     if (days.isEmpty) return [_empty(say('Chưa có dữ liệu lịch tàu', 'No ferry times yet'))];
     final day = days[index];
     if (day.suspended) {
-      final next = nextDayWithTrips(days, index);
+      final next = nextDayWithTrips(days, index, to: _to);
+      final count = next < 0 ? 0 : days[next].ferries.where(_forDirection).length;
       return [
         SuspendedDayNotice(
           day: day,
           brief: widget.schedule.seaStatus.isSuspended && day.date == _iso(_now),
-          nextLabel: next < 0 ? null : say('Xem ${_dayLabel(days[next]).toLowerCase()} (${days[next].ferries.length} chuyến)',
-                  'See ${_dayLabel(days[next])} (${days[next].ferries.length} trips)'),
+          nextLabel: next < 0 ? null : say('Xem ${_dayLabel(days[next]).toLowerCase()} ($count chuyến)',
+                  'See ${_dayLabel(days[next])} ($count ${count == 1 ? 'trip' : 'trips'})'),
           onNext: next < 0 ? null : () => setState(() => _picked = days[next].date),
         ),
       ];

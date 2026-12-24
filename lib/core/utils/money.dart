@@ -29,9 +29,20 @@ String vndRange(int low, int high) => low == high ? vnd(low) : '${vnd(low)} – 
   return found.isEmpty ? null : (low: found.first, high: found.last);
 }
 
-/// Số tiền khách gõ bằng lời: "2 triệu", "1,5 triệu", "400k", "400.000 đồng", "2 million".
+/// Đổi cách nói tắt ra đủ số: "2tr5", "1tr200", "2 triệu rưỡi" → "2500000đ", "1200000đ", "2500000đ".
+String fullMoney(String text) {
+  String dong(Match m, String hundreds) => '${(int.parse(m[1]!) * 1000 + int.parse(hundreds.padRight(3, '0'))) * 1000}đ';
+  return text
+      .replaceAllMapped(
+          RegExp(r'(?<![\d.,])(\d{1,3})\s*(?:triệu|trieu|tr)\s*(?:rưỡi|ruoi)(?![\p{L}])', unicode: true, caseSensitive: false),
+          (m) => dong(m, '5'))
+      .replaceAllMapped(RegExp(r'(?<![\d.,])(\d{1,3})tr(\d{3}|\d)(?![\p{L}\d])', unicode: true, caseSensitive: false),
+          (m) => dong(m, m[2]!));
+}
+
+/// Số tiền khách gõ bằng lời: "2 triệu", "1,5 triệu", "2tr5", "400k", "400.000 đồng", "2 million".
 int? moneyIn(String text) {
-  final t = text.toLowerCase();
+  final t = fullMoney(text.toLowerCase());
   final full = RegExp(r'\d{1,3}(?:[.,]\d{3})+').firstMatch(t);
   if (full != null) return int.parse(full[0]!.replaceAll(RegExp('[.,]'), ''));
   final m = RegExp(r'(\d+(?:[.,]\d+)?)\s*(triệu|trieu|tr|million|mil|thousand|nghìn|nghin|ngàn|ngan|k)(?![\p{L}])', unicode: true).firstMatch(t);

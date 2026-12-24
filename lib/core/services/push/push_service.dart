@@ -8,7 +8,7 @@ import 'push_platform.dart' if (dart.library.js_interop) 'push_platform_web.dart
 
 enum PushState { unsupported, off, on, blocked }
 
-/// Thông báo đẩy "tàu ngừng chạy / chạy lại".
+/// Thông báo đẩy "tàu ngừng chạy / đổi lịch / chạy lại".
 /// Mã nhận thông báo của máy được lưu ở Firestore push_tokens/{mã};
 /// GitHub Actions đọc danh sách này để gửi khi lịch tàu đổi trạng thái.
 class PushService extends ChangeNotifier {

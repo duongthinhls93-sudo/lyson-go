@@ -11,7 +11,8 @@ class IslandStats extends StatelessWidget {
     final stats = [
       ('10 km²', say('Diện tích', 'Area')),
       (say('25.600', '25,600'), say('Dân số (2024)', 'People (2024)')),
-      ('24 km', say('Vòng đảo (khoảng)', 'Around the island (about)')),
+      // Đo theo đường trong app (OpenStreetMap), qua các chỗ sát bờ quanh Đảo Lớn.
+      ('22 km', say('Vòng đảo (khoảng)', 'Around the island (about)')),
       (say('35 phút', '35 min'), say('Tàu nhanh', 'Fast ferry')),
     ];
     return Column(

@@ -36,8 +36,8 @@ class FerryTrip {
 
   factory FerryTrip.fromJson(Map<String, dynamic> json) {
     return FerryTrip(
-      depart: json['depart'] as String? ?? '',
-      arrive: json['arrive'] as String? ?? '',
+      depart: _clock(json['depart']),
+      arrive: _clock(json['arrive']),
       from: json['from'] as String? ?? '',
       to: json['to'] as String? ?? '',
       boat: json['boat'] as String? ?? '',
@@ -45,6 +45,12 @@ class FerryTrip {
       price: json['price'] as String? ?? '',
       seats: json['seats'] as int? ?? -1,
     );
+  }
+
+  /// "8:00" thành "08:00", để so giờ và xếp thứ tự không bị lệch.
+  static String _clock(Object? time) {
+    final t = time is String ? time.trim() : '';
+    return RegExp(r'^\d:').hasMatch(t) ? '0$t' : t;
   }
 }
 
@@ -272,8 +278,7 @@ class FerryService {
   static DateTime? _fetchedAt;
   static Future<FerrySchedule>? _inflight;
 
-  /// Lịch trên máy chủ được cập nhật 2 giờ một lần; app kiểm tra lại
-  /// sau mỗi khoảng này khi đang mở.
+  /// Máy chủ xem trang cảng khoảng 30 phút một lần, app đang mở cũng hỏi lại theo nhịp đó.
   static const refreshEvery = Duration(minutes: 30);
 
   static const _remoteUrl =
@@ -402,7 +407,8 @@ class FerryService {
     try {
       final resp = await http
           .get(Uri.parse(
-              '$_remoteUrl?t=${DateTime.now().millisecondsSinceEpoch ~/ 600000}'))
+              // Mỗi lần một địa chỉ khác, để trình duyệt không đưa lại bản đã lưu.
+              '$_remoteUrl?t=${DateTime.now().millisecondsSinceEpoch}'))
           .timeout(const Duration(seconds: 8));
       if (resp.statusCode == 200) {
         remote = _parse(utf8.decode(resp.bodyBytes));
@@ -447,6 +453,7 @@ class FerryService {
     return _cache!;
   }
 
+  /// Lần [load] tới sẽ hỏi máy chủ. Mất mạng thì vẫn còn bản cũ để hiện.
   static void clearCache() {
     _fetchedAt = null;
   }
