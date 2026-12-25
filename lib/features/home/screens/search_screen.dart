@@ -21,6 +21,7 @@ import '../../specialty/data/specialties.dart';
 import '../widgets/link_rows.dart';
 import '../../../core/widgets/pressable.dart';
 import '../../../core/widgets/home_leading.dart';
+import '../../sights/widgets/sight_thumb.dart';
 
 /// Khi khách chọn English thì tìm được bằng cả hai thứ tiếng.
 String _english(String shown) => AppLanguage.english ? shown : '';
@@ -247,7 +248,7 @@ class _SearchScreenState extends State<SearchScreen> {
           color: kind?.background ?? AppColors.tealLight,
         ),
         clipBehavior: Clip.antiAlias,
-        child: s.sight?.thumb == null ? icon : Image.asset(s.sight!.thumb!, fit: BoxFit.cover),
+        child: s.sight == null ? icon : SightThumb(s.sight!, empty: icon),
       ),
       title: Text(s.shownName, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
       subtitle: Column(

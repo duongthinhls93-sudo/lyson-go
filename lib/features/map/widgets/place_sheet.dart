@@ -15,6 +15,7 @@ import '../../listen/data/audio_guides.dart' show audioGuideFor, listenFromApp;
 import '../../sights/data/sights.dart';
 import '../data/map_data.dart';
 import 'place_marker.dart';
+import '../../sights/widgets/sight_thumb.dart';
 
 /// Bảng thông tin điểm đang chọn, nằm sát đáy bản đồ. Kéo xuống để đóng.
 class PlaceSheet extends StatelessWidget {
@@ -98,9 +99,9 @@ class PlaceSheet extends StatelessWidget {
                       borderRadius: BorderRadius.circular(14),
                       child: SizedBox.square(
                         dimension: 88,
-                        child: sight?.thumb == null
-                            ? (place == null ? icon : PlacePhoto(place, empty: icon))
-                            : Image.asset(sight!.thumb!, fit: BoxFit.cover, excludeFromSemantics: true),
+                        child: sight != null
+                            ? SightThumb(sight, empty: icon)
+                            : (place == null ? icon : PlacePhoto(place, empty: icon)),
                       ),
                     ),
                     if (sight != null || place != null)

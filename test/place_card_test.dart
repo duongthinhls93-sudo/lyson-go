@@ -28,6 +28,13 @@ import 'package:lyson_go/features/trip/data/planner.dart';
 import 'package:lyson_go/features/trip/data/trip_plan.dart';
 import 'package:lyson_go/features/trip/data/trip_share.dart';
 import 'package:lyson_go/features/trip/screens/trip_screen.dart';
+import 'package:lyson_go/features/admin/screens/map_points_screen.dart';
+import 'package:lyson_go/features/sights/data/nearby_sights.dart';
+import 'package:lyson_go/features/sights/data/sight_photos.dart';
+import 'package:lyson_go/features/sights/data/sights.dart';
+import 'package:lyson_go/features/sights/screens/sight_detail_screen.dart';
+import 'package:lyson_go/features/sights/widgets/featured_sights.dart';
+import 'package:lyson_go/features/sights/widgets/sight_card.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'account_test.dart' show FakeFirebase;
 
@@ -117,7 +124,7 @@ void main() {
         await expectLater(places.setVerified('h1', true, await account.idToken()), throwsA(anything));
         expect(placeById('h1')!.verifiedAt, isNull);
         await PlacePhotos.instance.save('h1', pixel, await account.idToken());
-        expect(PlacePhotos.instance.of(placeById('h1')!), pixel);
+        expect(PlacePhotos.instance.of('h1'), pixel);
         await expectLater(PlacePhotos.instance.save('h2', pixel, await account.idToken()), throwsA(anything));
 
         account.signOut();
@@ -132,14 +139,14 @@ void main() {
         await places.refresh(force: true);
         expect(placeById('h1')!.verifiedAt, isNotNull);
         expect(placeById('h2')!.verifiedAt, isNull);
-        expect(PlacePhotos.instance.of(placeById('h1')!), isNull);
+        expect(PlacePhotos.instance.of('h1'), isNull);
         await Future<void>.delayed(const Duration(milliseconds: 20));
-        expect(PlacePhotos.instance.of(placeById('h1')!), pixel);
+        expect(PlacePhotos.instance.of('h1'), pixel);
 
         // Mở lại app lúc mất mạng thì ảnh lấy từ máy.
         PlacePhotos.instance.debugClear();
         server.online = false;
-        expect(PlacePhotos.instance.of(placeById('h1')!), pixel);
+        expect(PlacePhotos.instance.of('h1'), pixel);
         server.online = true;
 
         await PlacePhotos.instance.delete('h1', await account.idToken());
@@ -395,4 +402,90 @@ void main() {
         expect(find.textContaining('Đã xác minh ngày'), findsOneWidget);
         expect(t.takeException(), isNull);
       }));
+
+  group('ảnh điểm đến do chủ app chụp', () {
+    final bare = sightById('sight_hangcau')!, withPhoto = sightById('sight_tovo')!;
+    Finder own(String id) => find.byWidgetPredicate((w) => w is StoredPhoto && w.id == id);
+    Future<void> asOwner() async {
+      await account.signUp(name: 'Chủ', email: 'chu@vidu.vn', password: 'matkhau123');
+      await account.refresh();
+    }
+
+    testWidgets('chưa có ảnh: khách không thấy khung quản trị, chủ app thấy và ghim được vị trí', (t) => run(() async {
+          final noPin = sights.firstWhere(needsPosition);
+          await show(t, SightDetailScreen(id: noPin.id), size: const Size(320, 4000));
+          expect(find.text('Chưa có ảnh'), findsOneWidget);
+          expect(find.byType(PlacePhotoEditor), findsNothing);
+          expect(find.text('Ghim vị trí'), findsNothing);
+          await t.pumpWidget(const SizedBox());
+          await asOwner();
+          for (final text in [1.0, 1.5]) {
+            await show(t, SightDetailScreen(id: noPin.id), size: const Size(320, 6000), text: text);
+            expect(find.byType(PlacePhotoEditor), findsOneWidget);
+            expect(t.takeException(), isNull);
+          }
+          await t.tap(find.text('Ghim vị trí'));
+          await t.pumpAndSettle();
+          expect(find.byType(MapPointForm), findsOneWidget);
+          expect(find.widgetWithText(TextField, noPin.name), findsOneWidget);
+        }));
+
+    testWidgets('đưa ảnh lên thì hiện ở mọi nơi; xoá thì trở lại như cũ', (t) => run(() async {
+          await asOwner();
+          expect(showsPhoto(bare), isFalse);
+          await show(t, const SightListScreen(), size: const Size(390, 9000));
+          expect(find.byType(SightCard), findsNWidgets(sights.where((s) => s.hasPhoto).length));
+
+          await PlacePhotos.instance.save(bare.id, pixel, await account.idToken());
+          await PlacePhotos.instance.save(withPhoto.id, pixel, await account.idToken());
+          await t.pump();
+          expect(find.byType(SightCard), findsNWidgets(sights.where((s) => s.hasPhoto).length + 1));
+          expect(own(bare.id), findsOneWidget);
+          expect(own(withPhoto.id), findsOneWidget);
+          expect(allPlaces.any((p) => p.id == bare.id), isFalse, reason: 'điểm đến không lẫn vào danh sách cơ sở');
+
+          await show(t, const FeaturedSights(), size: const Size(390, 900));
+          expect(own(bare.id), findsOneWidget);
+
+          // Điểm đã có ảnh trong app: ảnh mới đứng trước, ảnh cũ và tên tác giả vẫn còn.
+          account.signOut();
+          await show(t, SightDetailScreen(id: withPhoto.id), size: const Size(320, 4000));
+          expect(own(withPhoto.id), findsOneWidget);
+          expect(find.text('Ảnh: Lý Sơn Go'), findsOneWidget);
+          expect(find.text('Ảnh 1: Lý Sơn Go'), findsOneWidget);
+          expect(find.textContaining('Ảnh 2: ${withPhoto.photos.first.author}'), findsOneWidget);
+          AppLanguage.useEnglish(true);
+          await t.pump();
+          expect(find.text('Photo: Lý Sơn Go'), findsOneWidget);
+          expect(find.text('Photo 1: Lý Sơn Go'), findsOneWidget);
+          AppLanguage.useEnglish(false);
+          await t.pump();
+          expect(t.takeException(), isNull);
+          await t.pumpWidget(const SizedBox());
+
+          account.signOut();
+          await account.signIn('chu@vidu.vn', 'matkhau123');
+          await show(t, SightDetailScreen(id: bare.id), size: const Size(320, 4000));
+          expect(own(bare.id), findsWidgets);
+          await PlacePhotos.instance.delete(bare.id, await account.idToken());
+          await t.pumpAndSettle();
+          expect(showsPhoto(bare), isFalse);
+          expect(find.text('Chưa có ảnh'), findsOneWidget);
+          expect(t.takeException(), isNull);
+        }));
+
+    testWidgets('trang Xác minh và ảnh: điểm chưa có ảnh xếp trước', (t) => run(() async {
+          await asOwner();
+          await show(t, const AdminPlacesScreen(), size: const Size(320, 9000), text: 1.3);
+          await t.pump(const Duration(milliseconds: 100));
+          await t.tap(find.text('Điểm đến'));
+          await t.pumpAndSettle();
+          final none = sights.where((s) => !s.hasPhoto).length;
+          expect(find.textContaining('Còn $none điểm chưa có ảnh'), findsOneWidget);
+          expect(t.widget<PlacePhotoEditor>(find.byType(PlacePhotoEditor).first).id, sights.firstWhere((s) => !s.hasPhoto).id);
+          expect(find.text('Đánh dấu đã xác minh'), findsNothing);
+          expect(find.textContaining('Chụp nằm ngang'), findsOneWidget);
+          expect(t.takeException(), isNull);
+        }));
+  });
 }

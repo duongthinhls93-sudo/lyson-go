@@ -88,11 +88,12 @@ class Places extends ChangeNotifier {
   Place _withInfo(Place p) {
     final own = _infoDocs[p.id] == null ? p : p.withInfo(_infoDocs[p.id]!);
     final checked = DateTime.tryParse('${_checkDocs[p.id]?['verified_at'] ?? ''}');
-    final photo = '${_photoDocs[p.id]?['updated_at'] ?? ''}';
-    return checked == null && photo.isEmpty
-        ? own
-        : own.withCheck(verifiedAt: checked, photoAt: photo.isEmpty ? null : photo);
+    final photo = photoAt(p.id);
+    return checked == null && photo == null ? own : own.withCheck(verifiedAt: checked, photoAt: photo);
   }
+
+  /// Giờ đổi ảnh của một cơ sở hoặc điểm đến. Null khi chưa có ảnh.
+  String? photoAt(String id) => switch ('${_photoDocs[id]?['updated_at'] ?? ''}') { '' => null, final at => at };
 
   bool isAdded(String id) => _addedDocs.containsKey(id);
 

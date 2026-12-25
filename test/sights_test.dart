@@ -110,10 +110,13 @@ void main() {
     expect(Passport.instance.stamps, isEmpty);
   });
 
-  test('hàng ở Trang chủ chỉ có nơi đã có ảnh', () {
+  test('hàng ở Trang chủ: đúng mã, hai điểm đầu có sẵn ảnh', () {
     for (final id in FeaturedSights.ids) {
-      expect(sightById(id)?.hasPhoto, isTrue, reason: id);
+      expect(sightById(id), isNotNull, reason: id);
     }
+    // Hang Câu chờ chủ app chụp ảnh, có ảnh thì tự hiện ra.
+    expect(FeaturedSights.ids.where((id) => !sightById(id)!.hasPhoto), ['sight_hangcau']);
+    expect(FeaturedSights.ids.take(2).every((id) => sightById(id)!.hasPhoto), isTrue);
     expect(FeaturedSights.ids.toSet().length, FeaturedSights.ids.length);
   });
 

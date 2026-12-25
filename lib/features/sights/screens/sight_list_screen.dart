@@ -11,6 +11,7 @@ import '../../../core/widgets/link_card.dart';
 import '../../../core/widgets/section_title.dart';
 import '../../booking/data/places.dart';
 import '../../booking/widgets/place_card.dart';
+import '../data/sight_photos.dart';
 import '../data/sights.dart';
 import '../widgets/sight_card.dart';
 import '../../../core/widgets/home_leading.dart';
@@ -86,7 +87,7 @@ class _SightListScreenState extends State<SightListScreen> {
           runSpacing: 20,
           children: [
             for (final (i, s) in list.indexed)
-              if (i == 0 && list.length.isOdd && s.hasPhoto)
+              if (i == 0 && list.length.isOdd && showsPhoto(s))
                 SightCard(sight: s, width: box.maxWidth, showHeritage: showHeritage, wide: true)
               else
                 SightCard(sight: s, width: (box.maxWidth - 14) / 2, showHeritage: showHeritage),
@@ -131,9 +132,9 @@ class _SightListScreenState extends State<SightListScreen> {
               ),
             ),
             const SizedBox(height: 12),
-            if (_in(g).where((s) => s.hasPhoto).toList() case final list when list.isNotEmpty)
+            if (_in(g).where((s) => showsPhoto(s)).toList() case final list when list.isNotEmpty)
               Padding(padding: side, child: _cards(list, showHeritage: true)),
-            if (_in(g).where((s) => !s.hasPhoto).toList() case final list when list.isNotEmpty) ...[
+            if (_in(g).where((s) => !showsPhoto(s)).toList() case final list when list.isNotEmpty) ...[
               if (list.length < _in(g).length) const SizedBox(height: 18),
               Padding(
                 padding: side,

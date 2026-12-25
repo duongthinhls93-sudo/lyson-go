@@ -6,6 +6,7 @@ import '../../../core/widgets/favorite_button.dart';
 import '../../../core/widgets/pressable.dart';
 import '../../listen/data/audio_guides.dart';
 import '../data/sights.dart';
+import 'sight_thumb.dart';
 
 /// Thẻ một điểm đến: ảnh, nút lưu, độ dài bài nghe (nếu có), tên.
 class SightCard extends StatelessWidget {
@@ -46,14 +47,7 @@ class SightCard extends StatelessWidget {
                     child: Stack(
                       fit: StackFit.expand,
                       children: [
-                        sight.thumb == null
-                            ? _NoPhoto(sight.group.icon)
-                            : Image.asset(
-                                wide ? sight.photos.first.asset : sight.thumb!,
-                                fit: BoxFit.cover,
-                                excludeFromSemantics: true,
-                                errorBuilder: (_, __, ___) => _NoPhoto(sight.group.icon),
-                              ),
+                        SightThumb(sight, large: wide),
                         if (guide != null) Positioned(left: 8, bottom: 8, child: _AudioBadge(guide.length)),
                       ],
                     ),
@@ -126,16 +120,5 @@ class HeritageLabel extends StatelessWidget {
             ),
           ),
         ],
-      );
-}
-
-class _NoPhoto extends StatelessWidget {
-  final IconData icon;
-  const _NoPhoto(this.icon);
-
-  @override
-  Widget build(BuildContext context) => ColoredBox(
-        color: AppColors.tealLight,
-        child: Center(child: Icon(icon, color: AppColors.teal, size: 32)),
       );
 }

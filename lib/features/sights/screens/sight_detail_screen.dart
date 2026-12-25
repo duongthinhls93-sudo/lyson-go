@@ -10,7 +10,11 @@ import '../../map/data/map_focus.dart';
 import '../../listen/data/audio_guides.dart' show audioGuideFor, listenFromApp;
 import '../../listen/data/stories.dart' show storyAbout;
 import '../../passport/data/passport.dart' show formatMeters;
+import '../../admin/widgets/sight_admin_box.dart';
+import '../../booking/data/places.dart';
+import '../../booking/widgets/place_facts.dart' show StoredPhoto;
 import '../data/nearby_sights.dart';
+import '../data/sight_photos.dart';
 import '../data/sights.dart';
 import '../../../core/widgets/link_card.dart';
 import '../../../core/widgets/not_found_view.dart';
@@ -34,7 +38,10 @@ class _SightDetailScreenState extends State<SightDetailScreen> {
 
   @override
   Widget build(BuildContext context) =>
-      ValueListenableBuilder(valueListenable: AppLanguage.changes, builder: (context, _, __) => _page(context));
+      ListenableBuilder(
+        listenable: Listenable.merge([AppLanguage.changes, Places.instance]),
+        builder: (context, _) => _page(context),
+      );
 
   Widget _page(BuildContext context) {
     final sight = sightById(widget.id);
@@ -47,7 +54,7 @@ class _SightDetailScreenState extends State<SightDetailScreen> {
         slivers: [
           SliverAppBar(
             // Chưa có ảnh thì để khung thấp, nội dung lên gần hơn.
-            expandedHeight: sight.hasPhoto ? 300 : 170,
+            expandedHeight: showsPhoto(sight) ? 300 : 170,
             pinned: true,
             backgroundColor: AppColors.teal,
             foregroundColor: Colors.white,
@@ -67,7 +74,9 @@ class _SightDetailScreenState extends State<SightDetailScreen> {
               Padding(padding: EdgeInsets.only(right: 14), child: LanguageSwitch(onPhoto: true)),
             ],
             flexibleSpace: FlexibleSpaceBar(
-              background: sight.hasPhoto ? _PhotoPager(photos: sight.photos, empty: sight.group.icon) : _NoPhoto(sight.group.icon),
+              background: showsPhoto(sight)
+                  ? _PhotoPager(sight, key: ValueKey(ownPhotoAt(sight)))
+                  : _NoPhoto(sight.group.icon, say('Chưa có ảnh', 'No photo yet')),
             ),
           ),
           SliverToBoxAdapter(
@@ -155,6 +164,7 @@ class _SightDetailScreenState extends State<SightDetailScreen> {
                       ),
                     ),
                   ],
+                  SightAdminBox(sight),
                   if (_links(context, sight) case final rows when rows.isNotEmpty) ...[
                     const SizedBox(height: 20),
                     LinkCard(rows),
@@ -274,10 +284,12 @@ class _Notice extends StatelessWidget {
       );
 }
 
+/// Ảnh do quản trị đưa lên thì ghi tên app, không ghi tên người.
+const _ownCredit = 'Lý Sơn Go';
+
 class _PhotoPager extends StatefulWidget {
-  final List<SightPhoto> photos;
-  final IconData empty;
-  const _PhotoPager({required this.photos, required this.empty});
+  final Sight sight;
+  const _PhotoPager(this.sight, {super.key});
 
   @override
   State<_PhotoPager> createState() => _PhotoPagerState();
@@ -288,22 +300,28 @@ class _PhotoPagerState extends State<_PhotoPager> {
 
   @override
   Widget build(BuildContext context) {
-    final photos = widget.photos;
+    final sight = widget.sight;
+    // Ảnh chủ app tự chụp (null trong danh sách) đứng trước ảnh lấy trên mạng.
+    final photos = <SightPhoto?>[if (ownPhotoAt(sight) != null) null, ...sight.photos];
+    final shown = photos[_index];
     return Stack(
       fit: StackFit.expand,
       children: [
         PageView.builder(
           itemCount: photos.length,
           onPageChanged: (i) => setState(() => _index = i),
-          itemBuilder: (_, i) => Image.asset(
-            photos[i].asset,
-            fit: BoxFit.cover,
-            semanticLabel: [
-              say('Ảnh ${i + 1} trên ${photos.length}', 'Photo ${i + 1} of ${photos.length}'),
-              if (photos[i].shownCaption case final c?) c,
-            ].join('. '),
-            errorBuilder: (_, __, ___) => _NoPhoto(widget.empty),
-          ),
+          itemBuilder: (_, i) => switch (photos[i]) {
+            null => StoredPhoto(sight.id, sight.shownName, empty: _NoPhoto(sight.group.icon)),
+            final p => Image.asset(
+                p.asset,
+                fit: BoxFit.cover,
+                semanticLabel: [
+                  say('Ảnh ${i + 1} trên ${photos.length}', 'Photo ${i + 1} of ${photos.length}'),
+                  if (p.shownCaption case final c?) c,
+                ].join('. '),
+                errorBuilder: (_, __, ___) => _NoPhoto(sight.group.icon),
+              ),
+          },
         ),
         // Làm tối nhẹ phía trên để nút quay lại luôn rõ.
         const IgnorePointer(
@@ -332,8 +350,8 @@ class _PhotoPagerState extends State<_PhotoPager> {
                 ),
                 child: Text(
                   [
-                    if (photos[_index].shownCaption case final c?) c,
-                    say('Ảnh: ${photos[_index].author}', 'Photo: ${photos[_index].author}'),
+                    if (shown?.shownCaption case final c?) c,
+                    say('Ảnh: ${shown?.author ?? _ownCredit}', 'Photo: ${shown?.author ?? _ownCredit}'),
                   ].join('\n'),
                   style: const TextStyle(fontSize: 11.5, height: 1.4, color: Colors.white),
                 ),
@@ -370,7 +388,10 @@ class _PhotoPagerState extends State<_PhotoPager> {
 
 class _NoPhoto extends StatelessWidget {
   final IconData icon;
-  const _NoPhoto(this.icon);
+
+  /// Bỏ trống khi ảnh đang tải.
+  final String text;
+  const _NoPhoto(this.icon, [this.text = '']);
 
   @override
   Widget build(BuildContext context) {
@@ -381,8 +402,10 @@ class _NoPhoto extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(icon, size: 44, color: AppColors.teal),
-          const SizedBox(height: 8),
-          Text(say('Chưa có ảnh', 'No photo yet'), style: const TextStyle(fontSize: 14, color: AppColors.tealDark)),
+          if (text.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            Text(text, style: const TextStyle(fontSize: 14, color: AppColors.tealDark)),
+          ],
         ],
       ),
     );
@@ -451,6 +474,7 @@ class _Credits extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final own = ownPhotoAt(sight) == null ? 0 : 1;
     const muted = TextStyle(fontSize: 13, height: 1.5, color: AppColors.textSecondary);
     const link = TextStyle(
       fontSize: 13,
@@ -465,13 +489,18 @@ class _Credits extends StatelessWidget {
         Text(say('Nguồn ảnh và thông tin', 'Photo and information sources'),
             style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
         const SizedBox(height: 6),
+        if (own == 1)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 4),
+            child: Text('${say('Ảnh', 'Photo')} 1: $_ownCredit', style: muted),
+          ),
         for (var i = 0; i < sight.photos.length; i++)
           Padding(
             padding: const EdgeInsets.only(top: 4),
             child: Wrap(
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                Text('${say('Ảnh', 'Photo')} ${i + 1}: ${sight.photos[i].author} · ', style: muted),
+                Text('${say('Ảnh', 'Photo')} ${i + 1 + own}: ${sight.photos[i].author} · ', style: muted),
                 _LinkText(sight.photos[i].shownLicense, style: link, onTap: () => _open(sight.photos[i].licenseUrl)),
                 const Text(' · ', style: muted),
                 _LinkText('Wikimedia Commons', style: link, onTap: () => _open(sight.photos[i].sourceUrl)),

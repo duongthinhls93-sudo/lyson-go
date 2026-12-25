@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../core/data/service_kinds.dart';
 import '../../../core/services/account.dart';
@@ -11,8 +12,11 @@ import '../../booking/data/places.dart';
 import '../../booking/data/sample_places.dart';
 import '../../booking/widgets/place_facts.dart' show dateText;
 import '../../partner/widgets/place_photo_editor.dart';
+import '../../sights/data/sight_photos.dart';
+import '../../sights/data/sights.dart';
 
 /// Quản trị gọi kiểm tra từng cơ sở, đánh dấu đã xác minh và đưa ảnh lên.
+/// Điểm đến thì chỉ có phần ảnh.
 class AdminPlacesScreen extends StatefulWidget {
   const AdminPlacesScreen({super.key});
 
@@ -21,6 +25,7 @@ class AdminPlacesScreen extends StatefulWidget {
 }
 
 class _AdminPlacesScreenState extends State<AdminPlacesScreen> {
+  static const _sight = 'sight';
   String _category = 'stay';
   String? _busy, _error;
 
@@ -77,6 +82,9 @@ class _AdminPlacesScreenState extends State<AdminPlacesScreen> {
 
   Widget _list() {
     final places = allPlaces.where((p) => p.category == _category).toList()..sort((a, b) => a.name.compareTo(b.name));
+    // Điểm chưa có ảnh xếp trước.
+    final bare = sights.where((s) => !showsPhoto(s)).toList();
+    final spots = _category == _sight ? [...bare, ...sights.where(showsPhoto)] : const <Sight>[];
     return SafeArea(
       child: ListView(
         padding: const EdgeInsets.all(16),
@@ -84,7 +92,11 @@ class _AdminPlacesScreenState extends State<AdminPlacesScreen> {
           Text(
             Account.instance.cardsReady == false
                 ? 'Firebase còn dùng quy tắc cũ nên chưa lưu được ở đây. Chủ app vào trang Quản trị và làm theo thẻ "Cần cập nhật quy tắc bảo mật".'
-                : 'Gọi hỏi tên, số điện thoại, giá. Đúng thì đánh dấu, khách sẽ thấy chữ "Đã xác minh".',
+                : _category == _sight
+                    ? bare.isEmpty
+                        ? 'Điểm nào cũng đã có ảnh. Bạn có thể thêm ảnh mới hơn.\n${PlacePhotoEditor.sightNote}'
+                        : 'Còn ${bare.length} điểm chưa có ảnh, xếp ở trên. Thêm xong, khách thấy ảnh trong vòng 30 phút.\n${PlacePhotoEditor.sightNote}'
+                    : 'Gọi hỏi tên, số điện thoại, giá. Đúng thì đánh dấu, khách sẽ thấy chữ "Đã xác minh".',
             style: const TextStyle(fontSize: 14, height: 1.5, color: AppColors.muted),
           ),
           const SizedBox(height: 14),
@@ -98,6 +110,11 @@ class _AdminPlacesScreenState extends State<AdminPlacesScreen> {
                   selected: c == _category,
                   onTap: () => setState(() => _category = c),
                 ),
+              ChoicePill(
+                label: 'Điểm đến',
+                selected: _category == _sight,
+                onTap: () => setState(() => _category = _sight),
+              ),
             ],
           ),
           if (_error case final error?) ...[
@@ -106,10 +123,38 @@ class _AdminPlacesScreenState extends State<AdminPlacesScreen> {
           ],
           const SizedBox(height: 14),
           for (final p in places) _card(p),
+          for (final s in spots) _spot(s),
         ],
       ),
     );
   }
+
+  Widget _spot(Sight s) => Container(
+        key: ValueKey(s.id),
+        margin: const EdgeInsets.only(bottom: 14),
+        padding: const EdgeInsets.all(16),
+        decoration: AppCard.box,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(s.name, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+            const SizedBox(height: 4),
+            Text(s.area, style: const TextStyle(fontSize: 14, height: 1.5)),
+            if (s.hasPhoto && ownPhotoAt(s) == null)
+              const Text('Đang dùng ảnh có sẵn trong app', style: TextStyle(fontSize: 14, height: 1.5, color: AppColors.muted)),
+            const SizedBox(height: 10),
+            PlacePhotoEditor(id: s.id, name: s.name, note: ''),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton(
+                onPressed: () => context.push('/sight/${s.id}'),
+                style: TextButton.styleFrom(padding: EdgeInsets.zero, minimumSize: const Size(44, 44)),
+                child: const Text('Mở trang của điểm này'),
+              ),
+            ),
+          ],
+        ),
+      );
 
   Widget _card(Place p) {
     final at = p.verifiedAt;
@@ -144,7 +189,7 @@ class _AdminPlacesScreenState extends State<AdminPlacesScreen> {
           if (at != null)
             TextButton(onPressed: _busy != null ? null : () => _set(p, false), child: const Text('Bỏ dấu xác minh')),
           const Divider(height: 28),
-          PlacePhotoEditor(p),
+          PlacePhotoEditor(id: p.id, name: p.name),
         ],
       ),
     );

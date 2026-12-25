@@ -261,7 +261,7 @@ class _PartnerScreenState extends State<PartnerScreen> {
             style: const TextStyle(fontSize: 13, height: 1.4, color: AppColors.muted),
           ),
           const Divider(height: 28),
-          PlacePhotoEditor(p),
+          PlacePhotoEditor(id: p.id, name: p.name),
           const Divider(height: 28),
           _line(LucideIcons.banknote, p.hasPrice ? p.priceRange : 'Chưa có giá'),
           _line(LucideIcons.phone, p.hasPhone ? p.phone : 'Chưa có số điện thoại'),

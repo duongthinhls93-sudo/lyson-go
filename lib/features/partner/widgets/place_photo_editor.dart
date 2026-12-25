@@ -4,14 +4,25 @@ import '../../../core/services/account.dart';
 import '../../../core/services/firebase_rest.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../booking/data/place_photos.dart';
-import '../../booking/data/sample_places.dart';
+import '../../booking/data/places.dart';
 import '../../booking/widgets/place_facts.dart';
 import '../../passport/services/share_image.dart';
 
-/// Đưa ảnh cơ sở lên, đổi hoặc xoá. Dùng chung cho chủ cơ sở và quản trị.
+/// Đưa ảnh cơ sở hoặc điểm đến lên, đổi hoặc xoá. Dùng chung cho chủ cơ sở và quản trị.
 class PlacePhotoEditor extends StatefulWidget {
-  final Place place;
-  const PlacePhotoEditor(this.place, {super.key});
+  final String id, name;
+
+  /// Lời nhắc dưới nút. Để trống khi trang đã nhắc chung ở trên.
+  final String note;
+  const PlacePhotoEditor({
+    super.key,
+    required this.id,
+    required this.name,
+    this.note = 'Dùng ảnh tự chụp tại cơ sở, nằm ngang. App tự cắt và thu nhỏ. Tránh chụp rõ mặt khách.',
+  });
+
+  static const sightNote = 'Dùng ảnh bạn tự chụp, hoặc ảnh người chụp đã cho phép. Chụp nằm ngang, tránh chụp rõ mặt người. '
+      'App tự cắt và thu nhỏ.';
 
   @override
   State<PlacePhotoEditor> createState() => _PlacePhotoEditorState();
@@ -45,7 +56,7 @@ class _PlacePhotoEditorState extends State<PlacePhotoEditor> {
   Future<void> _pick() => _run(() async {
         final jpeg = await pickCover(PlacePhotos.width, PlacePhotos.height, PlacePhotos.maxBytes);
         if (jpeg == null) return;
-        await PlacePhotos.instance.save(widget.place.id, jpeg, await Account.instance.idToken());
+        await PlacePhotos.instance.save(widget.id, jpeg, await Account.instance.idToken());
       });
 
   Future<void> _delete() async {
@@ -53,7 +64,7 @@ class _PlacePhotoEditorState extends State<PlacePhotoEditor> {
       context: context,
       builder: (ctx) => AlertDialog(
         title: const Text('Xoá ảnh này?'),
-        content: Text('Khách sẽ không còn thấy ảnh của ${widget.place.name}.'),
+        content: Text('Khách sẽ không còn thấy ảnh này ở trang ${widget.name}.'),
         actions: [
           TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Giữ lại')),
           TextButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Xoá ảnh')),
@@ -61,12 +72,14 @@ class _PlacePhotoEditorState extends State<PlacePhotoEditor> {
       ),
     );
     if (yes != true || !mounted) return;
-    await _run(() async => PlacePhotos.instance.delete(widget.place.id, await Account.instance.idToken()));
+    await _run(() async => PlacePhotos.instance.delete(widget.id, await Account.instance.idToken()));
   }
 
   @override
-  Widget build(BuildContext context) {
-    final p = widget.place, has = p.photoAt != null;
+  Widget build(BuildContext context) => ListenableBuilder(listenable: Places.instance, builder: (_, __) => _editor());
+
+  Widget _editor() {
+    final has = Places.instance.photoAt(widget.id) != null;
     const note = TextStyle(fontSize: 13, height: 1.4, color: AppColors.muted);
     if (Account.instance.cardsReady == false) {
       return const Text('Phần ảnh sẽ dùng được sau khi chủ app cập nhật quy tắc bảo mật.', style: note);
@@ -79,7 +92,7 @@ class _PlacePhotoEditorState extends State<PlacePhotoEditor> {
             borderRadius: BorderRadius.circular(14),
             child: AspectRatio(
               aspectRatio: PlacePhotos.width / PlacePhotos.height,
-              child: PlacePhoto(p, empty: const ColoredBox(color: AppColors.placeholder)),
+              child: StoredPhoto(widget.id, widget.name, empty: const ColoredBox(color: AppColors.placeholder)),
             ),
           ),
           const SizedBox(height: 8),
@@ -109,7 +122,7 @@ class _PlacePhotoEditorState extends State<PlacePhotoEditor> {
             ],
           ),
         const SizedBox(height: 6),
-        const Text('Dùng ảnh tự chụp tại cơ sở, nằm ngang. App tự cắt và thu nhỏ. Tránh chụp rõ mặt khách.', style: note),
+        if (widget.note.isNotEmpty) Text(widget.note, style: note),
         if (_error case final error?) ...[
           const SizedBox(height: 6),
           Text(error, style: const TextStyle(fontSize: 14, color: AppColors.red)),

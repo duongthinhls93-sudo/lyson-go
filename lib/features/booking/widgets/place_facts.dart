@@ -35,16 +35,27 @@ class PlacePhoto extends StatelessWidget {
   const PlacePhoto(this.place, {super.key, this.empty = const SizedBox.shrink(), this.fit = BoxFit.cover});
 
   @override
+  Widget build(BuildContext context) => StoredPhoto(place.id, place.name, empty: empty, fit: fit);
+}
+
+/// Ảnh trong kho chung, tìm theo mã của cơ sở hoặc điểm đến. Đang tải hay chưa có thì hiện [empty].
+class StoredPhoto extends StatelessWidget {
+  final String id, name;
+  final Widget empty;
+  final BoxFit fit;
+  const StoredPhoto(this.id, this.name, {super.key, this.empty = const SizedBox.shrink(), this.fit = BoxFit.cover});
+
+  @override
   Widget build(BuildContext context) => ListenableBuilder(
         listenable: PlacePhotos.instance,
-        builder: (_, __) => switch (PlacePhotos.instance.of(place)) {
+        builder: (_, __) => switch (PlacePhotos.instance.of(id)) {
           final bytes? => Image.memory(
               bytes,
               fit: fit,
               width: double.infinity,
               height: double.infinity,
               gaplessPlayback: true,
-              semanticLabel: say('Ảnh ${place.name}', 'Photo of ${place.name}'),
+              semanticLabel: say('Ảnh $name', 'Photo of $name'),
               errorBuilder: (_, __, ___) => empty,
             ),
           null => empty,

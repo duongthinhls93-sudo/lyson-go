@@ -106,10 +106,10 @@ class _AdminDashboardState extends State<AdminDashboard> {
                     style: OutlinedButton.styleFrom(minimumSize: const Size(double.infinity, 48)),
                   ),
                   const SizedBox(height: 20),
-                  _sectionTitle('Xác minh và ảnh cơ sở'),
+                  _sectionTitle('Xác minh và ảnh'),
                   const SizedBox(height: 4),
                   const Text(
-                    'Gọi kiểm tra rồi đánh dấu đã xác minh. Đưa ảnh thật của cơ sở lên.',
+                    'Gọi kiểm tra rồi đánh dấu đã xác minh. Đưa ảnh thật của cơ sở và điểm đến lên.',
                     style: TextStyle(fontSize: 13, color: AppColors.muted),
                   ),
                   const SizedBox(height: 10),

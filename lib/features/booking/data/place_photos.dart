@@ -3,9 +3,9 @@ import 'package:flutter/foundation.dart';
 import '../../../core/services/firebase_rest.dart';
 import '../../../core/services/storage_service.dart';
 import 'places.dart';
-import 'sample_places.dart';
 
 /// Ảnh thật của cơ sở, do chủ cơ sở hoặc quản trị đưa lên. Mỗi cơ sở một ảnh.
+/// Ảnh điểm đến do quản trị chụp cũng nằm ở đây, mã bắt đầu bằng "sight_".
 ///
 /// Danh sách cơ sở chỉ kèm giờ đổi ảnh; ảnh chỉ tải khi thẻ hiện ra, rồi giữ lại
 /// trên máy để lần sau khỏi tải và mất mạng vẫn xem được.
@@ -25,18 +25,18 @@ class PlacePhotos extends ChangeNotifier {
   final _ready = <String, (String, Uint8List)>{};
   final _asked = <String>{};
 
-  /// Ảnh của cơ sở, null khi chưa có hoặc đang tải.
-  Uint8List? of(Place p) {
-    final at = p.photoAt;
+  /// Ảnh của một cơ sở hoặc điểm đến, null khi chưa có hoặc đang tải.
+  Uint8List? of(String id) {
+    final at = Places.instance.photoAt(id);
     if (at == null) return null;
-    if (_ready[p.id] case (final known, final bytes) when known == at) return bytes;
-    if (_stored(p.id, at) case final bytes?) {
-      _ready[p.id] = (at, bytes);
+    if (_ready[id] case (final known, final bytes) when known == at) return bytes;
+    if (_stored(id, at) case final bytes?) {
+      _ready[id] = (at, bytes);
       return bytes;
     }
-    if (_asked.add('${p.id} $at')) _load(p.id, at);
+    if (_asked.add('$id $at')) _load(id, at);
     // Ảnh mới chưa tải xong thì vẫn hiện ảnh cũ.
-    return _ready[p.id]?.$2;
+    return _ready[id]?.$2;
   }
 
   static Uint8List? _stored(String id, String at) {
