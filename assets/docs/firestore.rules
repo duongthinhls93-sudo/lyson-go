@@ -19,6 +19,7 @@ service cloud.firestore {
     match /meta/partners { allow get: if true; }
     match /meta/cards { allow get: if true; }
     match /meta/alerts { allow get: if true; }
+    match /meta/reviews { allow get: if true; }
     match /meta/admin { allow get: if isAdmin(); }
     match /meta/owner { allow get: if isOwner(); }
 
@@ -124,6 +125,70 @@ service cloud.firestore {
         && request.resource.data.heard is string && request.resource.data.heard.size() <= 2000
         && request.resource.data.trip is string && request.resource.data.trip.size() <= 20000
         && request.resource.data.updated_at is string && request.resource.data.updated_at.size() <= 40;
+    }
+    // --- Đánh giá đã xác thực ---
+    // Chỉ khách đã đến mới viết được, mỗi người một đánh giá cho mỗi cơ sở.
+    function onlyKeys(names) {
+      return request.resource.data.keys().hasOnly(names) && request.resource.data.keys().hasAll(names);
+    }
+    // Mã của một đánh giá là mã cơ sở, gạch dưới, rồi mã tài khoản người viết.
+    function isMyReview(id) {
+      return request.auth != null && id.matches('[A-Za-z0-9_]{1,40}_' + request.auth.uid);
+    }
+    // Mã in trên bảng QR ở quầy. Chỉ người quản lý cơ sở và quản trị xem được.
+    match /place_codes/{place} {
+      allow get, delete: if isAdmin() || runsPlace(place);
+      allow create, update: if (isAdmin() || runsPlace(place))
+        && place.matches('[A-Za-z0-9_]{1,40}')
+        && onlyKeys(['code', 'updated_at'])
+        && request.resource.data.code.matches('[A-Z0-9]{8,16}')
+        && text(request.resource.data.updated_at, 40);
+    }
+    // Khách đã đến cơ sở nào: 'code' là quét đúng mã ở quầy, 'gps' là máy của khách báo đang ở đó.
+    // Chỉ chính khách xem được. Không lưu vị trí.
+    match /users/{uid}/visits/{place} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.auth.token.email_verified == true
+        && place.matches('[A-Za-z0-9_]{1,40}')
+        && onlyKeys(['how', 'code', 'at'])
+        && text(request.resource.data.at, 40)
+        && ((request.resource.data.how == 'gps' && request.resource.data.code == '')
+          || (request.resource.data.how == 'code' && request.resource.data.code
+            == get(/databases/$(database)/documents/place_codes/$(place)).data.code));
+    }
+    match /reviews/{id} {
+      allow read: if true;
+      allow delete: if isAdmin() || isMyReview(id);
+      allow create, update: if request.auth != null && request.auth.token.email_verified == true
+        && onlyKeys(['place', 'stars', 'text', 'name', 'how', 'created_at', 'updated_at'])
+        && id == request.resource.data.place + '_' + request.auth.uid
+        && request.resource.data.stars is int
+        && request.resource.data.stars >= 1 && request.resource.data.stars <= 5
+        // Không cho dán đường dẫn, để không ai dùng chỗ này đăng quảng cáo.
+        && text(request.resource.data.text, 600) && !request.resource.data.text.matches('(?is).*(https?:|www[.]).*')
+        && text(request.resource.data.name, 40) && request.resource.data.name.trim().size() > 0
+        && text(request.resource.data.created_at, 40) && text(request.resource.data.updated_at, 40)
+        && (resource == null || request.resource.data.created_at == resource.data.created_at)
+        && request.resource.data.how
+          == get(/databases/$(database)/documents/users/$(request.auth.uid)/visits/$(request.resource.data.place)).data.how
+        && !exists(/databases/$(database)/documents/review_bans/$(id))
+        && !runsPlace(request.resource.data.place);
+    }
+    // Quản trị đã gỡ đánh giá này: người viết không đăng lại được cho cơ sở đó.
+    match /review_bans/{id} {
+      allow get: if isAdmin() || isMyReview(id);
+      allow delete: if isAdmin();
+      allow create, update: if isAdmin() && onlyKeys(['at']) && text(request.resource.data.at, 40);
+    }
+    // Người đăng nhập báo một đánh giá sai. Không ghi ai báo.
+    match /review_reports/{id} {
+      allow get, list, delete: if isAdmin();
+      allow create, update: if request.auth != null
+        && exists(/databases/$(database)/documents/reviews/$(id))
+        && onlyKeys(['reason', 'at'])
+        && request.resource.data.reason in ['false', 'rude', 'ad']
+        && text(request.resource.data.at, 40);
     }
     match /status/sea {
       allow read: if true;
