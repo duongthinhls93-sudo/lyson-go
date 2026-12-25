@@ -15,6 +15,7 @@ import '../../booking/data/places.dart';
 import '../../booking/widgets/place_facts.dart' show StoredPhoto;
 import '../data/nearby_sights.dart';
 import '../data/sight_photos.dart';
+import '../data/sight_sections.dart';
 import '../data/sights.dart';
 import '../../../core/widgets/link_card.dart';
 import '../../../core/widgets/not_found_view.dart';
@@ -171,10 +172,11 @@ class _SightDetailScreenState extends State<SightDetailScreen> {
                   ],
                   if (sight.facts.isNotEmpty) ...[
                     const SizedBox(height: 24),
-                    _Section(title: say('Thông tin', 'Facts'), icon: LucideIcons.info, items: sight.shownFacts),
+                    _Section(title: say('Thông tin nhanh', 'Quick facts'), icon: LucideIcons.info, items: sight.shownFacts),
                   ],
+                  for (final s in sight.sections) _Reading(s),
                   if (sight.tips.isNotEmpty) ...[
-                    const SizedBox(height: 12),
+                    const SizedBox(height: 26),
                     _Section(title: say('Lưu ý khi đến', 'Before you go'), icon: LucideIcons.lightbulb, items: sight.shownTips),
                   ],
                   if (nearbySights(sight) case final near when near.isNotEmpty) ...[
@@ -412,6 +414,45 @@ class _NoPhoto extends StatelessWidget {
   }
 }
 
+/// Một mục đọc thêm: tiêu đề và vài đoạn ngắn, không đóng khung để đọc liền mạch.
+class _Reading extends StatelessWidget {
+  final SightSection section;
+  const _Reading(this.section);
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(top: 26),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Semantics(
+              header: true,
+              child: Row(
+                children: [
+                  Container(
+                    width: 34,
+                    height: 34,
+                    decoration: BoxDecoration(color: AppColors.tealLight, borderRadius: BorderRadius.circular(11)),
+                    child: Icon(section.topic.icon, size: 18, color: AppColors.teal),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(section.topic.title,
+                        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, letterSpacing: -0.2)),
+                  ),
+                ],
+              ),
+            ),
+            for (final p in section.shownParagraphs)
+              Padding(
+                padding: const EdgeInsets.only(top: 10),
+                child: Text(p, style: const TextStyle(fontSize: 15, height: 1.6, color: AppColors.text)),
+              ),
+          ],
+        ),
+      );
+}
+
 class _Section extends StatelessWidget {
   final String title;
   final IconData icon;
@@ -507,7 +548,7 @@ class _Credits extends StatelessWidget {
               ],
             ),
           ),
-        for (final s in sight.sources)
+        for (final s in sight.allSources)
           Padding(
             padding: const EdgeInsets.only(top: 4),
             child: _LinkText(s.shownTitle, style: link, onTap: () => _open(s.url)),

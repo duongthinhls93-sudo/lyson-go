@@ -87,14 +87,14 @@ const sights = <Sight>[
     facts: [
       'Vòm cao khoảng 3,5 m, chỗ rộng nhất khoảng 8 m, chỗ hẹp nhất khoảng 1,5 m. Chiều cao '
           'nhìn thấy thay đổi theo thủy triều.',
-      'Chiều dài được ghi khác nhau: Wikipedia ghi khoảng 20 m, cẩm nang Lý Sơn ghi hơn 40 m.',
+      'Chiều dài được ghi khác nhau, có lẽ vì cách đo: VnExpress ghi riêng phần vòm dài 9 m, Wikipedia '
+          'ghi khoảng 20 m, cẩm nang Lý Sơn ghi hơn 40 m.',
       'Đây có thể là phần còn sót lại của một dải dung nham bị sóng biển mài phẳng khoảng 4.000 năm trước.',
       'Quanh cổng là thềm đá bazan, bãi đá và rạn san hô.',
     ],
     tips: [
       'Thềm đá bazan có thể trơn và sắc: nên mang giày bám tốt.',
       'Chú ý sóng khi đứng sát mép đá, nhất là lúc thủy triều lên.',
-      'Đừng leo lên vòm: đá vẫn đang bị sóng bào mòn.',
     ],
     thumb: 'assets/images/sights/tovo_thumb.webp',
     photos: [
@@ -110,6 +110,8 @@ const sights = <Sight>[
     heritage: Heritage.national,
     listedIn: 2025,
     bestTime: 'Hoàng hôn',
+    notice: 'Từ ngày 15/4/2026, Lý Sơn nghiêm cấm leo lên Cổng Tò Vò để giữ an toàn cho khách và bảo vệ vòm đá. '
+        'Hãy ngắm và chụp ảnh từ bên dưới.',
     sources: [
       handbook,
       SightSource('Wikipedia: Cổng Tò Vò (Lý Sơn)', 'https://vi.wikipedia.org/wiki/C%E1%BB%95ng_T%C3%B2_V%C3%B2_(L%C3%BD_S%C6%A1n)',
@@ -126,16 +128,18 @@ const sights = <Sight>[
       facts: [
         'The arch is about 3.5 m high, 8 m wide at its widest and 1.5 m at its narrowest. How much '
             'you see depends on the tide.',
-        'Sources give different lengths: about 20 m on Wikipedia, more than 40 m in the Lý Sơn handbook.',
+        'Sources give different lengths, maybe because they measure differently: 9 m for the arch alone in '
+            'VnExpress, about 20 m on Wikipedia, more than 40 m in the Lý Sơn handbook.',
         'It may be the remains of a strip of lava that the sea wore flat about 4,000 years ago.',
         'Around it are basalt ledges, rocky beaches and coral reefs.',
       ],
       tips: [
         'The basalt can be slippery and sharp. Wear shoes with a good grip.',
         'Watch the waves when you stand near the edge, especially when the tide is rising.',
-        'Do not climb the arch. The sea is still wearing it away.',
       ],
       bestTime: 'Sunset',
+      notice: 'Since 15 April 2026, climbing Tò Vò Gate is strictly forbidden, to keep visitors safe and protect '
+          'the arch. Please enjoy it and take photos from below.',
     ),
   ),
   Sight(

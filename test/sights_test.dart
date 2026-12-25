@@ -11,6 +11,7 @@ import 'package:lyson_go/features/map/data/map_data.dart';
 import 'package:lyson_go/features/map/data/map_points.dart';
 import 'package:lyson_go/features/passport/data/passport.dart';
 import 'package:lyson_go/features/sights/data/nearby_sights.dart';
+import 'package:lyson_go/features/sights/data/sight_sections.dart';
 import 'package:lyson_go/features/sights/data/sights.dart';
 import 'package:lyson_go/features/sights/screens/sight_detail_screen.dart';
 import 'package:lyson_go/features/sights/screens/sight_list_screen.dart';
@@ -60,6 +61,41 @@ void main() {
       expect(s.sources, isNotEmpty, reason: '${s.id}: có thông tin nhưng không ghi nguồn');
       for (final x in s.sources) {
         expect(Uri.parse(x.url).scheme, 'https', reason: x.url);
+      }
+    }
+  });
+
+  test('phần đọc thêm: điểm nào cũng có, đủ hai thứ tiếng, cùng số liệu, đúng thứ tự', () {
+    const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    // "7:00" và "7h" là một; "April 2026" và "tháng 4/2026" là một.
+    List<String> numbers(String t) {
+      var x = t.replaceAll(':00', '');
+      for (final (i, m) in months.indexed) {
+        x = x.replaceAll(RegExp('\\b$m\\b'), '${i + 1}');
+      }
+      return RegExp(r'\d+').allMatches(x).map((m) => m[0]!).toList()..sort();
+    }
+
+    expect(sightMore.keys.toSet(), sights.map((s) => s.id).toSet());
+    for (final s in sights) {
+      expect(s.sections.length, greaterThanOrEqualTo(2), reason: s.id);
+      final order = s.sections.map((x) => x.topic.index).toList();
+      expect(order, [...order]..sort(), reason: s.id);
+      expect(order.toSet().length, order.length, reason: '${s.id}: trùng mục');
+      for (final x in s.sections) {
+        expect(numbers(x.english), numbers(x.text), reason: '${s.id} ${x.topic.name}');
+        expect(x.english.split('\n').length, x.text.split('\n').length, reason: '${s.id} ${x.topic.name}');
+        for (final p in [...x.text.split('\n'), ...x.english.split('\n')]) {
+          expect(p, p.trim(), reason: s.id);
+          expect(p, matches(RegExp(r'[.?!]$')), reason: p);
+          expect(p.length, lessThan(560), reason: 'đoạn quá dài trên điện thoại: $p');
+          expect(p, isNot(contains('  ')), reason: p);
+        }
+      }
+      expect(s.allSources.map((x) => x.url).toSet().length, s.allSources.length, reason: s.id);
+      for (final x in s.allSources) {
+        expect(Uri.parse(x.url).scheme, 'https', reason: x.url);
+        if (!x.title.startsWith('OpenStreetMap')) expect(x.english, isNotNull, reason: '${s.id}: ${x.title}');
       }
     }
   });

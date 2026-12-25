@@ -44,9 +44,7 @@ const templeSights = <Sight>[
     notice: 'Vách đá phía trên chùa có vết nứt lớn. Một số chỗ đã chặn lối, đường lên đỉnh Liêm Tự và miệng núi lửa '
         'đang đóng (báo chí, tháng 6 và 7/2026). Hãy làm theo biển báo.',
     sources: [
-      SightSource('VnExpress: Chùa không sư ở đảo Lý Sơn (7/2026)',
-          'https://vnexpress.net/chua-khong-su-o-dao-ly-son-5099565.html',
-          'VnExpress: The pagoda without monks, July 2026 (in Vietnamese)'),
+      pagodaNews,
       closureNews,
       handbook,
     ],
@@ -484,3 +482,7 @@ const templeSights = <Sight>[
     ),
   ),
 ];
+
+const pagodaNews = SightSource('VnExpress: Chùa không sư ở đảo Lý Sơn (7/2026)',
+    'https://vnexpress.net/chua-khong-su-o-dao-ly-son-5099565.html',
+    'VnExpress: The pagoda without monks, July 2026 (in Vietnamese)');
