@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -131,6 +132,52 @@ void main() {
         expect(s.isOn(smallIsland: false), isNot(s.isOn(smallIsland: true)), reason: p.id);
       }
     }
+  });
+
+  // Trình duyệt trên điện thoại đóng bàn phím ngay lúc ngón tay chạm xuống, chưa đợi nhấc lên.
+  // Bài thử dùng con trỏ chuột vì Flutter xử lý giống hệt vậy.
+  testWidgets('chạm vào kết quả tìm rồi mới nhấc tay vẫn mở được, kéo danh sách không bị đóng', (t) async {
+    t.view.physicalSize = const Size(390, 844);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    await t.pumpWidget(MaterialApp(theme: AppTheme.light, home: const MapScreen()));
+    await t.pump();
+    String? selected() => t.widget<PlaceMarkers>(find.byType(PlaceMarkers)).selectedId;
+    Future<void> type(String text) async {
+      await t.tap(find.byType(TextField));
+      await t.enterText(find.byType(TextField), text);
+      await t.pump();
+    }
+
+    await type('hang câu');
+    final row = find.widgetWithText(ListTile, 'Hang Câu');
+    expect(row, findsOneWidget);
+    final finger = await t.startGesture(t.getCenter(row), kind: PointerDeviceKind.mouse);
+    await t.pump(const Duration(milliseconds: 120));
+    expect(row, findsOneWidget, reason: 'khung kết quả phải còn đó tới lúc nhấc tay');
+    await finger.up();
+    await t.pump(const Duration(milliseconds: 300));
+    expect(selected(), mapPoints.firstWhere((p) => p.name == 'Hang Câu').id);
+    expect(find.byType(ListTile), findsNothing, reason: 'mở xong thì đóng khung kết quả');
+
+    // Vuốt trong khung kết quả: khung không được đóng.
+    await type('lý sơn');
+    final tiles = find.byType(ListTile);
+    expect(tiles, findsWidgets);
+    final drag = await t.startGesture(t.getCenter(tiles.first), kind: PointerDeviceKind.mouse);
+    await t.pump(const Duration(milliseconds: 80));
+    await drag.moveBy(const Offset(0, -60));
+    await t.pump(const Duration(milliseconds: 80));
+    await drag.up();
+    await t.pump();
+    expect(tiles, findsWidgets);
+
+    // Chạm ra bản đồ thì vẫn đóng như cũ.
+    final outside = await t.startGesture(const Offset(195, 640), kind: PointerDeviceKind.mouse);
+    await t.pump(const Duration(milliseconds: 80));
+    await outside.up();
+    await t.pump(const Duration(milliseconds: 500));
+    expect(tiles, findsNothing);
   });
 
   testWidgets('gõ câu mới hoặc xoá ô tìm thì thôi lọc; chỉ chạm ô thì vẫn giữ', (t) async {

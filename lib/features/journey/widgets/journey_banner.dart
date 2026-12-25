@@ -67,8 +67,9 @@ class JourneyBanner extends StatelessWidget {
                 gradient: const LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  colors: [Color(0x1A073D42), Color(0x59073D42), Color(0xD9073D42)],
-                  stops: [0, 0.4, 1],
+                  // Đủ tối sau tên và dòng nguồn ảnh để đọc được ngoài nắng.
+                  colors: [Color(0x14073D42), Color(0x9E073D42), Color(0xE6073D42)],
+                  stops: [0, 0.55, 1],
                 ),
               ),
               child: Column(
@@ -94,7 +95,7 @@ class JourneyBanner extends StatelessWidget {
                   Text(
                     '${sight.shownName.split(' (').first} · ${say('Ảnh', 'Photo')}: ${photo.author} · ${photo.shownLicense}',
                     style: const TextStyle(
-                      fontSize: 11,
+                      fontSize: 12,
                       height: 1.35,
                       color: Colors.white,
                       shadows: [Shadow(color: Color(0xCC073D42), blurRadius: 4)],

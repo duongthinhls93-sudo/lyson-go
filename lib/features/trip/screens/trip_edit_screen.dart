@@ -6,7 +6,12 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/choice_pill.dart';
 import '../../../core/widgets/money_field.dart';
 import '../../../core/widgets/pressable.dart';
+import '../../booking/data/ferry_service.dart';
+import '../../ferry/widgets/suspended_day_notice.dart';
+import '../data/departure.dart';
+import '../data/trip_fit.dart';
 import '../data/trip_plan.dart';
+import '../widgets/trip_fit_card.dart';
 import '../../../core/widgets/home_leading.dart';
 
 const _weekdays = ['Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy', 'Chủ nhật'];
@@ -25,7 +30,11 @@ DateTime vnToday() {
 class TripEditScreen extends StatefulWidget {
   /// Giá trị trợ lý điền sẵn: days, budget, interest.
   final Map<String, String> query;
-  const TripEditScreen({super.key, this.query = const {}});
+
+  /// Lịch cảng và giờ hiện tại truyền sẵn, để thử.
+  final FerrySchedule? schedule;
+  final DateTime Function()? now;
+  const TripEditScreen({super.key, this.query = const {}, this.schedule, this.now});
 
   @override
   State<TripEditScreen> createState() => _TripEditScreenState();
@@ -46,10 +55,41 @@ class _TripEditScreenState extends State<TripEditScreen> {
   late Vehicle _vehicle = _old?.vehicle ?? Vehicle.motorbike;
   late final _budget = _money(int.tryParse(widget.query['budget'] ?? '') ?? _old?.budget);
   late final _food = _money(_old?.foodPerDay);
+  late FerrySchedule? _schedule = widget.schedule;
+
+  DateTime get _now => (widget.now ?? vnNow)();
+  DateTime get _today => DateTime(_now.year, _now.month, _now.day);
+
+  @override
+  void initState() {
+    super.initState();
+    if (_schedule == null) _loadSchedule();
+  }
+
+  Future<void> _loadSchedule() async {
+    final s = await FerryService.load();
+    if (mounted) setState(() => _schedule = s);
+  }
+
+  /// Cảng báo không xuất tàu ngày đi hoặc ngày về đang chọn: nói ngay ở đây, khỏi lập xong mới biết.
+  Widget? _noFerry() {
+    final plan = TripPlan(start: _start, days: _days);
+    final problem = tripProblem(plan, _schedule, _now);
+    if (problem == null || (problem != TripProblem.suspendedOut && problem != TripProblem.suspendedBack)) return null;
+    final days = _schedule?.days ?? const <FerryDay>[];
+    final next = problem == TripProblem.suspendedOut
+        ? nextDayWithTrips(days, days.indexWhere((d) => d.date == plan.startIso), to: 'Lý Sơn')
+        : -1;
+    return _NoFerry(
+      text: problemText(plan, problem),
+      next: next < 0 ? null : DateTime.tryParse(days[next].date),
+      onPick: (d) => setState(() => _start = DateTime(d.year, d.month, d.day)),
+    );
+  }
 
   /// Ngày đi cũ, kể cả khi khách đang ở giữa chuyến. Chưa có hoặc đã đi xong thì là ngày mai.
   DateTime _firstStart() {
-    final today = vnToday();
+    final today = _today;
     return _editing ? _old!.start : DateTime(today.year, today.month, today.day + 1);
   }
 
@@ -64,7 +104,7 @@ class _TripEditScreenState extends State<TripEditScreen> {
   }
 
   Future<void> _pickDate() async {
-    final today = vnToday();
+    final today = _today;
     final picked = await showDatePicker(
       context: context,
       initialDate: _start,
@@ -134,6 +174,7 @@ class _TripEditScreenState extends State<TripEditScreen> {
               ),
             ),
           ),
+          if (_noFerry() case final notice?) notice,
           const SizedBox(height: 14),
           _Stepper(
             label: say('Số ngày', 'Days'),
@@ -194,6 +235,56 @@ class _TripEditScreenState extends State<TripEditScreen> {
       ),
     );
   }
+}
+
+/// Ngày đang chọn không có tàu, kèm nút đổi sang ngày gần nhất có chuyến ra đảo.
+class _NoFerry extends StatelessWidget {
+  final String text;
+  final DateTime? next;
+  final ValueChanged<DateTime> onPick;
+  const _NoFerry({required this.text, required this.next, required this.onPick});
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+        liveRegion: true,
+        child: Container(
+          margin: const EdgeInsets.only(top: 10),
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            color: AppColors.alertBg,
+            border: Border.all(color: AppColors.alertBorder),
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Padding(
+                    padding: EdgeInsets.only(top: 1),
+                    child: Icon(LucideIcons.triangleAlert, size: 19, color: AppColors.redText),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      '$text ${say('Cần kiểm tra lại với cảng Sa Kỳ.', 'Please check with Sa Kỳ port.')}',
+                      style: const TextStyle(fontSize: 14, height: 1.5, color: AppColors.redText),
+                    ),
+                  ),
+                ],
+              ),
+              if (next case final d?) ...[
+                const SizedBox(height: 12),
+                OutlinedButton(
+                  onPressed: () => onPick(d),
+                  child: Text(say('Đổi sang ngày ${dayMonth(d.day, d.month)}', 'Change to ${dayMonth(d.day, d.month)}')),
+                ),
+              ],
+            ],
+          ),
+        ),
+      );
 }
 
 class _Label extends StatelessWidget {

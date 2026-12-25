@@ -559,7 +559,11 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
                   Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: _buildSearch()),
                   const SizedBox(height: 10),
                   if (_searchFocus.hasFocus && _search.text.trim().isNotEmpty)
-                    Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: _buildResults())
+                    // Coi khung kết quả là một phần của ô tìm. Thiếu dòng này thì trên trình duyệt điện thoại,
+                    // ngón tay vừa chạm là bàn phím đóng, khung biến mất trước khi kịp nhấc tay để mở địa điểm.
+                    TextFieldTapRegion(
+                      child: Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: _buildResults()),
+                    )
                   else
                     _buildFilterChips(),
                 ],

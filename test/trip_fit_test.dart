@@ -11,6 +11,7 @@ import 'package:lyson_go/features/trip/data/planner.dart';
 import 'package:lyson_go/features/trip/data/trip_fit.dart';
 import 'package:lyson_go/features/trip/data/trip_plan.dart';
 import 'package:lyson_go/features/trip/data/trip_share.dart';
+import 'package:lyson_go/features/trip/screens/trip_edit_screen.dart';
 import 'package:lyson_go/features/trip/screens/trip_screen.dart';
 import 'package:lyson_go/features/trip/screens/trip_share_screen.dart';
 import 'package:qr_flutter/qr_flutter.dart';
@@ -220,6 +221,33 @@ void main() {
       expect(_times(TripStore.instance.plan), ('15:00', null));
       expect(find.textContaining('Tàu về cũ không còn kịp giờ'), findsOneWidget);
       expect(find.text('Gợi ý cặp chuyến'), findsOneWidget);
+    });
+
+    testWidgets('lập chuyến: báo ngay khi ngày đi hoặc ngày về không có tàu', (t) async {
+      const three = ['2026-12-24', '2026-12-25', '2026-12-26'];
+      Widget edit(String? stopped) =>
+          TripEditScreen(key: UniqueKey(), schedule: _schedule(days: three, stopped: stopped), now: () => _now);
+
+      await show(t, edit(null));
+      expect(find.text('Thứ Năm, 24/12/2026'), findsOneWidget);
+      expect(find.textContaining('không xuất tàu'), findsNothing);
+
+      // Ngày đi: có nút đổi sang ngày gần nhất có chuyến ra đảo.
+      await show(t, edit(three[0]));
+      expect(find.textContaining('Cảng báo không xuất tàu ngày đi 24/12.'), findsOneWidget);
+      expect(find.textContaining('Cần kiểm tra lại với cảng Sa Kỳ.'), findsOneWidget);
+      await t.tap(find.text('Đổi sang ngày 25/12'));
+      await t.pumpAndSettle();
+      expect(find.text('Thứ Sáu, 25/12/2026'), findsOneWidget);
+      expect(find.textContaining('không xuất tàu'), findsNothing);
+
+      // Ngày về: thêm một ngày thì hết báo.
+      await show(t, edit(three[1]));
+      expect(find.textContaining('Cảng báo không xuất tàu ngày về 25/12.'), findsOneWidget);
+      expect(find.textContaining('Đổi sang ngày'), findsNothing);
+      await t.tap(find.byTooltip('Thêm số ngày'));
+      await t.pumpAndSettle();
+      expect(find.textContaining('không xuất tàu'), findsNothing);
     });
 
     testWidgets('mở thẳng trang gửi cũng không ra mã QR', (t) async {
