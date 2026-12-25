@@ -20,6 +20,7 @@ import '../data/sights.dart';
 import '../../../core/widgets/link_card.dart';
 import '../../../core/widgets/not_found_view.dart';
 import '../../../core/widgets/section_title.dart';
+import '../widgets/sight_notice.dart';
 
 /// Trang chi tiết một điểm đến: ảnh, giới thiệu, thông tin, lưu ý, nguồn.
 class SightDetailScreen extends StatefulWidget {
@@ -134,7 +135,7 @@ class _SightDetailScreenState extends State<SightDetailScreen> {
                   ],
                   if (sight.shownNotice case final n?) ...[
                     const SizedBox(height: 14),
-                    _Notice(n),
+                    SightNotice(n),
                   ],
                   const SizedBox(height: 16),
                   Text(
@@ -245,41 +246,6 @@ class _Tag extends StatelessWidget {
             Flexible(
               child: Text(text,
                   style: TextStyle(fontSize: 13, height: 1.35, fontWeight: FontWeight.w600, color: color)),
-            ),
-          ],
-        ),
-      );
-}
-
-/// Cảnh báo an toàn hoặc tạm đóng, đặt trước phần giới thiệu để khách không bỏ sót.
-class _Notice extends StatelessWidget {
-  final String text;
-  const _Notice(this.text);
-
-  @override
-  Widget build(BuildContext context) => Container(
-        width: double.infinity,
-        padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
-          color: AppColors.alertBg,
-          border: Border.all(color: AppColors.alertBorder),
-          borderRadius: AppCard.radius,
-        ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Icon(LucideIcons.triangleAlert, size: 20, color: AppColors.red),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(say('Cần biết trước khi đến', 'Current notice'),
-                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.redText)),
-                  const SizedBox(height: 3),
-                  Text(text, style: const TextStyle(fontSize: 14, height: 1.5, color: AppColors.text)),
-                ],
-              ),
             ),
           ],
         ),

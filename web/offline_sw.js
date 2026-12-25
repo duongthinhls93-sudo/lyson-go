@@ -84,21 +84,27 @@ async function refresh() {
   }
 }
 
+/** Bài thuyết minh có ba giọng, mỗi giọng một file: chỉ tải giọng khách chọn. */
+function otherVoice(path, voice) {
+  const m = /^assets\/assets\/audio\/.*_([a-z]+)\.mp3$/.exec(path);
+  return !!m && !!voice && m[1] !== voice;
+}
+
 /** Các file chưa lưu; null khi bản này chưa được điền danh sách (chạy thử trên máy). */
-async function missing() {
+async function missing(voice) {
   if (!Object.keys(FILES).length) return null;
   const cache = await caches.open(CACHE);
   const have = new Set((await cache.keys()).map((r) => r.url));
   return Object.keys(FILES)
-    .filter((p) => !have.has(keyOf(p)))
+    .filter((p) => !have.has(keyOf(p)) && !otherVoice(p, voice))
     .map((p) => [p, FILES[p][1]]);
 }
 
 self.addEventListener('message', (event) => {
-  const { cmd, path } = event.data || {};
+  const { cmd, path, voice } = event.data || {};
   const jobs = {
     refresh,
-    missing,
+    missing: () => missing(voice),
     save: () => save(path).then(() => true),
   };
   if (!jobs[cmd]) return;

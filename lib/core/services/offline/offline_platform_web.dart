@@ -8,10 +8,10 @@ import 'dart:js_interop_unsafe';
 external bool _supported();
 
 @JS('lysonOffline.missing')
-external JSPromise<JSNumber> _missing();
+external JSPromise<JSNumber> _missing(String voice);
 
 @JS('lysonOffline.download')
-external JSPromise<JSBoolean> _download(JSFunction onProgress);
+external JSPromise<JSBoolean> _download(String voice, JSFunction onProgress);
 
 bool offlineSupported() {
   try {
@@ -21,17 +21,17 @@ bool offlineSupported() {
   }
 }
 
-Future<int> offlineMissing() async {
+Future<int> offlineMissing(String voice) async {
   try {
-    return (await _missing().toDart).toDartInt;
+    return (await _missing(voice).toDart).toDartInt;
   } catch (_) {
     return -1;
   }
 }
 
-Future<bool> offlineDownload(void Function(int bytes) onProgress) async {
+Future<bool> offlineDownload(String voice, void Function(int bytes) onProgress) async {
   try {
-    return (await _download(((JSNumber n) => onProgress(n.toDartInt)).toJS).toDart).toDart;
+    return (await _download(voice, ((JSNumber n) => onProgress(n.toDartInt)).toJS).toDart).toDart;
   } catch (_) {
     return false;
   }

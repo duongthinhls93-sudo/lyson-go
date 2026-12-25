@@ -9,6 +9,7 @@ import '../../../core/widgets/not_found_view.dart';
 import '../../../core/widgets/section_title.dart';
 import '../../passport/data/passport.dart';
 import '../../sights/data/sights.dart';
+import '../../sights/widgets/sight_notice.dart';
 import '../data/audio_guides.dart';
 import '../data/stories.dart';
 import '../services/guide_audio.dart';
@@ -71,6 +72,7 @@ class ListenScreen extends StatelessWidget {
           const SizedBox(height: 4),
           Text(say(sight?.area ?? story!.sub, guide.english.sub), style: const TextStyle(fontSize: 14, color: AppColors.textSecondary)),
           const SizedBox(height: 16),
+          if (sight?.shownNotice case final notice?) ...[SightNotice(notice), const SizedBox(height: 16)],
           if (!fromApp)
             ..._invite(context)
           else ...[

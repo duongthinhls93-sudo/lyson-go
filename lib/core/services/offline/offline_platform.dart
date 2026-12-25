@@ -2,5 +2,5 @@
 library;
 
 bool offlineSupported() => false;
-Future<int> offlineMissing() async => -1;
-Future<bool> offlineDownload(void Function(int bytes) onProgress) async => false;
+Future<int> offlineMissing(String voice) async => -1;
+Future<bool> offlineDownload(String voice, void Function(int bytes) onProgress) async => false;

@@ -23,7 +23,6 @@ import '../../../core/widgets/choice_pill.dart';
 import '../../../core/widgets/language_switch.dart';
 import '../../../core/widgets/pressable.dart';
 import '../../../core/widgets/search_notes.dart';
-import '../../listen/data/audio_guides.dart' show audioGuideFor;
 import '../../passport/data/passport.dart';
 import '../widgets/place_marker.dart';
 import '../widgets/place_sheet.dart';
@@ -75,7 +74,6 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
       'all' => mapPoints,
       'picked' => [for (final id in _picked?.placeIds ?? const <String>[]) if (pointOf(id) case final p?) p],
       'saved' => mapPoints.where((p) => Favorites.instance.contains(p.id) || Favorites.instance.contains(placeOf(p)?.id ?? '')).toList(),
-      'audio' => mapPoints.where((p) => audioGuideFor(p.id) != null).toList(),
       'open' => mapPoints.where((p) => p.isOpen() == true).toList(),
       _ => mapPoints.where((p) => p.category == _filter).toList(),
     };
@@ -96,7 +94,6 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
         .where((s) => switch (_filter) {
               'all' => true,
               'saved' => Favorites.instance.contains(s.id),
-              'audio' => audioGuideFor(s.id) != null,
               _ => s.category == _filter,
             })
         .toList();
@@ -639,7 +636,6 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
 
   /// Bộ lọc ít dùng hơn, chỉ nằm trong bảng "Bộ lọc bản đồ".
   List<(String, String)> get _moreFilters => [
-        ('audio', say('Có bài nghe', 'Audio guide')),
         if (mapPoints.any((p) => p.isOpen() != null)) ('open', say('Đang mở cửa', 'Open now')),
       ];
 

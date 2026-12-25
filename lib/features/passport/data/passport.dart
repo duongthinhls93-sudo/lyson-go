@@ -20,11 +20,16 @@ class Passport extends ChangeNotifier {
   Map<String, DateTime>? _stamps;
   Set<String>? _heard;
 
-  /// Các câu chuyện của đảo đã nghe tới cuối bài.
+  /// Các bài đã nghe tới cuối: điểm tham quan và câu chuyện của đảo.
   Set<String> get heard => _heard ??= decodeHeard(StorageService.getString(_heardKey));
 
-  void hear(String storyId) {
-    if (storyById(storyId) == null || !heard.add(storyId)) return;
+  /// Danh hiệu chỉ tính câu chuyện của đảo.
+  int get storiesHeard => heard.where((id) => storyById(id) != null).length;
+
+  static bool _hasGuide(String id) => storyById(id) != null || sightById(id) != null;
+
+  void hear(String id) {
+    if (!_hasGuide(id) || !heard.add(id)) return;
     notifyListeners();
     StorageService.setString(_heardKey, heard.join(','));
   }
@@ -70,7 +75,7 @@ class Passport extends ChangeNotifier {
 
   static Set<String> decodeHeard(String? raw) => {
         for (final id in (raw ?? '').split(','))
-          if (storyById(id) != null) id,
+          if (_hasGuide(id)) id,
       };
 
   /// Thay toàn bộ bằng bản lấy từ tài khoản.
@@ -122,7 +127,7 @@ final List<PassportTitle> passportTitles = [
     () => say('Đóng dấu 3 điểm và nghe trọn ${stories.length} câu chuyện của đảo',
         'Collect 3 stamps and listen to all ${stories.length} island stories'),
     LucideIcons.sailboat,
-    (p) => (min(p.stamps.length, 3) + p.heard.length, 3 + stories.length),
+    (p) => (min(p.stamps.length, 3) + p.storiesHeard, 3 + stories.length),
   ),
   PassportTitle(
     'Đại sứ Lý Sơn',

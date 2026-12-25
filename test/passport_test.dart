@@ -42,7 +42,8 @@ void main() {
     expect([go(0), go(1), go(2), go(3)], [null, null, 'Người khám phá', null]);
     p.hear('sight_tovo');
     p.hear('khong_co');
-    expect(p.heard, isEmpty, reason: 'chỉ tính câu chuyện của đảo');
+    expect(p.heard, {'sight_tovo'});
+    expect(p.storiesHeard, 0, reason: 'danh hiệu chỉ tính câu chuyện của đảo');
     String? hear(int i) => p.titleGainedBy(() => p.hear(stories[i].id));
     expect([hear(0), hear(0), hear(1), hear(2)], [null, null, null, 'Sứ giả biển đảo']);
     expect(_earned(), ['Người khám phá', 'Sứ giả biển đảo']);

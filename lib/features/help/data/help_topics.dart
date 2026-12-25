@@ -148,6 +148,7 @@ const howToTopics = <HelpTopic>[
     title: 'Dùng app khi mất mạng',
     steps: [
       'Lúc còn mạng khoẻ, mở tab Cá nhân, tìm ô "Dùng khi mất mạng".',
+      'Chọn giọng đọc trong một bài nghe bất kỳ. App chỉ tải giọng bạn đang chọn.',
       'Bấm "Tải về máy" và giữ app mở tới khi xong.',
       'Khi mất mạng vẫn nghe thuyết minh, xem bản đồ và chỉ đường được. Lịch tàu và thời tiết cần mạng để cập nhật.',
     ],
@@ -196,8 +197,8 @@ const howToTopics = <HelpTopic>[
     icon: LucideIcons.headphones,
     title: 'Nghe thuyết minh',
     steps: [
-      'Tại điểm tham quan có mã QR của app, bấm nút quét ở ô tìm kiếm Trang chủ.',
-      'Không có mã thì mở danh sách và chọn điểm muốn nghe.',
+      'Mở danh sách bài nghe và chọn điểm bạn muốn nghe. Mọi điểm đến trong app đều có bài.',
+      'Tại điểm có bảng Lý Sơn Go, bấm nút quét ở ô tìm kiếm Trang chủ rồi quét mã trên bảng.',
       'Cuối danh sách có ba câu chuyện của đảo, nghe ở đâu cũng được.',
       'Chọn giọng nữ, giọng nam hoặc English ngay trong bài nghe.',
     ],

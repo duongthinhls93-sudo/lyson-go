@@ -20,6 +20,13 @@ class _OfflineCardState extends State<OfflineCard> {
   void initState() {
     super.initState();
     _pack.check();
+    GuideVoice.chosen.addListener(_pack.check);
+  }
+
+  @override
+  void dispose() {
+    GuideVoice.chosen.removeListener(_pack.check);
+    super.dispose();
   }
 
   static String _mb(int bytes) {
@@ -39,6 +46,8 @@ class _OfflineCardState extends State<OfflineCard> {
     final ready = state == OfflineState.ready;
     final downloading = state == OfflineState.downloading;
     final size = _mb(_pack.total);
+    // Bài tiếng Anh chỉ có một giọng nên không cần nói rõ.
+    final voice = GuideVoice.chosen.value.label.toLowerCase();
     return Container(
       margin: const EdgeInsets.only(top: 12),
       padding: const EdgeInsets.fromLTRB(16, 13, 16, 14),
@@ -61,7 +70,7 @@ class _OfflineCardState extends State<OfflineCard> {
                 Text(
                   switch (state) {
                     OfflineState.ready => say(
-                        'Bài thuyết minh, ảnh và bản đồ đảo đã có trên máy. '
+                        'Bài thuyết minh $voice, ảnh và bản đồ đảo đã có trên máy. '
                             'Lịch tàu và thời tiết vẫn cần mạng để cập nhật.',
                         'Audio guides, photos and the island map are on your phone. '
                             'Ferry times and weather still need a connection.'),
@@ -70,12 +79,12 @@ class _OfflineCardState extends State<OfflineCard> {
                     OfflineState.interrupted => say('Mạng bị ngắt giữa chừng. Phần đã tải vẫn giữ, còn $size MB.',
                         'The connection was lost. What you have is kept, $size MB left.'),
                     OfflineState.missing => say(
-                        'Tải bài thuyết minh, ảnh và bản đồ đảo về máy, khoảng $size MB. '
+                        'Tải bài thuyết minh $voice, ảnh và bản đồ đảo về máy, khoảng $size MB. '
                             'Bạn nên tải trước khi ra đảo, lúc mạng khoẻ.',
                         'Download audio guides, photos and the island map, about $size MB. '
                             'Best done before you sail, on a good connection.'),
                     _ => say(
-                        'Tải bài thuyết minh, ảnh và bản đồ đảo về máy. '
+                        'Tải bài thuyết minh $voice, ảnh và bản đồ đảo về máy. '
                             'Bạn nên tải trước khi ra đảo, lúc mạng khoẻ.',
                         'Download audio guides, photos and the island map. '
                             'Best done before you sail, on a good connection.'),

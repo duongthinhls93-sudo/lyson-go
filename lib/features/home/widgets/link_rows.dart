@@ -5,15 +5,18 @@ import '../../../core/data/service_kinds.dart';
 import '../../../core/services/language.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/link_card.dart';
+import '../../listen/data/stories.dart';
+import '../../sights/data/sights.dart';
 
 // Các lối vào dùng chung ở nhiều trang, để cùng một mục luôn cùng tên và cùng hình.
 
-/// Các câu chuyện của đảo.
+/// Bài nghe của mọi điểm đến và các câu chuyện của đảo.
 LinkRow storiesRow(BuildContext context) => LinkRow(
       LucideIcons.headphones,
-      say('Nghe chuyện đảo', 'Island stories, audio guide'),
+      say('Nghe thuyết minh', 'Audio guides'),
       () => context.push('/listen'),
-      sub: say('Núi lửa, hành tỏi, lính Hoàng Sa', 'Volcanoes, garlic, Hoàng Sa sailors'),
+      sub: say('${sights.length} điểm đến, ${stories.length} câu chuyện của đảo',
+          '${sights.length} sights, ${stories.length} island stories'),
     );
 
 /// Trang Đặc sản.

@@ -10,3 +10,6 @@ build/
 ios/Podfile.lock
 .DS_Store
 .last_build_id
+
+# Python
+__pycache__/

@@ -368,6 +368,8 @@ const englishTexts = <String, String>{
   'Dùng app khi mất mạng': 'Use the app offline',
   'Lúc còn mạng khoẻ, mở tab Cá nhân, tìm ô "Dùng khi mất mạng".':
       'While you have a good connection, open the Profile tab and find "Use offline".',
+  'Chọn giọng đọc trong một bài nghe bất kỳ. App chỉ tải giọng bạn đang chọn.':
+      'Choose a voice in any audio guide. The app downloads only the voice you have chosen.',
   'Bấm "Tải về máy" và giữ app mở tới khi xong.': 'Tap "Download" and keep the app open until it is done.',
   'Khi mất mạng vẫn nghe thuyết minh, xem bản đồ và chỉ đường được. Lịch tàu và thời tiết cần mạng để cập nhật.':
       'Offline you can still listen to the audio guides, see the map and get directions. Ferry times and weather need a connection to update.',
@@ -392,10 +394,10 @@ const englishTexts = <String, String>{
   'App tính sẵn ai cần chuyển cho ai bao nhiêu.': 'The app works out who needs to pay whom and how much.',
   'Mở sổ chia tiền': 'Open shared expenses',
   'Nghe thuyết minh': 'Listen to the audio guides',
-  'Tại điểm tham quan có mã QR của app, bấm nút quét ở ô tìm kiếm Trang chủ.':
-      "At a sight with the app's QR code, tap the scan button in the search box on Home.",
-  'Không có mã thì mở danh sách và chọn điểm muốn nghe.':
-      'No code? Open the list and choose the place you want to hear about.',
+  'Mở danh sách bài nghe và chọn điểm bạn muốn nghe. Mọi điểm đến trong app đều có bài.':
+      'Open the list of audio guides and choose a place. Every sight in the app has one.',
+  'Tại điểm có bảng Lý Sơn Go, bấm nút quét ở ô tìm kiếm Trang chủ rồi quét mã trên bảng.':
+      'At a sight with a Lý Sơn Go sign, tap the scan button in the search box on Home and scan the code.',
   'Cuối danh sách có ba câu chuyện của đảo, nghe ở đâu cũng được.':
       'At the end of the list are three island stories. You can listen to them anywhere.',
   'Chọn giọng nữ, giọng nam hoặc English ngay trong bài nghe.':
