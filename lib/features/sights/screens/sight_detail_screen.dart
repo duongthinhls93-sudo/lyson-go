@@ -8,8 +8,13 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/language_switch.dart';
 import '../../map/data/map_focus.dart';
 import '../../listen/data/audio_guides.dart' show audioGuideFor, listenFromApp;
+import '../../listen/data/stories.dart' show storyAbout;
+import '../../passport/data/passport.dart' show formatMeters;
+import '../data/nearby_sights.dart';
 import '../data/sights.dart';
+import '../../../core/widgets/link_card.dart';
 import '../../../core/widgets/not_found_view.dart';
+import '../../../core/widgets/section_title.dart';
 
 /// Trang chi tiết một điểm đến: ảnh, giới thiệu, thông tin, lưu ý, nguồn.
 class SightDetailScreen extends StatefulWidget {
@@ -41,7 +46,8 @@ class _SightDetailScreenState extends State<SightDetailScreen> {
       body: CustomScrollView(
         slivers: [
           SliverAppBar(
-            expandedHeight: 300,
+            // Chưa có ảnh thì để khung thấp, nội dung lên gần hơn.
+            expandedHeight: sight.hasPhoto ? 300 : 170,
             pinned: true,
             backgroundColor: AppColors.teal,
             foregroundColor: Colors.white,
@@ -61,7 +67,7 @@ class _SightDetailScreenState extends State<SightDetailScreen> {
               Padding(padding: EdgeInsets.only(right: 14), child: LanguageSwitch(onPhoto: true)),
             ],
             flexibleSpace: FlexibleSpaceBar(
-              background: sight.hasPhoto ? _PhotoPager(photos: sight.photos) : const _NoPhoto(),
+              background: sight.hasPhoto ? _PhotoPager(photos: sight.photos, empty: sight.group.icon) : _NoPhoto(sight.group.icon),
             ),
           ),
           SliverToBoxAdapter(
@@ -87,6 +93,39 @@ class _SightDetailScreenState extends State<SightDetailScreen> {
                       ),
                     ],
                   ),
+                  if (needsPosition(sight)) ...[
+                    const SizedBox(height: 6),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Icon(LucideIcons.mapPinOff, size: 18, color: AppColors.muted),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: Text(
+                            say('Vị trí chính xác đang được xác minh. Hãy hỏi người dân trong thôn.',
+                                'The exact position is still being checked. Please ask people in the village.'),
+                            style: const TextStyle(fontSize: 13.5, height: 1.4, color: AppColors.muted),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                  if (sight.heritage != null || sight.bestTime != null) ...[
+                    const SizedBox(height: 14),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        if (sight.shownHeritage case final h?)
+                          _Tag(LucideIcons.award, h, color: AppColors.gold, background: AppColors.goldBg),
+                        if (sight.shownBestTime case final t?) _Tag(LucideIcons.clock, say('Nên đến: $t', 'Best time: $t')),
+                      ],
+                    ),
+                  ],
+                  if (sight.shownNotice case final n?) ...[
+                    const SizedBox(height: 14),
+                    _Notice(n),
+                  ],
                   const SizedBox(height: 16),
                   Text(
                     sight.shownIntro,
@@ -101,13 +140,13 @@ class _SightDetailScreenState extends State<SightDetailScreen> {
                       style: ElevatedButton.styleFrom(minimumSize: const Size(double.infinity, 48)),
                     ),
                   ],
-                  if (sight.mapPointId != null) ...[
+                  if (sightPoint(sight) != null) ...[
                     SizedBox(height: audioGuideFor(sight.id) == null ? 20 : 10),
                     SizedBox(
                       width: double.infinity,
                       child: OutlinedButton.icon(
                         onPressed: () {
-                          MapFocus.pointId.value = sight.mapPointId;
+                          MapFocus.pointId.value = sight.id;
                           context.go('/map');
                         },
                         icon: const Icon(LucideIcons.map, size: 18),
@@ -116,14 +155,9 @@ class _SightDetailScreenState extends State<SightDetailScreen> {
                       ),
                     ),
                   ],
-                  if (sight.id == 'sight_toi') ...[
+                  if (_links(context, sight) case final rows when rows.isNotEmpty) ...[
                     const SizedBox(height: 20),
-                    OutlinedButton.icon(
-                      onPressed: () => context.push('/specialties'),
-                      icon: const Icon(LucideIcons.shoppingBasket, size: 18),
-                      label: Text(say('Cách chọn mua tỏi, đặc sản', 'How to buy garlic and specialties')),
-                      style: OutlinedButton.styleFrom(minimumSize: const Size(double.infinity, 48)),
-                    ),
+                    LinkCard(rows),
                   ],
                   if (sight.facts.isNotEmpty) ...[
                     const SizedBox(height: 24),
@@ -132,6 +166,25 @@ class _SightDetailScreenState extends State<SightDetailScreen> {
                   if (sight.tips.isNotEmpty) ...[
                     const SizedBox(height: 12),
                     _Section(title: say('Lưu ý khi đến', 'Before you go'), icon: LucideIcons.lightbulb, items: sight.shownTips),
+                  ],
+                  if (nearbySights(sight) case final near when near.isNotEmpty) ...[
+                    const SizedBox(height: 24),
+                    SectionTitle(near.first.$2 == null
+                        ? say('Các điểm cùng nhóm', 'More like this')
+                        : say('Điểm gần đây', 'Nearby places')),
+                    if (near.first.$2 != null)
+                      Text(say('Khoảng cách tính theo đường chim bay', 'Straight-line distance'),
+                          style: const TextStyle(fontSize: 13, height: 1.5, color: AppColors.muted)),
+                    const SizedBox(height: 10),
+                    LinkCard([
+                      for (final (s, meters) in near)
+                        LinkRow(
+                          s.group.icon,
+                          s.shownName,
+                          () => context.push('/sight/${s.id}'),
+                          sub: [if (meters != null) formatMeters(meters), s.shownSub].join(' · '),
+                        ),
+                    ]),
                   ],
                   const SizedBox(height: 24),
                   _Credits(sight: sight),
@@ -145,9 +198,86 @@ class _SightDetailScreenState extends State<SightDetailScreen> {
   }
 }
 
+/// Lối sang phần khác của app có liên quan tới điểm này.
+List<LinkRow> _links(BuildContext context, Sight sight) => [
+      if (storyAbout(sight.id) case final story?)
+        LinkRow(
+          LucideIcons.bookOpen,
+          say(story.title, audioGuideFor(story.id)?.english.title ?? story.title),
+          () => context.push('/listen/${story.id}', extra: listenFromApp),
+          sub: say('Nghe câu chuyện của đảo', 'Listen to an island story'),
+        ),
+      if (sight.id == 'sight_toi')
+        LinkRow(
+          LucideIcons.shoppingBasket,
+          say('Cách chọn mua tỏi, đặc sản', 'How to buy garlic and specialties'),
+          () => context.push('/specialties'),
+        ),
+    ];
+
+class _Tag extends StatelessWidget {
+  final IconData icon;
+  final String text;
+  final Color color, background;
+  const _Tag(this.icon, this.text, {this.color = AppColors.tealDark, this.background = AppColors.tealLight});
+
+  @override
+  Widget build(BuildContext context) => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
+        decoration: BoxDecoration(color: background, borderRadius: BorderRadius.circular(12)),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: 16, color: color),
+            const SizedBox(width: 6),
+            Flexible(
+              child: Text(text,
+                  style: TextStyle(fontSize: 13, height: 1.35, fontWeight: FontWeight.w600, color: color)),
+            ),
+          ],
+        ),
+      );
+}
+
+/// Cảnh báo an toàn hoặc tạm đóng, đặt trước phần giới thiệu để khách không bỏ sót.
+class _Notice extends StatelessWidget {
+  final String text;
+  const _Notice(this.text);
+
+  @override
+  Widget build(BuildContext context) => Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: AppColors.alertBg,
+          border: Border.all(color: AppColors.alertBorder),
+          borderRadius: AppCard.radius,
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Icon(LucideIcons.triangleAlert, size: 20, color: AppColors.red),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(say('Cần biết trước khi đến', 'Current notice'),
+                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.redText)),
+                  const SizedBox(height: 3),
+                  Text(text, style: const TextStyle(fontSize: 14, height: 1.5, color: AppColors.text)),
+                ],
+              ),
+            ),
+          ],
+        ),
+      );
+}
+
 class _PhotoPager extends StatefulWidget {
   final List<SightPhoto> photos;
-  const _PhotoPager({required this.photos});
+  final IconData empty;
+  const _PhotoPager({required this.photos, required this.empty});
 
   @override
   State<_PhotoPager> createState() => _PhotoPagerState();
@@ -168,8 +298,11 @@ class _PhotoPagerState extends State<_PhotoPager> {
           itemBuilder: (_, i) => Image.asset(
             photos[i].asset,
             fit: BoxFit.cover,
-            semanticLabel: say('Ảnh ${i + 1} trên ${photos.length}', 'Photo ${i + 1} of ${photos.length}'),
-            errorBuilder: (_, __, ___) => const _NoPhoto(),
+            semanticLabel: [
+              say('Ảnh ${i + 1} trên ${photos.length}', 'Photo ${i + 1} of ${photos.length}'),
+              if (photos[i].shownCaption case final c?) c,
+            ].join('. '),
+            errorBuilder: (_, __, ___) => _NoPhoto(widget.empty),
           ),
         ),
         // Làm tối nhẹ phía trên để nút quay lại luôn rõ.
@@ -186,17 +319,24 @@ class _PhotoPagerState extends State<_PhotoPager> {
         ),
         Positioned(
           left: 12,
+          right: photos.length > 1 ? 24 + photos.length * 12 : 12,
           bottom: 12,
           child: IgnorePointer(
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-              decoration: BoxDecoration(
-                color: Colors.black.withValues(alpha: 0.55),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Text(
-                say('Ảnh: ${photos[_index].author}', 'Photo: ${photos[_index].author}'),
-                style: const TextStyle(fontSize: 11, color: Colors.white),
+            child: Align(
+              alignment: Alignment.bottomLeft,
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                decoration: BoxDecoration(
+                  color: Colors.black.withValues(alpha: 0.55),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Text(
+                  [
+                    if (photos[_index].shownCaption case final c?) c,
+                    say('Ảnh: ${photos[_index].author}', 'Photo: ${photos[_index].author}'),
+                  ].join('\n'),
+                  style: const TextStyle(fontSize: 11.5, height: 1.4, color: Colors.white),
+                ),
               ),
             ),
           ),
@@ -229,7 +369,8 @@ class _PhotoPagerState extends State<_PhotoPager> {
 }
 
 class _NoPhoto extends StatelessWidget {
-  const _NoPhoto();
+  final IconData icon;
+  const _NoPhoto(this.icon);
 
   @override
   Widget build(BuildContext context) {
@@ -239,7 +380,7 @@ class _NoPhoto extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(LucideIcons.image, size: 44, color: AppColors.teal),
+          Icon(icon, size: 44, color: AppColors.teal),
           const SizedBox(height: 8),
           Text(say('Chưa có ảnh', 'No photo yet'), style: const TextStyle(fontSize: 14, color: AppColors.tealDark)),
         ],

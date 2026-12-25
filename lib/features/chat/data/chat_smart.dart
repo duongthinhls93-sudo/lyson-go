@@ -119,6 +119,9 @@ SmartAnswer _staysUnder(int limit) {
 /// Các cách gọi một nơi: "thoi loi", "to vo gate" hay "to vo" đều là một chỗ.
 Iterable<String> _names(MapPoint p) sync* {
   yield foldVi(p.name).replaceFirst('dinh ', '').replaceFirst('cang ', '');
+  for (final a in sightById(p.id)?.aliases ?? const <String>[]) {
+    yield foldVi(a);
+  }
   if (!AppLanguage.english) return;
   yield foldVi(p.shownName).split(' (').first.replaceFirst(RegExp(r' (peak|gate|port|cave)$'), '');
 }

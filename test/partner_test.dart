@@ -26,6 +26,8 @@ import 'package:lyson_go/features/partner/screens/partner_edit_screen.dart';
 import 'package:lyson_go/features/partner/screens/partner_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'account_test.dart' show FakeFirebase;
+import 'package:lyson_go/features/sights/data/nearby_sights.dart';
+import 'package:lyson_go/features/sights/data/sights.dart';
 
 final account = Account.instance, access = PartnerAccess.instance, places = Places.instance;
 
@@ -400,6 +402,28 @@ void main() {
           await t.pumpAndSettle();
           expect(pointOf('h1')?.position.latitude, 15.3755);
           expect(placeOf(pointOf('h1')!)?.id, 'h1');
+          expect(t.takeException(), isNull);
+          MapPoints.instance.debugSet({});
+        }));
+
+    testWidgets('chủ app ghim vị trí cho điểm đến chưa có: ghim mang mã của điểm', (t) => run(() async {
+          await signIn('chu@vidu.vn');
+          await show(t, const MapPointsScreen());
+          final well = sightById('sight_xola')!;
+          await t.scrollUntilVisible(find.text(well.name), 300, scrollable: find.byType(Scrollable).first);
+          await t.ensureVisible(find.text(well.name));
+          await t.pumpAndSettle();
+          await t.tap(find.text(well.name));
+          await t.pumpAndSettle();
+          expect(find.widgetWithText(TextField, well.name), findsOneWidget);
+          await t.enterText(find.byType(TextField).at(1), '15.3712, 109.1130');
+          await t.pump();
+          await t.ensureVisible(find.text('Lưu lên bản đồ'));
+          await t.pump();
+          await t.tap(find.text('Lưu lên bản đồ'));
+          await t.pumpAndSettle();
+          expect(sightPoint(well)?.position.latitude, 15.3712);
+          expect(sightPoint(well)?.category, 'sight');
           expect(t.takeException(), isNull);
           MapPoints.instance.debugSet({});
         }));

@@ -28,6 +28,7 @@ import 'package:lyson_go/features/sights/screens/sight_list_screen.dart';
 import 'package:lyson_go/features/trip/data/departure.dart';
 import 'package:lyson_go/features/trip/widgets/reminder_sheet.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'sight_names.dart';
 
 FerryTrip _trip(String depart, String from, int seats) => FerryTrip(
       depart: depart,
@@ -92,7 +93,7 @@ Widget _app(Widget child, {double scale = 1, bool scroll = true}) => MaterialApp
 List<String> _leftover(WidgetTester tester) {
   final names = RegExp('Tiếng Việt|Sa Kỳ|Lý Sơn|Bến Đình|Quảng Ngãi|Đảo Bé|ĐẢO BÉ|Tò Vò|Thới Lới|Chùa Hang|Hang Câu|'
       'Hoàng Sa|Đôi Ta Đi|Bờ Bãi|Bắc An Bình|Giếng Tiền|tò vò|Thiên Khổng Thạch Tự|Tết|Chùa Đục|Hòn Vung|An Vĩnh|'
-      'Chợ Huyện|Mường Thanh|Đại Dương|Hiệp Sĩ|Thôn [^,]+, [^,]+, tỉnh');
+      'Chợ Huyện|Mường Thanh|Đại Dương|Hiệp Sĩ|$sightNames|Thôn [^,]+, [^,]+, tỉnh');
   final viet = RegExp('[ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]', caseSensitive: false);
   return [
     for (final t in tester.widgetList<Text>(find.byType(Text)))

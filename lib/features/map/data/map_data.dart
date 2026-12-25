@@ -6,6 +6,7 @@ import '../../../core/data/contacts.dart';
 import '../../../core/services/language.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/open_hours.dart';
+import '../../sights/data/sights.dart' show sightById;
 import 'map_points.dart';
 
 class MapPoint {
@@ -50,7 +51,10 @@ class MapPoint {
 
   String get shownName {
     final o = _original;
-    return say(name, o?.name == name ? o?.english?.name ?? name : name);
+    if (o?.name == name) return say(name, o?.english?.name ?? name);
+    // Điểm đến có sẵn bài viết mà admin mới ghim: mượn tên tiếng Anh của bài viết.
+    final sight = sightById(id);
+    return say(name, sight?.name == name ? sight!.english.name : name);
   }
 
   String get shownDescription {
@@ -218,6 +222,74 @@ const builtInPoints = <MapPoint>[
     english: (
       name: 'Chùa Đục (pagoda)',
       description: 'A pagoda on the side of Giếng Tiền mountain, near Tò Vò Gate.',
+    ),
+  ),
+
+  MapPoint(
+    id: 'sight_giengtien',
+    name: 'Giếng Tiền',
+    category: 'sight',
+    position: LatLng(15.38456, 109.10344),
+    description: 'Miệng núi lửa tròn như đồng tiền. Lối lên miệng núi đang tạm đóng vì nguy cơ đá lở, hãy ngắm từ dưới.',
+    english: (
+      name: 'Giếng Tiền Volcano',
+      description: 'A round volcanic crater. The path up is closed because rocks may fall, so enjoy it from below.',
+    ),
+  ),
+  MapPoint(
+    id: 'sight_amlinhtu',
+    name: 'Âm Linh Tự',
+    category: 'sight',
+    // Theo GPS trong ảnh chụp cổng trên Wikimedia Commons, sai số vài chục mét.
+    position: LatLng(15.3803, 109.0963),
+    description: 'Nơi thờ những người lính Hoàng Sa không trở về. Vị trí gần đúng, theo nơi chụp ảnh.',
+    english: (
+      name: 'Âm Linh Tự Shrine',
+      description: 'A shrine for the Hoàng Sa sailors who never came home. The position is approximate.',
+    ),
+  ),
+  MapPoint(
+    id: 'sight_nhatrungbay',
+    name: 'Nhà trưng bày Hoàng Sa',
+    category: 'sight',
+    position: LatLng(15.37090, 109.11767),
+    description: 'Hơn 100 hiện vật, bản đồ cổ về đội Hoàng Sa. Hỏi giờ mở cửa trước khi đến.',
+    english: (
+      name: 'Hoàng Sa Fleet Museum',
+      description: 'More than 100 objects and old maps about the Hoàng Sa fleet. Ask about opening hours before you go.',
+    ),
+  ),
+  MapPoint(
+    id: 'sight_langtan',
+    name: 'Bộ xương cá Ông',
+    category: 'sight',
+    position: LatLng(15.37409, 109.10611),
+    description: 'Hai bộ xương cá voi rất lớn ở Lăng Tân. Hỏi xem có mở cửa không trước khi đến.',
+    english: (
+      name: 'Lăng Tân Whale Skeletons',
+      description: 'Two very large whale skeletons at Lăng Tân. Ask if the hall is open before you go.',
+    ),
+  ),
+  MapPoint(
+    id: 'sight_haidang',
+    name: 'Hải đăng Lý Sơn',
+    category: 'sight',
+    position: LatLng(15.38652, 109.14189),
+    description: 'Tháp đèn cao 45 m ở phía đông đảo. Hỏi người trực xem có cho khách lên không.',
+    english: (
+      name: 'Lý Sơn Lighthouse',
+      description: 'A tower 45 m tall on the east side of the island. Ask the staff whether visitors may go up.',
+    ),
+  ),
+  MapPoint(
+    id: 'sight_mucu',
+    name: 'Hòn Mù Cu',
+    category: 'sight',
+    position: LatLng(15.37978, 109.14517),
+    description: 'Hòn đảo đá nhỏ, nơi nhiều người đón bình minh. Đá ướt rất trơn.',
+    english: (
+      name: 'Hòn Mù Cu Islet',
+      description: 'A small rocky islet where many people watch the sunrise. Wet rocks are very slippery.',
     ),
   ),
 

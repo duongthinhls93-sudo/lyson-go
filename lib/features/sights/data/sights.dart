@@ -1,125 +1,9 @@
-import '../../../core/services/language.dart';
+import 'sight.dart';
+import 'sights_history.dart';
+import 'sights_nature.dart';
+import 'sights_temples.dart';
 
-/// Điểm đến nổi bật ở Lý Sơn.
-///
-/// Nội dung tự viết lại dựa trên các nguồn ghi trong [Sight.sources].
-/// Ảnh lấy từ Wikimedia Commons, có giấy phép tự do; phải giữ nguyên tên tác
-/// giả và giấy phép ([SightPhoto]) khi hiển thị.
-/// Không thêm giá vé, giờ mở cửa hay số liệu khi chưa có nguồn.
-class Sight {
-  final String id;
-  final String name;
-
-  /// Dòng ngắn dưới tên, dùng ở thẻ Trang chủ.
-  final String sub;
-
-  /// Vị trí mô tả bằng lời, ví dụ "Phía tây bắc Đảo Lớn".
-  final String area;
-  final String intro;
-  final List<String> facts;
-  final List<String> tips;
-  final List<SightPhoto> photos;
-
-  /// Ảnh nhỏ cho thẻ ở Trang chủ (nhẹ hơn ảnh lớn).
-  final String? thumb;
-  final List<SightSource> sources;
-
-  /// Id điểm trên bản đồ (map_data.dart). Null nếu không gắn với một điểm.
-  final String? mapPointId;
-  final SightEnglish english;
-
-  const Sight({
-    required this.id,
-    required this.name,
-    required this.sub,
-    required this.area,
-    required this.intro,
-    this.facts = const [],
-    this.tips = const [],
-    this.photos = const [],
-    this.thumb,
-    this.sources = const [],
-    this.mapPointId,
-    required this.english,
-  });
-
-  bool get hasPhoto => photos.isNotEmpty;
-
-  // Chữ theo thứ tiếng khách đang chọn.
-  String get shownName => say(name, english.name);
-  String get shownSub => say(sub, english.sub);
-  String get shownArea => say(area, english.area);
-  String get shownIntro => say(intro, english.intro);
-  List<String> get shownFacts => AppLanguage.english ? english.facts : facts;
-  List<String> get shownTips => AppLanguage.english ? english.tips : tips;
-
-}
-
-/// Bản tiếng Anh. Khi sửa tiếng Việt phải sửa cả ở đây.
-/// [name] và [sub] trùng với bài nghe (tools/audio/scripts_en.json).
-class SightEnglish {
-  final String name;
-  final String sub;
-  final String area;
-  final String intro;
-  final List<String> facts;
-  final List<String> tips;
-
-  const SightEnglish({
-    required this.name,
-    required this.sub,
-    required this.area,
-    required this.intro,
-    this.facts = const [],
-    this.tips = const [],
-  });
-}
-
-class SightPhoto {
-  final String asset;
-  final String author;
-  final String license;
-  final String licenseUrl;
-
-  /// Trang gốc của ảnh trên Wikimedia Commons.
-  final String sourceUrl;
-
-  const SightPhoto({
-    required this.asset,
-    required this.author,
-    required this.license,
-    required this.licenseUrl,
-    required this.sourceUrl,
-  });
-
-  String get shownLicense => license == publicDomain ? say(license, 'Public domain') : license;
-}
-
-const publicDomain = 'Phạm vi công cộng';
-
-class SightSource {
-  final String title;
-  final String url;
-
-  /// Tên tiếng Anh. Null thì tra trong bảng dịch chung.
-  final String? english;
-  const SightSource(this.title, this.url, [this.english]);
-
-  String get shownTitle => say(title, english ?? tr(title));
-}
-
-const _ccBy3 = 'https://creativecommons.org/licenses/by/3.0/';
-const _ccBySa3 = 'https://creativecommons.org/licenses/by-sa/3.0/';
-const _ccBySa4 = 'https://creativecommons.org/licenses/by-sa/4.0/';
-const _pdMark = 'https://creativecommons.org/publicdomain/mark/1.0/';
-const _commons = 'https://commons.wikimedia.org/wiki/File:';
-
-/// Đo tuổi đá bazan: Lý Sơn khoảng 1,1–0,9 triệu năm và 0,4 triệu năm.
-const basaltStudy = SightSource('Nghiên cứu bazan ven biển Việt Nam (2025, tiếng Anh)',
-    'https://www.sciencedirect.com/science/article/abs/pii/S1367912025000045', 'Study of basalts along the coast of Vietnam (2025)');
-
-const _wikiLySon = SightSource('Wikipedia: Lý Sơn', 'https://vi.wikipedia.org/wiki/L%C3%BD_S%C6%A1n',
-    'Wikipedia: Lý Sơn (in Vietnamese)');
+export 'sight.dart';
 
 const sights = <Sight>[
   Sight(
@@ -131,14 +15,17 @@ const sights = <Sight>[
         'Nơi đây nổi tiếng với nước biển xanh trong, bãi cát nhỏ xen giữa những ghềnh đá '
         'bazan sẫm màu.',
     facts: [
-      'Thuộc thôn Bắc An Bình, đặc khu Lý Sơn.',
+      'Thuộc thôn Bắc An Bình, đặc khu Lý Sơn. Đảo rộng 0,69 km², có hơn 100 hộ dân.',
+      'Nơi nên ghé: Bãi Hang, Hòn Đụn, Mom Tàu và làng bích họa.',
+      'Đảo không có nước ngầm. Người dân hứng nước mưa vào những chiếc lu lớn cạnh nhà.',
       'Trên đảo có một vòm đá nhỏ, thường được gọi là "Cổng Tò Vò mini".',
     ],
     tips: [
-      'Đi tàu hoặc ca nô từ Đảo Lớn. Giờ chạy và giá vé thay đổi theo mùa, '
+      'Ca nô từ Đảo Lớn chạy khoảng 12–15 phút. Giờ chạy và giá vé thay đổi theo mùa, '
           'cần kiểm tra lại tại cảng trước khi đi.',
       'Khi biển động, tàu ra Đảo Bé có thể tạm dừng.',
       'Ghềnh đá sắc và trơn: nên mang giày đi biển.',
+      'Nước ngọt trên đảo rất quý: hãy dùng tiết kiệm và mang rác về Đảo Lớn.',
     ],
     thumb: 'assets/images/sights/daobe_thumb.webp',
     photos: [
@@ -146,23 +33,26 @@ const sights = <Sight>[
         asset: 'assets/images/sights/daobe_1.webp',
         author: 'Đôi Ta Đi',
         license: 'CC BY-SA 4.0',
-        licenseUrl: _ccBySa4,
-        sourceUrl: '${_commons}B%C3%A3i_t%E1%BA%AFm_%C4%91%E1%BA%A3o_b%C3%A9_L%C3%BD_S%C6%A1n.jpg',
+        licenseUrl: ccBySa4,
+        sourceUrl: '${commons}B%C3%A3i_t%E1%BA%AFm_%C4%91%E1%BA%A3o_b%C3%A9_L%C3%BD_S%C6%A1n.jpg',
       ),
       SightPhoto(
         asset: 'assets/images/sights/daobe_2.webp',
         author: 'Đôi Ta Đi',
         license: 'CC BY-SA 4.0',
-        licenseUrl: _ccBySa4,
-        sourceUrl: '${_commons}M%E1%BB%99t_g%C3%B3c_%C4%91%E1%BA%A3o_b%C3%A9_l%C3%BD_s%C6%A1n.jpg',
+        licenseUrl: ccBySa4,
+        sourceUrl: '${commons}M%E1%BB%99t_g%C3%B3c_%C4%91%E1%BA%A3o_b%C3%A9_l%C3%BD_s%C6%A1n.jpg',
       ),
     ],
+    group: SightGroup.smallIsland,
+    bestTime: 'Tháng 4 đến tháng 8, biển êm',
     sources: [
-      _wikiLySon,
+      handbook,
+      vne48,
+      wikiLySon,
       SightSource('Wikipedia: Cổng Tò Vò (Lý Sơn)', 'https://vi.wikipedia.org/wiki/C%E1%BB%95ng_T%C3%B2_V%C3%B2_(L%C3%BD_S%C6%A1n)',
           'Wikipedia: Tò Vò Gate (in Vietnamese)'),
     ],
-    mapPointId: 'sight_daobe',
     english: SightEnglish(
       name: 'Đảo Bé (Small Island)',
       sub: 'Clear blue water',
@@ -170,15 +60,20 @@ const sights = <Sight>[
       intro: 'Đảo Bé, once called Bờ Bãi, is a small island just north of the main island. It is '
           'known for its clear blue water and small sandy beaches between dark basalt rocks.',
       facts: [
-        'It belongs to Bắc An Bình village, in the Lý Sơn special zone.',
+        'It belongs to Bắc An Bình village, in the Lý Sơn special zone. The island covers 0.69 km² '
+            'and has more than 100 households.',
+        'Places to stop: Bãi Hang beach, Hòn Đụn, Mom Tàu and the mural village.',
+        'There is no groundwater here. People collect rain in the large jars you see next to houses.',
         'The island has a small rock arch, often called the "mini Tò Vò Gate".',
       ],
       tips: [
-        'Take a boat from the main island. Times and fares change with the season, so check at '
-            'the port before you go.',
+        'The speedboat from the main island takes about 12–15 minutes. Times and fares change with '
+            'the season, so check at the port before you go.',
         'When the sea is rough, boats to Đảo Bé may stop running.',
         'The rocks are sharp and slippery. Bring water shoes.',
+        'Fresh water is precious here. Use little of it, and take your trash back to the main island.',
       ],
+      bestTime: 'April to August, when the sea is calm',
     ),
   ),
   Sight(
@@ -190,13 +85,16 @@ const sights = <Sight>[
         'Giếng Tiền. Về sau sóng biển bào mòn lớp đá yếu ở giữa, để lại cổng đá có hình '
         'giống tổ con tò vò. Đây là nơi nhiều người chọn để ngắm hoàng hôn.',
     facts: [
-      'Cổng đá dài khoảng 20 m. Chiều cao thay đổi theo mực thủy triều.',
+      'Vòm cao khoảng 3,5 m, chỗ rộng nhất khoảng 8 m, chỗ hẹp nhất khoảng 1,5 m. Chiều cao '
+          'nhìn thấy thay đổi theo thủy triều.',
+      'Chiều dài được ghi khác nhau: Wikipedia ghi khoảng 20 m, cẩm nang Lý Sơn ghi hơn 40 m.',
+      'Đây có thể là phần còn sót lại của một dải dung nham bị sóng biển mài phẳng khoảng 4.000 năm trước.',
       'Quanh cổng là thềm đá bazan, bãi đá và rạn san hô.',
-      'Được xếp hạng di tích quốc gia (danh lam thắng cảnh) tháng 9/2025.',
     ],
     tips: [
       'Thềm đá bazan có thể trơn và sắc: nên mang giày bám tốt.',
       'Chú ý sóng khi đứng sát mép đá, nhất là lúc thủy triều lên.',
+      'Đừng leo lên vòm: đá vẫn đang bị sóng bào mòn.',
     ],
     thumb: 'assets/images/sights/tovo_thumb.webp',
     photos: [
@@ -204,15 +102,19 @@ const sights = <Sight>[
         asset: 'assets/images/sights/tovo_1.webp',
         author: 'minhphuc_99kdd',
         license: publicDomain,
-        licenseUrl: _pdMark,
-        sourceUrl: '${_commons}Ly_Son_Islands_(15006161705).jpg',
+        licenseUrl: pdMark,
+        sourceUrl: '${commons}Ly_Son_Islands_(15006161705).jpg',
       ),
     ],
+    group: SightGroup.nature,
+    heritage: Heritage.national,
+    listedIn: 2025,
+    bestTime: 'Hoàng hôn',
     sources: [
+      handbook,
       SightSource('Wikipedia: Cổng Tò Vò (Lý Sơn)', 'https://vi.wikipedia.org/wiki/C%E1%BB%95ng_T%C3%B2_V%C3%B2_(L%C3%BD_S%C6%A1n)',
           'Wikipedia: Tò Vò Gate (in Vietnamese)'),
     ],
-    mapPointId: 'sight_tovo',
     english: SightEnglish(
       name: 'Tò Vò Gate',
       sub: 'Sunset by the sea',
@@ -222,14 +124,18 @@ const sights = <Sight>[
           'shaped like the nest of a mud wasp, which is called tò vò in Vietnamese. Many people '
           'come here to watch the sunset.',
       facts: [
-        'The arch is about 20 m long. Its height above the water changes with the tide.',
+        'The arch is about 3.5 m high, 8 m wide at its widest and 1.5 m at its narrowest. How much '
+            'you see depends on the tide.',
+        'Sources give different lengths: about 20 m on Wikipedia, more than 40 m in the Lý Sơn handbook.',
+        'It may be the remains of a strip of lava that the sea wore flat about 4,000 years ago.',
         'Around it are basalt ledges, rocky beaches and coral reefs.',
-        'It was listed as a national scenic site in September 2025.',
       ],
       tips: [
         'The basalt can be slippery and sharp. Wear shoes with a good grip.',
         'Watch the waves when you stand near the edge, especially when the tide is rising.',
+        'Do not climb the arch. The sea is still wearing it away.',
       ],
+      bestTime: 'Sunset',
     ),
   ),
   Sight(
@@ -241,8 +147,11 @@ const sights = <Sight>[
         'Lý Sơn, dưới vách đá cao gần 20 m. Sân chùa nhìn thẳng ra biển, quanh sân có '
         'những cây bàng biển lâu năm.',
     facts: [
-      'Hang sâu khoảng 24 m, rộng khoảng 20 m, trần cao khoảng 3,2 m.',
-      'Được xếp hạng thắng cảnh quốc gia năm 1994.',
+      'Hang sâu khoảng 24 m, rộng khoảng 20 m, trần cao khoảng 3,2 m. Từ sân phải đi xuống '
+          'khoảng 10 bậc để vào hang.',
+      'Trong chùa còn nhiều bệ thờ bằng đá của người Chăm.',
+      'Trên vách đá trước cửa có mạch nước ngọt nhỏ giọt suốt ngày đêm. Trong sân có những cây '
+          'bàng vuông hơn 100 tuổi.',
       'Theo tài liệu, nơi đây vốn là đền thờ của người Chăm. Khi người Việt đến khai '
           'phá đảo vào thế kỷ 17, hang trở thành nơi thờ Phật.',
     ],
@@ -256,29 +165,35 @@ const sights = <Sight>[
         asset: 'assets/images/sights/chuahang_1.webp',
         author: 'Kim Yong Soo (Panoramio)',
         license: 'CC BY 3.0',
-        licenseUrl: _ccBy3,
-        sourceUrl: '${_commons}Ly_Son_Island_23_-_panoramio.jpg',
+        licenseUrl: ccBy3,
+        sourceUrl: '${commons}Ly_Son_Island_23_-_panoramio.jpg',
       ),
       SightPhoto(
         asset: 'assets/images/sights/chuahang_2.webp',
         author: 'Kim Yong Soo (Panoramio)',
         license: 'CC BY 3.0',
-        licenseUrl: _ccBy3,
-        sourceUrl: '${_commons}Ly_Son_Island_22_-_panoramio.jpg',
+        licenseUrl: ccBy3,
+        sourceUrl: '${commons}Ly_Son_Island_22_-_panoramio.jpg',
       ),
       SightPhoto(
         asset: 'assets/images/sights/chuahang_3.webp',
         author: 'Kim Yong Soo (Panoramio)',
         license: 'CC BY 3.0',
-        licenseUrl: _ccBy3,
-        sourceUrl: '${_commons}Ly_Son_Island_26_-_panoramio.jpg',
+        licenseUrl: ccBy3,
+        sourceUrl: '${commons}Ly_Son_Island_26_-_panoramio.jpg',
       ),
     ],
+    group: SightGroup.temple,
+    heritage: Heritage.national,
+    listedIn: 1994,
     sources: [
+      handbook,
+      SightSource('VnExpress: Ngôi chùa 400 tuổi nằm trong hang núi lửa',
+          'https://vnexpress.net/ngoi-chua-400-tuoi-nam-trong-hang-nui-lua-3983260.html',
+          'VnExpress: A 400-year-old pagoda in a volcanic cave (in Vietnamese)'),
       SightSource('Wikipedia: Chùa Hang (Quảng Ngãi)', 'https://vi.wikipedia.org/wiki/Ch%C3%B9a_Hang_(Qu%E1%BA%A3ng_Ng%C3%A3i)',
           'Wikipedia: Chùa Hang (in Vietnamese)'),
     ],
-    mapPointId: 'sight_chuahang',
     english: SightEnglish(
       name: 'Chùa Hang (Cave Pagoda)',
       sub: 'A pagoda inside a cave',
@@ -287,8 +202,11 @@ const sights = <Sight>[
           'under a cliff almost 20 m high. The courtyard looks straight out to the sea, with old '
           'sea almond trees around it.',
       facts: [
-        'The cave is about 24 m deep and 20 m wide. The ceiling is about 3.2 m high.',
-        'It was listed as a national scenic site in 1994.',
+        'The cave is about 24 m deep and 20 m wide. The ceiling is about 3.2 m high. About 10 steps '
+            'lead down from the courtyard into the cave.',
+        'Many stone altars made by the Cham people are still inside.',
+        'A freshwater spring drips from the cliff by the entrance day and night. The box fruit trees '
+            'in the courtyard are more than 100 years old.',
         'According to historical documents, this was once a temple of the Cham people. When '
             'Vietnamese settlers came to the island in the 17th century, the cave became a place to '
             'worship Buddha.',
@@ -310,12 +228,15 @@ const sights = <Sight>[
         'bao quát đảo và biển.',
     facts: [
       'Đỉnh cao khoảng 169 m, là điểm cao nhất đảo.',
+      'Núi có hai miệng. Miệng lớn rộng khoảng 1 km. Miệng nhỏ rộng khoảng 500 m, nay là hồ trữ nước ngọt cho đảo.',
+      'Trên núi có cột cờ Tổ quốc cao 20 m, nhìn ra biển.',
       'Phần lớn đảo hình thành khoảng 1 triệu năm trước, theo kết quả đo tuổi đá.',
       'Sỏi núi Thới Lới được người dân rải lên ruộng, góp phần tạo nên vị riêng của tỏi Lý Sơn.',
     ],
     tips: [
       'Đường lên dốc, nhiều khúc cua gấp: người chưa quen lái xe máy nên đi xe điện.',
       'Mang theo nước và mũ che nắng.',
+      'Lên trước bình minh hoặc hoàng hôn khoảng nửa giờ để có chỗ đứng đẹp và kịp xuống khi trời còn sáng.',
     ],
     thumb: 'assets/images/sights/thoiloi_thumb.webp',
     photos: [
@@ -323,13 +244,30 @@ const sights = <Sight>[
         asset: 'assets/images/sights/thoiloi_1.webp',
         author: 'Nghiem DangVi (Panoramio)',
         license: 'CC BY 3.0',
-        licenseUrl: _ccBy3,
-        sourceUrl: '${_commons}H%E1%BB%93_Th%E1%BB%9Bi_L%E1%BB%9Bi_(An_H%E1%BA%A3i-L%C3%BD_S%C6%A1n-Qu%E1%BA%A3ng_Ng%C3%A3i)_-_panoramio.jpg',
+        licenseUrl: ccBy3,
+        sourceUrl: '${commons}H%E1%BB%93_Th%E1%BB%9Bi_L%E1%BB%9Bi_(An_H%E1%BA%A3i-L%C3%BD_S%C6%A1n-Qu%E1%BA%A3ng_Ng%C3%A3i)_-_panoramio.jpg',
+      ),
+      SightPhoto(
+        asset: 'assets/images/sights/thoiloi_2.webp',
+        author: 'minhphuc_99kdd',
+        license: publicDomain,
+        licenseUrl: pdMark,
+        sourceUrl: '${commons}Ly_Son_Islands_(14817868968).jpg',
+        caption: ('Vách núi và cột cờ', 'The cliff and the flagpole'),
       ),
     ],
+    group: SightGroup.nature,
+    heritage: Heritage.national,
+    listedIn: 2020,
+    bestTime: 'Bình minh hoặc hoàng hôn',
+    notice: 'Đừng bước qua lan can ra sát mép vực để chụp ảnh. Chính quyền Lý Sơn đã cảnh báo việc này trong năm 2026.',
     sources: [
+      handbook,
+      vne48,
+      SightSource('Znews: Lý Sơn cảnh báo (2026)', 'https://znews.vn/ly-son-canh-bao-post1653611.html',
+          'Znews: Lý Sơn safety warning, 2026 (in Vietnamese)'),
       basaltStudy,
-      _wikiLySon,
+      wikiLySon,
       SightSource('OpenStreetMap: Núi Thới Lới', 'https://www.openstreetmap.org/#map=16/15.3842/109.1263',
           'OpenStreetMap: Thới Lới'),
       SightSource('Wikipedia (tiếng Anh): Lý Sơn', 'https://en.wikipedia.org/wiki/L%C3%BD_S%C6%A1n',
@@ -337,7 +275,6 @@ const sights = <Sight>[
       SightSource('Wikipedia: Tỏi Lý Sơn', 'https://vi.wikipedia.org/wiki/T%E1%BB%8Fi_L%C3%BD_S%C6%A1n',
           'Wikipedia: Lý Sơn garlic (in Vietnamese)'),
     ],
-    mapPointId: 'sight_thoiloi',
     english: SightEnglish(
       name: 'Thới Lới Peak',
       sub: 'The highest volcano on the island',
@@ -347,6 +284,9 @@ const sights = <Sight>[
           'the sea.',
       facts: [
         'The peak is about 169 m high, the highest point on the island.',
+        'The mountain has two craters. The large one is about 1 km across. The small one is about '
+            '500 m across and now holds a lake that stores fresh water for the island.',
+        'A national flagpole, 20 m tall, stands on the mountain and looks out to sea.',
         'Most of the island formed about 1 million years ago, based on dating of the rocks.',
         'Farmers spread gravel from Thới Lới on their fields. It helps give Lý Sơn garlic its '
             'special taste.',
@@ -355,7 +295,11 @@ const sights = <Sight>[
         'The road up is steep, with many sharp bends. If you are not used to riding a motorbike, '
             'take an electric car.',
         'Bring water and a sun hat.',
+        'Come about half an hour before sunrise or sunset to find a good spot, and ride down while there is still light.',
       ],
+      bestTime: 'Sunrise or sunset',
+      notice: 'Do not step past the railing to the edge of the cliff for a photo. The Lý Sơn authorities '
+          'warned visitors about this in 2026.',
     ),
   ),
   Sight(
@@ -381,24 +325,26 @@ const sights = <Sight>[
         asset: 'assets/images/sights/toi_1.webp',
         author: 'BertholdD',
         license: 'CC BY-SA 3.0',
-        licenseUrl: _ccBySa3,
-        sourceUrl: '${_commons}Ly_Son1.jpg',
+        licenseUrl: ccBySa3,
+        sourceUrl: '${commons}Ly_Son1.jpg',
       ),
       SightPhoto(
         asset: 'assets/images/sights/toi_2.webp',
         author: 'minhphuc_99kdd',
         license: publicDomain,
-        licenseUrl: _pdMark,
-        sourceUrl: '${_commons}Ly_Son_Islands_(14983179006).jpg',
+        licenseUrl: pdMark,
+        sourceUrl: '${commons}Ly_Son_Islands_(14983179006).jpg',
       ),
       SightPhoto(
         asset: 'assets/images/sights/toi_3.webp',
         author: 'BertholdD',
         license: 'CC BY-SA 3.0',
-        licenseUrl: _ccBySa3,
-        sourceUrl: '${_commons}Ly_Son_irrigation.jpg',
+        licenseUrl: ccBySa3,
+        sourceUrl: '${commons}Ly_Son_irrigation.jpg',
       ),
     ],
+    group: SightGroup.life,
+    bestTime: 'Từ tháng 10 đến tháng 2, ruộng còn xanh',
     sources: [
       SightSource('Wikipedia: Tỏi Lý Sơn', 'https://vi.wikipedia.org/wiki/T%E1%BB%8Fi_L%C3%BD_S%C6%A1n',
           'Wikipedia: Lý Sơn garlic (in Vietnamese)'),
@@ -421,27 +367,57 @@ const sights = <Sight>[
             'do not step into the fields.',
         'Ask for the price per kilogram before you buy garlic.',
       ],
+      bestTime: 'October to February, when the fields are green',
     ),
   ),
   Sight(
     id: 'sight_hangcau',
     name: 'Hang Câu',
-    sub: 'Hang đá ven biển',
+    sub: 'Bãi biển dưới vách đá',
     area: 'Bờ biển phía bắc, dưới chân núi Thới Lới',
-    intro: 'Hang đá ven biển nằm dưới chân núi Thới Lới, phía đông Chùa Hang. '
-        'Ảnh và thông tin chi tiết đang được bổ sung.',
+    intro: 'Hang Câu nối tiếp Chùa Hang về phía đông. Một bên là vách núi cao dựng đứng, bị sóng và '
+        'gió bào thành từng lớp. Một bên là biển xanh và bãi cát trắng.',
+    facts: [
+      'Sóng khoét sâu vào chân vách, tạo thành những hõm đá lớn.',
+      'Tên gọi có hai cách giải thích: vùng biển này nhiều rau câu, loại tảo dùng nấu xu xoa; '
+          'hoặc vì người dân hay ra ghềnh đá ngồi câu cá.',
+      'Phía nam là bãi tắm rộng, có rạn san hô. Khách có thể lặn ngắm san hô và chèo thuyền kayak.',
+    ],
+    tips: [
+      'Đừng đứng lâu sát chân vách đá, nhất là sau mưa lớn.',
+      'Ghềnh đá trơn: mang giày bám tốt và chú ý sóng.',
+      'Bãi ít bóng râm: mang theo nước, mũ và kem chống nắng.',
+    ],
+    group: SightGroup.nature,
+    bestTime: 'Sáng sớm hoặc chiều mát',
     sources: [
+      handbook,
+      vne48,
       SightSource('OpenStreetMap: Hang Câu', 'https://www.openstreetmap.org/#map=17/15.3888/109.1340'),
     ],
-    mapPointId: 'sight_hangcau',
     english: SightEnglish(
       name: 'Hang Câu Cave',
-      sub: 'A cave by the sea',
+      sub: 'A beach under a cliff',
       area: 'North coast, at the foot of Thới Lới',
-      intro: 'A seaside cave at the foot of Thới Lới mountain, east of Chùa Hang. Photos and more '
-          'details are on the way.',
+      intro: 'Hang Câu lies just east of Chùa Hang. On one side is a tall, steep cliff that waves and wind '
+          'have carved into layers. On the other side are blue water and white sand.',
+      facts: [
+        'The sea has cut deep hollows into the foot of the cliff.',
+        'There are two stories about the name. One says it comes from rau câu, a seaweed used to make '
+            'jelly. The other says it comes from the word for fishing, because people fish from the rocks.',
+        'To the south is a wide beach with a coral reef. You can snorkel and paddle a kayak.',
+      ],
+      tips: [
+        'Do not stay long right under the cliff, especially after heavy rain.',
+        'The rocks are slippery. Wear shoes with a good grip and watch the waves.',
+        'There is little shade. Bring water, a hat and sunscreen.',
+      ],
+      bestTime: 'Early morning or late afternoon',
     ),
   ),
+  ...natureSights,
+  ...historySights,
+  ...templeSights,
 ];
 
 Sight? sightById(String id) {

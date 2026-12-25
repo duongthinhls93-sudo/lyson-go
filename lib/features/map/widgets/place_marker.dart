@@ -8,6 +8,7 @@ import '../../../core/services/language.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/vi_text.dart';
 import '../../../core/widgets/pressable.dart';
+import '../../sights/data/sights.dart' show sightById;
 import '../data/map_data.dart';
 
 /// Biểu tượng của điểm trên bản đồ, hợp với từng nơi.
@@ -17,7 +18,12 @@ IconData pointIcon(MapPoint point) => switch (point.id) {
       'sight_thoiloi' => LucideIcons.mountain,
       'sight_hangcau' => LucideIcons.waves,
       'sight_tovo' => LucideIcons.sunset,
-      _ => _iconByName(point.name) ?? mapLayers[point.category]?.icon ?? LucideIcons.mapPin,
+      'sight_mucu' => LucideIcons.sunrise,
+      'sight_haidang' => LucideIcons.towerControl,
+      'sight_langtan' => LucideIcons.fish,
+      'sight_nhatrungbay' || 'sight_amlinhtu' => LucideIcons.sailboat,
+      'sight_giengtien' => LucideIcons.mountain,
+      _ => sightById(point.id)?.group.icon ?? _iconByName(point.name) ?? mapLayers[point.category]?.icon ?? LucideIcons.mapPin,
     };
 
 /// Điểm admin thêm chỉ cần đặt tên đúng là có biểu tượng hợp.
@@ -53,11 +59,19 @@ const _dot = 48.0;
 /// [side] là phía đặt tên, null thì không hiện tên. [center] và [label] là chỗ của chấm và của tên trên màn hình.
 typedef PlacedGroup = ({List<MapPoint> points, AxisDirection? side, Offset center, Rect? label});
 
-/// Điểm tham quan và bến cảng được ưu tiên giữ riêng và giữ tên.
-bool _isMain(MapPoint p) => p.category == 'sight' || p.category == 'service';
+/// Điểm tham quan chính, luôn giữ tên khi nhìn cả đảo.
+const _headline = {
+  'sight_daobe', 'sight_tovo', 'sight_chuahang', 'sight_thoiloi', 'sight_hangcau', 'sight_chuaduc', //
+};
+
+/// Điểm tham quan chính và bến cảng được ưu tiên giữ riêng và giữ tên. Các điểm đến còn lại
+/// gộp vào cụm khi nhìn cả đảo, phóng to thì tách ra, để bản đồ lúc mới mở không rối.
+bool _isMain(MapPoint p) =>
+    p.category == 'service' || p.category == 'sight' && (_headline.contains(p.id) || sightById(p.id) == null);
 
 /// Khoảng cách đủ để bấm trúng từng chấm. Hai điểm chính chỉ cần không đè lên nhau.
-const _apart = 44.0, _mainApart = 28.0;
+/// Điểm đến khác nằm cạnh điểm chính thì gộp sớm hơn, để điểm chính còn chỗ ghi tên.
+const _apart = 44.0, _mainApart = 28.0, _besideMain = 56.0;
 
 /// Ở mức phóng to nhất, các điểm gần hơn chừng này mét vẫn dính vào nhau.
 const inseparableMeters = 26.0;
@@ -66,8 +80,12 @@ const inseparableMeters = 26.0;
 /// Cổng Tò Vò hay bến cảng không bị kéo lệch theo mấy điểm phụ bên cạnh.
 List<MapPoint> _anchors(List<MapPoint> group) {
   final main = group.where(_isMain).toList();
-  return main.isEmpty ? group : main;
+  final sights = main.isEmpty ? group.where((p) => p.category == 'sight').toList() : main;
+  return sights.isEmpty ? group : sights;
 }
+
+/// Điểm chính, điểm đến khác, rồi các nơi còn lại. Cụm gọi theo điểm đứng đầu.
+int _rank(MapPoint p) => _isMain(p) ? 0 : (p.category == 'sight' ? 1 : 2);
 
 /// Chỗ đặt cụm trên màn hình.
 Offset groupCenter(List<MapPoint> group, Offset Function(MapPoint) at) {
@@ -82,13 +100,19 @@ List<List<MapPoint>> groupPoints(List<MapPoint> points, {required Offset Functio
     for (final p in points)
       if (p.id != selectedId) (points: [p], center: at(p), main: _isMain(p)),
   ];
+  double reach(List<MapPoint> a, bool aMain, List<MapPoint> b, bool bMain) {
+    if (aMain && bMain) return _mainApart;
+    bool sights(List<MapPoint> g) => g.every((p) => p.category == 'sight');
+    return aMain != bMain && sights(aMain ? b : a) ? _besideMain : _apart;
+  }
+
   while (true) {
     (int, int)? best;
     var least = double.infinity;
     for (var i = 0; i < groups.length; i++) {
       for (var k = i + 1; k < groups.length; k++) {
         final d = (groups[i].center - groups[k].center).distance;
-        if (d < least && d < (groups[i].main && groups[k].main ? _mainApart : _apart)) {
+        if (d < least && d < reach(groups[i].points, groups[i].main, groups[k].points, groups[k].main)) {
           least = d;
           best = (i, k);
         }
@@ -102,14 +126,14 @@ List<List<MapPoint>> groupPoints(List<MapPoint> points, {required Offset Functio
   }
   return [
     for (final p in points) if (p.id == selectedId) [p],
-    for (final g in groups) [...g.points.where(_isMain), ...g.points.where((p) => !_isMain(p))],
+    for (final g in groups) [for (var r = 0; r < 3; r++) ...g.points.where((p) => _rank(p) == r)],
   ];
 }
 
-/// Tên ghi cạnh chấm. Cụm có điểm chính thì gọi theo điểm đó, cùng loại thì gọi tên loại.
+/// Tên ghi cạnh chấm. Cụm có điểm đến hoặc bến cảng thì gọi theo điểm đó, cùng loại thì gọi tên loại.
 String groupLabel(List<MapPoint> group) {
   final first = group.first;
-  if (group.length == 1 || _isMain(first)) return first.mapLabel;
+  if (group.length == 1 || _rank(first) < 2) return first.mapLabel;
   return group.every((p) => p.category == first.category) ? first.layerName : '';
 }
 

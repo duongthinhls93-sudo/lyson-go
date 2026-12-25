@@ -12,6 +12,7 @@ import '../../sights/data/sights.dart';
 import '../../trip/data/departure.dart' show vnNow;
 import '../../trip/data/trip_plan.dart' show isoDate;
 import 'chat_knowledge.dart';
+import 'chat_sights.dart';
 import 'chat_smart.dart';
 
 class ChatMessage {
@@ -111,7 +112,7 @@ class ChatService {
   static KnowledgeEntry? _best(int Function(KnowledgeEntry) scoreOf) {
     KnowledgeEntry? best;
     var bestScore = 0;
-    for (final entry in [...knowledgeBase, ...helpEntries]) {
+    for (final entry in [...knowledgeBase, ...sightEntries, ...helpEntries]) {
       final score = scoreOf(entry);
       // Hỏi chuyện khẩn cấp thì luôn trả lời số khẩn cấp trước.
       if (score > 0 && entry.live == LiveTopic.emergency) return entry;
@@ -166,6 +167,8 @@ class ChatService {
         final s = sightById(e.sightId!)!;
         return [
           s.shownIntro,
+          if (s.shownNotice case final n?) n,
+          if (s.shownBestTime case final t?) say('Nên đến: $t.', 'Best time: $t.'),
           if (s.shownTips.isNotEmpty) s.shownTips.map((t) => '• $t').join('\n'),
         ].join('\n\n');
     }

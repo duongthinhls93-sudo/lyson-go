@@ -15,6 +15,8 @@ import '../../map/data/map_data.dart';
 import '../../map/data/map_focus.dart';
 import '../../map/data/map_points.dart';
 import '../../map/widgets/place_marker.dart';
+import '../../sights/data/nearby_sights.dart';
+import '../../sights/data/sights.dart';
 import '../../../core/widgets/home_leading.dart';
 
 /// Admin xem, thêm, sửa và xoá điểm trên bản đồ.
@@ -34,8 +36,9 @@ class _MapPointsScreenState extends State<MapPointsScreen> {
     if (Account.instance.isSignedIn) _points.refresh(force: true);
   }
 
-  void _edit([MapPoint? point, Place? place]) => Navigator.of(context).push(
-        MaterialPageRoute<void>(fullscreenDialog: true, builder: (_) => MapPointForm(point: point, place: place)),
+  void _edit([MapPoint? point, Place? place, Sight? sight]) => Navigator.of(context).push(
+        MaterialPageRoute<void>(
+            fullscreenDialog: true, builder: (_) => MapPointForm(point: point, place: place, sight: sight)),
       );
 
   @override
@@ -47,6 +50,7 @@ class _MapPointsScreenState extends State<MapPointsScreen> {
         final missing =
             allPlaces.where((p) => mapLayers.containsKey(p.category) && pointOf(p.id) == null).toList();
         final hidden = builtInPoints.where((p) => _points.isHidden(p.id)).toList();
+        final noPin = sights.where((s) => sightPoint(s) == null && !_points.isHidden(s.id)).toList();
         return Scaffold(
           appBar: AppBar(leading: homeLeading(context, to: '/admin'), title: const Text('Điểm trên bản đồ')),
           floatingActionButton: signedIn
@@ -83,6 +87,24 @@ class _MapPointsScreenState extends State<MapPointsScreen> {
                           leading: const Icon(LucideIcons.mapPinOff, size: 22, color: AppColors.muted),
                           title: Text(p.name, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
                           subtitle: Text(p.address, style: const TextStyle(fontSize: 13, color: AppColors.muted)),
+                          trailing: const Icon(LucideIcons.mapPinPlus, size: 19, color: AppColors.teal),
+                        ),
+                    ],
+                    if (noPin.isNotEmpty) ...[
+                      _title('Điểm đến chưa có vị trí (${noPin.length})'),
+                      const Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 16),
+                        child: Text(
+                          'Ghim xong, trang của điểm đó tự có nút "Xem trên bản đồ" và danh sách điểm gần đây.',
+                          style: TextStyle(fontSize: 13, height: 1.4, color: AppColors.muted),
+                        ),
+                      ),
+                      for (final s in noPin)
+                        ListTile(
+                          onTap: () => _edit(null, null, s),
+                          leading: Icon(s.group.icon, size: 22, color: AppColors.muted),
+                          title: Text(s.name, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
+                          subtitle: Text(s.area, style: const TextStyle(fontSize: 13, color: AppColors.muted)),
                           trailing: const Icon(LucideIcons.mapPinPlus, size: 19, color: AppColors.teal),
                         ),
                     ],
@@ -143,7 +165,10 @@ class MapPointForm extends StatefulWidget {
 
   /// Thêm vị trí cho một cơ sở đã có trong app: điền sẵn tên, loại, số điện thoại.
   final Place? place;
-  const MapPointForm({super.key, this.point, this.place});
+
+  /// Thêm vị trí cho một điểm đến đã có bài viết: ghim lấy luôn mã của điểm đó.
+  final Sight? sight;
+  const MapPointForm({super.key, this.point, this.place, this.sight});
 
   @override
   State<MapPointForm> createState() => _MapPointFormState();
@@ -151,10 +176,10 @@ class MapPointForm extends StatefulWidget {
 
 class _MapPointFormState extends State<MapPointForm> {
   late final _old = widget.point;
-  late String _category = _old?.category ?? widget.place?.category ?? 'util';
+  late String _category = _old?.category ?? widget.place?.category ?? (widget.sight == null ? 'util' : 'sight');
   late String? _placeId = _old?.placeId;
   late LatLng? _position = _old?.position;
-  late final _name = TextEditingController(text: _old?.name);
+  late final _name = TextEditingController(text: _old?.name ?? widget.sight?.name);
   late final _where = TextEditingController(text: _old == null ? '' : _format(_old.position));
   late final _phone = TextEditingController(text: _old?.phone);
   late final _hours = TextEditingController(text: _old?.hours);
@@ -260,7 +285,7 @@ class _MapPointFormState extends State<MapPointForm> {
       return;
     }
     final point = MapPoint(
-      id: _old?.id ?? 'p${DateTime.now().millisecondsSinceEpoch}',
+      id: _old?.id ?? widget.sight?.id ?? 'p${DateTime.now().millisecondsSinceEpoch}',
       name: _name.text.trim(),
       category: _category,
       position: _position!,

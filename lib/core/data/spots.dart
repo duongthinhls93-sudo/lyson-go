@@ -36,18 +36,20 @@ class Spot {
   /// Tên, loại và đặc điểm: khớp ở đây thì xếp trước.
   String get _main {
     final kind = '${ServiceKind.of(category)?.label ?? ''} | ${mapLayers[category]?.label ?? ''}';
-    final vi = '${place?.name ?? ''} | ${point?.name ?? ''} | ${place?.tags ?? ''} | ${sight?.name ?? ''} | ${sight?.sub ?? ''} | $kind';
+    final vi = '${place?.name ?? ''} | ${point?.name ?? ''} | ${place?.tags ?? ''} | ${sight?.name ?? ''} | ${sight?.aliases.join(' | ') ?? ''} | ${sight?.sub ?? ''} | $kind';
     return say(vi,
         '$vi | $shownName | ${place?.shownTags ?? ''} | ${sight?.shownSub ?? ''} | ${point?.shownName ?? ''} | $kindName | ${layerTitle(category)}');
   }
 
   String get _more {
-    final vi = '${place?.area ?? ''} | ${place?.description ?? ''} | ${point?.description ?? ''}';
-    return say(vi, '$vi | ${place?.shownArea ?? ''} | ${place?.shownDescription ?? ''} | ${point?.shownDescription ?? ''}');
+    final vi = '${place?.area ?? ''} | ${place?.description ?? ''} | ${sight?.area ?? ''} | ${point?.description ?? ''}';
+    return say(vi,
+        '$vi | ${place?.shownArea ?? ''} | ${place?.shownDescription ?? ''} | ${sight?.shownArea ?? ''} | ${point?.shownDescription ?? ''}');
   }
 
   bool get onSmallIsland {
     if (point case final p?) return p.needsBoat || MapConfig.onSmallIsland(p.position);
+    if (sight case final s?) return s.group == SightGroup.smallIsland;
     final area = place?.area ?? '';
     return area.contains('Đảo Bé') || area.contains('An Bình');
   }

@@ -56,6 +56,7 @@ import 'package:lyson_go/features/trip/screens/trip_screen.dart';
 import 'package:lyson_go/features/trip/screens/trip_share_screen.dart';
 import 'package:lyson_go/main.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'sight_names.dart';
 
 /// Tên riêng, địa chỉ và tên báo giữ đúng như trên biển hiệu.
 final _names = RegExp(
@@ -64,7 +65,7 @@ final _names = RegExp(
     'Chợ Huyện|Mường Thanh|Đại Dương|Hiệp Sĩ|Thôn [^,]+, [^,]+, tỉnh|Âm Linh Tự|Khao lề thế lính|Siêu Tốc Hòa Bình|'
     'Nguyễn Thị Thu Hương|Bình|Trần Văn Quốc Cường|Đảo Lớn|Nguyễn|Tân Vinh|Bình Châu|Bình Sơn|Tịnh Kỳ|Võ Văn Kiệt|Thôn (Tân An|Tây|Đông)|Đình làng|tỏi cô đơn|Ninh Hiển|Khánh Hoà|Phú Sinh|[Rr]au câu|rau đông|[Rr]ong mơ|'
     'rong câu chân vịt|Đại biểu Nhân dân|Nhân Dân|Pháp luật|Tạp chí [^:,]+|Nông nghiệp Môi trường|Tuổi Trẻ|Tiền Phong|Văn Hóa|'
-    'Phủ biên tạp lục|Phở|Cafés');
+    'Phủ biên tạp lục|Phở|Cafés|$sightNames');
 final _viet = RegExp('[ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]', caseSensitive: false);
 
 /// Tên tàu trong lịch đóng gói, cảng đổi tàu lúc nào thì theo lúc đó.

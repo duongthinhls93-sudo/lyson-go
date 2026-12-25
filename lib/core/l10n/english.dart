@@ -513,16 +513,16 @@ const englishTexts = <String, String>{
   'Chùa, đình, di tích Hoàng Sa': 'Pagodas, communal houses and Hoàng Sa heritage',
   'Tâm linh': 'Spiritual',
   'Người lớn tuổi, gia đình, quan tâm lịch sử': 'Older travelers, families, history lovers',
-  'Đình làng An Vĩnh': 'Đình làng An Vĩnh (communal house)',
+  'Đình làng An Vĩnh': 'An Vĩnh Communal House',
   'Di tích quốc gia, nơi tổ chức Lễ Khao lề thế lính Hoàng Sa':
       'A national heritage site, where the Khao lề thế lính ceremony for the Hoàng Sa sailors is held',
   'Ăn mặc lịch sự khi vào đình': 'Dress modestly inside',
-  'Nhà trưng bày Hải đội Hoàng Sa': 'Hoàng Sa Fleet museum',
+  'Nhà trưng bày Hải đội Hoàng Sa': 'Hoàng Sa Fleet Museum',
   'Hiện vật, tư liệu về Hải đội Hoàng Sa kiêm quản Bắc Hải':
       'Objects and documents about the Hoàng Sa fleet, which also looked after the northern sea',
   'Ăn trưa cơm gia đình': 'Home-style lunch',
   'Cơm quê với gỏi tỏi, canh rong biển': 'Country cooking with garlic salad and seaweed soup',
-  'Âm Linh Tự': 'Âm Linh Tự (temple)',
+  'Âm Linh Tự': 'Âm Linh Tự Shrine',
   'Di tích quốc gia, nơi thờ những người lính Hoàng Sa': 'A national heritage site that honors the Hoàng Sa sailors',
   'Chùa Đục': 'Chùa Đục (pagoda)',
   'Chùa trên sườn núi Giếng Tiền, có tượng Quan Âm lớn nhìn ra biển':
@@ -673,7 +673,7 @@ const englishTexts = <String, String>{
   'Ngắm ruộng tỏi': 'See the garlic fields',
   'Chụp ảnh từ lối đi, không bước vào ruộng.': 'Take photos from the path, do not step into the fields.',
   'Nơi thờ tự: mặc kín đáo.': 'A place of worship: dress modestly.',
-  'Chùa nằm trên vách núi, đi chậm.': 'The pagoda is on the mountainside, walk slowly.',
+  'Đi chậm. Vách đá có vết nứt: làm theo biển báo.': 'Walk slowly. The cliff has cracks, so follow the signs.',
   'Biển, san hô': 'Sea and coral',
   'Núi lửa, hang đá': 'Volcanoes and caves',
   'Lịch sử, văn hoá': 'History and culture',

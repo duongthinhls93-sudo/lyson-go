@@ -79,6 +79,8 @@ const stories = <Story>[
     title: 'Những người lính Hoàng Sa',
     sub: 'Đội Hoàng Sa và lễ khao lề',
     icon: LucideIcons.sailboat,
+    photoOf: ('sight_amlinhtu', 0),
+    places: ['sight_amlinhtu', 'sight_dinhanvinh', 'sight_nhatrungbay'],
     sources: [
       SightSource('Wikipedia: Hải đội Hoàng Sa, dẫn Phủ biên tạp lục',
           'https://vi.wikipedia.org/wiki/H%E1%BA%A3i_%C4%91%E1%BB%99i_Ho%C3%A0ng_Sa'),

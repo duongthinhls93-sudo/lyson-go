@@ -53,13 +53,16 @@ const _pool = [
       {Interest.nature, Interest.photo},
       sightId: 'sight_thoiloi'),
   Activity('hoangsa', 'Nhà trưng bày Hải đội Hoàng Sa', 'Hỏi giờ mở cửa trước khi đến.', 60,
-      {Interest.culture, Interest.family}),
+      {Interest.culture, Interest.family},
+      sightId: 'sight_nhatrungbay'),
   Activity('toi', 'Ngắm ruộng tỏi', 'Chụp ảnh từ lối đi, không bước vào ruộng.', 45,
       {Interest.culture, Interest.family, Interest.photo},
       sightId: 'sight_toi'),
-  Activity('anvinh', 'Đình làng An Vĩnh', 'Nơi thờ tự: mặc kín đáo.', 45, {Interest.culture}),
-  Activity('amlinh', 'Âm Linh Tự', 'Nơi thờ tự: mặc kín đáo.', 45, {Interest.culture}),
-  Activity('chuaduc', 'Chùa Đục', 'Chùa nằm trên vách núi, đi chậm.', 45, {Interest.culture, Interest.nature}),
+  Activity('anvinh', 'Đình làng An Vĩnh', 'Nơi thờ tự: mặc kín đáo.', 45, {Interest.culture},
+      sightId: 'sight_dinhanvinh'),
+  Activity('amlinh', 'Âm Linh Tự', 'Nơi thờ tự: mặc kín đáo.', 45, {Interest.culture}, sightId: 'sight_amlinhtu'),
+  Activity('chuaduc', 'Chùa Đục', 'Đi chậm. Vách đá có vết nứt: làm theo biển báo.', 45, {Interest.culture, Interest.nature},
+      sightId: 'sight_chuaduc'),
 ];
 
 final activities = {

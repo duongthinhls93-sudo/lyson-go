@@ -87,10 +87,12 @@ const knowledgeBase = [
         '• Chùa Hang: chùa nằm trong hang đá\n'
         '• Đỉnh Thới Lới: miệng núi lửa cao nhất đảo\n'
         '• Hang Câu: hang đá ven biển\n'
+        '• Hòn Mù Cu: đón bình minh\n'
+        '• Âm Linh Tự, đình An Vĩnh, Nhà trưng bày Hải đội Hoàng Sa: dấu tích lính Hoàng Sa\n'
         '• Ruộng tỏi: hình ảnh quen thuộc của đảo\n\n'
-        'Xem ảnh và mô tả từng điểm ở Trang chủ.',
-    route: '/home',
-    followUps: ['Chùa Hang', 'Đỉnh Thới Lới', 'Tour Đảo Bé'],
+        'Trang Điểm đến nổi bật có đủ mọi nơi, chia theo nhóm.',
+    route: '/sights',
+    followUps: ['Chùa Hang', 'Đỉnh Thới Lới', 'Hòn Mù Cu', 'Tour Đảo Bé'],
     english: (
       keywords: ['where to go', 'what to do', 'what to see', 'should i see', 'things to do', 'sightseeing', 'sights', 'sight', 'places to see', 'places to visit', 'visit', 'attractions', 'photo spots', 'beach', 'beaches'],
       answer: 'The main sights on Lý Sơn:\n'
@@ -100,10 +102,12 @@ const knowledgeBase = [
           '• Chùa Hang: a pagoda inside a cave\n'
           '• Thới Lới Peak: the crater of the highest volcano on the island\n'
           '• Hang Câu: a seaside cave\n'
+          '• Hòn Mù Cu: watch the sunrise\n'
+          '• Âm Linh Tự, An Vĩnh Communal House and the Hoàng Sa Fleet Museum: the story of the Hoàng Sa sailors\n'
           '• Garlic fields: a familiar sight on the island\n'
           '\n'
-          'See photos and details of each place on Home.',
-      followUps: ['Chùa Hang', 'Thới Lới Peak', 'Đảo Bé tour'],
+          'The page Places to see lists every place by group.',
+      followUps: ['Chùa Hang', 'Thới Lới Peak', 'Hòn Mù Cu', 'Đảo Bé tour'],
     ),
   ),
   KnowledgeEntry(

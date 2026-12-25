@@ -38,7 +38,7 @@ class PassportScreen extends StatelessWidget {
                   spacing: 12,
                   runSpacing: 12,
                   children: [
-                    for (final s in sights)
+                    for (final s in passportSights)
                       SizedBox(width: width, child: _StampTile(sight: s, at: stamps[s.id])),
                   ],
                 );
@@ -182,7 +182,7 @@ class PassportProgress extends StatelessWidget {
                   style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: Colors.white),
                 ),
               ),
-              Text('$count/${sights.length}',
+              Text('$count/${passportSights.length}',
                   style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: Colors.white)),
               if (onTap != null) ...[
                 const SizedBox(width: 6),
@@ -194,7 +194,7 @@ class PassportProgress extends StatelessWidget {
           ClipRRect(
             borderRadius: BorderRadius.circular(4),
             child: LinearProgressIndicator(
-              value: count / sights.length,
+              value: count / passportSights.length,
               minHeight: 8,
               color: const Color(0xFFF2A27E),
               backgroundColor: const Color(0xFF1B5458),
@@ -204,7 +204,7 @@ class PassportProgress extends StatelessWidget {
           const SizedBox(height: 10),
           Text(
             next == null
-                ? say('Bạn đã đến đủ các điểm trong app.', 'You have been to every place in the app.')
+                ? say('Bạn đã có đủ các con dấu.', 'You have collected every stamp.')
                 : say('Thêm ${next.$1 - count} con dấu để thành "${next.$2}".',
                     '${next.$1 - count} more to become "${tr(next.$2)}".'),
             style: const TextStyle(fontSize: 13, height: 1.4, color: AppColors.onDark),

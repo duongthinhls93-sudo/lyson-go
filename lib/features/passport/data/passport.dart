@@ -45,7 +45,7 @@ class Passport extends ChangeNotifier {
 
   /// Đóng dấu một điểm. Trả về false nếu đã có dấu từ trước.
   bool stamp(String sightId, {DateTime? at}) {
-    if (sightById(sightId) == null || stamps.containsKey(sightId)) return false;
+    if (!stampIcons.containsKey(sightId) || stamps.containsKey(sightId)) return false;
     stamps[sightId] = at ?? DateTime.now();
     notifyListeners();
     _saveStamps();
@@ -61,7 +61,7 @@ class Passport extends ChangeNotifier {
     try {
       return {
         for (final e in (jsonDecode(raw ?? '{}') as Map<String, dynamic>).entries)
-          if (sightById(e.key) != null) e.key: DateTime.parse(e.value as String),
+          if (stampIcons.containsKey(e.key)) e.key: DateTime.parse(e.value as String),
       };
     } catch (_) {
       return {};
@@ -86,7 +86,7 @@ class Passport extends ChangeNotifier {
   void reload() => _stamps = _heard = null;
 }
 
-/// Danh hiệu theo số con dấu. Số điểm trong app hiện là [sights].length.
+/// Danh hiệu theo số con dấu. Số điểm có con dấu là [passportSights].length.
 const passportLevels = [(3, 'Người khám phá'), (6, 'Nhà thám hiểm')];
 
 String? levelFor(int count) {
@@ -131,6 +131,9 @@ final List<PassportTitle> passportTitles = [
     (p) => (passportTitles.take(3).where((t) => t.progress(p).$1 >= t.progress(p).$2).length, 3),
   ),
 ];
+
+/// Những điểm có con dấu. Điểm đến mới thêm chưa có dấu, để khách đang giữ hộ chiếu không bị tụt danh hiệu.
+final passportSights = [for (final s in sights) if (stampIcons.containsKey(s.id)) s];
 
 const stampIcons = {
   'sight_daobe': LucideIcons.palmtree,

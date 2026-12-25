@@ -9,13 +9,14 @@ import 'sight_card.dart';
 class FeaturedSights extends StatelessWidget {
   const FeaturedSights({super.key});
 
-  /// Hai điểm hiện trước, các điểm khác vuốt ngang để xem.
-  static const _first = ['sight_tovo', 'sight_thoiloi'];
-
-  static final _featured = [
-    for (final id in _first) sightById(id)!,
-    ...sights.where((s) => !_first.contains(s.id)),
+  /// Hai điểm hiện trước, các điểm khác vuốt ngang để xem. Chỉ chọn nơi đã có ảnh;
+  /// danh sách đầy đủ nằm ở trang "Xem tất cả".
+  static const ids = [
+    'sight_tovo', 'sight_thoiloi', 'sight_daobe', 'sight_chuahang', 'sight_mucu', //
+    'sight_amlinhtu', 'sight_chuaduc', 'sight_giengtien', 'sight_xola', 'sight_cangca', 'sight_toi',
   ];
+
+  static final _featured = [for (final id in ids) sightById(id)!];
 
   @override
   Widget build(BuildContext context) {
