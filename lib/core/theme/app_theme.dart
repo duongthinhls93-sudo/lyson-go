@@ -28,6 +28,9 @@ class AppColors {
   static const amberBody = Color(0xFF6D4C00);
   static const gold = Color(0xFF5E4E1E);
   static const goldBg = Color(0xFFF1E7C8);
+
+  /// Sao đánh giá: 3,7:1 trên nền trắng, đủ rõ cho hình.
+  static const star = Color(0xFFB7791F);
   static const dark = Color(0xFF161B19);
 
   /// Cảnh báo trên nền hình máy ảnh tối.

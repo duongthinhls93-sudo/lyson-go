@@ -418,6 +418,15 @@ const englishTexts = <String, String>{
   'Bấm Lưu ảnh hoặc Chia sẻ để đăng lên Facebook, Zalo, TikTok.':
       'Tap Save image or Share to post it on Facebook, Zalo or TikTok.',
   'Mở Hộ chiếu': 'Open the Passport',
+  'Viết đánh giá nơi ở, quán ăn, tour, chỗ thuê xe': 'Review a stay, restaurant, tour or bike rental',
+  'Mở trang của cơ sở, kéo xuống mục "Đánh giá của khách", bấm Viết đánh giá.':
+      'Open the page of the place, scroll down to "Guest reviews" and tap Write a review.',
+  'Xác nhận bạn đã đến: bấm lúc đang ở đó, hoặc quét mã QR đánh giá ở quầy.':
+      'Confirm your visit: tap while you are there, or scan the review QR code at the desk.',
+  'Đăng nhập, chọn số sao rồi viết vài dòng.': 'Sign in, choose the stars and write a few lines.',
+  'Muốn sửa hoặc xoá: mở lại trang đó, bấm Sửa đánh giá của bạn.':
+      'To change or delete it, open that page again and tap Edit your review.',
+  'Mở danh sách nơi ở': 'See places to stay',
   'Tạo tài khoản để không mất dữ liệu': 'Create an account to keep your data',
   'Không có tài khoản vẫn dùng được app. Tài khoản giúp bạn đổi điện thoại mà không mất địa điểm đã lưu, con dấu và chuyến đi.':
       'You can use the app without an account. With one, you can change phones and keep your saved places, stamps and trip.',

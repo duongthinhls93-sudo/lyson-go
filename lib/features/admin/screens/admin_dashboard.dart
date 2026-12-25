@@ -8,6 +8,7 @@ import '../../../core/widgets/icon_tile.dart';
 import '../../auth/widgets/login_form.dart';
 import '../../booking/data/ferry_service.dart';
 import '../../partner/data/partner_access.dart';
+import '../../reviews/data/reviews.dart';
 import '../widgets/admin_access.dart';
 
 class AdminDashboard extends StatefulWidget {
@@ -27,6 +28,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
     _auth.addListener(_onAuth);
     _auth.refresh();
     PartnerAdmin.count();
+    _countReports();
     _loadData();
   }
 
@@ -38,6 +40,14 @@ class _AdminDashboardState extends State<AdminDashboard> {
 
   void _onAuth() {
     if (mounted) setState(() {});
+  }
+
+  /// Có bài bị báo sai không. Hỏng thì thôi, trang đánh giá sẽ tải lại.
+  Future<void> _countReports() async {
+    if (!_auth.isAdmin) return;
+    try {
+      await ReviewAdmin.reports();
+    } on FirebaseRestException catch (_) {}
   }
 
   Future<void> _loadData() async {
@@ -79,7 +89,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
                   _buildHeader(),
                   const SizedBox(height: 20),
                   if (_auth.rulesReady == false ||
-                      (_auth.isOwner && [_auth.partnersReady, _auth.cardsReady, _auth.alertsReady].contains(false))) ...[
+                      (_auth.isOwner && [_auth.partnersReady, _auth.cardsReady, _auth.alertsReady, _auth.reviewsReady].contains(false))) ...[
                     const UpdateRulesCard(),
                     const SizedBox(height: 20),
                   ],
@@ -119,6 +129,26 @@ class _AdminDashboardState extends State<AdminDashboard> {
                     label: const Text('Xác minh và thêm ảnh'),
                     style: OutlinedButton.styleFrom(minimumSize: const Size(double.infinity, 48)),
                   ),
+                  if (_auth.reviewsReady == true) ...[
+                    const SizedBox(height: 20),
+                    _sectionTitle('Đánh giá của khách'),
+                    const SizedBox(height: 4),
+                    const Text(
+                      'Đọc mọi đánh giá, gỡ bài sai sự thật, xúc phạm hoặc quảng cáo.',
+                      style: TextStyle(fontSize: 13, color: AppColors.muted),
+                    ),
+                    const SizedBox(height: 10),
+                    OutlinedButton.icon(
+                      onPressed: () => context.push('/admin/reviews'),
+                      icon: const Icon(LucideIcons.star, size: 20),
+                      label: ValueListenableBuilder(
+                        valueListenable: ReviewAdmin.reported,
+                        builder: (_, reported, __) =>
+                            Text(reported == 0 ? 'Xem đánh giá' : 'Xem đánh giá, $reported bài bị báo sai'),
+                      ),
+                      style: OutlinedButton.styleFrom(minimumSize: const Size(double.infinity, 48)),
+                    ),
+                  ],
                   if (_auth.isOwner) ...[
                     const SizedBox(height: 20),
                     _sectionTitle('Cơ sở dịch vụ'),

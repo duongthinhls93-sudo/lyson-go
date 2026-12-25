@@ -231,6 +231,19 @@ const howToTopics = <HelpTopic>[
     englishKeywords: ['stamp', 'stamps', 'ly son passport', 'title', 'titles', 'certificate', 'souvenir photo'],
   ),
   HelpTopic(
+    icon: LucideIcons.star,
+    title: 'Viết đánh giá nơi ở, quán ăn, tour, chỗ thuê xe',
+    steps: [
+      'Mở trang của cơ sở, kéo xuống mục "Đánh giá của khách", bấm Viết đánh giá.',
+      'Xác nhận bạn đã đến: bấm lúc đang ở đó, hoặc quét mã QR đánh giá ở quầy.',
+      'Đăng nhập, chọn số sao rồi viết vài dòng.',
+      'Muốn sửa hoặc xoá: mở lại trang đó, bấm Sửa đánh giá của bạn.',
+    ],
+    actions: [HelpAction.open('Mở danh sách nơi ở', '/booking?seg=stay')],
+    keywords: ['đánh giá', 'viết đánh giá', 'sửa đánh giá', 'mã đánh giá', 'nhận xét', 'bình luận', 'chấm sao', 'review'],
+    englishKeywords: ['review', 'reviews', 'write a review', 'leave a review', 'rate', 'rating', 'ratings', 'stars'],
+  ),
+  HelpTopic(
     icon: LucideIcons.circleUserRound,
     title: 'Tạo tài khoản để không mất dữ liệu',
     steps: [

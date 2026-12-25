@@ -91,7 +91,7 @@ void _paintPhoto(Canvas canvas, ui.Image logo, ui.Image? back, List<(Sight, Date
   );
 
   canvas.drawCircle(const Offset(146, 146), 90, Paint()..color = AppColors.surface);
-  _contain(canvas, logo, const Rect.fromLTWH(72, 72, 148, 148));
+  drawContained(canvas, logo, const Rect.fromLTWH(72, 72, 148, 148));
 
   // Dựng từ dưới lên để chữ luôn sát chân ảnh, dù tên dài hay ngắn.
   const left = 64.0, width = 952.0;
@@ -137,7 +137,7 @@ void _paintCertificate(Canvas canvas, ui.Image logo, List<(Sight, DateTime)> vis
     return y + t.height;
   }
 
-  _contain(canvas, logo, const Rect.fromLTWH(440, 76, 200, 200));
+  drawContained(canvas, logo, const Rect.fromLTWH(440, 76, 200, 200));
   var y = center(_text(say('Chứng nhận khám phá', 'Explorer Certificate'), 72, AppColors.teal, 900, serif: true), 288);
   y = center(_text(say('Trao cho', 'Presented to'), 28, AppColors.muted, 900), y + 14);
   y = center(
@@ -225,7 +225,7 @@ TextPainter _text(String text, double size, Color color, double width,
 
 void _cover(Canvas canvas, ui.Image image, Rect to) => _place(canvas, image, to, max);
 
-void _contain(Canvas canvas, ui.Image image, Rect to) => _place(canvas, image, to, min);
+void drawContained(Canvas canvas, ui.Image image, Rect to) => _place(canvas, image, to, min);
 
 /// Co ảnh bằng khung vẽ rồi mới đặt ảnh vào. Đừng đổi sang drawImageRect: trên
 /// bản web, lệnh đó làm mất cả tấm ảnh khi lưu (ra ảnh trắng).

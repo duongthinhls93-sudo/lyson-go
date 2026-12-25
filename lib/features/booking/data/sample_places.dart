@@ -22,8 +22,6 @@ class Place {
   final String tags;
   final String priceRange;
   final String hours;
-  final double? rating;
-  final int reviewCount;
 
   /// Tình trạng cơ sở báo, và lúc báo.
   final Availability? status;
@@ -49,8 +47,6 @@ class Place {
     required this.tags,
     required this.priceRange,
     required this.hours,
-    this.rating,
-    this.reviewCount = 0,
     this.status,
     this.statusAt,
     this.updatedAt,
@@ -91,7 +87,6 @@ class Place {
 
     return Place(
       id: id, name: name, category: category, area: area, address: address, tags: tags,
-      rating: rating, reviewCount: reviewCount,
       phone: pick('phone', phone),
       description: pick('description', description),
       hours: pick('hours', hours),
@@ -105,7 +100,7 @@ class Place {
 
   Place withCheck({DateTime? verifiedAt, String? photoAt}) => Place(
         id: id, name: name, category: category, area: area, address: address, tags: tags,
-        rating: rating, reviewCount: reviewCount, phone: phone, description: description, hours: hours,
+        phone: phone, description: description, hours: hours,
         priceRange: priceRange, status: status, statusAt: statusAt, updatedAt: updatedAt,
         verifiedAt: verifiedAt, photoAt: photoAt, //
       );

@@ -67,6 +67,22 @@ class FirebaseRestException implements Exception {
       return say('Hãy đăng nhập lại rồi thử lần nữa.',
         'Please sign in again, then try once more.');
     }
+    if (code == 'NO_VISIT') {
+      return say('Chưa thấy lần bạn đến cơ sở này. Xác nhận lại rồi thử tiếp.',
+          'We could not find your visit to this place. Confirm it again, then retry.');
+    }
+    if (code == 'WRONG_CODE') {
+      return say('Mã này không còn đúng. Quét lại mã đang đặt tại cơ sở.',
+          'This code no longer works. Scan the code now shown at the place.');
+    }
+    if (code == 'REVIEW_REMOVED') {
+      return say('Quản trị đã gỡ đánh giá trước của bạn, nên bạn không viết lại được cho cơ sở này.',
+          'Your earlier review was removed by the app team, so you cannot review this place again.');
+    }
+    if (code == 'REVIEW_REFUSED') {
+      return say('Chưa đăng được đánh giá này. Đợi một phút rồi thử lại.',
+          'This review could not be posted. Wait a minute and try again.');
+    }
     if (code.contains('TOO_MANY_ATTEMPTS')) {
       return say('Thử quá nhiều lần. Đợi ít phút rồi thử lại.', 'Too many tries. Wait a few minutes and try again.');
     }

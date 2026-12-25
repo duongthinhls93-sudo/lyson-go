@@ -114,7 +114,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   static String get _deleteWarning => say(
-      'Tài khoản và bản sao dữ liệu sẽ mất hẳn, không lấy lại được. Dữ liệu trên máy này vẫn còn.', 'Your account and its backup will be gone for good and cannot be restored. The data on this phone stays.');
+      'Tài khoản, bản sao dữ liệu và các đánh giá bạn đã viết sẽ mất hẳn, không lấy lại được. Dữ liệu trên máy này vẫn còn.',
+      'Your account, its backup and the reviews you wrote will be gone for good and cannot be restored. The data on this phone stays.');
 
   /// Tài khoản Google không có mật khẩu để hỏi lại, nên phải vừa đăng nhập Google xong.
   Future<void> _deleteGoogle() async {

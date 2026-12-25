@@ -6,6 +6,8 @@ import '../../../core/services/favorites.dart';
 import '../../../core/services/firebase_rest.dart';
 import '../../../core/services/storage_service.dart';
 import '../../passport/data/passport.dart';
+import '../../reviews/data/reviews.dart';
+import '../../reviews/data/visits.dart';
 import '../../trip/data/trip_plan.dart';
 
 enum SyncState {
@@ -194,6 +196,7 @@ class AccountSync extends ChangeNotifier {
       Passport.instance.replace(stamps: {}, heard: {});
       TripStore.instance.clear(everything: true);
       _applying = false;
+      Visits.instance.forget(_account.uid);
     }
     _forget();
     _account.signOut();
@@ -210,6 +213,7 @@ class AccountSync extends ChangeNotifier {
     _timer?.cancel();
     try {
       await _last;
+      await _deleteReviews(token);
       try {
         await FirestoreRest.deleteDoc('users/${_account.uid}', token);
       } on FirebaseRestException catch (e) {
@@ -229,6 +233,24 @@ class AccountSync extends ChangeNotifier {
     } finally {
       _paused = false;
     }
+  }
+
+  /// Đánh giá đã đăng và những nơi đã xác nhận là đến. Có đánh giá thì luôn có lần đến kèm theo.
+  Future<void> _deleteReviews(String token) async {
+    if (_account.reviewsReady == false) return;
+    final uid = _account.uid!;
+    final visits = await FirestoreRest.list('users/$uid/visits', idToken: token);
+    if (visits == null) {
+      // Quy tắc cũ chưa có phần này thì cũng chưa có gì để xoá.
+      if (await FirestoreRest.canRead('meta/reviews') == false) return;
+      throw const FirebaseRestException('NETWORK');
+    }
+    for (final place in visits.keys) {
+      await FirestoreRest.deleteDoc('reviews/${Review.idOf(place, uid)}', token);
+      await FirestoreRest.deleteDoc('users/$uid/visits/$place', token);
+    }
+    Visits.instance.forget(uid);
+    if (visits.isNotEmpty) unawaited(Reviews.instance.refresh(force: true));
   }
 
   void _forget() {

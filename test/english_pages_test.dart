@@ -42,6 +42,9 @@ import 'package:lyson_go/features/passport/data/keepsake.dart';
 import 'package:lyson_go/features/passport/data/passport.dart';
 import 'package:lyson_go/features/passport/screens/keepsake_screen.dart';
 import 'package:lyson_go/features/passport/screens/passport_screen.dart';
+import 'package:lyson_go/features/reviews/data/reviews.dart';
+import 'package:lyson_go/features/reviews/data/visits.dart';
+import 'package:lyson_go/features/reviews/screens/review_screen.dart';
 import 'package:lyson_go/features/sights/data/sights.dart';
 import 'package:lyson_go/features/sights/screens/sight_detail_screen.dart';
 import 'package:lyson_go/features/sights/screens/sight_list_screen.dart';
@@ -178,6 +181,8 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     await StorageService.init();
     GuideVoice.chosen.value = GuideVoice.english;
+    Visits.instance.debugClear();
+    Reviews.instance.debugSet({}, ready: false);
   });
   tearDown(() => GuideVoice.chosen.value = GuideVoice.female);
 
@@ -185,6 +190,27 @@ void main() {
     'Dịch vụ': () => const BookingScreen(),
     for (final p in samplePlaces) 'Cơ sở ${p.id}': () => PlaceDetailScreen(placeId: p.id),
     'Cơ sở không có': () => const PlaceDetailScreen(placeId: 'x'),
+    'Cơ sở có đánh giá': () {
+      Reviews.instance.debugSet({
+        for (final how in ['gps', 'code'])
+          'h1_$how': {
+            'place': 'h1', 'stars': 4, 'text': 'Quiet and clean.', 'name': 'Anna', 'how': how, //
+            'created_at': '2026-12-20T03:00:00Z', 'updated_at': '2026-12-20T03:00:00Z',
+          },
+      });
+      return const PlaceDetailScreen(placeId: 'h1');
+    },
+    'Viết đánh giá, chưa mở': () => const ReviewScreen(placeId: 'h1'),
+    'Viết đánh giá, hỏi đã đến chưa': () {
+      Reviews.instance.debugSet({});
+      return const ReviewScreen(placeId: 'h3');
+    },
+    'Viết đánh giá, chưa đăng nhập': () {
+      Reviews.instance.debugSet({});
+      Visits.instance.add('h3', VisitHow.gps);
+      return const ReviewScreen(placeId: 'h3');
+    },
+    'Viết đánh giá, cơ sở không có': () => const ReviewScreen(placeId: 'x'),
     'Chuyến đi': () => const ItineraryScreen(),
     'Hành trình': () => const ItineraryScreen(journey: true),
     for (final it in sampleItineraries) 'Lịch trình ${it.id}': () => ItineraryDetailScreen(itineraryId: it.id),

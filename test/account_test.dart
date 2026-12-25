@@ -27,7 +27,7 @@ class FakeFirebase {
   final users = <String, Map<String, dynamic>>{}; // theo email
   final docs = <String, Map<String, dynamic>>{};
   final helpers = <String>{};
-  bool online = true, newRules = true, partnerRules = true, alertRules = true;
+  bool online = true, newRules = true, partnerRules = true, alertRules = true, reviewRules = true;
   int writes = 0;
 
   late final client = MockClient(_handle);
@@ -48,6 +48,24 @@ class FakeFirebase {
         'refreshToken': email,
         'expiresIn': '3600',
       };
+
+  static String? _field(http.Request r, String key) => (jsonDecode(r.body)['fields'][key] as Map?)?['stringValue'] as String?;
+  String? _doc(String path, String key) => docs[path]?['fields'][key]?['stringValue'] as String?;
+
+  bool _mayVisit(http.Request r, String place) => switch (_field(r, 'how')) {
+        'gps' => _field(r, 'code') == '',
+        'code' => _field(r, 'code') == _doc('place_codes/$place', 'code'),
+        _ => false,
+      };
+
+  bool _mayReview(http.Request r, String id, String uid, List<String> runs) {
+    final place = _field(r, 'place'), old = _doc('reviews/$id', 'created_at');
+    return id == '${place}_$uid' &&
+        !runs.contains(place) &&
+        !docs.containsKey('review_bans/$id') &&
+        _field(r, 'how') == _doc('users/$uid/visits/$place', 'how') &&
+        (old == null || old == _field(r, 'created_at'));
+  }
 
   Future<http.Response> _handle(http.Request r) async {
     if (!online) throw http.ClientException('offline');
@@ -120,7 +138,11 @@ class FakeFirebase {
     final doc = path.split('/documents/').last;
     final [who, verified] = (r.headers['Authorization'] ?? '|').replaceFirst('Bearer ', '').split('|');
     final owner = who == 'chu@vidu.vn', admin = owner || (verified == 'true' && helpers.contains(who));
-    final [group, id] = doc.contains('/') ? doc.split('/') : [doc, ''];
+    final cut = doc.lastIndexOf('/');
+    // "users/uid1/visits" là một danh sách, không phải một tài liệu.
+    final isList = cut < 0 || doc.split('/').length.isOdd;
+    final (group, id) = isList ? (doc, '') : (doc.substring(0, cut), doc.substring(cut + 1));
+    final uid = users[who]?['uid'] as String?;
     final runs = verified == 'true'
         ? '${docs['partners/$who']?['fields']['places']['stringValue'] ?? ''}'.split(',')
         : const <String>[];
@@ -129,6 +151,16 @@ class FakeFirebase {
         switch (doc) {
           'meta/partners' || 'meta/cards' => partnerRules,
           'meta/alerts' => partnerRules && alertRules,
+          'meta/reviews' => reviewRules,
+          _ when group == 'reviews' => reviewRules &&
+              (read || (verified == 'true' && id.endsWith('_$uid') && (r.method == 'DELETE' || _mayReview(r, id, uid!, runs))) ||
+                  (admin && r.method == 'DELETE')),
+          _ when group == 'review_bans' => reviewRules && (admin || (read && id.endsWith('_$uid'))),
+          _ when group == 'review_reports' =>
+            reviewRules && (admin || (r.method == 'PATCH' && uid != null && docs.containsKey('reviews/$id'))),
+          _ when group == 'place_codes' => reviewRules && id.isNotEmpty && (admin || runs.contains(id)),
+          _ when doc.startsWith('users/$uid/visits') =>
+            reviewRules && (r.method != 'PATCH' || (verified == 'true' && _mayVisit(r, doc.split('/').last))),
           _ when group == 'push_tokens' => !read,
           _ when group == 'owner_devices' =>
             partnerRules && alertRules && (r.method == 'DELETE' || (owner && r.method == 'PATCH')),

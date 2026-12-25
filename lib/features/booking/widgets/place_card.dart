@@ -6,6 +6,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/favorite_button.dart';
 import '../../../core/widgets/pressable.dart';
 import '../../passport/data/passport.dart' show formatMeters;
+import '../../reviews/widgets/stars.dart';
 import '../data/sample_places.dart';
 import 'place_facts.dart';
 
@@ -86,6 +87,7 @@ class _Title extends StatelessWidget {
         PlaceWhere(p),
         const SizedBox(height: 2),
         VerifiedLine(p),
+        RatingLine(p.id, padding: const EdgeInsets.only(top: 2)),
       ],
     );
   }

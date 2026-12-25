@@ -12,6 +12,7 @@ import 'features/booking/data/ferry_service.dart';
 import 'features/booking/data/places.dart';
 import 'features/map/data/map_points.dart';
 import 'features/partner/data/partner_access.dart';
+import 'features/reviews/data/reviews.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -25,6 +26,7 @@ void main() async {
     PushService.instance.init();
     MapPoints.instance.refresh();
     Places.instance.refresh();
+    Reviews.instance.refresh();
     PartnerAccess.instance.start();
     AccountSync.instance.start();
     Account.instance.refresh();
@@ -33,6 +35,7 @@ void main() async {
   AppRefresh.instance.tick.addListener(FerryService.clearCache);
   AppRefresh.instance.tick.addListener(MapPoints.instance.refresh);
   AppRefresh.instance.tick.addListener(Places.instance.refresh);
+  AppRefresh.instance.tick.addListener(Reviews.instance.refresh);
   AppRefresh.instance.tick.addListener(AccountSync.instance.sync);
   AppRefresh.instance.tick.addListener(PartnerAdmin.count);
   runApp(const LySonGoApp());

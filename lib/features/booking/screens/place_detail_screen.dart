@@ -6,6 +6,8 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../core/data/service_kinds.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../map/data/map_focus.dart';
+import '../../reviews/widgets/place_reviews.dart';
+import '../../reviews/widgets/stars.dart';
 import '../data/places.dart';
 import '../widgets/place_card.dart';
 import '../widgets/place_facts.dart';
@@ -92,6 +94,7 @@ class _PlaceDetailScreenState extends State<PlaceDetailScreen> {
                           ),
                           const SizedBox(height: 4),
                           VerifiedLine(place, full: true),
+                          RatingLine(place.id, padding: const EdgeInsets.only(top: 3)),
                         ],
                       ),
                     ),
@@ -139,8 +142,6 @@ class _PlaceDetailScreenState extends State<PlaceDetailScreen> {
                         text: place.hasPhone ? place.phone : say('Chưa có số điện thoại', 'No phone number yet'),
                         strong: place.hasPhone,
                       ),
-                      const _Line(),
-                      _Fact(LucideIcons.messageSquareText, text: say('Chưa có đánh giá', 'No reviews yet')),
                     ],
                   ),
                 ),
@@ -171,6 +172,8 @@ class _PlaceDetailScreenState extends State<PlaceDetailScreen> {
                     ],
                   ),
                 ],
+                const SizedBox(height: 26),
+                PlaceReviews(place),
               ],
             ),
           ),

@@ -12,6 +12,7 @@ import '../../booking/screens/booking_screen.dart';
 import '../../booking/widgets/availability_badge.dart';
 import '../../booking/widgets/place_facts.dart';
 import '../../listen/data/audio_guides.dart' show audioGuideFor, listenFromApp;
+import '../../reviews/widgets/stars.dart';
 import '../../sights/data/sights.dart';
 import '../data/map_data.dart';
 import 'place_marker.dart';
@@ -169,6 +170,7 @@ class PlaceSheet extends StatelessWidget {
                       if (place != null) AvailabilityBadge(place),
                       if (place?.verifiedAt != null)
                         Padding(padding: const EdgeInsets.only(top: 6), child: VerifiedLine(place!)),
+                      if (place != null) RatingLine(place.id, padding: const EdgeInsets.only(top: 6)),
                       if (guide != null)
                         Pressable(
                           onTap: () => context.push('/listen/${point.id}', extra: listenFromApp),

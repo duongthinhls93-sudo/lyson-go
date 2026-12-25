@@ -12,6 +12,7 @@ import '../../booking/data/places.dart';
 import '../../booking/data/sample_places.dart';
 import '../../booking/widgets/place_facts.dart' show dateText;
 import '../../partner/widgets/place_photo_editor.dart';
+import '../../reviews/screens/place_code_screen.dart';
 import '../../sights/data/sight_photos.dart';
 import '../../sights/data/sights.dart';
 
@@ -189,6 +190,14 @@ class _AdminPlacesScreenState extends State<AdminPlacesScreen> {
           if (at != null)
             TextButton(onPressed: _busy != null ? null : () => _set(p, false), child: const Text('Bỏ dấu xác minh')),
           const Divider(height: 28),
+          if (Account.instance.reviewsReady != false) ...[
+            OutlinedButton.icon(
+              onPressed: () => PlaceCodeScreen.open(context, p),
+              icon: const Icon(LucideIcons.qrCode, size: 18),
+              label: const Text('Mã để khách đánh giá'),
+            ),
+            const SizedBox(height: 10),
+          ],
           PlacePhotoEditor(id: p.id, name: p.name),
         ],
       ),

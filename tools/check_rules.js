@@ -13,7 +13,7 @@ async function user(email, verified = false) {
   return post(`${AUTH}/accounts:signInWithPassword?key=x`, { email, password: 'matkhau-thu', returnSecureToken: true });
 }
 const call = async (method, path, who, data) => {
-  const fields = data && Object.fromEntries(Object.entries(data).map(([k, v]) => [k, { stringValue: v }]));
+  const fields = data && Object.fromEntries(Object.entries(data).map(([k, v]) => [k, Number.isInteger(v) ? { integerValue: `${v}` } : { stringValue: v }]));
   const r = await fetch(`${DB}/${path}`, {
     method,
     headers: { ...json, ...(who ? { Authorization: `Bearer ${who.idToken}` } : {}) },
@@ -119,6 +119,77 @@ const call = async (method, path, who, data) => {
   await expect('ai cũng đọc ảnh, chỉ lấy giờ đổi', true, call('GET', 'place_photos?mask.fieldPaths=updated_at'));
   await expect('khách xoá ảnh', false, call('DELETE', 'place_photos/h1', guest));
   await expect('cơ sở xoá ảnh của mình', true, call('DELETE', 'place_photos/h1', lam));
+  // Đánh giá đã xác thực: lúc này cơ sở coso@vidu.vn đang quản lý h1
+  await expect('ai cũng đọc meta/reviews', true, call('GET', 'meta/reviews'));
+  const code = { code: 'ABCD2345', updated_at: 'x' };
+  await expect('cơ sở tạo mã của mình', true, call('PATCH', 'place_codes/h1', lam, code));
+  await expect('cơ sở tạo mã chỗ người khác', false, call('PATCH', 'place_codes/h2', lam, code));
+  await expect('quản trị tạo mã', true, call('PATCH', 'place_codes/h2', helper, { ...code, code: 'WXYZ6789' }));
+  await expect('mã sai dạng', false, call('PATCH', 'place_codes/h1', lam, { ...code, code: 'abc' }));
+  await expect('cơ sở xem mã của mình', true, call('GET', 'place_codes/h1', lam));
+  await expect('khách xem mã', false, call('GET', 'place_codes/h1', guest));
+  await expect('người lạ xem mã', false, call('GET', 'place_codes/h1'));
+  await expect('liệt kê mã', false, call('GET', 'place_codes', guest));
+  const visit = (place, who = guest) => `users/${who.localId}/visits/${place}`;
+  const gps = { how: 'gps', code: '', at: 'x' }, scan = { how: 'code', code: 'ABCD2345', at: 'x' };
+  const said = (place, more) => ({ place, stars: 4, text: 'Phòng sạch', name: 'Lan', how: 'code', created_at: 'x', updated_at: 'x', ...more });
+  const review = (place, who = guest) => `reviews/${place}_${who.localId}`;
+  await expect('viết khi chưa đến', false, call('PATCH', review('h1'), guest, said('h1')));
+  await expect('khách dùng mã sai', false, call('PATCH', visit('h1'), guest, { ...scan, code: 'ABCD2346' }));
+  await expect('khách dùng mã của cơ sở khác', false, call('PATCH', visit('h2'), guest, scan));
+  await expect('khách dùng mã khi cơ sở chưa có mã', false, call('PATCH', visit('h3'), guest, scan));
+  await expect('khách nhận là có mã mà để trống', false, call('PATCH', visit('h3'), guest, { ...scan, code: '' }));
+  await expect('khách quét đúng mã', true, call('PATCH', visit('h1'), guest, scan));
+  await expect('khách xác nhận bằng vị trí', true, call('PATCH', visit('h2'), guest, gps));
+  await expect('ghi vị trí kèm mã', false, call('PATCH', visit('h2'), guest, { ...gps, code: 'ABCD2345' }));
+  await expect('chưa đăng nhập mà xác nhận', false, call('PATCH', visit('h1'), null, scan));
+  await expect('chưa xác minh email mà xác nhận', false, call('PATCH', visit('h1', ngheo), ngheo, scan));
+  await expect('xác nhận hộ người khác', false, call('PATCH', visit('h1', lam), guest, scan));
+  await expect('khách xem nơi mình đã đến', true, call('GET', `users/${guest.localId}/visits`, guest));
+  await expect('chủ xem nơi khách đã đến', false, call('GET', `users/${guest.localId}/visits`, owner));
+  await expect('khách viết sau khi quét mã', true, call('PATCH', review('h1'), guest, said('h1')));
+  await expect('khách sửa đánh giá của mình', true, call('PATCH', review('h1'), guest, said('h1', { stars: 5 })));
+  await expect('sửa cả ngày viết', false, call('PATCH', review('h1'), guest, said('h1', { created_at: 'y' })));
+  await expect('đến bằng vị trí mà nhận là có mã', false, call('PATCH', review('h2'), guest, said('h2')));
+  await expect('khách viết sau khi xác nhận vị trí', true, call('PATCH', review('h2'), guest, said('h2', { how: 'gps', text: '' })));
+  await expect('viết cho cơ sở này ở mã của cơ sở khác', false, call('PATCH', review('h2'), guest, said('h1')));
+  await expect('viết đánh giá thứ hai', false, call('PATCH', `reviews/h1_2_${guest.localId}`, guest, said('h1')));
+  await expect('viết thay người khác', false, call('PATCH', review('h1', lam), guest, said('h1')));
+  await expect('chưa đăng nhập mà viết', false, call('PATCH', review('h1'), null, said('h1')));
+  for (const [n, more] of [['0 sao', { stars: 0 }], ['6 sao', { stars: 6 }], ['sao dạng chữ', { stars: '5' }], ['bài quá dài', { text: 'x'.repeat(601) }],
+    ['có đường dẫn', { text: 'Xem\nHTTPS://quangcao.vn' }], ['có đường dẫn www', { text: 'vào www.quangcao.vn' }], ['không có tên', { name: '  ' }], ['tên quá dài', { name: 'x'.repeat(41) }], ['mục lạ', { email: 'x' }]]) {
+    await expect(`viết với ${n}`, false, call('PATCH', review('h1'), guest, said('h1', more)));
+  }
+  // Cơ sở đứng tại chỗ mình, có mã của mình, vẫn không tự khen được
+  await expect('cơ sở tự xác nhận', true, call('PATCH', visit('h1', lam), lam, scan));
+  await expect('cơ sở tự đánh giá mình', false, call('PATCH', review('h1', lam), lam, said('h1')));
+  await expect('cơ sở xoá đánh giá của khách', false, call('DELETE', review('h1'), lam));
+  await expect('khách khác xoá đánh giá', false, call('DELETE', review('h1'), sneaky));
+  await expect('ai cũng đọc đánh giá', true, call('GET', 'reviews'));
+  const report = { reason: 'false', at: 'x' }, reported = `review_reports/h1_${guest.localId}`;
+  await expect('người đăng nhập báo đánh giá sai', true, call('PATCH', reported, lam, report));
+  await expect('chưa đăng nhập mà báo', false, call('PATCH', reported, null, report));
+  await expect('báo với lý do lạ', false, call('PATCH', reported, lam, { ...report, reason: 'Gọi 0912' }));
+  await expect('báo đánh giá không có', false, call('PATCH', 'review_reports/h9_khongco', lam, report));
+  await expect('cơ sở xem các tin báo', false, call('GET', 'review_reports', lam));
+  await expect('quản trị xem các tin báo', true, call('GET', 'review_reports', helper));
+  await expect('quản trị giữ lại đánh giá', true, call('DELETE', reported, helper));
+  const ban = `review_bans/h1_${guest.localId}`;
+  await expect('khách tự chặn người khác', false, call('PATCH', ban, guest, { at: 'x' }));
+  await expect('quản trị chặn viết lại', true, call('PATCH', ban, helper, { at: 'x' }));
+  await expect('quản trị xoá đánh giá', true, call('DELETE', review('h1'), helper));
+  await expect('bị gỡ rồi viết lại', false, call('PATCH', review('h1'), guest, said('h1')));
+  await expect('khách xem mình có bị gỡ không', true, call('GET', ban, guest));
+  await expect('người khác xem ai bị gỡ', false, call('GET', ban, lam));
+  await expect('khách tự bỏ chặn', false, call('DELETE', ban, guest));
+  await expect('quản trị bỏ chặn', true, call('DELETE', ban, owner));
+  await expect('đổi mã ở quầy', true, call('PATCH', 'place_codes/h1', lam, { ...code, code: 'NEWC2345' }));
+  await expect('mã cũ hết dùng', false, call('PATCH', visit('h1'), guest, scan));
+  await expect('đã đến từ trước thì vẫn viết được', true, call('PATCH', review('h1'), guest, said('h1')));
+  await expect('khách xoá đánh giá của mình', true, call('DELETE', review('h1'), guest));
+  await expect('khách xoá nơi mình đã đến', true, call('DELETE', visit('h1'), guest));
+  await expect('xoá nơi đã đến rồi viết', false, call('PATCH', review('h1'), guest, said('h1')));
+  await expect('xoá đánh giá chưa từng có', true, call('DELETE', review('h7'), guest));
   // Điện thoại của chủ app nhận tin có yêu cầu mới
   const phone = 'ma-may-cua-chu-app-0001', device = { token: phone, platform: 'web', updated_at: 'x' };
   const at = `owner_devices/${phone}`;

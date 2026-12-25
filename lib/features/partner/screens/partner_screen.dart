@@ -6,9 +6,11 @@ import '../../../core/services/firebase_rest.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/choice_pill.dart';
 import '../../auth/widgets/login_form.dart';
+import '../../auth/widgets/verify_email.dart';
 import '../../booking/data/places.dart';
 import '../../booking/data/sample_places.dart';
 import '../../booking/widgets/availability_badge.dart';
+import '../../reviews/screens/place_code_screen.dart';
 import '../widgets/place_photo_editor.dart';
 import '../data/partner_access.dart';
 import 'partner_edit_screen.dart';
@@ -109,7 +111,7 @@ class _PartnerScreenState extends State<PartnerScreen> {
         Text('Chủ app đang chuẩn bị. Bạn quay lại sau nhé.', style: _muted),
       ];
     }
-    if (!_account.isVerified) return _verify();
+    if (!_account.isVerified) return [VerifyEmail(refresh: _refresh)];
     final mine = [for (final id in _access.placeIds) placeById(id)].nonNulls.toList();
     if (mine.isEmpty && !_access.loaded) {
       return [
@@ -158,35 +160,6 @@ class _PartnerScreenState extends State<PartnerScreen> {
         Text('Đăng nhập, rồi gửi yêu cầu nhận cơ sở. Chủ app duyệt xong là dùng được.', style: _muted),
         SizedBox(height: 20),
         LoginForm(back: '/partner'),
-      ];
-
-  List<Widget> _verify() => [
-        const Text('Xác minh email trước', style: _title),
-        const SizedBox(height: 8),
-        Text(
-          'Mở thư gửi tới ${_account.email}, bấm vào đường link trong đó, rồi quay lại đây. Không thấy thì xem mục Thư rác.',
-          style: _muted,
-        ),
-        const SizedBox(height: 20),
-        ElevatedButton(
-          onPressed: _busy
-              ? null
-              : () => _run(() async {
-                    await _refresh();
-                    return _account.isVerified ? null : 'Chưa thấy xác minh. Bấm vào đường link trong thư rồi thử lại.';
-                  }),
-          child: Text(_busy ? 'Đang kiểm tra' : 'Tôi đã xác minh'),
-        ),
-        const SizedBox(height: 8),
-        TextButton(
-          onPressed: _busy
-              ? null
-              : () => _run(() async {
-                    await _account.sendVerification();
-                    return 'Đã gửi thư.';
-                  }),
-          child: const Text('Gửi lại thư xác minh'),
-        ),
       ];
 
   List<Widget> _waiting(PartnerRequest r) => [
@@ -272,6 +245,14 @@ class _PartnerScreenState extends State<PartnerScreen> {
                 Navigator.push(context, MaterialPageRoute<void>(builder: (_) => PartnerEditScreen(place: p))),
             child: const Text('Sửa thông tin'),
           ),
+          if (_account.reviewsReady != false) ...[
+            const SizedBox(height: 10),
+            OutlinedButton.icon(
+              onPressed: () => PlaceCodeScreen.open(context, p),
+              icon: const Icon(LucideIcons.qrCode, size: 18),
+              label: const Text('Mã để khách đánh giá'),
+            ),
+          ],
           const SizedBox(height: 4),
           TextButton(onPressed: () => context.push('/place/${p.id}'), child: const Text('Xem như khách thấy')),
         ],

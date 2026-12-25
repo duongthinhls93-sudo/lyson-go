@@ -8,12 +8,14 @@ import 'package:go_router/go_router.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../passport/data/passport.dart';
+import '../../reviews/data/visits.dart' show reviewFromQr;
 import '../../sights/data/sights.dart';
 import '../../trip/data/trip_share.dart';
 import '../data/audio_guides.dart';
 import '../widgets/scan_frame.dart';
 
-/// Quét mã QR trên bảng ở điểm tham quan để nghe, hoặc mã lịch chuyến đi bạn bè gửi.
+/// Quét mã QR trên bảng ở điểm tham quan để nghe, mã đánh giá ở quầy của cơ sở,
+/// hoặc mã lịch chuyến đi bạn bè gửi.
 class ScanScreen extends StatefulWidget {
   const ScanScreen({super.key});
 
@@ -66,6 +68,13 @@ class _ScanScreenState extends State<ScanScreen> {
         _forget?.cancel();
         HapticFeedback.mediumImpact();
         context.pushReplacement('/trip/join?d=${Uri.encodeQueryComponent(trip)}');
+        return;
+      }
+      if (reviewFromQr(code.rawValue) case (final place, final secret)?) {
+        _done = true;
+        _forget?.cancel();
+        HapticFeedback.mediumImpact();
+        context.pushReplacement('/review/$place?ma=$secret');
         return;
       }
       final id = sightIdFromQr(code.rawValue);
@@ -160,8 +169,8 @@ class _ScanScreenState extends State<ScanScreen> {
                           _wrongCode
                               ? say('Mã này không phải mã của Lý Sơn Go. Bạn tìm bảng có tên Lý Sơn Go.',
                                   'This is not a Lý Sơn Go code. Look for a sign with the name Lý Sơn Go.')
-                              : say('Đưa mã QR vào trong khung. App tự mở bài nghe hoặc lịch bạn bè gửi.',
-                                  'Point the camera at the QR code. The audio guide opens by itself.'),
+                              : say('Đưa mã QR vào trong khung. App tự mở bài nghe, trang đánh giá hoặc lịch bạn bè gửi.',
+                                  'Point the camera at the QR code. The audio guide or review page opens by itself.'),
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: 15,

@@ -31,6 +31,7 @@ void main() {
   group('Mở thẳng một trang vẫn có lối về', () {
     const ids = {
       '/place/:id': '/place/h1',
+      '/review/:id': '/review/h1',
       '/sight/:id': '/sight/sight_tovo',
       '/listen/:id': '/listen/sight_tovo',
       '/itinerary/:id': '/itinerary/it1',
@@ -64,7 +65,8 @@ void main() {
           await tester.pump(const Duration(milliseconds: 500));
           final now = appRouter.routerDelegate.currentConfiguration.uri.path;
           expect(now, isNot(ids[path] ?? path));
-          expect(['/home', '/account', '/admin', '/itinerary'], contains(now));
+          // Trang viết đánh giá quay về đúng cơ sở đang xem.
+          expect(['/home', '/account', '/admin', '/itinerary', if (path == '/review/:id') '/place/h1'], contains(now));
         }, () => MockClient((_) async => http.Response('', 503)));
         await tester.pumpWidget(const SizedBox());
         await tester.pump(const Duration(minutes: 1));
