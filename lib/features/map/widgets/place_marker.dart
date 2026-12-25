@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -49,8 +50,8 @@ AxisDirection _labelSide(MapPoint point) => switch (point.id) {
 const _dot = 48.0;
 
 /// Các điểm nằm chung một chỗ sau khi xếp. Một điểm là chấm thường, từ hai điểm là một cụm.
-/// [side] là phía đặt tên, null thì không hiện tên.
-typedef PlacedGroup = ({List<MapPoint> points, AxisDirection? side});
+/// [side] là phía đặt tên, null thì không hiện tên. [center] và [label] là chỗ của chấm và của tên trên màn hình.
+typedef PlacedGroup = ({List<MapPoint> points, AxisDirection? side, Offset center, Rect? label});
 
 /// Điểm tham quan và bến cảng được ưu tiên giữ riêng và giữ tên.
 bool _isMain(MapPoint p) => p.category == 'sight' || p.category == 'service';
@@ -157,11 +158,38 @@ List<PlacedGroup> layoutPoints(
         : isSelected(g)
             ? preferred
             : {preferred, AxisDirection.right, AxisDirection.up, AxisDirection.down}.where(free).firstOrNull;
-    if (side != null) labels.add(labelAt(side));
-    placed.add((points: g, side: side));
+    final label = side == null ? null : labelAt(side);
+    if (label != null) labels.add(label);
+    placed.add((points: g, side: side, center: c, label: label));
   }
   // Vẽ điểm phụ trước, điểm chính và điểm đang chọn nằm trên cùng.
   return placed.reversed.toList();
+}
+
+/// Chạm ở [at] thì mở nhóm nào: trúng tên nào thì nhóm đó, không thì chấm gần nhất, rồi mới tới tên nằm sát bên.
+/// Vùng bấm của các ghim hay đè lên nhau, nên không để ghim vẽ trên cùng giành hết.
+PlacedGroup? groupAt(List<PlacedGroup> placed, Offset at) {
+  PlacedGroup? nearest(double Function(PlacedGroup) away) {
+    PlacedGroup? best;
+    var least = double.infinity;
+    for (final g in placed) {
+      final d = away(g);
+      if (d < least) (least, best) = (d, g);
+    }
+    return best;
+  }
+
+  return placed.reversed.where((g) => g.label?.contains(at) ?? false).firstOrNull ??
+      nearest((g) {
+        final d = at - g.center;
+        return math.max(d.dx.abs(), d.dy.abs()) > _dot / 2 ? double.infinity : d.distance;
+      }) ??
+      nearest((g) {
+        final r = g.label;
+        if (r == null) return double.infinity;
+        final d = (at - Offset(at.dx.clamp(r.left, r.right), at.dy.clamp(r.top, r.bottom))).distance;
+        return d > 12 ? double.infinity : d;
+      });
 }
 
 /// Lớp các điểm trên bản đồ, tự gom và tách cụm mỗi khi phóng to hay kéo bản đồ.
@@ -188,23 +216,25 @@ class PlaceMarkers extends StatelessWidget {
     );
     return MarkerLayer(
       markers: [
-        for (final (:points, :side) in placed)
+        for (final g in placed)
           placeMarker(
-            points,
-            selected: points.first.id == selectedId,
-            side: side,
-            onTap: () => points.length == 1 ? onTap(points.single) : onTapGroup(points),
+            g.points,
+            selected: g.points.first.id == selectedId,
+            side: g.side,
+            owns: (fromDot) => groupAt(placed, g.center + fromDot) == g,
+            onTap: () => g.points.length == 1 ? onTap(g.points.single) : onTapGroup(g.points),
           ),
       ],
     );
   }
 }
 
-/// Chấm tròn kèm tên, tâm chấm nằm đúng toạ độ. 
+/// Chấm tròn kèm tên, tâm chấm nằm đúng toạ độ. [owns] cho biết chỗ chạm, tính từ tâm chấm, có thuộc ghim này không.
 Marker placeMarker(
   List<MapPoint> group, {
   required bool selected,
   required AxisDirection? side,
+  required bool Function(Offset fromDot) owns,
   required VoidCallback onTap,
 }) {
   final anchors = _anchors(group);
@@ -226,7 +256,7 @@ Marker placeMarker(
       left: beside || !labeled ? _dot / 2 : width / 2,
       top: side == AxisDirection.up && labeled ? height - _dot / 2 : _dot / 2,
     ),
-    child: _PlaceMarker(group: group, side: side, selected: selected, onTap: onTap),
+    child: _PlaceMarker(group: group, side: side, selected: selected, owns: owns, onTap: onTap),
   );
 }
 
@@ -234,12 +264,14 @@ class _PlaceMarker extends StatelessWidget {
   final List<MapPoint> group;
   final AxisDirection? side;
   final bool selected;
+  final bool Function(Offset fromDot) owns;
   final VoidCallback onTap;
 
   const _PlaceMarker({
     required this.group,
     required this.side,
     required this.selected,
+    required this.owns,
     required this.onTap,
   });
 
@@ -293,7 +325,13 @@ class _PlaceMarker extends StatelessWidget {
         ),
       ),
     );
-    if (side == null) return Pressable(onTap: onTap, selected: selected, label: spoken ?? point.shownName, child: dot);
+    if (side == null) {
+      return _PinHitArea(
+        side: side,
+        owns: owns,
+        child: Pressable(onTap: onTap, selected: selected, label: spoken ?? point.shownName, child: dot),
+      );
+    }
     final label = Container(
       padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
       decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(9), boxShadow: AppShadows.card),
@@ -326,12 +364,47 @@ class _PlaceMarker extends StatelessWidget {
         AxisDirection.down => Alignment.topCenter,
         _ => Alignment.centerLeft,
       },
-      child: Pressable(
-        onTap: onTap,
-        selected: selected,
-        label: spoken,
-        child: _many ? ExcludeSemantics(child: child) : child,
+      child: _PinHitArea(
+        side: side,
+        owns: owns,
+        child: Pressable(
+          onTap: onTap,
+          selected: selected,
+          label: spoken,
+          child: _many ? ExcludeSemantics(child: child) : child,
+        ),
       ),
     );
+  }
+}
+
+/// Chỉ nhận những chỗ chạm thuộc ghim này, phần còn lại nhường cho ghim bên cạnh hoặc cho bản đồ.
+class _PinHitArea extends SingleChildRenderObjectWidget {
+  final AxisDirection? side;
+  final bool Function(Offset fromDot) owns;
+  const _PinHitArea({required this.side, required this.owns, super.child});
+
+  @override
+  RenderObject createRenderObject(BuildContext context) => _RenderPinHitArea(side, owns);
+
+  @override
+  void updateRenderObject(BuildContext context, _RenderPinHitArea renderObject) => renderObject
+    ..side = side
+    ..owns = owns;
+}
+
+class _RenderPinHitArea extends RenderProxyBox {
+  _RenderPinHitArea(this.side, this.owns);
+  AxisDirection? side;
+  bool Function(Offset fromDot) owns;
+
+  @override
+  bool hitTest(BoxHitTestResult result, {required Offset position}) {
+    final dot = switch (side) {
+      AxisDirection.up => Offset(size.width / 2, size.height - _dot / 2),
+      AxisDirection.down => Offset(size.width / 2, _dot / 2),
+      _ => Offset(_dot / 2, size.height / 2),
+    };
+    return owns(position - dot) && super.hitTest(result, position: position);
   }
 }

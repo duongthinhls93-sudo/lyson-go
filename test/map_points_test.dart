@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:lyson_go/core/theme/app_theme.dart';
@@ -109,6 +110,63 @@ void main() {
     expect(stacked.length, 2, reason: 'điểm đang chọn đứng riêng, còn lại một cụm');
     expect(stacked.last.points.single.id, 'util_fuel');
     expect(stacked.last.side, isNotNull);
+  });
+
+  testWidgets('chạm đúng ghim nào mở đúng ghim đó, dù tên của ghim bên cạnh nằm sát', (t) async {
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    final map = MapController();
+    addTearDown(map.dispose);
+    final opened = <String>[];
+    String key(List<MapPoint> g) => g.map((p) => p.id).join('+');
+    var taps = 0;
+    for (final width in [320.0, 360.0, 390.0, 430.0]) {
+      t.view.physicalSize = Size(width, 844);
+      for (final selected in [null, 'sight_cang', 'sight_thoiloi']) {
+        await t.pumpWidget(MaterialApp(
+          theme: AppTheme.light,
+          home: FlutterMap(
+            mapController: map,
+            options: MapOptions(
+              initialCameraFit: CameraFit.bounds(
+                  bounds: MapConfig.islandBounds, padding: const EdgeInsets.fromLTRB(12, 130, 52, 100)),
+            ),
+            children: [
+              PlaceMarkers(
+                points: mapPoints,
+                selectedId: selected,
+                onTap: (p) => opened.add(p.id),
+                onTapGroup: (g) => opened.add(key(g)),
+              ),
+            ],
+          ),
+        ));
+        await t.pump();
+        final whole = map.camera;
+        for (final zoom in [whole.zoom, 13.2, 14.0, 14.8, 15.5, 16.5]) {
+          map.move(zoom == whole.zoom ? whole.center : const LatLng(15.3815, 109.116), zoom);
+          await t.pump();
+          Offset at(MapPoint p) {
+            final o = map.camera.latLngToScreenPoint(p.position);
+            return Offset(o.x.toDouble(), o.y.toDouble());
+          }
+
+          final placed = layoutPoints(mapPoints, at: at, selectedId: selected, screenWidth: width);
+          for (final g in placed) {
+            final c = groupCenter(g.points, at);
+            if (!Rect.fromLTRB(4, 4, width - 4, 840).contains(c)) continue;
+            // Tên của điểm đang chọn luôn hiện nên có khi nằm trên ghim khác: chạm vào đó là mở điểm đang chọn.
+            if (placed.any((o) => o != g && (o.label?.contains(c) ?? false))) continue;
+            opened.clear();
+            await t.tapAt(c);
+            await t.pump(const Duration(milliseconds: 20));
+            expect(opened, [key(g.points)], reason: 'máy rộng $width, mức phóng ${zoom.toStringAsFixed(1)}, đang chọn $selected');
+            taps++;
+          }
+        }
+      }
+    }
+    expect(taps, greaterThan(150));
   });
 
   testWidgets('phiếu thêm điểm báo rõ khi thiếu vị trí và khi dán link rút gọn', (tester) async {
