@@ -5,11 +5,11 @@ import 'sights.dart';
 /// Vị trí trên bản đồ của một điểm đến. Null khi chưa ai xác minh.
 MapPoint? sightPoint(Sight s) => mapPoints.where((p) => p.id == s.id).firstOrNull;
 
-/// Nơi ở nhiều chỗ trên đảo, không có một vị trí duy nhất.
-const _manyPlaces = {'sight_toi', 'sight_cangca'};
+/// Nơi ở nhiều chỗ trên đảo, hoặc ở ngoài khơi chỉ thợ lặn đưa tới được: không cần báo thiếu vị trí.
+const _noPin = {'sight_toi', 'sight_cangca', 'sight_tovonuoc'};
 
 /// Chưa có vị trí và cần báo cho khách biết.
-bool needsPosition(Sight s) => !_manyPlaces.contains(s.id) && sightPoint(s) == null;
+bool needsPosition(Sight s) => !_noPin.contains(s.id) && sightPoint(s) == null;
 
 /// Gợi ý ở cuối trang: các điểm gần nhất cùng đảo (kèm số mét đường chim bay).
 /// Chưa có vị trí thì gợi ý các điểm cùng nhóm, không kèm khoảng cách.
