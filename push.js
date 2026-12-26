@@ -78,7 +78,36 @@
     return getMessaging().getToken({ serviceWorkerRegistration: reg });
   }
 
+  // Thông báo tự hiện không cần Firebase hay máy chủ, nên điều kiện nhẹ hơn supported().
+  function canNotify() {
+    return 'serviceWorker' in navigator && 'Notification' in window && window.isSecureContext;
+  }
+
   window.lysonPush = {
+    /** 'unsupported' | 'default' | 'granted' | 'denied' */
+    noticeStatus: () => (canNotify() ? Notification.permission : 'unsupported'),
+    noticeEnable: async () => (canNotify() ? Notification.requestPermission() : 'unsupported'),
+    /** Hiện một thông báo ngay trên máy này. Bấm vào thì mở trang [hash] trong app. */
+    notice: async function (title, body, hash) {
+      if (!canNotify() || Notification.permission !== 'granted') return;
+      try {
+        const reg = await registration();
+        await reg.showNotification(title, {
+          body,
+          icon: new URL('icons/Icon-192.png', base).href,
+          tag: 'near-sight',
+          renotify: true,
+          // Cùng dạng với tin của Firebase, để bấm vào cũng đi qua một đường.
+          data: {
+            FCM_MSG: {
+              notification: { title, body },
+              data: { type: 'near_sight' },
+              fcmOptions: { link: new URL(hash, base).href },
+            },
+          },
+        });
+      } catch (e) {}
+    },
     /** 'vi' | 'en': thứ tiếng hiện trong thông báo. */
     language: (lang) => self.lysonPushLanguage.save(lang),
     /** 'unsupported' | 'default' | 'granted' | 'denied' */
