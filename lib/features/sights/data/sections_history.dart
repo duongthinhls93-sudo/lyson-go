@@ -265,9 +265,9 @@ const historySections = <String, List<SightSection>>{
   'sight_khaocogt': [
     SightSection(
       SightTopic.history,
-      'Ở đây có rất nhiều mảnh tước, tức vụn đá văng ra khi đẽo công cụ. Vậy người xưa đã sống và làm công cụ '
-      'ngay tại chỗ này. Mãi về sau, khoảng 2.500 năm trước, mới thấy dấu vết người Sa Huỳnh ở Xóm Ốc và Suối '
-      'Chình.',
+      'Ở đây có rất nhiều mảnh tước, tức vụn đá văng ra khi ghè đá làm công cụ. Vậy người xưa đã sống và làm '
+      'công cụ ngay tại chỗ này. Mãi về sau, khoảng 2.500 năm trước, mới thấy dấu vết người Sa Huỳnh ở Xóm Ốc và '
+      'Suối Chình.',
       'There are many stone flakes here, the chips that fly off when a tool is made. So people lived here and '
       'made their tools on this spot. Much later, about 2,500 years ago, the Sa Huỳnh people left their traces '
       'at Xóm Ốc and Suối Chình.',

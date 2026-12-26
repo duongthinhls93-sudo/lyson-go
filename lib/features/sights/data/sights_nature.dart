@@ -180,7 +180,7 @@ const natureSights = <Sight>[
     group: SightGroup.nature,
     bestTime: 'Bình minh',
     sources: [
-      SightSource.book('541–542, 586'),
+      SightSource.book('530, 541–542, 586'),
       SightSource('OpenStreetMap: Hòn Mù Cu', 'https://www.openstreetmap.org/#map=17/15.37978/109.14517'),
     ],
     english: SightEnglish(

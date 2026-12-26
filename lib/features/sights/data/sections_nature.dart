@@ -197,8 +197,10 @@ const natureSections = <String, List<SightSection>>{
     ),
     SightSection(
       SightTopic.see,
-      'Khung cảnh ở đây hoang sơ và yên tĩnh. Khách thường tới ngắm mặt trời mọc, tắm biển và câu cá.',
-      'It is wild and quiet here. People come to watch the sunrise, swim and fish.',
+      'Khung cảnh ở đây hoang sơ và yên tĩnh. Khách thường tới ngắm mặt trời mọc, tắm biển và câu cá. Trên hòn '
+      'chỉ có một ngọn đèn biển nhỏ. Còn hải đăng Lý Sơn cao 45 m nằm ở Nhà Pha, trên Đảo Lớn.',
+      'It is wild and quiet here. People come to watch the sunrise, swim and fish. The light on the islet is '
+      'only a small one. The Lý Sơn lighthouse, 45 m tall, stands at Nhà Pha on the main island.',
     ),
   ],
   'sight_baihang': [

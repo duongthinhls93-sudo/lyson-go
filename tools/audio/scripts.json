@@ -25,7 +25,7 @@
   "Họ Trần ở làng An Hải mở chùa, cùng góp sức có bảy vị mở đất của làng. Trong chùa nay có bàn thờ ba vị tổ: Trần Công Thành, Trần Công Hiền và Trần Công Quận.",
   "Giữa hang thờ Phật Di Đà, Như Lai và Di Lặc. Hai bên có bàn thờ bảy vị mở làng và những linh hồn không người hương khói.",
   "Dân gian kể các vị tổ có phép lạ: thả chiếc nón xuống nước làm thuyền, rải hạt đậu thành binh lính. Bị vua xử tội, các ông biến dải lụa đỏ thành thuyền rồng rồi bay đi mất.",
-  "Từ cửa hang bước xuống, bạn sẽ thấy những bàn thờ đá đục đẽo công phu và các pho tượng sơn son thếp vàng. Ngoài sân, cây phong ba lâu năm tỏa bóng mát, và tượng Quan Âm nhìn ra biển.",
+  "Từ cửa hang bước xuống, bạn sẽ thấy những bàn thờ đá đục chạm công phu và các pho tượng sơn son thếp vàng. Ngoài sân, cây phong ba lâu năm tỏa bóng mát, và tượng Quan Âm nhìn ra biển.",
   "Đây là nơi thờ tự. Xin bạn mặc kín đáo, giữ yên lặng, và đừng chạm vào đồ thờ."
  ],
  "sight_thoiloi": [
@@ -96,6 +96,7 @@
   "Núi lửa phun dung nham ra biển, rồi sóng đánh suốt thời gian dài, tạo nên những bãi đá đen nhiều hình dáng. Đá ở đây là bazan xanh sẫm và xám xanh, nứt nẻ nhiều, đôi chỗ lẫn san hô hóa thạch.",
   "Chuyện xưa kể rằng một ông khổng lồ vội chạy trên đảo, va chân vào núi Thới Lới. Một mảng núi vỡ ra, bay xuống biển thành Hòn Mù Cu. Từ đó, Lý Sơn có ba hòn đảo lớn nhỏ khác nhau.",
   "Khung cảnh ở đây hoang sơ và yên tĩnh. Khách thường tới ngắm mặt trời mọc, tắm biển và câu cá.",
+  "Trên hòn chỉ có một ngọn đèn biển nhỏ. Còn hải đăng Lý Sơn cao 45 m nằm ở Nhà Pha, trên Đảo Lớn.",
   "Đi sớm, bạn nhớ mang theo đèn. Đá ướt rất trơn, đừng ra sát mép sóng."
  ],
  "sight_baihang": [
@@ -245,7 +246,7 @@
  "sight_khaocogt": [
   "Chào mừng bạn đến với di chỉ khảo cổ Giếng Tiền.",
   "Ngay ở miệng núi lửa Giếng Tiền, các nhà khảo cổ tìm thấy công cụ bằng đá của người thời đồ đá cũ, khoảng 30 vạn năm trước. Đây là dấu vết con người sớm nhất được biết đến trên đảo.",
-  "Ở đây có rất nhiều mảnh tước, tức vụn đá văng ra khi đẽo công cụ. Vậy người xưa đã sống và làm công cụ ngay tại chỗ này.",
+  "Ở đây có rất nhiều mảnh tước, tức vụn đá văng ra khi ghè đá làm công cụ. Vậy người xưa đã sống và làm công cụ ngay tại chỗ này.",
   "Mãi về sau, khoảng 2.500 năm trước, mới thấy dấu vết người Sa Huỳnh ở Xóm Ốc và Suối Chình.",
   "Hãy xem nơi này như một phần câu chuyện của núi Giếng Tiền. Đứng ở Cổng Tò Vò nhìn lên, bạn thấy đúng ngọn núi mà người xưa đã chọn để ở.",
   "Lối lên miệng núi có nguy cơ đá lở, bạn hãy làm theo biển báo. Đừng đào bới, và đừng nhặt đá mang về."
@@ -307,8 +308,8 @@
  "sight_dinhdun": [
   "Chào mừng bạn đến với Dinh Đụn.",
   "Dinh thờ nữ thần U Linh Xà Nữ Vương, tức thần rắn, trên một khu đất cao có nhiều cây sộp cổ thụ. Tục thờ này có gốc từ người Chăm xưa.",
-  "Chuyện kể rằng một hôm có đầu rắn lạ hiện ra, rồi một đụn đất lớn nổi lên.",
-  "Dân làng mời thầy pháp tới hỏi, thần nhập vào người đồng và tự xưng là U Linh Xà Nữ Vương. Từ đó, làng lập dinh thờ và gọi là Dinh Đụn.",
+  "Chuyện kể rằng một hôm có đầu rắn lạ hiện ra, rồi một gò đất lớn nổi lên.",
+  "Dân làng mời thầy pháp tới hỏi, thần nhập vào người đồng và tự xưng là U Linh Xà Nữ Vương. Từ đó, làng lập dinh thờ và gọi là Dinh Đụn. Đụn nghĩa là gò đất.",
   "Trên nóc nhà trong có hình quả hồ lô, tức quả bầu. Trong các nơi thờ thần trên đảo, chỉ dinh này có. Phía trước đắp nổi rồng, kỳ lân và chim phụng. Bóng cây sộp che kín cả sân.",
   "Đây là nơi thờ tự. Xin bạn mặc kín đáo, giữ yên lặng, và đừng chạm vào đồ thờ."
  ],

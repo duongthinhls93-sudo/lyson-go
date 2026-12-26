@@ -25,8 +25,8 @@ const templeSections = <String, List<SightSection>>{
     ),
     SightSection(
       SightTopic.see,
-      'Từ cửa hang bước xuống, bạn sẽ thấy những bàn thờ đá đục đẽo công phu và các pho tượng sơn son thếp vàng. '
-      'Ngoài sân, cây phong ba lâu năm tỏa bóng mát, và tượng Quan Âm nhìn ra biển.',
+      'Từ cửa hang bước xuống, bạn sẽ thấy những bàn thờ đá đục chạm công phu và các pho tượng sơn son thếp '
+      'vàng. Ngoài sân, cây phong ba lâu năm tỏa bóng mát, và tượng Quan Âm nhìn ra biển.',
       'As you walk down into the cave, look for the finely cut stone altars and the golden statues. In the yard, '
       'an old tree gives shade and a statue of Quan Âm looks out to sea.',
     ),
@@ -170,9 +170,9 @@ const templeSections = <String, List<SightSection>>{
   'sight_dinhdun': [
     SightSection(
       SightTopic.culture,
-      'Chuyện kể rằng một hôm có đầu rắn lạ hiện ra, rồi một đụn đất lớn nổi lên. Dân làng mời thầy pháp tới '
-      'hỏi, thần nhập vào người đồng và tự xưng là U Linh Xà Nữ Vương. Từ đó, làng lập dinh thờ và gọi là Dinh '
-      'Đụn.',
+      'Chuyện kể rằng một hôm có đầu rắn lạ hiện ra, rồi một gò đất lớn nổi lên. Dân làng mời thầy pháp tới hỏi, '
+      'thần nhập vào người đồng và tự xưng là U Linh Xà Nữ Vương. Từ đó, làng lập dinh thờ và gọi là Dinh Đụn. '
+      'Đụn nghĩa là gò đất.',
       'People say that one day the head of a strange snake appeared, and then a big mound of earth rose from the '
       'ground. The village called a shaman. The spirit spoke and gave its name: U Linh Xà Nữ Vương, queen of the '
       'snakes. The village built a shrine and called it Dinh Đụn, the shrine on the mound.',

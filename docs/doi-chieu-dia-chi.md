@@ -34,7 +34,7 @@ Tên và trang nguồn của từng nơi, lấy từ dữ liệu của app.
 | Ruộng tỏi Lý Sơn | 37, 258–262 | sight_toi |
 | Hang Câu | 39, 539–540 | sight_hangcau |
 | Giếng Tiền | 38–39, 538–539, 585 | sight_giengtien |
-| Hòn Mù Cu | 541–542, 586 | sight_mucu |
+| Hòn Mù Cu | 530, 541–542, 586 | sight_mucu |
 | Bãi Hang | 40–41, 542–543 | sight_baihang |
 | Hòn Đụn | 40, 542–543 | sight_hondun |
 | Mom Tàu | 542–544 | sight_momtau |
@@ -153,7 +153,8 @@ Có quyết định bảo vệ của tỉnh, chưa xếp hạng: lăng Đông H�
 - Lăng Chánh ghi "Thành Thái mười lăm (1901)", lăng Tân ghi "1903 (Thành Thái thứ 13)". Thành Thái 13 là 1901, 15 là 1903:
   app chỉ ghi năm dương lịch.
 - Miếu Thần Nông ghi "Tự Đức thứ 2 (1848)", trong khi Tự Đức thứ 2 là 1849: app ghi "khoảng 1848–1849".
-- Hòn Mù Cu: sách ghi trên hòn có "ngọn hải đăng Lý Sơn", còn hải đăng cao 45 m nằm ở Nhà Pha. Cần chủ app xác nhận.
+- Hòn Mù Cu: sách ghi trên hòn có "ngọn hải đăng Lý Sơn", còn hải đăng cao 45 m nằm ở Nhà Pha (trang 530).
+  Chủ app xác nhận ngày 26/12/2026: trên hòn chỉ có một ngọn đèn nhỏ, hải đăng 45 m ở Nhà Pha. App ghi theo ý này.
 
 ## Viết lại gọn, chỉ lấy ý chính (đợt 2, ngày 26/12/2026)
 
@@ -188,5 +189,4 @@ Khao lề thế lính Hoàng Sa: An Hải ngày 19–20/2, An Vĩnh ngày 15–1
 
 ## Còn chờ chủ app
 
-- Hòn Mù Cu chỉ có đèn nhỏ, còn hải đăng cao 45 m nằm ở Nhà Pha, đúng không?
 - Vị trí của các đền, dinh, lăng chưa có trên bản đồ, và ảnh thật của các nơi mới.
