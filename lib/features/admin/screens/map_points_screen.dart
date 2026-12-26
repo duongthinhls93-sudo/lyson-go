@@ -18,6 +18,7 @@ import '../../map/widgets/place_marker.dart';
 import '../../sights/data/nearby_sights.dart';
 import '../../sights/data/sights.dart';
 import '../../../core/widgets/home_leading.dart';
+import '../widgets/admin_access.dart';
 
 /// Admin xem, thêm, sửa và xoá điểm trên bản đồ.
 class MapPointsScreen extends StatefulWidget {
@@ -46,14 +47,14 @@ class _MapPointsScreenState extends State<MapPointsScreen> {
     return ListenableBuilder(
       listenable: Listenable.merge([Account.instance, _points, Places.instance]),
       builder: (context, _) {
-        final signedIn = Account.instance.isSignedIn;
+        final allowed = Account.instance.isAdmin;
         final missing =
             allPlaces.where((p) => mapLayers.containsKey(p.category) && pointOf(p.id) == null).toList();
         final hidden = builtInPoints.where((p) => _points.isHidden(p.id)).toList();
         final noPin = sights.where((s) => sightPoint(s) == null && !_points.isHidden(s.id)).toList();
         return Scaffold(
           appBar: AppBar(leading: homeLeading(context, to: '/admin'), title: const Text('Điểm trên bản đồ')),
-          floatingActionButton: signedIn
+          floatingActionButton: allowed
               ? FloatingActionButton.extended(
                   onPressed: _edit,
                   backgroundColor: AppColors.teal,
@@ -62,13 +63,8 @@ class _MapPointsScreenState extends State<MapPointsScreen> {
                   label: const Text('Thêm điểm'),
                 )
               : null,
-          body: !signedIn
-              ? Center(
-                  child: ElevatedButton(
-                    onPressed: () => context.go('/admin'),
-                    child: const Text('Đăng nhập quản trị'),
-                  ),
-                )
+          body: !allowed
+              ? const AdminOnly()
               : ListView(
                   padding: const EdgeInsets.fromLTRB(0, 8, 0, 96),
                   children: [
@@ -227,7 +223,7 @@ class _MapPointFormState extends State<MapPointForm> {
             '${p.accuracy > 30 ? ' Hơi lớn: hãy ra chỗ thoáng rồi bấm lại.' : ''}';
       }
     } catch (_) {
-      _error = 'Không lấy được vị trí. Hãy ra chỗ thoáng rồi thử lại.';
+      _error = LocationService.problem;
     } finally {
       if (mounted) setState(() => _locating = false);
     }

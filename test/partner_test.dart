@@ -16,6 +16,9 @@ import 'package:lyson_go/features/account/data/account_sync.dart';
 import 'package:lyson_go/features/account/screens/account_screen.dart';
 import 'package:lyson_go/features/admin/screens/admin_dashboard.dart';
 import 'package:lyson_go/features/admin/screens/admin_partners_screen.dart';
+import 'package:lyson_go/features/admin/screens/admin_people_screen.dart';
+import 'package:lyson_go/features/admin/screens/admin_reviews_screen.dart';
+import 'package:lyson_go/features/admin/screens/admin_places_screen.dart';
 import 'package:lyson_go/features/admin/screens/map_points_screen.dart';
 import 'package:lyson_go/features/map/data/map_points.dart';
 import 'package:lyson_go/features/booking/data/places.dart';
@@ -384,6 +387,20 @@ void main() {
           await signIn('coso@vidu.vn');
           await show(t, const PartnerScreen());
           expect(find.text('Phần này chưa mở'), findsOneWidget);
+        }));
+
+    testWidgets('trang quản trị: chưa đăng nhập hoặc khách thường thì chỉ thấy lời mời, có lối đi tiếp', (t) => run(() async {
+          for (final page in const [MapPointsScreen(), AdminPlacesScreen(), AdminReviewsScreen(), AdminPartnersScreen(), AdminPeopleScreen()]) {
+            await show(t, page);
+            expect(find.widgetWithText(ElevatedButton, 'Đăng nhập quản trị'), findsOneWidget, reason: '$page');
+            expect(t.takeException(), isNull);
+          }
+          await signIn('khach@vidu.vn');
+          for (final page in const [MapPointsScreen(), AdminPlacesScreen(), AdminReviewsScreen(), AdminPartnersScreen(), AdminPeopleScreen()]) {
+            await show(t, page);
+            expect(find.widgetWithText(ElevatedButton, 'Mở Bảng quản trị'), findsOneWidget, reason: '$page');
+            expect(find.byType(FloatingActionButton), findsNothing);
+          }
         }));
 
     testWidgets('chủ app ghim vị trí cho cơ sở chưa có', (t) => run(() async {

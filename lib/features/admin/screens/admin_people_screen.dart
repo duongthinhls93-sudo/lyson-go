@@ -5,6 +5,7 @@ import '../../../core/services/firebase_rest.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../auth/widgets/login_form.dart' show looksLikeEmail;
 import '../../../core/widgets/home_leading.dart';
+import '../widgets/admin_access.dart';
 
 /// Chủ app thêm hoặc gỡ người cùng quản trị.
 class AdminPeopleScreen extends StatefulWidget {
@@ -100,7 +101,7 @@ class _AdminPeopleScreenState extends State<AdminPeopleScreen> {
     return Scaffold(
       appBar: AppBar(leading: homeLeading(context, to: '/admin'), title: const Text('Người quản trị')),
       body: !Account.instance.isOwner
-          ? const Center(child: Text('Chỉ chủ app xem được trang này.'))
+          ? const AdminOnly(owner: true)
           : ListView(
               padding: const EdgeInsets.all(16),
               children: [

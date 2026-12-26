@@ -231,6 +231,31 @@ void main() {
     around.disable();
   });
 
+  testWidgets('khách từ chối vị trí giữa chừng: không hỏi lại quyền, chỉ xem khách có bật lại không', (tester) async {
+    var asked = 0, looked = 0;
+    around.locate = () async => _gps(_mainland);
+    await around.enable();
+    around.locate = () async {
+      asked++;
+      return null;
+    };
+    around.locateQuietly = () async {
+      looked++;
+      return looked < 3 ? null : _gps(_pin('sight_tovo'));
+    };
+    await tester.pump(AroundMe.everyAway);
+    await tester.pump();
+    expect(around.state, AroundState.blocked);
+    await tester.pump(AroundMe.everyAway);
+    await tester.pump(AroundMe.everyAway);
+    expect((asked, looked), (1, 2));
+    await tester.pump(AroundMe.everyAway);
+    await tester.pump();
+    expect(around.state, AroundState.near, reason: 'khách cho phép lại trong cài đặt thì chạy tiếp');
+    expect(asked, 1);
+    around.disable();
+  });
+
   testWidgets('bấm vào thông báo mở trang của nơi đó thì thẻ tự cất', (tester) async {
     around.locate = () async => _gps(_pin('sight_tovo'));
     await pump(tester);

@@ -1,9 +1,35 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:go_router/go_router.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../core/services/account.dart';
 import '../../../core/services/firebase_rest.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/widgets/empty_view.dart';
+
+/// Hiện thay cho trang quản trị khi người mở chưa đăng nhập, hoặc không có quyền.
+class AdminOnly extends StatelessWidget {
+  /// Trang chỉ dành cho chủ app, người phụ không xem được.
+  final bool owner;
+  const AdminOnly({super.key, this.owner = false});
+
+  @override
+  Widget build(BuildContext context) {
+    final signedIn = Account.instance.isSignedIn;
+    return Center(
+      child: SingleChildScrollView(
+        child: EmptyView(
+          icon: LucideIcons.lock,
+          title: owner ? 'Chỉ chủ app xem được trang này' : 'Chỉ quản trị xem được trang này',
+          text: signedIn ? 'Tài khoản đang đăng nhập chưa có quyền này.' : 'Hãy đăng nhập tài khoản quản trị.',
+          action: signedIn ? 'Mở Bảng quản trị' : 'Đăng nhập quản trị',
+          onAction: () => context.go('/admin'),
+        ),
+      ),
+    );
+  }
+}
 
 /// Đã đăng nhập nhưng không phải chủ app, cũng chưa được thêm vào.
 class NoAdminAccess extends StatefulWidget {

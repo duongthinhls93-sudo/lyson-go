@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../core/services/location_service.dart';
 import '../../../core/services/language.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/pressable.dart';
@@ -159,8 +160,7 @@ class _StageSheetState extends State<_StageSheet> {
                 _locating
                     ? say('Đang lấy vị trí…', 'Finding your location…')
                     : _failed
-                        ? say('Chưa lấy được vị trí. Hãy bật định vị rồi thử lại.',
-                            'Could not get your location. Turn on location and try again.')
+                        ? LocationService.problem
                         : say('Không bật thì app dựa vào lịch chuyến đi. Vị trí chỉ dùng trên máy, không gửi đi đâu.',
                             'If this is off, the app follows your trip plan. Your location stays on this phone.'),
                 style: TextStyle(fontSize: 13, height: 1.45, color: _failed ? AppColors.redText : AppColors.muted),

@@ -1073,8 +1073,7 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
     if (pos == null) {
       messenger.showSnackBar(
         SnackBar(
-            content: Text(say('Không lấy được vị trí. Hãy cho phép app dùng vị trí rồi thử lại.',
-                'Could not get your location. Allow the app to use it and try again.'))),
+            content: Text(LocationService.problem)),
       );
     } else if (!MapConfig.bounds.contains(pos)) {
       messenger.showSnackBar(SnackBar(

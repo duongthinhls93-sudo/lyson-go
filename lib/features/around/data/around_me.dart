@@ -58,6 +58,10 @@ class AroundMe extends ChangeNotifier with WidgetsBindingObserver {
 
   @visibleForTesting
   Future<Position?> Function() locate = LocationService.getPosition;
+
+  /// Như [locate] nhưng không hiện câu hỏi xin quyền.
+  @visibleForTesting
+  Future<Position?> Function() locateQuietly = LocationService.positionIfAllowed;
   @visibleForTesting
   DateTime Function() now = DateTime.now;
 
@@ -138,7 +142,7 @@ class AroundMe extends ChangeNotifier with WidgetsBindingObserver {
       await platform.noticeEnable();
       Position? p;
       try {
-        p = await locate().timeout(const Duration(seconds: 40));
+        p = await locate();
         if (p == null) {
           return say('Chưa dùng được vị trí. Hãy bật định vị, cho phép app dùng vị trí rồi thử lại.',
               'Could not use your location. Turn on location, allow the app to use it, then try again.');
@@ -197,7 +201,8 @@ class AroundMe extends ChangeNotifier with WidgetsBindingObserver {
     _checking = true;
     _timer?.cancel();
     try {
-      final p = await locate().timeout(const Duration(seconds: 40));
+      // Khách đã từ chối thì không hỏi lại quyền, chỉ xem khách có bật lại trong cài đặt không.
+      final p = await (_blocked ? locateQuietly : locate)();
       if (!_on) return;
       _blocked = p == null;
       if (p != null) {
@@ -269,6 +274,7 @@ class AroundMe extends ChangeNotifier with WidgetsBindingObserver {
     arrival.value = null;
     openPage = () => '';
     locate = LocationService.getPosition;
+    locateQuietly = LocationService.positionIfAllowed;
     now = DateTime.now;
   }
 }

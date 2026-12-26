@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
+import '../../../core/services/location_service.dart';
 import '../../../core/data/spots.dart';
 import '../../../core/services/here.dart';
 import '../../../core/services/language.dart';
@@ -305,8 +306,7 @@ class _BookingScreenState extends State<BookingScreen> {
           content: Text(found
               ? say('Bạn đang không ở Lý Sơn, nên app chưa tính khoảng cách.',
                   'You are not on Lý Sơn, so distances are not shown.')
-              : say('Chưa lấy được vị trí. Bạn bật định vị và cho phép app dùng vị trí rồi thử lại.',
-                  'Could not find your location. Turn on location and allow the app to use it, then try again.')),
+              : LocationService.problem),
         ));
         return;
       }

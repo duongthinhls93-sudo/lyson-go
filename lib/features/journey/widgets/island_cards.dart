@@ -165,7 +165,7 @@ class _NearbyCardState extends State<NearbyCard> {
             children: [
               const SizedBox(height: 6),
               if (_failed)
-                _text(say('Chưa lấy được vị trí. Hãy bật định vị rồi thử lại.', 'Could not get your location. Turn on location and try again.'), AppColors.redText)
+                _text(LocationService.problem, AppColors.redText)
               else if (away)
                 _text(say('Bạn chưa ở trên đảo nên app chưa tìm quanh bạn được.', 'You are not on the island yet, so there is nothing nearby to show.'), AppColors.textSecondary)
               else if (here == null)

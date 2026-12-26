@@ -304,8 +304,7 @@ class _StampSheetState extends State<_StampSheet> {
     });
     final id = widget.sight.id;
     final target = stampPosition(id)!;
-    var message = say('Không lấy được vị trí. Hãy cho phép app dùng vị trí rồi thử lại.',
-        'Could not get your location. Allow the app to use it, then try again.');
+    var message = LocationService.problem;
     try {
       final here = await LocationService.getCurrentPosition();
       if (here != null) {

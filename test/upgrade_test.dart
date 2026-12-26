@@ -25,6 +25,7 @@ import 'package:lyson_go/features/home/widgets/weather_card.dart';
 import 'package:lyson_go/features/sights/screens/sight_list_screen.dart';
 import 'package:lyson_go/features/trip/data/trip_plan.dart';
 import 'package:lyson_go/features/trip/screens/trip_screen.dart';
+import 'package:lyson_go/features/trip/screens/trip_share_screen.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:lyson_go/main.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -216,6 +217,7 @@ void main() {
     for (final (screen, title, button, next) in [
       (const SightListScreen(savedOnly: true), 'Bạn chưa lưu địa điểm nào', 'Xem điểm đến', 'trang điểm đến'),
       (const TripScreen(), 'Bạn chưa lập chuyến đi nào', 'Lập chuyến đi', 'trang lập chuyến'),
+      (const TripShareScreen(), 'Bạn chưa lập chuyến đi nào', 'Lập chuyến đi', 'trang lập chuyến'),
       (const SearchScreen(), 'Không tìm thấy kết quả', 'Hỏi trợ lý Lý Sơn', 'trang trợ lý'),
     ]) {
       await t.pumpWidget(_app(screen, scale: 1.3));

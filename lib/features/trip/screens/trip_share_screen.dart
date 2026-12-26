@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/widgets/empty_view.dart';
 import '../../booking/data/ferry_service.dart';
 import '../data/departure.dart' show vnNow;
 import '../data/planner.dart' show pickedPlaces;
@@ -78,9 +79,20 @@ class _TripShareScreenState extends State<TripShareScreen> {
     final plan = TripStore.instance.plan;
     final problem = plan == null ? null : tripProblem(plan, _schedule, widget.now());
     return Scaffold(
-      appBar: AppBar(leading: homeLeading(context), title: Text(say('Gửi lịch cho nhóm', 'Send the plan to your group'))),
+      appBar: AppBar(leading: homeLeading(context), title: Text(say('Gửi lịch cho nhóm', 'Share the plan'))),
       body: plan == null
-          ? Center(child: Text(say('Bạn chưa lập chuyến đi nào.', 'You have not planned a trip yet.'), style: _body))
+          ? Center(
+              child: EmptyView(
+                icon: LucideIcons.luggage,
+                title: say('Bạn chưa lập chuyến đi nào', 'You have not planned a trip yet'),
+                text: say('Lập chuyến đi trước, rồi quay lại đây để gửi cho cả nhóm.', 'Plan your trip first, then come back here to share it with your group.'),
+                action: say('Lập chuyến đi', 'Plan a trip'),
+                onAction: () async {
+                  await context.push('/trip/edit');
+                  if (mounted) setState(() {});
+                },
+              ),
+            )
           : problem != null
           ? _notYet(context, plan, problem)
           : _schedule == null

@@ -353,7 +353,7 @@ void main() {
         await open(tester, '/review/${here.id}');
         await tester.tap(find.text('Xác nhận bằng vị trí'));
         await tester.pumpAndSettle();
-        expect(find.textContaining('Không lấy được vị trí'), findsOneWidget);
+        expect(find.textContaining('Chưa lấy được vị trí'), findsOneWidget);
         await tester.tap(find.text('Quét mã'));
         await tester.pumpAndSettle();
         expect(find.text('TRANG QUÉT'), findsOneWidget);

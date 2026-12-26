@@ -10,6 +10,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../booking/data/places.dart';
 import '../../partner/data/partner_access.dart';
 import '../../../core/widgets/home_leading.dart';
+import '../widgets/admin_access.dart';
 
 /// Chủ app duyệt yêu cầu nhận cơ sở và xem ai đang quản lý cơ sở nào.
 class AdminPartnersScreen extends StatefulWidget {
@@ -118,7 +119,7 @@ class _AdminPartnersScreenState extends State<AdminPartnersScreen> {
     return Scaffold(
       appBar: AppBar(leading: homeLeading(context, to: '/admin'), title: const Text('Cơ sở dịch vụ')),
       body: !Account.instance.isOwner
-          ? const Center(child: Text('Chỉ chủ app xem được trang này.'))
+          ? const AdminOnly(owner: true)
           : SafeArea(
               child: ListView(
                 padding: const EdgeInsets.all(16),

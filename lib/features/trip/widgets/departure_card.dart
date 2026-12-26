@@ -89,8 +89,7 @@ class _DepartureCardState extends State<DepartureCard> {
     setState(() {
       _locating = false;
       _way = here == null ? null : wayToPort(here);
-      _problem = here == null ? say('Chưa lấy được vị trí. Hãy bật định vị rồi thử lại.',
-          'Could not get your location. Turn on location and try again.') : null;
+      _problem = here == null ? LocationService.problem : null;
     });
   }
 

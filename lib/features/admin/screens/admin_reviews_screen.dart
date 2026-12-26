@@ -10,6 +10,7 @@ import '../../booking/widgets/place_facts.dart' show dateText;
 import '../../reviews/data/reviews.dart';
 import '../../reviews/widgets/place_reviews.dart' show visitText;
 import '../../reviews/widgets/stars.dart';
+import '../widgets/admin_access.dart';
 
 /// Xem mọi đánh giá, gỡ bài sai. Bài khách báo sai đứng trước.
 class AdminReviewsScreen extends StatefulWidget {
@@ -86,7 +87,7 @@ class _AdminReviewsScreenState extends State<AdminReviewsScreen> {
           listenable: Listenable.merge([Reviews.instance, Places.instance, Account.instance]),
           builder: (context, _) => Account.instance.isAdmin
               ? _list()
-              : const Center(child: Text('Chỉ quản trị xem được trang này.')),
+              : const AdminOnly(),
         ),
       );
 

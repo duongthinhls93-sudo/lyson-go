@@ -15,6 +15,7 @@ import '../../partner/widgets/place_photo_editor.dart';
 import '../../reviews/screens/place_code_screen.dart';
 import '../../sights/data/sight_photos.dart';
 import '../../sights/data/sights.dart';
+import '../widgets/admin_access.dart';
 
 /// Quản trị gọi kiểm tra từng cơ sở, đánh dấu đã xác minh và đưa ảnh lên.
 /// Điểm đến thì chỉ có phần ảnh.
@@ -76,7 +77,7 @@ class _AdminPlacesScreenState extends State<AdminPlacesScreen> {
           listenable: Listenable.merge([Places.instance, Account.instance]),
           builder: (context, _) => switch (Account.instance.role) {
             AccountRole.owner || AccountRole.helper => _list(),
-            _ => const Center(child: Text('Chỉ quản trị xem được trang này.')),
+            _ => const AdminOnly(),
           },
         ),
       );

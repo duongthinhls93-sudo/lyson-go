@@ -141,8 +141,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
       _busy = true;
       _error = null;
     });
-    String? error = say('Không lấy được vị trí. Cho phép app dùng vị trí rồi thử lại, hoặc quét mã ở quầy.',
-        'Could not get your location. Allow the app to use it and try again, or scan the code at the desk.');
+    String? error = '${LocationService.problem} ${say('Bạn cũng có thể quét mã ở quầy.', 'You can also scan the code at the desk.')}';
     try {
       final here = await widget.locate();
       if (here != null) {
