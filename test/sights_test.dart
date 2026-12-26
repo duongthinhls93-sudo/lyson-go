@@ -59,9 +59,16 @@ void main() {
       expect(s.facts, isNotEmpty, reason: s.id);
       expect(s.tips, isNotEmpty, reason: s.id);
       expect(s.sources, isNotEmpty, reason: '${s.id}: có thông tin nhưng không ghi nguồn');
-      for (final x in s.sources) {
+      for (final x in s.sources.where((x) => !x.isBook)) {
         expect(Uri.parse(x.url).scheme, 'https', reason: x.url);
       }
+    }
+  });
+
+  test('sách Địa chí huyện Lý Sơn là nguồn đầu tiên của mọi điểm', () {
+    for (final s in sights) {
+      expect(s.sources.first.isBook, isTrue, reason: s.id);
+      expect(s.sources.first.title, matches(RegExp(r'trang \d+(–\d+)?(, \d+(–\d+)?)*$')), reason: s.id);
     }
   });
 
@@ -76,7 +83,7 @@ void main() {
       return RegExp(r'\d+').allMatches(x).map((m) => m[0]!).toList()..sort();
     }
 
-    expect(sightMore.keys.toSet(), sights.map((s) => s.id).toSet());
+    expect(sightReading.keys.toSet(), sights.map((s) => s.id).toSet());
     for (final s in sights) {
       expect(s.sections.length, greaterThanOrEqualTo(2), reason: s.id);
       final order = s.sections.map((x) => x.topic.index).toList();
@@ -92,8 +99,8 @@ void main() {
           expect(p, isNot(contains('  ')), reason: p);
         }
       }
-      expect(s.allSources.map((x) => x.url).toSet().length, s.allSources.length, reason: s.id);
-      for (final x in s.allSources) {
+      expect(s.sources.map((x) => x.isBook ? x.title : x.url).toSet().length, s.sources.length, reason: s.id);
+      for (final x in s.sources.where((x) => !x.isBook)) {
         expect(Uri.parse(x.url).scheme, 'https', reason: x.url);
         if (!x.title.startsWith('OpenStreetMap')) expect(x.english, isNotNull, reason: '${s.id}: ${x.title}');
       }
@@ -103,7 +110,7 @@ void main() {
   test('id điểm đến không trùng nhau, nhóm nào cũng có điểm', () {
     final ids = sights.map((s) => s.id).toList();
     expect(ids.toSet().length, ids.length);
-    expect(sights.length, 35);
+    expect(sights.length, 49);
     for (final g in SightGroup.values) {
       expect(sights.where((s) => s.group == g).length, greaterThan(3), reason: g.name);
     }
@@ -213,7 +220,7 @@ void main() {
     addTearDown(tester.view.reset);
     await tester.pumpWidget(_app(const SightListScreen()));
     await tester.pumpAndSettle();
-    expect(find.text('Tất cả (35)'), findsOneWidget);
+    expect(find.text('Tất cả (49)'), findsOneWidget);
     expect(find.byType(SightCard), findsNWidgets(sights.where((s) => s.hasPhoto).length));
     for (final s in sights) {
       // "Đảo Bé" vừa là tên nhóm vừa là tên điểm.

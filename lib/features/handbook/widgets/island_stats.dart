@@ -9,7 +9,7 @@ class IslandStats extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final stats = [
-      ('10 km²', say('Diện tích', 'Area')),
+      (say('10,4 km²', '10.4 km²'), say('Diện tích', 'Area')),
       (say('25.600', '25,600'), say('Dân số (2024)', 'People (2024)')),
       // Đo theo đường trong app (OpenStreetMap), qua các chỗ sát bờ quanh Đảo Lớn.
       ('22 km', say('Vòng đảo (khoảng)', 'Around the island (about)')),

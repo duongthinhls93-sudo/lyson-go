@@ -147,7 +147,7 @@ final handbookSections = <HandbookSection>[
       HandbookItem(
         title: 'Tiết kiệm nước ngọt',
         content: 'Lý Sơn thiếu nước ngọt quanh năm, phụ thuộc nước mưa và hồ chứa. Tắm nhanh, không xả nước lãng phí. Một số homestay tính phí nước riêng.',
-        warning: 'Mùa khô (tháng 4–8) nước ngọt rất khan hiếm, đặc biệt trên Đảo Bé.',
+        warning: 'Mùa khô (tháng 3–8) nước ngọt rất khan hiếm, đặc biệt trên Đảo Bé.',
       ),
       HandbookItem(
         title: 'Rác thải',
@@ -209,14 +209,20 @@ final handbookSections = <HandbookSection>[
 final lySonEvents = <LySonEvent>[
   LySonEvent(
     name: 'Lễ Khao lề thế lính Hoàng Sa',
-    time: 'Tháng 3 âm lịch (khoảng tháng 4 dương lịch)',
-    description: 'Lễ hội lớn nhất Lý Sơn, tưởng nhớ những người lính Hải đội Hoàng Sa. Tái hiện nghi lễ truyền thống tại Đình làng An Vĩnh. Di sản văn hóa phi vật thể quốc gia.',
+    time: 'Đình An Hải: 19 và 20 tháng 2 âm lịch. Đình An Vĩnh: 15 và 16 tháng 3 âm lịch',
+    description: 'Lễ hội lớn nhất Lý Sơn, tưởng nhớ những người lính Hải đội Hoàng Sa. Ngày sau là lễ chính. Người dân thả năm chiếc thuyền nhỏ ra biển. Có năm lễ dời một vài ngày, nên hỏi trước khi đi. Di sản văn hóa phi vật thể quốc gia từ năm 2013.',
     category: 'tradition',
   ),
   LySonEvent(
     name: 'Lễ hội đua thuyền Tứ linh',
     time: 'Mùng 4 đến mùng 7 Tết Nguyên đán',
-    description: 'Các làng đua thuyền mang tên bốn linh vật Long, Lân, Quy, Phụng. Di sản văn hóa phi vật thể quốc gia.',
+    description: 'Mỗi làng An Hải, An Vĩnh có bốn thuyền mang tên Long, Lân, Quy, Phụng, mỗi thuyền 20–25 tay chèo. Mùng 8 Tết, thuyền hai làng đua chung. Di sản văn hóa phi vật thể quốc gia từ năm 2020.',
+    category: 'tradition',
+  ),
+  LySonEvent(
+    name: 'Hội dồi bòng An Hải',
+    time: 'Chiều mùng 7 Tết Nguyên đán',
+    description: 'Hai phe tranh nhau một quả bưởi to, gọi là quả bòng, rồi ném vào sọt tre treo trên cột cao của phe mình. Người dân tin ai giành được quả bòng sẽ gặp may cả năm.',
     category: 'tradition',
   ),
   LySonEvent(

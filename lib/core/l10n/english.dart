@@ -115,74 +115,68 @@ const englishTexts = <String, String>{
   'Có tài xế · Vòng quanh đảo · Gia đình': 'With a driver · Around the island · Family',
   'Tỏi Lý Sơn': 'Lý Sơn garlic',
   'Tỏi nhiều tép và tỏi cô đơn': 'Garlic with many cloves, and single-clove garlic',
-  'Trồng từ khoảng tháng 9, thu hoạch khoảng tháng 2–3.':
-      'Planted from around September, harvested around February to March.',
-  'Được cấp chỉ dẫn địa lý số 00081 ngày 29/6/2020. Đây là giấy chứng nhận tỏi trồng tại Lý Sơn có đặc điểm riêng.':
-      'It received geographical indication no. 00081 on 29 June 2020. This certifies that garlic grown on Lý Sơn has its own character.',
-  'Vị cay dịu, không nồng gắt.': 'A mild heat that is not harsh.',
-  'Tỏi cô đơn là củ chỉ có một tép.': 'Lonely garlic (tỏi cô đơn) is a bulb with only one clove.',
-  'Nhìn bằng mắt rất khó biết tỏi thật. Tỏi Ninh Hiển (Khánh Hoà) có hình dáng gần giống.':
-      'It is very hard to tell real Lý Sơn garlic by eye. Garlic from Ninh Hiển (Khánh Hoà) looks almost the same.',
   'Chọn hàng ghi rõ tên và địa chỉ nơi bán, có mã tra nguồn gốc.':
       "Choose packs with the seller's name and address and a code to trace the origin.",
-  'Tem cũng từng bị làm giả. Hãy hỏi thêm người bán tỏi trồng ở đâu.':
-      'Labels have been faked too. Ask the seller where the garlic was grown.',
   'Hỏi giá theo kg và cân trước mặt.': 'Ask the price per kilo and have it weighed in front of you.',
-  'Tỏi đen, rượu tỏi, cao tỏi': 'Black garlic, garlic wine, garlic extract',
-  'Hàng chế biến, đóng gói sẵn': 'Processed and packed products',
-  'Các cơ sở trên đảo làm từ tỏi Lý Sơn.': 'Made from Lý Sơn garlic by producers on the island.',
-  'Tỏi Lý Sơn Phú Sinh được công nhận OCOP 5 sao vào tháng 6/2025.':
-      'Phú Sinh Lý Sơn garlic was rated OCOP 5 stars in June 2025.',
   'Xem hạn dùng, nơi sản xuất và số sao OCOP trên bao bì.':
       'Check the use-by date, the place of production and the OCOP stars on the pack.',
   'Đây là thực phẩm, không thay thuốc chữa bệnh.': 'This is food and does not replace medicine.',
   'Chai rượu, cao lỏng: hỏi hãng bay trước khi để vào hành lý xách tay.':
       'Bottles of wine or liquid extract: ask your airline before you put them in your carry-on bag.',
   'Hành tím': 'Shallots',
-  'Trồng xen với tỏi trên Đảo Lớn': 'Grown between garlic crops on the main island',
-  'Nhiều đợt trong năm. Báo chí ghi nhận thu hoạch vào tháng 8, tháng 10 và giáp Tết.':
-      'Several crops a year. News reports mention harvests in August, October and just before Tết.',
-  'Đảo Lớn trồng xen tỏi và hành. Đảo Bé khô hạn nên chỉ trồng một vụ tỏi.':
-      'The main island grows garlic and shallots in turn. Đảo Bé is dry, so it grows only one garlic crop.',
   'Chọn củ chắc, khô vỏ, chưa mọc mầm.': 'Choose firm bulbs with dry skin and no sprouts.',
   'Để nơi thoáng, đừng buộc kín trong túi ni lông.': 'Keep them in an airy place. Do not tie them up in a plastic bag.',
   'Rong biển': 'Seaweed',
-  'Rau câu, rau đông, rong mơ': 'Rau câu, rau đông and rong mơ seaweeds',
-  'Người dân hái khi nước rút. Rong mơ khai thác từ khoảng tháng 5–6.':
-      'Islanders pick it at low tide. Rong mơ (sargassum) is harvested from around May to June.',
-  'Dùng làm gỏi, nấu xu xoa.': 'Used in salads and to make xu xoa jelly.',
-  'Rong câu chân vịt mọc tự nhiên đang bị khai thác quá mức.': 'Wild rong câu chân vịt seaweed is being overharvested.',
   'Hỏi rõ rong đã phơi khô hay còn tươi ướp muối.': 'Ask whether the seaweed is dried, or fresh and salted.',
   'Mua của người dân, không tự hái hay nhổ gốc ở bãi đá.':
       'Buy from islanders. Do not pick it yourself or pull it off the rocks.',
-  'Hải sản khô, nước mắm': 'Dried seafood and fish sauce',
-  'Cá, mực khô và nước mắm của đảo': 'Dried fish and squid, and fish sauce from the island',
-  'Nước mắm, rong biển và hải sản nằm trong nhóm sản phẩm OCOP của Lý Sơn.':
-      'Fish sauce, seaweed and seafood are among the OCOP products of Lý Sơn.',
   'Hỏi ngày phơi. Hàng tốt khô đều, không ẩm mốc.':
       'Ask when it was dried. Good products are evenly dry, with no damp or mold.',
   'Hỏi giá theo kg trước khi cân.': 'Ask the price per kilo before it is weighed.',
   'Nước mắm và đồ nặng mùi: hỏi hãng tàu, hãng bay trước khi mang.':
       'Fish sauce and strong-smelling food: ask the ferry company and your airline before you bring them.',
-  'San hô, nhất là san hô đen. Nhà nước cấm khai thác san hô đen từ năm 2006.':
-      'Coral, especially black coral. The state has banned the taking of black coral since 2006.',
-  'Tự lấy san hô, dù đã chết, có thể bị phạt.': 'You can be fined for taking coral yourself, even dead coral.',
-  'OCOP là chương trình xếp hạng đặc sản địa phương từ 3 đến 5 sao. Theo báo Nhân Dân năm 2026, Lý Sơn có 36 sản phẩm của 7 cơ sở: 1 sản phẩm 5 sao, 5 sản phẩm 4 sao và 30 sản phẩm 3 sao.':
-      'OCOP is a program that rates local specialties from 3 to 5 stars. According to Nhân Dân newspaper in 2026, Lý Sơn has 36 products from 7 producers: 1 product with 5 stars, 5 products with 4 stars and 30 products with 3 stars.',
-  'Đại biểu Nhân dân: Tỏi Lý Sơn được cấp chỉ dẫn địa lý':
-      'Đại biểu Nhân dân: Lý Sơn garlic gets a geographical indication (in Vietnamese)',
-  'Báo Pháp luật: Tỏi giả đội lốt tỏi Lý Sơn': 'Pháp luật: fake garlic sold as Lý Sơn garlic (in Vietnamese)',
-  'Nhân Dân: Lý Sơn mùa trồng tỏi': 'Nhân Dân: garlic planting season on Lý Sơn (in Vietnamese)',
-  'Nhân Dân: số sản phẩm OCOP của Lý Sơn': 'Nhân Dân: number of OCOP products on Lý Sơn (in Vietnamese)',
-  'Tạp chí Du lịch TP.HCM: Tỏi Lý Sơn đạt OCOP 5 sao':
-      'Tạp chí Du lịch TP.HCM: Lý Sơn garlic gets OCOP 5 stars (in Vietnamese)',
-  'VnExpress: Mùa ngọc tím ở Lý Sơn': 'VnExpress: shallot season on Lý Sơn (in Vietnamese)',
-  'Nông nghiệp Môi trường: Thu hoạch hành tím trước bão':
-      'Nông nghiệp Môi trường: harvesting shallots before the storm (in Vietnamese)',
-  'Tuổi Trẻ: Nghề hái rau đông ở Lý Sơn': 'Tuổi Trẻ: picking rau đông seaweed on Lý Sơn (in Vietnamese)',
-  'Znews: San hô đen ở Lý Sơn': 'Znews: black coral on Lý Sơn (in Vietnamese)',
   'Tiền Phong: Nhặt san hô chết có thể bị phạt':
       'Tiền Phong: you can be fined for picking up dead coral (in Vietnamese)',
+  'Tỏi chế biến sẵn': 'Garlic products',
+  'Hàng đóng gói, làm từ tỏi của đảo': 'Packed products made from island garlic',
+  'Trồng từ tháng 9 âm lịch, thu hoạch khoảng tháng Giêng.':
+      'Planted from the 9th lunar month, harvested around the first.',
+  'Bánh ít lá gai': 'Ramie leaf cakes',
+  'Món bánh ngày lễ, ngày Tết': 'Cakes for festivals and Tết',
+  'Hỏi ngày làm và giữ được mấy ngày. Bánh tươi nên ăn sớm.':
+      'Ask when they were made and how long they keep. Fresh cakes are best eaten soon.',
+  'Món ăn từ biển của người đảo': 'Food from the sea',
+  'Nước mắm, hải sản khô': 'Fish sauce and dried seafood',
+  'Vị biển trong bếp của người đảo': 'The taste of the sea in island kitchens',
+  'Hỏi người bán tỏi trồng ở đâu.': 'Ask the seller where the garlic was grown.',
+  'Vị cay dịu, không gắt. Củ nhỏ vừa, vỏ mỏng và trắng, thơm nhẹ.':
+      'A mild heat, not harsh. Small bulbs with thin white skin and a gentle smell.',
+  'Tỏi cô đơn, còn gọi là tỏi một, chỉ có một tép trong mỗi củ.':
+      'Single-clove garlic, called tỏi cô đơn, has just one clove in each bulb.',
+  'Được bảo hộ nhãn hiệu tập thể năm 2009 và chỉ dẫn địa lý năm 2020.':
+      'It became a protected trademark in 2009 and a protected geographical indication in 2020.',
+  'Người dân trên đảo chế biến tỏi thành hàng đóng gói. Nhiều loại đạt chuẩn OCOP.':
+      'People on the island make packed products from their garlic. Many of them have an OCOP rating.',
+  'Hành tím Lý Sơn có tiếng trong cả nước. Năm 2018, đảo thu hoạch 10.371 tấn.':
+      'Lý Sơn shallots are known all over the country. In 2018 the island harvested 10,371 tons.',
+  'Cũng như tỏi, hành được trồng trên lớp cát biển rải mặt ruộng.':
+      'Like garlic, shallots grow on a layer of sea sand spread over the field.',
+  'Vỏ bánh bằng bột nếp và lá gai. Nhân bằng dừa và đậu phộng, hoặc đậu xanh, thơm mùi gừng.':
+      'The outside is sticky rice flour and ramie leaf. The filling is coconut and peanut, or mung bean, with ginger.',
+  'Người Lý Sơn gói bánh bằng lá chuối khô, một nét riêng của đảo.':
+      'People here wrap the cakes in dry banana leaves, in their own island style.',
+  'Vùng biển Lý Sơn có 133 loài rong biển.': 'There are 133 kinds of seaweed in the sea around Lý Sơn.',
+  'Có loại để ăn tươi, có loại phơi khô. Rau câu dùng nấu sương sa, một món thạch mát.':
+      'Some are eaten fresh and some are dried. Rau câu is cooked into a cool jelly.',
+  'Hầu như nhà nào trên đảo cũng biết làm nước mắm: cứ 3 kg cá thì 1 kg muối, ủ 6 tháng.':
+      'Almost every family on the island knows how to make fish sauce: 1 kg of salt for every 3 kg of fish, left for 6 months.',
+  'Ngày xưa, mắm cá Lý Sơn là đặc sản phải nộp về triều đình hằng năm.':
+      'Long ago, salted fish from Lý Sơn was sent to the royal court every year as a tax.',
+  'Loại hành có tiếng trong cả nước': 'Shallots known all over the country',
+  'San hô, dù còn sống hay đã chết. Tự lấy san hô có thể bị phạt.':
+      'Coral, living or dead. You can be fined for taking it.',
+  'OCOP là chương trình xếp hạng đặc sản địa phương từ 3 đến 5 sao.':
+      'OCOP is a program that rates local specialties from 3 to 5 stars.',
   'Chuẩn bị hành lý': 'What to pack',
   'Giấy tờ': 'ID and papers',
   'Căn cước hoặc hộ chiếu, cần khi mua vé và khi lên tàu. Chụp ảnh lưu trong điện thoại phòng khi mất.':
@@ -253,8 +247,8 @@ const englishTexts = <String, String>{
   'Tiết kiệm nước ngọt': 'Save fresh water',
   'Lý Sơn thiếu nước ngọt quanh năm, phụ thuộc nước mưa và hồ chứa. Tắm nhanh, không xả nước lãng phí. Một số homestay tính phí nước riêng.':
       'Lý Sơn is short of fresh water all year and depends on rain and reservoirs. Take short showers and do not waste water. Some homestays charge for water separately.',
-  'Mùa khô (tháng 4–8) nước ngọt rất khan hiếm, đặc biệt trên Đảo Bé.':
-      'In the dry season (April–August) fresh water is very scarce, especially on Đảo Bé.',
+  'Mùa khô (tháng 3–8) nước ngọt rất khan hiếm, đặc biệt trên Đảo Bé.':
+      'In the dry season (March–August) fresh water is very scarce, especially on Đảo Bé.',
   'Rác thải': 'Rubbish',
   'Mang túi đựng rác khi đi tham quan. Đảo nhỏ, bãi rác hạn chế. Hạn chế dùng đồ nhựa một lần.':
       'Bring a bag for your rubbish when you go out. It is a small island with little space for waste. Use fewer single-use plastics.',
@@ -291,13 +285,18 @@ const englishTexts = <String, String>{
   'Hầu hết homestay có Wi-Fi. Tốc độ trung bình, có thể chậm giờ cao điểm. Quán cà phê gần cảng thường có Wi-Fi mạnh.':
       'Most homestays have Wi-Fi. The speed is average and can be slow at peak hours. Cafés near the port often have good Wi-Fi.',
   'Lễ Khao lề thế lính Hoàng Sa': 'Khao lề thế lính ceremony for the Hoàng Sa sailors',
-  'Tháng 3 âm lịch (khoảng tháng 4 dương lịch)': 'Third lunar month (around April)',
-  'Lễ hội lớn nhất Lý Sơn, tưởng nhớ những người lính Hải đội Hoàng Sa. Tái hiện nghi lễ truyền thống tại Đình làng An Vĩnh. Di sản văn hóa phi vật thể quốc gia.':
-      'The biggest festival on Lý Sơn, in memory of the sailors of the Hoàng Sa fleet. Traditional rites are held at An Vĩnh communal house. It is a national intangible cultural heritage.',
+  'Đình An Hải: 19 và 20 tháng 2 âm lịch. Đình An Vĩnh: 15 và 16 tháng 3 âm lịch':
+      'An Hải: 19th and 20th of the 2nd lunar month. An Vĩnh: 15th and 16th of the 3rd lunar month',
+  'Lễ hội lớn nhất Lý Sơn, tưởng nhớ những người lính Hải đội Hoàng Sa. Ngày sau là lễ chính. Người dân thả năm chiếc thuyền nhỏ ra biển. Có năm lễ dời một vài ngày, nên hỏi trước khi đi. Di sản văn hóa phi vật thể quốc gia từ năm 2013.':
+      'The biggest festival on Lý Sơn, in memory of the sailors of the Hoàng Sa fleet. The second day is the main one. People send five small boats out to sea. Some years the dates move by a few days, so ask before you go. National intangible cultural heritage since 2013.',
   'Lễ hội đua thuyền Tứ linh': 'Boat race of the Four Sacred Animals',
   'Mùng 4 đến mùng 7 Tết Nguyên đán': '4th to 7th day of the Lunar New Year (Tết)',
-  'Các làng đua thuyền mang tên bốn linh vật Long, Lân, Quy, Phụng. Di sản văn hóa phi vật thể quốc gia.':
-      'Villages race boats named after the four sacred animals: dragon, qilin, turtle and phoenix. It is a national intangible cultural heritage.',
+  'Mỗi làng An Hải, An Vĩnh có bốn thuyền mang tên Long, Lân, Quy, Phụng, mỗi thuyền 20–25 tay chèo. Mùng 8 Tết, thuyền hai làng đua chung. Di sản văn hóa phi vật thể quốc gia từ năm 2020.':
+      'The villages of An Hải and An Vĩnh each have four boats, the Dragon, Unicorn, Turtle and Phoenix, with 20–25 rowers each. On the 8th day of Tết the boats of both villages race together. National intangible cultural heritage since 2020.',
+  'Hội dồi bòng An Hải': 'Dồi bòng, the pomelo game of An Hải',
+  'Chiều mùng 7 Tết Nguyên đán': 'Afternoon of the 7th day of the Lunar New Year (Tết)',
+  'Hai phe tranh nhau một quả bưởi to, gọi là quả bòng, rồi ném vào sọt tre treo trên cột cao của phe mình. Người dân tin ai giành được quả bòng sẽ gặp may cả năm.':
+      'Two teams fight for a large pomelo and throw it into their own bamboo basket on a tall pole. People believe that whoever wins the fruit will have good luck all year.',
   'Mùa tỏi Lý Sơn': 'Lý Sơn garlic season',
   'Thu hoạch: khoảng tháng 2–3': 'Harvest: around February–March',
   'Cánh đồng tỏi xanh mướt chuyển vàng, nông dân nhổ tỏi phơi trên bãi cát. Cơ hội trải nghiệm trồng và thu hoạch tỏi cùng người dân.':
@@ -359,6 +358,17 @@ const englishTexts = <String, String>{
   'Mở lịch của điện thoại xem chuông đã bật chưa.': 'Open your phone calendar and check that the reminder is on.',
   'Mở Lịch tàu': 'Open Ferries',
   'Nhận tin khi tàu ngừng chạy': 'Get a message when ferries stop',
+  'Tự báo khi đến gần điểm tham quan': 'Get told when you are near a sight',
+  'Mở tab Cá nhân, tìm ô "Báo khi gần điểm tham quan" rồi bật lên.':
+      'Open the Profile tab, find "Tell me when I am near a sight" and turn it on.',
+  'Điện thoại hỏi quyền thông báo và quyền vị trí thì chọn Cho phép.':
+      'When your phone asks about notifications and location, choose Allow.',
+  'Để app mở trên màn hình khi đi chơi. Tắt màn hình hoặc đóng app thì app không biết bạn đang ở đâu.':
+      'Keep the app open on your screen while you explore. It cannot see where you are when the screen is off or the app is closed.',
+  'Tới gần một nơi, app báo tên nơi đó. Chạm để xem hoặc nghe thuyết minh. Đang lái xe thì hãy dừng lại rồi mới xem.':
+      'When you get close to a place, the app tells you its name. Tap to read or listen. If you are riding, stop first.',
+  'Mỗi nơi chỉ báo một lần trong 7 ngày. Muốn báo lại từ đầu thì tắt rồi bật lại.':
+      'Each place is announced once in 7 days. To start over, turn it off and on again.',
   'Mở tab Cá nhân, tìm ô "Báo khi tàu ngừng chạy" rồi bật lên.':
       'Open the Profile tab, find "Tell me when ferries stop" and turn it on.',
   'Điện thoại hỏi quyền thông báo thì chọn Cho phép.': 'When your phone asks about notifications, choose Allow.',
@@ -561,8 +571,8 @@ const englishTexts = <String, String>{
   'Thuê xe máy / xe điện': 'Motorbike or electric cart',
   '2 bữa trưa, 1 bữa tối': '2 lunches, 1 dinner',
   'Ăn mặc lịch sự khi thăm chùa và đình': 'Dress modestly when you visit pagodas and communal houses',
-  'Lễ Khao lề thế lính Hoàng Sa diễn ra tháng 3 âm lịch':
-      'The Khao lề thế lính ceremony for the Hoàng Sa sailors is in the third lunar month',
+  'Lễ khao lề thế lính Hoàng Sa: ngày 20 tháng 2 âm lịch ở An Hải, ngày 16 tháng 3 ở An Vĩnh':
+      'The Khao lề thế lính ceremony for the Hoàng Sa sailors: 20th of the 2nd lunar month in An Hải, 16th of the 3rd in An Vĩnh',
   'Mang theo nhang nến nếu muốn thắp hương': 'Bring incense and candles if you want to make an offering',
   'Lý Sơn trọn vẹn': 'Lý Sơn in full',
   'Khám phá sâu cả Đảo Lớn và Đảo Bé': 'Both islands in depth',
@@ -661,15 +671,6 @@ const englishTexts = <String, String>{
   'Ảnh đảo hoặc ảnh của bạn, kèm con dấu': 'An island photo or your own, with your stamps',
   'Chứng nhận khám phá': 'Explorer Certificate',
   'Tên bạn, danh hiệu và các nơi đã đến': 'Your name, your title and the places you visited',
-  'Znews: Đảo Lý Sơn hình thành từ phun trào núi lửa': 'Znews: Lý Sơn island was formed by volcanoes (in Vietnamese)',
-  'Wikipedia: Lý Sơn': 'Wikipedia: Lý Sơn (in Vietnamese)',
-  'Tạp chí Kinh tế và Phát triển, số 190 (2013)': 'Tạp chí Kinh tế và Phát triển, no. 190 (2013, in Vietnamese)',
-  'Báo Văn Hóa: Nghề trồng hành tỏi ở đảo Lý Sơn': 'Văn Hóa: growing shallots and garlic on Lý Sơn (in Vietnamese)',
-  'VOV: Nông dân Lý Sơn lo lắng vì thiếu cát': 'VOV: Lý Sơn farmers worry about the shortage of sand (in Vietnamese)',
-  'VnExpress: Tỏi Lý Sơn có chỉ dẫn địa lý': 'VnExpress: Lý Sơn garlic gets a geographical indication (in Vietnamese)',
-  'Wikipedia: Hải đội Hoàng Sa, dẫn Phủ biên tạp lục':
-      'Wikipedia: the Hoàng Sa fleet, citing Phủ biên tạp lục (in Vietnamese)',
-  'Wikipedia: Lễ khao lề thế lính': 'Wikipedia: the Khao lề thế lính ceremony (in Vietnamese)',
   'Ngắm hoàng hôn ở Cổng Tò Vò': 'Sunset at Tò Vò Gate',
   'Đá trơn và sắc, giữ khoảng cách với mép sóng.': 'The rocks are slippery and sharp. Keep away from the waves.',
   'Đảo Bé: tắm biển, ngắm san hô': 'Đảo Bé: swimming and coral',

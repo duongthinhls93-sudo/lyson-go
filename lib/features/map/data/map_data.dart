@@ -236,6 +236,41 @@ const builtInPoints = <MapPoint>[
       description: 'A round volcanic crater. The path up is closed because rocks may fall, so enjoy it from below.',
     ),
   ),
+  // Ba núi lửa nhỏ: đỉnh núi trên OpenStreetMap. Độ cao ghi ở đó khớp Địa chí huyện Lý Sơn.
+  MapPoint(
+    id: 'sight_honsoi',
+    name: 'Hòn Sỏi',
+    category: 'sight',
+    position: LatLng(15.38146, 109.11033),
+    description: 'Núi lửa hình vành khuyên, giữa lòng núi là ruộng hành tỏi.',
+    english: (
+      name: 'Hòn Sỏi Volcano',
+      description: 'A ring-shaped volcano with onion and garlic fields inside.',
+    ),
+  ),
+  MapPoint(
+    id: 'sight_hontai',
+    name: 'Hòn Tai',
+    category: 'sight',
+    // OpenStreetMap ghi là "Núi Hòn Tươi".
+    position: LatLng(15.3828, 109.10044),
+    description: 'Núi lửa còn thấy dòng dung nham xưa, dưới chân núi có dinh Bà và dinh Ông.',
+    english: (
+      name: 'Hòn Tai Volcano',
+      description: 'A volcano where old lava flows can still be seen, with old shrines at its foot.',
+    ),
+  ),
+  MapPoint(
+    id: 'sight_honvung',
+    name: 'Hòn Vung',
+    category: 'sight',
+    position: LatLng(15.37362, 109.11766),
+    description: 'Ngọn đồi núi lửa tròn như chiếc vung úp, ngay trên giếng Xó La.',
+    english: (
+      name: 'Hòn Vung Volcano',
+      description: 'A round volcanic hill like a pot lid, just above the Xó La well.',
+    ),
+  ),
   MapPoint(
     id: 'sight_amlinhtu',
     name: 'Âm Linh Tự',
@@ -253,10 +288,10 @@ const builtInPoints = <MapPoint>[
     name: 'Nhà trưng bày Hoàng Sa',
     category: 'sight',
     position: LatLng(15.37090, 109.11767),
-    description: 'Hơn 100 hiện vật, bản đồ cổ về đội Hoàng Sa. Hỏi giờ mở cửa trước khi đến.',
+    description: 'Kể chuyện đội Hoàng Sa, những người lính vượt biển từ thế kỷ 17. Hỏi giờ mở cửa trước khi đến.',
     english: (
       name: 'Hoàng Sa Fleet Museum',
-      description: 'More than 100 objects and old maps about the Hoàng Sa fleet. Ask about opening hours before you go.',
+      description: 'The story of the Hoàng Sa sailors, who crossed the sea from the 17th century on. Ask about opening hours before you go.',
     ),
   ),
   MapPoint(

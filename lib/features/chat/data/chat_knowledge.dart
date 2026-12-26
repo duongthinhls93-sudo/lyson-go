@@ -136,17 +136,39 @@ const knowledgeBase = [
   ),
   KnowledgeEntry(
     keywords: ['Hoàng Sa', 'hải đội Hoàng Sa', 'đội Hoàng Sa', 'lính Hoàng Sa', 'khao lề', 'khao lề thế lính', 'mộ gió'],
-    answer: 'Từ thế kỷ 17, chúa Nguyễn lập đội Hoàng Sa, trong đó có nhiều người dân Lý Sơn. '
-        'Hằng năm vào tháng 2, tháng 3 âm lịch, người dân làm lễ khao lề thế lính để tưởng nhớ họ.\n\n'
+    answer: 'Đầu thế kỷ 17, chúa Nguyễn Phúc Nguyên lập đội Hoàng Sa. Đội có 70 người, lấy từ xã An Vĩnh. '
+        'Người dân làm lễ khao lề thế lính để tưởng nhớ họ: ngày 19 và 20 tháng 2 âm lịch ở đình An Hải, '
+        'ngày 15 và 16 tháng 3 ở đình An Vĩnh. Có năm lễ dời một vài ngày, nên hỏi trước.\n\n'
         'Bạn nghe trọn câu chuyện trong app.',
     route: '/listen/story_hoangsa',
     followUps: ['Câu chuyện của đảo', 'Đi đâu trên đảo?'],
     english: (
       keywords: ['hoang sa', 'hoang sa fleet', 'hoang sa sailors', 'paracel', 'paracels', 'khao le', 'wind tomb', 'wind tombs'],
-      answer: 'In the 17th century the Nguyễn lords set up the Hoàng Sa fleet, and many men from Lý Sơn served in it. Each year, in the second or third lunar month, people on the island hold the Khao lề thế lính ceremony in their memory.\n'
+      answer: 'In the early 17th century the Nguyễn lords set up the Hoàng Sa fleet, with 70 men from An Vĩnh. The Khao lề thế lính ceremony is held in their memory: on the 19th and 20th of the 2nd lunar month in An Hải, and on the 15th and 16th of the 3rd in An Vĩnh. Some years the dates move by a few days, so ask first.\n'
           '\n'
           'You can hear the whole story in the app.',
       followUps: ['Island stories', 'What should I see on the island?'],
+    ),
+  ),
+  KnowledgeEntry(
+    keywords: ['lễ hội', 'hội', 'đua thuyền', 'tứ linh', 'dồi bòng', 'lễ hội Lý Sơn', 'lễ hội đầu năm'],
+    answer: 'Các lễ hội chính trên đảo, tính theo âm lịch:\n\n'
+        '• Mùng 4 đến mùng 7 Tết: đua thuyền tứ linh ở hai làng An Hải và An Vĩnh. Mùng 8 hai làng đua chung\n'
+        '• Chiều mùng 7 Tết: hội dồi bòng ở An Hải\n'
+        '• 19 và 20 tháng 2: lễ khao lề thế lính Hoàng Sa ở đình An Hải\n'
+        '• 15 và 16 tháng 3: lễ khao lề thế lính Hoàng Sa ở đình An Vĩnh\n\n'
+        'Có năm ngày lễ thay đổi, nên hỏi trước khi đặt vé.',
+    route: '/handbook',
+    followUps: ['Hải đội Hoàng Sa', 'Lịch tàu hôm nay'],
+    english: (
+      keywords: ['festival', 'festivals', 'boat race', 'pomelo game', 'events'],
+      answer: 'The main festivals, by the lunar calendar:\n\n'
+          '• Days 4 to 7 of Tết: the boat race in An Hải and An Vĩnh. On day 8 the two villages race together\n'
+          '• Afternoon of day 7 of Tết: the pomelo game in An Hải\n'
+          '• 19th and 20th of month 2: the Khao lề thế lính ceremony in An Hải\n'
+          '• 15th and 16th of month 3: the Khao lề thế lính ceremony in An Vĩnh\n\n'
+          'Some years the dates change, so ask before you buy tickets.',
+      followUps: ['Hoàng Sa fleet', 'Ferry times today'],
     ),
   ),
   KnowledgeEntry(
@@ -245,7 +267,7 @@ const knowledgeBase = [
   KnowledgeEntry(
     keywords: ['tỏi', 'đặc sản', 'quà', 'mua quà', 'hành tím', 'mang về'],
     answer: 'Tỏi là đặc sản nổi tiếng nhất của đảo. Tỏi cô đơn là loại củ chỉ có một tép.\n\n'
-        'Ngoài ra có tỏi đen, hành tím, rong biển, hải sản khô và nước mắm.\n\n'
+        'Ngoài ra có hành tím, bánh ít lá gai, rong biển, hải sản khô và nước mắm.\n\n'
         'Khi mua:\n'
         '• Hỏi rõ giá theo kg trước\n'
         '• Hỏi nguồn gốc, vì tỏi Lý Sơn đã được bảo hộ chỉ dẫn địa lý',
@@ -255,7 +277,7 @@ const knowledgeBase = [
       keywords: ['garlic', 'specialty', 'specialties', 'souvenir', 'souvenirs', 'gift', 'gifts', 'what to buy', 'should i buy', 'shallot', 'shallots', 'take home', 'seaweed'],
       answer: 'Garlic is the best-known product of the island. Lonely garlic is a bulb with only one clove.\n'
           '\n'
-          'There is also black garlic, shallots, seaweed, dried seafood and fish sauce.\n'
+          'There are also shallots, ramie leaf cakes, seaweed, dried seafood and fish sauce.\n'
           '\n'
           'When you buy:\n'
           '• Ask for the price per kilo first\n'
@@ -279,14 +301,14 @@ const knowledgeBase = [
   // --- THỜI TIẾT ---
   KnowledgeEntry(
     keywords: ['mưa', 'thời tiết', 'nắng', 'gió', 'mùa nào', 'mùa đẹp', 'tháng mấy', 'khi nào đi'],
-    answer: 'Biển thường êm hơn vào khoảng tháng 4 đến tháng 8. '
+    answer: 'Mùa khô từ tháng 3 đến tháng 8, biển thường êm hơn. '
         'Cuối năm và đầu năm hay có biển động, tàu có thể dừng nhiều ngày.\n\n'
         'Thời tiết hiện tại (nhiệt độ, gió, sóng) có ở đầu Trang chủ.',
     route: '/home',
     followUps: ['Lịch tàu hôm nay', 'Trời mưa đi đâu?'],
     english: (
       keywords: ['weather', 'rain', 'raining', 'sunny', 'wind', 'windy', 'season', 'best season', 'best time', 'best month', 'which month', 'when to go'],
-      answer: 'The sea is usually calmer from about April to August. At the end and the start of the year it is often rough, and ferries may stop for many days.\n'
+      answer: 'The dry season is from March to August, and the sea is usually calmer then. At the end and the start of the year it is often rough, and ferries may stop for many days.\n'
           '\n'
           'The current weather (temperature, wind, waves) is at the top of Home.',
       followUps: ['Ferry times today', 'What to do when it rains?'],
@@ -365,16 +387,17 @@ const knowledgeBase = [
   ),
   KnowledgeEntry(
     keywords: ['Lý Sơn ở đâu', 'giới thiệu', 'bao xa', 'dân số', 'thuộc tỉnh nào'],
-    answer: 'Lý Sơn là đặc khu thuộc tỉnh Quảng Ngãi, gồm Đảo Lớn và Đảo Bé. '
-        'Đảo hình thành từ núi lửa, nổi tiếng với cây tỏi.\n\n'
-        'Từ đất liền, khách đi tàu cao tốc tại cảng Sa Kỳ.',
+    answer: 'Lý Sơn là đặc khu thuộc tỉnh Quảng Ngãi, gồm Đảo Lớn và Đảo Bé, rộng khoảng 10,4 km². '
+        'Đảo do núi lửa tạo nên khoảng 1 triệu năm trước, nổi tiếng với cây hành, cây tỏi. '
+        'Tên cũ của đảo là Cù Lao Ré.\n\n'
+        'Đảo cách cảng Sa Kỳ khoảng 15 hải lý, gần 28 km. Từ đất liền, khách đi tàu cao tốc tại cảng này.',
     route: '/home',
     followUps: ['Lịch tàu hôm nay', 'Lần đầu đến Lý Sơn'],
     english: (
       keywords: ['where is ly son', 'about ly son', 'how far', 'population', 'which province', 'quang ngai'],
-      answer: 'Lý Sơn is a special zone of Quảng Ngãi province, made up of the main island and Đảo Bé. The island was formed by volcanoes and is known for its garlic.\n'
+      answer: 'Lý Sơn is a special zone of Quảng Ngãi province, made up of the main island and Đảo Bé, about 10.4 km² in all. Volcanoes built it about 1 million years ago, and it is known for its shallots and garlic. Its old name is Cù Lao Ré.\n'
           '\n'
-          'From the mainland you take a speedboat from Sa Kỳ port.',
+          'It is about 15 nautical miles, almost 28 km, from Sa Kỳ port, where the speedboats leave.',
       followUps: ['Ferry times today', 'First time on Lý Sơn'],
     ),
   ),

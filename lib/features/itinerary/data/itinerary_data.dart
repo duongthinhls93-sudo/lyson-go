@@ -404,7 +404,7 @@ final sampleItineraries = <ItineraryTemplate>[
     ],
     tips: [
       'Ăn mặc lịch sự khi thăm chùa và đình',
-      'Lễ Khao lề thế lính Hoàng Sa diễn ra tháng 3 âm lịch',
+      'Lễ khao lề thế lính Hoàng Sa: ngày 20 tháng 2 âm lịch ở An Hải, ngày 16 tháng 3 ở An Vĩnh',
       'Mang theo nhang nến nếu muốn thắp hương',
     ],
   ),

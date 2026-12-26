@@ -56,7 +56,12 @@ class SpecialtyScreen extends StatelessWidget {
           const SizedBox(height: 24),
           Text(say('Nguồn thông tin', 'Sources'), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
           const SizedBox(height: 4),
-          for (final s in specialtySources)
+          for (final s in specialtySources.where((s) => s.isBook))
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 6),
+              child: Text(s.shownTitle, style: _body),
+            ),
+          for (final s in specialtySources.where((s) => !s.isBook))
             Semantics(
               link: true,
               child: InkWell(
@@ -64,7 +69,7 @@ class SpecialtyScreen extends StatelessWidget {
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 6),
                   child: Text(
-                    tr(s.title),
+                    s.shownTitle,
                     style: const TextStyle(
                       fontSize: 13,
                       height: 1.5,

@@ -42,6 +42,13 @@ class Here extends ChangeNotifier {
     return true;
   }
 
+  /// Vị trí mới lấy từ chỗ khác trong app.
+  void moved(LatLng at) {
+    _at = at;
+    _when = DateTime.now();
+    notifyListeners();
+  }
+
   @visibleForTesting
   void debugSet(LatLng? at) {
     _at = at;

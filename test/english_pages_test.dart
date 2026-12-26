@@ -63,6 +63,8 @@ import 'sight_names.dart';
 
 /// Tên riêng, địa chỉ và tên báo giữ đúng như trên biển hiệu.
 final _names = RegExp(
+    // Chữ Việt được giải nghĩa ngay trong lời thuyết minh, ví dụ "sỏi means pebble".
+    '(sỏi|Đục|Tân|Yàng|Bà|Ông|Chánh|Thứ|cồn) means|xó is|a vạn,|Bình Hải|Nguyễn Văn Tuất|'
     'Tiếng Việt|Chuyển sang tiếng Việt|Cảng Bến Đình, An Vĩnh|Lê Quý Đôn|Phú Xuân|Âm Linh Temple|Sa Kỳ|Lý Sơn|Bến Đình|Quảng Ngãi|Đảo Bé|ĐẢO BÉ|Tò Vò|Thới Lới|Chùa Hang|Hang Câu|Hoàng Sa|Bãi Sau|'
     'Đôi Ta Đi|Bờ Bãi|Bắc An Bình|Giếng Tiền|tò vò|Thiên Khổng Thạch Tự|Tết|Chùa Đục|Hòn Vung|An Vĩnh|An Hải|An Bình|'
     'Chợ Huyện|Mường Thanh|Đại Dương|Hiệp Sĩ|Thôn [^,]+, [^,]+, tỉnh|Âm Linh Tự|Khao lề thế lính|Siêu Tốc Hòa Bình|'

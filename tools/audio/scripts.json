@@ -1,388 +1,462 @@
 {
-  "sight_daobe": [
-    "Chào mừng bạn đến với Đảo Bé.",
-    "Đảo Bé có tên cũ là cù lao Bờ Bãi. Đây là hòn đảo nhỏ nằm ở phía bắc Đảo Lớn, chỉ rộng chưa tới 1 km², với hơn 100 hộ dân.",
-    "Nơi đây nổi tiếng với nước biển xanh trong. Những bãi cát nhỏ nằm xen giữa các ghềnh đá bazan sẫm màu.",
-    "Bạn có thể đi bộ hoặc đạp xe quanh đảo. Gần cầu tàu là làng bích họa. Phía sau đảo là Bãi Hang, nơi tắm biển và ngắm san hô. Muốn xem dấu vết núi lửa, bạn hãy ghé Hòn Đụn và Mom Tàu.",
-    "Điều đặc biệt là đảo không có nước ngầm. Người dân hứng nước mưa vào những chiếc lu lớn đặt cạnh nhà. Vì vậy, mỗi giọt nước ngọt ở đây đều rất quý.",
-    "Bà con sống bằng nghề biển, trồng hành tỏi và làm du lịch. Ruộng trên đảo chia thành bậc thang, bờ ruộng xếp bằng đá núi lửa.",
-    "Trước khi dạo bờ đá, bạn nên mang giày đi biển, vì ghềnh đá sắc và trơn.",
-    "Khi biển động, tàu qua Đảo Bé có thể tạm dừng. Bạn nhớ hỏi lại giờ tàu về tại cảng, để không bị lỡ chuyến.",
-    "Khi về, bạn hãy mang rác về Đảo Lớn. Chúc bạn có một ngày thật vui trên Đảo Bé."
-  ],
-  "sight_tovo": [
-    "Chào mừng bạn đến với Cổng Tò Vò.",
-    "Bạn đang ở phía tây bắc Đảo Lớn. Trước mặt bạn là một vòm đá tự nhiên, nằm sát mép biển.",
-    "Vòm đá được tạo từ dung nham của núi lửa Giếng Tiền. Khoảng 6.000 năm trước, nước biển dâng lên và sóng bắt đầu phá tầng đá này. Lớp đá yếu ở giữa bị cuốn đi, phần còn lại thành một chiếc cổng.",
-    "Người dân thấy cổng đá giống tổ của con tò vò, nên đặt tên như vậy.",
-    "Vòm cao khoảng 3 mét rưỡi. Bạn đến lúc nước lớn hay nước ròng sẽ thấy hai cảnh khác nhau, vì chiều cao thay đổi theo thủy triều. Quanh cổng là thềm đá bazan, bãi đá và rạn san hô.",
-    "Nhiều người chọn nơi này để ngắm hoàng hôn. Muốn có ảnh đẹp, bạn hãy đứng dưới bãi đá và hướng máy lên, vòm đá sẽ trông rất lớn.",
-    "Năm 2025, nơi đây được xếp hạng di tích quốc gia. Từ tháng 4 năm 2026, Lý Sơn cấm leo lên vòm đá. Bạn hãy ngắm và chụp ảnh từ bên dưới.",
-    "Thềm đá có thể trơn và sắc. Bạn nên mang giày bám tốt, và chú ý sóng khi đứng sát mép đá, nhất là lúc thủy triều lên.",
-    "Chùa Đục và núi Giếng Tiền ở rất gần đây. Bạn có thể ghé cả ba nơi trong một buổi."
-  ],
-  "sight_chuahang": [
-    "Chào mừng bạn đến với Chùa Hang.",
-    "Chùa có tên chữ là Thiên Khổng Thạch Tự. Chùa nằm trong hang đá lớn nhất ở Lý Sơn, dưới chân núi Thới Lới.",
-    "Phía trên là vách đá cao gần 20 mét. Hang sâu khoảng 24 mét, rộng khoảng 20 mét, trần cao khoảng 3 mét. Từ sân, bạn đi xuống chừng 10 bậc là vào tới hang.",
-    "Nơi đây vốn là đền thờ của người Chăm. Trong chùa vẫn còn nhiều bệ thờ bằng đá của họ. Khi người Việt ra khai phá đảo vào thế kỷ 17, hang trở thành nơi thờ Phật.",
-    "Chữ khắc trên đá kể rằng một vị quan được cử ra giữ đảo đã lập nên ngôi chùa. Ngày trước, khi có cướp biển hoặc giông bão, người dân vào các hang quanh đây để ẩn nấp.",
-    "Giữa hang là bàn thờ ba vị Phật. Ngoài sân, tượng Phật Bà Quan Âm nhìn thẳng ra biển. Ngư dân tin rằng Phật Bà che chở cho những chuyến ra khơi.",
-    "Bạn hãy nhìn lên vách đá trước cửa hang. Từng lớp tro núi lửa xếp chồng lên nhau. Từ trên vách, có mạch nước ngọt nhỏ giọt suốt ngày đêm. Trong sân là những cây bàng hơn 100 tuổi.",
-    "Năm 1994, Chùa Hang được xếp hạng di tích quốc gia.",
-    "Đây là nơi thờ tự. Bạn hãy mặc trang phục kín đáo, và giữ yên lặng khi vào trong hang."
-  ],
-  "sight_thoiloi": [
-    "Chào mừng bạn đến với đỉnh Thới Lới.",
-    "Đảo Lý Sơn là dấu tích của núi lửa, và Thới Lới là miệng núi lửa lớn nhất trên Đảo Lớn. Đỉnh núi cao khoảng 169 mét, là điểm cao nhất đảo.",
-    "Núi có hai miệng. Miệng lớn rộng khoảng 1 km. Miệng nhỏ rộng khoảng 500 mét, nay là hồ trữ nước ngọt cho đảo.",
-    "Núi lửa này phun lên từ vùng biển nông. Tro và đá vụn rơi xuống, lắng thành từng lớp. Bạn sẽ thấy rõ các lớp ấy khi xuống Hang Câu và Chùa Hang. Theo kết quả đo tuổi đá, phần lớn đảo hình thành khoảng 1 triệu năm trước.",
-    "Từ trên cao, bạn nhìn được gần hết đảo. Dưới kia là ruộng hành tỏi chia ô, làng chài, và biển ở mọi phía. Trên núi có cột cờ Tổ quốc cao 20 mét, nhìn ra khơi.",
-    "Ngọn núi này còn gắn với cây tỏi. Người dân lấy sỏi núi Thới Lới rải lên ruộng, góp phần tạo nên vị rất riêng của tỏi Lý Sơn.",
-    "Bình minh và hoàng hôn là hai lúc đẹp nhất. Bạn nên lên trước khoảng nửa giờ, để chọn chỗ đứng và kịp xuống khi trời còn sáng.",
-    "Đường lên núi dốc và có nhiều khúc cua gấp. Bạn nhớ đi chậm, mang theo nước uống và mũ. Đừng bước qua lan can để chụp ảnh. Đá ngoài mép vực đã mục, gió lại mạnh, nên rất dễ trượt chân."
-  ],
-  "sight_toi": [
-    "Chào mừng bạn đến với ruộng tỏi Lý Sơn.",
-    "Những thửa ruộng phủ cát trắng là hình ảnh quen thuộc trên đảo. Lý Sơn có hơn 300 héc ta tỏi, mỗi năm thu khoảng 2.000 đến 3.000 tấn.",
-    "Mỗi mùa trồng, người dân rải sỏi núi Thới Lới và cát biển lên mặt ruộng. Nhờ vậy, tỏi Lý Sơn có vị cay dịu, khác với nhiều vùng khác.",
-    "Bạn hãy nhìn những bờ ruộng. Chúng được xếp bằng đá núi lửa, từng bậc theo sườn đất. Có nhà nghiên cứu nói rằng ở Việt Nam, không nơi nào khác có bờ đá trồng tỏi như thế này.",
-    "Mùa trồng tỏi kéo dài từ tháng 9 âm lịch đến tháng giêng. Muốn ngắm ruộng còn xanh, bạn nên đến vào khoảng tháng 10 đến tháng 2 dương lịch.",
-    "Bạn có thể đã nghe tên tỏi cô đơn. Đó là loại củ chỉ có một tép.",
-    "Làm sao nhận ra tỏi Lý Sơn? Củ nhỏ, vỏ trắng như vôi, ruột trắng ngà. Mùi thơm dịu, ít cay, hơi ngọt ở đầu lưỡi.",
-    "Tỏi Lý Sơn được bảo hộ chỉ dẫn địa lý từ năm 2020. Người dân còn làm tỏi đen, rượu tỏi và tỏi ngâm mật ong.",
-    "Ruộng là tài sản của người dân. Bạn hãy ngắm và chụp ảnh từ lối đi, đừng bước vào ruộng. Khi mua tỏi, bạn nên hỏi rõ giá theo kg trước khi mua."
-  ],
-  "sight_hangcau": [
-    "Chào mừng bạn đến với Hang Câu.",
-    "Bạn đang ở bờ biển phía bắc, dưới chân núi Thới Lới. Một bên là vách núi dựng đứng. Một bên là biển xanh và bãi cát trắng.",
-    "Bạn hãy nhìn kỹ vách đá. Từng lớp mỏng xếp chồng lên nhau như những trang sách. Đó là tro và đá vụn của núi lửa Thới Lới, rơi xuống rồi lắng lại từ rất lâu.",
-    "Sóng khoét dần vào chân vách, tạo thành những hõm đá lớn. Vì thế, phần đá phía trên nhô hẳn ra ngoài.",
-    "Cái tên Hang Câu có hai cách giải thích. Có người nói vùng biển này nhiều rau câu, loại tảo dùng để nấu xu xoa. Có người lại nói vì bà con hay ra ghềnh đá ngồi câu cá.",
-    "Xu xoa là món thạch mát của mùa hè. Nếu gặp hàng xu xoa trên đảo, bạn hãy thử một cốc.",
-    "Phía nam là bãi tắm rộng, có rạn san hô. Trước khi lặn hay chèo thuyền kayak, bạn hãy hỏi người cho thuê về sóng, con nước và chỗ nào sâu.",
-    "Giữa trưa mùa hè ở đây rất nóng. Bạn nên đến vào sáng sớm hoặc xế chiều, mang theo nước và mũ.",
-    "Đừng đứng lâu sát chân vách đá, nhất là sau mưa lớn. Chùa Hang ở ngay bên cạnh, bạn có thể ghé tiếp."
-  ],
-  "sight_giengtien": [
-    "Chào mừng bạn đến với núi Giếng Tiền.",
-    "Đây là ngọn núi lớn thứ hai ở Lý Sơn, sau Thới Lới. Núi cao khoảng 90 mét, đường kính khoảng 500 mét.",
-    "Nhìn từ trên cao, miệng núi lửa tròn và sắc cạnh như một đồng tiền. Tên gọi Giếng Tiền từ đó mà có. Trong lòng núi là một thảm cỏ xanh.",
-    "Ngọn núi này đã để lại một món quà. Dung nham chảy từ đây ra biển, rồi bị sóng mài thành Cổng Tò Vò.",
-    "Người dân cũng lấy đất sét ở đây để nặn hình người, dùng trong lễ khao lề thế lính Hoàng Sa. Đó là lễ tưởng nhớ những người lính đi biển không trở về.",
-    "Chuyện xưa kể rằng, vào những đêm trăng sáng, có hai vị tiên xuống đỉnh núi ngồi đánh cờ. Người ta còn kể rằng thuyền buôn đi qua thường ghé vào đây mua nước ngọt.",
-    "Trận bão số 12 năm 2017 làm núi nứt nhiều chỗ. Vì vậy, lối lên miệng núi có thể bị đóng để giữ an toàn. Bạn hãy xem thông báo trong app và làm theo biển báo.",
-    "Đừng tự tìm lối khác để leo lên. Bạn vẫn có thể ngắm núi rất đẹp từ Cổng Tò Vò và con đường ven biển."
-  ],
-  "sight_mucu": [
-    "Chào mừng bạn đến với Hòn Mù Cu.",
-    "Đây là một đảo đá nhỏ, không có người ở, nằm sát phía đông Đảo Lớn. Lý Sơn gồm ba phần: Đảo Lớn, Đảo Bé, và hòn đảo tí hon này.",
-    "Hòn Mù Cu quay mặt thẳng ra hướng mặt trời mọc. Vì vậy, nhiều người coi đây là nơi đón bình minh đẹp nhất đảo.",
-    "Bạn nên có mặt trước giờ mặt trời mọc khoảng nửa giờ. Lúc ấy, bầu trời đổi màu từng chút một, còn những bãi đá đen vẫn chìm trong bóng tối. Rồi mặt trời nhô lên từ biển, bên cạnh ngọn đèn biển nhỏ.",
-    "Buổi chiều ở đây cũng đẹp. Bạn có thể nghe sóng, và nhìn tàu thuyền vào vũng neo đậu An Hải.",
-    "Đi sớm, bạn nhớ mang đèn. Đá ướt rất trơn, nên đừng ra sát mép sóng. Ở đây không có hàng quán, bạn hãy mang theo nước, và mang rác về.",
-    "Ngắm xong, bạn có thể đi tiếp tới Hải đăng Lý Sơn, Hang Câu, rồi Chùa Hang. Các nơi này nằm nối nhau, vừa đủ một buổi sáng."
-  ],
-  "sight_baihang": [
-    "Chào mừng bạn đến với Bãi Hang, còn gọi là Bãi Sau.",
-    "Đây là nơi đông vui nhất Đảo Bé. Những bãi cát trắng nhỏ nằm gọn giữa các vách đá bazan đen. Nước trong tới mức bạn nhìn thấy đáy.",
-    "Vách đá ở đây cao chừng 3 đến 5 mét. Lớp đá đen phía trên từng là dung nham loãng. Khi chảy qua các khe, dung nham nhỏ xuống rồi đông lại thành những giọt đá. Bạn thử tìm chúng trên vách xem.",
-    "Bên dưới lớp đá đen là lớp đá vàng đỏ, cổ hơn rất nhiều. Trong vùng, chỉ có Ba Làng An ở đất liền mới có lớp đá giống như vậy.",
-    "San hô ở ngay gần bờ, cùng những đàn cá nhiều màu. Muốn ra chỗ xa hơn, bạn có thể đi thuyền thúng, chiếc thuyền tròn như cái rổ của ngư dân miền Trung.",
-    "Khi xuống nước, bạn nhớ mặc áo phao. Đừng đứng lên san hô, và đừng bẻ san hô mang về. San hô lớn rất chậm, gãy một nhánh là mất nhiều năm mới mọc lại.",
-    "Trước khi thuê thúng, thuê kính lặn hoặc gọi món, bạn nên hỏi rõ giá.",
-    "Nếu ngủ lại đảo, bạn hãy ra đây lúc chiều muộn. Nắng dịu, bãi vắng, và biển rất êm. Chúc bạn tắm biển thật vui."
-  ],
-  "sight_hondun": [
-    "Chào mừng bạn đến với Hòn Đụn.",
-    "Bạn đang đứng cạnh một ngọn núi lửa nhỏ trên Đảo Bé. Núi chỉ cao khoảng 20 đến 25 mét, nhưng kể được một câu chuyện rất dài.",
-    "Điều đầu tiên bạn thấy là màu đá. Quanh bờ biển, đá bazan đen sẫm. Còn ở đây, xỉ núi lửa có màu nâu đỏ.",
-    "Vì sao lại đỏ? Khi xỉ nóng bắn lên và rơi xuống trong không khí, chất sắt trong đá bị gỉ. Điều đó cho biết lúc ấy quanh đây chưa có biển.",
-    "Theo cẩm nang Lý Sơn, núi hoạt động khoảng 3.000 đến 4.000 năm trước. Cách đây khoảng 100 mét còn có một chóp núi lửa nhỏ hơn.",
-    "Sóng đang ăn dần vào Hòn Đụn. Nhờ vậy, bạn nhìn được cả mặt trong lẫn mặt ngoài của thành miệng núi lửa. Ở những ngọn núi khác, phần này thường bị đất và cỏ che kín.",
-    "Xỉ núi lửa vụn và dễ trượt. Bạn hãy đi giày kín, và đừng đứng sát mép. Cũng đừng lấy đá mang về, vì đây là di sản của đảo.",
-    "Từ đây, bạn đi thêm khoảng 200 mét về phía đông là tới Mom Tàu. Ở đó, bạn sẽ gặp một loại đá núi lửa khác hẳn."
-  ],
-  "sight_momtau": [
-    "Chào mừng bạn đến với Mom Tàu.",
-    "Đây là bãi đá bazan nổi lên ngoài mép nước. Từ đây nhìn về Đảo Lớn rất gần và rất đẹp.",
-    "Rạn đá ngầm ở đây nhô xa ra biển. Ngày trước, nhiều tàu thuyền va phải và mắc cạn. Cái tên Mom Tàu nhắc lại những chuyện ấy.",
-    "Bạn hãy nhìn xuống mặt đá. Có những nếp cong và xoắn vào nhau như sợi thừng. Đó là dấu vết của dung nham đang chảy.",
-    "Dung nham ở đây đặc và chảy rất chậm. Lớp vỏ ngoài nguội trước. Phần nóng bên dưới vẫn tiếp tục đẩy đi, làm lớp vỏ nhăn lại thành từng nếp. Kiểu đá này được mô tả lần đầu ở Hawaii.",
-    "Khi dung nham chảy ra, nơi này còn là đất khô. Về sau nước biển dâng lên, bãi đá mới thành một mỏm riêng ngoài bờ.",
-    "Buổi sáng là lúc đẹp nhất. Đây là nơi đón những tia nắng đầu tiên trên Đảo Bé. Nắng chiếu xiên làm các nếp đá nổi rõ, chụp ảnh rất đẹp.",
-    "Muốn ngắm bình minh ở đây, bạn nên ngủ lại Đảo Bé một đêm.",
-    "Trước khi bước lên cầu gỗ, bạn hãy xem cầu có chắc không. Đừng ra bãi đá khi sóng lớn hoặc khi nước đang lên."
-  ],
-  "sight_bichhoa": [
-    "Chào mừng bạn đến với làng bích họa An Bình.",
-    "Bích họa là tranh vẽ trên tường. Ngay gần cầu tàu Đảo Bé, nhiều bức tường nhà dân đã trở thành những bức tranh đầy màu sắc.",
-    "Tranh do các bạn trẻ Việt Nam vẽ. Nhiều bức kể về biển, về lặn ngắm san hô, và nhắc mọi người giữ gìn môi trường.",
-    "Đi bộ trong làng, bạn sẽ thấy những chiếc lu lớn đặt cạnh nhà. Đảo Bé không có nước ngầm, nên người dân hứng nước mưa để dành cho mùa nắng. Mỗi nhà có khoảng 3 đến 5 chiếc lu như vậy.",
-    "Ngày trước, bà con còn phải đào hố để hứng nước mưa. Nay đảo có thêm nhà máy lọc nước biển thành nước ngọt. Nhưng vào mùa khô và khi đông khách, nước vẫn thiếu.",
-    "Vì vậy, bạn hãy giúp đảo bằng cách dùng nước thật tiết kiệm.",
-    "Đi hết làng, bạn có thể đi tiếp ra đường hoa giấy, cầu Tình Yêu và bãi Tây. Trên đảo còn có một cây phong ba đứng một mình bên biển, được nhiều người chụp ảnh.",
-    "Những bức tranh này nằm trên tường nhà của người dân. Bạn cứ chụp ảnh thoải mái, nhưng hãy nói khẽ, và đừng vào sân khi chưa hỏi."
-  ],
-  "sight_nhatrungbay": [
-    "Chào mừng bạn đến với Nhà trưng bày Hải đội Hoàng Sa.",
-    "Đây là nơi kể lại câu chuyện của những người lính Lý Sơn vượt biển ra Hoàng Sa, Trường Sa từ thế kỷ 17.",
-    "Trước nhà là tượng đài 3 người lính bằng đá, cao 4 mét rưỡi, nặng gần 40 tấn, tay chỉ về hướng đông. Phía trước có dòng chữ \"Vạn lý Hoàng Sa\", nghĩa là Hoàng Sa muôn dặm.",
-    "Bên trong có hơn 100 hiện vật và tài liệu. Ở phòng chính, bạn sẽ thấy ghe câu, chiếu cói, dây mây, nẹp tre, thẻ bài, lu đựng nước, và những tấm bản đồ xưa về vùng biển này.",
-    "Học giả Lê Quý Đôn, sống ở thế kỷ 18, chép rằng đội Hoàng Sa có 70 người. Họ mang lương thực đủ 6 tháng, chèo 5 chiếc thuyền câu nhỏ, đi 3 ngày 3 đêm mới tới đảo.",
-    "Tháng 8, họ trở về, mang những vật thu nhặt được vào Huế nộp cho triều đình. Nhưng không phải ai cũng về được tới nhà.",
-    "Có một dòng họ trên đảo đã giữ suốt 175 năm một tờ lệnh của triều đình về việc đi Hoàng Sa, rồi tặng lại cho Nhà nước.",
-    "Bạn nên dành khoảng 1 giờ để xem. Sau đó, hãy ghé Âm Linh Tự và đình làng An Vĩnh. Ba nơi kể nối nhau một câu chuyện: người lính ra đi, người không trở về, và lễ tưởng nhớ họ."
-  ],
-  "sight_amlinhtu": [
-    "Chào mừng bạn đến với Âm Linh Tự.",
-    "Đây là một trong những nơi linh thiêng nhất với người dân Lý Sơn. Nơi này thờ những linh hồn không người thân, và những người lính Hoàng Sa đã ra đi mà không trở về.",
-    "Âm Linh Tự được dựng vào khoảng giữa thế kỷ 17, và đã sửa lại nhiều lần. Trong sân có ngọn tháp tưởng nhớ những người lính đã hy sinh.",
-    "Gần đây có những ngôi mộ gió. Mộ gió là mộ không có hài cốt. Người thân nhờ thầy nặn một hình người bằng đất sét, rồi chôn thay cho người mất tích trên biển.",
-    "Người dân kể rằng tục này bắt đầu từ cai đội Phạm Quang Ảnh. Ông cùng cả đội gặp bão rồi mất tích. Triều đình cho người ra đảo gọi hồn họ về. Một thầy pháp đã nặn 25 hình người: một cho ông, và 24 cho những người lính.",
-    "Hằng năm, vào tháng 2 và tháng 3 âm lịch, các dòng họ làm lễ khao lề thế lính Hoàng Sa. Từ nơi này, đoàn người rước hương hồn những người lính về đình làng An Vĩnh, trong tiếng trống, tiếng chiêng và tiếng ốc u.",
-    "Bạn hãy đi nhẹ, nói khẽ, và mặc trang phục kín đáo. Xin đừng đứng hay ngồi lên mộ gió khi chụp ảnh.",
-    "Nếu có thể, bạn hãy dành một phút yên lặng cho những người đã ở lại với biển."
-  ],
-  "sight_dinhanvinh": [
-    "Chào mừng bạn đến với đình làng An Vĩnh.",
-    "Đình là ngôi nhà chung, nơi dân làng thờ cúng và hội họp. Đình An Vĩnh có từ giữa thế kỷ 18.",
-    "Ngôi đình đã trải qua nhiều chuyện không may. Năm 1842, cướp biển đốt đình. Năm 1953, đình bị trúng bom. Rồi năm 1957, đình sập. Ngôi đình bạn thấy hôm nay được dựng lại năm 2009.",
-    "Đây là nơi diễn ra lễ khao lề thế lính Hoàng Sa, lễ hội lớn nhất trên đảo, vào ngày 16 tháng 3 âm lịch.",
-    "Ngày xưa, mỗi người lính tự mang theo một đôi chiếu, 7 nẹp tre, 7 sợi dây mây, và một thẻ bài ghi tên. Nếu chết trên biển, đồng đội dùng chúng để bó thân người ấy rồi thả xuống nước, mong có ngày trôi về quê.",
-    "Trong lễ, thầy cúng đặt hình nhân, gạo, muối, củi và nước ngọt lên một chiếc thuyền nhỏ, rồi thả ra biển. Hình nhân đi thay cho người sống. Đó là nghĩa của hai chữ \"thế lính\".",
-    "Năm 2013, lễ này trở thành di sản văn hóa phi vật thể quốc gia.",
-    "Khách được đứng xem lễ. Khi chụp ảnh, bạn đừng đi ngang trước bàn thờ. Ngày lễ rất đông, nên bạn hãy giữ chỗ tàu và phòng từ sớm."
-  ],
-  "sight_phamquanganh": [
-    "Chào mừng bạn đến với mộ và nhà thờ ông Phạm Quang Ảnh.",
-    "Ông là cai đội Hoàng Sa thời vua Gia Long. Ông khỏe mạnh, giỏi nghề biển, nên được giao việc chỉ huy.",
-    "Sách Đại Nam thực lục, bộ sử của triều Nguyễn, chép rằng năm 1815, vua sai ông ra đảo Hoàng Sa xem xét và đo đạc đường biển. Đi cùng ông có 70 người lính, trên 5 chiếc thuyền.",
-    "Thuyền ra đi vào tháng 2 âm lịch. Tháng 8, họ quay về cửa biển Thuận An, rồi vào Huế báo việc.",
-    "Trong một chuyến đi, ông cùng cả đội gặp bão và mất tích. Dân làng đắp mộ gió cho ông, bên trong là hình người nặn bằng đất sét.",
-    "Triều đình phong ông là Thượng đẳng thần, bậc cao nhất trong các vị thần được thờ ở Lý Sơn. Người An Vĩnh thờ ông như thần của làng.",
-    "Ngày nay, một hòn đảo ở quần đảo Hoàng Sa mang tên ông: đảo Quang Ảnh. Con cháu ông làm nghề biển kể rằng, mỗi lần tới vùng biển ấy, họ vẫn hướng về hòn đảo để khấn ông phù hộ.",
-    "Đây là nơi thờ tự, bạn hãy giữ yên lặng. Nếu cửa đóng, bạn có thể hỏi người trông coi hoặc nhà bên cạnh."
-  ],
-  "sight_vovankhiet": [
-    "Chào mừng bạn đến với mộ và đền thờ ông Võ Văn Khiết.",
-    "Ông quê ở thôn Tây An Vĩnh, là cai đội Hoàng Sa từ thời Tây Sơn, vào cuối thế kỷ 18.",
-    "Công việc của ông là tuyển lính, rồi đưa hai đội Hoàng Sa và Quế Hương vượt biển ra các đảo xa.",
-    "Nhà thờ họ Võ Văn còn giữ được một tờ chỉ thị giao việc cho ông. Tờ giấy ghi rằng phải tìm đồ đồng, đồi mồi và vật quý, được bao nhiêu phải nộp hết. Ai lười biếng sẽ bị phạt theo luật nhà binh.",
-    "Bạn thử nghĩ xem: những chiếc thuyền gỗ nhỏ, không máy, không bản đồ hiện đại, đi nhiều ngày giữa biển khơi.",
-    "Ông làm cai đội đến năm 1803, rồi về lo việc làng An Vĩnh.",
-    "Xem xong, bạn nên ghé nhà thờ tộc Võ Văn, để hiểu thêm về cả một dòng họ gắn với biển.",
-    "Đây là nơi thờ tự. Bạn hãy mặc kín đáo, giữ yên lặng, và không chạm vào đồ thờ."
-  ],
-  "sight_tocvo": [
-    "Chào mừng bạn đến với nhà thờ tộc Võ Văn.",
-    "Đây là nhà thờ của một trong những dòng họ đã mở đất, lập nên làng An Vĩnh. Dòng họ đã sống ở Lý Sơn hơn 16 đời.",
-    "Họ Võ Văn có nhiều người đi biển và làm tướng. Ông Võ Văn Khiết và ông Võ Văn Phú là cai đội Hoàng Sa. Ông Võ Văn Hùng là đà công, tức người cầm lái.",
-    "Đi thuyền nhỏ nhiều ngày giữa biển, người cầm lái giỏi quyết định sự sống còn của cả đội.",
-    "Hằng năm, vào ngày 16 tháng 2 âm lịch, con cháu trong họ làm lễ thế lính Hoàng Sa. Khác với lễ lớn ở đình làng, đây là việc trong nhà.",
-    "Xưa kia, trong họ có bao nhiêu người đi lính thì thầy cúng nặn bấy nhiêu hình nhân, đặt cạnh tấm linh vị ghi tên từng người. Hình nhân sẽ gánh thay điều rủi ro cho người sống.",
-    "Nếu bạn muốn vào thăm, hoặc xem ngày lễ, hãy hỏi người trong họ trước.",
-    "Xin bạn mặc kín đáo, giữ yên lặng, và không chạm vào đồ thờ."
-  ],
-  "sight_haidang": [
-    "Chào mừng bạn đến với Hải đăng Lý Sơn.",
-    "Ngọn tháp trước mặt bạn cao 45 mét, đứng ở mũi phía đông Đảo Lớn. Bên trong là 362 bậc thang xoắn ốc.",
-    "Tháp có hình lục giác. Ánh đèn chiếu xa 21 hải lý, tức gần 39 km, dẫn đường cho tàu thuyền trong đêm.",
-    "Trên cao có lối đi vòng quanh tháp. Đây là một trong ba chỗ nhìn được toàn cảnh đảo, cùng với Thới Lới và Giếng Tiền. Bạn sẽ thấy ruộng hành tỏi, làng chài, và tàu thuyền ra vào.",
-    "Dãy nhà bên dưới gọi là Nhà Pha, do người Pháp xây năm 1890. Tường dày tới 60 cm. Dưới nền nhà là các bể chứa nước ngầm, nhờ vậy nhà mát vào mùa hè, ấm vào mùa đông.",
-    "Nơi này cũng có những ngày buồn. Năm 1951, quân Pháp biến nó thành khu tạm giam. Về sau, nhiều người yêu nước cũng bị giam ở đây.",
-    "Hải đăng đang hoạt động. Trước khi lên, bạn hãy hỏi người trực xem hôm nay có cho khách vào không.",
-    "Cầu thang dài và hẹp. Nếu bạn sợ độ cao hoặc tim không khỏe, ngắm từ dưới cũng rất đẹp."
-  ],
-  "sight_xola": [
-    "Chào mừng bạn đến với giếng Xó La, còn gọi là giếng Vua.",
-    "Bạn hãy nhìn ra biển. Từ miệng giếng tới mép nước chỉ có vài mét. Vậy mà quanh năm, giếng vẫn cho nước ngọt, kể cả khi biển động.",
-    "Miệng giếng rộng 1 mét 8, sâu chừng 20 mét. Phần trên xây bằng đá ong. Phần dưới xếp bằng đá núi lửa, có những khe hở đều nhau để mạch nước chảy ra.",
-    "Chuyện dân gian kể rằng vua Gia Long từng ghé đảo giữa mùa hạn. Vua lập đàn cầu mưa, rồi sai lính đào giếng. Lính chỉ đào hơn 1 mét đã gặp nước ngọt. Vì vậy, giếng có tên là giếng Vua.",
-    "Còn các nhà nghiên cứu cho rằng người Chăm đã đào giếng này từ trước thế kỷ 15. Họ giỏi nghề biển, biết tìm mạch nước ngọt ngay sát bờ, và bán nước cho thuyền buôn đi qua.",
-    "Giếng còn nuôi sống cả một nghề: phu nước, tức người chở nước thuê. Mùa khô, có người ra giếng từ 3 giờ sáng.",
-    "Nhiều nhà trên đảo vẫn chuộng nước giếng này để nấu cơm và pha trà.",
-    "Bạn hãy giúp giữ sạch miệng giếng. Đừng rửa chân tay ở đây, đừng bỏ gì xuống nước, và nhớ trông chừng trẻ nhỏ."
-  ],
-  "sight_cangca": [
-    "Chào mừng bạn đến với cảng cá buổi sáng.",
-    "Trời vừa sáng là lúc nơi đây đông vui nhất. Thuyền đánh cá về bến, cá được chuyển lên bờ, phân loại và bán ngay tại chỗ.",
-    "Trước mắt bạn là những con thuyền sơn xanh, treo cờ đỏ, và những chiếc thuyền thúng tròn. Đây là lúc dễ thấy nhất nhịp sống của người dân đảo.",
-    "Bạn thử tìm vài món đặc biệt của Lý Sơn: cua huỳnh đế, nhum biển, cá tà ma, và rất nhiều loại ốc. Nếu chưa biết cách nấu, bạn cứ hỏi người bán.",
-    "Ngư dân cùng xóm lập thành một nhóm, gọi là vạn. Vạn lo việc nghề, và lo cả việc thờ cúng ở lăng cá Ông, vị thần của người đi biển.",
-    "Đầu năm, cả vạn cùng làm lễ, cầu cho một mùa biển bình an.",
-    "Trước khi mua, bạn nên hỏi giá theo kg và xem cân. Nếu mang hải sản lên máy bay, hãy hỏi trước hãng bay về cách đóng thùng.",
-    "Bến cá trơn, và mọi người đang làm việc. Bạn hãy đi giày bám tốt, và đứng gọn một bên khi chụp ảnh nhé."
-  ],
-  "sight_suoichinh": [
-    "Chào mừng bạn đến với di chỉ Suối Chình.",
-    "Nhìn quanh, bạn có thể thấy nơi này rất bình thường. Nhưng dưới lớp đất này là dấu vết của những cư dân đầu tiên được biết đến trên đảo.",
-    "Đó là người Sa Huỳnh. Nhờ hai di chỉ Suối Chình và Xóm Ốc, ta biết họ đã sống trên đảo từ hơn 2.000 năm trước.",
-    "Suối Chình là con suối nước ngọt chảy từ chân núi Thới Lới ra biển. Họ chọn nơi này vì gần nước ngọt, gần biển và gần núi. Món ăn thường ngày của họ là ốc, sò và cá.",
-    "Năm 2018, các nhà khảo cổ đào một khoảng đất chỉ rộng 10 m², mà gặp tới 6 ngôi mộ. Có mộ là hai chiếc nồi gốm úp miệng vào nhau, bên trong là xương trẻ nhỏ.",
-    "Có mộ chôn theo hạt cườm, khuyên tai, và chuỗi hạt làm từ vỏ ốc. Có mộ lại không có gì. Có lẽ từ thời ấy đã có người giàu, người nghèo.",
-    "Lớp đất phía trên còn có dấu vết của người Chăm, những cư dân đến sau.",
-    "Tại chỗ gần như không còn gì để xem. Muốn thấy hiện vật, bạn hãy ghé Bảo tàng Tổng hợp Quảng Ngãi ở đất liền.",
-    "Xin bạn đừng đào bới, và đừng nhặt mảnh gốm mang về. Mỗi mảnh nhỏ đều là một trang sử của đảo."
-  ],
-  "sight_chuaduc": [
-    "Chào mừng bạn đến với Chùa Đục.",
-    "Chùa có tên chữ là Đỉnh Liêm Tự, tựa lưng vào vách núi lửa Giếng Tiền và nhìn thẳng ra biển. Đường lên có 139 bậc đá.",
-    "Trước chùa là tượng Phật Bà Quan Âm cao gần 30 mét, đứng trên tòa sen trắng. Người dân tin rằng Phật Bà từng ngự ở đây để che chở ngư dân.",
-    "Chùa có ba am thờ nằm trong hang đá. Một am ở chân núi, hai am ở lưng chừng núi. Động chính được xem là nơi linh thiêng nhất. Ánh sáng chỉ lọt vào qua khe đá, nên trong động lúc nào cũng mờ ảo.",
-    "Chùa Đục còn có một tên gọi rất lạ: chùa không sư. Ở đây không có nhà sư trụ trì. Người dân tự lo nhang khói. Vào các lễ lớn, sư từ những chùa khác tới giúp.",
-    "Đông nhất là đầu năm, ngày rằm và mùng 1 âm lịch. Ngày thường, chùa khá vắng, rất hợp với người muốn ngồi yên ngắm biển.",
-    "Vách đá phía trên chùa có vết nứt lớn, nên một số lối đi có thể bị chặn. Bạn hãy xem thông báo trong app và làm theo biển báo.",
-    "Bạn leo bậc thang chậm rãi nhé. Đây là nơi thờ tự, xin mặc kín đáo và giữ yên lặng."
-  ],
-  "sight_dinhanhai": [
-    "Chào mừng bạn đến với đình làng An Hải.",
-    "Đình được dựng năm 1820, theo kiểu nhà rường của miền Trung, với khung bằng gỗ. Đây là một trong những ngôi đình tiêu biểu còn giữ dáng kiến trúc cổ ở Quảng Ngãi.",
-    "Đình có ba nếp nhà nối nhau. Đây là nơi dân làng thờ thần, thờ những người mở đất, và tụ họp trong ngày lễ.",
-    "Chung quanh còn có nhà thờ bảy họ mở đất, dinh thờ nữ thần, và lăng cá Ông. Bạn đi bộ là xem được cả cụm.",
-    "Vui nhất là dịp đầu năm, khi có hội đua thuyền tứ linh. Tứ linh là bốn con vật thiêng: Long, Lân, Quy, Phụng, tức rồng, lân, rùa và phượng.",
-    "Người dân tin rằng thuyền Quy hoặc thuyền Phụng về nhất thì năm đó được mùa cá. Thuyền Long hoặc thuyền Lân về nhất thì được mùa trên đồng. Vì vậy, thuyền nào thắng cũng là tin vui.",
-    "Hội đua có từ gần 200 năm trước, và là di sản văn hóa phi vật thể quốc gia từ năm 2020.",
-    "Đình có lúc được trùng tu, nên có thể còn chỗ đang rào lại. Bạn hãy mặc kín đáo, giữ yên lặng, và không chạm vào đồ thờ."
-  ],
-  "sight_langtan": [
-    "Chào mừng bạn đến với Lăng Tân.",
-    "Ngư dân gọi cá voi là cá Ông, và thờ như một vị thần cứu người gặp nạn trên biển. Lý Sơn có 7 lăng thờ cá Ông.",
-    "Trong nhà trưng bày là hai bộ xương cá Ông, dài 22 mét và 18 mét, khoảng 250 đến 300 năm tuổi. Việc dựng lại hai bộ xương kéo dài từ năm 2019 đến năm 2022.",
-    "Bộ xương lớn có 50 đốt sống và 28 xương sườn. Riêng hộp sọ cao khoảng 4 mét. Bạn đứng bên cạnh sẽ thấy mình thật nhỏ bé.",
-    "Khi một con cá Ông chết dạt vào bờ, người đầu tiên nhìn thấy được gọi là trưởng tử, tức con trai cả. Người ấy để tang cá Ông như để tang người thân trong nhà.",
-    "Vài năm sau, xương được đưa vào lăng để thờ. Ngày giỗ là ngày cá Ông dạt vào bờ.",
-    "Bên cạnh là ngôi lăng dựng khoảng năm 1840, lúc đầu chỉ là nhà tranh vách nứa. Năm 2002, vì biển lấn dần, cả ngôi lăng được dời tới chỗ hiện nay. Bạn hãy nhìn khám thờ chạm rồng phượng, và những trụ đỡ mái mang hình cánh dơi.",
-    "Đây là nơi thờ tự. Xin bạn giữ yên lặng, và đừng chạm vào xương."
-  ],
-  "sight_langdonghai": [
-    "Chào mừng bạn đến với Lăng Đông Hải, đền thờ cá Ông của ngư dân An Hải.",
-    "Lăng có từ thời vua Minh Mạng, vào nửa đầu thế kỷ 19. Trước mỗi mùa biển, bà con tới đây cầu bình an.",
-    "Cá Ông chính là cá voi. Chuyện kể rằng cá Ông vốn là một mảnh áo của Phật Bà Quan Âm, thả xuống biển để cứu người.",
-    "Khi thuyền gặp bão, cá Ông nổi lên, dìu thuyền vào bờ. Vì vậy, thấy cá Ông dạt vào, ngư dân chôn cất và để tang như với người thân.",
-    "Bạn hãy ngắm cổng lăng, đắp hình rồng và phượng bằng những mảnh sành sứ nhiều màu. Trên nóc, hai con rồng chầu một viên ngọc.",
-    "Lăng dài 30 mét, rộng 15 mét, chia ba phần. Phần trong cùng là hậu cung, có 16 cột gỗ. Xương cá Ông được giữ ở đó, bên cạnh gian thờ.",
-    "Lăng cá Ông trên đảo thường giữ hàng chục bộ xương. Có bộ đã hơn 300 năm.",
-    "Ngày thường, cửa có thể đóng. Muốn vào trong, bạn hãy hỏi người trông coi. Xin mặc kín đáo và giữ yên lặng."
-  ],
-  "sight_thuylong": [
-    "Chào mừng bạn đến với Dinh Bà Thủy Long.",
-    "Dinh nằm sát biển, cách đình làng An Hải chỉ vài chục mét. Người dân tin Bà là con gái của Long Vương, vua của biển.",
-    "Bà hay dạo chơi trên sóng, và cứu những ngư dân gặp nạn.",
-    "Chủ thuyền thường tới đây làm lễ hai lần: trước khi ra khơi, để xin bình an, và khi mùa cá kết thúc, để tạ ơn.",
-    "Thờ Bà Thủy Long cũng là một cách thờ Mẹ. Người dân đảo vừa làm ruộng vừa đi biển, nên trông cậy vào những vị nữ thần cho mùa màng và cho cả chuyến đi.",
-    "Dinh có ba phần nối nhau, từ nhà tiền bái ở ngoài vào tới hậu cung. Hai mùa lễ chính là mùa xuân và mùa thu.",
-    "Ngay phía tây dinh là di chỉ Suối Chình, nơi có dấu vết của cư dân đảo từ hơn 2.000 năm trước. Bạn đi một vòng là xem được đình, dinh và cả di chỉ này.",
-    "Đây là nơi thờ tự. Bạn hãy mặc kín đáo, giữ yên lặng, và không chạm vào đồ thờ."
-  ],
-  "sight_chuayang": [
-    "Chào mừng bạn đến với Dinh Bà Chúa Yàng.",
-    "Trước khi vào, bạn hãy đứng lại một chút dưới bóng cây. Những cây đa, cây bàng trong sân đã hàng trăm năm tuổi, có thể già bằng chính ngôi dinh.",
-    "Dinh thờ Dương Phi phu nhân, vị nữ thần che chở dân làng. Triều Nguyễn đã phong tước cho Bà.",
-    "Cái tên Yàng gợi nhớ tới người Chăm từng sống trên đảo. Trong tiếng Chăm, từ này chỉ thần linh.",
-    "Ban đầu, dinh chỉ làm bằng tranh tre, vách đất. Năm 1951, dân làng xây lại như ngày nay. Dinh gồm nhà ngoài nằm ngang và hậu cung nằm dọc, chung quanh có tường rào.",
-    "Đầu năm, nơi đây là một phần của hội đua thuyền tứ linh, và cũng là nơi mở hội tế Bà.",
-    "Đình làng An Hải cũng nằm trong thôn này. Bạn có thể ghé cả hai nơi trong một buổi.",
-    "Nếu cửa đóng, bạn hãy hỏi người trông coi hoặc nhà bên cạnh. Xin mặc kín đáo và giữ yên lặng."
-  ],
-  "sight_dinhdun": [
-    "Chào mừng bạn đến với Dinh Đụn.",
-    "Bạn đang đứng trên một gò đất cao, giữa những cây sộp, cây bàng cổ thụ. Giữa trưa hè, nơi này vẫn mát và rất yên.",
-    "Ngày xưa, khu đất này rậm rạp và vắng vẻ. Chuyện kể rằng một hôm, có một đầu rắn lạ hiện ra, rồi một đụn đất lớn nổi lên.",
-    "Dân làng lo lắng, mời thầy pháp tới hỏi xem là điềm gì. Vị thần nhập vào người đồng và tự xưng là U Linh Xà Nữ Vương, nghĩa là nữ vương rắn linh thiêng.",
-    "Từ đó, làng lập dinh thờ Bà, và gọi là Dinh Đụn, theo đụn đất trong câu chuyện.",
-    "Các nhà nghiên cứu nghĩ rằng xưa kia, đây có thể là nơi người Chăm thờ rắn thần Naga. Tục thờ nữ thần của người Việt và tín ngưỡng của người Chăm đã gặp nhau ở chỗ này.",
-    "Bạn hãy dành vài phút ngồi dưới bóng cây, nghe tiếng gió và tiếng lá.",
-    "Đây là nơi thờ tự. Xin bạn mặc kín đáo, giữ yên lặng, và không chạm vào đồ thờ."
-  ],
-  "sight_thienyana_av": [
-    "Chào mừng bạn đến với Dinh Bà Thiên Y A Na của làng An Vĩnh.",
-    "Thiên Y A Na là vị nữ thần được cả người Chăm và người Việt thờ. Người dân xem Bà là người mẹ đem lại mùa màng và cuộc sống no đủ.",
-    "Dinh ban đầu được dựng ở Xóm Cồn vào thế kỷ 19. Trong chiến tranh, dinh bị bom phá sập. Sau đó, dân làng xây lại ở chỗ hiện nay.",
-    "Trong dinh thờ Bà và hai người con. Ngoài ra còn thờ những người mở đất, và các vị thần trên đảo.",
-    "Lễ lớn nhất trong năm là lễ vía Bà, vào ngày 25 tháng 2 âm lịch. Người chủ lễ dâng rượu ba lần.",
-    "Cuối năm, vào ngày 25 tháng Chạp, làng dựng phướn, tức treo một dải cờ dài lên cao để đón năm mới.",
-    "Ngày vía Bà cũng là ngày lễ của những dinh khác trên đảo. Nếu tới Lý Sơn đúng dịp ấy, bạn sẽ thấy nhiều nơi cùng mở lễ.",
-    "Khi vào thăm, bạn hãy mặc kín đáo, giữ yên lặng. Nếu cửa đóng, hãy hỏi người trông coi."
-  ],
-  "sight_thienyana_ah": [
-    "Chào mừng bạn đến với Đền Thiên Y A Na, giữa rừng Dinh.",
-    "Trước tiên, bạn hãy ngước nhìn cây đa sộp bên đền. Cây đã hơn 300 năm tuổi, cao trên 25 mét, và là Cây Di sản Việt Nam.",
-    "Đền nằm trên một gò đá cao. Bờ kè phía trước xếp bằng đá bazan có nhiều lỗ nhỏ, lấy ngay trên đảo.",
-    "Người Chăm xưa thờ nữ thần Pô Inư Nagar ở đây, người mẹ của xứ sở. Khi người Việt ra đảo, họ tiếp tục thờ, và gọi Bà là Thiên Y A Na.",
-    "Bà con còn gọi Bà bằng những tên gần gũi hơn: Bà Chúa Ngọc, Bà Chúa Tiên, hay Thánh Mẫu. Triều Nguyễn phong Bà là Thượng đẳng thần, bậc cao nhất.",
-    "Đền có ba nhà nối nhau, theo kiểu thời Nguyễn thế kỷ 19. Ngày vía Bà là 25 tháng 2 âm lịch.",
-    "Bạn đừng khắc chữ lên cây, đừng bẻ cành, và tránh giẫm lên rễ. Cây đã đứng đây trước chúng ta mấy trăm năm.",
-    "Khi vào đền, xin bạn mặc kín đáo và giữ yên lặng."
-  ],
-  "sight_tamtoa": [
-    "Chào mừng bạn đến với Dinh Tam Tòa.",
-    "Dinh được dựng vào đời vua Gia Long, đầu thế kỷ 19. Nếu thích kiến trúc cổ, bạn đã đến đúng nơi.",
-    "Bạn thử đi từ ngoài vào, và tìm từng con vật. Hai con lân trên trụ. Con long mã, tức ngựa hóa rồng, trên bình phong. Con dơi ở đầu hồi. Cá chép ở máng nước. Và chim phượng ở hậu cung.",
-    "Mỗi hình là một lời chúc. Dơi là phúc. Cá chép là nỗ lực rồi sẽ thành công.",
-    "Phần trong cùng thờ thần Bạch Mã, vị thần ngựa trắng giữ làng An Hải. Ngư dân tin thần giúp ghe thuyền thuận gió.",
-    "Người xưa kể rằng, đêm rằm mà nghe tiếng vó ngựa trong sân, ấy là thần về. Đó là điềm lành cho cả làng.",
-    "Nhà ngoài có 4 cột cái và 18 cột quân, đều bằng gỗ. Tường rào chung quanh xếp bằng đá, rất dày.",
-    "Đây là nơi thờ tự. Bạn hãy mặc kín đáo, giữ yên lặng. Muốn vào trong, hãy hỏi người trông coi."
-  ],
-  "sight_langchanh": [
-    "Chào mừng bạn đến với Lăng Chánh.",
-    "Đây là nơi thờ cá Ông lâu đời của ngư dân An Vĩnh, có từ thời vua Minh Mạng, vào nửa đầu thế kỷ 19. Cá Ông là cá voi, vị thần cứu người trên biển.",
-    "Ban đầu, lăng chỉ làm bằng tranh tre, vách đất. Năm 1901, một trận bão làm lăng hư hỏng. Dân làng viết đơn xin sửa lại, và lá đơn ấy vẫn còn được giữ.",
-    "Lăng là của vạn Vĩnh Thạnh, một phường nghề của những người đi biển. Bà con cùng lo việc làm ăn, và cùng lo việc thờ cúng.",
-    "Trước mùa biển, vạn làm lễ xuống nghề, xin cho chuyến đi bình an. Khi hết mùa, có lễ hoàn nguyện để tạ ơn.",
-    "Lăng có ba nếp nhà nối nhau: nhà trước, chánh điện và hậu cung.",
-    "Bạn nên ghé thêm Lăng Tân, cùng thuộc vạn này. Lăng Chánh là nơi thờ lâu đời. Còn ở Lăng Tân, bạn sẽ thấy hai bộ xương cá voi khổng lồ.",
-    "Xin bạn mặc kín đáo, giữ yên lặng, và không chạm vào đồ thờ."
-  ],
-  "sight_vinhhoa": [
-    "Chào mừng bạn đến với Lân Vĩnh Hòa.",
-    "Ở Lý Sơn, lân là nơi thờ chung của một xóm. Lân này thờ Bà Thiên Y A Na, nên còn có tên là Dinh Chàm.",
-    "Điều lạ nhất ở đây là hồ nước trước sân. Hồ nằm sát biển mà nước không mặn. Có thể xưa kia, đây là giếng cổ của người Chăm.",
-    "Hồ xây bằng gạch và vôi vữa, hai góc ngoài dựng hai trụ cao. Theo quan niệm xưa, nước tụ trước cửa thì khí lành cũng tụ lại. Không nơi nào khác trên đảo có hồ như thế này.",
-    "Lân được dựng vào khoảng thập niên 1830. Năm 2021, dân trong xóm cùng nhau xây lại.",
-    "Trước hội đua thuyền đầu năm, thuyền Lân của làng An Vĩnh làm lễ tại đây. Lân là một trong bốn con vật thiêng của hội đua.",
-    "Lễ lớn nhất là lễ vía Bà, ngày 25 tháng 2 âm lịch.",
-    "Đây là nơi thờ tự. Bạn hãy mặc kín đáo, giữ yên lặng, và đừng bỏ gì xuống hồ."
-  ],
-  "sight_vinhloc": [
-    "Chào mừng bạn đến với Lân Vĩnh Lộc.",
-    "Lân là nơi thờ chung của một xóm. Lân Vĩnh Lộc nằm trên một gò đá cao, giữa những cây cổ thụ hàng trăm năm tuổi, nên lúc nào cũng mát.",
-    "Bạn hãy để ý gò đá này. Người xưa xếp đá rất công phu, và gò vẫn đứng vững tới hôm nay.",
-    "Theo lối giữa đi vào, bạn sẽ gặp tấm bình phong, rồi hai trụ cao, sau đó mới tới lân. Tấm bình phong che chắn, để người ngoài không nhìn thẳng vào nơi thờ.",
-    "Lân thờ Ngũ Hành, năm vị nữ thần của kim, mộc, thủy, hỏa, thổ. Đó là năm yếu tố mà người xưa tin là làm nên trời đất. Bà Thiên Y A Na cũng được thờ ở đây.",
-    "Người trong xóm làm lễ vào mùa xuân, mùa thu và ngày vía Bà. Trước hết là lễ mời thần về, rồi mới tới lễ chính.",
-    "Nơi đây không đông khách. Bạn có thể ngồi nghỉ dưới bóng cây, và nghe tiếng lá xào xạc.",
-    "Xin bạn mặc kín đáo, giữ yên lặng, và không chạm vào đồ thờ."
-  ],
-  "story_nuilua": [
-    "Câu chuyện thứ nhất. Hòn đảo sinh ra từ lửa.",
-    "Những tảng đá đen dọc bờ biển Lý Sơn từng là dung nham nóng chảy. Khi nguội đi, dung nham trở thành đá bazan.",
-    "Các nhà địa chất đã đo tuổi đá trên đảo. Phần lớn hình thành khoảng một triệu năm trước. Một đợt trẻ hơn cách đây khoảng bốn trăm nghìn năm.",
-    "Trên đảo có năm ngọn núi, đều là dấu tích của núi lửa. Thới Lới là miệng núi lửa lớn nhất trên Đảo Lớn. Trong lòng núi nay có một hồ nước.",
-    "Ở phía tây là núi Giếng Tiền. Dung nham của ngọn núi này gặp biển, rồi bị sóng bào mòn suốt thời gian dài. Phần còn lại chính là Cổng Tò Vò.",
-    "Núi lửa không chỉ để lại cảnh đẹp. Đất bazan nuôi ruộng hành, ruộng tỏi. Các ngọn núi còn giữ mạch nước ngầm cho người dân trên đảo.",
-    "Khi đi dọc ghềnh đá, bạn nhớ mang giày bám tốt, vì đá núi lửa sắc và trơn."
-  ],
-  "story_hanhtoi": [
-    "Câu chuyện thứ hai. Cây hành, cây tỏi trên cát.",
-    "Lý Sơn nhiều gió, nhiều nắng, và rất hiếm nước ngọt. Để trồng được tỏi, người dân phải tự làm ra mặt ruộng của mình.",
-    "Dưới cùng là đất đỏ bazan, chở từ núi về. Tiếp theo là phân chuồng. Trên cùng là một lớp cát san hô lấy từ biển.",
-    "Lớp cát chỉ dày vài phân, nhưng giữ cho đất tơi xốp, để củ tỏi lớn đều.",
-    "Sau vài vụ, lớp cát cũ phải bỏ đi, và người ta rải lớp mới. Đây là phần việc nặng nhọc. Cát biển bây giờ cũng không còn nhiều như trước.",
-    "Mỗi năm, ruộng chỉ có một vụ tỏi. Thu hoạch tỏi xong, người dân lại trồng hành.",
-    "Năm hai nghìn không trăm hai mươi, tỏi Lý Sơn được bảo hộ chỉ dẫn địa lý. Nghĩa là chỉ tỏi trồng trên đảo, đúng tiêu chuẩn, mới được mang tên này.",
-    "Khi gặp người đang làm ruộng, bạn hãy đứng ở lối đi, và hỏi trước khi chụp ảnh."
-  ],
-  "story_hoangsa": [
-    "Câu chuyện thứ ba. Những người lính Hoàng Sa.",
-    "Vào thế kỷ mười bảy, chúa Nguyễn lập đội Hoàng Sa. Nhiều người dân Lý Sơn đã đi trong đội này.",
-    "Sách Phủ biên tạp lục của Lê Quý Đôn, viết năm một nghìn bảy trăm bảy mươi sáu, chép rằng đội có bảy mươi suất, lấy người ở xã An Vĩnh.",
-    "Tháng giêng, họ nhận lệnh. Mỗi người mang theo lương ăn sáu tháng. Năm chiếc thuyền câu nhỏ đi ba ngày ba đêm mới tới đảo.",
-    "Ở Hoàng Sa, họ thu nhặt đồ vật từ những con tàu đắm, tìm hải sâm và ốc quý. Đến tháng tám, đội trở về, nộp sản vật tại Phú Xuân.",
-    "Nhiều chuyến đi không có ngày về. Trên đảo còn lưu truyền lời ru. Hoàng Sa trời nước mênh mông. Người đi thì có, mà không thấy về.",
-    "Với những người mất trên biển, gia đình đắp mộ gió. Đó là ngôi mộ không có thi hài, để người thân có nơi thắp hương.",
-    "Vào tháng hai, tháng ba âm lịch, người dân làm lễ khao lề thế lính, và thả thuyền giấy ra biển. Năm hai nghìn không trăm mười ba, lễ này được công nhận là di sản văn hóa phi vật thể quốc gia.",
-    "Nếu ghé Âm Linh Tự hay các khu mộ gió, bạn hãy giữ yên lặng và ăn mặc lịch sự."
-  ]
+ "sight_daobe": [
+  "Chào mừng bạn đến với Đảo Bé.",
+  "Đảo Bé, tên cũ là cù lao Bờ Bãi, nằm phía tây bắc Đảo Lớn, cách gần 5 km. Đảo nhỏ nổi tiếng với nước biển trong xanh, bãi cát trắng và ghềnh đá núi lửa nhiều hình thù.",
+  "Theo các nhà địa chất, Đảo Bé từng nối liền với Đảo Lớn, rồi tách ra vì núi lửa và biến động của đất.",
+  "Từ thế kỷ 17 đến thế kỷ 19, cướp biển, dân gian gọi là giặc Tàu Ô, từng ẩn náu ở đây. Đầu thế kỷ 20, vài gia đình họ Mai, Đặng, Võ, Trần từ Đảo Lớn mới sang ở hẳn.",
+  "Chuyện xưa kể rằng một ông khổng lồ mải xem tiên đánh cờ trên núi Giếng Tiền, lúc vội chạy đi thì làm vỡ một mảng núi.",
+  "Mảng ấy văng ra biển thành Đảo Bé. Ngày nay, bà con sống bằng nghề đánh cá gần bờ, trồng hành tỏi nhờ nước mưa và đón khách du lịch.",
+  "Hãy ghé Bãi Hang, Bãi Sau, Hòn Đụn, Mom Tàu và làng bích họa. Trên đảo có xe điện đưa khách đi lại. Ngoài khơi còn có Cổng Tò Vò dưới nước, dành cho người biết lặn.",
+  "Khi đi trên ghềnh đá, bạn nhớ mang giày đi biển. Hãy hỏi giờ ca nô về ngay tại cầu tàu, và mang rác theo về Đảo Lớn nhé."
+ ],
+ "sight_tovo": [
+  "Chào mừng bạn đến với Cổng Tò Vò.",
+  "Cổng Tò Vò là vòm đá tự nhiên nằm sát mép biển, trông như một cây cầu đá nhỏ. Cổng đẹp nhất lúc hoàng hôn và lúc bình minh.",
+  "Dung nham từ núi lửa Giếng Tiền chảy ra biển, gặp nước thì đông cứng lại. Các cột đá bazan ở đây kết dính yếu và không đều, nên sóng phá vỡ phần dưới trước. Phần trên ở lại, thành chiếc cổng ngày nay.",
+  "Chuyện xưa kể rằng một người mẹ trong đất liền nhờ ông khổng lồ ra đảo tìm các con. Ông mải xem tiên đánh cờ trên núi Giếng Tiền nên quên mất.",
+  "Lúc sực nhớ, ông vội chạy và giẫm lên Cổng Tò Vò. Vết lõm trên cổng được xem là dấu chân của ông.",
+  "Khi mặt trời xuống thấp, vòm đá thành một khung cửa nhìn ra biển. Nhìn về phía nam là núi Giếng Tiền, xa về phía tây bắc là Đảo Bé. Chùa Đục cũng ở gần đây.",
+  "Để giữ an toàn và bảo vệ vòm đá, Lý Sơn cấm leo lên cổng. Bạn hãy ngắm và chụp ảnh từ bên dưới. Thềm đá trơn, nhất là khi nước lên."
+ ],
+ "sight_chuahang": [
+  "Chào mừng bạn đến với Chùa Hang.",
+  "Chùa Hang, tên chữ là Thiên Khổng Thạch Tự, nghĩa là chùa đá trời xây. Chùa nằm trong một hang đá dưới vách núi Thới Lới, sân trước nhìn thẳng ra biển.",
+  "Nơi đây vốn là đền thờ của người Chăm. Khi ra mở đất, người Việt dùng hang làm chỗ tu, rồi dần biến thành nơi thờ Phật.",
+  "Họ Trần ở làng An Hải mở chùa, cùng góp sức có bảy vị mở đất của làng. Trong chùa nay có bàn thờ ba vị tổ: Trần Công Thành, Trần Công Hiền và Trần Công Quận.",
+  "Giữa hang thờ Phật Di Đà, Như Lai và Di Lặc. Hai bên có bàn thờ bảy vị mở làng và những linh hồn không người hương khói.",
+  "Dân gian kể các vị tổ có phép lạ: thả chiếc nón xuống nước làm thuyền, rải hạt đậu thành binh lính. Bị vua xử tội, các ông biến dải lụa đỏ thành thuyền rồng rồi bay đi mất.",
+  "Từ cửa hang bước xuống, bạn sẽ thấy những bàn thờ đá đục chạm công phu và các pho tượng sơn son thếp vàng. Ngoài sân, cây phong ba lâu năm tỏa bóng mát, và tượng Quan Âm nhìn ra biển.",
+  "Đây là nơi thờ tự. Xin bạn mặc kín đáo, giữ yên lặng, và đừng chạm vào đồ thờ."
+ ],
+ "sight_thoiloi": [
+  "Chào mừng bạn đến với núi Thới Lới.",
+  "Thới Lới là núi lửa lớn nhất và cao nhất ở Lý Sơn, đã tắt từ lâu. Trong lòng miệng núi có hồ nước. Từ đỉnh núi có thể nhìn bao quát cả đảo và biển.",
+  "Núi hình thành hơn 1 triệu năm trước, muộn hơn các núi lửa khác trên đảo.",
+  "Thực ra có hai miệng núi chồng lên nhau: miệng lớn phun khi nơi này còn là biển nông, miệng nhỏ phun sau, khi đã thành đất liền. Sườn phía bắc bị biển bào mòn thành vách Hang Câu.",
+  "Bên hồ có tảng đá giống con trâu, gọi là đá Con Trâu. Ngày trước, học trò trên đảo học giỏi mà thi mãi không đỗ.",
+  "Các thầy đồ bảo tại con trâu đè xuống, dân chỉ lo cày bừa. Nay nhiều người Lý Sơn đỗ đạt nên ít ai còn tin chuyện ấy.",
+  "Đường lên một bên là núi, một bên là biển. Trên sườn bắc có bãi đất rộng dựng cột cờ Tổ quốc. Lên tới miệng núi, bạn sẽ thấy hồ nước, bãi cỏ và đá Con Trâu ở phía đông.",
+  "Đường lên quanh co, bạn nhớ đi chậm. Đừng bước qua lan can ra sát mép vực để chụp ảnh."
+ ],
+ "sight_toi": [
+  "Chào mừng bạn đến với ruộng tỏi Lý Sơn.",
+  "Lý Sơn được gọi là vương quốc tỏi. Ruộng tỏi phủ cát trắng có ở nhiều nơi trên đảo. Tỏi Lý Sơn cay dịu, không gắt, củ nhỏ vừa, vỏ mỏng và trắng.",
+  "Ai đem tỏi ra đảo đầu tiên, đến nay vẫn có hai chuyện. Một chuyện kể ông Nguyễn Lâu, đầu thế kỷ 20, mua hành tỏi về ăn, thấy mọc mầm nên đem trồng trước sân.",
+  "Chuyện kia kể bà Nguyễn Thị Phới, những năm 1960, đi buôn mua chừng 30 củ tỏi về ăn rồi trồng thử. Trước năm 1975, tỏi chỉ trồng ít trong vườn. Sau đó, cả đảo mới mở ruộng.",
+  "Mỗi vụ, người dân thay lớp cát cũ bằng một lớp cát biển mới, dày khoảng 5 cm, để giữ ẩm cho đất.",
+  "Mùa trồng kéo dài từ tháng 9 âm lịch đến tháng Giêng. Quanh chân các núi lửa, ruộng hành tỏi xếp bậc lên dần như cầu thang.",
+  "Ruộng là tài sản của người dân. Bạn hãy ngắm và chụp ảnh từ lối đi, đừng bước vào ruộng nhé."
+ ],
+ "sight_hangcau": [
+  "Chào mừng bạn đến với Hang Câu.",
+  "Hang Câu là vách đá cao khoảng 70 m, dài khoảng 500 m ở phía bắc chân núi Thới Lới. Sóng và gió bào mòn vách đá, chỗ lõm sâu, chỗ dựng đứng. Trước mặt là biển xanh và bãi cát.",
+  "Vách đá là sườn phía bắc của núi lửa Thới Lới. Khoảng 4.500 năm trước, khi biển dâng cao, nước ăn vào chân núi. Sóng khoét thành những hõm sâu và để lại ngấn nước cổ, nay vẫn thấy trên vách.",
+  "Đi dọc bờ biển về hướng nam, bạn gặp bãi cát lẫn san hô, rồi tới ghềnh đá dài.",
+  "Những ngày nắng, nước đọng trong hốc đá cạn đi, để lại lớp tinh thể trắng như muối. Lúc có thác, nước đổ xuống theo vách đá từ trên cao.",
+  "Bạn đừng đứng lâu sát chân vách đá, nhất là sau mưa lớn. Ghềnh đá ở đây cũng rất trơn."
+ ],
+ "sight_giengtien": [
+  "Chào mừng bạn đến với núi Giếng Tiền.",
+  "Giếng Tiền là núi lửa lớn thứ hai ở Lý Sơn, sau Thới Lới. Miệng núi tròn và sắc cạnh, lòng núi hình chảo phủ cỏ xanh và dứa dại. Chùa Đục nằm trên vách phía bắc, nhìn ra biển.",
+  "Núi phun nhiều đợt. Đợt đầu để lại các lớp tro bụi và sạn.",
+  "Khoảng 1 triệu năm trước, một đợt nổ làm vỡ một phần vách núi, và dung nham chảy xuống tạo nên Cổng Tò Vò. Về sau biển dâng, sóng bào vách đá thành những ngấn còn thấy rõ.",
+  "Chuyện xưa kể rằng vào những đêm trăng sáng, các vị tiên xuống tảng đá phẳng trên núi ngồi đánh cờ, nên có tên Bàn cờ Tiên.",
+  "Người dân cũng lấy đất sét trong lòng núi để nặn hình nhân, dùng trong lễ gọi hồn những người lính Hoàng Sa.",
+  "Vách núi có nguy cơ đá lở. Bạn hãy làm theo biển báo, và đừng tự tìm lối khác để leo lên. Từ Cổng Tò Vò và con đường ven biển, bạn vẫn ngắm trọn ngọn núi."
+ ],
+ "sight_honsoi": [
+  "Chào mừng bạn đến với núi Hòn Sỏi.",
+  "Hòn Sỏi là núi lửa hình vành khuyên, hở về phía bắc. Giữa lòng miệng núi nay là những ô ruộng hành, tỏi.",
+  "Núi cao khoảng 105 m so với mặt biển.",
+  "Núi chỉ gồm những viên đá cỡ hòn sỏi, xốp, nhẹ và rời rạc, nên có tên Hòn Sỏi. Đó là những mảnh dung nham bị bắn lên trời, nguội đi rồi rơi xuống quanh miệng núi, xếp thành một vòng tròn.",
+  "Người dân gọi năm núi lửa trên Đảo Lớn là Ngũ hành sơn, và tin rằng chúng giữ bình yên cho đảo. Hòn Sỏi mang hành thổ, tức đất.",
+  "Nhìn từ xa, vành núi ôm lấy những ô ruộng vuông vức. Vào mùa tỏi, lòng núi xanh đều. Núi Giếng Tiền ở ngay bên cạnh.",
+  "Bạn nhớ hỏi người dân lối đi, và giữ gìn ruộng vườn hai bên."
+ ],
+ "sight_hontai": [
+  "Chào mừng bạn đến với núi Hòn Tai.",
+  "Hòn Tai là núi lửa duy nhất trên Đảo Lớn còn nhìn thấy những dòng dung nham xưa. Dưới chân núi là một cụm đền cổ của làng An Vĩnh.",
+  "Núi cao khoảng 85 m.",
+  "Núi phun hai đợt trên một nền đất cũ hơn. Đợt đầu để lại cuội sỏi xốp. Đợt sau, dung nham loãng chảy thành dòng. Lớp vỏ ngoài nguội trước rồi bị đẩy nhăn lại, tạo ra những nếp đá cong như dây thừng.",
+  "Trong Ngũ hành sơn của đảo, Hòn Tai mang hành kim, tức kim loại.",
+  "Người xưa còn tin thế đất ở đây giống một con rồng nằm: đầu rồng là gò đá có Dinh Ông, thân rồng uốn tới một hang đá dưới chân núi.",
+  "Bạn nhớ hỏi người dân lối đi, và giữ gìn ruộng vườn hai bên."
+ ],
+ "sight_honvung": [
+  "Chào mừng bạn đến với núi Hòn Vung.",
+  "Hòn Vung là ngọn đồi tròn như chiếc vung úp, nằm ở phía nam Đảo Lớn. Đất trên đồi màu nâu đỏ, trên đỉnh có những khối bazan xám tròn trịa.",
+  "Núi cao khoảng 50 m.",
+  "Ở đây dung nham không chảy đi xa mà dồn lại ngay miệng, tạo thành một quả đồi hình vòm. Các nhà địa chất gọi kiểu này là phun nghẹn. Mưa thấm qua núi được xem là nguồn nước ngọt của giếng Xó La.",
+  "Trong Ngũ hành sơn của đảo, Hòn Vung mang hành thủy, tức nước. Mộ ông Phạm Hữu Nhật, người năm 1836 chỉ huy chuyến đi cắm mốc ở Hoàng Sa, trước kia cũng nằm trên núi này, về sau mới dời đi.",
+  "Bạn nhớ hỏi người dân lối đi, và giữ gìn ruộng vườn hai bên."
+ ],
+ "sight_mucu": [
+  "Chào mừng bạn đến với Hòn Mù Cu.",
+  "Hòn Mù Cu là đảo nhỏ nhất của Lý Sơn, không có người ở, nằm sát phía đông Đảo Lớn. Đây là nơi đón bình minh đầu tiên và đẹp nhất trên đảo.",
+  "Núi lửa phun dung nham ra biển, rồi sóng đánh suốt thời gian dài, tạo nên những bãi đá đen nhiều hình dáng. Đá ở đây là bazan xanh sẫm và xám xanh, nứt nẻ nhiều, đôi chỗ lẫn san hô hóa thạch.",
+  "Chuyện xưa kể rằng một ông khổng lồ vội chạy trên đảo, va chân vào núi Thới Lới. Một mảng núi vỡ ra, bay xuống biển thành Hòn Mù Cu. Từ đó, Lý Sơn có ba hòn đảo lớn nhỏ khác nhau.",
+  "Khung cảnh ở đây hoang sơ và yên tĩnh. Khách thường tới ngắm mặt trời mọc, tắm biển và câu cá.",
+  "Trên hòn chỉ có một ngọn đèn biển nhỏ. Còn hải đăng Lý Sơn cao 45 m nằm ở Nhà Pha, trên Đảo Lớn.",
+  "Đi sớm, bạn nhớ mang theo đèn. Đá ướt rất trơn, đừng ra sát mép sóng."
+ ],
+ "sight_baihang": [
+  "Chào mừng bạn đến với Bãi Hang.",
+  "Bãi Hang là nơi nổi bật nhất Đảo Bé. Nhiều hang đá nhỏ và vách đá góc cạnh nối nhau ra tới biển.",
+  "Nhiều lớp dung nham chồng lên nhau rồi đông lại, chỗ thẳng, chỗ cong, chỗ cuộn tròn. Các nhà địa chất cho rằng đá ở đây sinh ra từ một núi lửa khác, nay đã chìm dưới biển hoặc bị sóng phá gần hết.",
+  "Tên hang Kẻ Cướp nhắc lại thời giặc Tàu Ô, tức cướp biển, quấy phá Lý Sơn từ thế kỷ 17 đến thế kỷ 19. Khi ấy Đảo Bé chưa có người ở hẳn, chúng dùng hang đá làm chỗ trú.",
+  "Vùng biển trước bãi có nhiều cá, mực, san hô và rong biển, rất đáng để ngắm và cần được giữ gìn. Bạn có thể đi cùng Bãi Sau trong một buổi.",
+  "Khi xuống nước, bạn hãy mặc áo phao. Đừng đứng lên san hô, và đừng bẻ san hô mang về."
+ ],
+ "sight_baisau": [
+  "Chào mừng bạn đến với Bãi Sau.",
+  "Bãi Sau là bãi tắm nổi bật của Đảo Bé, đến nay vẫn còn hoang sơ. Cát trắng mịn, nước trong như ngọc, nhìn thấy mọi thứ dưới đáy.",
+  "Nhiều người hay gộp Bãi Sau với Bãi Hang, nhưng đây là hai bãi khác nhau.",
+  "Các khối đá đen ở đây vốn là dung nham trào ra hàng triệu năm trước, chảy thoai thoải xuống biển. Chỗ chảy chậm, mặt đá nhăn lại như sợi thừng. Chỗ có nhiều khí, đá đầy lỗ nhỏ.",
+  "Bạn có thể tắm biển trên bãi cát, rồi đi ngắm những khối đá hình dạng lạ hai bên. Một phần đá chìm trong nước, nên lúc nước lớn và nước ròng cảnh sẽ khác nhau.",
+  "Bạn chỉ nên tắm khi biển êm, đừng bơi một mình, và nhớ mang giày đi biển."
+ ],
+ "sight_hondun": [
+  "Chào mừng bạn đến với Hòn Đụn.",
+  "Hòn Đụn là phần còn lại của một núi lửa trên Đảo Bé: khối đá lớn màu đỏ bầm nhô ra biển. Đây là nơi dễ thấy nhất dấu vết của những lần phun trào.",
+  "Đỉnh cao gần 45 m so với mặt biển.",
+  "Đảo Bé có ba miệng núi lửa. Hòn Đụn là miệng còn rõ nhất, hai miệng kia nay đã thành ruộng.",
+  "Dưới chân núi, dung nham cuốn theo nhiều thứ khác nhau. Phần mềm bị sóng rửa trôi, để lại những tảng đá đầy lỗ.",
+  "Phía trước là dải đá Bản, nơi dung nham vừa gặp nước biển đã đông cứng. Bên cạnh có bãi cát trắng, nước trong thấy đáy và hàng dừa xanh. Bạn có thể đi tiếp tới Mom Tàu ở gần đây.",
+  "Đá núi lửa vụn và dễ trượt. Bạn đừng đứng sát mép, và đừng lấy đá mang về."
+ ],
+ "sight_momtau": [
+  "Chào mừng bạn đến với Mom Tàu.",
+  "Mom Tàu là bãi đá nổi nhấp nhô gần bờ Đảo Bé. Quanh bãi là rạn san hô có nhiều cá, ốc và rau câu.",
+  "Rạn san hô ở đây có ốc xà cừ, cá mú và cá hồng. Rau câu mọc dày, dùng nấu sương sa, món thạch mát của người miền Trung.",
+  "Phần lớn dung nham trên Đảo Bé chảy ra biển. Một phần đông cứng ngay khi gặp nước, một phần bị sóng bào mòn và rửa trôi. Những bãi đá như Mom Tàu hình thành từ đó.",
+  "Từ đây đi về phía bắc là đồi đất đỏ bazan. Đi về phía tây là mũi Tình Yêu, vách Đá Dựng và đồi Gió Hú.",
+  "Bạn đừng ra bãi đá khi sóng lớn, hoặc khi nước đang lên."
+ ],
+ "sight_tovonuoc": [
+  "Chào mừng bạn đến với Cổng Tò Vò dưới nước.",
+  "Dưới đáy biển gần Đảo Bé có một vòm đá bazan rất lớn, giống Cổng Tò Vò trên bờ nhưng dài gấp 7 đến 8 lần. Chỉ người biết lặn, đi cùng hướng dẫn, mới xem được.",
+  "Vòm dài gần 100 m. Đỉnh vòm cách mặt nước chừng 5 m, đáy cách mặt nước chừng 13 m.",
+  "Vòm cũng là đá bazan như ngoài bờ. Nước và sóng len vào các khe nứt, phá dần phần đá yếu, để lại vòm đá này. Việc ấy diễn ra từ hàng triệu năm trước.",
+  "Nhìn từ xa dưới nước, vòm giống một ô cửa sổ trên bức tường đá. Trên mặt vòm là vườn san hô nhiều màu và đủ loài cá. Càng xuống sâu, bạn càng gặp nhiều sinh vật sống ở đáy.",
+  "Nếu muốn lặn, bạn hãy đi cùng đơn vị có giấy phép và người hướng dẫn. Đừng tự thuê thuyền ra lặn."
+ ],
+ "sight_bichhoa": [
+  "Chào mừng bạn đến với làng bích họa Đảo Bé.",
+  "Làng bích họa là nơi người dân Đảo Bé sống quây quần, nhà mái thấp, san sát nhau. Trên tường nhà là những bức tranh 3D do các nhóm bạn trẻ vẽ.",
+  "Tranh được vẽ từ năm 2017 đến năm 2018.",
+  "Năm 2017 và 2018, một hãng sơn tặng hơn 7.000 lít sơn. Các nhóm bạn trẻ từ nhiều nơi ra đảo, vẽ tranh lên tường nhà. Từ đó, ngôi làng nhỏ thành nơi nhiều khách ghé khi sang Đảo Bé.",
+  "Đảo không có nước ngọt, nên bà con dùng nước mưa và nước chở từ Đảo Lớn sang. Người dân đánh cá, câu mực gần bờ, trồng hành tỏi, và nay làm thêm nhà nghỉ, quán ăn, xe điện đón khách.",
+  "Tranh vẽ trên tường nhà dân. Bạn hãy chụp ảnh nhẹ nhàng, và hỏi trước khi vào sân."
+ ],
+ "sight_nhatrungbay": [
+  "Chào mừng bạn đến với Nhà trưng bày đội Hoàng Sa.",
+  "Nhà trưng bày kể về đội Hoàng Sa: những người lính Lý Sơn vượt biển ra Hoàng Sa từ thế kỷ 17. Phía trước là tượng đài tưởng nhớ họ.",
+  "Đội được lập vào thời chúa Nguyễn Phúc Nguyên, lấy người xã An Vĩnh, về sau có thêm người An Hải. Tháng 2, họ lên đường với lương ăn đủ 6 tháng, đi 3 ngày 3 đêm mới tới đảo.",
+  "Họ tìm đồ vật từ những con tàu đắm, đồi mồi và hải sâm. Tháng 8, đội trở về, nộp ở Phú Xuân, tức Huế.",
+  "Nhiều dòng họ trên đảo giữ gìn giấy tờ về những chuyến đi ấy. Họ Đặng giữ một tờ lệnh năm 1834 suốt 175 năm, đến ngày 9 tháng 4 năm 2009 thì trao cho Nhà nước.",
+  "Hằng năm, con cháu vẫn làm lễ khao lề để tưởng nhớ những người ra đi không về.",
+  "Gần đây có mộ ông Phạm Hữu Nhật, người năm 1836 mang 10 cọc gỗ ra cắm mốc ở Hoàng Sa. Xem xong, bạn nên đi tiếp Âm Linh Tự và đình làng An Vĩnh để hiểu trọn câu chuyện.",
+  "Bạn nên hỏi giờ mở cửa trước khi đến. Bên trong, xin giữ yên lặng."
+ ],
+ "sight_amlinhtu": [
+  "Chào mừng bạn đến với Âm Linh Tự.",
+  "Âm Linh Tự thờ những linh hồn không người hương khói và những người lính Hoàng Sa bỏ mình trên biển. Đây là di tích quốc gia, nằm ở lân Vĩnh Lợi, thôn Tây An Vĩnh.",
+  "Người dân kể rằng nơi này có từ giữa thế kỷ 17. Lúc đầu chỉ là chỗ thờ ngoài trời, xây bằng đá san hô, gắn bằng vôi trộn mật và nước lá cây.",
+  "Đến thời Nguyễn, nơi thờ được sửa sang. Về sau, bà con lân Vĩnh Lợi mới dựng thêm mái che.",
+  "Tiết Thanh minh hằng năm, người dân làm lễ cầu bình an cho xóm làng và tưởng nhớ các chiến sĩ.",
+  "Với người đi Hoàng Sa mất ngoài biển, gia đình nặn hình nhân bằng đất sét để gọi hồn về, rồi chôn thay cho người đã khuất.",
+  "Trước sân có đài Chiến sĩ trận vong, tưởng nhớ những người lính đã hy sinh. Cổng đắp hai con rồng chầu mặt trời.",
+  "Bên trong có 20 cột gỗ mít treo liễn khảm xà cừ. Bên phải là nhà để thuyền Quy, chiếc thuyền đua hình rùa của hội đầu xuân.",
+  "Đây là nơi thờ tự. Xin bạn mặc kín đáo, giữ yên lặng, và đừng chạm vào đồ thờ."
+ ],
+ "sight_dinhanvinh": [
+  "Chào mừng bạn đến với đình làng An Vĩnh.",
+  "Đình làng An Vĩnh là nơi thờ cúng và hội họp của làng. Đây là nơi diễn ra lễ khao lề thế lính Hoàng Sa, tưởng nhớ những người lính ra đảo rồi không trở về.",
+  "Đình có từ đầu thế kỷ 18 và được xây lớn trong thế kỷ 19.",
+  "Năm 1951, máy bay Pháp bắn sập mái đình, nhiều giấy tờ cổ bị cháy. Năm 2009, đình được dựng lại trên nền cũ, theo trí nhớ của người dân.",
+  "Trong lễ khao lề, người dân làm 5 chiếc thuyền nhỏ, đặt hình nhân, gạo, muối, củi và nước ngọt lên rồi thả ra biển.",
+  "Hình nhân đi thay cho người sống, đó là nghĩa của hai chữ thế lính. Từ mùng 4 đến mùng 7 Tết, làng còn mở hội đua thuyền tứ linh: Long, Lân, Quy, Phụng.",
+  "Đình có ba nhà nối nhau. Ở nhà giữa có bàn thờ các cai đội và lính Hoàng Sa.",
+  "Trong đình còn đôi câu đối chữ Nôm nhắc ơn những người đã dựng xây đảo Lý. Ngay bên cạnh là Lăng Chánh, miếu Thủy Long và chùa Vĩnh Ân.",
+  "Đây là nơi thờ tự. Xin bạn mặc kín đáo, giữ yên lặng, và đừng chạm vào đồ thờ."
+ ],
+ "sight_phamquanganh": [
+  "Chào mừng bạn đến với nhà thờ ông Phạm Quang Ảnh.",
+  "Ông Phạm Quang Ảnh, người làng An Vĩnh, là cai đội Hoàng Sa thời vua Gia Long. Ông hy sinh khi làm nhiệm vụ trên biển và được dân làng thờ như một vị thần.",
+  "Năm 1815, vua Gia Long sai ông cùng đội Hoàng Sa ra đảo thăm dò đường biển. Năm 1816, đội lại ra đi.",
+  "Chuyến ấy tốn kém đến mức làng An Vĩnh phải bán ba thửa đất để lo cho đội. Tờ giấy bán đất nay vẫn còn.",
+  "Trong nhà thờ họ Phạm Quang có bàn thờ riêng cho ông. Bên cạnh là khu mộ gọi hồn của ông và những người lính cùng đội.",
+  "Con cháu làm nghề biển kể rằng mỗi lần tới vùng Hoàng Sa, họ vẫn hướng về đảo Quang Ảnh, hòn đảo mang tên ông, để cầu ông phù hộ.",
+  "Đây là nơi thờ tự. Xin bạn mặc kín đáo, giữ yên lặng, và đừng chạm vào đồ thờ."
+ ],
+ "sight_vovankhiet": [
+  "Chào mừng bạn đến với đền thờ ông Võ Văn Khiết.",
+  "Ông Võ Văn Khiết là cai đội Hoàng Sa thời Tây Sơn. Đền thờ ông cũng là Lân Vĩnh Thành, nơi thờ thần giữ làng của xóm Đất Thịt.",
+  "Ông chỉ huy đội vượt biển tới các đảo xa, tìm vàng bạc, đồ đồng, súng, đồi mồi, chở về nộp ở kinh đô.",
+  "Năm 1804, ông cùng nhiều người đứng đơn xin tách phường An Vĩnh trên đảo khỏi xã An Vĩnh trong đất liền. Con trai ông, Võ Văn Phú, về sau lập lại đội Hoàng Sa dưới thời vua Gia Long.",
+  "Ông Võ Văn Thắm, cha ông Khiết, cùng con dựng nơi này để thờ thần đất, rồi giao cho làng trông coi. Vì vậy có tên dinh Ông Thắm. Khi ông Khiết mất, dân làng thờ ông ngay tại đây.",
+  "Đền có ba nhà nối nhau. Nhà trong cùng xây cao, mái hai tầng, đắp hai con rồng tranh ngọc và hoa lá bốn mùa.",
+  "Hai bên nhà giữa có hai bức chữ lớn, ý nói làm rạng danh đời trước và để phúc cho đời sau.",
+  "Đây là nơi thờ tự. Xin bạn mặc kín đáo, giữ yên lặng, và đừng chạm vào đồ thờ."
+ ],
+ "sight_tocvo": [
+  "Chào mừng bạn đến với nhà thờ họ Võ Văn.",
+  "Nhà thờ của họ Võ Văn, một trong những dòng họ mở đất lập làng An Vĩnh. Nhiều người trong họ từng là cai đội và lính Hoàng Sa.",
+  "Ông Võ Huệ là đốc chiến thời Tây Sơn. Ông Võ Văn Khiết và con là Võ Văn Phú đều là cai đội Hoàng Sa.",
+  "Ông Võ Văn Hùng dẫn đường cho thủy quân ra đảo. Đi thuyền nhỏ nhiều ngày giữa biển, người thạo đường là chỗ dựa của cả đội.",
+  "Hằng năm, con cháu làm giỗ tổ và cúng thế lính Hoàng Sa. Lễ của dòng họ đơn giản hơn lễ của làng: thường chỉ có một chiếc thuyền lễ nhỏ, đặt trên thân cây chuối rồi thả ra biển.",
+  "Đây là nơi thờ tự. Xin bạn mặc kín đáo, giữ yên lặng, và đừng chạm vào đồ thờ."
+ ],
+ "sight_haidang": [
+  "Chào mừng bạn đến với Nhà Pha và hải đăng Lý Sơn.",
+  "Nhà Pha là khu nhà người Pháp xây năm 1890 ở phía đông Đảo Lớn, gồm nơi làm việc, trại giam và cột đèn biển. Ngọn hải đăng này dẫn đường cho tàu thuyền từ năm 1900.",
+  "Cột đèn cao 45 m.",
+  "Tháng 8 năm 1945, người dân kéo về đây, treo cờ lên cột đèn, báo tin chính quyền đã về tay nhân dân.",
+  "Ngày 30 tháng 8 năm 1951, quân Pháp chiếm lại đảo. Khoảng hơn 100 người kháng chiến bị đưa về Nhà Pha giam giữ và tra tấn.",
+  "Trong khuôn viên có nhà giam gồm 4 phòng, mỗi phòng 8 mét vuông, tường dày, cửa sổ nhỏ có song sắt. Người Pháp gọi ngọn đèn là Phare Pulo Canton, theo tên cũ họ đặt cho Lý Sơn.",
+  "Hải đăng đang hoạt động. Bạn hãy hỏi người trực, xem hôm nay có cho khách lên không."
+ ],
+ "sight_xola": [
+  "Chào mừng bạn đến với giếng Xó La.",
+  "Giếng Xó La nằm ngay sát biển nhưng nước luôn ngọt và mát, mùa khô cũng không cạn. Đây từng là nguồn nước ngọt chính của người dân trên đảo.",
+  "Giếng nằm ở dải đất thấp dưới chân núi Hòn Vung. Mưa thấm qua núi rồi chảy ngầm xuống đây, nên giếng luôn có nước mới và không bị nhiễm mặn.",
+  "Các nhà nghiên cứu cho rằng đây là giếng của người Chăm, có muộn nhất từ khoảng thế kỷ 16. Khi người Việt ra đảo, họ tiếp tục dùng giếng này cho đến nay.",
+  "Người già giải thích xó là góc nhỏ, la là cây tra biển, vậy đây là giếng ở góc có nhiều cây tra. Có người lại cho rằng đó là tiếng Chăm.",
+  "Giếng còn có tên giếng Vua, vì dân gian kể vua Gia Long từng ghé và cho đào. Tuy vậy, chưa có tài liệu nào cho thấy vua từng ra Lý Sơn.",
+  "Thành giếng xây bằng đá ong. Lòng giếng tròn, kè bằng đá cuội, đá vôi và đá núi lửa. Từng viên được chọn kỹ rồi xếp khít vào nhau.",
+  "Bạn hãy giữ sạch miệng giếng, và trông chừng trẻ nhỏ."
+ ],
+ "sight_cangca": [
+  "Chào mừng bạn đến với cảng cá Lý Sơn.",
+  "Cảng cá Lý Sơn nằm ở thôn Tây An Vĩnh, là nơi tàu thuyền đánh cá ra vào. Đây là nơi dễ thấy nhất nhịp sống của người dân đảo.",
+  "Ngày trước, người An Vĩnh có nghề ghe bầu. Những chiếc ghe lớn chở nông sản, cá mắm đi bán khắp Nam Bắc, rồi mua gạo, vải về đảo. Nghề này lắng xuống từ năm 1951, khi quân Pháp chiếm đảo.",
+  "Ngư dân lập thành vạn, tức phường nghề của người đi biển, để giúp nhau đánh bắt.",
+  "Mùng 1 và mùng 2 tháng 2 âm lịch, họ làm lễ mở cửa biển ở lăng cá Ông. Khoảng tháng 8, tháng 9, thuyền về đông đủ thì làm lễ tạ ơn.",
+  "Bến trơn, và nhiều người đang làm việc. Khi chụp ảnh, bạn hãy đứng gọn sang một bên."
+ ],
+ "sight_suoichinh": [
+  "Chào mừng bạn đến với Suối Chình và Xóm Ốc.",
+  "Ở Suối Chình và Xóm Ốc, các nhà khảo cổ tìm thấy mộ, đồ gốm và vỏ ốc của người Sa Huỳnh. Nhờ đó ta biết Lý Sơn có người sống bằng nghề biển từ hơn 2.000 năm trước.",
+  "Người Sa Huỳnh ở lại đây lâu dài, sống nhờ ốc, sò và cá. Họ có lưỡi câu, rìu, dao, và làm đồ trang sức từ vỏ ốc tai tượng, ốc xà cừ, giống cư dân nhiều đảo ở Thái Bình Dương.",
+  "Sau họ là người Chăm. Người Việt ra mở đất từ đầu thế kỷ 17.",
+  "Cách chôn cất cho ta biết về đời sống của họ. Trẻ nhỏ được đặt trong nồi gốm lớn, có nắp hoặc có chiếc nồi khác úp lên.",
+  "Người lớn chôn trong đất, có hai hòn đá chặn ở hai đầu. Ở Xóm Ốc có một mộ chôn chung một nam một nữ, mộ đôi đầu tiên gặp trong văn hóa Sa Huỳnh.",
+  "Tại chỗ gần như không còn gì để xem, hiện vật được giữ ở bảo tàng tỉnh. Bạn đừng đào bới, và đừng nhặt mảnh gốm mang về."
+ ],
+ "sight_khaocogt": [
+  "Chào mừng bạn đến với di chỉ khảo cổ Giếng Tiền.",
+  "Ngay ở miệng núi lửa Giếng Tiền, các nhà khảo cổ tìm thấy công cụ bằng đá của người thời đồ đá cũ, khoảng 30 vạn năm trước. Đây là dấu vết con người sớm nhất được biết đến trên đảo.",
+  "Ở đây có rất nhiều mảnh tước, tức vụn đá văng ra khi ghè đá làm công cụ. Vậy người xưa đã sống và làm công cụ ngay tại chỗ này.",
+  "Mãi về sau, khoảng 2.500 năm trước, mới thấy dấu vết người Sa Huỳnh ở Xóm Ốc và Suối Chình.",
+  "Hãy xem nơi này như một phần câu chuyện của núi Giếng Tiền. Đứng ở Cổng Tò Vò nhìn lên, bạn thấy đúng ngọn núi mà người xưa đã chọn để ở.",
+  "Lối lên miệng núi có nguy cơ đá lở, bạn hãy làm theo biển báo. Đừng đào bới, và đừng nhặt đá mang về."
+ ],
+ "sight_chuaduc": [
+  "Chào mừng bạn đến với Chùa Đục.",
+  "Chùa Đục, tên chữ là Đỉnh Liêm Tự, nằm lưng chừng vách núi Giếng Tiền và nhìn thẳng ra biển. Người xưa đục rộng thêm các hang đá có sẵn để làm nơi thờ Phật, nên có tên Chùa Đục.",
+  "Một nhà sư tên Tuấn, thuộc hệ phái Khất sĩ, lập chùa năm 1962. Năm 1972, chùa chuyển về nơi mới, nay là Tịnh xá Ngọc Đức, nên chỗ cũ bị bỏ không một thời gian dài.",
+  "Về sau, người trong làng tự khôi phục, và nơi này dần thành ngôi chùa đông khách viếng.",
+  "Chuyện xưa kể hang này vốn là hang cọp. Rồi có nhà sư tới, mở rộng lòng hang mà lập chùa. Trong vách núi nay có một cụm ba động thờ Phật.",
+  "Dưới chân chùa, tượng Quan Âm hướng mặt ra biển. Từ đây có bậc đá dẫn lên chùa. Phía trên là đỉnh Meo, nơi cao nhất của núi Giếng Tiền.",
+  "Vách đá phía trên chùa có chỗ nứt, bạn hãy làm theo biển báo. Đây là nơi thờ tự, xin mặc kín đáo và giữ yên lặng."
+ ],
+ "sight_dinhanhai": [
+  "Chào mừng bạn đến với đình làng An Hải.",
+  "Đình làng An Hải là di tích quốc gia, còn giữ dáng kiến trúc cổ thời Nguyễn. Đây là nơi dân làng thờ thần, thờ các vị mở đất và tụ họp trong ngày lễ.",
+  "Lúc mới lập làng, đình chỉ có vách đất, mái tranh. Năm 1780, các họ góp công xây lại bằng đá ong.",
+  "Năm 1820, bảy họ mở đất cùng dân làng trùng tu lớn và lợp ngói. Dáng đình ngày nay chủ yếu có từ lần sửa năm 1943.",
+  "Hội đua thuyền tứ linh đã có hơn 200 năm. Mỗi làng có bốn thuyền mang tên Long, Lân, Quy, Phụng, mỗi thuyền 20 đến 25 tay chèo.",
+  "Người dân tin thuyền xóm nào về trước thì cả xóm gặp may. Chiều mùng 7 Tết, An Hải còn có hội dồi bòng: hai phe tranh một quả bưởi to rồi ném vào giỏ tre của phe mình.",
+  "Hai con nghê cẩn mảnh sành sứ ngồi dưới hai cột trước. Trên cửa có mắt cửa chạm hình hoa cúc, người xưa tin là canh giữ ngôi nhà.",
+  "Chung quanh còn có lăng cá Ông, nhà thờ những người mở đất, miếu Thành hoàng và miếu Ông Quỷ.",
+  "Đây là nơi thờ tự. Xin bạn mặc kín đáo, giữ yên lặng, và đừng chạm vào đồ thờ."
+ ],
+ "sight_langtan": [
+  "Chào mừng bạn đến với Lăng Tân.",
+  "Ngư dân gọi cá voi là cá Ông và thờ như vị thần cứu người trên biển. Nhà trưng bày ở Lăng Tân có hai bộ xương cá Ông vào loại lớn nhất Việt Nam, đã được dựng lại để khách vào xem.",
+  "Tân nghĩa là mới: đảo đã có Lăng Chánh và Lăng Thứ, nên lăng dựng sau có tên Lăng Tân. Năm 1903, lăng được trùng tu. Năm 2002, vì biển lấn dần vào bờ, người dân dời cả ngôi lăng tới chỗ hiện nay.",
+  "Gặp cá Ông chết trên biển hay dạt vào bờ, ngư dân đưa về lăng, làm lễ và chôn cất như với người.",
+  "Mãn tang, họ lấy xương lên, rửa bằng rượu, xông hương rồi đưa vào lăng thờ. Ngày gặp cá Ông trở thành ngày giỗ hằng năm.",
+  "Trong lăng có ba bàn thờ thần Nam Hải. Giữa là Đồng Đình Đại Vương, vị to lớn về sau. Phía đông là vị Đức Ngư về trước. Xem lăng xong, bạn sang nhà trưng bày để thấy hai bộ xương thật.",
+  "Đây là nơi thờ tự. Xin bạn giữ yên lặng, và đừng chạm vào xương."
+ ],
+ "sight_langdonghai": [
+  "Chào mừng bạn đến với Lăng Đông Hải.",
+  "Lăng Đông Hải thờ cá Ông, có từ thời vua Minh Mạng. Lăng quay mặt về hướng đông, nhìn ra biển. Ngư dân An Hải tới đây cầu bình an trước mỗi mùa biển.",
+  "Ngày mùng 8 tháng Giêng, ngư dân làm lễ ra quân đánh bắt đầu năm.",
+  "Cá Ông là cách ngư dân gọi cá voi với lòng kính trọng. Người dân tin cá Ông là thần Nam Hải, hiện ra giúp thuyền gặp nạn. Vì vậy, lăng nào cũng giữ xương cá Ông và có ngày giỗ riêng.",
+  "Mặt trước có ba cửa vòm thấp bằng gỗ. Gian thờ trong cùng có 16 cột, xương cá Ông đặt hai bên. Ngoài sân, tấm bình phong đắp chim phụng ở mặt trước và kỳ lân ở mặt sau.",
+  "Đây là nơi thờ tự. Xin bạn mặc kín đáo, giữ yên lặng, và đừng chạm vào đồ thờ."
+ ],
+ "sight_thuylong": [
+  "Chào mừng bạn đến với dinh Bà Thủy Long.",
+  "Dinh nằm bên bờ đông suối Chình, sát biển, cách đình An Hải vài trăm mét. Người dân tin Bà Thủy Long là con gái Long Vương, thường dạo chơi trên sông biển và cứu ngư dân gặp nạn.",
+  "Dinh giữ thuyền Lân của làng An Hải. Dinh có hai nhà nối nhau, được sửa lại sau trận bão năm 2009.",
+  "Dinh có từ khá sớm. Năm 2009, một cơn bão lớn làm hư hỏng nặng. Dân làng sửa lại nhà trước, còn nhà sau vẫn giữ nguyên dáng cũ.",
+  "Bà Thủy Long được xem là vị thần giữ cửa biển, cửa sông. Dịp Tết, người dân làm lễ cúng Bà trước hội đua thuyền tứ linh, cầu một năm bình an và được mùa.",
+  "Đây là nơi thờ tự. Xin bạn mặc kín đáo, giữ yên lặng, và đừng chạm vào đồ thờ."
+ ],
+ "sight_chuayang": [
+  "Chào mừng bạn đến với dinh Bà Chúa Yàng.",
+  "Dinh thờ một nữ thần gốc Chăm. Trong tiếng Chăm, Yàng nghĩa là thần. Có lẽ Bà cũng chính là Pô Inư Nagar, người mẹ của xứ sở.",
+  "Lúc đầu, dinh nằm ở phía đông Nhà Pha. Khi người Pháp xây đèn biển, dân làng phải dời dinh về đây. Ngôi dinh ngày nay xây năm 1951.",
+  "Người Việt ra đảo gặp những đền thờ người Chăm để lại, rồi tiếp tục thờ các vị nữ thần ấy.",
+  "Người dân cầu Bà cho sóng yên biển lặng, mưa thuận gió hòa, để cả người đi biển lẫn người làm ruộng đều được mùa.",
+  "Dinh có ba nhà nối nhau, còn giữ khung gỗ xưa. Nhà trước đặt đầu và đuôi thuyền Long. Tượng Bà bằng gỗ, chạm khắc tinh xảo, ở nhà trong cùng.",
+  "Đây là nơi thờ tự. Xin bạn mặc kín đáo, giữ yên lặng, và đừng chạm vào đồ thờ."
+ ],
+ "sight_dinhdun": [
+  "Chào mừng bạn đến với Dinh Đụn.",
+  "Dinh thờ nữ thần U Linh Xà Nữ Vương, tức thần rắn, trên một khu đất cao có nhiều cây sộp cổ thụ. Tục thờ này có gốc từ người Chăm xưa.",
+  "Chuyện kể rằng một hôm có đầu rắn lạ hiện ra, rồi một gò đất lớn nổi lên.",
+  "Dân làng mời thầy pháp tới hỏi, thần nhập vào người đồng và tự xưng là U Linh Xà Nữ Vương. Từ đó, làng lập dinh thờ và gọi là Dinh Đụn. Đụn nghĩa là gò đất.",
+  "Trên nóc nhà trong có hình quả hồ lô, tức quả bầu. Trong các nơi thờ thần trên đảo, chỉ dinh này có. Phía trước đắp nổi rồng, kỳ lân và chim phụng. Bóng cây sộp che kín cả sân.",
+  "Đây là nơi thờ tự. Xin bạn mặc kín đáo, giữ yên lặng, và đừng chạm vào đồ thờ."
+ ],
+ "sight_baroi": [
+  "Chào mừng bạn đến với miếu Bà Roi.",
+  "Miếu thờ cô gái Phạm Tiên Điều, thường gọi là nàng Roi, người chạy báo tin giặc cướp biển và mất khi còn trẻ. Miếu còn có tên Trinh Tịnh Đường.",
+  "Vài trăm năm trước, nàng Roi thấy giặc Tàu Ô tràn lên đảo. Nàng vừa chạy vừa hô cho dân làng biết, rồi chạy tiếp ra biển báo cho cha.",
+  "Nàng vấp ngã và bị bắt, nhưng hốt cát ném vào mặt giặc mà thoát. Biết không còn sức, nàng nhảy xuống Vũng Thầy Tu để giữ mình.",
+  "Dân làng tìm thấy nàng trong dáng ngồi như Phật Bà Quan Âm, bèn lập miếu thờ. Người dân tin Bà linh thiêng, hay báo trước khi có gió bão. Đến ngày giỗ, họ Phạm và dân làng An Vĩnh về dự rất đông.",
+  "Đây là nơi thờ tự. Xin bạn mặc kín đáo, giữ yên lặng, và đừng chạm vào đồ thờ."
+ ],
+ "sight_thienyana_av": [
+  "Chào mừng bạn đến với Dinh Bà Thiên Y A Na, làng An Vĩnh.",
+  "Dinh thờ Bà Thiên Y A Na, còn gọi là Bà Chúa Ngọc, và hai người con. Dinh nằm trên gò đá cao, sát chân núi Hòn Tai, ngay cạnh Dinh Ông.",
+  "Trước đây, dinh ở xóm Cồn và khá lớn, có cả cổng tam quan. Năm 1951, quân Pháp chiếm khu đất ấy làm chỗ đóng quân, nên dân làng dời dinh về đây.",
+  "Thiên Y A Na là nữ thần của người Chăm, được người Việt tiếp tục thờ. Người dân xem Bà là vị thần đem lại phúc lành, và cầu Bà cho cả đảo được bình an.",
+  "Hai bên cổng có đôi rồng chầu. Vào sân, bạn gặp tấm bình phong và hai con nghê đá trên trụ. Dinh có ba nhà nối nhau, nhà trong cùng xây cao hơn, đặt tượng Bà và hai người con.",
+  "Đây là nơi thờ tự. Xin bạn mặc kín đáo, giữ yên lặng, và đừng chạm vào đồ thờ."
+ ],
+ "sight_dinhong": [
+  "Chào mừng bạn đến với Dinh Ông.",
+  "Dinh Ông thờ các vị thần sấm sét và thần lửa, nằm trên gò đá cao ngay cạnh Dinh Bà. Có lẽ vì ở cạnh Dinh Bà nên người dân gọi là Dinh Ông.",
+  "Người xưa tin nơi này có thế đất như một con rồng nằm, đầu rồng là gò đá. Họ Dương chôn người nhà trên đầu rồng, rồi con cháu làm quan to.",
+  "Họ Đặng ở quanh đó lại sa sút, nên bí mật dời hài cốt đi nơi khác, rồi dựng dinh thờ thần sấm sét trên gò đá để được che chở.",
+  "Gian giữa thờ các thần sấm, chớp và lửa, hai bên thờ những người mở đất. Gần dinh còn một ngôi mộ xưa của họ Dương, hình mu rùa. Cây cối phủ quanh làm nơi này trầm lặng và mát.",
+  "Đây là nơi thờ tự. Xin bạn mặc kín đáo, giữ yên lặng, và đừng chạm vào đồ thờ."
+ ],
+ "sight_thienyana_ah": [
+  "Chào mừng bạn đến với đền thờ Bà Thiên Y A Na, làng An Hải.",
+  "Người Chăm xưa thờ nữ thần Pô Inư Nagar, Mẹ Xứ Sở, ở đây. Khi người Việt ra đảo, họ tiếp tục thờ và gọi Bà là Thiên Y A Na.",
+  "Quanh đền là vùng gò đồi nhiều cây cổ thụ, người dân gọi là rừng Dinh.",
+  "Quanh đền còn dấu tích của người Chăm: một giếng nước cổ và nền miếu Bà Chúa Lồi, cách đây khoảng 200 m. Người dân quen gọi là miếu Con Bò, vì ngày trước ở đó thờ bò thần của người Chăm.",
+  "Người dân kể rằng Bà báo mộng cho biết có gỗ mít quý ở Bình Hải, trong đất liền. Dân làng tìm đúng gỗ ấy, đem về và mời thợ làng mộc Kim Bồng ra tạc tượng.",
+  "Trước đền có con nghê đá vớt từ dưới biển lên. Các nhà khảo cổ cho rằng nó có từ thời nhà Minh bên Trung Quốc.",
+  "Con còn lại của cặp nghê đặt ở chùa Vĩnh Ân. Cánh cửa bên trong chạm đôi voi, một hình quen thuộc của nghệ thuật Chăm.",
+  "Đây là nơi thờ tự. Xin bạn mặc kín đáo, giữ yên lặng, và đừng chạm vào đồ thờ."
+ ],
+ "sight_thannong": [
+  "Chào mừng bạn đến với miếu Thần Nông.",
+  "Thần Nông là vị thần dạy người ta cày cấy. Ở hòn đảo sống nhờ hành tỏi, ngôi miếu nhỏ dưới chân núi Thới Lới này nhắc rằng Lý Sơn không chỉ có nghề biển.",
+  "Miếu dựng khoảng năm 1848, đầu thời vua Tự Đức.",
+  "Lúc đầu, miếu có hai nhà. Nhà trước về sau bị sập, chỉ còn nhà sau. Năm 2005, người dân góp tiền sửa lại miếu như ngày nay.",
+  "Mặt trước có ba chữ Hán, đọc là Tiên Nông Miếu. Bàn thờ giữa dành cho Thần Nông. Ngoài sân có ba bệ thờ và tấm bình phong đắp hình con beo.",
+  "Đây là nơi thờ tự. Xin bạn mặc kín đáo, giữ yên lặng, và đừng chạm vào đồ thờ."
+ ],
+ "sight_tamtoa": [
+  "Chào mừng bạn đến với Dinh Tam Tòa.",
+  "Dinh Tam Tòa dựng vào thời vua Gia Long, đầu thế kỷ 19, và còn giữ dáng kiến trúc cổ. Mái đắp nổi long, lân, quy, phụng, cửa gỗ chạm trổ tinh xảo, cổng tam quan hai tầng.",
+  "Gian giữa thờ Thái Giám, vị thần chính của dinh. Gian bên phải thờ Bà Thủy Long và Hồng Nương, gian bên trái thờ các vị thần Ngũ Đức.",
+  "Đây là nơi người xóm Tây, An Hải làm lễ cầu mùa cho cả nghề nông và nghề biển. Dinh cũng giữ thuyền Phụng của làng.",
+  "Qua cổng, bạn gặp tấm bình phong đắp long mã và hai trụ cao, rồi một khoảng sân rộng. Tường đá bao quanh dinh. Sau lưng là núi Thới Lới, chung quanh là những cây cổ thụ tán rộng.",
+  "Đây là nơi thờ tự. Xin bạn mặc kín đáo, giữ yên lặng, và đừng chạm vào đồ thờ."
+ ],
+ "sight_langchanh": [
+  "Chào mừng bạn đến với Lăng Chánh.",
+  "Lăng Chánh là lăng thờ cá Ông chính của vạn chài An Vĩnh, có từ thời vua Minh Mạng. Chánh nghĩa là chính. Lăng nằm ở xóm Bến Đình, ngay cạnh đình làng An Vĩnh.",
+  "Lúc đầu, lăng chỉ có vách đất, mái tranh. Năm 1901, mưa bão làm sập lăng, người dân làm đơn xin xây lại. Tờ giấy ấy nay vẫn được giữ trong lăng.",
+  "Ngư dân làm lễ ở đây quanh năm: đầu mùa làm lễ xuống nghề, cuối mùa làm lễ tạ ơn, đầu xuân làm lễ trước hội đua thuyền.",
+  "Lễ tạ ơn khoảng tháng 8, tháng 9 âm lịch là lễ lớn nhất, khi thuyền đã về đông đủ.",
+  "Lăng có ba nhà nối nhau, trong cùng là nơi đặt những hòm đựng xương cá Ông. Trên mái đắp hình chim phượng. Phía đông có ngôi miếu cổ thờ Bà Thủy Long.",
+  "Đây là nơi thờ tự. Xin bạn mặc kín đáo, giữ yên lặng, và đừng chạm vào đồ thờ."
+ ],
+ "sight_langthu": [
+  "Chào mừng bạn đến với Lăng Thứ.",
+  "Lăng Thứ thờ cá Ông, nằm ở xóm Bến Ngoài, cách Âm Linh Tự vài trăm mét. Trong lăng giữ rất nhiều xương cá Ông.",
+  "Lăng có từ thời vua Minh Mạng.",
+  "Thứ nghĩa là thứ hai: lăng dựng sau Lăng Chánh chừng vài năm. Xưa kia, lăng nằm sát biển, cạnh bến thuyền. Khi làm cảng cá, người dân dời lăng về chỗ mới, cách chỗ cũ khoảng 500 m về phía bắc.",
+  "Lăng có hai nhà nối nhau. Nhà trong thờ thần Nam Hải và giữ xương cá Ông. Nhà ngoài thờ những người mở đất. Sáng sớm, bạn có thể ghé cảng cá gần đây để xem thuyền về.",
+  "Đây là nơi thờ tự. Xin bạn mặc kín đáo, giữ yên lặng, và đừng chạm vào đồ thờ."
+ ],
+ "sight_langcon": [
+  "Chào mừng bạn đến với Lăng Cồn.",
+  "Lăng Cồn, còn gọi là Lăng Cồn Ngoài, thờ cá Ông từ thời vua Minh Mạng. Lăng nằm sát biển, cạnh một cồn cát lớn nên có tên này.",
+  "Lăng có hai nhà bằng gỗ kiểu cổ, bên trong giữ xương cá Ông.",
+  "Năm 1952, quân Pháp buộc người dân dời lăng đi để làm chỗ đóng quân. Bà con dựng lăng mới, nay là Lăng Cồn Trong.",
+  "Khi quân Pháp rút, họ trở về dựng lại lăng ở đúng chỗ cũ. Vì vậy, ngày nay có hai lăng.",
+  "Mỗi năm, vạn chài và các chủ thuyền trong xóm làm lễ ở đây: lễ xuống nghề khi mở đầu mùa biển, lễ lên nghề khi mùa biển kết thúc.",
+  "Đây là nơi thờ tự. Xin bạn mặc kín đáo, giữ yên lặng, và đừng chạm vào đồ thờ."
+ ],
+ "sight_controng": [
+  "Chào mừng bạn đến với Lăng Cồn Trong.",
+  "Lăng Cồn Trong, còn gọi là Lân Xóm hay dinh Ghe Phụng, là nơi hiếm có trên đảo: trong một ngôi lăng vừa thờ cá Ông, vừa thờ năm nữ thần Ngũ Hành.",
+  "Lăng dựng khoảng năm 1952, được trùng tu lớn năm 2005.",
+  "Trước hội đua thuyền đầu xuân, từ mùng 4 đến mùng 7 Tết, hai thuyền Phụng và Quy tới bơi trước lăng để chào thần, rồi mới đi đua.",
+  "Lăng có ba nhà nối nhau, nằm bên bờ biển, sát cồn cát. Qua cổng tam quan là hai trụ cao và tấm bình phong. Bên trong có bàn thờ cá Ông, Ngũ Hành và những người mở đất.",
+  "Đây là nơi thờ tự. Xin bạn mặc kín đáo, giữ yên lặng, và đừng chạm vào đồ thờ."
+ ],
+ "sight_amhon": [
+  "Chào mừng bạn đến với Dinh Âm Hồn.",
+  "Dinh Âm Hồn, còn gọi là chùa Âm Hồn, thờ những người đi biển của vạn Vĩnh Thạnh không có dịp trở về. Dinh nằm dưới bóng cây cổ thụ, trước mặt là bãi Kiều Kiều.",
+  "Bãi Kiều Kiều gắn với chuyện ông Nguyễn Văn Tuất chống giặc Tàu Ô, tức cướp biển. Ông sa chân xuống hố cát nên bị giặc bắt, và mất ở bãi này năm 53 tuổi.",
+  "Người dân kể rằng triều đình đã gửi vải lụa ra để tưởng thưởng lòng dũng cảm của ông.",
+  "Dinh có hai nhà rộng gần bằng nhau, xây bằng vôi vữa, lợp ngói âm dương. Trên cửa đắp nổi ba chữ Hán đọc là Âm Linh Tự.",
+  "Vì vậy đừng nhầm với Âm Linh Tự thờ lính Hoàng Sa ở lân Vĩnh Lợi. Phía sau có gò đá tự nhiên che chắn.",
+  "Đây là nơi thờ tự. Xin bạn mặc kín đáo, giữ yên lặng, và đừng chạm vào đồ thờ."
+ ],
+ "sight_vinhhoa": [
+  "Chào mừng bạn đến với Lân Vĩnh Hòa.",
+  "Lân là nơi thờ chung của một xóm. Lân Vĩnh Hòa thờ Bà Thiên Y A Na, còn có tên Dinh Chàm. Có thể đây vốn là nơi thờ của người Chăm, người Việt đến sau tiếp tục gìn giữ.",
+  "Lễ ngày 25 tháng 2 âm lịch là dịp người dân tạ ơn Bà, tưởng nhớ những người mở đất và cầu mưa thuận gió hòa.",
+  "Lân cũng giữ thuyền Lân của làng An Vĩnh, và làm lễ cho thuyền trước hội đua từ mùng 4 đến mùng 7 Tết.",
+  "Trước sân có một hồ nước vuông, không nơi thờ nào khác trên đảo có. Hồ ở sát biển mà quanh năm không cạn, không mặn.",
+  "Có thể đây là giếng cổ của người Chăm, từng cấp nước cho tàu thuyền ghé đảo. Quanh lân là những cây bàng hàng trăm năm tuổi.",
+  "Đây là nơi thờ tự. Xin bạn mặc kín đáo, giữ yên lặng, và đừng chạm vào đồ thờ."
+ ],
+ "sight_vinhloc": [
+  "Chào mừng bạn đến với Lân Vĩnh Lộc.",
+  "Lân Vĩnh Lộc, còn gọi là dinh Dồi, thờ Bà Thiên Y A Na. Lân nằm trên đồi đá cao dưới chân núi Hòn Tai, thuộc xóm Bến Đình.",
+  "Người dân kể rằng lúc đầu lân chỉ làm bằng tranh tre. Về sau, dân làng xây lại rồi sửa nhiều lần, thành ngôi lân ba nhà nối nhau như ngày nay.",
+  "Nhà trước có long đình, tức kiệu thờ chạm rồng. Nhà giữa có ngai thờ và hai con ngựa gỗ.",
+  "Tượng Bà đặt ở nhà trong cùng, hai bên có các cô, các cậu theo hầu. Dinh Bà và Dinh Ông cũng ở chân núi này.",
+  "Đây là nơi thờ tự. Xin bạn mặc kín đáo, giữ yên lặng, và đừng chạm vào đồ thờ."
+ ],
+ "sight_tanthanh": [
+  "Chào mừng bạn đến với Lân Tân Thành.",
+  "Lân Tân Thành thờ Bà Bạch, một trong năm nữ thần Ngũ Hành. Phía bắc lân có cây bàng phễu rất lớn, tán che cả ngôi lân, nên người dân quen gọi là dinh Bàng Phễu.",
+  "Lân do họ Nguyễn dựng, về sau giao cho xóm trông coi. Lúc đầu vách đất, mái tranh. Đến đầu thế kỷ 20, lân được xây lại bằng vôi vữa, khung gỗ.",
+  "Ngũ Hành là năm nữ thần của kim, mộc, thủy, hỏa, thổ. Bà Bạch là thần của kim. Người dân tin các Bà coi mây mưa, sấm chớp, lửa và nước, nên cầu các Bà cho cuộc sống no đủ.",
+  "Mặt trước đắp nổi rồng, phụng, kỳ lân, dơi và cá chép hóa rồng, trông rất sống động. Trong nhà giữa có ba hàng cột gỗ mít. Nhớ đứng lùi ra để thấy trọn cây bàng phễu.",
+  "Đây là nơi thờ tự. Xin bạn mặc kín đáo, giữ yên lặng, và đừng chạm vào đồ thờ."
+ ],
+ "story_nuilua": [
+  "Câu chuyện thứ nhất. Hòn đảo sinh ra từ lửa.",
+  "Những tảng đá đen dọc bờ biển Lý Sơn từng là dung nham nóng chảy. Khi nguội đi, dung nham trở thành đá bazan. Cả hòn đảo này do núi lửa tạo nên, cách đây khoảng 1 triệu năm.",
+  "Trên Đảo Lớn có năm núi lửa. Đó là Thới Lới, Giếng Tiền, Hòn Sỏi, Hòn Tai và Hòn Vung. Người dân gọi chung là Ngũ hành sơn, ứng với kim, mộc, thủy, hỏa, thổ, và tin rằng năm ngọn núi giữ bình yên cho đảo.",
+  "Lớn nhất là Thới Lới, trong lòng nay có một hồ nước. Còn Giếng Tiền từng phun dung nham ra biển. Sóng bào mòn suốt thời gian dài, và phần còn lại chính là Cổng Tò Vò.",
+  "Đảo Bé cũng có ba miệng núi lửa. Các nhà địa chất cho rằng, xưa kia Đảo Bé từng nối liền với Đảo Lớn.",
+  "Núi lửa không chỉ để lại cảnh đẹp. Đất bazan màu mỡ quanh chân núi nay là những ruộng hành, ruộng tỏi xếp bậc như cầu thang.",
+  "Khi đi dọc ghềnh đá, bạn nhớ mang giày bám tốt, vì đá núi lửa sắc và trơn."
+ ],
+ "story_hanhtoi": [
+  "Câu chuyện thứ hai. Cây hành, cây tỏi trên cát.",
+  "Lý Sơn được gọi là vương quốc tỏi. Nhưng ai đem tỏi ra đảo đầu tiên? Đến nay, người dân vẫn kể hai chuyện khác nhau.",
+  "Chuyện thứ nhất kể rằng, đầu thế kỷ 20, ông Nguyễn Lâu mua hành tỏi từ đất liền về ăn. Để lâu ngày, hành tỏi mọc mầm, ông đem trồng trước sân nhà.",
+  "Chuyện thứ hai kể về bà Nguyễn Thị Phới, một người đi buôn vào những năm 1960. Bà mua chừng 30 củ tỏi về ăn, rồi trồng thử vài tép trong vườn. Gần sáu tháng sau, bà nhổ lên, thấy củ to, trắng và thơm hơn tỏi mua về.",
+  "Trước năm 1975, hành tỏi chỉ trồng ít trong vườn nhà. Sau đó, cả đảo mới mở ruộng. Mỗi vụ, người dân rải một lớp cát biển mới dày khoảng 5 xăng ti mét lên mặt đất, để giữ ẩm cho cây.",
+  "Tỏi Lý Sơn củ nhỏ, vỏ mỏng và trắng, vị cay dịu. Năm 2020, tỏi được bảo hộ chỉ dẫn địa lý, nghĩa là tên tỏi Lý Sơn chỉ dành cho tỏi trồng ở đây.",
+  "Khi gặp người đang làm ruộng, bạn hãy đứng ở lối đi, và hỏi trước khi chụp ảnh."
+ ],
+ "story_hoangsa": [
+  "Câu chuyện thứ ba. Những người lính Hoàng Sa.",
+  "Đầu thế kỷ 17, chúa Nguyễn Phúc Nguyên lập đội Hoàng Sa. Đội có 70 người, lấy từ xã An Vĩnh. Rất nhiều người dân Lý Sơn đã đi trong đội này.",
+  "Tháng 2 hằng năm, họ lên đường với lương ăn đủ 6 tháng. Năm chiếc thuyền câu nhỏ đi 3 ngày 3 đêm mới tới đảo. Họ tìm đồ vật từ những con tàu đắm, đồi mồi và hải sâm. Tháng 8, họ trở về, nộp ở Phú Xuân, tức Huế.",
+  "Nhiều tên người còn được nhớ. Năm 1786, ông Võ Văn Khiết đưa bốn chiếc thuyền ra khơi. Năm 1815, vua Gia Long sai ông Phạm Quang Ảnh đi thăm dò đường biển. Năm 1836, ông Phạm Hữu Nhật mang 10 cọc gỗ ra cắm mốc ở Hoàng Sa.",
+  "Nhiều chuyến đi không có ngày về. Người dân trên đảo có câu ca: Hoàng Sa trời bể mênh mông, người đi thì có mà không thấy về.",
+  "Với người mất ngoài biển, gia đình lấy đất sét trên núi Giếng Tiền nặn thành hình người, làm lễ gọi hồn, rồi chôn cất. Những ngôi mộ ấy gọi là mộ chiêu hồn.",
+  "Ngày nay, làng An Hải làm lễ khao lề thế lính vào ngày 20 tháng 2 âm lịch, làng An Vĩnh vào ngày 16 tháng 3. Người dân thả những chiếc thuyền nhỏ ra biển, để nhớ những người đã đi.",
+  "Nếu ghé Âm Linh Tự hay các khu mộ, bạn hãy giữ yên lặng và ăn mặc kín đáo."
+ ]
 }

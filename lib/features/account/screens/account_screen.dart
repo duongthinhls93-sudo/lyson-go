@@ -12,6 +12,7 @@ import '../../../core/widgets/icon_tile.dart';
 import '../../../core/widgets/language_switch.dart';
 import '../../../core/widgets/link_card.dart';
 import '../../../core/widgets/tab_title.dart';
+import '../../around/widgets/around_card.dart';
 import '../../handbook/screens/handbook_screen.dart';
 import '../../../core/services/offline/offline_card.dart';
 import '../../../core/services/push/push_opt_in_card.dart';
@@ -75,6 +76,8 @@ class _AccountScreenState extends State<AccountScreen> {
                 : const SizedBox.shrink(),
           ),
           const PushOptInCard(),
+          const SizedBox(height: 12),
+          const AroundCard(),
           const OfflineCard(),
           const SizedBox(height: 12),
           _buildMenuCard(),

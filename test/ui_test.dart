@@ -23,6 +23,7 @@ import 'package:lyson_go/features/itinerary/screens/itinerary_screen.dart';
 import 'package:lyson_go/features/sights/screens/sight_list_screen.dart';
 import 'package:lyson_go/features/passport/data/passport.dart';
 import 'package:lyson_go/features/passport/screens/passport_screen.dart';
+import 'package:lyson_go/features/specialty/data/specialties.dart';
 import 'package:lyson_go/features/specialty/screens/specialty_screen.dart';
 import 'package:lyson_go/features/trip/data/trip_money.dart';
 import 'package:lyson_go/features/trip/data/trip_plan.dart';
@@ -140,7 +141,7 @@ void main() {
   }
 
   testWidgets('Mở hết các mục Trợ giúp không tràn', (tester) async {
-    tester.view.physicalSize = const Size(320, 12000);
+    tester.view.physicalSize = const Size(320, 14000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(_app(const HelpScreen(), scale: 1.5));
@@ -157,12 +158,12 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(_app(const SpecialtyScreen(), scale: 1.5));
-    for (final name in ['Tỏi đen, rượu tỏi, cao tỏi', 'Hành tím', 'Rong biển', 'Hải sản khô, nước mắm']) {
+    for (final name in specialties.skip(1).map((s) => s.name)) {
       await tester.tap(find.text(name));
       await tester.pumpAndSettle();
     }
     expect(tester.takeException(), isNull);
-    expect(find.text('Khi mua'), findsNWidgets(5));
+    expect(find.text('Khi mua'), findsNWidgets(specialties.length));
   });
 
   testWidgets('Thẻ trạng thái tàu: không lặp ngày dự kiến, có đủ nút, không tràn', (tester) async {

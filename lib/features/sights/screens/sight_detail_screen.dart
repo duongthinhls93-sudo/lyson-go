@@ -514,10 +514,12 @@ class _Credits extends StatelessWidget {
               ],
             ),
           ),
-        for (final s in sight.allSources)
+        for (final s in sight.sources)
           Padding(
             padding: const EdgeInsets.only(top: 4),
-            child: _LinkText(s.shownTitle, style: link, onTap: () => _open(s.url)),
+            child: s.isBook
+                ? Text(s.shownTitle, style: muted)
+                : _LinkText(s.shownTitle, style: link, onTap: () => _open(s.url)),
           ),
         const SizedBox(height: 8),
         Text(

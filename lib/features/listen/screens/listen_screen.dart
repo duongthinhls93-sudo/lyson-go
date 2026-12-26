@@ -114,10 +114,6 @@ class ListenScreen extends StatelessWidget {
   }
 
   List<Widget> _aboutStory(BuildContext context, Story story) => [
-        if (story.note != null) ...[
-          Text(say(story.note!, story.noteEn!), style: const TextStyle(fontSize: 13, height: 1.5, color: AppColors.textSecondary)),
-          const SizedBox(height: 16),
-        ],
         for (final id in story.places)
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
@@ -129,7 +125,12 @@ class ListenScreen extends StatelessWidget {
           ),
         const SizedBox(height: 8),
         Text(say('Nguồn', 'Sources'), style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
-        for (final s in story.sources)
+        for (final s in story.sources.where((s) => s.isBook))
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: Text(s.shownTitle, style: const TextStyle(fontSize: 13, height: 1.5, color: AppColors.muted)),
+          ),
+        for (final s in story.sources.where((s) => !s.isBook))
           Align(
             alignment: Alignment.centerLeft,
             child: TextButton(

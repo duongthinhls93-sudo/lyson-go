@@ -1,265 +1,283 @@
-import 'sight.dart';
 import 'sight_sections.dart';
 
 /// Nội dung đọc thêm của dấu tích đội Hoàng Sa và đời sống trên đảo.
-const historySections = <String, SightMore>{
-  'sight_nhatrungbay': SightMore([
+const historySections = <String, List<SightSection>>{
+  'sight_toi': [
     SightSection(
-      SightTopic.story,
-      'Lê Quý Đôn, học giả thế kỷ 18, chép rằng đội Hoàng Sa có 70 người, lấy từ xã An Vĩnh. Mỗi năm họ nhận '
-      'lương thực đủ 6 tháng, chèo 5 chiếc thuyền câu nhỏ, đi 3 ngày 3 đêm mới tới đảo. Họ thu nhặt đồ của '
-      'những con tàu bị đắm, đồi mồi, hải sâm. Tháng 8 họ trở về, vào thành Phú Xuân ở Huế để nộp.\nHọ Đặng '
-      'trên đảo giữ suốt 175 năm một tờ lệnh năm 1834 của triều đình về việc đi Hoàng Sa. Gia đình đã tặng tờ '
-      'lệnh này cho Nhà nước.',
-      'Lê Quý Đôn, a scholar of the 18th century, wrote that the Hoàng Sa team had 70 men, all from An Vĩnh. '
-      'Each year they received food for 6 months, rowed 5 small fishing boats and needed 3 days and 3 nights '
-      'to reach the islands. They collected goods from sunken ships, turtle shell and sea cucumbers. In the '
-      '8th month they came back and handed these in at the citadel of Phú Xuân in Huế.\nFor 175 years the Đặng '
-      'family on the island kept a court order from 1834 about a trip to Hoàng Sa. The family has given it to '
-      'the State.',
+      SightTopic.history,
+      'Ai đem tỏi ra đảo đầu tiên, đến nay vẫn có hai chuyện. Một chuyện kể ông Nguyễn Lâu, đầu thế kỷ 20, mua '
+      'hành tỏi về ăn, thấy mọc mầm nên đem trồng trước sân. Chuyện kia kể bà Nguyễn Thị Phới, những năm 1960, '
+      'đi buôn mua chừng 30 củ tỏi về ăn rồi trồng thử. Trước năm 1975, tỏi chỉ trồng ít trong vườn. Sau đó, cả '
+      'đảo mới mở ruộng.',
+      'Who first brought garlic here? There are two stories. In one, a man in the early 20th century bought '
+      'onions and garlic to eat, saw them sprout and planted them in his yard. In the other, a woman trader in '
+      'the 1960s brought home about 30 bulbs and planted a few. Before 1975 people grew only a little in their '
+      'gardens. After that the whole island turned to garlic.',
+    ),
+    SightSection(
+      SightTopic.culture,
+      'Mỗi vụ, người dân thay lớp cát cũ bằng một lớp cát biển mới, dày khoảng 5 cm, để giữ ẩm cho đất. Mùa '
+      'trồng kéo dài từ tháng 9 âm lịch đến tháng Giêng. Quanh chân các núi lửa, ruộng hành tỏi xếp bậc lên dần '
+      'như cầu thang.',
+      'For each crop, farmers replace the old sand with a new layer of sea sand about 5 cm thick, which keeps '
+      'the soil moist. The season runs from the 9th lunar month to the first. Around the foot of the volcanoes, '
+      'the fields rise in steps like a staircase.',
+    ),
+  ],
+  'sight_nhatrungbay': [
+    SightSection(
+      SightTopic.history,
+      'Đội được lập vào thời chúa Nguyễn Phúc Nguyên, lấy người xã An Vĩnh, về sau có thêm người An Hải. Tháng '
+      '2, họ lên đường với lương ăn đủ 6 tháng, đi 3 ngày 3 đêm mới tới đảo. Họ tìm đồ vật từ những con tàu đắm, '
+      'đồi mồi và hải sâm. Tháng 8, đội trở về, nộp ở Phú Xuân, tức Huế.',
+      'The team was set up under Lord Nguyễn Phúc Nguyên, with men from An Vĩnh and later from An Hải. They left '
+      'in the 2nd month with food for 6 months and sailed for 3 days and 3 nights. They looked for goods from '
+      'shipwrecks, turtle shell and sea cucumber. In the 8th month they came back and handed everything in at '
+      'Phú Xuân, now Huế.',
+    ),
+    SightSection(
+      SightTopic.culture,
+      'Nhiều dòng họ trên đảo giữ gìn giấy tờ về những chuyến đi ấy. Họ Đặng giữ một tờ lệnh năm 1834 suốt 175 '
+      'năm, đến ngày 9 tháng 4 năm 2009 thì trao cho Nhà nước. Hằng năm, con cháu vẫn làm lễ khao lề để tưởng '
+      'nhớ những người ra đi không về.',
+      'Many families on the island kept papers about those trips. The Đặng family kept an order from 1834 for '
+      '175 years, and gave it to the state on April 9, 2009. Every year, families still hold a ceremony for the '
+      'men who never came home.',
     ),
     SightSection(
       SightTopic.see,
-      'Nhà trưng bày có ba phòng. Phòng chính ở giữa bày hiện vật: ghe câu, ghe bầu, chiếu cói, dây mây, nẹp '
-      'tre, thẻ tre, lu đựng nước. Cùng chỗ là các bản đồ xưa về vùng biển này, của Việt Nam và của nước '
-      'ngoài.\nNhớ xem cả mặt sau tượng đài. Trên đó có câu chữ năm 1836, thời vua Minh Mạng, nói rằng vùng '
-      'Hoàng Sa rất hiểm yếu, tức là rất quan trọng về vị trí.',
-      'The museum has three rooms. The main one in the middle shows the objects: fishing boats, sedge mats, '
-      'rattan cords, bamboo strips, bamboo tags and water jars. With them are old maps of these waters, from '
-      'Vietnam and from other countries.\nDo not miss the back of the monument. It carries a line from 1836, '
-      'under Emperor Minh Mạng, saying that the waters of Hoàng Sa are of great importance.',
+      'Gần đây có mộ ông Phạm Hữu Nhật, người năm 1836 mang 10 cọc gỗ ra cắm mốc ở Hoàng Sa. Xem xong, bạn nên '
+      'đi tiếp Âm Linh Tự và đình làng An Vĩnh để hiểu trọn câu chuyện.',
+      'Close by is the grave of Phạm Hữu Nhật, who set up 10 wooden markers on the Hoàng Sa islands in 1836. '
+      'After the museum, go on to Âm Linh Tự and An Vĩnh Communal House for the rest of the story.',
+    ),
+  ],
+  'sight_amlinhtu': [
+    SightSection(
+      SightTopic.history,
+      'Người dân kể rằng nơi này có từ giữa thế kỷ 17. Lúc đầu chỉ là chỗ thờ ngoài trời, xây bằng đá san hô, '
+      'gắn bằng vôi trộn mật và nước lá cây. Đến thời Nguyễn, nơi thờ được sửa sang. Về sau, bà con lân Vĩnh Lợi '
+      'mới dựng thêm mái che.',
+      'People say this place dates from the middle of the 17th century. At first it was an open-air altar of '
+      'coral stone, held together by lime mixed with molasses and leaf juice. It was improved under the Nguyễn '
+      'dynasty, and local people added a roof later.',
     ),
     SightSection(
-      SightTopic.visit,
-      'Đi theo thứ tự này dễ hiểu nhất: Nhà trưng bày, Âm Linh Tự, rồi đình làng An Vĩnh. Ba nơi kể nối nhau '
-      'một câu chuyện: người lính ra đi, người không trở về, và lễ tưởng nhớ họ.',
-      'This order is the easiest to follow: the museum, Âm Linh Tự, then the An Vĩnh communal house. Together '
-      'they tell one story: the men who left, those who never came back, and the ceremony that remembers them.',
-    ),
-  ], sources: [fleetWiki, borderStory]),
-  'sight_amlinhtu': SightMore([
-    SightSection(
-      SightTopic.story,
-      'Người dân kể rằng cai đội Phạm Quang Ảnh và đồng đội gặp bão rồi mất tích trên biển. Triều đình cho '
-      'người ra đảo làm lễ gọi hồn. Một thầy pháp nặn 25 hình người bằng đất. Hình của ông Ảnh được chôn '
-      'trước, sau đó tới 24 người lính. Từ đó, người Lý Sơn có tục đắp mộ gió cho người mất trên biển.',
-      'People say that the captain Phạm Quang Ảnh and his men were lost at sea in a storm. The court sent '
-      'people to the island to call their souls home. A priest shaped 25 figures from clay. The captain\'s was '
-      'buried first, then those of 24 sailors. Since then, the people of Lý Sơn have made wind tombs for those '
-      'lost at sea.',
+      SightTopic.culture,
+      'Tiết Thanh minh hằng năm, người dân làm lễ cầu bình an cho xóm làng và tưởng nhớ các chiến sĩ. Với người '
+      'đi Hoàng Sa mất ngoài biển, gia đình nặn hình nhân bằng đất sét để gọi hồn về, rồi chôn thay cho người đã '
+      'khuất.',
+      'Each year at the Thanh minh festival in spring, people pray for peace in the village and remember the '
+      'soldiers. For men lost at sea, families shaped figures of clay, called the souls home and buried the '
+      'figures in place of the dead.',
     ),
     SightSection(
       SightTopic.see,
-      'Nơi này có hai gian đền: một gian thờ thần Thượng Thiên Chúa Quỷ, một gian thờ cô hồn, tức những người '
-      'đã khuất không ai hương khói. Mái được lợp ngói âm dương từ năm 1883. Nhà trước và các cửa vòm làm năm '
-      '1956, cổng làm năm 1996.',
-      'There are two shrines here: one to the Lord of Spirits, and one to lost souls, the dead with no family '
-      'to care for them. The roof got its yin and yang tiles in 1883. The front hall and the arches date from '
-      '1956, and the gate from 1996.',
+      'Trước sân có đài "Chiến sĩ trận vong", tưởng nhớ những người lính đã hy sinh. Cổng đắp hai con rồng chầu '
+      'mặt trời. Bên trong có 20 cột gỗ mít treo liễn khảm xà cừ. Bên phải là nhà để thuyền Quy, chiếc thuyền '
+      'đua hình rùa của hội đầu xuân.',
+      'In the front yard is a memorial to the soldiers who died. Two dragons face the sun above the gate. '
+      'Inside, 20 columns of jackfruit wood carry panels with mother-of-pearl. On the right is the house of the '
+      'Turtle boat, used in the spring boat race.',
+    ),
+  ],
+  'sight_dinhanvinh': [
+    SightSection(
+      SightTopic.history,
+      'Đình có từ đầu thế kỷ 18 và được xây lớn trong thế kỷ 19. Năm 1951, máy bay Pháp bắn sập mái đình, nhiều '
+      'giấy tờ cổ bị cháy. Năm 2009, đình được dựng lại trên nền cũ, theo trí nhớ của người dân.',
+      'It dates from the early 18th century and was made larger in the 19th. In 1951 French planes brought down '
+      'the roof, and many old papers burned. In 2009 it was rebuilt on the same spot, from the memory of local '
+      'people.',
     ),
     SightSection(
-      SightTopic.festival,
-      'Sáng ngày lễ khao lề, các họ trên đảo làm lễ rước những người lính đã khuất từ Âm Linh Tự về đình làng '
-      'An Vĩnh. Tiếng trống, tiếng chiêng và tiếng ốc u vang suốt đường đi. Khách có thể đi theo sau đoàn, giữ '
-      'yên lặng và nhường lối.',
-      'On the morning of the big ceremony, the families of the island lead the souls of the lost sailors from '
-      'Âm Linh Tự to the An Vĩnh communal house. Drums, gongs and conch shells sound all the way. Visitors may '
-      'walk behind the line. Please keep quiet and leave room.',
-    ),
-  ], sources: [borderStory, fleetDay, vneGuide]),
-  'sight_dinhanvinh': SightMore([
-    SightSection(
-      SightTopic.story,
-      'Ngôi đình trải qua nhiều chuyện không may. Cướp biển, dân gian gọi là giặc Tàu Ô, đốt đình năm 1842. '
-      'Đình được sửa năm 1920 thì năm 1922 lại gặp bão. Năm 1946, đây là trụ sở Ủy ban kháng chiến trên đảo. '
-      'Đến năm 2009, đình mới được dựng lại như ngày nay.\nHai câu đối trong đình nhắc người đời sau nhớ ơn '
-      'những người đã dựng xây đảo Lý và bồi đắp dải Hoàng Sa.',
-      'The house has seen many hard times. Pirates burned it in 1842. It was repaired in 1920, then a storm '
-      'hit it in 1922. In 1946 it was the office of the Resistance Committee on the island. It was rebuilt in '
-      'its present form in 2009.\nTwo lines written inside ask later generations to remember those who built '
-      'up the island and Hoàng Sa.',
-    ),
-    SightSection(
-      SightTopic.festival,
-      'Ngày xưa, mỗi người lính tự mang theo một đôi chiếu, 7 nẹp tre, 7 sợi dây mây và một thẻ bài ghi tên. '
-      'Nếu chết trên biển, đồng đội dùng chúng để bó thân rồi thả xuống nước, mong ngày trôi về quê.\nTrong '
-      'lễ, thầy cúng đặt hình nhân, gạo, muối, củi và nước ngọt lên thuyền làm bằng thân chuối rồi thả ra '
-      'biển. Hình nhân đi thay cho người sống, đó là nghĩa của hai chữ "thế lính". Năm 2013, lễ được ghi vào '
-      'danh mục di sản văn hóa phi vật thể quốc gia.',
-      'In the old days each sailor brought a pair of mats, 7 bamboo strips, 7 rattan cords and a tag with his '
-      'name. If he died at sea, his friends wrapped him in them and let him go, hoping that he would drift '
-      'home.\nIn the ceremony a priest puts small figures, rice, salt, firewood and fresh water on a boat of '
-      'banana trunks and sends it out to sea. The figures go in place of the living, and that is what "thế '
-      'lính" means. In 2013 the ceremony was listed as national intangible heritage.',
-    ),
-    SightSection(
-      SightTopic.visit,
-      'Các lễ khác trong năm, tính theo âm lịch: ngày 20 tháng 2 tế xuân, ngày 16 tháng 7 giỗ sáu họ mở đất, '
-      'ngày 20 tháng 8 tế thu. Khách được đứng xem. Khi chụp ảnh, đừng đi ngang trước bàn thờ và người đang '
-      'làm lễ.',
-      'Other ceremonies, by the lunar calendar: the 20th of month 2 in spring, the 16th of month 7 for the six '
-      'founding families, and the 20th of month 8 in autumn. Visitors may watch. When you take photos, do not '
-      'walk in front of the altar or the people at the ceremony.',
-    ),
-  ], sources: [ritualStory, fleetDay, portalHeritage]),
-  'sight_phamquanganh': SightMore([
-    SightSection(
-      SightTopic.story,
-      'Ông Ảnh khỏe mạnh và giỏi nghề biển nên được giao chức cai đội. Con cháu kể rằng ông nhận lệnh vua Gia '
-      'Long ra Hoàng Sa năm 1815 và thêm một lần năm 1816. Thuyền đi vào tháng 2 âm lịch, tháng 8 về cửa Thuận '
-      'An rồi vào Huế báo việc. Trong một chuyến đi, ông cùng cả đội gặp bão và mất tích.',
-      'He was strong and knew the sea well, so he was made captain. His descendants say that Emperor Gia Long '
-      'sent him to Hoàng Sa in 1815 and again in 1816. The boats left in lunar month 2, came back to the Thuận '
-      'An river mouth in month 8 and reported in Huế. On one trip, he and all his men were lost in a storm.',
-    ),
-    SightSection(
-      SightTopic.worship,
-      'Triều đình phong ông là Thượng đẳng thần, bậc cao nhất trong các vị thần được thờ ở Lý Sơn.\nĐảo Quang '
-      'Ảnh thuộc nhóm Lưỡi Liềm của quần đảo Hoàng Sa. Con cháu ông làm nghề biển kể rằng mỗi lần tới vùng '
-      'biển này, họ vẫn hướng về đảo để khấn ông phù hộ.',
-      'The court gave him the highest rank among the gods of Lý Sơn.\nQuang Ảnh Island is in the Crescent '
-      'group of the Hoàng Sa islands. His descendants, who are fishermen, say that when they reach those '
-      'waters they still turn toward the island and ask him to protect them.',
-    ),
-  ], sources: [borderStory, horseStory]),
-  'sight_vovankhiet': SightMore([
-    SightSection(
-      SightTopic.story,
-      'Tờ chỉ thị trong nhà thờ họ Võ Văn ghi rõ việc của ông: dẫn hai đội vượt biển tới các đảo xa, tìm đồ '
-      'đồng, đồi mồi và vật quý, được bao nhiêu phải nộp hết. Ai lười biếng sẽ bị phạt theo luật nhà '
-      'binh.\nNăm viết tờ chỉ thị được ghi khác nhau: cẩm nang Lý Sơn ghi năm 1785, một số bài báo ghi năm '
-      '1786.',
-      'The order kept by the Võ Văn family says what he had to do: lead two teams across the sea to far '
-      'islands, look for bronze goods, turtle shell and other valuable things, and hand in all of it. Anyone '
-      'lazy would be punished under army law.\nSources give different years for this order: the Lý Sơn '
-      'handbook says 1785, and some newspapers say 1786.',
+      SightTopic.culture,
+      'Trong lễ khao lề, người dân làm 5 chiếc thuyền nhỏ, đặt hình nhân, gạo, muối, củi và nước ngọt lên rồi '
+      'thả ra biển. Hình nhân đi thay cho người sống, đó là nghĩa của hai chữ "thế lính". Từ mùng 4 đến mùng 7 '
+      'Tết, làng còn mở hội đua thuyền tứ linh: Long, Lân, Quy, Phụng.',
+      'For the ceremony, people make 5 small boats, load them with little figures, rice, salt, firewood and '
+      'fresh water, and send them out to sea. The figures go in place of the living. From the 4th to the 7th day '
+      'of Tết, the village also holds a boat race with four sacred animals: Dragon, Unicorn, Turtle and Phoenix.',
     ),
     SightSection(
       SightTopic.see,
-      'Có hai nơi để ghé: ngôi mộ và ngôi đền. Nên đi cùng nhà thờ họ Võ Văn, nơi giữ tờ chỉ thị, để hiểu '
-      'thêm về cả dòng họ.\nÔng quê ở thôn Tây An Vĩnh.',
-      'There are two places to visit, the tomb and the temple. See them together with the Võ Văn family '
-      'temple, which keeps the order, to learn more about the whole family.\nHe came from Tây An Vĩnh village.',
+      'Đình có ba nhà nối nhau. Ở nhà giữa có bàn thờ các cai đội và lính Hoàng Sa. Trong đình còn đôi câu đối '
+      'chữ Nôm nhắc ơn những người đã dựng xây đảo Lý. Ngay bên cạnh là Lăng Chánh, miếu Thủy Long và chùa Vĩnh '
+      'Ân.',
+      'Three halls stand one behind the other. In the middle hall is an altar for the captains and sailors of '
+      'Hoàng Sa. A pair of old verses thanks the people who built the island. Lăng Chánh whale temple, a shrine '
+      'to the sea goddess and Vĩnh Ân pagoda are right next door.',
     ),
-  ], sources: [ritualStory, fleetDay]),
-  'sight_tocvo': SightMore([
+  ],
+  'sight_phamquanganh': [
     SightSection(
-      SightTopic.story,
-      'Họ Võ Văn có nhiều người đi biển và làm tướng. Ông Võ Huệ là đốc chiến thời Tây Sơn. Ông Võ Văn Khiết '
-      'và ông Võ Văn Phú là cai đội Hoàng Sa. Ông Võ Văn Hùng là đà công, tức người cầm lái. Đi thuyền nhỏ '
-      'nhiều ngày giữa biển, người cầm lái giỏi quyết định sự sống còn của cả đội.',
-      'Many men of the Võ Văn family were sailors or officers. Võ Huệ was a commander in the Tây Sơn time. Võ '
-      'Văn Khiết and Võ Văn Phú were captains of the Hoàng Sa team. Võ Văn Hùng was a helmsman. In a small '
-      'boat, many days out at sea, the life of the whole team depended on a good helmsman.',
-    ),
-    SightSection(
-      SightTopic.festival,
-      'Lễ thế lính của dòng họ khác lễ lớn ở đình: đây là việc trong nhà. Xưa kia, thầy cúng nặn hình nhân '
-      'bằng bột gạo hoặc đất sét, trong họ có bao nhiêu người đi lính thì có bấy nhiêu hình nhân, đặt cạnh tấm '
-      'linh vị ghi tên. Buổi lễ kéo dài 2 ngày.\nMuốn vào xem ngày lễ, hãy hỏi người trong họ trước.',
-      'The family ceremony is not like the big one at the communal house. It is a family matter. In the past a '
-      'priest shaped figures from rice flour or clay, one for each man of the family who went to sea, and '
-      'placed them next to a tablet with his name. The ceremony lasted 2 days.\nIf you would like to watch, '
-      'please ask the family first.',
-    ),
-  ], sources: [ritualStory, borderStory]),
-  'sight_haidang': SightMore([
-    SightSection(
-      SightTopic.story,
-      'Khu Nhà Pha cạnh đèn từng là trụ sở của người Pháp, gồm nhà làm việc và nhà bếp. Dưới nền nhà là các bể '
-      'chứa nước ngầm, nhờ vậy nhà mát vào mùa hè, ấm vào mùa đông.\nNăm 1951, quân Pháp trở lại đảo và biến '
-      'nơi này thành khu tạm giam. Về sau, thời chiến tranh với Mỹ, nhiều người yêu nước cũng bị giam ở đây.',
-      'The Nhà Pha buildings next to the light were once a French office, with a workplace and a kitchen. '
-      'Water tanks lie under the floor, so the house is cool in summer and warm in winter.\nIn 1951 French '
-      'troops came back to the island and turned it into a jail. Later, during the war with the United States, '
-      'many patriots were held here too.',
+      SightTopic.history,
+      'Năm 1815, vua Gia Long sai ông cùng đội Hoàng Sa ra đảo thăm dò đường biển. Năm 1816, đội lại ra đi. '
+      'Chuyến ấy tốn kém đến mức làng An Vĩnh phải bán ba thửa đất để lo cho đội. Tờ giấy bán đất nay vẫn còn.',
+      'In 1815 Emperor Gia Long sent him and the Hoàng Sa team to explore the sea routes. In 1816 they went '
+      'again. That trip cost so much that An Vĩnh had to sell three pieces of land to pay for it. The deed of '
+      'sale still exists.',
     ),
     SightSection(
-      SightTopic.see,
-      'Tháp hình lục giác, đường kính 3,6 m. Đèn ở độ cao 50,4 m so với mặt biển và chiếu xa 21 hải lý, tức '
-      'gần 39 km. Trên cao có lối đi vòng quanh tháp, có lan can.\nCẩm nang Lý Sơn xem đây là một trong ba chỗ '
-      'nhìn được toàn cảnh đảo, cùng với Thới Lới và Giếng Tiền. Bình minh và hoàng hôn đều đẹp.',
-      'The tower has six sides and is 3.6 m across. The light is 50.4 m above the sea and reaches 21 nautical '
-      'miles, almost 39 km. At the top there is a walkway around the tower with a railing.\nThe Lý Sơn '
-      'handbook lists it as one of three places to see the whole island, with Thới Lới and Giếng Tiền. Both '
-      'sunrise and sunset are beautiful.',
+      SightTopic.culture,
+      'Trong nhà thờ họ Phạm Quang có bàn thờ riêng cho ông. Bên cạnh là khu mộ gọi hồn của ông và những người '
+      'lính cùng đội. Con cháu làm nghề biển kể rằng mỗi lần tới vùng Hoàng Sa, họ vẫn hướng về đảo Quang Ảnh, '
+      'hòn đảo mang tên ông, để cầu ông phù hộ.',
+      'The family house has a separate altar for him. Next to it are the graves of him and his men, built to '
+      'call their souls home. His descendants, who are fishermen, say that near the Hoàng Sa islands they still '
+      'turn to Quang Ảnh Island, named after him, and ask for his help.',
+    ),
+  ],
+  'sight_vovankhiet': [
+    SightSection(
+      SightTopic.history,
+      'Ông chỉ huy đội vượt biển tới các đảo xa, tìm vàng bạc, đồ đồng, súng, đồi mồi, chở về nộp ở kinh đô. Năm '
+      '1804, ông cùng nhiều người đứng đơn xin tách phường An Vĩnh trên đảo khỏi xã An Vĩnh trong đất liền. Con '
+      'trai ông, Võ Văn Phú, về sau lập lại đội Hoàng Sa dưới thời vua Gia Long.',
+      'He led his men to islands far away to look for gold, silver, bronze, guns and turtle shell, and brought '
+      'it all to the capital. In 1804 he and others asked for An Vĩnh on the island to be separated from An Vĩnh '
+      'on the mainland. His son, Võ Văn Phú, set up the Hoàng Sa team again under Emperor Gia Long.',
     ),
     SightSection(
-      SightTopic.visit,
-      'Hòn Mù Cu cách đây chưa tới 1 km theo đường chim bay. Bạn có thể ngắm bình minh ở đó trước, rồi qua hải '
-      'đăng khi có người trực.',
-      'Hòn Mù Cu is less than 1 km away in a straight line. You can watch the sunrise there first, then come '
-      'to the lighthouse when the keeper is on duty.',
-    ),
-  ]),
-  'sight_xola': SightMore([
-    SightSection(
-      SightTopic.story,
-      'Chuyện vua Gia Long kể thêm rằng vua lập đàn cầu mưa trước khi sai lính đào. Lính chỉ đào hơn 1 m đã '
-      'gặp nước ngọt.\nĐó là chuyện dân gian. Theo tiến sĩ khảo cổ Đoàn Ngọc Khôi, giếng có từ trước đó khá '
-      'lâu và do người Chăm đào. Người Chăm giỏi nghề biển, biết tìm mạch nước ngọt ngay sát bờ.',
-      'The story of Emperor Gia Long adds that he prayed for rain at an altar before his soldiers dug. They '
-      'dug only a little more than 1 m and found fresh water.\nThat is a folk tale. According to the '
-      'archaeologist Dr. Đoàn Ngọc Khôi, the well is much older and was dug by the Cham. They were good '
-      'sailors who knew how to find fresh water right by the shore.',
+      SightTopic.culture,
+      'Ông Võ Văn Thắm, cha ông Khiết, cùng con dựng nơi này để thờ thần đất, rồi giao cho làng trông coi. Vì '
+      'vậy có tên dinh Ông Thắm. Khi ông Khiết mất, dân làng thờ ông ngay tại đây.',
+      'His father, Võ Văn Thắm, built this place with him for the god of the land, then gave it to the village. '
+      'That is where the name Dinh Ông Thắm comes from. After Võ Văn Khiết died, the village worshiped him here '
+      'too.',
     ),
     SightSection(
       SightTopic.see,
-      'Nhìn vào lòng giếng, bạn sẽ thấy hai loại đá. Phần trên xây bằng đá ong. Từ khoảng 3,5 m trở xuống là '
-      'đá núi lửa.',
-      'Look into the well and you will see two kinds of stone. The upper part is laterite. From about 3.5 m '
-      'down it is volcanic rock.',
+      'Đền có ba nhà nối nhau. Nhà trong cùng xây cao, mái hai tầng, đắp hai con rồng tranh ngọc và hoa lá bốn '
+      'mùa. Hai bên nhà giữa có hai bức chữ lớn, ý nói làm rạng danh đời trước và để phúc cho đời sau.',
+      'The temple has three halls in a row. The last one is tall, with a two-tier roof, two dragons playing with '
+      'a pearl and flowers of the four seasons. In the middle hall, two large panels speak of honoring those who '
+      'came before and leaving blessings for those who follow.',
+    ),
+  ],
+  'sight_tocvo': [
+    SightSection(
+      SightTopic.history,
+      'Ông Võ Huệ là đốc chiến thời Tây Sơn. Ông Võ Văn Khiết và con là Võ Văn Phú đều là cai đội Hoàng Sa. Ông '
+      'Võ Văn Hùng dẫn đường cho thủy quân ra đảo. Đi thuyền nhỏ nhiều ngày giữa biển, người thạo đường là chỗ '
+      'dựa của cả đội.',
+      'Võ Huệ was a commander in the Tây Sơn period. Võ Văn Khiết and his son Võ Văn Phú were both captains of '
+      'the Hoàng Sa team. Võ Văn Hùng guided the navy to the islands. In small boats, many days from land, '
+      'everyone depended on the man who knew the way.',
     ),
     SightSection(
-      SightTopic.life,
-      'Giếng này nuôi sống cả một nghề: phu nước, tức người chở nước thuê. VnExpress từng kể về một cặp vợ '
-      'chồng chở khoảng 600 lít mỗi ngày tới các nhà. Mùa khô, họ ra giếng từ 3h sáng. Nhiều nhà chuộng nước '
-      'giếng này để nấu cơm và pha trà.',
-      'A whole job grew up around this well: the water carrier. VnExpress once wrote about a couple who took '
-      'about 600 liters a day to people\'s homes. In the dry season they were at the well from 3:00 in the '
-      'morning. Many families prefer this water for cooking rice and making tea.',
+      SightTopic.culture,
+      'Hằng năm, con cháu làm giỗ tổ và cúng thế lính Hoàng Sa. Lễ của dòng họ đơn giản hơn lễ của làng: thường '
+      'chỉ có một chiếc thuyền lễ nhỏ, đặt trên thân cây chuối rồi thả ra biển.',
+      'Every year the family honors its ancestors and holds a ceremony for the Hoàng Sa sailors. It is simpler '
+      'than the village one: usually a single small boat, set on a banana trunk and sent out to sea.',
     ),
-  ]),
-  'sight_cangca': SightMore([
+  ],
+  'sight_haidang': [
     SightSection(
-      SightTopic.see,
-      'Đến lúc trời vừa sáng để thấy tàu về, cá được phân loại và bán ngay trên bến. Chợ tỏi còn sớm hơn, họp '
-      'khoảng từ 3h đến 6h sáng.\nNhững món dễ gặp: cua huỳnh đế, nhum biển, cá tà ma và nhiều loại ốc. Hãy '
-      'hỏi người bán cách chế biến.',
-      'Come at first light to see the boats return and the fish sorted and sold right on the quay. The garlic '
-      'market is even earlier, from about 3:00 to 6:00 in the morning.\nYou will often see local crab, sea '
-      'urchin, reef fish and many kinds of sea snails. Ask the sellers how to cook them.',
-    ),
-    SightSection(
-      SightTopic.life,
-      'Ngư dân cùng xóm lập thành "vạn", tức phường nghề của người đi biển. Vạn lo việc nghề và cả việc thờ '
-      'cúng ở lăng cá Ông. Lễ xuống nghề đầu năm là lúc cả vạn cùng cầu cho một mùa biển bình an.',
-      'Fishermen of one neighborhood form a "vạn", a kind of guild. It looks after the work at sea and also '
-      'the whale temple. At the start of the year the whole guild holds a ceremony and prays for a safe season.',
-    ),
-  ], sources: [handbook, vneMaldives]),
-  'sight_suoichinh': SightMore([
-    SightSection(
-      SightTopic.story,
-      'Suối Chình là suối nước ngọt chảy từ chân núi Thới Lới ra biển. Người Sa Huỳnh chọn ở đây vì gần nước '
-      'ngọt, gần biển và gần núi để kiếm ăn. Món thường ngày của họ là ốc, sò và cá.\nTiến sĩ Đoàn Ngọc Khôi '
-      'cho biết họ sống trên đảo từ khoảng thế kỷ 5 trước Công nguyên đến thế kỷ 2. Lớp đất phía trên còn dấu '
-      'vết của người Chăm, những cư dân đến sau.',
-      'Suối Chình is a freshwater stream that runs from the foot of Thới Lới to the sea. The Sa Huỳnh people '
-      'chose this place because fresh water, the sea and the mountain were all close by. They ate sea snails, '
-      'shellfish and fish every day.\nAccording to Dr. Đoàn Ngọc Khôi, they lived on the island from about the '
-      '5th century BC to the 2nd century AD. The layer of earth above holds traces of the Cham, who came later.',
+      SightTopic.history,
+      'Tháng 8 năm 1945, người dân kéo về đây, treo cờ lên cột đèn, báo tin chính quyền đã về tay nhân dân. Ngày '
+      '30 tháng 8 năm 1951, quân Pháp chiếm lại đảo. Khoảng hơn 100 người kháng chiến bị đưa về Nhà Pha giam giữ '
+      'và tra tấn.',
+      'In August 1945 people gathered here and raised a flag on the light tower to show that power now belonged '
+      'to the people. On August 30, 1951, French troops took the island back. More than 100 resistance members '
+      'were held and tortured at Nhà Pha.',
     ),
     SightSection(
       SightTopic.see,
-      'Đợt đào năm 2018 chỉ rộng 10 m² mà gặp 6 ngôi mộ, thuộc thế kỷ 1 và 2. Có mộ là hai chiếc nồi gốm úp '
-      'miệng vào nhau, bên trong là xương trẻ nhỏ.\nCó mộ chôn theo hạt cườm đá, hạt cườm thủy tinh, khuyên '
-      'tai và chuỗi hạt làm từ vỏ ốc. Có mộ lại không có gì. Các nhà khảo cổ cho rằng khi ấy đã có người giàu, '
-      'người nghèo.',
-      'The dig in 2018 covered only 10 m² but found 6 graves from the 1st and 2nd centuries. In some, two clay '
-      'pots were set mouth to mouth with the bones of a child inside.\nSome graves held stone and glass beads, '
-      'earrings and strings of beads cut from shells. Others held nothing. Archaeologists take this as a sign '
-      'that there were already rich and poor.',
+      'Trong khuôn viên có nhà giam gồm 4 phòng, mỗi phòng 8 m², tường dày, cửa sổ nhỏ có song sắt. Người Pháp '
+      'gọi ngọn đèn là Phare Pulo Canton, theo tên cũ họ đặt cho Lý Sơn.',
+      'On the grounds is a prison with 4 cells of 8 m² each, with thick walls and small barred windows. The '
+      'French called the light Phare Pulo Canton, after their old name for Lý Sơn.',
     ),
-  ], sources: [gravesNews, portalHistory]),
+  ],
+  'sight_xola': [
+    SightSection(
+      SightTopic.nature,
+      'Giếng nằm ở dải đất thấp dưới chân núi Hòn Vung. Mưa thấm qua núi rồi chảy ngầm xuống đây, nên giếng luôn '
+      'có nước mới và không bị nhiễm mặn.',
+      'The well lies on low ground at the foot of Hòn Vung. Rain soaks through the hill and runs down here under '
+      'the ground, so there is always new water and the salt stays out.',
+    ),
+    SightSection(
+      SightTopic.history,
+      'Các nhà nghiên cứu cho rằng đây là giếng của người Chăm, có muộn nhất từ khoảng thế kỷ 16. Khi người Việt '
+      'ra đảo, họ tiếp tục dùng giếng này cho đến nay.',
+      'Researchers think this was a Cham well, from the 16th century at the latest. When Vietnamese settlers '
+      'came, they went on using it, and people still do today.',
+    ),
+    SightSection(
+      SightTopic.culture,
+      'Người già giải thích "xó" là góc nhỏ, "la" là cây tra biển, vậy đây là giếng ở góc có nhiều cây tra. Có '
+      'người lại cho rằng đó là tiếng Chăm. Giếng còn có tên giếng Vua, vì dân gian kể vua Gia Long từng ghé và '
+      'cho đào. Tuy vậy, chưa có tài liệu nào cho thấy vua từng ra Lý Sơn.',
+      'Old people say "xó" is a small corner and "la" is a seaside tree, so this is the well in a corner full of '
+      'trees. Others think the name is Cham. It is also called the King\'s Well, because people say Emperor Gia '
+      'Long stopped here and had it dug. But no document shows that he ever came to Lý Sơn.',
+    ),
+    SightSection(
+      SightTopic.see,
+      'Thành giếng cao 0,65 m, xây bằng đá ong. Lòng giếng tròn, kè bằng đá cuội, đá vôi và đá núi lửa. Từng '
+      'viên được chọn kỹ rồi xếp khít vào nhau.',
+      'The rim is 0.65 m high and made of laterite. The round shaft is lined with pebbles, limestone and '
+      'volcanic rock. Each stone was chosen with care and fitted tightly.',
+    ),
+  ],
+  'sight_cangca': [
+    SightSection(
+      SightTopic.history,
+      'Ngày trước, người An Vĩnh có nghề ghe bầu. Những chiếc ghe lớn chở nông sản, cá mắm đi bán khắp Nam Bắc, '
+      'rồi mua gạo, vải về đảo. Nghề này lắng xuống từ năm 1951, khi quân Pháp chiếm đảo.',
+      'People of An Vĩnh used to trade with large sailing boats. They carried crops and salted fish to sell all '
+      'over the country, and brought back rice and cloth. The trade faded after 1951, when French troops took '
+      'the island.',
+    ),
+    SightSection(
+      SightTopic.culture,
+      'Ngư dân lập thành vạn, tức phường nghề của người đi biển, để giúp nhau đánh bắt. Mùng 1 và mùng 2 tháng 2 '
+      'âm lịch, họ làm lễ mở cửa biển ở lăng cá Ông. Khoảng tháng 8, tháng 9, thuyền về đông đủ thì làm lễ tạ '
+      'ơn.',
+      'Fishermen form a guild, called a "vạn", to help each other at sea. On the 1st and 2nd of the 2nd lunar '
+      'month they hold a ceremony at the whale temple to open the season. Around the 8th and 9th months, when '
+      'all the boats are home, they give thanks.',
+    ),
+  ],
+  'sight_suoichinh': [
+    SightSection(
+      SightTopic.history,
+      'Người Sa Huỳnh ở lại đây lâu dài, sống nhờ ốc, sò và cá. Họ có lưỡi câu, rìu, dao, và làm đồ trang sức từ '
+      'vỏ ốc tai tượng, ốc xà cừ, giống cư dân nhiều đảo ở Thái Bình Dương. Sau họ là người Chăm. Người Việt ra '
+      'mở đất từ đầu thế kỷ 17.',
+      'The Sa Huỳnh people stayed here for a long time and lived on shellfish and fish. They had hooks, axes and '
+      'knives, and made jewelry from giant clams and sea snails, like people on many Pacific islands. After them '
+      'came the Cham. Vietnamese settlers arrived in the early 17th century.',
+    ),
+    SightSection(
+      SightTopic.culture,
+      'Cách chôn cất cho ta biết về đời sống của họ. Trẻ nhỏ được đặt trong nồi gốm lớn, có nắp hoặc có chiếc '
+      'nồi khác úp lên. Người lớn chôn trong đất, có hai hòn đá chặn ở hai đầu. Ở Xóm Ốc có một mộ chôn chung '
+      'một nam một nữ, mộ đôi đầu tiên gặp trong văn hóa Sa Huỳnh.',
+      'The graves tell us about their lives. Small children were laid in large clay pots, with a lid or another '
+      'pot on top. Adults were buried in the earth, with a stone at each end. One grave at Xóm Ốc held a man and '
+      'a woman together, the first double grave ever found from the Sa Huỳnh culture.',
+    ),
+  ],
+  'sight_khaocogt': [
+    SightSection(
+      SightTopic.history,
+      'Ở đây có rất nhiều mảnh tước, tức vụn đá văng ra khi ghè đá làm công cụ. Vậy người xưa đã sống và làm '
+      'công cụ ngay tại chỗ này. Mãi về sau, khoảng 2.500 năm trước, mới thấy dấu vết người Sa Huỳnh ở Xóm Ốc và '
+      'Suối Chình.',
+      'There are many stone flakes here, the chips that fly off when a tool is made. So people lived here and '
+      'made their tools on this spot. Much later, about 2,500 years ago, the Sa Huỳnh people left their traces '
+      'at Xóm Ốc and Suối Chình.',
+    ),
+    SightSection(
+      SightTopic.see,
+      'Hãy xem nơi này như một phần câu chuyện của núi Giếng Tiền. Đứng ở Cổng Tò Vò nhìn lên, bạn thấy đúng '
+      'ngọn núi mà người xưa đã chọn để ở.',
+      'Think of this place as part of the story of Giếng Tiền. Stand at Tò Vò Gate and look up: this is the '
+      'mountain that those people chose as their home.',
+    ),
+  ],
 };

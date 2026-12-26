@@ -253,7 +253,9 @@ void main() {
       for (final (vi, en) in [(x.intro, x.english.intro), for (var i = 0; i < x.facts.length; i++) (x.facts[i], x.english.facts[i])]) {
         // Tháng Chín, tháng Giêng viết bằng chữ ở một bên.
         if (vi.contains('tháng')) continue;
-        expect(numbers(en), numbers(vi), reason: vi);
+        // 30 vạn là 300,000.
+        final plain = vi.replaceAllMapped(RegExp(r'(\d+) vạn'), (m) => '${m[1]}0.000');
+        expect(numbers(en), numbers(plain), reason: vi);
       }
     }
   });
@@ -277,7 +279,7 @@ void main() {
 
   for (final scale in [1.0, 1.5]) {
     testWidgets('trang điểm đến tiếng Anh, chữ ${scale}x: đủ bản dịch, không tràn', (tester) async {
-      size(tester, const Size(320, 4000));
+      size(tester, const Size(320, 6000));
       await tester.pumpWidget(_app(const SightListScreen(), scale: scale, scroll: false));
       await tester.pump();
       expect(find.text('Places to see'), findsOneWidget);

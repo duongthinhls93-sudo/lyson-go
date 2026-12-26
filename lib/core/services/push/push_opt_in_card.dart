@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import '../../theme/app_theme.dart';
+import '../../widgets/switch_card.dart';
 import '../language.dart';
 import 'push_service.dart';
 
@@ -83,57 +83,16 @@ class _PushOptInCardState extends State<PushOptInCard> {
     }
     final canToggle = !_push.busy && (state == PushState.on || state == PushState.off);
 
-    return Container(
-      margin: const EdgeInsets.only(top: 12),
-      padding: const EdgeInsets.fromLTRB(16, 13, 8, 13),
-      decoration: AppCard.box,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(top: 2),
-                child: Icon(
-                  state == PushState.on ? LucideIcons.bellRing : LucideIcons.bell,
-                  color: AppColors.teal,
-                  size: 22,
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(_ferry ? say('Báo khi tàu ngừng chạy', 'Tell me when ferries stop') : 'Báo khi có yêu cầu mới',
-                        style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 15)),
-                    const SizedBox(height: 2),
-                    Text(sub, style: const TextStyle(fontSize: 13, height: 1.45, color: AppColors.muted)),
-                  ],
-                ),
-              ),
-              SizedBox(
-                height: 44,
-                child: _push.busy
-                    ? const Padding(
-                        padding: EdgeInsets.all(12),
-                        child: SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2)),
-                      )
-                    : Switch(
-                        value: state == PushState.on,
-                        activeColor: AppColors.teal,
-                        onChanged: canToggle ? _toggle : null,
-                      ),
-              ),
-            ],
-          ),
-          if (_error != null)
-            Padding(
-              padding: const EdgeInsets.only(top: 6, left: 34, right: 6),
-              child: Text(_error!, style: const TextStyle(fontSize: 12.5, color: AppColors.red)),
-            ),
-        ],
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: SwitchCard(
+        icon: state == PushState.on ? LucideIcons.bellRing : LucideIcons.bell,
+        title: _ferry ? say('Báo khi tàu ngừng chạy', 'Tell me when ferries stop') : 'Báo khi có yêu cầu mới',
+        text: sub,
+        value: state == PushState.on,
+        busy: _push.busy,
+        onChanged: canToggle ? _toggle : null,
+        error: _error,
       ),
     );
   }
