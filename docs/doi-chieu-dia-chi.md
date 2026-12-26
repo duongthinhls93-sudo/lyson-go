@@ -3,12 +3,19 @@
 Chủ app chọn sách này làm nguồn gốc cho mọi địa điểm, lịch sử, lễ hội. Mới có mục lục (trang 685–702),
 **chưa có nội dung bên trong**. Số trang dưới đây là trang trong sách.
 
+## Thông tin sách
+
+- Tên: Địa chí huyện Lý Sơn
+- Cơ quan đứng tên: Huyện ủy, Hội đồng nhân dân, Ủy ban nhân dân, Ủy ban Mặt trận Tổ quốc Việt Nam huyện Lý Sơn
+- Nhà xuất bản Khoa học xã hội
+- Năm xuất bản: [năm] (chờ ảnh trang đầu hoặc trang cuối sách)
+
 ## Cách dùng
 
 - Sách và nguồn khác nói khác nhau thì theo sách. Tên gọi cũng theo sách, tên cũ giữ làm tên phụ để tìm.
 - Viết lại bằng lời của app, không chép nguyên đoạn. Ghi nguồn: tên sách, số trang.
 - Chưa đọc trang nào thì chưa ghi sách là nguồn của nội dung đó.
-- Chưa biết năm xuất bản (chờ ảnh trang đầu sách). Giờ mở cửa, đường đóng, di tích đang sửa, tên hành chính mới: vẫn lấy nguồn mới hơn, ghi rõ ngày.
+- Giờ mở cửa, đường đóng, di tích đang sửa, tên hành chính mới: vẫn lấy nguồn mới hơn, ghi rõ ngày.
 
 ## Đã có trong app
 
