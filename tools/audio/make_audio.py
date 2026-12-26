@@ -25,7 +25,7 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 OUT = os.path.join(ROOT, 'assets', 'audio')
 
 # Tên trong app -> giọng dựng sẵn của VieNeu-TTS.
-VOICES = {'female': 'Quỳnh Anh', 'male': 'Thiện Minh'}
+VOICES = {'female': 'Ngọc Huyền', 'male': 'Thiện Minh'}
 TAKES, GOOD = 3, 0.04
 RATE, BITRATE = 32000, '48k'
 
