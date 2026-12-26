@@ -524,7 +524,7 @@ const RESOURCES = {"firebase-messaging-sw.js": "6fbde053b427b11269addec427e38d45
 "index.html": "3553821dc8e668a44bc28452b3576394",
 "/": "3553821dc8e668a44bc28452b3576394",
 "flutter.js": "4b2350e14c6650ba82871f60906437ea",
-"main.dart.js": "8e35fa53f7d89fcff0ba70dfcb75f547",
+"main.dart.js": "5ccd67cdeb9ef2ec58665b58a78d4bab",
 "manifest.json": "77f6787fb59c1bf07e27e5e7001a862f",
 "icons/Icon-512.png": "87d852c367bd1f29b9142bdd063e6b63",
 "icons/splash.webp": "b1a9820178b3f4e2ce1b95b1a5b83d67",
