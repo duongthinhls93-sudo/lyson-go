@@ -19,6 +19,39 @@ external JSPromise<JSString> _disable();
 @JS('lysonPush.language')
 external void _language(JSString lang);
 
+@JS('lysonPush.noticeStatus')
+external JSString _noticeStatus();
+
+@JS('lysonPush.noticeEnable')
+external JSPromise<JSString> _noticeEnable();
+
+@JS('lysonPush.notice')
+external void _notice(JSString title, JSString body, JSString hash);
+
+/// Máy có cho hiện thông báo không: 'unsupported' | 'default' | 'granted' | 'denied'.
+String noticeStatus() {
+  try {
+    return globalContext.has('lysonPush') ? _noticeStatus().toDart : 'unsupported';
+  } catch (_) {
+    return 'unsupported';
+  }
+}
+
+Future<String> noticeEnable() async {
+  try {
+    return (await _noticeEnable().toDart).toDart;
+  } catch (_) {
+    return noticeStatus();
+  }
+}
+
+/// Thông báo do chính máy này hiện, không qua máy chủ. Bấm vào thì mở trang [hash].
+void notice(String title, String body, String hash) {
+  try {
+    _notice(title.toJS, body.toJS, hash.toJS);
+  } catch (_) {}
+}
+
 /// Thứ tiếng của thông báo đẩy: 'vi' hoặc 'en'.
 void pushLanguage(String lang) {
   try {

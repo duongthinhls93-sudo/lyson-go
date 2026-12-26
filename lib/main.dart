@@ -8,6 +8,8 @@ import 'core/services/app_refresh.dart';
 import 'core/services/language.dart';
 import 'core/services/push/push_service.dart';
 import 'features/account/data/account_sync.dart';
+import 'features/around/data/around_me.dart';
+import 'features/around/widgets/around_host.dart';
 import 'features/booking/data/ferry_service.dart';
 import 'features/booking/data/places.dart';
 import 'features/map/data/map_points.dart';
@@ -30,6 +32,7 @@ void main() async {
     PartnerAccess.instance.start();
     AccountSync.instance.start();
     Account.instance.refresh();
+    AroundMe.instance.start();
   });
   // Đứng đầu danh sách: các thẻ tải lại ngay sau đó phải nhận lịch tàu mới, không phải bản trong bộ nhớ.
   AppRefresh.instance.tick.addListener(FerryService.clearCache);
@@ -73,6 +76,7 @@ class _LySonGoAppState extends State<LySonGoApp> {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       routerConfig: appRouter,
+      builder: (_, child) => AroundHost(router: appRouter, child: child!),
       // Chữ có sẵn của Flutter (lịch chọn ngày, nút quay lại) cũng theo thứ tiếng khách chọn.
       locale: Locale(say('vi', 'en')),
       supportedLocales: const [Locale('vi'), Locale('en')],

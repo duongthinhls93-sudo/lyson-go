@@ -141,7 +141,7 @@ void main() {
   }
 
   testWidgets('Mở hết các mục Trợ giúp không tràn', (tester) async {
-    tester.view.physicalSize = const Size(320, 12000);
+    tester.view.physicalSize = const Size(320, 14000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(_app(const HelpScreen(), scale: 1.5));

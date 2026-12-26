@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../core/services/app_refresh.dart';
 import '../../../core/services/language.dart';
 import '../../../core/widgets/link_card.dart';
+import '../../around/widgets/around_card.dart';
 import '../../booking/data/ferry_service.dart';
 import '../../home/widgets/ferry_home_card.dart';
 import '../../home/widgets/link_rows.dart';
@@ -102,6 +103,7 @@ class _JourneyViewState extends State<JourneyView> {
               card(TodayPlanCard(plan: plan, now: now)),
               card(const TodayStrip()),
               card(const NearbyCard()),
+              card(const AroundCard()),
               card(EatCard(now: now)),
               card(const FerryHomeCard(outbound: false)),
               card(LinkCard([storiesRow(context), assistantRow(context)])),

@@ -106,3 +106,27 @@ test('bấm thông báo tàu: app mở Lịch tàu và lấy tin mới', () => {
   p.fromWorker(null);
   assert.deepEqual([p.go.location.hash, p.reloads], ['#/map', 3]);
 });
+
+test('báo gần điểm tham quan: máy tự hiện, không cần mã Firebase; bấm vào mở đúng trang', async () => {
+  const p = openPage();
+  p.go.firebase = undefined;
+  assert.equal(p.go.lysonPush.noticeStatus(), 'granted');
+  assert.equal(await p.go.lysonPush.noticeEnable(), 'granted');
+  await p.go.lysonPush.notice('Bạn đang ở gần Chùa Hang', 'Cách khoảng 120 m.', '#/sight/sight_chuahang');
+  assert.equal(p.shown.length, 1);
+  assert.equal(p.shown[0].tag, 'near-sight');
+  const m = p.shown[0].data.FCM_MSG;
+  assert.equal(m.fcmOptions.link, 'https://vidu.vn/lyson-go/#/sight/sight_chuahang');
+  p.fromWorker({ ...m, isFirebaseMessaging: true, messageType: 'notification-clicked' });
+  assert.equal(p.go.location.hash, '#/sight/sight_chuahang');
+});
+
+test('chưa cho phép thông báo thì không hiện gì và không lỗi', async () => {
+  const p = openPage();
+  p.go.Notification.permission = 'default';
+  await p.go.lysonPush.notice('a', 'b', '#/home');
+  assert.equal(p.shown.length, 0);
+  delete p.go.Notification;
+  assert.equal(p.go.lysonPush.noticeStatus(), 'unsupported');
+  assert.equal(await p.go.lysonPush.noticeEnable(), 'unsupported');
+});

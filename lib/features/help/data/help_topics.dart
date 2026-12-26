@@ -144,6 +144,20 @@ const howToTopics = <HelpTopic>[
     englishKeywords: ['notification', 'notifications', 'alert', 'alerts', 'tell me when ferries stop', 'get a message'],
   ),
   HelpTopic(
+    icon: LucideIcons.mapPinCheck,
+    title: 'Tự báo khi đến gần điểm tham quan',
+    steps: [
+      'Mở tab Cá nhân, tìm ô "Báo khi gần điểm tham quan" rồi bật lên.',
+      'Điện thoại hỏi quyền thông báo và quyền vị trí thì chọn Cho phép.',
+      'Để app mở trên màn hình khi đi chơi. Tắt màn hình hoặc đóng app thì app không biết bạn đang ở đâu.',
+      'Tới gần một nơi, app báo tên nơi đó. Chạm để xem hoặc nghe thuyết minh. Đang lái xe thì hãy dừng lại rồi mới xem.',
+      'Mỗi nơi chỉ báo một lần trong 7 ngày. Muốn báo lại từ đầu thì tắt rồi bật lại.',
+    ],
+    actions: [HelpAction.open('Mở tab Cá nhân', '/account')],
+    keywords: ['đến gần', 'báo khi đến gần', 'gần điểm tham quan', 'nhận biết vị trí', 'tự nhận biết', 'tự báo'],
+    englishKeywords: ['near a sight', 'when i am near', 'detect my location', 'nearby alert', 'nearby alerts'],
+  ),
+  HelpTopic(
     icon: LucideIcons.download,
     title: 'Dùng app khi mất mạng',
     steps: [

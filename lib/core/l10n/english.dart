@@ -358,6 +358,17 @@ const englishTexts = <String, String>{
   'Mở lịch của điện thoại xem chuông đã bật chưa.': 'Open your phone calendar and check that the reminder is on.',
   'Mở Lịch tàu': 'Open Ferries',
   'Nhận tin khi tàu ngừng chạy': 'Get a message when ferries stop',
+  'Tự báo khi đến gần điểm tham quan': 'Get told when you are near a sight',
+  'Mở tab Cá nhân, tìm ô "Báo khi gần điểm tham quan" rồi bật lên.':
+      'Open the Profile tab, find "Tell me when I am near a sight" and turn it on.',
+  'Điện thoại hỏi quyền thông báo và quyền vị trí thì chọn Cho phép.':
+      'When your phone asks about notifications and location, choose Allow.',
+  'Để app mở trên màn hình khi đi chơi. Tắt màn hình hoặc đóng app thì app không biết bạn đang ở đâu.':
+      'Keep the app open on your screen while you explore. It cannot see where you are when the screen is off or the app is closed.',
+  'Tới gần một nơi, app báo tên nơi đó. Chạm để xem hoặc nghe thuyết minh. Đang lái xe thì hãy dừng lại rồi mới xem.':
+      'When you get close to a place, the app tells you its name. Tap to read or listen. If you are riding, stop first.',
+  'Mỗi nơi chỉ báo một lần trong 7 ngày. Muốn báo lại từ đầu thì tắt rồi bật lại.':
+      'Each place is announced once in 7 days. To start over, turn it off and on again.',
   'Mở tab Cá nhân, tìm ô "Báo khi tàu ngừng chạy" rồi bật lên.':
       'Open the Profile tab, find "Tell me when ferries stop" and turn it on.',
   'Điện thoại hỏi quyền thông báo thì chọn Cho phép.': 'When your phone asks about notifications, choose Allow.',

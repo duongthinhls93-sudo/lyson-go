@@ -20,6 +20,18 @@ Future<String> pushDisable() async {
   return 'ok';
 }
 
+/// Thông báo do chính máy này hiện, không qua máy chủ: "Bạn đang ở gần Chùa Hang".
+@visibleForTesting
+String debugNoticeStatus = 'unsupported';
+@visibleForTesting
+final debugNotices = <(String, String, String)>[];
+
+String noticeStatus() => debugNoticeStatus;
+Future<String> noticeEnable() async => debugNoticeStatus;
+void notice(String title, String body, String hash) {
+  if (debugNoticeStatus == 'granted') debugNotices.add((title, body, hash));
+}
+
 void pushOnMessage(void Function() callback) {}
 
 void pushLanguage(String lang) {}
