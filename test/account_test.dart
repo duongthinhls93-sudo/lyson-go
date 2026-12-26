@@ -12,6 +12,7 @@ import 'package:lyson_go/core/services/google/google_login.dart';
 import 'package:lyson_go/core/services/storage_service.dart';
 import 'package:lyson_go/core/theme/app_theme.dart';
 import 'package:lyson_go/features/account/data/account_sync.dart';
+import 'package:lyson_go/features/account/data/device_data.dart';
 import 'package:lyson_go/features/account/screens/profile_screen.dart';
 import 'package:lyson_go/features/account/widgets/profile_header.dart';
 import 'package:lyson_go/features/admin/screens/admin_dashboard.dart';
@@ -378,6 +379,31 @@ void main() {
             expect(await sync.signOut(), isFalse);
             expect(favorites.ids, {'a', 'b'});
             expect(account.isSignedIn, isFalse);
+          }));
+
+  test(
+      'xoá dữ liệu trên máy khi đang đăng nhập: đăng xuất, bản sao trong tài khoản vẫn còn',
+      () => run(() async {
+            favorites.replace({'a'});
+            await signUp('khach@vidu.vn');
+            expect(await eraseDeviceData(), isTrue);
+            expect(account.isSignedIn, isFalse);
+            expect(favorites.ids, isEmpty);
+            await account.signIn('khach@vidu.vn', 'matkhau123');
+            await sync.sync();
+            expect(favorites.ids, {'a'});
+
+            // Mất mạng, chưa sao lưu được phần vừa sửa: chưa xoá, bấm lần nữa mới xoá.
+            server.online = false;
+            favorites.toggle('b');
+            expect(await eraseDeviceData(), isFalse);
+            expect(favorites.ids, {'a', 'b'});
+            expect(await eraseDeviceData(), isTrue);
+            expect(favorites.ids, isEmpty);
+            server.online = true;
+            await account.signIn('khach@vidu.vn', 'matkhau123');
+            await sync.sync();
+            expect(favorites.ids, {'a'}, reason: 'máy trống không được đè lên tài khoản');
           }));
 
   test(

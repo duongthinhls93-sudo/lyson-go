@@ -18,6 +18,8 @@ class KeepsakeScreen extends StatefulWidget {
   final KeepsakeKind kind;
   const KeepsakeScreen({super.key, required this.kind});
 
+  static const nameKey = 'keepsake_name';
+
   /// Thay được trong bài kiểm tra.
   @visibleForTesting
   static var draw = drawKeepsake;
@@ -27,9 +29,7 @@ class KeepsakeScreen extends StatefulWidget {
 }
 
 class _KeepsakeScreenState extends State<KeepsakeScreen> {
-  static const _nameKey = 'keepsake_name';
-
-  final _name = TextEditingController(text: StorageService.getString(_nameKey) ?? '');
+  final _name = TextEditingController(text: StorageService.getString(KeepsakeScreen.nameKey) ?? '');
   final _stamps = Map.of(Passport.instance.stamps);
   late final _photos = [
     for (final s in sights)
@@ -95,7 +95,7 @@ class _KeepsakeScreenState extends State<KeepsakeScreen> {
   void _nameChanged(String value) {
     // Bỏ ảnh cũ để không gửi nhầm ảnh còn tên cũ.
     setState(() => _png = null);
-    StorageService.setString(_nameKey, value.trim());
+    StorageService.setString(KeepsakeScreen.nameKey, value.trim());
     _wait?.cancel();
     _wait = Timer(const Duration(milliseconds: 500), _draw);
   }

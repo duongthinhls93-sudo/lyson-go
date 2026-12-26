@@ -19,6 +19,13 @@ class StorageService {
     }
   }
 
+  /// Xoá mọi mục có tên bắt đầu bằng [prefix].
+  static Future<void> removeAll(String prefix) async {
+    for (final key in {...?_prefs?.getKeys()}) {
+      if (key.startsWith(prefix)) await remove(key);
+    }
+  }
+
   static Future<bool> remove(String key) async {
     try {
       // Đã mở kho thì ghi ngay, để đọc lại liền sau đó là thấy giá trị mới.

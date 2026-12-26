@@ -19,6 +19,7 @@ import '../../features/partner/screens/partner_screen.dart';
 import '../../features/home/screens/search_screen.dart';
 import '../../features/itinerary/screens/itinerary_detail_screen.dart';
 import '../../features/handbook/screens/handbook_screen.dart';
+import '../../features/legal/screens/policy_screen.dart';
 import '../../features/help/screens/help_screen.dart';
 import '../widgets/app_shell.dart';
 import '../../features/sights/screens/sight_detail_screen.dart';
@@ -186,6 +187,17 @@ final appRouter = GoRouter(
       parentNavigatorKey: _rootNavigatorKey,
       path: '/help',
       builder: (_, __) => const HelpScreen(),
+    ),
+    // Đường dẫn cố định, để gửi cho khách và khai báo với Google.
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
+      path: '/privacy',
+      builder: (_, __) => const PolicyScreen(),
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
+      path: '/terms',
+      builder: (_, __) => const PolicyScreen(terms: true),
     ),
     GoRoute(
       parentNavigatorKey: _rootNavigatorKey,

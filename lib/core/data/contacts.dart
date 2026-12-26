@@ -25,6 +25,13 @@ class PhoneContact {
   String get dial => phone.replaceAll(RegExp(r'[^0-9+]'), '');
 }
 
+/// Người làm app, hiện ở trang "Quyền riêng tư và điều khoản". Cả app và kho mã đều công khai:
+/// chỉ điền tên và địa chỉ mà chủ app đã đồng ý cho mọi người thấy.
+class AppOwner {
+  static const name = '';
+  static const contact = '';
+}
+
 /// Số khẩn cấp toàn quốc.
 /// 112 là số tìm kiếm cứu nạn (Thông tư 22/2014/TT-BTTTT).
 const nationalEmergency = <PhoneContact>[

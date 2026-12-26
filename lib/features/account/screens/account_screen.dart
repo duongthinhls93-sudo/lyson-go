@@ -154,6 +154,8 @@ class _AccountScreenState extends State<AccountScreen> {
         LinkRow(LucideIcons.bookOpen, say('Cẩm nang an toàn biển đảo', 'Handbook and sea safety'),
             () => Navigator.push(context, MaterialPageRoute(builder: (_) => const HandbookScreen()))),
         LinkRow(LucideIcons.store, say('Dành cho cơ sở dịch vụ', 'For local businesses'), () => context.push('/partner')),
+        LinkRow(LucideIcons.shieldCheck, say('Quyền riêng tư và điều khoản', 'Privacy and terms'),
+            () => context.push('/privacy')),
         LinkRow(LucideIcons.info, say('Về Lý Sơn Go', 'About Lý Sơn Go'), () => _showAbout(context)),
       ]);
 

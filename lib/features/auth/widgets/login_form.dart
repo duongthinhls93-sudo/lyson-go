@@ -1,6 +1,7 @@
 import '../../../core/services/language.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../core/services/account.dart';
 import '../../../core/services/firebase_rest.dart';
@@ -263,11 +264,18 @@ class _Consent extends StatelessWidget {
   const _Consent(this.start);
 
   @override
-  Widget build(BuildContext context) => Text(
-        say('$start đồng ý để app lưu tên, email, địa điểm đã lưu, con dấu, bài đã nghe và chuyến đi '
+  Widget build(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(
+          say('$start đồng ý để app lưu tên, email, địa điểm đã lưu, con dấu, bài đã nghe và chuyến đi '
         '(kể cả ghi chú) trên Firebase của Google. Chỉ dùng để giữ dữ liệu cho bạn khi đổi máy. '
         'Khách khác không xem được, chỉ người quản lý Firebase của app có thể xem. '
         'Bạn xoá được tài khoản bất cứ lúc nào.', "$start agree that the app stores your name, email, saved places, stamps, audio guides you have heard and your trip (including notes) on Google Firebase. This is only used to keep your data when you change phones. Other guests cannot see it. Only the person who runs the app's Firebase can. You can delete your account at any time."),
-        style: const TextStyle(fontSize: 13, height: 1.5, color: AppColors.muted),
-      );
+          style: const TextStyle(fontSize: 13, height: 1.5, color: AppColors.muted),
+        ),
+        TextButton(
+          onPressed: () => context.push('/privacy'),
+          style: TextButton.styleFrom(padding: EdgeInsets.zero, minimumSize: const Size(0, 44)),
+          child: Text(say('Đọc Quyền riêng tư và điều khoản', 'Read Privacy and terms')),
+        ),
+      ]);
 }

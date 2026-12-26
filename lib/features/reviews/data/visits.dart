@@ -82,6 +82,12 @@ class Visits extends ChangeNotifier {
     if (_visits.remove(placeId) != null) _save();
   }
 
+  /// Xoá hết khỏi máy, kể cả lần đến chưa đưa lên tài khoản.
+  void clear() {
+    _visits.clear();
+    _save();
+  }
+
   /// Đăng xuất: gỡ phần đã nằm trong tài khoản, lần sau đăng nhập là có lại.
   void forget(String? uid) {
     final before = _visits.length;

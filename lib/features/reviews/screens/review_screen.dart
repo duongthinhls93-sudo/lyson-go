@@ -28,6 +28,8 @@ const _small = TextStyle(fontSize: 13, height: 1.45, color: AppColors.muted);
 
 /// Viết đánh giá: xác nhận đã đến, đăng nhập, rồi mới viết.
 class ReviewScreen extends StatefulWidget {
+  static const draftPrefix = 'review_draft_';
+
   final String placeId;
 
   /// Mã trong QR vừa quét. Rỗng khi mở từ trang của cơ sở.
@@ -53,7 +55,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
   (String?, bool)? _who;
 
   String get _id => widget.placeId;
-  String get _draftKey => 'review_draft_$_id';
+  String get _draftKey => '${ReviewScreen.draftPrefix}$_id';
 
   @override
   void initState() {

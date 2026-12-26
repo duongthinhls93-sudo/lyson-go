@@ -418,6 +418,23 @@ const knowledgeBase = [
   ),
 
   KnowledgeEntry(
+    keywords: ['quyền riêng tư', 'riêng tư', 'dữ liệu cá nhân', 'dữ liệu của tôi', 'điều khoản', 'bảo mật', 'xoá dữ liệu', 'xóa dữ liệu'],
+    answer: 'Dùng app không cần tài khoản. Vị trí chỉ dùng trên máy bạn, không lưu và không gửi đi. '
+        'App không quảng cáo và không bán dữ liệu.\n\n'
+        'Trang Quyền riêng tư và điều khoản ghi rõ app giữ gì, ở đâu, và có nút để bạn xoá dữ liệu trên máy này.',
+    route: '/privacy',
+    followUps: ['Cách dùng app'],
+    english: (
+      keywords: ['privacy', 'personal data', 'my data', 'terms', 'delete my data', 'delete data'],
+      answer: 'You can use the app without an account. Your location is only used on your phone. It is not saved or sent. '
+          'The app has no ads and does not sell data.\n'
+          '\n'
+          'The Privacy and terms page shows what the app keeps and where, and has a button to delete the data on this phone.',
+      followUps: ['How to use the app'],
+    ),
+  ),
+
+  KnowledgeEntry(
     keywords: ['cách dùng', 'cách dùng app', 'hướng dẫn', 'trợ giúp', 'sử dụng app', 'dùng app'],
     answer: 'Trang Trợ giúp chỉ cách dùng từng chức năng, kèm nút mở thẳng: đặt chuông nhắc giờ ra cảng, '
         'dùng khi mất mạng, chỉ đường, chia tiền, nghe thuyết minh.\n\n'

@@ -119,6 +119,16 @@ class TripNotes extends ChangeNotifier {
     StorageService.setString(_diaryKey, jsonEncode(all));
   }
 
+  /// Xoá các dấu và mọi trang nhật ký khỏi máy.
+  void clear() {
+    _checked = {};
+    _checkedFor = null;
+    _diary = {};
+    StorageService.remove(_checkKey);
+    StorageService.remove(_diaryKey);
+    notifyListeners();
+  }
+
   @visibleForTesting
   void reload() {
     _checked = null;

@@ -175,6 +175,13 @@ class AroundMe extends ChangeNotifier with WidgetsBindingObserver {
     notifyListeners();
   }
 
+  /// Tắt và quên những nơi đã báo.
+  void forget() {
+    _told.clear();
+    _last = null;
+    disable();
+  }
+
   /// Khách không cần: không mời nữa. Vẫn bật được ở tab Cá nhân.
   void decline() {
     _load();

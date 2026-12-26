@@ -155,6 +155,17 @@ class TripStageStore extends ChangeNotifier {
     _save();
   }
 
+  /// Xoá mọi lựa chọn khỏi máy.
+  void clear() {
+    _loaded = true;
+    _chosen = _planThen = null;
+    _chosenAt = null;
+    _byLocation = false;
+    here = null;
+    StorageService.remove(_key);
+    notifyListeners();
+  }
+
   void forgetLocation() {
     _load();
     _byLocation = false;

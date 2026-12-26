@@ -37,6 +37,8 @@ import 'package:lyson_go/features/listen/data/audio_guides.dart';
 import 'package:lyson_go/features/listen/screens/listen_list_screen.dart';
 import 'package:lyson_go/features/listen/screens/listen_screen.dart';
 import 'package:lyson_go/features/listen/screens/scan_screen.dart';
+import 'package:lyson_go/features/legal/data/policy.dart';
+import 'package:lyson_go/features/legal/screens/policy_screen.dart';
 import 'package:lyson_go/features/map/data/map_data.dart';
 import 'package:lyson_go/features/passport/data/keepsake.dart';
 import 'package:lyson_go/features/passport/data/passport.dart';
@@ -265,6 +267,8 @@ void main() {
     for (final k in KeepsakeKind.values) 'Kỷ niệm ${k.name}': () => KeepsakeScreen(kind: k),
     'Cẩm nang': () => const HandbookScreen(),
     'Trợ giúp': () => const HelpScreen(),
+    'Quyền riêng tư': () => const PolicyScreen(),
+    'Điều khoản': () => const PolicyScreen(terms: true),
     'Cá nhân': () => const AccountScreen(),
     'Tài khoản': () => const ProfileScreen(),
     'Đăng nhập': () => const LoginScreen(),
@@ -308,6 +312,12 @@ void main() {
       semantics.dispose();
     });
   }
+
+  test('mọi câu của trang Quyền riêng tư và điều khoản đều có tiếng Anh', () {
+    for (final p in [...privacyParts, ...termsParts]) {
+      expect([p.title, ...p.lines].where((t) => _viet.hasMatch(_strip(t).replaceAll('Địa chí huyện Lý Sơn', ''))), isEmpty);
+    }
+  });
 
   testWidgets('mở hết các mục Trợ giúp, Cẩm nang', (tester) async {
     _size(tester, const Size(320, 16000));
