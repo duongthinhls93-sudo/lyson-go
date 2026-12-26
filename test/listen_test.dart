@@ -190,7 +190,7 @@ void main() {
       expect(find.byTooltip('Play'), findsOneWidget);
       expect(find.textContaining('Kokoro'), findsOneWidget);
       // Không sót chữ Việt nào ngoài tên riêng, tên nguồn và nút đổi giọng.
-      const keep = ['Lý Sơn', 'Hoàng Sa', 'Thới Lới', 'Tò Vò', 'Giếng Tiền', 'Hòn Sỏi', 'Hòn Tai', 'Hòn Vung', 'Wikipedia', 'Znews', 'Nghiên cứu', 'Giọng', 'tò vò'];
+      const keep = ['Lý Sơn', 'Đảo Bé', 'Hoàng Sa', 'Thới Lới', 'Tò Vò', 'Giếng Tiền', 'Hòn Sỏi', 'Hòn Tai', 'Hòn Vung', 'Giọng', 'tò vò'];
       final viet = RegExp('[àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ]', caseSensitive: false);
       Iterable<String> left() => tester
           .widgetList<Text>(find.byType(Text))
@@ -273,7 +273,7 @@ void main() {
       expect(find.byTooltip('Nghe'), findsOneWidget);
       expect(find.text('Lời kể'), findsOneWidget);
       expect(find.text('Xem Cổng Tò Vò'), findsOneWidget);
-      expect(find.textContaining('Znews'), findsOneWidget);
+      expect(find.textContaining('Địa chí huyện Lý Sơn'), findsOneWidget);
       expect(find.text('Xem ảnh, lưu ý và nguồn thông tin'), findsNothing);
       await tester.tap(find.byTooltip('Nghe'));
       await tester.pump();

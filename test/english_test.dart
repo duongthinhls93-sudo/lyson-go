@@ -253,7 +253,9 @@ void main() {
       for (final (vi, en) in [(x.intro, x.english.intro), for (var i = 0; i < x.facts.length; i++) (x.facts[i], x.english.facts[i])]) {
         // Tháng Chín, tháng Giêng viết bằng chữ ở một bên.
         if (vi.contains('tháng')) continue;
-        expect(numbers(en), numbers(vi), reason: vi);
+        // 30 vạn là 300,000.
+        final plain = vi.replaceAllMapped(RegExp(r'(\d+) vạn'), (m) => '${m[1]}0.000');
+        expect(numbers(en), numbers(plain), reason: vi);
       }
     }
   });
