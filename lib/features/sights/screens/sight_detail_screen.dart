@@ -514,7 +514,7 @@ class _Credits extends StatelessWidget {
               ],
             ),
           ),
-        for (final s in sight.allSources)
+        for (final s in sight.sources)
           Padding(
             padding: const EdgeInsets.only(top: 4),
             child: s.isBook

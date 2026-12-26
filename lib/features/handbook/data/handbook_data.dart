@@ -147,7 +147,7 @@ final handbookSections = <HandbookSection>[
       HandbookItem(
         title: 'Tiết kiệm nước ngọt',
         content: 'Lý Sơn thiếu nước ngọt quanh năm, phụ thuộc nước mưa và hồ chứa. Tắm nhanh, không xả nước lãng phí. Một số homestay tính phí nước riêng.',
-        warning: 'Mùa khô (tháng 4–8) nước ngọt rất khan hiếm, đặc biệt trên Đảo Bé.',
+        warning: 'Mùa khô (tháng 3–8) nước ngọt rất khan hiếm, đặc biệt trên Đảo Bé.',
       ),
       HandbookItem(
         title: 'Rác thải',

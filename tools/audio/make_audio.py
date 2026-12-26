@@ -30,7 +30,8 @@ TAKES, GOOD = 3, 0.04
 RATE, BITRATE = 32000, '48k'
 
 # Viết khác đi để giọng đọc không đọc sai.
-SPEAK = {'kayak': 'ca dắc', 'Hawaii': 'Ha oai', 'Naga': 'Na ga', 'Pô Inư Nagar': 'Pô I Nư Na Ga', 'app': 'áp', '"': ''}
+SPEAK = {'kayak': 'ca dắc', 'Hawaii': 'Ha oai', 'Naga': 'Na ga', 'Pô Inư Nagar': 'Pô I Nư Na Ga', 'app': 'áp', '3D': 'ba đê',
+         'Phare Pulo Canton': 'Pha Pu lô Căng tông', '"': ''}
 
 # Cách viết khác nhau của cùng một tiếng, khi so lời gốc với lời máy nghe được.
 SAME = [('ba dan', 'bazan'), ('ba gian', 'bazan'), ('ba xan', 'bazan'), ('basen', 'bazan'), ('hawaii', 'ha oai'),

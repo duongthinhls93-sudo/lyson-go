@@ -288,10 +288,10 @@ const builtInPoints = <MapPoint>[
     name: 'Nhà trưng bày Hoàng Sa',
     category: 'sight',
     position: LatLng(15.37090, 109.11767),
-    description: 'Hơn 100 hiện vật, bản đồ cổ về đội Hoàng Sa. Hỏi giờ mở cửa trước khi đến.',
+    description: 'Kể chuyện đội Hoàng Sa, những người lính vượt biển từ thế kỷ 17. Hỏi giờ mở cửa trước khi đến.',
     english: (
       name: 'Hoàng Sa Fleet Museum',
-      description: 'More than 100 objects and old maps about the Hoàng Sa fleet. Ask about opening hours before you go.',
+      description: 'The story of the Hoàng Sa sailors, who crossed the sea from the 17th century on. Ask about opening hours before you go.',
     ),
   ),
   MapPoint(

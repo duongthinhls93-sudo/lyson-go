@@ -84,7 +84,6 @@ void main() {
       for (final id in s.places) {
         expect(sightById(id), isNotNull, reason: id);
       }
-      expect(s.noteEn == null, s.note == null);
       for (final x in s.sources) {
         if (!x.isBook) expect(Uri.parse(x.url).scheme, 'https');
       }

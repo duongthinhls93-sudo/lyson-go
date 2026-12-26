@@ -184,21 +184,14 @@ const ccBySa4 = 'https://creativecommons.org/licenses/by-sa/4.0/';
 const pdMark = 'https://creativecommons.org/publicdomain/mark/1.0/';
 const commons = 'https://commons.wikimedia.org/wiki/File:';
 
-/// Đo tuổi đá bazan: Lý Sơn khoảng 1,1–0,9 triệu năm và 0,4 triệu năm.
-const basaltStudy = SightSource('Nghiên cứu bazan ven biển Việt Nam (2025, tiếng Anh)',
-    'https://www.sciencedirect.com/science/article/abs/pii/S1367912025000045', 'Study of basalts along the coast of Vietnam (2025)');
-
-const wikiLySon = SightSource('Wikipedia: Lý Sơn', 'https://vi.wikipedia.org/wiki/L%C3%BD_S%C6%A1n',
-    'Wikipedia: Lý Sơn (in Vietnamese)');
-
-/// Cẩm nang của huyện Lý Sơn (Phòng Văn hóa và Thông tin), nguồn chính của phần lớn điểm trong app.
-const handbook = SightSource('Cẩm nang Lý Sơn A–Z (UBND huyện Lý Sơn)',
-    'https://lyson.quangngai.gov.vn/upload/2006771/fck/adminhls/CA____M_NANG_LY___SO__N_A_-_Z_9814b.pdf',
-    'Lý Sơn A–Z handbook by the island authorities (in Vietnamese)');
-const vneGuide = SightSource('VnExpress: Cẩm nang du lịch Lý Sơn', 'https://vnexpress.net/cam-nang-du-lich-ly-son-4114764.html',
-    'VnExpress: Lý Sơn travel guide (in Vietnamese)');
-const vne48 = SightSource('VnExpress: 48 giờ khám phá đảo Lý Sơn',
-    'https://vnexpress.net/48-gio-kham-pha-dao-ly-son-4886665.html', 'VnExpress: 48 hours on Lý Sơn (in Vietnamese)');
+/// Tin mới hơn sách: xếp hạng năm 2025 và cảnh báo an toàn.
+const safetyNews = SightSource(
+    'Báo Văn hóa: Đừng đánh đổi an toàn chỉ để có một bức ảnh đẹp ở Lý Sơn (7/2026)',
+    'https://baovanhoa.vn/du-lich/dung-danh-doi-an-toan-chi-de-co-mot-buc-anh-dep-o-ly-son-246616.html',
+    'Văn Hóa newspaper: staying safe while taking photos on Lý Sơn (7/2026, in Vietnamese)');
+const archNews = SightSource('VnExpress: Cổng Tò Vò thành di tích quốc gia (9/2025)',
+    'https://vnexpress.net/cong-to-vo-o-dao-ly-son-thanh-di-tich-quoc-gia-4937200.html',
+    'VnExpress: the arch becomes a national heritage site (9/2025, in Vietnamese)');
 
 /// Lưu ý chung cho nơi thờ tự.
 const templeTip = 'Đây là nơi thờ tự: mặc kín đáo, giữ yên lặng, không chạm vào đồ thờ.';

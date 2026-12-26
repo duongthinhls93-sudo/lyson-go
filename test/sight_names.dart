@@ -14,6 +14,6 @@ const sightNames = 'Dinh Ông Thắm|Võ Văn Thắm|Nguyễn Đăng Vũ|Nguyễ
     'Địa chí huyện Lý Sơn|Mai, Đặng, Trần and Lê|Phúc Nguyên|Dương family|Phạm family|Trần family|Tuấn|Thái Giám|Thượng Thiên|'
     'Ngũ Đức|Ngọc Đức|Tự Đức|Ông Quỷ|Lân Vĩnh Thành|Vĩnh Ân|An Hòa|Bình Hải|Kim Bồng|Hang Cò|Thanh Hóa|Núi Đọ|Gò Trá|Sơn Tịnh|'
     'Kiều Kiều|Trung Yên|Đông hamlet|Vò Vò|Đất Thịt|Cồn hamlet|Bến Ngoài|[Dd]ồi bòng|Cù Lao Ré|mù cu|nghê|'
-    '"Sỏi"|"cồn"|"Thứ"|"Tân"|"Chánh"|"Đục"|"xó"|'
+    '"Sỏi"|"sỏi"|"Bà"|"Ông"|Bắc An Bình|Thiên Khổng Thạch Tự|Chình|"cồn"|"Thứ"|"Tân"|"Chánh"|"Đục"|"xó"|'
     'Phạm Quang|Bà Bạch|Bà Chúa Lồi|Bà Chúa Ngọc|Đồng Hộ|Đỉnh Meo|'
     'Từ Khôi, báo Đại Đoàn Kết|Khao lề thế lính|Văn Hóa|Nguyễn';

@@ -28,39 +28,39 @@ Tên và trang nguồn của từng nơi, lấy từ dữ liệu của app.
 | Nơi | Trang | Mã trong app |
 |---|---|---|
 | Đảo Bé | 118–120, 542–545 | sight_daobe |
-| Cổng Tò Vò | 41, 540–541 | sight_tovo |
+| Cổng Tò Vò | 41, 540–541, 585 | sight_tovo |
 | Chùa Hang | 534–536, 586–587 | sight_chuahang |
 | Đỉnh Thới Lới | 39, 537–538, 586 | sight_thoiloi |
 | Ruộng tỏi Lý Sơn | 37, 258–262 | sight_toi |
 | Hang Câu | 39, 539–540 | sight_hangcau |
 | Giếng Tiền | 38–39, 538–539, 585 | sight_giengtien |
 | Hòn Mù Cu | 541–542, 586 | sight_mucu |
-| Bãi Hang | 41, 542–543 | sight_baihang |
+| Bãi Hang | 40–41, 542–543 | sight_baihang |
 | Hòn Đụn | 40, 542–543 | sight_hondun |
 | Mom Tàu | 542–544 | sight_momtau |
-| Làng bích họa An Bình | sách không viết | sight_bichhoa |
-| Nhà trưng bày Hải đội Hoàng Sa | 212–224, 237–238 | sight_nhatrungbay |
-| Âm Linh Tự và mộ lính Hoàng Sa | 507–510 | sight_amlinhtu |
+| Làng bích họa An Bình | 118–120, 605 | sight_bichhoa |
+| Nhà trưng bày Hải đội Hoàng Sa | 212–214, 237–238 | sight_nhatrungbay |
+| Âm Linh Tự và mộ lính Hoàng Sa | 486–488, 507–510 | sight_amlinhtu |
 | Đình làng An Vĩnh | 486–488, 505–507 | sight_dinhanvinh |
-| Mộ và nhà thờ Phạm Quang Ảnh | 236–237, 529 | sight_phamquanganh |
-| Mộ và đền thờ Võ Văn Khiết | 235–236, 528–529 | sight_vovankhiet |
-| Nhà thờ họ Võ Văn | 527–528 | sight_tocvo |
-| Hải đăng Lý Sơn và Nhà Pha | 529–531 | sight_haidang |
+| Mộ và nhà thờ Phạm Quang Ảnh | 214, 236–237, 529 | sight_phamquanganh |
+| Mộ và đền thờ Võ Văn Khiết | 214, 235–236, 528–529 | sight_vovankhiet |
+| Nhà thờ họ Võ Văn | 487, 527–528 | sight_tocvo |
+| Hải đăng Lý Sơn và Nhà Pha | 163–164, 340–341, 529–531 | sight_haidang |
 | Giếng Xó La (giếng Vua) | 533–534 | sight_xola |
-| Cảng cá buổi sáng | sách không viết | sight_cangca |
+| Cảng cá buổi sáng | 121–122, 292, 470 | sight_cangca |
 | Di chỉ Suối Chình và Xóm Ốc | 82–84, 531–533 | sight_suoichinh |
-| Chùa Đục | 39, 536–537 | sight_chuaduc |
+| Chùa Đục | 39, 536–537, 539 | sight_chuaduc |
 | Đình làng An Hải | 484–490, 502–505 | sight_dinhanhai |
-| Lăng Tân, bộ xương cá Ông | 470–473, 522–523 | sight_langtan |
-| Lăng Đông Hải | 523–524 | sight_langdonghai |
-| Dinh Bà Thủy Long | 517–518 | sight_thuylong |
-| Dinh Bà Chúa Yàng | 465–466, 516–517 | sight_chuayang |
-| Dinh Đụn | 518–519 | sight_dinhdun |
-| Dinh Bà Thiên Y A Na, An Vĩnh | 512–513 | sight_thienyana_av |
+| Lăng Tân, bộ xương cá Ông | 126, 468–472, 522–523 | sight_langtan |
+| Lăng Đông Hải | 468–471, 523–524 | sight_langdonghai |
+| Dinh Bà Thủy Long | 485, 517–518 | sight_thuylong |
+| Dinh Bà Chúa Yàng | 465–466, 485, 516–517 | sight_chuayang |
+| Dinh Đụn | 466, 518–519 | sight_dinhdun |
+| Dinh Bà Thiên Y A Na, An Vĩnh | 465–466, 510–513 | sight_thienyana_av |
 | Đền Thiên Y A Na, An Hải | 510–512 | sight_thienyana_ah |
-| Dinh Tam Tòa | 520 | sight_tamtoa |
-| Lăng Chánh | 521–522 | sight_langchanh |
-| Lân Vĩnh Hòa (Dinh Chàm) | 514–516 | sight_vinhhoa |
+| Dinh Tam Tòa | 485, 520 | sight_tamtoa |
+| Lăng Chánh | 470–472, 521–522 | sight_langchanh |
+| Lân Vĩnh Hòa (Dinh Chàm) | 484, 514–516 | sight_vinhhoa |
 | Lân Vĩnh Lộc | 514 | sight_vinhloc |
 
 ## Thêm mới theo sách (14 nơi)
@@ -78,9 +78,9 @@ Tên và trang nguồn của từng nơi, lấy từ dữ liệu của app.
 | Miếu Thần Nông | 524 | sight_thannong |
 | Lăng Thứ | 525–526 | sight_langthu |
 | Lăng Cồn | 526–527 | sight_langcon |
-| Lăng Cồn Trong | 525 | sight_controng |
-| Dinh Âm Hồn | 524–525 | sight_amhon |
-| Lân Tân Thành | 527 | sight_tanthanh |
+| Lăng Cồn Trong | 485, 525 | sight_controng |
+| Dinh Âm Hồn | 524–525, 583–584 | sight_amhon |
+| Lân Tân Thành | 466, 484, 527 | sight_tanthanh |
 
 Vị trí Hòn Sỏi, Hòn Tai, Hòn Vung lấy từ đỉnh núi trên OpenStreetMap (ở đó Hòn Tai ghi là "Núi Hòn Tươi").
 Các nơi còn lại chưa có vị trí, trang của từng nơi có ghi rõ.
@@ -155,9 +155,16 @@ Có quyết định bảo vệ của tỉnh, chưa xếp hạng: lăng Đông H�
 - Miếu Thần Nông ghi "Tự Đức thứ 2 (1848)", trong khi Tự Đức thứ 2 là 1849: app ghi "khoảng 1848–1849".
 - Hòn Mù Cu: sách ghi trên hòn có "ngọn hải đăng Lý Sơn", còn hải đăng cao 45 m nằm ở Nhà Pha. Cần chủ app xác nhận.
 
-## App có, mục lục sách không nêu riêng
+## Viết lại gọn, chỉ lấy ý chính (đợt 2, ngày 26/12/2026)
 
-Ruộng tỏi, Làng bích họa An Bình, Nhà trưng bày Hải đội Hoàng Sa, Hải đăng, Cảng cá. Giữ nguyên, vẫn theo nguồn cũ.
+- 49 nơi được viết lại từ đầu theo sách: giới thiệu, thông tin nhanh, rồi tới các mục Vì sao có cảnh này, Lịch sử, Văn hóa, Xem gì ở đây.
+  Bỏ hết phần chữ cũ lấy từ báo, trang du lịch. Trang nào cũng ghi sách là nguồn đầu tiên.
+- 52 bài nghe được viết lại và thu lại, nội dung trùng với trang của từng nơi. Ba bài kể chuyện cũng chỉ theo sách.
+- Đặc sản viết lại theo sách, thêm bánh ít lá gai.
+- Ruộng tỏi, làng bích họa, nhà trưng bày, hải đăng, cảng cá không có mục riêng trong sách. Nội dung lấy từ các trang có nhắc tới.
+- Chỉ giữ ngoài sách: thông báo an toàn, nơi đang đóng hay đang sửa (có ghi ngày), Cổng Tò Vò lên di tích quốc gia năm 2025,
+  vị trí trên OpenStreetMap, lời khuyên mua hàng và cách cư xử.
+- Ý cũ đã bỏ vì sách không có: đợt phun trẻ 400 nghìn năm, tượng và hiện vật đếm theo báo, giỗ và số đo theo trang du lịch.
 
 ## Các phần khác đã dùng
 
@@ -166,7 +173,8 @@ Ruộng tỏi, Làng bích họa An Bình, Nhà trưng bày Hải đội Hoàng 
 | Núi lửa trên đảo | 33–42 | các điểm núi lửa, bài nghe "Hòn đảo sinh ra từ lửa" |
 | Tên gọi Cù Lao Ré và Lý Sơn, diện tích, khoảng cách | 33, 77–81 | trợ lý, cẩm nang |
 | Người Lý Sơn với Hoàng Sa, các cai đội | 212–239 | nhóm Dấu tích Hoàng Sa, bài nghe, trợ lý |
-| Trồng hành, tỏi | 257–262 | ruộng tỏi, bài nghe |
+| Trồng hành, tỏi | 37, 257–262 | ruộng tỏi, bài nghe, đặc sản |
+| Nước mắm, rong biển, bánh ít lá gai | 54–55, 126, 416–419 | đặc sản |
 | Thờ nữ thần, cá Ông, Thành hoàng | 463–473 | các dinh, lăng, đình |
 | Đua thuyền tứ linh, Khao lề thế lính, dồi bòng | 484–490 | cẩm nang, trợ lý, lịch trình |
 

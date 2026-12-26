@@ -267,7 +267,7 @@ const knowledgeBase = [
   KnowledgeEntry(
     keywords: ['tỏi', 'đặc sản', 'quà', 'mua quà', 'hành tím', 'mang về'],
     answer: 'Tỏi là đặc sản nổi tiếng nhất của đảo. Tỏi cô đơn là loại củ chỉ có một tép.\n\n'
-        'Ngoài ra có tỏi đen, hành tím, rong biển, hải sản khô và nước mắm.\n\n'
+        'Ngoài ra có hành tím, bánh ít lá gai, rong biển, hải sản khô và nước mắm.\n\n'
         'Khi mua:\n'
         '• Hỏi rõ giá theo kg trước\n'
         '• Hỏi nguồn gốc, vì tỏi Lý Sơn đã được bảo hộ chỉ dẫn địa lý',
@@ -277,7 +277,7 @@ const knowledgeBase = [
       keywords: ['garlic', 'specialty', 'specialties', 'souvenir', 'souvenirs', 'gift', 'gifts', 'what to buy', 'should i buy', 'shallot', 'shallots', 'take home', 'seaweed'],
       answer: 'Garlic is the best-known product of the island. Lonely garlic is a bulb with only one clove.\n'
           '\n'
-          'There is also black garlic, shallots, seaweed, dried seafood and fish sauce.\n'
+          'There are also shallots, ramie leaf cakes, seaweed, dried seafood and fish sauce.\n'
           '\n'
           'When you buy:\n'
           '• Ask for the price per kilo first\n'
@@ -301,14 +301,14 @@ const knowledgeBase = [
   // --- THỜI TIẾT ---
   KnowledgeEntry(
     keywords: ['mưa', 'thời tiết', 'nắng', 'gió', 'mùa nào', 'mùa đẹp', 'tháng mấy', 'khi nào đi'],
-    answer: 'Biển thường êm hơn vào khoảng tháng 4 đến tháng 8. '
+    answer: 'Mùa khô từ tháng 3 đến tháng 8, biển thường êm hơn. '
         'Cuối năm và đầu năm hay có biển động, tàu có thể dừng nhiều ngày.\n\n'
         'Thời tiết hiện tại (nhiệt độ, gió, sóng) có ở đầu Trang chủ.',
     route: '/home',
     followUps: ['Lịch tàu hôm nay', 'Trời mưa đi đâu?'],
     english: (
       keywords: ['weather', 'rain', 'raining', 'sunny', 'wind', 'windy', 'season', 'best season', 'best time', 'best month', 'which month', 'when to go'],
-      answer: 'The sea is usually calmer from about April to August. At the end and the start of the year it is often rough, and ferries may stop for many days.\n'
+      answer: 'The dry season is from March to August, and the sea is usually calmer then. At the end and the start of the year it is often rough, and ferries may stop for many days.\n'
           '\n'
           'The current weather (temperature, wind, waves) is at the top of Home.',
       followUps: ['Ferry times today', 'What to do when it rains?'],

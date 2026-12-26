@@ -65,10 +65,8 @@ void main() {
     }
   });
 
-  test('sách Địa chí huyện Lý Sơn là nguồn đầu tiên, trừ nơi sách không viết', () {
-    const notInBook = {'sight_bichhoa', 'sight_cangca'};
+  test('sách Địa chí huyện Lý Sơn là nguồn đầu tiên của mọi điểm', () {
     for (final s in sights) {
-      if (notInBook.contains(s.id)) continue;
       expect(s.sources.first.isBook, isTrue, reason: s.id);
       expect(s.sources.first.title, matches(RegExp(r'trang \d+(–\d+)?(, \d+(–\d+)?)*$')), reason: s.id);
     }
@@ -85,7 +83,7 @@ void main() {
       return RegExp(r'\d+').allMatches(x).map((m) => m[0]!).toList()..sort();
     }
 
-    expect(sightMore.keys.toSet(), sights.map((s) => s.id).toSet());
+    expect(sightReading.keys.toSet(), sights.map((s) => s.id).toSet());
     for (final s in sights) {
       expect(s.sections.length, greaterThanOrEqualTo(2), reason: s.id);
       final order = s.sections.map((x) => x.topic.index).toList();
@@ -101,8 +99,8 @@ void main() {
           expect(p, isNot(contains('  ')), reason: p);
         }
       }
-      expect(s.allSources.map((x) => x.isBook ? x.title : x.url).toSet().length, s.allSources.length, reason: s.id);
-      for (final x in s.allSources.where((x) => !x.isBook)) {
+      expect(s.sources.map((x) => x.isBook ? x.title : x.url).toSet().length, s.sources.length, reason: s.id);
+      for (final x in s.sources.where((x) => !x.isBook)) {
         expect(Uri.parse(x.url).scheme, 'https', reason: x.url);
         if (!x.title.startsWith('OpenStreetMap')) expect(x.english, isNotNull, reason: '${s.id}: ${x.title}');
       }

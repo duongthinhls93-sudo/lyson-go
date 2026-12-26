@@ -114,10 +114,6 @@ class ListenScreen extends StatelessWidget {
   }
 
   List<Widget> _aboutStory(BuildContext context, Story story) => [
-        if (story.note != null) ...[
-          Text(say(story.note!, story.noteEn!), style: const TextStyle(fontSize: 13, height: 1.5, color: AppColors.textSecondary)),
-          const SizedBox(height: 16),
-        ],
         for (final id in story.places)
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
