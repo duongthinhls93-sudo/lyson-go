@@ -7,8 +7,10 @@ Chủ app chọn sách này làm nguồn gốc cho mọi địa điểm, lịch 
 
 - Tên: Địa chí huyện Lý Sơn
 - Cơ quan đứng tên: Huyện ủy, Hội đồng nhân dân, Ủy ban nhân dân, Ủy ban Mặt trận Tổ quốc Việt Nam huyện Lý Sơn
-- Nhà xuất bản Khoa học xã hội
-- Năm xuất bản: [năm] (chờ ảnh trang đầu hoặc trang cuối sách)
+- Nhà xuất bản Khoa học xã hội, Hà Nội, 2024 (in xong và nộp lưu chiểu tháng 12/2024)
+- ISBN: 978-604-364-629-0
+- Ghi nguồn trong app: "Địa chí huyện Lý Sơn, NXB Khoa học xã hội, 2024, trang …"
+- Sách in khi Lý Sơn còn là huyện. Tên đơn vị hành chính trong app vẫn dùng tên hiện nay (đặc khu Lý Sơn).
 
 ## Cách dùng
 
