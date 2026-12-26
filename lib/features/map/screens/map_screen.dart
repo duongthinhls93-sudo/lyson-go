@@ -1,7 +1,9 @@
+import 'dart:async';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter_map/flutter_map.dart';
+import 'package:geolocator/geolocator.dart' show Position;
 import 'package:go_router/go_router.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -9,19 +11,22 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/services/location_service.dart';
 import '../data/map_data.dart';
 import '../data/map_focus.dart';
-import '../data/map_points.dart';
-import '../../sights/data/sights.dart';
-import '../data/osrm_router.dart';
 import '../data/road_network.dart';
+import '../../booking/data/places.dart';
+import '../../sights/data/sights.dart' show sightById;
 import '../data/tile_cache.dart';
 import '../../../core/services/favorites.dart';
-import '../../../core/utils/vi_text.dart';
+import '../../../core/data/spots.dart';
+import '../../../core/services/language.dart';
+import '../../../core/services/search_keyword.dart';
 import '../../../core/widgets/choice_pill.dart';
+import '../../../core/widgets/language_switch.dart';
 import '../../../core/widgets/pressable.dart';
-import '../../listen/data/audio_guides.dart';
+import '../../../core/widgets/search_notes.dart';
 import '../../passport/data/passport.dart';
 import '../widgets/place_marker.dart';
 import '../widgets/place_sheet.dart';
+import '../widgets/route_panel.dart';
 
 class MapScreen extends StatefulWidget {
   const MapScreen({super.key});
@@ -36,61 +41,155 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
   MapPoint? _selected;
   LatLng? _userLocation;
   MapPoint? _navigatingTo;
-  List<LatLng>? _routePath;
-  double? _routeDistance;
+  IslandRoute? _route;
+  TravelMode _mode = TravelMode.bike;
   bool _locating = false;
-  bool _isOsrmRoute = false;
+
+  /// Sai số vị trí GPS, mét.
+  double _accuracy = 0;
+
+  /// Theo dõi vị trí trong lúc chỉ đường; [_routedFrom] là chỗ tính đường lần gần nhất.
+  StreamSubscription<Position>? _tracking;
+  LatLng? _routedFrom;
+
+  /// Bản đồ chạy theo khách. Khách tự kéo bản đồ thì thôi.
+  bool _following = false;
 
   @override
   bool get wantKeepAlive => true;
 
+  /// Nơi khớp với từ khoá đang gõ, có hoặc chưa có vị trí.
+  SpotSearch? _results;
+  List<Spot> get _found => _results?.found ?? const [];
+
+  /// Danh sách gửi từ tab Dịch vụ, đang hiện khi [_filter] là 'picked'.
+  PickedPlaces? _picked;
+
+  /// Đang tìm và có nơi khớp thì bản đồ chỉ hiện những nơi đó.
+  bool get _searching => _filter != 'picked' && _found.any((s) => s.point != null);
+
   List<MapPoint> get _filteredPoints {
+    if (_searching) return [for (final s in _found) if (s.point case final p?) p];
     return switch (_filter) {
       'all' => mapPoints,
-      'saved' => mapPoints.where((p) => Favorites.instance.contains(p.id)).toList(),
-      'audio' => mapPoints.where((p) => audioGuideFor(p.id) != null).toList(),
+      'picked' => [for (final id in _picked?.placeIds ?? const <String>[]) if (pointOf(id) case final p?) p],
+      'saved' => mapPoints.where((p) => Favorites.instance.contains(p.id) || Favorites.instance.contains(placeOf(p)?.id ?? '')).toList(),
       'open' => mapPoints.where((p) => p.isOpen() == true).toList(),
       _ => mapPoints.where((p) => p.category == _filter).toList(),
     };
   }
 
-  /// Điểm đến hợp với bộ lọc nhưng chưa có vị trí xác nhận để ghim.
-  List<Sight> get _unpinned => switch (_filter) {
-        'all' || 'sight' => sights.where((s) => !_pinned(s.id)).toList(),
-        'saved' => sights.where((s) => !_pinned(s.id) && Favorites.instance.contains(s.id)).toList(),
-        'audio' => sights.where((s) => !_pinned(s.id) && audioGuideFor(s.id) != null).toList(),
-        _ => const [],
-      };
-
-  static bool _pinned(String id) => mapPoints.any((p) => p.id == id);
+  /// Nơi hợp với bộ lọc nhưng chưa có vị trí xác nhận để ghim.
+  /// Tour không có một chỗ cố định nên không tính.
+  List<Spot> get _unpinned {
+    if (_searching) return _found.where((s) => s.point == null).toList();
+    if (_filter == 'picked') {
+      return [
+        for (final id in _picked?.placeIds ?? const <String>[])
+          if (placeById(id) case final p? when pointOf(id) == null) Spot(place: p),
+      ];
+    }
+    return allSpots
+        .where((s) => s.point == null && s.category != 'tour')
+        .where((s) => switch (_filter) {
+              'all' => true,
+              'saved' => Favorites.instance.contains(s.id),
+              _ => s.category == _filter,
+            })
+        .toList();
+  }
 
   void _setFilter(String value) {
+    SearchKeyword.text.value = '';
     setState(() {
       _filter = value;
       _selected = null;
     });
-    // Nhóm đang chọn luôn nhìn thấy trên hàng nút.
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (_chipKey.currentContext case final chip?) {
-        Scrollable.ensureVisible(chip, alignment: 0.5, duration: const Duration(milliseconds: 200));
-      }
-    });
+    _revealChip();
     // Đưa các điểm vừa lọc vào khung nhìn.
     final points = _filteredPoints;
     if (value == 'all' || points.isEmpty) {
       _mapController.fitCamera(_islandFit);
     } else {
-      _mapController.fitCamera(CameraFit.coordinates(
+      _fitPoints(points);
+    }
+  }
+
+  /// Hiện đúng danh sách khách vừa lọc ở tab Dịch vụ. Một nơi thì mở luôn nơi đó.
+  void _showPicked(PickedPlaces picked) {
+    _searchFocus.unfocus();
+    setState(() {
+      _picked = picked;
+      _filter = 'picked';
+      final points = _filteredPoints;
+      _selected = points.length == 1 ? points.single : null;
+    });
+    _revealChip();
+    if (_selected case final p?) {
+      _mapController.move(p.position, 15.5, offset: const Offset(0, -90));
+    } else if (_filteredPoints case final points when points.isNotEmpty) {
+      _fitPoints(points);
+    }
+  }
+
+  /// Nhóm đang chọn luôn nhìn thấy trên hàng nút.
+  void _revealChip() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (_chipKey.currentContext case final chip?) {
+        Scrollable.ensureVisible(chip, alignment: 0.5, duration: const Duration(milliseconds: 200));
+      }
+    });
+  }
+
+  void _fitPoints(List<MapPoint> points) => _mapController.fitCamera(CameraFit.coordinates(
         coordinates: [for (final p in points) p.position],
         padding: const EdgeInsets.fromLTRB(40, 170, 165, 110),
         maxZoom: 15.5,
       ));
+
+  /// Khách bấm tìm: một nơi thì mở luôn, nhiều nơi thì đưa hết vào khung nhìn.
+  void _showResults() {
+    _searchFocus.unfocus();
+    if (!_searching) return;
+    final points = _filteredPoints;
+    if (points.length == 1) return _selectPoint(points.single);
+    setState(() => _selected = null);
+    _fitPoints(points);
+  }
+
+  /// Bấm vào cụm: phóng to vừa đủ để các điểm tách ra. Các điểm gần như trùng chỗ
+  /// thì phóng to mấy cũng dính nhau, nên mở danh sách để chọn.
+  void _openGroup(List<MapPoint> group) {
+    _searchFocus.unfocus();
+    final before = _mapController.camera.zoom;
+    final spread = [
+      for (final a in group) for (final b in group) _distanceMeters(a.position, b.position),
+    ].reduce(math.max);
+    if (spread > inseparableMeters) {
+      setState(() {
+        _following = false;
+        _selected = null;
+      });
+      _mapController.fitCamera(CameraFit.coordinates(
+        coordinates: [for (final p in group) p.position],
+        padding: const EdgeInsets.fromLTRB(50, 180, 90, 120),
+        maxZoom: MapConfig.maxZoom,
+      ));
+      if (_mapController.camera.zoom > before + 0.3) return;
     }
+    _sheet((sheet) => [
+          _sheetTitle(say('${group.length} địa điểm ở đây', '${group.length} places here')),
+          for (final p in group)
+            _pointTile(p, () {
+              Navigator.pop(sheet);
+              _selectPoint(p);
+            }),
+        ]);
   }
 
   void _selectPoint(MapPoint point) {
     _searchFocus.unfocus();
-    _search.clear();
+    SearchKeyword.clear();
     setState(() {
       _selected = point;
       if (!_filteredPoints.contains(point)) _filter = 'all';
@@ -108,66 +207,117 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
     padding: const EdgeInsets.fromLTRB(12, 130, 52, 100),
   );
 
-  void _fitRoute(LatLng from, LatLng to) {
-    final bounds = LatLngBounds.fromPoints(_routePath ?? [from, to]);
+  void _fitRoute() {
+    final from = _userLocation, to = _navigatingTo;
+    if (from == null || to == null) return;
+    setState(() => _following = false);
+    final bounds = LatLngBounds.fromPoints(_route?.path ?? [from, to.position]);
     _mapController.fitCamera(
-      CameraFit.bounds(bounds: bounds, padding: const EdgeInsets.all(80)),
+      // Chừa chỗ cho ô tìm kiếm ở trên và bảng thông tin ở dưới.
+      CameraFit.bounds(bounds: bounds, padding: const EdgeInsets.fromLTRB(45, 150, 45, 330), maxZoom: 17),
     );
   }
 
+  /// Đưa chấm vị trí vào khoảng trống phía trên bảng chỉ đường.
+  void _centerOnUser() {
+    if (_userLocation case final here?) {
+      _mapController.move(here, math.max(_mapController.camera.zoom, 16.5), offset: const Offset(0, -90));
+    }
+  }
+
+  void _toggleFollow() {
+    if (_following) return _fitRoute();
+    setState(() => _following = true);
+    _centerOnUser();
+  }
+
+  void _findRoute() {
+    final here = _userLocation, to = _navigatingTo;
+    if (here == null || to == null) return;
+    _routedFrom = here;
+    // Tính ngay trong máy nên có mạng hay không cũng như nhau.
+    _route = OfflineRouter.findRoute(here, to.position, mode: _mode);
+  }
+
+  void _setMode(TravelMode mode) {
+    setState(() {
+      _mode = mode;
+      _findRoute();
+    });
+    _fitRoute();
+  }
+
   Future<void> _startNavigation(MapPoint point) async {
+    _clearRoute();
     setState(() {
       _locating = true;
       _navigatingTo = point;
       _selected = null;
-      _routePath = null;
-      _routeDistance = null;
-      _isOsrmRoute = false;
     });
 
     try {
-      final userPos = await LocationService.getCurrentPosition();
-      if (userPos != null && mounted) {
-        // Hiện ngay đường đi offline, không phải chờ mạng.
-        final offlineRoute = OfflineRouter.findRoute(userPos, point.position);
-        setState(() {
-          _userLocation = userPos;
-          _routePath = offlineRoute?.$1;
-          _routeDistance = offlineRoute?.$2;
-          _locating = false;
-        });
-        _fitRoute(userPos, point.position);
-
-        // Có mạng thì thay bằng đường chính xác từ OSRM.
-        final online = await OsrmRouter.findRoute(userPos, point.position);
-        if (online != null && mounted && _navigatingTo?.id == point.id) {
-          setState(() {
-            _routePath = online.path;
-            _routeDistance = online.distanceMeters;
-            _isOsrmRoute = true;
-          });
-          _fitRoute(userPos, point.position);
-        }
-      }
+      final pos = await LocationService.getPosition();
+      // Khách có thể đã đóng hoặc chọn điểm khác trong lúc chờ.
+      if (!mounted || _navigatingTo?.id != point.id) return;
+      if (pos == null) return _locationFailed();
+      setState(() {
+        _locating = false;
+        _userLocation = LatLng(pos.latitude, pos.longitude);
+        _accuracy = pos.accuracy;
+        _findRoute();
+      });
+      _fitRoute();
+      _tracking?.cancel();
+      // Mất tín hiệu giữa chừng thì giữ vị trí cuối cùng.
+      _tracking = LocationService.watch().listen(_moved, onError: (_) {});
     } catch (e) {
-      if (!mounted) return;
-      setState(() => _locating = false);
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Không lấy được vị trí. Vui lòng cho phép truy cập GPS.'),
-          backgroundColor: AppColors.red,
-        ),
-      );
+      if (mounted) _locationFailed();
     }
+  }
+
+  void _moved(Position pos) {
+    if (!mounted || _navigatingTo == null) return;
+    // Bỏ lần đo kém hơn hẳn lần trước, để chấm vị trí không nhảy lung tung.
+    if (pos.accuracy > 80 && pos.accuracy > _accuracy) return;
+    final here = LatLng(pos.latitude, pos.longitude);
+    setState(() {
+      _userLocation = here;
+      _accuracy = pos.accuracy;
+      if (_routedFrom == null || _distanceMeters(_routedFrom!, here) >= 8) _findRoute();
+    });
+    if (_following) _centerOnUser();
+  }
+
+  void _locationFailed() {
+    setState(() {
+      _locating = false;
+      _userLocation = null;
+    });
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(say(
+            'Chưa bắt được vị trí. Bạn bật định vị, cho phép app dùng vị trí, ra chỗ thoáng rồi thử lại.',
+            'Could not find your location. Turn on location, allow the app to use it, move to an open area and try again.')),
+        backgroundColor: AppColors.red,
+      ),
+    );
+  }
+
+  /// Bỏ đường đang chỉ và ngừng theo dõi vị trí.
+  void _clearRoute() {
+    _tracking?.cancel();
+    _tracking = null;
+    _navigatingTo = null;
+    _route = null;
+    _routedFrom = null;
+    _following = false;
+    _locating = false;
   }
 
   void _stopNavigation() {
     setState(() {
-      _navigatingTo = null;
+      _clearRoute();
       _userLocation = null;
-      _routePath = null;
-      _routeDistance = null;
-      _isOsrmRoute = false;
     });
     _mapController.fitCamera(_islandFit);
   }
@@ -196,17 +346,9 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
 
   static String _formatDistance(double meters) => formatMeters(meters);
 
-  static String _formatTime(double meters, double speedKmh) {
-    final minutes = (meters / 1000 / speedKmh * 60).round();
-    if (minutes < 1) return '< 1 phút';
-    if (minutes < 60) return '$minutes phút';
-    final h = minutes ~/ 60;
-    final m = minutes % 60;
-    return m > 0 ? '${h}h${m}p' : '$h giờ';
-  }
-
   bool _mapReady = false;
-  final _search = TextEditingController();
+  final _search = KeywordController();
+  late String _keyword = _search.text;
   final _searchFocus = FocusNode();
 
   @override
@@ -214,9 +356,13 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
     super.initState();
     MapFocus.pointId.addListener(_applyFocus);
     MapFocus.layer.addListener(_applyFocus);
+    MapFocus.picked.addListener(_applyFocus);
+    MapFocus.results.addListener(_applyFocus);
     Favorites.instance.addListener(_changed);
-    MapPoints.instance.addListener(_pointsChanged);
-    _search.addListener(_changed);
+    // Báo cả khi điểm trên bản đồ đổi, vì cơ sở và điểm dùng chung dữ liệu.
+    Places.instance.addListener(_pointsChanged);
+    _results = findSpots(_search.text);
+    _search.addListener(_keywordChanged);
     _searchFocus.addListener(_changed);
   }
 
@@ -224,12 +370,27 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
     if (mounted) setState(() {});
   }
 
+  void _keywordChanged() {
+    if (!mounted) return;
+    setState(() {
+      // Gõ câu mới thì thôi hiện danh sách cũ. Chỉ chạm vào ô, hoặc từ khoá tự xoá khi mở một nơi, thì giữ.
+      if (_filter == 'picked' && _search.text != _keyword && _search.text.trim().isNotEmpty) _filter = 'all';
+      _keyword = _search.text;
+      _results = findSpots(_search.text);
+      if (_searching) {
+        _filter = 'all';
+        if (!_filteredPoints.contains(_selected)) _selected = null;
+      }
+    });
+  }
+
   /// Admin vừa thêm, sửa hoặc xoá điểm: cập nhật cả điểm đang chọn.
   void _pointsChanged() {
     if (!mounted) return;
     setState(() {
+      _results = findSpots(_search.text);
       _selected = mapPoints.where((p) => p.id == _selected?.id).firstOrNull;
-      if (!_filters.followedBy(_moreFilters).any((f) => f.$1 == _filter)) _filter = 'all';
+      if (_filter != 'picked' && !_filters.followedBy(_moreFilters).any((f) => f.$1 == _filter)) _filter = 'all';
     });
   }
 
@@ -238,32 +399,46 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
     if (!_mapReady || !mounted) return;
     if (MapFocus.layer.value case final layer?) {
       MapFocus.layer.value = null;
-      _navigatingTo = null;
-      _routePath = null;
+      _clearRoute();
       _setFilter(mapLayers.containsKey(layer) ? layer : 'all');
+    }
+    if (MapFocus.picked.value case final picked?) {
+      MapFocus.picked.value = null;
+      _clearRoute();
+      _showPicked(picked);
+    }
+    if (MapFocus.results.value) {
+      MapFocus.results.value = false;
+      _clearRoute();
+      _showResults();
     }
     final id = MapFocus.pointId.value;
     if (id == null) return;
+    final directions = MapFocus.directions;
+    MapFocus.directions = false;
     final point = mapPoints.where((p) => p.id == id).firstOrNull;
     MapFocus.pointId.value = null;
     if (point == null) return;
+    SearchKeyword.clear();
     setState(() {
       _filter = 'all';
-      _navigatingTo = null;
-      _routePath = null;
-      _routeDistance = null;
-      _isOsrmRoute = false;
+      _clearRoute();
       _selected = point;
     });
     _mapController.move(point.position, math.max(_mapController.camera.zoom, 15.5), offset: const Offset(0, -90));
+    // Đảo Bé phải đi tàu: chỉ mở bảng có nút xem bến.
+    if (directions && !point.needsBoat) _startNavigation(point);
   }
 
   @override
   void dispose() {
+    _tracking?.cancel();
     MapFocus.pointId.removeListener(_applyFocus);
     MapFocus.layer.removeListener(_applyFocus);
+    MapFocus.picked.removeListener(_applyFocus);
+    MapFocus.results.removeListener(_applyFocus);
     Favorites.instance.removeListener(_changed);
-    MapPoints.instance.removeListener(_pointsChanged);
+    Places.instance.removeListener(_pointsChanged);
     _search.dispose();
     _searchFocus.dispose();
     super.dispose();
@@ -272,7 +447,11 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
   @override
   Widget build(BuildContext context) {
     super.build(context);
+    return ValueListenableBuilder(
+        valueListenable: AppLanguage.changes, builder: (context, _, __) => _page(context));
+  }
 
+  Widget _page(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.ground,
       resizeToAvoidBottomInset: false,
@@ -283,6 +462,7 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
             FlutterMap(
               mapController: _mapController,
               options: MapOptions(
+                initialCenter: MapConfig.islandBounds.center,
                 initialCameraFit: _islandFit,
                 onMapReady: () {
                   _mapReady = true;
@@ -294,6 +474,9 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
                 cameraConstraint: CameraConstraint.containCenter(
                   bounds: MapConfig.bounds,
                 ),
+                onPositionChanged: (_, byHand) {
+                  if (byHand && _following) setState(() => _following = false);
+                },
                 onTap: (_, __) {
                   _searchFocus.unfocus();
                   setState(() => _selected = null);
@@ -316,20 +499,24 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
                 ),
                 PlaceMarkers(
                   points: _filteredPoints,
-                  selectedId: _selected?.id,
-                  keepAll: _filter != 'all',
+                  selectedId: _navigatingTo?.id ?? _selected?.id,
                   onTap: _selectPoint,
+                  onTapGroup: _openGroup,
                 ),
-                if (_routePath != null && _routePath!.length >= 2)
+                if (_route case final route?)
                   PolylineLayer(
                     polylines: [
-                      Polyline(
-                        points: _routePath!,
-                        color: AppColors.teal,
-                        strokeWidth: 5,
-                        borderColor: AppColors.teal.withValues(alpha: 0.3),
-                        borderStrokeWidth: 2,
-                      ),
+                      for (final leg in route.legs)
+                        Polyline(
+                          points: leg.points,
+                          color: AppColors.teal,
+                          strokeWidth: 5,
+                          // Nét đứt: xe không vào được, phải đi bộ.
+                          pattern:
+                              leg.offRoad ? StrokePattern.dashed(segments: const [9, 8]) : const StrokePattern.solid(),
+                          borderColor: AppColors.teal.withValues(alpha: 0.3),
+                          borderStrokeWidth: leg.offRoad ? 0 : 2,
+                        ),
                     ],
                   ),
                 if (_userLocation != null)
@@ -369,7 +556,11 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
                   Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: _buildSearch()),
                   const SizedBox(height: 10),
                   if (_searchFocus.hasFocus && _search.text.trim().isNotEmpty)
-                    Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: _buildResults())
+                    // Coi khung kết quả là một phần của ô tìm. Thiếu dòng này thì trên trình duyệt điện thoại,
+                    // ngón tay vừa chạm là bàn phím đóng, khung biến mất trước khi kịp nhấc tay để mở địa điểm.
+                    TextFieldTapRegion(
+                      child: Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: _buildResults()),
+                    )
                   else
                     _buildFilterChips(),
                 ],
@@ -389,9 +580,13 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     child: Row(
                       children: [
-                        if (_navigatingTo == null) _buildListButton(),
-                        const Spacer(),
-                        _roundButton(LucideIcons.locateFixed, 'Vị trí của tôi', _locate),
+                        Expanded(
+                          child: _navigatingTo == null
+                              ? Align(alignment: Alignment.centerLeft, child: _buildListButton())
+                              : const SizedBox.shrink(),
+                        ),
+                        const SizedBox(width: 8),
+                        _roundButton(LucideIcons.locateFixed, say('Vị trí của tôi', 'My location'), _locate),
                       ],
                     ),
                   ),
@@ -427,22 +622,21 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
   final _chipKey = GlobalKey();
 
   static const _islands = [
-    ('Đảo Lớn', LatLng(15.3815, 109.1170), 14.2),
-    ('Đảo Bé', LatLng(15.4285, 109.0805), 15.6),
+    ('Đảo Lớn', 'Main island', LatLng(15.3815, 109.1170), 14.2),
+    ('Đảo Bé', 'Đảo Bé', LatLng(15.4285, 109.0805), 15.6),
   ];
 
   /// Chỉ hiện những lớp đang có điểm.
   List<(String, String)> get _filters => [
-        ('all', 'Tất cả'),
+        ('all', say('Tất cả', 'All')),
         for (final e in mapLayers.entries)
-          if (mapPoints.any((p) => p.category == e.key)) (e.key, e.value.label),
-        ('saved', 'Đã lưu'),
+          if (mapPoints.any((p) => p.category == e.key)) (e.key, layerTitle(e.key)),
+        ('saved', say('Đã lưu', 'Saved')),
       ];
 
   /// Bộ lọc ít dùng hơn, chỉ nằm trong bảng "Bộ lọc bản đồ".
   List<(String, String)> get _moreFilters => [
-        ('audio', 'Có bài nghe'),
-        if (mapPoints.any((p) => p.isOpen() != null)) ('open', 'Đang mở cửa'),
+        if (mapPoints.any((p) => p.isOpen() != null)) ('open', say('Đang mở cửa', 'Open now')),
       ];
 
   Widget _buildFilterChips() {
@@ -452,13 +646,14 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
       child: Row(
         spacing: 8,
         children: [
+          if (_filter == 'picked') _pickedChip(),
           for (final (value, label) in [..._filters, ..._moreFilters.where((f) => f.$1 == _filter)])
             Pressable(
               key: value == _filter ? _chipKey : null,
               onTap: () => _setFilter(value),
               selected: value == _filter,
               child: Container(
-                constraints: const BoxConstraints(minHeight: 40),
+                constraints: const BoxConstraints(minHeight: 44),
                 alignment: Alignment.center,
                 padding: const EdgeInsets.symmetric(horizontal: 15),
                 decoration: BoxDecoration(
@@ -481,6 +676,41 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
     );
   }
 
+  /// Đang chỉ xem danh sách từ tab Dịch vụ. Bấm để bỏ và xem lại tất cả.
+  Widget _pickedChip() {
+    final label = _picked?.label ?? '';
+    return Pressable(
+      key: _chipKey,
+      onTap: () => _setFilter('all'),
+      selected: true,
+      label: say('Đang lọc: $label. Bấm để bỏ lọc', 'Filter: $label. Tap to remove'),
+      child: ExcludeSemantics(
+        child: Container(
+          constraints: BoxConstraints(minHeight: 44, maxWidth: MediaQuery.sizeOf(context).width - 72),
+          padding: const EdgeInsets.fromLTRB(15, 0, 11, 0),
+          decoration: BoxDecoration(
+            color: AppColors.teal,
+            borderRadius: BorderRadius.circular(20),
+            boxShadow: AppShadows.card,
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Flexible(
+                child: Text(label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Colors.white)),
+              ),
+              const SizedBox(width: 6),
+              const Icon(LucideIcons.x, size: 16, color: Colors.white),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _buildSearch() {
     return Container(
       height: 52,
@@ -498,29 +728,32 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
               controller: _search,
               focusNode: _searchFocus,
               textInputAction: TextInputAction.search,
-              onSubmitted: (_) {
-                final found = _searchPoints();
-                if (found.isNotEmpty) _selectPoint(found.first);
-              },
+              onSubmitted: (_) => _showResults(),
               style: const TextStyle(fontSize: 14, color: AppColors.text),
-              decoration: const InputDecoration(
-                hintText: 'Tìm trên bản đồ Lý Sơn',
-                hintStyle: TextStyle(fontSize: 14, color: AppColors.muted),
+              decoration: InputDecoration(
+                hintText: say('Tìm trên bản đồ Lý Sơn', 'Search the Lý Sơn map'),
+                hintStyle: const TextStyle(fontSize: 14, color: AppColors.muted),
+                // Cả thanh đã là một khung trắng, ô chữ không vẽ thêm khung nữa.
                 filled: false,
-                contentPadding: EdgeInsets.symmetric(horizontal: 12),
+                border: InputBorder.none,
+                enabledBorder: InputBorder.none,
+                contentPadding: const EdgeInsets.symmetric(horizontal: 12),
               ),
             ),
           ),
           if (_search.text.isNotEmpty)
             Pressable(
-              onTap: _search.clear,
-              label: 'Xoá chữ đã gõ',
+              onTap: () {
+                _search.clear();
+                if (_filter == 'picked') _setFilter('all');
+              },
+              label: say('Xoá chữ đã gõ', 'Clear search'),
               child: const SizedBox.square(dimension: 44, child: Icon(LucideIcons.x, size: 18, color: AppColors.muted)),
             ),
           const SizedBox(height: 24, child: VerticalDivider(width: 1, color: AppColors.border)),
           Pressable(
             onTap: _showOptions,
-            label: 'Bộ lọc bản đồ',
+            label: say('Bộ lọc bản đồ', 'Map filters'),
             child: const SizedBox.square(
               dimension: 52,
               child: Icon(LucideIcons.slidersHorizontal, size: 19, color: AppColors.teal),
@@ -531,50 +764,74 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
     );
   }
 
-  List<MapPoint> _searchPoints() =>
-      mapPoints
-      .where((p) => matchesVi('${p.name} ${mapLayers[p.category]?.label} ${p.description}', _search.text))
-      .toList();
-
   Widget _buildResults() {
-    final query = _search.text;
-    final found = _searchPoints();
-    final unpinned = sights.where((s) => !_pinned(s.id) && matchesVi('${s.name} ${s.sub}', query)).toList();
+    final pinned = [for (final s in _found) if (s.point case final p?) p];
+    final unpinned = _found.where((s) => s.point == null).toList();
+    final similar = _results?.similar ?? const <Spot>[];
     return Material(
       color: AppColors.surface,
       borderRadius: BorderRadius.circular(16),
       clipBehavior: Clip.antiAlias,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          for (final p in found.take(5)) _pointTile(p, () => _selectPoint(p)),
-          for (final s in unpinned) _unpinnedTile(s, () => _openSight(s)),
-          if (found.isEmpty && unpinned.isEmpty)
-            const Padding(
-              padding: EdgeInsets.fromLTRB(16, 14, 16, 4),
-              child: Text('Không thấy trên bản đồ', style: TextStyle(fontSize: 14, color: AppColors.muted)),
-            ),
-          TextButton(
-            onPressed: () {
-              _searchFocus.unfocus();
-              context.push('/search');
-            },
-            child: const Text('Tìm quán ăn, chỗ ở'),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxHeight: 340),
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (_results case final r? when r.query.detailed || r.noPrice > 0)
+                Padding(padding: const EdgeInsets.fromLTRB(16, 12, 16, 0), child: SearchNotes(r)),
+              if (pinned.length > 1)
+                TextButton.icon(
+                  onPressed: _showResults,
+                  icon: const Icon(LucideIcons.map, size: 17),
+                  label: Text(say('Xem ${pinned.length} nơi trên bản đồ', 'Show ${pinned.length} places on the map')),
+                ),
+              for (final s in _found.where((s) => s.point != null).take(5))
+                _pointTile(s.point!, () => _selectPoint(s.point!), fact: _results!.factOf(s)),
+              for (final s in unpinned.take(3)) _unpinnedTile(s, () => _openDetail(s), fact: _results!.factOf(s)),
+              if (_found.isEmpty && similar.isNotEmpty) ...[
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 14, 16, 2),
+                  child: Text(similarTitle(),
+                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.muted)),
+                ),
+                for (final s in similar.take(3))
+                  s.point == null
+                      ? _unpinnedTile(s, () => _openDetail(s), fact: _results!.factOf(s))
+                      : _pointTile(s.point!, () => _selectPoint(s.point!), fact: _results!.factOf(s)),
+              ],
+              if (_found.isEmpty && similar.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Text(say('Không tìm thấy kết quả', 'Nothing found'),
+                      style: const TextStyle(fontSize: 14, color: AppColors.muted)),
+                )
+              else if (pinned.length > 5 || unpinned.length > 3)
+                TextButton(
+                  onPressed: () {
+                    _searchFocus.unfocus();
+                    context.push('/search');
+                  },
+                  child: Text(say('Xem cả ${_found.length} kết quả', 'See all ${_found.length} results')),
+                ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
 
   double? _away(MapPoint p) => _userLocation == null ? null : _distanceMeters(_userLocation!, p.position);
 
-  Widget _pointTile(MapPoint p, VoidCallback onTap) => ListTile(
+  /// [fact] là điều khách vừa hỏi tới: cách cảng bao xa, giá bao nhiêu.
+  Widget _pointTile(MapPoint p, VoidCallback onTap, {String fact = ''}) => ListTile(
         onTap: onTap,
         leading: Icon(pointIcon(p), size: 20, color: mapLayers[p.category]?.color ?? AppColors.teal),
-        title: Text(p.name, style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w600)),
+        title: Text(p.shownName, style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w600)),
         subtitle: Text(
-          sightById(p.id)?.area ??
-              '${mapLayers[p.category]?.label ?? ''}${MapConfig.onSmallIsland(p.position) ? ' · Đảo Bé' : ''}',
+          (sightById(p.id)?.shownArea ??
+                  '${p.layerName}${MapConfig.onSmallIsland(p.position) ? ' · Đảo Bé' : ''}') +
+              (fact.isEmpty ? '' : '\n$fact'),
           style: const TextStyle(fontSize: 13, color: AppColors.muted),
         ),
         trailing: switch (_away(p)) {
@@ -586,16 +843,17 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
         },
       );
 
-  Widget _unpinnedTile(Sight s, VoidCallback onTap) => ListTile(
+  Widget _unpinnedTile(Spot s, VoidCallback onTap, {String fact = ''}) => ListTile(
         onTap: onTap,
         leading: const Icon(LucideIcons.mapPinOff, size: 20, color: AppColors.muted),
-        title: Text(s.name, style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w600)),
-        subtitle: const Text('Chưa có vị trí trên bản đồ', style: TextStyle(fontSize: 13, color: AppColors.muted)),
+        title: Text(s.shownName, style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w600)),
+        subtitle: Text('${s.kindName} · ${say('Chưa có vị trí trên bản đồ', 'No map location yet')}${fact.isEmpty ? '' : '\n$fact'}',
+            style: const TextStyle(fontSize: 13, color: AppColors.muted)),
       );
 
-  void _openSight(Sight s) {
+  void _openDetail(Spot s) {
     _searchFocus.unfocus();
-    context.push('/sight/${s.id}');
+    if (s.route case final route?) context.push(route);
   }
 
   Future<void> _sheet(List<Widget> Function(BuildContext sheet) children) => showModalBottomSheet<void>(
@@ -607,7 +865,12 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
         builder: (sheet) => SafeArea(
           child: SingleChildScrollView(
             padding: const EdgeInsets.only(bottom: 16),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children(sheet)),
+            // Nút đổi thứ tiếng nằm ngay trong bảng nên bảng cũng phải đổi theo.
+            child: ValueListenableBuilder(
+              valueListenable: AppLanguage.changes,
+              builder: (_, __, ___) =>
+                  Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children(sheet)),
+            ),
           ),
         ),
       );
@@ -623,13 +886,13 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
     if (near) points.sort((a, b) => _away(a)!.compareTo(_away(b)!));
     final unpinned = _unpinned;
     _sheet((sheet) => [
-          _sheetTitle(near ? 'Địa điểm gần tôi' : 'Địa điểm'),
+          _sheetTitle(near ? say('Địa điểm gần tôi', 'Places near me') : say('Địa điểm', 'Places')),
           if (near)
-            const Padding(
-              padding: EdgeInsets.fromLTRB(18, 0, 18, 6),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(18, 0, 18, 6),
               child: Text(
-                'Khoảng cách tính theo đường chim bay.',
-                style: TextStyle(fontSize: 13, color: AppColors.muted),
+                say('Khoảng cách tính theo đường chim bay.', 'Distances are in a straight line.'),
+                style: const TextStyle(fontSize: 13, color: AppColors.muted),
               ),
             )
           else if (points.length > 1)
@@ -642,7 +905,7 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
                   if (mounted && _userLocation != null) _showList();
                 },
                 icon: const Icon(LucideIcons.locateFixed, size: 17),
-                label: const Text('Xếp theo khoảng cách'),
+                label: Text(say('Xếp theo khoảng cách', 'Sort by distance')),
               ),
             ),
           for (final p in points)
@@ -650,17 +913,24 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
               Navigator.pop(sheet);
               _selectPoint(p);
             }),
+          if (points.isNotEmpty && unpinned.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(18, 16, 18, 4),
+              child: Text(say('Chưa có vị trí (${unpinned.length})', 'No map location yet (${unpinned.length})'),
+                  style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+            ),
           for (final s in unpinned)
             _unpinnedTile(s, () {
               Navigator.pop(sheet);
-              _openSight(s);
+              _openDetail(s);
             }),
           if (points.isEmpty && unpinned.isEmpty)
-            const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
               child: Text(
-                'Chưa có địa điểm nào trong mục này. Để lưu một điểm, bấm hình trái tim ở điểm đó.',
-                style: TextStyle(fontSize: 14, height: 1.5, color: AppColors.muted),
+                say('Chưa có địa điểm nào trong mục này. Để lưu một điểm, bấm hình trái tim ở điểm đó.',
+                    'Nothing here yet. To save a place, tap the heart on it.'),
+                style: const TextStyle(fontSize: 14, height: 1.5, color: AppColors.muted),
               ),
             ),
         ]);
@@ -668,7 +938,7 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
 
   void _showOptions() {
     _sheet((sheet) => [
-          _sheetTitle('Bộ lọc bản đồ'),
+          _sheetTitle(say('Bộ lọc bản đồ', 'Map filters')),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 18),
             child: Wrap(
@@ -697,7 +967,7 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
                 _mapController.fitCamera(_islandFit);
               },
               icon: const Icon(LucideIcons.maximize, size: 17),
-              label: const Text('Xem cả đảo'),
+              label: Text(say('Xem cả đảo', 'Show whole island')),
             ),
           ),
           const SizedBox(height: 10),
@@ -706,7 +976,7 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
             child: Row(
               spacing: 10,
               children: [
-                for (final (label, center, zoom) in _islands)
+                for (final (label, english, center, zoom) in _islands)
                   Expanded(
                     child: OutlinedButton(
                       onPressed: () {
@@ -714,25 +984,26 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
                         setState(() => _selected = null);
                         _mapController.move(center, zoom);
                       },
-                      child: Text(label),
+                      child: Text(say(label, english)),
                     ),
                   ),
               ],
             ),
           ),
           const SizedBox(height: 14),
-          const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 18),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 18),
             child: Row(
               children: [
-                Icon(LucideIcons.circleCheck, size: 17, color: AppColors.greenDark),
-                SizedBox(width: 8),
+                const Icon(LucideIcons.circleCheck, size: 17, color: AppColors.greenDark),
+                const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    'Bản đồ đảo có sẵn trong app.',
-                    style: TextStyle(fontSize: 13, color: AppColors.greenDark),
+                    say('Bản đồ đảo có sẵn trong app.', 'The island map works offline.'),
+                    style: const TextStyle(fontSize: 13, color: AppColors.greenDark),
                   ),
                 ),
+                const LanguageSwitch(),
               ],
             ),
           ),
@@ -740,11 +1011,16 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
   }
 
   Widget _buildListButton() {
-    final count = _filteredPoints.length + (_filter == 'saved' ? _unpinned.length : 0);
+    final pinned = _filteredPoints.length;
+    final count = pinned + (_filter == 'saved' || _filter == 'picked' ? _unpinned.length : 0);
+    // Từ Dịch vụ sang: nói rõ mấy nơi đã ghim, để khớp với số cơ sở khách vừa thấy.
+    final text = _filter == 'picked' && pinned < count
+        ? say('$pinned/$count nơi có vị trí', '$pinned of $count on the map')
+        : say('$count địa điểm', count == 1 ? '1 place' : '$count places');
     return Pressable(
       onTap: _showList,
       child: Container(
-        constraints: const BoxConstraints(minHeight: 40),
+        constraints: const BoxConstraints(minHeight: 44),
         padding: const EdgeInsets.symmetric(horizontal: 13),
         decoration: BoxDecoration(
           color: AppColors.surface,
@@ -756,7 +1032,12 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
           children: [
             const Icon(LucideIcons.list, size: 17, color: AppColors.teal),
             const SizedBox(width: 8),
-            Text('$count địa điểm', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
+            Flexible(
+              child: Text(text,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
+            ),
             const SizedBox(width: 10),
             const Icon(LucideIcons.chevronUp, size: 16, color: AppColors.teal),
           ],
@@ -791,10 +1072,13 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
     setState(() => _locating = false);
     if (pos == null) {
       messenger.showSnackBar(
-        const SnackBar(content: Text('Không lấy được vị trí. Hãy cho phép app dùng vị trí rồi thử lại.')),
+        SnackBar(
+            content: Text(say('Không lấy được vị trí. Hãy cho phép app dùng vị trí rồi thử lại.',
+                'Could not get your location. Allow the app to use it and try again.'))),
       );
     } else if (!MapConfig.bounds.contains(pos)) {
-      messenger.showSnackBar(const SnackBar(content: Text('Bạn đang ở ngoài khu vực đảo Lý Sơn.')));
+      messenger.showSnackBar(SnackBar(
+          content: Text(say('Bạn đang ở ngoài khu vực đảo Lý Sơn.', 'You are outside the Lý Sơn area.'))));
     } else {
       setState(() => _userLocation = pos);
       _mapController.move(pos, math.max(_mapController.camera.zoom, 14.5));
@@ -803,7 +1087,6 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
 
   Widget _buildNavigationPanel() {
     final point = _navigatingTo!;
-    const color = AppColors.teal;
 
     if (_locating) {
       return Container(
@@ -824,9 +1107,10 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Text('Đang xác định vị trí...', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
+                  Text(say('Đang xác định vị trí...', 'Finding your location...'),
+                      style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
                   const SizedBox(height: 2),
-                  Text(point.name, style: TextStyle(fontSize: 13, color: AppColors.muted)),
+                  Text(point.shownName, style: TextStyle(fontSize: 13, color: AppColors.muted)),
                 ],
               ),
             ),
@@ -852,7 +1136,7 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('Không lấy được vị trí GPS', style: TextStyle(fontSize: 14, color: AppColors.muted)),
+            Text(say('Không lấy được vị trí GPS', 'No GPS location'), style: TextStyle(fontSize: 14, color: AppColors.muted)),
             const SizedBox(height: 10),
             Row(
               children: [
@@ -867,7 +1151,7 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
                 Expanded(
                   child: ElevatedButton(
                     onPressed: _stopNavigation,
-                    child: const Text('Đóng'),
+                    child: Text(say('Đóng', 'Close')),
                   ),
                 ),
               ],
@@ -877,134 +1161,18 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
       );
     }
 
-    final dist = _routeDistance ?? _distanceMeters(_userLocation!, point.position);
-    final isRoadRoute = _routePath != null && _routePath!.length > 2;
-    final walkTime = _formatTime(dist, 4.5);
-    final bikeTime = _formatTime(dist, 20);
-
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(color: Colors.black.withValues(alpha: 0.12), blurRadius: 12, offset: const Offset(0, -2)),
-        ],
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Container(
-                width: 36,
-                height: 36,
-                decoration: BoxDecoration(
-                  color: color.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Icon(pointIcon(point), color: color, size: 20),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(
-                  point.name,
-                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-                ),
-              ),
-              Pressable(
-                onTap: _stopNavigation,
-                child: Container(
-                  width: 32,
-                  height: 32,
-                  decoration: BoxDecoration(
-                    color: AppColors.border,
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: const Icon(LucideIcons.x, size: 18, color: AppColors.muted),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 14),
-          Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              color: AppColors.ground,
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    children: [
-                      Icon(LucideIcons.ruler, size: 20, color: AppColors.teal),
-                      const SizedBox(height: 4),
-                      Text(
-                        _formatDistance(dist),
-                        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.teal),
-                      ),
-                      Text(
-                        _isOsrmRoute ? 'theo đường thực' : (isRoadRoute ? 'theo đường' : 'đường chim bay'),
-                        style: TextStyle(fontSize: 11, color: AppColors.muted),
-                      ),
-                    ],
-                  ),
-                ),
-                Container(width: 1, height: 40, color: AppColors.border),
-                Expanded(
-                  child: Column(
-                    children: [
-                      const Icon(LucideIcons.footprints, size: 20, color: AppColors.green),
-                      const SizedBox(height: 4),
-                      Text(
-                        walkTime,
-                        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.green),
-                      ),
-                      Text('đi bộ', style: TextStyle(fontSize: 11, color: AppColors.muted)),
-                    ],
-                  ),
-                ),
-                Container(width: 1, height: 40, color: AppColors.border),
-                Expanded(
-                  child: Column(
-                    children: [
-                      const Icon(LucideIcons.motorbike, size: 20, color: AppColors.teal),
-                      const SizedBox(height: 4),
-                      Text(
-                        bikeTime,
-                        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.teal),
-                      ),
-                      Text('xe máy', style: TextStyle(fontSize: 11, color: AppColors.muted)),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              Expanded(
-                child: OutlinedButton.icon(
-                  onPressed: () => _openGoogleMaps(point),
-                  icon: const Icon(LucideIcons.map, size: 18),
-                  label: const Text('Google Maps'),
-                ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: ElevatedButton.icon(
-                  onPressed: () => _startNavigation(point),
-                  icon: const Icon(LucideIcons.locateFixed, size: 18),
-                  label: const Text('Cập nhật'),
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
+    return RoutePanel(
+      point: point,
+      route: _route,
+      straight: _distanceMeters(_userLocation!, point.position),
+      accuracy: _accuracy,
+      mode: _mode,
+      following: _following,
+      onMode: _setMode,
+      onClose: _stopNavigation,
+      onGoogleMaps: () => _openGoogleMaps(point),
+      onFollow: _toggleFollow,
+      onRetry: () => _startNavigation(point),
     );
   }
 }

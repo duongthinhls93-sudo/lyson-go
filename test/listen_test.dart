@@ -5,12 +5,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lyson_go/core/theme/app_theme.dart';
 import 'package:lyson_go/features/listen/data/audio_guides.dart';
+import 'package:lyson_go/features/listen/data/stories.dart';
 import 'package:lyson_go/features/listen/screens/listen_list_screen.dart';
 import 'package:lyson_go/features/listen/screens/listen_screen.dart';
 import 'package:lyson_go/features/listen/services/guide_audio.dart';
 import 'package:lyson_go/features/listen/widgets/scan_frame.dart';
+import 'package:lyson_go/features/passport/data/passport.dart';
 import 'package:lyson_go/features/sights/data/sights.dart';
 import 'package:go_router/go_router.dart';
+
+import 'sight_names.dart';
 
 class _FakeAudio extends GuideAudio {
   final calls = <String>[];
@@ -53,15 +57,37 @@ Widget _app(String start, {double scale = 1, bool fromApp = true}) => MaterialAp
 void main() {
   test('mỗi bài nghe có điểm đến, file âm thanh và lời đọc khớp nguồn', () {
     final scripts = jsonDecode(File('tools/audio/scripts.json').readAsStringSync()) as Map<String, dynamic>;
+    final english = jsonDecode(File('tools/audio/scripts_en.json').readAsStringSync()) as Map<String, dynamic>;
     expect(audioGuides.map((g) => g.sightId), scripts.keys);
+    expect(audioGuides.map((g) => g.sightId), [for (final s in sights) s.id, for (final s in stories) s.id],
+        reason: 'điểm nào cũng có bài nghe');
+    expect(english.keys, scripts.keys);
     for (final g in audioGuides) {
-      expect(sightById(g.sightId), isNotNull, reason: g.sightId);
-      expect(sightById(g.sightId)!.sources, isNotEmpty);
+      final sources = sightById(g.sightId)?.sources ?? storyById(g.sightId)?.sources;
+      expect(sources, isNotEmpty, reason: g.sightId);
       for (final v in GuideVoice.values) {
         expect(File(g.assetFor(v)).lengthSync(), greaterThan(100000), reason: g.assetFor(v));
         expect(g.durationFor(v).inSeconds, inInclusiveRange(20, 120));
       }
       expect(g.transcript, scripts[g.sightId]);
+      final en = english[g.sightId] as Map<String, dynamic>;
+      expect([g.english.title, g.english.sub, g.english.transcript], [en['title'], en['sub'], en['text']]);
+      expect(g.english.transcript.length, g.transcript.length, reason: 'bản dịch phải đủ đoạn: ${g.sightId}');
+    }
+  });
+
+  test('mỗi câu chuyện có bài nghe, ảnh và điểm đến có thật', () {
+    for (final s in stories) {
+      expect(audioGuideFor(s.id), isNotNull, reason: s.id);
+      expect(sightById(s.id), isNull, reason: 'mã chuyện không được trùng mã điểm');
+      if (s.photoOf != null) expect(File(s.photo!.asset).existsSync(), isTrue);
+      for (final id in s.places) {
+        expect(sightById(id), isNotNull, reason: id);
+      }
+      expect(s.noteEn == null, s.note == null);
+      for (final x in s.sources) {
+        if (!x.isBook) expect(Uri.parse(x.url).scheme, 'https');
+      }
     }
   });
 
@@ -81,7 +107,7 @@ void main() {
       'https://duongthinhls93-sudo.github.io.example.com/lyson-go/#/listen/sight_tovo',
       'https://duongthinhls93-sudo.github.io/lyson-go/#/admin',
       listenUrl('khong_co'),
-      '${listenBaseUrl}../admin',
+      '$listenBaseUrl../admin',
     ]) {
       expect(sightIdFromQr(bad), isNull, reason: '$bad');
     }
@@ -146,6 +172,46 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
+    testWidgets('chọn English: cả trang nghe và danh sách sang tiếng Anh', (tester) async {
+      final opened = <(String, String)>[];
+      GuideAudio.create = (asset, title) {
+        opened.add((asset, title));
+        return _FakeAudio();
+      };
+      addTearDown(() => GuideVoice.chosen.value = GuideVoice.female);
+      tester.view.physicalSize = const Size(390, 9000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(_app('/listen/story_nuilua'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('English'));
+      await tester.pumpAndSettle();
+      expect(opened.last, ('assets/audio/story_nuilua_english.mp3', 'An Island Born of Fire'));
+      expect(find.text(audioGuideFor('story_nuilua')!.english.transcript.last), findsOneWidget);
+      expect(find.byTooltip('Play'), findsOneWidget);
+      expect(find.textContaining('Kokoro'), findsOneWidget);
+      // Không sót chữ Việt nào ngoài tên riêng, tên nguồn và nút đổi giọng.
+      const keep = ['Lý Sơn', 'Hoàng Sa', 'Thới Lới', 'Tò Vò', 'Giếng Tiền', 'Hòn Sỏi', 'Hòn Tai', 'Hòn Vung', 'Wikipedia', 'Znews', 'Nghiên cứu', 'Giọng', 'tò vò'];
+      final viet = RegExp('[àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ]', caseSensitive: false);
+      Iterable<String> left() => tester
+          .widgetList<Text>(find.byType(Text))
+          .map((t) => t.data ?? '')
+          .where((t) => viet.hasMatch(t) && !keep.any(t.contains));
+      expect(left(), isEmpty);
+      await tester.tap(find.text('More guides'));
+      await tester.pumpAndSettle();
+      expect(find.text('The Sailors of Hoàng Sa'), findsOneWidget);
+      expect(
+          left()
+              .where((t) => t != 'Tiếng Việt' && !audioGuides.any((g) => t.contains(g.english.title)))
+              .where((t) => viet.hasMatch(t.replaceAll(RegExp('$sightNames|Đảo Bé'), ''))),
+          isEmpty);
+      await tester.tap(find.text('Tiếng Việt'));
+      await tester.pumpAndSettle();
+      expect(find.text('Những người lính Hoàng Sa'), findsOneWidget);
+      expect(GuideVoice.chosen.value, GuideVoice.female);
+    });
+
     testWidgets('không phát được thì báo rõ và cho bấm lại', (tester) async {
       tester.view.physicalSize = const Size(390, 2000);
       tester.view.devicePixelRatio = 1;
@@ -162,8 +228,64 @@ void main() {
       expect(find.textContaining('Chưa phát được'), findsNothing);
     });
 
+    testWidgets('danh sách: xếp theo nhóm, lọc được, ghi bài đã nghe, có cảnh báo của điểm', (tester) async {
+      tester.view.physicalSize = const Size(390, 9000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      addTearDown(() => Passport.instance.replace(stamps: {}, heard: {}));
+      await tester.pumpWidget(_app('/listen'));
+      await tester.pumpAndSettle();
+      expect(find.text('Tất cả (${sights.length + stories.length})'), findsOneWidget);
+      for (final s in sights) {
+        expect(find.text(s.name), findsWidgets, reason: s.name);
+      }
+      Future<void> pick(String chip) async {
+        await tester.ensureVisible(find.textContaining(chip));
+        await tester.pumpAndSettle();
+        await tester.tap(find.textContaining(chip));
+        await tester.pumpAndSettle();
+      }
+
+      await pick('Dấu tích Hoàng Sa (');
+      expect(find.text('Âm Linh Tự và mộ lính Hoàng Sa'), findsOneWidget);
+      expect(find.text('Cổng Tò Vò'), findsNothing);
+      await pick('Tất cả (');
+      expect(find.textContaining('đã nghe'), findsNothing);
+      await tester.tap(find.text('Giếng Tiền'));
+      await tester.pumpAndSettle();
+      expect(find.text(sightById('sight_giengtien')!.notice!), findsOneWidget, reason: 'lời đọc dặn xem thông báo trong app');
+      await tester.tap(find.byTooltip('Nghe'));
+      audio.state.value = audio.state.value.copyWith(status: GuideStatus.ended);
+      await tester.pump();
+      await tester.tap(find.byTooltip('Quay lại'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('đã nghe'), findsOneWidget);
+    });
+
+    testWidgets('câu chuyện: mở từ danh sách, có trình phát, nguồn và lối tới điểm', (tester) async {
+      tester.view.physicalSize = const Size(390, 9000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(_app('/listen'));
+      await tester.pumpAndSettle();
+      expect(find.text('Câu chuyện của đảo'), findsOneWidget);
+      await tester.tap(find.text('Hòn đảo sinh ra từ lửa'));
+      await tester.pumpAndSettle();
+      expect(find.byTooltip('Nghe'), findsOneWidget);
+      expect(find.text('Lời kể'), findsOneWidget);
+      expect(find.text('Xem Cổng Tò Vò'), findsOneWidget);
+      expect(find.textContaining('Znews'), findsOneWidget);
+      expect(find.text('Xem ảnh, lưu ý và nguồn thông tin'), findsNothing);
+      await tester.tap(find.byTooltip('Nghe'));
+      await tester.pump();
+      expect(Passport.instance.heard, isEmpty, reason: 'mới nghe dở');
+      audio.state.value = audio.state.value.copyWith(status: GuideStatus.ended);
+      await tester.pump();
+      expect(Passport.instance.heard, {'story_nuilua'});
+    });
+
     testWidgets('mã của điểm chưa có bài nghe thì báo rõ', (tester) async {
-      await tester.pumpWidget(_app('/listen/sight_hangcau'));
+      await tester.pumpWidget(_app('/listen/sight_khongco'));
       await tester.pumpAndSettle();
       expect(find.text('Điểm này chưa có bài nghe'), findsOneWidget);
     });
@@ -180,7 +302,7 @@ void main() {
       await tester.pumpWidget(_app('/listen/sight_tovo', scale: 1.5, fromApp: false));
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
-      expect(find.text('Quét mã để nghe'), findsOneWidget);
+      expect(find.textContaining('Quét mã để nghe'), findsOneWidget);
       expect(find.byTooltip('Nghe'), findsNothing);
       expect(created, 0);
     });
@@ -195,13 +317,17 @@ void main() {
       }
     });
 
-    for (final path in ['/listen', '/listen/sight_toi']) {
+    for (final path in ['/listen', '/listen/sight_toi', '/listen/story_nuilua', '/listen/story_hoangsa']) {
       for (final scale in [1.0, 1.5]) {
         testWidgets('$path không tràn trên máy rộng 320, chữ ${scale}x', (tester) async {
           tester.view.physicalSize = const Size(320, 4000);
           tester.view.devicePixelRatio = 1;
           addTearDown(tester.view.reset);
           await tester.pumpWidget(_app(path, scale: scale));
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull);
+          GuideVoice.chosen.value = GuideVoice.english;
+          addTearDown(() => GuideVoice.chosen.value = GuideVoice.female);
           await tester.pumpAndSettle();
           expect(tester.takeException(), isNull);
         });

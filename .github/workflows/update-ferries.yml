@@ -1,7 +1,7 @@
 name: Update Ferry Schedule
 
 # Lấy lịch tàu hôm nay + 2 ngày tới từ cangsaky.com.vn và gửi thông báo đẩy khi
-# cảng báo không xuất tàu hoặc chạy lại.
+# cảng báo không xuất tàu, đổi lịch hoặc chạy lại.
 #
 # - Cả ngày: hẹn 2 giờ một lần (GitHub có thể chạy trễ hoặc bỏ lượt).
 # - Sáng sớm (giờ Việt Nam): cảng hay đăng tin khoảng 4–6 giờ. Hẹn nhiều mốc từ 2 giờ;
@@ -22,10 +22,14 @@ on:
         type: boolean
         default: false
       push_check:
-        description: 'Kiểm tra thông báo đẩy: none = chạy bình thường, check = thử quyền (không gửi), test = gửi thông báo thử tới các máy đã bật'
+        description: 'Kiểm tra thông báo đẩy: none = chạy bình thường, check = thử quyền (không gửi), test = gửi thông báo thử tới các máy đã bật, message = gửi nội dung ở ô bên dưới'
         type: choice
-        options: [none, check, test]
+        options: [none, check, test, message]
         default: none
+      message:
+        description: 'Nội dung tin tự viết, gửi tới MỌI máy đã bật thông báo (chỉ dùng khi chọn message)'
+        type: string
+        default: ''
 
 permissions:
   contents: write
@@ -53,7 +57,7 @@ jobs:
       - name: Install OCR (đọc chữ trong ảnh thông báo của cảng)
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-vie
+          sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-vie imagemagick
 
       - name: Test notice reader and push rules
         run: node --test tools/*.test.js
@@ -67,6 +71,14 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           node tools/watch_port.js $WATCH
+
+      - name: Tell the owner about new provider requests
+        # Trang cảng lỗi thì vẫn báo; phần này lỗi thì không làm hỏng lượt cập nhật lịch tàu.
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: node tools/partner_alert.js ${{ inputs.push_check == 'check' && '--check' || '' }}
 
       - name: Check push setup (chỉ khi chạy tay với push_check)
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.push_check != 'none' }}

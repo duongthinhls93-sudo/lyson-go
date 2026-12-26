@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../core/services/language.dart';
 import '../../../core/services/app_refresh.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/pressable.dart';
@@ -51,16 +52,16 @@ class _WeatherChipState extends State<WeatherChip> {
   @override
   Widget build(BuildContext context) {
     final w = _now;
-    final text = w == null ? 'Thời tiết' : '${w.temp.round()}°C';
+    final text = w == null ? say('Thời tiết', 'Weather') : '${w.temp.round()}°C';
     return Pressable(
       onTap: () => showWeatherSheet(context),
-      label: w == null ? 'Xem thời tiết' : 'Xem thời tiết, ${w.description}',
+      label: w == null ? say('Xem thời tiết', 'See weather') : '${say('Xem thời tiết', 'See weather')}, ${w.description}',
       child: Container(
         constraints: const BoxConstraints(minHeight: 44),
         alignment: Alignment.center,
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-          decoration: BoxDecoration(color: const Color(0xB3073D42), borderRadius: BorderRadius.circular(18)),
+          decoration: BoxDecoration(color: AppColors.onPhoto, borderRadius: BorderRadius.circular(18)),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [

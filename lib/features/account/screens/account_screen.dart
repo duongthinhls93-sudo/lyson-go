@@ -1,15 +1,23 @@
+import '../../../core/services/language.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
-import 'package:url_launcher/url_launcher.dart';
+import '../../../core/utils/contact.dart';
 import '../../map/data/map_focus.dart';
-import '../../../core/services/firebase_rest.dart';
+import '../../../core/services/account.dart';
 import '../../../core/data/contacts.dart';
+import '../../../core/data/service_kinds.dart';
 import '../../../core/theme/app_theme.dart';
-import '../../auth/data/auth_service.dart';
+import '../../../core/widgets/icon_tile.dart';
+import '../../../core/widgets/language_switch.dart';
+import '../../../core/widgets/link_card.dart';
+import '../../../core/widgets/tab_title.dart';
 import '../../handbook/screens/handbook_screen.dart';
+import '../../../core/services/offline/offline_card.dart';
 import '../../../core/services/push/push_opt_in_card.dart';
 import '../../../core/widgets/pressable.dart';
+import '../../partner/data/partner_access.dart';
+import '../widgets/profile_header.dart';
 
 class AccountScreen extends StatefulWidget {
   const AccountScreen({super.key});
@@ -19,15 +27,18 @@ class AccountScreen extends StatefulWidget {
 }
 
 class _AccountScreenState extends State<AccountScreen> {
+  /// Giờ đóng gói, điền lúc build, để biết máy đang chạy bản nào.
+  static const _build = String.fromEnvironment('BUILD');
+
   @override
   void initState() {
     super.initState();
-    AuthService.instance.addListener(_onAuthChanged);
+    Account.instance.addListener(_onAuthChanged);
   }
 
   @override
   void dispose() {
-    AuthService.instance.removeListener(_onAuthChanged);
+    Account.instance.removeListener(_onAuthChanged);
     super.dispose();
   }
 
@@ -37,224 +48,51 @@ class _AccountScreenState extends State<AccountScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final auth = AuthService.instance;
+    final account = Account.instance;
     return SafeArea(
       bottom: false,
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 24, 16, 100),
+        padding: const EdgeInsets.fromLTRB(18, 16, 18, 32),
         children: [
-          _buildProfileHeader(auth),
-          const SizedBox(height: 16),
-          if (auth.isLoggedIn) ...[
-            _buildPointsCard(),
-            const SizedBox(height: 16),
-          ],
-          if (AdminAuth.instance.isSignedIn) ...[
-            _buildAdminCard(context),
-            const SizedBox(height: 16),
-          ],
+          TabTitle(say('Cá nhân', 'Profile'), actions: const [LanguageSwitch()]),
+          const SizedBox(height: 14),
+          const ProfileHeader(),
+          const SizedBox(height: 12),
+          // Nằm trên cùng để lúc gấp không phải cuộn tìm.
+          _buildSosCard(context),
+          if (account.isAdmin) ...[const SizedBox(height: 12), _buildAdminCard(context)],
+          ListenableBuilder(
+            listenable: PartnerAccess.instance,
+            builder: (context, _) => PartnerAccess.instance.isPartner
+                ? Padding(
+                    padding: const EdgeInsets.only(top: 12),
+                    child: ElevatedButton.icon(
+                      onPressed: () => context.push('/partner'),
+                      icon: const Icon(LucideIcons.store, size: 20),
+                      label: Text(say('Cơ sở của tôi', 'My business')),
+                    ),
+                  )
+                : const SizedBox.shrink(),
+          ),
           const PushOptInCard(),
-          const SizedBox(height: 16),
-          _buildMenuCard(auth),
-          const SizedBox(height: 16),
-          _buildSosButton(context),
-          if (auth.isLoggedIn) ...[
-            const SizedBox(height: 12),
-            _buildLogoutButton(auth),
-          ],
-          if (!AdminAuth.instance.isSignedIn) ...[
+          const OfflineCard(),
+          const SizedBox(height: 12),
+          _buildMenuCard(),
+          if (account.role == null) ...[
             const SizedBox(height: 8),
             Center(
               child: TextButton(
-                onPressed: () => context.push('/admin').then((_) {
-                  if (mounted) setState(() {});
-                }),
+                onPressed: () => context.push('/admin'),
                 child: Text(
-                  'Dành cho quản trị viên',
+                  say('Dành cho quản trị viên', 'For administrators'),
                   style: TextStyle(fontSize: 12, color: AppColors.muted),
                 ),
               ),
             ),
           ],
-        ],
-      ),
-    );
-  }
-
-  Widget _buildProfileHeader(AuthService auth) {
-    if (!auth.isLoggedIn) {
-      return Pressable(
-        onTap: () => context.push('/login'),
-        child: Container(
-          padding: const EdgeInsets.all(18),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(20),
-            boxShadow: AppShadows.card,
-          ),
-          child: Row(
-            children: [
-              Container(
-                width: 54,
-                height: 54,
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [AppColors.teal.withValues(alpha: 0.15), AppColors.teal.withValues(alpha: 0.05)],
-                  ),
-                  borderRadius: BorderRadius.circular(18),
-                ),
-                alignment: Alignment.center,
-                child: const Icon(LucideIcons.circleUserRound, color: AppColors.teal, size: 26),
-              ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text('Khách', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
-                    const SizedBox(height: 2),
-                    Text(
-                      'Nhấn để đăng nhập',
-                      style: TextStyle(fontSize: 13, color: AppColors.teal, fontWeight: FontWeight.w500),
-                    ),
-                  ],
-                ),
-              ),
-              Container(
-                width: 32,
-                height: 32,
-                decoration: BoxDecoration(
-                  color: AppColors.teal.withValues(alpha: 0.08),
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: const Icon(LucideIcons.chevronRight, color: AppColors.teal, size: 14),
-              ),
-            ],
-          ),
-        ),
-      );
-    }
-
-    final user = auth.user!;
-    return Container(
-      padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: AppShadows.card,
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: 54,
-            height: 54,
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                colors: auth.isAdmin
-                  ? [AppColors.teal, const Color(0xFF0E8A96)]
-                  : [AppColors.green, const Color(0xFF4CAF50)],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
-              borderRadius: BorderRadius.circular(18),
-              boxShadow: [
-                BoxShadow(
-                  color: (auth.isAdmin ? AppColors.teal : AppColors.green).withValues(alpha: 0.3),
-                  blurRadius: 10,
-                  offset: const Offset(0, 3),
-                ),
-              ],
-            ),
-            alignment: Alignment.center,
-            child: Text(
-              user.initials,
-              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: Colors.white),
-            ),
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(user.name, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
-                const SizedBox(height: 4),
-                Row(
-                  children: [
-                    if (auth.isAdmin)
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                        decoration: BoxDecoration(
-                          color: AppColors.teal.withValues(alpha: 0.1),
-                          borderRadius: BorderRadius.circular(6),
-                        ),
-                        child: const Text(
-                          'Admin',
-                          style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.teal, letterSpacing: 0.5),
-                        ),
-                      ),
-                    if (auth.isAdmin) const SizedBox(width: 6),
-                    Text(user.phone, style: TextStyle(fontSize: 13, color: AppColors.muted)),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildPointsCard() {
-    return Container(
-      padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [Color(0xFFFFF8E7), Color(0xFFFEF0D0)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        borderRadius: BorderRadius.circular(18),
-        boxShadow: [
-          BoxShadow(
-            color: const Color(0xFFD4A843).withValues(alpha: 0.15),
-            blurRadius: 12,
-            offset: const Offset(0, 3),
-          ),
-        ],
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Row(
-            children: [
-              Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  color: AppColors.gold.withValues(alpha: 0.15),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Icon(LucideIcons.star, color: AppColors.gold, size: 22),
-              ),
-              const SizedBox(width: 12),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('Điểm thưởng', style: TextStyle(fontSize: 12, color: AppColors.gold, fontWeight: FontWeight.w500)),
-                  const SizedBox(height: 2),
-                  Text('0 Tỏi xu', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: const Color(0xFF3D3210))),
-                ],
-              ),
-            ],
-          ),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-            decoration: BoxDecoration(
-              color: AppColors.gold.withValues(alpha: 0.15),
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Text('Đổi ưu đãi', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.gold)),
-          ),
+          if (_build.isNotEmpty)
+            Text(say('Bản $_build',
+                'Version $_build'), textAlign: TextAlign.center, style: const TextStyle(fontSize: 12, color: AppColors.muted)),
         ],
       ),
     );
@@ -264,129 +102,62 @@ class _AccountScreenState extends State<AccountScreen> {
     return Pressable(
       onTap: () => context.push('/admin'),
       child: Container(
-        padding: const EdgeInsets.all(18),
-        decoration: BoxDecoration(
-          gradient: const LinearGradient(
-            colors: [AppColors.teal, Color(0xFF085A63), Color(0xFF064950)],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
-          borderRadius: BorderRadius.circular(18),
-          boxShadow: [
-            BoxShadow(
-              color: AppColors.teal.withValues(alpha: 0.3),
-              blurRadius: 14,
-              offset: const Offset(0, 5),
-            ),
-          ],
-        ),
+        padding: const EdgeInsets.all(16),
+        decoration: const BoxDecoration(color: AppColors.tealDark, borderRadius: AppCard.radius),
         child: Row(
           children: [
-            Container(
-              width: 44,
-              height: 44,
-              decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.15),
-                borderRadius: BorderRadius.circular(14),
-              ),
-              alignment: Alignment.center,
-              child: const Icon(Icons.admin_panel_settings_rounded, color: Colors.white, size: 22),
-            ),
-            const SizedBox(width: 14),
-            const Expanded(
+            IconTile(LucideIcons.shieldUser, color: Colors.white, background: Colors.white.withValues(alpha: 0.14)),
+            const SizedBox(width: 12),
+            Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Bảng quản trị',
+                    say('Bảng quản trị', 'Admin panel'),
                     style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Colors.white, letterSpacing: -0.2),
                   ),
                   SizedBox(height: 3),
-                  Text(
-                    'Quản lý địa điểm, lịch tàu, đánh giá',
-                    style: TextStyle(fontSize: 13, color: Colors.white70),
+                  ValueListenableBuilder(
+                    valueListenable: PartnerAdmin.waiting,
+                    builder: (_, waiting, __) => waiting == 0
+                        ? Text(
+                            say('Bản tin biển, điểm trên bản đồ', 'Sea notices, points on the map'),
+                            style: const TextStyle(fontSize: 13, color: Colors.white70),
+                          )
+                        : Text(
+                            say('$waiting cơ sở đang chờ duyệt',
+                                '$waiting ${waiting == 1 ? 'business is' : 'businesses are'} waiting for approval'),
+                            style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Colors.white),
+                          ),
                   ),
                 ],
               ),
             ),
-            Container(
-              width: 30,
-              height: 30,
-              decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: const Icon(LucideIcons.chevronRight, color: Colors.white70, size: 14),
-            ),
+            const SizedBox(width: 8),
+            const Icon(LucideIcons.chevronRight, size: 20, color: Colors.white),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildMenuCard(AuthService auth) {
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
-        boxShadow: AppShadows.card,
-      ),
-      child: Column(
-        children: [
-          if (auth.isLoggedIn) ...[
-            _menuItem(LucideIcons.receiptText, 'Đơn đặt chỗ'),
-            _divider(),
-          ],
-          _menuItemTap(LucideIcons.heart, 'Địa điểm đã lưu', () => context.push('/saved')),
-          _divider(),
-          _menuItemTap(LucideIcons.headphones, 'Nghe thuyết minh', () => context.push('/listen')),
-          _divider(),
-          _menuItemTap(LucideIcons.circleQuestionMark, 'Hỏi trợ lý Lý Sơn', () => context.push('/chat')),
-          _divider(),
-          _menuItemTap(LucideIcons.bookOpen, 'Cẩm nang an toàn biển đảo', () {
-            Navigator.push(context, MaterialPageRoute(builder: (_) => const HandbookScreen()));
-          }),
-          _divider(),
-          _menuItemTap(LucideIcons.info, 'Về Lý Sơn Go', () => _showAbout(context)),
-        ],
-      ),
-    );
-  }
-
-  Widget _menuItem(IconData icon, String text) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
-      child: Row(
-        children: [
-          Container(
-            width: 34,
-            height: 34,
-            decoration: BoxDecoration(
-              color: AppColors.teal.withValues(alpha: 0.08),
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Icon(icon, color: AppColors.teal, size: 18),
-          ),
-          const SizedBox(width: 12),
-          Expanded(child: Text(text, style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w500))),
-          Icon(LucideIcons.chevronRight, color: AppColors.muted.withValues(alpha: 0.5), size: 18),
-        ],
-      ),
-    );
-  }
-
-  Widget _menuItemTap(IconData icon, String text, VoidCallback onTap) {
-    return Pressable(
-      onTap: onTap,
-      child: _menuItem(icon, text),
-    );
-  }
+  Widget _buildMenuCard() => LinkCard([
+        LinkRow(LucideIcons.lifeBuoy, say('Trợ giúp, cách dùng app', 'Help and how to use the app'),
+            () => context.push('/help')),
+        LinkRow(LucideIcons.heart, say('Địa điểm đã lưu', 'Saved places'), () => context.push('/saved')),
+        LinkRow(LucideIcons.headphones, say('Nghe thuyết minh', 'Audio guides'), () => context.push('/listen')),
+        LinkRow(ServiceKind.assistant.icon, say('Hỏi trợ lý Lý Sơn', 'Ask the Lý Sơn assistant'),
+            () => context.push('/chat')),
+        LinkRow(LucideIcons.bookOpen, say('Cẩm nang an toàn biển đảo', 'Handbook and sea safety'),
+            () => Navigator.push(context, MaterialPageRoute(builder: (_) => const HandbookScreen()))),
+        LinkRow(LucideIcons.store, say('Dành cho cơ sở dịch vụ', 'For local businesses'), () => context.push('/partner')),
+        LinkRow(LucideIcons.info, say('Về Lý Sơn Go', 'About Lý Sơn Go'), () => _showAbout(context)),
+      ]);
 
   void _showAbout(BuildContext context) {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: Row(
           children: [
             Image.asset(
@@ -406,19 +177,21 @@ class _AccountScreenState extends State<AccountScreen> {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               decoration: BoxDecoration(
-                color: AppColors.teal.withValues(alpha: 0.08),
+                color: AppColors.tealLight,
                 borderRadius: BorderRadius.circular(6),
               ),
               child: Text('v1.0.0 MVP', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.teal)),
             ),
             const SizedBox(height: 12),
-            const Text(
-              'App du lịch dành riêng cho đảo Lý Sơn. Gom tàu cao tốc, homestay, ăn uống, tour, bản đồ offline vào một ứng dụng.',
+            Text(
+              say('App du lịch dành riêng cho đảo Lý Sơn. Gom tàu cao tốc, homestay, ăn uống, tour, bản đồ offline vào một ứng dụng.',
+                  'A travel app just for Lý Sơn island. Speedboats, homestays, food, tours and an offline map in one app.'),
               style: TextStyle(fontSize: 14, height: 1.5),
             ),
             const SizedBox(height: 12),
             Text(
-              'Được xây dựng bởi người dân Lý Sơn, với tình yêu dành cho hòn đảo.',
+              say('Được xây dựng bởi người dân Lý Sơn, với tình yêu dành cho hòn đảo.',
+                  'Made by people from Lý Sơn, with love for the island.'),
               style: TextStyle(fontSize: 13, color: AppColors.muted, fontStyle: FontStyle.italic),
             ),
           ],
@@ -427,62 +200,62 @@ class _AccountScreenState extends State<AccountScreen> {
           TextButton(
             onPressed: () => Navigator.pop(ctx),
             style: TextButton.styleFrom(foregroundColor: AppColors.teal),
-            child: const Text('Đóng', style: TextStyle(fontWeight: FontWeight.w600)),
+            child: Text(say('Đóng', 'Close'), style: TextStyle(fontWeight: FontWeight.w600)),
           ),
         ],
       ),
     );
   }
 
-  Widget _divider() {
-    return const Divider(height: 1, indent: 16, endIndent: 16, color: Color(0xFFEEEAE0));
-  }
-
-  Widget _buildSosButton(BuildContext context) {
-    return ElevatedButton.icon(
-      onPressed: () => _showSosDialog(context),
-      icon: const Icon(Icons.sos_rounded),
-      label: const Text('Gọi số khẩn cấp'),
-      style: ElevatedButton.styleFrom(backgroundColor: AppColors.red),
-    );
-  }
-
-  Widget _buildLogoutButton(AuthService auth) {
-    return SizedBox(
-      height: 44,
-      child: OutlinedButton(
-        onPressed: () {
-          auth.logout();
-        },
-        style: OutlinedButton.styleFrom(
-          foregroundColor: AppColors.muted,
-          side: const BorderSide(color: AppColors.border),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+  Widget _buildSosCard(BuildContext context) => Pressable(
+        onTap: () => _showSosDialog(context),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          decoration: const BoxDecoration(color: AppColors.redBg, borderRadius: AppCard.radius),
+          child: Row(
+            children: [
+              const Icon(LucideIcons.siren, size: 24, color: AppColors.red),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(say('Gọi số khẩn cấp', 'Emergency numbers'),
+                        style: const TextStyle(
+                            fontSize: 16, height: 1.35, fontWeight: FontWeight.w700, color: AppColors.redText)),
+                    Text(say('Cấp cứu, công an, cứu hoả', 'Ambulance, police, fire'),
+                        style: const TextStyle(fontSize: 13, height: 1.35, color: AppColors.redText)),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              const Icon(LucideIcons.chevronRight, size: 20, color: AppColors.red),
+            ],
+          ),
         ),
-        child: const Text('Đăng xuất'),
-      ),
-    );
-  }
+      );
 
   void _showSosDialog(BuildContext context) {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: const Row(
+        contentPadding: const EdgeInsets.fromLTRB(24, 12, 24, 0),
+        title: Row(
           children: [
-            Icon(LucideIcons.siren, color: Color(0xFFB23A0C), size: 28),
-            SizedBox(width: 10),
-            Text('SOS Lý Sơn', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+            const IconTile.danger(LucideIcons.siren, size: 40),
+            const SizedBox(width: 12),
+            Expanded(child: Text(say('SOS Lý Sơn', 'Lý Sơn SOS'))),
           ],
         ),
-        content: Column(
+        content: SingleChildScrollView(
+          child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            for (final c in nationalEmergency) ...[
-              _sosOption(ctx, c.name, c.phone, c.icon),
-              const SizedBox(height: 10),
+            for (final (i, c) in [...nationalEmergency, ...islandEmergency].indexed) ...[
+              if (i > 0) const Divider(height: 1, color: AppColors.borderLight),
+              _sosOption(ctx, c.shownName, c.phone, c.icon),
             ],
+            const SizedBox(height: 12),
             SizedBox(
               width: double.infinity,
               child: OutlinedButton.icon(
@@ -492,64 +265,48 @@ class _AccountScreenState extends State<AccountScreen> {
                   context.go('/map');
                 },
                 icon: const Icon(LucideIcons.map, size: 18),
-                label: const Text('Đường đến Trung tâm Y tế'),
+                label: Text(say('Đường đến Trung tâm Y tế', 'Directions to the medical center')),
               ),
             ),
             const SizedBox(height: 10),
-            const Text(
-              'Nói rõ bạn đang ở đảo Lý Sơn, tỉnh Quảng Ngãi, và mốc dễ nhận ra gần đó.',
+            Text(
+              say('Nói rõ bạn đang ở đảo Lý Sơn, tỉnh Quảng Ngãi, và mốc dễ nhận ra gần đó.',
+                  'Say that you are on Lý Sơn island, Quảng Ngãi province, and name a landmark near you.'),
               style: TextStyle(fontSize: 13, color: AppColors.muted, height: 1.4),
             ),
           ],
         ),
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Đóng'),
+            child: Text(say('Đóng', 'Close')),
           ),
         ],
       ),
     );
   }
 
-  Widget _sosOption(BuildContext context, String label, String phone, IconData icon) {
-    return InkWell(
-      onTap: () async {
-        final uri = Uri(scheme: 'tel', path: phone);
-        if (await canLaunchUrl(uri)) {
-          await launchUrl(uri);
-        } else {
-          if (context.mounted) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text('Không thể gọi $phone')),
-            );
-          }
-        }
-      },
-      borderRadius: BorderRadius.circular(12),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-        decoration: BoxDecoration(
-          border: Border.all(color: AppColors.border),
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: Row(
-          children: [
-            Icon(icon, color: AppColors.red, size: 22),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(label, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
-                  Text(phone, style: TextStyle(fontSize: 13, color: AppColors.muted)),
-                ],
+  Widget _sosOption(BuildContext context, String label, String phone, IconData icon) => Pressable(
+        onTap: () => callPhone(context, phone),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 10),
+          child: Row(
+            children: [
+              Icon(icon, color: AppColors.red, size: 21),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(phone, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: AppColors.redText)),
+                    Text(label, style: const TextStyle(fontSize: 13, height: 1.35, color: AppColors.textSecondary)),
+                  ],
+                ),
               ),
-            ),
-            Icon(LucideIcons.phone, color: AppColors.red, size: 20),
-          ],
+              const Icon(LucideIcons.phone, color: AppColors.red, size: 20),
+            ],
+          ),
         ),
-      ),
-    );
-  }
+      );
 }

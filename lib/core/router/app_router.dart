@@ -9,10 +9,17 @@ import '../../features/booking/screens/place_detail_screen.dart';
 import '../../features/chat/screens/chat_screen.dart';
 import '../../features/auth/screens/login_screen.dart';
 import '../../features/admin/screens/admin_dashboard.dart';
+import '../../features/account/screens/profile_screen.dart';
+import '../../features/admin/screens/admin_people_screen.dart';
+import '../../features/admin/screens/admin_partners_screen.dart';
+import '../../features/admin/screens/admin_places_screen.dart';
+import '../../features/admin/screens/admin_reviews_screen.dart';
 import '../../features/admin/screens/map_points_screen.dart';
+import '../../features/partner/screens/partner_screen.dart';
 import '../../features/home/screens/search_screen.dart';
 import '../../features/itinerary/screens/itinerary_detail_screen.dart';
 import '../../features/handbook/screens/handbook_screen.dart';
+import '../../features/help/screens/help_screen.dart';
 import '../widgets/app_shell.dart';
 import '../../features/sights/screens/sight_detail_screen.dart';
 import '../../features/sights/screens/sight_list_screen.dart';
@@ -21,7 +28,10 @@ import '../../features/listen/screens/listen_list_screen.dart';
 import '../../features/listen/data/audio_guides.dart';
 import '../../features/listen/screens/listen_screen.dart';
 import '../../features/listen/screens/scan_screen.dart';
+import '../../features/passport/data/keepsake.dart';
+import '../../features/passport/screens/keepsake_screen.dart';
 import '../../features/passport/screens/passport_screen.dart';
+import '../../features/reviews/screens/review_screen.dart';
 import '../../features/trip/screens/trip_edit_screen.dart';
 import '../../features/specialty/screens/specialty_screen.dart';
 import '../../features/trip/screens/trip_money_screen.dart';
@@ -60,6 +70,14 @@ final appRouter = GoRouter(
       path: '/place/:id',
       builder: (_, state) => PlaceDetailScreen(
         placeId: state.pathParameters['id']!,
+      ),
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
+      path: '/review/:id',
+      builder: (_, state) => ReviewScreen(
+        placeId: state.pathParameters['id']!,
+        code: state.uri.queryParameters['ma'] ?? '',
       ),
     ),
     GoRoute(
@@ -153,10 +171,21 @@ final appRouter = GoRouter(
       path: '/passport',
       builder: (_, __) => const PassportScreen(),
     ),
+    for (final kind in KeepsakeKind.values)
+      GoRoute(
+        parentNavigatorKey: _rootNavigatorKey,
+        path: '/passport/${kind.name}',
+        builder: (_, __) => KeepsakeScreen(kind: kind),
+      ),
     GoRoute(
       parentNavigatorKey: _rootNavigatorKey,
       path: '/handbook',
       builder: (_, __) => const HandbookScreen(),
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
+      path: '/help',
+      builder: (_, __) => const HelpScreen(),
     ),
     GoRoute(
       parentNavigatorKey: _rootNavigatorKey,
@@ -175,8 +204,38 @@ final appRouter = GoRouter(
     ),
     GoRoute(
       parentNavigatorKey: _rootNavigatorKey,
+      path: '/profile',
+      builder: (_, __) => const ProfileScreen(),
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
+      path: '/admin/people',
+      builder: (_, __) => const AdminPeopleScreen(),
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
       path: '/admin/map',
       builder: (_, __) => const MapPointsScreen(),
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
+      path: '/admin/partners',
+      builder: (_, __) => const AdminPartnersScreen(),
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
+      path: '/admin/places',
+      builder: (_, __) => const AdminPlacesScreen(),
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
+      path: '/admin/reviews',
+      builder: (_, __) => const AdminReviewsScreen(),
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
+      path: '/partner',
+      builder: (_, __) => const PartnerScreen(),
     ),
   ],
 );

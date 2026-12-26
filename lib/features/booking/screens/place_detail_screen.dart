@@ -1,217 +1,247 @@
+import '../../../core/services/language.dart';
+import '../../../core/services/search_keyword.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:url_launcher/url_launcher.dart';
 import '../../../core/data/service_kinds.dart';
 import '../../../core/theme/app_theme.dart';
-import '../../map/data/map_data.dart';
 import '../../map/data/map_focus.dart';
-import '../data/sample_places.dart';
+import '../../reviews/widgets/place_reviews.dart';
+import '../../reviews/widgets/stars.dart';
+import '../data/places.dart';
+import '../widgets/place_card.dart';
+import '../widgets/place_facts.dart';
+import '../../../core/services/here.dart';
+import '../../../core/widgets/favorite_button.dart';
 import '../../../core/widgets/not_found_view.dart';
+import '../../../core/widgets/home_leading.dart';
+import '../../../core/widgets/section_title.dart';
 
-class PlaceDetailScreen extends StatelessWidget {
+class PlaceDetailScreen extends StatefulWidget {
   final String placeId;
   const PlaceDetailScreen({super.key, required this.placeId});
 
   @override
-  Widget build(BuildContext context) {
-    final place = samplePlaces.where((p) => p.id == placeId).firstOrNull;
+  State<PlaceDetailScreen> createState() => _PlaceDetailScreenState();
+}
+
+class _PlaceDetailScreenState extends State<PlaceDetailScreen> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => SearchKeyword.clear());
+    Here.instance.refresh();
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      ListenableBuilder(listenable: Places.instance, builder: (context, _) => _page(context));
+
+  Widget _page(BuildContext context) {
+    final place = placeById(widget.placeId);
     if (place == null) {
-      return const NotFoundView(message: 'Cơ sở này không còn nữa');
+      return NotFoundView(message: say('Cơ sở này không còn nữa', 'This place is no longer listed'));
     }
 
+    final photo = place.photoAt != null;
+    final kind = ServiceKind.of(place.category);
+    final point = pointOf(place.id);
     return Scaffold(
       body: CustomScrollView(
         slivers: [
-          const SliverAppBar(pinned: true, backgroundColor: AppColors.ground),
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 4, 20, 20),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(place.name, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700)),
-                  const SizedBox(height: 6),
-                  _categoryBadge(place.category),
-                  const SizedBox(height: 12),
-                  Row(
+          SliverAppBar(
+            leading: homeLeading(context),
+            pinned: true,
+            backgroundColor: AppColors.ground,
+            actions: [
+              Padding(
+                padding: const EdgeInsets.only(right: 10),
+                child: FavoriteButton(id: place.id, name: place.shownName),
+              ),
+            ],
+          ),
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(18, 4, 18, 32),
+            sliver: SliverList.list(
+              children: [
+                if (photo)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 16),
+                    child: ClipRRect(
+                      borderRadius: AppCard.radius,
+                      child: AspectRatio(
+                        aspectRatio: 4 / 3,
+                        child: PlacePhoto(place, empty: const ColoredBox(color: AppColors.placeholder)),
+                      ),
+                    ),
+                  ),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (!photo) ...[KindTile(place.category, size: 60), const SizedBox(width: 14)],
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(kind?.title ?? place.category,
+                              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: kind?.color ?? AppColors.teal)),
+                          const SizedBox(height: 1),
+                          Semantics(
+                            header: true,
+                            child: Text(place.shownName,
+                                style: const TextStyle(
+                                    fontSize: 22, height: 1.3, fontWeight: FontWeight.w700, letterSpacing: -0.3)),
+                          ),
+                          const SizedBox(height: 4),
+                          VerifiedLine(place, full: true),
+                          RatingLine(place.id, padding: const EdgeInsets.only(top: 3)),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 18),
+                Container(
+                  decoration: AppCard.box,
+                  child: Column(
                     children: [
-                      Icon(LucideIcons.messageSquareText, size: 18, color: AppColors.muted),
-                      const SizedBox(width: 6),
-                      Text(
-                        'Chưa có đánh giá',
-                        style: TextStyle(fontSize: 14, color: AppColors.muted),
+                      _Fact(
+                        LucideIcons.banknote,
+                        text: place.shownPrice,
+                        strong: place.hasPrice,
+                        note: place.hasPrice ? say('Giá tham khảo, nên hỏi lại khi đặt', 'Guide price, ask when you book') : null,
+                      ),
+                      const _Line(),
+                      _Fact(LucideIcons.clock, child: PlaceStatus(place, icon: false)),
+                      const _Line(),
+                      _Fact(
+                        LucideIcons.mapPin,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            PlaceWhere(place, text: place.shownAddress, large: true),
+                            if (point != null)
+                              TextButton.icon(
+                                onPressed: () {
+                                  MapFocus.pointId.value = point.id;
+                                  context.go('/map');
+                                },
+                                style: TextButton.styleFrom(padding: EdgeInsets.zero, minimumSize: const Size(44, 44)),
+                                icon: const Icon(LucideIcons.map, size: 18),
+                                label: Text(say('Xem trên bản đồ', 'See on the map')),
+                              )
+                            // Tour không có một chỗ cố định để đánh dấu.
+                            else if (place.category != 'tour')
+                              Text(say('Chưa có vị trí trên bản đồ', 'No map location yet'), style: _small),
+                          ],
+                        ),
+                      ),
+                      const _Line(),
+                      _Fact(
+                        LucideIcons.phone,
+                        text: place.hasPhone ? place.phone : say('Chưa có số điện thoại', 'No phone number yet'),
+                        strong: place.hasPhone,
                       ),
                     ],
                   ),
-                  const SizedBox(height: 16),
-                  _infoRow(LucideIcons.mapPin, place.address),
-                  if (place.hasPhone) ...[
-                    const SizedBox(height: 10),
-                    _infoRow(LucideIcons.phone, place.phone),
-                  ],
-                  const SizedBox(height: 10),
-                  _infoRow(LucideIcons.clock, place.hours),
-                  const SizedBox(height: 10),
-                  _infoRow(LucideIcons.banknote, place.hasPrice ? place.priceRange : 'Chưa cập nhật giá'),
-                  if (mapPoints.where((p) => p.placeId == place.id).firstOrNull case final point?) ...[
-                    const SizedBox(height: 14),
-                    OutlinedButton.icon(
-                      onPressed: () {
-                        MapFocus.pointId.value = point.id;
-                        context.go('/map');
-                      },
-                      icon: const Icon(LucideIcons.map, size: 18),
-                      label: const Text('Xem trên bản đồ'),
-                      style: OutlinedButton.styleFrom(minimumSize: const Size(double.infinity, 48)),
-                    ),
-                  ],
-                  const SizedBox(height: 20),
-                  Container(
-                    padding: const EdgeInsets.all(16),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      border: Border.all(color: AppColors.border),
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Text('Giới thiệu', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
-                        const SizedBox(height: 8),
-                        Text(
-                          place.description,
-                          style: const TextStyle(fontSize: 14, height: 1.6, color: AppColors.text),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 12),
+                ),
+                const SizedBox(height: 12),
+                AddToTripButton(place),
+                if (place.description.isNotEmpty || place.tags.isNotEmpty) ...[
+                  const SizedBox(height: 24),
+                  SectionTitle(say('Giới thiệu', 'About')),
+                ],
+                if (place.description.isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  Text(place.shownDescription,
+                      style: const TextStyle(fontSize: 15, height: 1.6, color: AppColors.textSecondary)),
+                ],
+                if (place.tags.isNotEmpty) ...[
+                  const SizedBox(height: 14),
                   Wrap(
                     spacing: 8,
                     runSpacing: 8,
-                    children: place.tags.split(' · ').map((tag) => Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                      decoration: BoxDecoration(
-                        color: AppColors.teal.withValues(alpha: 0.1),
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: Text(tag, style: TextStyle(fontSize: 13, color: AppColors.teal, fontWeight: FontWeight.w500)),
-                    )).toList(),
+                    children: [
+                      for (final tag in place.shownTags.split(' · '))
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                          decoration: BoxDecoration(color: AppColors.tealLight, borderRadius: BorderRadius.circular(20)),
+                          child: Text(tag,
+                              style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w500, color: AppColors.tealDark)),
+                        ),
+                    ],
                   ),
-                  const SizedBox(height: 24),
-                  if (place.hasPhone) ...[
-                    SizedBox(
-                      width: double.infinity,
-                      child: ElevatedButton.icon(
-                        onPressed: () => _openZalo(context, place.phone),
-                        icon: const Icon(LucideIcons.messageCircle, size: 18),
-                        label: Text('${_actionLabel(place.category)} qua Zalo'),
-                        style: ElevatedButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(vertical: 14),
-                          textStyle: const TextStyle(fontFamily: AppTheme.fontFamily, fontSize: 16, fontWeight: FontWeight.w700),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-                    SizedBox(
-                      width: double.infinity,
-                      child: OutlinedButton.icon(
-                        onPressed: () => _makeCall(context, place.phone),
-                        icon: const Icon(LucideIcons.phone, size: 18),
-                        label: Text('Gọi ${place.phone}'),
-                        style: OutlinedButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(vertical: 14),
-                          side: const BorderSide(color: AppColors.teal),
-                          foregroundColor: AppColors.teal,
-                          textStyle: const TextStyle(fontFamily: AppTheme.fontFamily, fontSize: 14, fontWeight: FontWeight.w600),
-                        ),
-                      ),
-                    ),
-                  ] else
-                    Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.all(14),
-                      decoration: BoxDecoration(
-                        color: AppColors.teal.withValues(alpha: 0.06),
-                        borderRadius: BorderRadius.circular(14),
-                      ),
-                      child: const Text(
-                        'Chưa có số liên hệ đã xác nhận. Thông tin đang được bổ sung.',
-                        style: TextStyle(fontSize: 14, height: 1.4),
-                      ),
-                    ),
-                  const SizedBox(height: 40),
                 ],
-              ),
+                const SizedBox(height: 26),
+                PlaceReviews(place),
+              ],
             ),
           ),
         ],
       ),
+      // Gọi, Zalo, chỉ đường luôn ở tầm ngón cái dù cuộn tới đâu.
+      bottomNavigationBar: !PlaceActions.any(place)
+          ? null
+          : DecoratedBox(
+              decoration: const BoxDecoration(color: AppColors.surface, border: Border(top: AppCard.line)),
+              child: SafeArea(
+                top: false,
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(18, 10, 18, 10),
+                  child: Column(mainAxisSize: MainAxisSize.min, children: [PlaceActions(place, note: false)]),
+                ),
+              ),
+            ),
     );
   }
+}
 
-  Widget _categoryBadge(String cat) {
-    final kind = ServiceKind.of(cat);
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-      decoration: BoxDecoration(
-        color: AppColors.teal.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(8),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(kind?.icon ?? LucideIcons.mapPin, size: 14, color: AppColors.teal),
-          const SizedBox(width: 4),
-          Text(kind?.label ?? cat, style: TextStyle(fontSize: 12, color: AppColors.teal, fontWeight: FontWeight.w600)),
-        ],
-      ),
-    );
-  }
+const _small = TextStyle(fontSize: 13, height: 1.45, color: AppColors.muted);
 
-  Widget _infoRow(IconData icon, String text) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Icon(icon, size: 18, color: AppColors.muted),
-        const SizedBox(width: 8),
-        Expanded(child: Text(text, style: const TextStyle(fontSize: 14, height: 1.4))),
-      ],
-    );
-  }
+class _Line extends StatelessWidget {
+  const _Line();
 
-  Future<void> _makeCall(BuildContext context, String phone) async {
-    final cleaned = phone.replaceAll(RegExp(r'\s+'), '');
-    final uri = Uri.parse('tel:$cleaned');
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri);
-    } else if (context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Gọi $phone'), backgroundColor: AppColors.teal),
+  @override
+  Widget build(BuildContext context) =>
+      const Divider(height: 1, indent: 48, endIndent: 16, color: AppColors.borderLight);
+}
+
+/// Một dòng thông tin: biểu tượng bên trái, nội dung và lời giải thích bên phải.
+class _Fact extends StatelessWidget {
+  final IconData icon;
+  final String? text;
+  final bool strong;
+  final String? note;
+  final Widget? child;
+  const _Fact(this.icon, {this.text, this.strong = false, this.note, this.child});
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(padding: const EdgeInsets.only(top: 1.5), child: Icon(icon, size: 19, color: AppColors.teal)),
+            const SizedBox(width: 13),
+            Expanded(
+              child: child ??
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        text!,
+                        style: TextStyle(
+                          fontSize: 15,
+                          height: 1.4,
+                          fontWeight: strong ? FontWeight.w700 : FontWeight.w400,
+                          color: strong ? AppColors.text : AppColors.muted,
+                        ),
+                      ),
+                      if (note case final n?) Text(n, style: _small),
+                    ],
+                  ),
+            ),
+          ],
+        ),
       );
-    }
-  }
-
-  Future<void> _openZalo(BuildContext context, String phone) async {
-    final cleaned = phone.replaceAll(RegExp(r'\s+'), '');
-    final zaloUri = Uri.parse('https://zalo.me/$cleaned');
-    if (await canLaunchUrl(zaloUri)) {
-      await launchUrl(zaloUri, mode: LaunchMode.externalApplication);
-    } else if (context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Mở Zalo: $phone'), backgroundColor: AppColors.teal),
-      );
-    }
-  }
-
-  String _actionLabel(String cat) {
-    switch (cat) {
-      case 'stay': return 'Đặt phòng';
-      case 'eat': return 'Đặt bàn';
-      case 'tour': return 'Đặt tour';
-      case 'bike': return 'Thuê xe';
-      default: return 'Liên hệ';
-    }
-  }
 }

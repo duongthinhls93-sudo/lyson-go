@@ -1,11 +1,194 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Thay EMAIL-ADMIN bằng email đăng nhập quản trị (chỉ sửa trên trang Firebase,
+    // Thay EMAIL-ADMIN bằng email đăng nhập của chủ app (chỉ sửa trên trang Firebase,
     // không ghi email thật vào file này vì kho mã nguồn là công khai).
-    function isAdmin() {
+    function isOwner() {
       return request.auth != null
         && request.auth.token.email in ['EMAIL-ADMIN'];
+    }
+    // Người phụ do chủ app thêm. Bắt buộc đã xác minh email, để không ai
+    // đăng ký bằng email của người khác mà có quyền.
+    function isAdmin() {
+      return isOwner() || (request.auth != null
+        && request.auth.token.email_verified == true
+        && exists(/databases/$(database)/documents/admins/$(request.auth.token.email)));
+    }
+    // App đọc thử các địa chỉ này để biết tài khoản đang có quyền gì. Không chứa dữ liệu.
+    match /meta/public { allow get: if true; }
+    match /meta/partners { allow get: if true; }
+    match /meta/cards { allow get: if true; }
+    match /meta/alerts { allow get: if true; }
+    match /meta/reviews { allow get: if true; }
+    match /meta/admin { allow get: if isAdmin(); }
+    match /meta/owner { allow get: if isOwner(); }
+
+    match /admins/{email} {
+      allow read, delete: if isOwner();
+      allow create, update: if isOwner()
+        && email == email.lower() && email.matches('[^@ /]+@[^@ /]+[.][^@ /]+')
+        && request.resource.data.keys().hasOnly(['added_at'])
+        && request.resource.data.added_at is string;
+    }
+    // --- Cơ sở dịch vụ: nhà nghỉ, quán ăn, tour, cho thuê xe ---
+    // Đăng nhập bằng email đã xác minh, và đúng là email này.
+    function isMe(email) {
+      return request.auth != null && request.auth.token.email_verified == true
+        && request.auth.token.email == email;
+    }
+    // Người đang đăng nhập có được chủ app giao cơ sở này không.
+    function runsPlace(id) {
+      return request.auth != null && request.auth.token.email_verified == true
+        && exists(/databases/$(database)/documents/partners/$(request.auth.token.email))
+        && id in get(/databases/$(database)/documents/partners/$(request.auth.token.email)).data.places.split(',');
+    }
+    function text(value, most) { return value is string && value.size() <= most; }
+
+    // Ai quản lý cơ sở nào. Chỉ chủ app giao quyền.
+    match /partners/{email} {
+      allow list: if isOwner();
+      allow get, delete: if isOwner() || isMe(email);
+      allow create, update: if isOwner()
+        && request.resource.data.keys().hasOnly(['places', 'added_at'])
+        && request.resource.data.keys().hasAll(['places', 'added_at'])
+        && text(request.resource.data.places, 300)
+        && request.resource.data.places.matches('[A-Za-z0-9_]+(,[A-Za-z0-9_]+)*')
+        && text(request.resource.data.added_at, 40);
+    }
+    // Yêu cầu nhận cơ sở. Có số điện thoại nên chỉ người gửi và chủ app xem được.
+    match /partner_requests/{uid} {
+      allow list: if isOwner();
+      allow get, delete: if isOwner() || (request.auth != null && request.auth.uid == uid);
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && isMe(request.resource.data.email)
+        && request.resource.data.keys().hasOnly(['place', 'name', 'category', 'area', 'phone', 'email', 'created_at'])
+        && request.resource.data.keys().hasAll(['place', 'name', 'category', 'area', 'phone', 'email', 'created_at'])
+        && request.resource.data.place.matches('[A-Za-z0-9_]{0,40}')
+        && text(request.resource.data.name, 60) && request.resource.data.name.size() > 0
+        && request.resource.data.category in ['stay', 'eat', 'tour', 'bike']
+        && text(request.resource.data.area, 60)
+        && request.resource.data.phone.matches('[0-9 ]{9,20}')
+        && text(request.resource.data.created_at, 40);
+    }
+    // Cơ sở mới, chỉ chủ app thêm hoặc bỏ.
+    match /places/{id} {
+      allow read: if true;
+      allow delete: if isOwner();
+      allow create, update: if isOwner()
+        && request.resource.data.keys().hasOnly(['name', 'category', 'area', 'added_at'])
+        && text(request.resource.data.name, 60) && request.resource.data.name.size() > 0
+        && request.resource.data.category in ['stay', 'eat', 'tour', 'bike']
+        && text(request.resource.data.area, 60);
+    }
+    // Phần cơ sở tự cập nhật. Khách nào cũng đọc được, nên không có email ở đây.
+    match /place_info/{id} {
+      allow read: if true;
+      allow delete: if isAdmin();
+      allow create, update: if (isAdmin() || runsPlace(id))
+        && request.resource.data.keys().hasOnly(['phone', 'price', 'hours', 'description', 'status', 'status_at', 'updated_at'])
+        && request.resource.data.keys().hasAll(['phone', 'price', 'hours', 'description', 'status', 'status_at', 'updated_at'])
+        && request.resource.data.phone.matches('[0-9 ]{0,20}')
+        && text(request.resource.data.price, 60)
+        && text(request.resource.data.hours, 40)
+        && text(request.resource.data.description, 600)
+        && request.resource.data.status in ['', 'open', 'full', 'closed']
+        && text(request.resource.data.status_at, 40)
+        && text(request.resource.data.updated_at, 40);
+    }
+    // Cơ sở đã được kiểm tra. Chỉ quản trị đánh dấu, cơ sở không tự nhận được.
+    match /place_checks/{id} {
+      allow read: if true;
+      allow delete: if isAdmin();
+      allow create, update: if isAdmin()
+        && request.resource.data.keys().hasOnly(['verified_at'])
+        && request.resource.data.keys().hasAll(['verified_at'])
+        && text(request.resource.data.verified_at, 40);
+    }
+    // Ảnh của cơ sở, đã thu nhỏ. Mỗi cơ sở một ảnh.
+    match /place_photos/{id} {
+      allow read: if true;
+      allow delete: if isAdmin() || runsPlace(id);
+      allow create, update: if (isAdmin() || runsPlace(id))
+        && request.resource.data.keys().hasOnly(['jpeg', 'updated_at'])
+        && request.resource.data.keys().hasAll(['jpeg', 'updated_at'])
+        && text(request.resource.data.jpeg, 160000)
+        && text(request.resource.data.updated_at, 40);
+    }
+    // Dữ liệu của từng khách: chỉ chính người đó đọc, ghi và xoá được.
+    match /users/{uid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['favorites', 'stamps', 'heard', 'trip', 'updated_at'])
+        && request.resource.data.keys().hasAll(['favorites', 'stamps', 'heard', 'trip', 'updated_at'])
+        && request.resource.data.favorites is string && request.resource.data.favorites.size() <= 20000
+        && request.resource.data.stamps is string && request.resource.data.stamps.size() <= 10000
+        && request.resource.data.heard is string && request.resource.data.heard.size() <= 2000
+        && request.resource.data.trip is string && request.resource.data.trip.size() <= 20000
+        && request.resource.data.updated_at is string && request.resource.data.updated_at.size() <= 40;
+    }
+    // --- Đánh giá đã xác thực ---
+    // Chỉ khách đã đến mới viết được, mỗi người một đánh giá cho mỗi cơ sở.
+    function onlyKeys(names) {
+      return request.resource.data.keys().hasOnly(names) && request.resource.data.keys().hasAll(names);
+    }
+    // Mã của một đánh giá là mã cơ sở, gạch dưới, rồi mã tài khoản người viết.
+    function isMyReview(id) {
+      return request.auth != null && id.matches('[A-Za-z0-9_]{1,40}_' + request.auth.uid);
+    }
+    // Mã in trên bảng QR ở quầy. Chỉ người quản lý cơ sở và quản trị xem được.
+    match /place_codes/{place} {
+      allow get, delete: if isAdmin() || runsPlace(place);
+      allow create, update: if (isAdmin() || runsPlace(place))
+        && place.matches('[A-Za-z0-9_]{1,40}')
+        && onlyKeys(['code', 'updated_at'])
+        && request.resource.data.code.matches('[A-Z0-9]{8,16}')
+        && text(request.resource.data.updated_at, 40);
+    }
+    // Khách đã đến cơ sở nào: 'code' là quét đúng mã ở quầy, 'gps' là máy của khách báo đang ở đó.
+    // Chỉ chính khách xem được. Không lưu vị trí.
+    match /users/{uid}/visits/{place} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.auth.token.email_verified == true
+        && place.matches('[A-Za-z0-9_]{1,40}')
+        && onlyKeys(['how', 'code', 'at'])
+        && text(request.resource.data.at, 40)
+        && ((request.resource.data.how == 'gps' && request.resource.data.code == '')
+          || (request.resource.data.how == 'code' && request.resource.data.code
+            == get(/databases/$(database)/documents/place_codes/$(place)).data.code));
+    }
+    match /reviews/{id} {
+      allow read: if true;
+      allow delete: if isAdmin() || isMyReview(id);
+      allow create, update: if request.auth != null && request.auth.token.email_verified == true
+        && onlyKeys(['place', 'stars', 'text', 'name', 'how', 'created_at', 'updated_at'])
+        && id == request.resource.data.place + '_' + request.auth.uid
+        && request.resource.data.stars is int
+        && request.resource.data.stars >= 1 && request.resource.data.stars <= 5
+        // Không cho dán đường dẫn, để không ai dùng chỗ này đăng quảng cáo.
+        && text(request.resource.data.text, 600) && !request.resource.data.text.matches('(?is).*(https?:|www[.]).*')
+        && text(request.resource.data.name, 40) && request.resource.data.name.trim().size() > 0
+        && text(request.resource.data.created_at, 40) && text(request.resource.data.updated_at, 40)
+        && (resource == null || request.resource.data.created_at == resource.data.created_at)
+        && request.resource.data.how
+          == get(/databases/$(database)/documents/users/$(request.auth.uid)/visits/$(request.resource.data.place)).data.how
+        && !exists(/databases/$(database)/documents/review_bans/$(id))
+        && !runsPlace(request.resource.data.place);
+    }
+    // Quản trị đã gỡ đánh giá này: người viết không đăng lại được cho cơ sở đó.
+    match /review_bans/{id} {
+      allow get: if isAdmin() || isMyReview(id);
+      allow delete: if isAdmin();
+      allow create, update: if isAdmin() && onlyKeys(['at']) && text(request.resource.data.at, 40);
+    }
+    // Người đăng nhập báo một đánh giá sai. Không ghi ai báo.
+    match /review_reports/{id} {
+      allow get, list, delete: if isAdmin();
+      allow create, update: if request.auth != null
+        && exists(/databases/$(database)/documents/reviews/$(id))
+        && onlyKeys(['reason', 'at'])
+        && request.resource.data.reason in ['false', 'rude', 'ad']
+        && text(request.resource.data.at, 40);
     }
     match /status/sea {
       allow read: if true;
@@ -26,6 +209,18 @@ service cloud.firestore {
         && request.resource.data.category in ['sight', 'service', 'health', 'util', 'shop', 'eat', 'stay', 'bike']
         && request.resource.data.lat > 15.3 && request.resource.data.lat < 15.5
         && request.resource.data.lng > 109.0 && request.resource.data.lng < 109.2;
+    }
+    // Điện thoại của chủ app, để báo khi có cơ sở gửi yêu cầu. Chỉ chủ app thêm được và
+    // không ai xem được. Xoá thì cần biết đúng mã của máy, để đăng xuất rồi vẫn gỡ được.
+    match /owner_devices/{token} {
+      allow read: if false;
+      allow create, update: if isOwner()
+        && request.resource.data.keys().hasOnly(['token', 'platform', 'updated_at'])
+        && request.resource.data.token == token
+        && token.size() >= 20 && token.size() <= 400
+        && request.resource.data.platform in ['web', 'android', 'iOS']
+        && text(request.resource.data.updated_at, 40);
+      allow delete: if true;
     }
     match /push_tokens/{token} {
       allow read: if false;

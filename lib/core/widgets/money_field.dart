@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import '../services/language.dart';
 import '../theme/app_theme.dart';
 
 /// Ô nhập tiền, tự chấm hàng nghìn.
@@ -10,13 +11,12 @@ class MoneyField extends StatelessWidget {
 
   /// Số tiền đang gõ, null khi để trống hoặc bằng 0.
   static int? read(TextEditingController c) {
-    final n = int.tryParse(c.text.replaceAll('.', ''));
+    final n = int.tryParse(c.text.replaceAll(RegExp('[.,]'), ''));
     return n == 0 ? null : n;
   }
 
   @override
   Widget build(BuildContext context) {
-    const side = BorderSide(color: AppColors.border);
     return TextField(
       controller: controller,
       keyboardType: TextInputType.number,
@@ -25,8 +25,7 @@ class MoneyField extends StatelessWidget {
       decoration: InputDecoration(
         hintText: hint,
         hintStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w400, color: AppColors.muted),
-        suffixText: 'đ',
-        enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: side),
+        suffixText: say('đ', 'VND'),
       ),
     );
   }
@@ -37,7 +36,7 @@ class ThousandsFormatter extends TextInputFormatter {
   const ThousandsFormatter();
 
   String format(String digits) =>
-      digits.replaceAllMapped(RegExp(r'\B(?=(\d{3})+$)'), (_) => '.');
+      digits.replaceAllMapped(RegExp(r'\B(?=(\d{3})+$)'), (_) => say('.', ','));
 
   @override
   TextEditingValue formatEditUpdate(TextEditingValue oldValue, TextEditingValue newValue) {

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../../../core/services/language.dart';
 
 /// Mở ảnh thông báo mà cảng Sa Kỳ đăng trên cangsaky.com.vn
 /// (ví dụ "Không xuất tàu").
@@ -23,9 +24,10 @@ Future<void> showPortNotice(BuildContext context, String u) async {
                         height: 200,
                         child: Center(child: CircularProgressIndicator(strokeWidth: 2)),
                       ),
-                errorBuilder: (c, e, s) => const Padding(
-                  padding: EdgeInsets.all(24),
-                  child: Text('Không tải được ảnh thông báo. Kiểm tra kết nối mạng.'),
+                errorBuilder: (c, e, s) => Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Text(say('Không tải được ảnh thông báo. Kiểm tra kết nối mạng.',
+                      'The notice could not be loaded. Check your connection.')),
                 ),
               ),
             ),
@@ -35,12 +37,12 @@ Future<void> showPortNotice(BuildContext context, String u) async {
                 children: [
                   TextButton(
                     onPressed: () => launchUrl(Uri.parse(u), mode: LaunchMode.externalApplication),
-                    child: const Text('Mở ảnh gốc'),
+                    child: Text(say('Mở ảnh gốc', 'Open original')),
                   ),
                   const Spacer(),
                   TextButton(
                     onPressed: () => Navigator.of(ctx).pop(),
-                    child: const Text('Đóng'),
+                    child: Text(say('Đóng', 'Close')),
                   ),
                 ],
               ),

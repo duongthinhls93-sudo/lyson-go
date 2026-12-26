@@ -1,25 +1,35 @@
+import '../../../core/services/language.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../core/services/app_refresh.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../account/widgets/kept_where.dart';
 import '../../../core/utils/money.dart';
 import '../../../core/utils/sun_times.dart';
 import '../../../core/widgets/pressable.dart';
 import '../../../core/widgets/section_title.dart';
 import '../../booking/data/ferry_service.dart';
 import '../../booking/screens/booking_screen.dart';
+import '../data/departure.dart';
 import '../data/planner.dart';
+import '../data/trip_fit.dart';
 import '../data/trip_plan.dart';
+import '../widgets/chosen_places.dart';
+import '../widgets/departure_card.dart';
 import '../widgets/leg_card.dart';
+import '../widgets/trip_fit_card.dart';
 import 'trip_edit_screen.dart';
+import '../../../core/widgets/empty_view.dart';
+import '../../../core/widgets/home_leading.dart';
 
 /// Chuyến đi của khách: tàu, lịch từng ngày, chi phí và ghi chú vé.
 class TripScreen extends StatefulWidget {
   /// Chỉ truyền vào khi kiểm thử.
   final FerrySchedule? schedule;
   final String? today;
-  const TripScreen({super.key, this.schedule, this.today});
+  final DateTime Function()? now;
+  const TripScreen({super.key, this.schedule, this.today, this.now});
 
   @override
   State<TripScreen> createState() => _TripScreenState();
@@ -51,18 +61,31 @@ class _TripScreenState extends State<TripScreen> {
     if (mounted) setState(() => _schedule = s);
   }
 
+  void _choose(FerryLeg? leg, {required bool outbound}) {
+    var next = TripStore.instance.plan!.withLeg(outbound: outbound, leg: leg);
+    if (outbound && next.back != null && !timesFit(next)) {
+      next = next.withLegs(leg, null);
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(say('Tàu về cũ không còn kịp giờ. Bạn chọn lại tàu về nhé.',
+            'Your old ferry back no longer fits. Please choose another one.')),
+      ));
+    }
+    TripStore.instance.save(next);
+  }
+
   Future<void> _delete() async {
     final yes = await showDialog<bool>(
       context: context,
       builder: (dialog) => AlertDialog(
-        title: const Text('Xoá chuyến đi?'),
-        content: const Text('Lịch, chuyến tàu đã chọn và ghi chú vé sẽ mất.'),
+        title: Text(say('Xoá chuyến đi?', 'Delete this trip?')),
+        content: Text(say('Lịch, chuyến tàu đã chọn và ghi chú vé sẽ mất.',
+            'The plan, your chosen ferries and your ticket notes will be lost.')),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(dialog, false), child: const Text('Giữ lại')),
+          TextButton(onPressed: () => Navigator.pop(dialog, false), child: Text(say('Giữ lại', 'Keep'))),
           TextButton(
             onPressed: () => Navigator.pop(dialog, true),
             style: TextButton.styleFrom(foregroundColor: AppColors.red),
-            child: const Text('Xoá'),
+            child: Text(say('Xoá', 'Delete')),
           ),
         ],
       ),
@@ -80,16 +103,17 @@ class _TripScreenState extends State<TripScreen> {
         final plan = TripStore.instance.plan;
         return Scaffold(
           appBar: AppBar(
-            title: const Text('Chuyến đi của tôi'),
+            leading: homeLeading(context),
+            title: Text(say('Chuyến đi của tôi', 'My trip')),
             actions: [
               if (plan != null) ...[
                 IconButton(
-                  tooltip: 'Sửa chuyến đi',
+                  tooltip: say('Sửa chuyến đi', 'Edit trip'),
                   onPressed: () => context.push('/trip/edit'),
                   icon: const Icon(LucideIcons.pencil, size: 20),
                 ),
                 IconButton(
-                  tooltip: 'Xoá chuyến đi',
+                  tooltip: say('Xoá chuyến đi', 'Delete trip'),
                   onPressed: _delete,
                   icon: const Icon(LucideIcons.trash2, size: 20),
                 ),
@@ -103,30 +127,35 @@ class _TripScreenState extends State<TripScreen> {
   }
 
   Widget _empty(BuildContext context) => Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Text('Bạn chưa lập chuyến đi nào.', style: TextStyle(fontSize: 15)),
-              const SizedBox(height: 16),
-              ElevatedButton(onPressed: () => context.push('/trip/edit'), child: const Text('Lập chuyến đi')),
-            ],
+        child: SingleChildScrollView(
+          child: EmptyView(
+            icon: LucideIcons.luggage,
+            title: say('Bạn chưa lập chuyến đi nào', 'You have not planned a trip yet'),
+            text: say('App xếp lịch theo giờ tàu, sở thích và tính chi phí cả nhóm.',
+                'The app plans each day around ferry times and your interests, with costs for the group.'),
+            action: say('Lập chuyến đi', 'Plan a trip'),
+            onAction: () => context.push('/trip/edit'),
           ),
         ),
       );
 
   Widget _body(TripPlan plan) {
     final today = widget.today ?? isoDate(vnToday());
-    final schedule = buildSchedule(plan);
+    final now = (widget.now ?? vnNow)();
+    final problem = tripProblem(plan, _schedule, now);
+    // Giờ tàu chưa khớp nhau thì chưa xếp lịch từng ngày, tránh khách làm theo.
+    final ready = canSchedule(plan) && problem != TripProblem.tooShort;
+    final schedule = ready ? buildSchedule(plan) : const <List<PlanItem>>[];
     return ListView(
       padding: const EdgeInsets.fromLTRB(18, 4, 18, 32),
       children: [
         Text(
           [
-            plan.days == 1 ? 'Đi về trong ngày' : '${plan.days} ngày ${plan.nights} đêm',
-            '${plan.people} người',
-            if (plan.interests.isNotEmpty) plan.interests.map((i) => i.label).join(', '),
+            plan.days == 1 ? say('Đi về trong ngày',
+                'Day trip') : say('${plan.days} ngày ${plan.nights} đêm',
+                '${plan.days} days, ${plan.nights} ${plan.nights == 1 ? 'night' : 'nights'}'),
+            say('${plan.people} người', '${plan.people} ${plan.people == 1 ? 'person' : 'people'}'),
+            if (plan.interests.isNotEmpty) plan.interests.map((i) => i.title).join(', '),
           ].join(' · '),
           style: const TextStyle(fontSize: 14, height: 1.5, color: AppColors.muted),
         ),
@@ -135,47 +164,72 @@ class _TripScreenState extends State<TripScreen> {
           spacing: 10,
           runSpacing: 10,
           children: [
-            for (final (icon, label, route) in const [
-              (LucideIcons.qrCode, 'Gửi cho nhóm', '/trip/share'),
-              (LucideIcons.wallet, 'Chia tiền', '/trip/money'),
+            for (final (icon, label, route) in [
+              (LucideIcons.qrCode, say('Gửi cho nhóm', 'Send to group'), '/trip/share'),
+              (LucideIcons.wallet, say('Chia tiền', 'Split costs'), '/trip/money'),
             ])
               OutlinedButton.icon(
-                onPressed: () => context.push(route),
+                onPressed: route == '/trip/share' && problem != null ? null : () => context.push(route),
                 style: OutlinedButton.styleFrom(minimumSize: const Size(0, 44)),
                 icon: Icon(icon, size: 18),
                 label: Text(label),
               ),
           ],
         ),
+        if (problem != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Text(
+              say('Sửa giờ tàu xong mới gửi được cho nhóm.', 'Fix the ferries first, then you can send the plan.'),
+              style: const TextStyle(fontSize: 13, height: 1.5, color: AppColors.muted),
+            ),
+          ),
         const SizedBox(height: 20),
-        const SectionTitle('Tàu'),
+        SectionTitle(say('Tàu', 'Ferries')),
         const SizedBox(height: 10),
+        TripFitCard(
+          plan: plan,
+          schedule: _schedule,
+          now: now,
+          // Lấy bản mới nhất: khách có thể vừa gõ thêm ghi chú vé.
+          onApply: (p) => TripStore.instance.save(p.withNote(TripStore.instance.plan!.note)),
+        ),
         for (final outbound in [true, false]) ...[
           LegCard(
             plan: plan,
             outbound: outbound,
             schedule: _schedule,
             today: today,
-            onChoose: (leg) => TripStore.instance.save(TripStore.instance.plan!.withLeg(outbound: outbound, leg: leg)),
+            now: now,
+            onChoose: (leg) => _choose(leg, outbound: outbound),
           ),
           const SizedBox(height: 10),
         ],
-        if (plan.tooShort)
-          const Text(
-            'Hai chuyến này quá sát giờ nhau, không đủ thời gian trên đảo. Hãy đổi một chuyến hoặc thêm ngày.',
-            style: TextStyle(fontSize: 14, height: 1.5, fontWeight: FontWeight.w600, color: AppColors.redText),
-          ),
+        DepartureCard(schedule: _schedule, now: widget.now ?? vnNow, gap: 10),
         Align(
           alignment: Alignment.centerLeft,
           child: TextButton(
             onPressed: () => BookingScreen.open(context, 'tau'),
             style: TextButton.styleFrom(padding: EdgeInsets.zero, minimumSize: const Size(44, 44)),
-            child: const Text('Xem lịch tàu và hỏi vé'),
+            child: Text(say('Xem lịch tàu và hỏi vé', 'Ferry times and tickets')),
           ),
         ),
+        const SizedBox(height: 10),
+        SectionTitle(say('Nơi bạn đã chọn', 'Places you chose')),
+        const SizedBox(height: 10),
+        ChosenPlaces(plan),
+        if (!ready)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Text(
+              say('Chọn đủ tàu đi và tàu về hợp giờ, app sẽ xếp lịch từng ngày cho bạn.',
+                  'Choose ferries that work together and the app will plan each day for you.'),
+              style: const TextStyle(fontSize: 14, height: 1.5, color: AppColors.textSecondary),
+            ),
+          ),
         for (final (i, items) in schedule.indexed) ...[
           const SizedBox(height: 16),
-          SectionTitle('Ngày ${i + 1}'),
+          SectionTitle(say('Ngày ${i + 1}', 'Day ${i + 1}')),
           Text(
             dayLabel(DateTime(plan.start.year, plan.start.month, plan.start.day + i)),
             style: const TextStyle(fontSize: 13, color: AppColors.muted),
@@ -183,15 +237,11 @@ class _TripScreenState extends State<TripScreen> {
           const SizedBox(height: 10),
           Container(
             padding: const EdgeInsets.fromLTRB(14, 4, 4, 4),
-            decoration: BoxDecoration(
-              color: AppColors.surface,
-              border: Border.all(color: AppColors.border),
-              borderRadius: BorderRadius.circular(16),
-            ),
+            decoration: AppCard.box,
             child: Column(
               children: [
                 for (final (k, item) in items.indexed) ...[
-                  if (k > 0) const Divider(height: 1, color: AppColors.borderLight),
+                  if (k > 0) const Divider(height: 1, endIndent: 10, color: AppColors.borderLight),
                   _ItemRow(
                     item: item,
                     onSkip: item.activity == null
@@ -210,19 +260,21 @@ class _TripScreenState extends State<TripScreen> {
             child: TextButton(
               onPressed: () => TripStore.instance.save(plan.withSkipped(const {})),
               style: TextButton.styleFrom(padding: EdgeInsets.zero, minimumSize: const Size(44, 44)),
-              child: Text('Thêm lại ${plan.skipped.length} nơi đã bỏ'),
+              child: Text(say('Thêm lại ${plan.skipped.length} nơi đã bỏ',
+                  'Put back ${plan.skipped.length} removed ${plan.skipped.length == 1 ? 'place' : 'places'}')),
             ),
           ),
-        const Text(
-          'Giờ tham quan do app xếp để tham khảo. Cần kiểm tra lại với cảng Sa Kỳ trước khi đi.',
+        Text(
+          say('Giờ tham quan do app xếp để tham khảo. Cần kiểm tra lại với cảng Sa Kỳ trước khi đi.',
+              'Visit times are suggested by the app. Please check with Sa Kỳ port before you travel.'),
           style: TextStyle(fontSize: 13, height: 1.5, color: AppColors.muted),
         ),
         const SizedBox(height: 22),
-        const SectionTitle('Chi phí cả nhóm'),
+        SectionTitle(say('Chi phí cả nhóm', 'Cost for the group')),
         const SizedBox(height: 10),
         CostCard(plan: plan, ferryPrice: _anyPrice()),
         const SizedBox(height: 22),
-        const SectionTitle('Mã vé, ghi chú'),
+        SectionTitle(say('Mã vé, ghi chú', 'Ticket codes and notes')),
         const SizedBox(height: 10),
         TextField(
           controller: _note,
@@ -231,19 +283,13 @@ class _TripScreenState extends State<TripScreen> {
           onChanged: (v) => TripStore.instance.save(TripStore.instance.plan!.withNote(v)),
           style: const TextStyle(fontSize: 15, height: 1.5),
           decoration: InputDecoration(
-            hintText: 'Mã đặt vé, số phòng, số điện thoại chủ nhà',
+            hintText: say('Mã đặt vé, số phòng, số điện thoại chủ nhà',
+                "Booking codes, room number, your host's phone"),
             hintStyle: const TextStyle(fontSize: 14, color: AppColors.muted),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(14),
-              borderSide: const BorderSide(color: AppColors.border),
-            ),
           ),
         ),
         const SizedBox(height: 10),
-        const Text(
-          'Chuyến đi chỉ lưu trên điện thoại này.',
-          style: TextStyle(fontSize: 13, color: AppColors.muted),
-        ),
+        KeptWhere(say('Chuyến đi', 'Your trip')),
       ],
     );
   }
@@ -303,7 +349,7 @@ class _ItemRow extends StatelessWidget {
         ),
         if (onSkip != null)
           IconButton(
-            tooltip: 'Bỏ ${item.title}',
+            tooltip: say('Bỏ ${item.title}', 'Remove ${item.title}'),
             onPressed: onSkip,
             icon: const Icon(LucideIcons.x, size: 17, color: AppColors.muted),
           )
@@ -323,16 +369,12 @@ class CostCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final lines = estimateCost(plan, ferryPrice: ferryPrice);
     final total = totalOf(lines);
-    final missing = lines.where((l) => l.amount == null).map((l) => l.label.toLowerCase()).toList();
+    final missing = lines.where((l) => l.amount == null).map((l) => l.label.replaceFirstMapped(RegExp('^.'), (m) => m[0]!.toLowerCase())).toList();
     final budget = plan.budget;
     final n = plan.people;
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        border: Border.all(color: AppColors.border),
-        borderRadius: BorderRadius.circular(16),
-      ),
+      decoration: AppCard.box,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -354,7 +396,7 @@ class CostCard extends StatelessWidget {
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
-                      l.amount == null ? 'Chưa tính' : vndRange(l.amount!.low, l.amount!.high),
+                      l.amount == null ? say('Chưa tính', 'Not included') : vndRange(l.amount!.low, l.amount!.high),
                       textAlign: TextAlign.right,
                       style: TextStyle(fontSize: 14, color: l.amount == null ? AppColors.muted : AppColors.text),
                     ),
@@ -364,21 +406,27 @@ class CostCard extends StatelessWidget {
             ),
           const Divider(height: 1, color: AppColors.border),
           const SizedBox(height: 12),
-          const Text('Tổng dự tính', style: TextStyle(fontSize: 13, color: AppColors.muted)),
+          Text(say('Tổng dự tính', 'Estimated total'), style: TextStyle(fontSize: 13, color: AppColors.muted)),
           Text(vndRange(total.low, total.high), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
           if (n > 1)
-            Text('Mỗi người ${vndRange(total.low ~/ n, total.high ~/ n)}',
+            Text(say('Mỗi người ${vndRange(total.low ~/ n, total.high ~/ n)}',
+                '${vndRange(total.low ~/ n, total.high ~/ n)} per person'),
                 style: const TextStyle(fontSize: 13, height: 1.5, color: AppColors.textSecondary)),
           if (missing.isNotEmpty)
-            Text('Chưa gồm ${missing.join(', ')}.',
+            Text(say('Chưa gồm ${missing.join(', ')}.', 'Not included yet: ${missing.join(', ')}.'),
                 style: const TextStyle(fontSize: 13, height: 1.5, color: AppColors.textSecondary)),
           if (budget != null) ...[
             const SizedBox(height: 10),
-            _BudgetNote(budget: budget, low: total.low, high: total.high),
+            BudgetNote(
+              budget: budget,
+              low: total.low, high: total.high, missing: missing,
+              onAddFood: plan.foodPerDay == null ? () => context.push('/trip/edit') : null,
+            ),
           ],
           const SizedBox(height: 10),
-          const Text(
-            'Tính từ giá trong app, để tham khảo. Nên gọi hỏi lại trước khi đặt.',
+          Text(
+            say('Tính từ giá trong app, để tham khảo. Nên gọi hỏi lại trước khi đặt.',
+                'Based on prices in the app, as a guide only. Call to check before you book.'),
             style: TextStyle(fontSize: 13, height: 1.5, color: AppColors.muted),
           ),
         ],
@@ -387,34 +435,100 @@ class CostCard extends StatelessWidget {
   }
 }
 
-class _BudgetNote extends StatelessWidget {
+enum BudgetState { within, unknown, over }
+
+/// So tổng dự tính với ngân sách. Còn khoản chưa có giá thì chưa kết luận là đủ tiền,
+/// nhưng các khoản đã biết mà vượt rồi thì chắc chắn vượt.
+BudgetState budgetState({required int budget, required int low, required int high, required bool complete}) => low > budget
+    ? BudgetState.over
+    : complete && high <= budget
+        ? BudgetState.within
+        : BudgetState.unknown;
+
+class BudgetNote extends StatelessWidget {
   final int budget;
   final int low;
   final int high;
-  const _BudgetNote({required this.budget, required this.low, required this.high});
+
+  /// Các khoản chưa có số tiền, viết thường.
+  final List<String> missing;
+
+  /// Mở chỗ nhập tiền ăn, khi khoản này còn thiếu.
+  final VoidCallback? onAddFood;
+  const BudgetNote({
+    super.key,
+    required this.budget,
+    required this.low,
+    required this.high,
+    required this.missing,
+    this.onAddFood,
+  });
 
   @override
   Widget build(BuildContext context) {
-    final over = low > budget;
-    final text = over
-        ? 'Vượt ngân sách ${vnd(budget)} ít nhất ${vnd(low - budget)}.'
-        : high <= budget
-            ? 'Trong ngân sách ${vnd(budget)}, còn khoảng ${vnd(budget - high)}.'
-            : 'Vừa ngân sách ${vnd(budget)} nếu chọn mức giá thấp.';
+    final names = missing.join(', ');
+    final (icon, background, color, title, text) =
+        switch (budgetState(budget: budget, low: low, high: high, complete: missing.isEmpty)) {
+      BudgetState.within => (
+          LucideIcons.circleCheck,
+          AppColors.greenBg,
+          AppColors.greenDark,
+          say('Trong ngân sách', 'Within budget'),
+          say('Đã tính đủ các khoản ở trên. Còn khoảng ${vnd(budget - high)} so với ngân sách ${vnd(budget)}.',
+              'Every cost above is included. About ${vnd(budget - high)} left of your ${vnd(budget)} budget.'),
+        ),
+      BudgetState.over => (
+          LucideIcons.circleX,
+          AppColors.redBg,
+          AppColors.redText,
+          say('Vượt ngân sách', 'Over budget'),
+          say('Cao hơn ngân sách ${vnd(budget)} ít nhất ${vnd(low - budget)}${missing.isEmpty ? '' : ', chưa kể $names'}.',
+              'At least ${vnd(low - budget)} over your ${vnd(budget)} budget${missing.isEmpty ? '' : ', not counting $names'}.'),
+        ),
+      BudgetState.unknown => (
+          LucideIcons.circleQuestionMark,
+          AppColors.goldBg,
+          AppColors.gold,
+          say('Chưa đủ dữ liệu để kết luận', 'Not enough information yet'),
+          missing.isEmpty
+              ? say('Tổng có thể thấp hoặc cao hơn ngân sách ${vnd(budget)}, tuỳ mức giá bạn chọn. Gọi hỏi giá để biết chắc.',
+                  'The total may be under or over your ${vnd(budget)} budget, depending on the prices you choose. Call to confirm prices.')
+              : say('Ngân sách ${vnd(budget)}, nhưng còn thiếu tiền $names. Bổ sung khoản này rồi mới biết đủ hay không.',
+                  'Your budget is ${vnd(budget)}, but the cost of $names is missing. Add it to see if the budget is enough.'),
+        ),
+    };
     return Container(
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: over ? AppColors.alertBg : AppColors.tealLight,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Text(
-        text,
-        style: TextStyle(
-          fontSize: 14,
-          height: 1.4,
-          fontWeight: FontWeight.w600,
-          color: over ? AppColors.redText : AppColors.tealDark,
-        ),
+      decoration: BoxDecoration(color: background, borderRadius: BorderRadius.circular(12)),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, size: 20, color: color),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, style: TextStyle(fontSize: 14, height: 1.4, fontWeight: FontWeight.w700, color: color)),
+                Text(text, style: TextStyle(fontSize: 13, height: 1.5, color: color)),
+                if (onAddFood case final add?)
+                  TextButton(
+                    onPressed: add,
+                    style: TextButton.styleFrom(
+                      padding: EdgeInsets.zero,
+                      minimumSize: const Size(44, 44),
+                      foregroundColor: color,
+                    ),
+                    child: Text(
+                      say('Nhập tiền ăn', 'Enter food cost'),
+                      style: const TextStyle(
+                          fontSize: 14, fontWeight: FontWeight.w700, decoration: TextDecoration.underline),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

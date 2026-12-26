@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/services/language.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../booking/data/ferry_service.dart';
 
@@ -15,35 +16,38 @@ class SuspendedDayNotice extends StatelessWidget {
 
   const SuspendedDayNotice({super.key, required this.day, this.brief = false, this.nextLabel, this.onNext});
 
+  String get _title {
+    final d = DateTime.tryParse(day.date);
+    return say('Ngày ${day.display}: không xuất tàu',
+        d == null ? 'No ferries on this day' : 'No ferries on ${dayMonth(d.day, d.month)}');
+  }
+
   @override
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
       margin: const EdgeInsets.symmetric(vertical: 4),
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        border: Border.all(color: AppColors.border),
-        borderRadius: BorderRadius.circular(16),
-      ),
+      decoration: AppCard.box,
       child: Column(
         children: [
           Text(
-            'Ngày ${day.display}: không xuất tàu',
+            _title,
             textAlign: TextAlign.center,
             style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15, color: AppColors.redText),
           ),
           if (!brief) ...[
             const SizedBox(height: 4),
             Text(
-              '${day.note ?? 'Theo thông báo của cảng Sa Kỳ'}. Cần kiểm tra lại với cảng Sa Kỳ trước khi đi.',
+              say('${day.note ?? 'Theo thông báo của cảng Sa Kỳ'}. Cần kiểm tra lại với cảng Sa Kỳ trước khi đi.',
+                  '${day.noteEn ?? 'Sa Kỳ port says ferries are not running'}. Please check with Sa Kỳ port before you travel.'),
               textAlign: TextAlign.center,
               style: const TextStyle(fontSize: 13, height: 1.45, color: AppColors.textSecondary),
             ),
           ],
           if (onNext != null) ...[
             const SizedBox(height: 12),
-            OutlinedButton(onPressed: onNext, child: Text(nextLabel ?? 'Xem ngày có chuyến')),
+            OutlinedButton(onPressed: onNext, child: Text(nextLabel ?? say('Xem ngày có chuyến', 'See the next day with ferries'))),
           ],
         ],
       ),
@@ -52,5 +56,6 @@ class SuspendedDayNotice extends StatelessWidget {
 }
 
 /// Ngày gần nhất sau [from] có chuyến theo lịch cảng, -1 nếu chưa có.
-int nextDayWithTrips(List<FerryDay> days, int from) =>
-    days.indexWhere((d) => !d.suspended && d.ferries.isNotEmpty, from + 1);
+/// Có [to] ("Lý Sơn" hoặc "Sa Kỳ") thì chỉ tính chuyến tới đó: cảng có khi mới đăng một chiều.
+int nextDayWithTrips(List<FerryDay> days, int from, {String? to}) =>
+    days.indexWhere((d) => !d.suspended && d.ferries.any((f) => to == null || f.to == to), from + 1);

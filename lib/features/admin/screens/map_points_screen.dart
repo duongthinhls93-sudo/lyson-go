@@ -2,17 +2,22 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../core/services/account.dart';
 import '../../../core/services/firebase_rest.dart';
 import '../../../core/services/location_service.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/open_hours.dart';
 import '../../../core/widgets/choice_pill.dart';
-import '../../booking/data/sample_places.dart';
+import '../../booking/data/places.dart';
+import '../../booking/data/sample_places.dart' show Place;
 import '../../map/data/geo_text.dart';
 import '../../map/data/map_data.dart';
 import '../../map/data/map_focus.dart';
 import '../../map/data/map_points.dart';
 import '../../map/widgets/place_marker.dart';
+import '../../sights/data/nearby_sights.dart';
+import '../../sights/data/sights.dart';
+import '../../../core/widgets/home_leading.dart';
 
 /// Admin xem, thêm, sửa và xoá điểm trên bản đồ.
 class MapPointsScreen extends StatefulWidget {
@@ -28,22 +33,26 @@ class _MapPointsScreenState extends State<MapPointsScreen> {
   @override
   void initState() {
     super.initState();
-    if (AdminAuth.instance.isSignedIn) _points.refresh(force: true);
+    if (Account.instance.isSignedIn) _points.refresh(force: true);
   }
 
-  void _edit([MapPoint? point]) => Navigator.of(context).push(
-        MaterialPageRoute<void>(fullscreenDialog: true, builder: (_) => MapPointForm(point: point)),
+  void _edit([MapPoint? point, Place? place, Sight? sight]) => Navigator.of(context).push(
+        MaterialPageRoute<void>(
+            fullscreenDialog: true, builder: (_) => MapPointForm(point: point, place: place, sight: sight)),
       );
 
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: Listenable.merge([AdminAuth.instance, _points]),
+      listenable: Listenable.merge([Account.instance, _points, Places.instance]),
       builder: (context, _) {
-        final signedIn = AdminAuth.instance.isSignedIn;
+        final signedIn = Account.instance.isSignedIn;
+        final missing =
+            allPlaces.where((p) => mapLayers.containsKey(p.category) && pointOf(p.id) == null).toList();
         final hidden = builtInPoints.where((p) => _points.isHidden(p.id)).toList();
+        final noPin = sights.where((s) => sightPoint(s) == null && !_points.isHidden(s.id)).toList();
         return Scaffold(
-          appBar: AppBar(title: const Text('Điểm trên bản đồ')),
+          appBar: AppBar(leading: homeLeading(context, to: '/admin'), title: const Text('Điểm trên bản đồ')),
           floatingActionButton: signedIn
               ? FloatingActionButton.extended(
                   onPressed: _edit,
@@ -63,6 +72,42 @@ class _MapPointsScreenState extends State<MapPointsScreen> {
               : ListView(
                   padding: const EdgeInsets.fromLTRB(0, 8, 0, 96),
                   children: [
+                    if (missing.isNotEmpty) ...[
+                      _title('Cơ sở chưa có vị trí (${missing.length})'),
+                      const Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 16),
+                        child: Text(
+                          'Đến tận nơi, bấm vào tên rồi bấm "Tôi đang đứng ở đây". Khách sẽ chỉ đường được tới đó.',
+                          style: TextStyle(fontSize: 13, height: 1.4, color: AppColors.muted),
+                        ),
+                      ),
+                      for (final p in missing)
+                        ListTile(
+                          onTap: () => _edit(null, p),
+                          leading: const Icon(LucideIcons.mapPinOff, size: 22, color: AppColors.muted),
+                          title: Text(p.name, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
+                          subtitle: Text(p.address, style: const TextStyle(fontSize: 13, color: AppColors.muted)),
+                          trailing: const Icon(LucideIcons.mapPinPlus, size: 19, color: AppColors.teal),
+                        ),
+                    ],
+                    if (noPin.isNotEmpty) ...[
+                      _title('Điểm đến chưa có vị trí (${noPin.length})'),
+                      const Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 16),
+                        child: Text(
+                          'Ghim xong, trang của điểm đó tự có nút "Xem trên bản đồ" và danh sách điểm gần đây.',
+                          style: TextStyle(fontSize: 13, height: 1.4, color: AppColors.muted),
+                        ),
+                      ),
+                      for (final s in noPin)
+                        ListTile(
+                          onTap: () => _edit(null, null, s),
+                          leading: Icon(s.group.icon, size: 22, color: AppColors.muted),
+                          title: Text(s.name, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
+                          subtitle: Text(s.area, style: const TextStyle(fontSize: 13, color: AppColors.muted)),
+                          trailing: const Icon(LucideIcons.mapPinPlus, size: 19, color: AppColors.teal),
+                        ),
+                    ],
                     for (final e in mapLayers.entries)
                       if (mapPoints.where((p) => p.category == e.key).toList() case final list when list.isNotEmpty) ...[
                         _title('${e.value.label} (${list.length})'),
@@ -103,7 +148,7 @@ class _MapPointsScreenState extends State<MapPointsScreen> {
   Future<void> _restore(MapPoint p) async {
     final messenger = ScaffoldMessenger.of(context);
     try {
-      await _points.restore(p.id, await AdminAuth.instance.idToken());
+      await _points.restore(p.id, await Account.instance.idToken());
     } on FirebaseRestException catch (e) {
       messenger.showSnackBar(SnackBar(content: Text(e.messageVi)));
     }
@@ -117,7 +162,13 @@ class _MapPointsScreenState extends State<MapPointsScreen> {
 
 class MapPointForm extends StatefulWidget {
   final MapPoint? point;
-  const MapPointForm({super.key, this.point});
+
+  /// Thêm vị trí cho một cơ sở đã có trong app: điền sẵn tên, loại, số điện thoại.
+  final Place? place;
+
+  /// Thêm vị trí cho một điểm đến đã có bài viết: ghim lấy luôn mã của điểm đó.
+  final Sight? sight;
+  const MapPointForm({super.key, this.point, this.place, this.sight});
 
   @override
   State<MapPointForm> createState() => _MapPointFormState();
@@ -125,10 +176,10 @@ class MapPointForm extends StatefulWidget {
 
 class _MapPointFormState extends State<MapPointForm> {
   late final _old = widget.point;
-  late String _category = _old?.category ?? 'util';
+  late String _category = _old?.category ?? widget.place?.category ?? (widget.sight == null ? 'util' : 'sight');
   late String? _placeId = _old?.placeId;
   late LatLng? _position = _old?.position;
-  late final _name = TextEditingController(text: _old?.name);
+  late final _name = TextEditingController(text: _old?.name ?? widget.sight?.name);
   late final _where = TextEditingController(text: _old == null ? '' : _format(_old.position));
   late final _phone = TextEditingController(text: _old?.phone);
   late final _hours = TextEditingController(text: _old?.hours);
@@ -137,6 +188,12 @@ class _MapPointFormState extends State<MapPointForm> {
   bool _locating = false;
   String? _whereNote;
   String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.place case final place?) _pickPlace(place.id);
+  }
 
   static String _format(LatLng p) => '${p.latitude.toStringAsFixed(6)}, ${p.longitude.toStringAsFixed(6)}';
 
@@ -178,7 +235,7 @@ class _MapPointFormState extends State<MapPointForm> {
 
   void _pickPlace(String? id) => setState(() {
         _placeId = id;
-        final p = samplePlaces.where((p) => p.id == id).firstOrNull;
+        final p = id == null ? null : placeById(id);
         if (p == null) return;
         _name.text = p.name;
         if (p.hasPhone) _phone.text = p.phone;
@@ -209,7 +266,7 @@ class _MapPointFormState extends State<MapPointForm> {
       _error = null;
     });
     try {
-      await action(await AdminAuth.instance.idToken());
+      await action(await Account.instance.idToken());
       navigator.pop();
       messenger.showSnackBar(SnackBar(content: Text(done), backgroundColor: AppColors.green));
     } on FirebaseRestException catch (e) {
@@ -228,7 +285,7 @@ class _MapPointFormState extends State<MapPointForm> {
       return;
     }
     final point = MapPoint(
-      id: _old?.id ?? 'p${DateTime.now().millisecondsSinceEpoch}',
+      id: _old?.id ?? widget.sight?.id ?? 'p${DateTime.now().millisecondsSinceEpoch}',
       name: _name.text.trim(),
       category: _category,
       position: _position!,
@@ -267,7 +324,10 @@ class _MapPointFormState extends State<MapPointForm> {
 
   @override
   Widget build(BuildContext context) {
-    final places = samplePlaces.where((p) => p.category == _category).toList();
+    // Chỉ những cơ sở chưa ghim, để một cơ sở không có hai vị trí.
+    final places = allPlaces
+        .where((p) => p.category == _category && (p.id == _old?.placeId || pointOf(p.id) == null))
+        .toList();
     final p = _position;
     return Scaffold(
       appBar: AppBar(

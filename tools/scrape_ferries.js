@@ -7,7 +7,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { ocrImage } = require('./port_notice');
+const { ocrImage, OCR_VERSION } = require('./port_notice');
 const { buildStatus } = require('./port_status');
 
 const outPath = path.join(__dirname, '..', 'assets', 'data', 'ferries.json');
@@ -18,6 +18,42 @@ function readPrevious() {
   } catch {
     return {};
   }
+}
+
+/**
+ * Bấm vào một ngày rồi chờ trang cảng trả về đúng lịch ngày đó.
+ * Trang trả lời chậm mà đọc luôn thì ra "0 chuyến", app sẽ báo nhầm là không có tàu.
+ * Thử 3 lần vẫn không có trả lời thì báo lỗi, để giữ nguyên lịch cũ.
+ */
+async function openDay(page, dateStr) {
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    const answered = page
+      .waitForResponse(
+        r => r.url().includes('fill_lich') && new URLSearchParams(r.request().postData() || '').get('date') === dateStr,
+        { timeout: 20000 },
+      )
+      .catch(() => null);
+    // Bấm bằng JavaScript để nút gọi hotline hay cửa sổ quảng cáo không che mất.
+    await page.evaluate(d => document.querySelector(`span.cal-video-49[data-href="${d}"]`)?.click(), dateStr);
+    const resp = await answered;
+    const body = resp && resp.ok() ? await resp.text().catch(() => null) : null;
+    if (body != null) {
+      // Có chuyến thì chờ chúng hiện ra trên trang rồi mới đọc.
+      if (!body.includes('trip-card')) {
+        await page.waitForTimeout(500);
+        return;
+      }
+      const shown = await page
+        .waitForSelector('#tlm-list-video-49 .trip-card', { state: 'attached', timeout: 10000 })
+        .catch(() => null);
+      if (shown) {
+        await page.waitForTimeout(300);
+        return;
+      }
+    }
+    console.log(`  ${dateStr}: trang cảng chưa trả lịch (lần ${attempt})`);
+  }
+  throw new Error(`Trang cảng không trả lịch ngày ${dateStr} — giữ nguyên dữ liệu cũ`);
 }
 
 async function scrape() {
@@ -71,7 +107,7 @@ async function scrape() {
   // Đọc chữ trong ảnh thông báo (OCR). Ảnh đã đọc lần trước thì dùng lại kết quả.
   const previous = readPrevious();
   const known = {};
-  for (const n of previous.port_notices || []) if (n.text != null) known[n.image] = n.text;
+  for (const n of previous.port_notices || []) if (n.text != null && n.ocr === OCR_VERSION) known[n.image] = n.text;
   const noticeTexts = [];
   for (const url of noticeImages) {
     let text = known[url];
@@ -83,7 +119,7 @@ async function scrape() {
         console.log(`  Không tải được ảnh thông báo: ${e.message.split('\n')[0]}`);
       }
     }
-    noticeTexts.push({ image: url, text: text ?? null });
+    noticeTexts.push({ image: url, text: text ?? null, ocr: OCR_VERSION });
     if (text) console.log(`  Chữ trong thông báo: ${text.replace(/\s+/g, ' ').trim().slice(0, 200)}`);
   }
 
@@ -127,14 +163,7 @@ async function scrape() {
   };
 
   for (const dateStr of dates) {
-    // Bấm bằng JavaScript để nút gọi hotline hay cửa sổ quảng cáo không che mất.
-    const clicked = await page.evaluate(d => {
-      const el = document.querySelector(`span.cal-video-49[data-href="${d}"]`);
-      if (!el) return false;
-      el.click();
-      return true;
-    }, dateStr);
-    if (clicked) await page.waitForTimeout(3000);
+    await openDay(page, dateStr);
 
     const ferries = await page.evaluate(() => {
       const cards = document.querySelectorAll('#tlm-list-video-49 .trip-card');
@@ -198,6 +227,7 @@ async function scrape() {
   } else if (previous.port_ban) {
     console.log('Lệnh cấm tàu trước đó đã hết hiệu lực.');
   }
+  if (status.port_change) console.log(`Cảng đổi lịch: ${status.port_change.detail || status.port_change.summary}`);
 
   const output = {
     source: result.source,
@@ -205,6 +235,7 @@ async function scrape() {
     sea_status: status.sea_status,
     port_ban: status.port_ban,
     port_resume: status.port_resume,
+    port_change: status.port_change,
     port_notices: status.port_notices,
     notified: previous.notified || null, // tin đã báo gần nhất, xem push_alert.js
     port_contacts: previous.port_contacts || {},

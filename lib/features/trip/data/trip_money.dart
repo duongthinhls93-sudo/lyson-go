@@ -1,3 +1,4 @@
+import '../../../core/services/language.dart';
 import 'dart:convert';
 import 'dart:math';
 import 'package:flutter/foundation.dart';
@@ -143,13 +144,14 @@ class TripMoney extends ChangeNotifier {
   String summary() {
     final transfers = settle(balances(members, expenses));
     return [
-      'Chi tiêu chuyến Lý Sơn: ${vnd(total)}',
+      say('Chi tiêu chuyến Lý Sơn: ${vnd(total)}', 'Lý Sơn trip expenses: ${vnd(total)}'),
       for (final e in expenses)
-        '- ${e.what}: ${vnd(e.amount)}, ${e.payer} trả'
-            '${e.sharers.length == members.length ? '' : ', chia cho ${e.sharers.join(', ')}'}',
+        say('- ${e.what}: ${vnd(e.amount)}, ${e.payer} trả'
+            '${e.sharers.length == members.length ? '' : ', chia cho ${e.sharers.join(', ')}'}', '- ${e.what}: ${vnd(e.amount)}, paid by ${e.payer}${e.sharers.length == members.length ? '' : ', shared by ${e.sharers.join(', ')}'}'),
       '',
-      if (transfers.isEmpty) 'Không ai phải chuyển tiền.',
-      for (final t in transfers) '${t.from} chuyển ${t.to} ${vnd(t.amount)}',
+      if (transfers.isEmpty) say('Không ai phải chuyển tiền.', 'Nobody owes anything.'),
+      for (final t in transfers) say('${t.from} chuyển ${t.to} ${vnd(t.amount)}',
+          '${t.from} pays ${t.to} ${vnd(t.amount)}'),
     ].join('\n');
   }
 

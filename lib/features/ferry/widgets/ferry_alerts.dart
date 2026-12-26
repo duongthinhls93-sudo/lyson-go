@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../core/services/language.dart';
 import '../../../core/services/app_refresh.dart';
 import '../../../core/services/push/push_opt_in_card.dart';
 import '../../../core/theme/app_theme.dart';
@@ -21,7 +22,7 @@ Future<void> showFerryAlerts(BuildContext context, FerrySchedule? schedule, {Voi
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Text('Thông báo tàu', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+            Text(say('Thông báo tàu', 'Ferry alerts'), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
             const SizedBox(height: 12),
             SeaStatusBanner(
               schedule: schedule,
@@ -76,7 +77,9 @@ class _FerryBellState extends State<FerryBell> {
     final alert = status != null && status.level != SeaLevel.ok;
     return Pressable(
       onTap: () => showFerryAlerts(context, _schedule, onFindStay: widget.onFindStay),
-      label: alert ? 'Thông báo tàu: ${status.message}' : 'Thông báo tàu',
+      label: alert
+          ? say('Thông báo tàu: ${status.message}', 'Ferry alerts: ${status.title}')
+          : say('Thông báo tàu', 'Ferry alerts'),
       child: Container(
         width: 44,
         height: 44,

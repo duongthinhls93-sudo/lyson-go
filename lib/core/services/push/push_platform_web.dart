@@ -16,6 +16,16 @@ external JSPromise<JSString> _refresh();
 @JS('lysonPush.disable')
 external JSPromise<JSString> _disable();
 
+@JS('lysonPush.language')
+external void _language(JSString lang);
+
+/// Thứ tiếng của thông báo đẩy: 'vi' hoặc 'en'.
+void pushLanguage(String lang) {
+  try {
+    if (globalContext.has('lysonPush')) _language(lang.toJS);
+  } catch (_) {}
+}
+
 String pushStatus() {
   try {
     if (!globalContext.has('lysonPush')) return 'unsupported';

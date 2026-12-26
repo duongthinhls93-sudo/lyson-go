@@ -1,42 +1,30 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
-import '../theme/app_theme.dart';
+import '../services/language.dart';
+import 'empty_view.dart';
 
 /// Trang hiện khi đường dẫn hoặc nội dung không còn.
 class NotFoundView extends StatelessWidget {
-  final String message;
-  const NotFoundView({super.key, this.message = 'Không tìm thấy trang này'});
+  final String? message;
+
+  /// Câu giải thích, khi lý do không phải là nội dung bị gỡ.
+  final String? detail;
+  const NotFoundView({super.key, this.message, this.detail});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(LucideIcons.mapPinOff, size: 48, color: AppColors.teal),
-              const SizedBox(height: 16),
-              Text(
-                message,
-                textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
-              ),
-              const SizedBox(height: 6),
-              const Text(
-                'Có thể nội dung đã được gỡ hoặc đường dẫn bị sai.',
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 14, color: AppColors.muted),
-              ),
-              const SizedBox(height: 20),
-              ElevatedButton(
-                onPressed: () => context.go('/home'),
-                style: ElevatedButton.styleFrom(minimumSize: const Size(160, 48)),
-                child: const Text('Về Trang chủ'),
-              ),
-            ],
+        child: SingleChildScrollView(
+          child: EmptyView(
+            icon: LucideIcons.mapPinOff,
+            title: message ?? say('Không tìm thấy trang này', 'Page not found'),
+            text: detail ??
+                say('Có thể nội dung đã được gỡ hoặc đường dẫn bị sai.',
+                    'It may have been removed, or the link may be wrong.'),
+            action: say('Về Trang chủ', 'Go to Home'),
+            onAction: () => context.go('/home'),
           ),
         ),
       ),

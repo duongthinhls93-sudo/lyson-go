@@ -13,6 +13,8 @@ class ShortcutRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Khách để chữ to thì mỗi từ một dòng, chữ đỡ phải thu nhỏ.
+    final big = MediaQuery.textScalerOf(context).scale(10) > 12;
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -25,10 +27,15 @@ class ShortcutRow extends StatelessWidget {
                 children: [
                   IconTile(kind.icon, size: 46, color: kind.color, background: kind.background),
                   const SizedBox(height: 7),
-                  Text(
-                    kind.label,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(fontSize: 12.5, height: 1.3, fontWeight: FontWeight.w600),
+                  // Máy hẹp thì thu nhỏ một chút, không bẻ đôi một từ ("Transpor-t").
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      big ? kind.title.replaceAll(' ', '\n') : kind.title,
+                      semanticsLabel: kind.title,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(fontSize: 12.5, height: 1.3, fontWeight: FontWeight.w600),
+                    ),
                   ),
                 ],
               ),

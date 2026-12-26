@@ -1,8 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
+import '../../../core/services/account.dart';
 import '../../../core/services/firebase_rest.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/widgets/icon_tile.dart';
+import '../../auth/widgets/login_form.dart';
 import '../../booking/data/ferry_service.dart';
+import '../../partner/data/partner_access.dart';
+import '../../reviews/data/reviews.dart';
+import '../widgets/admin_access.dart';
 
 class AdminDashboard extends StatefulWidget {
   const AdminDashboard({super.key});
@@ -12,14 +19,16 @@ class AdminDashboard extends StatefulWidget {
 }
 
 class _AdminDashboardState extends State<AdminDashboard> {
-  final _auth = AdminAuth.instance;
+  final _auth = Account.instance;
   FerrySchedule? _schedule;
 
   @override
   void initState() {
     super.initState();
     _auth.addListener(_onAuth);
-    _auth.restore();
+    _auth.refresh();
+    PartnerAdmin.count();
+    _countReports();
     _loadData();
   }
 
@@ -33,6 +42,14 @@ class _AdminDashboardState extends State<AdminDashboard> {
     if (mounted) setState(() {});
   }
 
+  /// Có bài bị báo sai không. Hỏng thì thôi, trang đánh giá sẽ tải lại.
+  Future<void> _countReports() async {
+    if (!_auth.isAdmin) return;
+    try {
+      await ReviewAdmin.reports();
+    } on FirebaseRestException catch (_) {}
+  }
+
   Future<void> _loadData() async {
     final s = await FerryService.load(forceRefresh: true);
     if (mounted) setState(() => _schedule = s);
@@ -43,24 +60,39 @@ class _AdminDashboardState extends State<AdminDashboard> {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
+          icon: const Icon(LucideIcons.arrowLeft),
           onPressed: () =>
               context.canPop() ? context.pop() : context.go('/account'),
         ),
         title: const Text('Quản trị'),
-        actions: [
-          if (_auth.isSignedIn)
-            TextButton(
-                onPressed: _auth.signOut, child: const Text('Đăng xuất')),
-        ],
       ),
       body: SafeArea(
-        child: _auth.isSignedIn
+        child: !_auth.isSignedIn
             ? ListView(
+                padding: const EdgeInsets.all(24),
+                children: const [
+                  Text('Đăng nhập quản trị', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
+                  SizedBox(height: 6),
+                  Text(
+                    'Dành cho chủ app và người được chủ app thêm vào.',
+                    style: TextStyle(fontSize: 14, color: AppColors.muted),
+                  ),
+                  SizedBox(height: 20),
+                  LoginForm(allowSignUp: false, back: '/admin'),
+                ],
+              )
+            : _auth.role == AccountRole.guest
+            ? const NoAdminAccess()
+            : ListView(
                 padding: const EdgeInsets.all(16),
                 children: [
                   _buildHeader(),
                   const SizedBox(height: 20),
+                  if (_auth.rulesReady == false ||
+                      (_auth.isOwner && [_auth.partnersReady, _auth.cardsReady, _auth.alertsReady, _auth.reviewsReady].contains(false))) ...[
+                    const UpdateRulesCard(),
+                    const SizedBox(height: 20),
+                  ],
                   _sectionTitle('Trạng thái biển'),
                   const SizedBox(height: 4),
                   Text(
@@ -79,13 +111,80 @@ class _AdminDashboardState extends State<AdminDashboard> {
                   const SizedBox(height: 10),
                   OutlinedButton.icon(
                     onPressed: () => context.push('/admin/map'),
-                    icon: const Icon(Icons.add_location_alt_outlined, size: 20),
+                    icon: const Icon(LucideIcons.mapPinPlus, size: 20),
                     label: const Text('Quản lý điểm trên bản đồ'),
                     style: OutlinedButton.styleFrom(minimumSize: const Size(double.infinity, 48)),
                   ),
+                  const SizedBox(height: 20),
+                  _sectionTitle('Xác minh và ảnh'),
+                  const SizedBox(height: 4),
+                  const Text(
+                    'Gọi kiểm tra rồi đánh dấu đã xác minh. Đưa ảnh thật của cơ sở và điểm đến lên.',
+                    style: TextStyle(fontSize: 13, color: AppColors.muted),
+                  ),
+                  const SizedBox(height: 10),
+                  OutlinedButton.icon(
+                    onPressed: () => context.push('/admin/places'),
+                    icon: const Icon(LucideIcons.badgeCheck, size: 20),
+                    label: const Text('Xác minh và thêm ảnh'),
+                    style: OutlinedButton.styleFrom(minimumSize: const Size(double.infinity, 48)),
+                  ),
+                  if (_auth.reviewsReady == true) ...[
+                    const SizedBox(height: 20),
+                    _sectionTitle('Đánh giá của khách'),
+                    const SizedBox(height: 4),
+                    const Text(
+                      'Đọc mọi đánh giá, gỡ bài sai sự thật, xúc phạm hoặc quảng cáo.',
+                      style: TextStyle(fontSize: 13, color: AppColors.muted),
+                    ),
+                    const SizedBox(height: 10),
+                    OutlinedButton.icon(
+                      onPressed: () => context.push('/admin/reviews'),
+                      icon: const Icon(LucideIcons.star, size: 20),
+                      label: ValueListenableBuilder(
+                        valueListenable: ReviewAdmin.reported,
+                        builder: (_, reported, __) =>
+                            Text(reported == 0 ? 'Xem đánh giá' : 'Xem đánh giá, $reported bài bị báo sai'),
+                      ),
+                      style: OutlinedButton.styleFrom(minimumSize: const Size(double.infinity, 48)),
+                    ),
+                  ],
+                  if (_auth.isOwner) ...[
+                    const SizedBox(height: 20),
+                    _sectionTitle('Cơ sở dịch vụ'),
+                    const SizedBox(height: 4),
+                    const Text(
+                      'Duyệt nhà nghỉ, quán ăn, tour, cho thuê xe muốn tự cập nhật thông tin.',
+                      style: TextStyle(fontSize: 13, color: AppColors.muted),
+                    ),
+                    const SizedBox(height: 10),
+                    OutlinedButton.icon(
+                      onPressed: () => context.push('/admin/partners'),
+                      icon: const Icon(LucideIcons.store, size: 20),
+                      label: ValueListenableBuilder(
+                        valueListenable: PartnerAdmin.waiting,
+                        builder: (_, waiting, __) =>
+                            Text(waiting == 0 ? 'Duyệt và quản lý cơ sở' : 'Duyệt cơ sở, $waiting đang chờ'),
+                      ),
+                      style: OutlinedButton.styleFrom(minimumSize: const Size(double.infinity, 48)),
+                    ),
+                    const SizedBox(height: 20),
+                    _sectionTitle('Người quản trị'),
+                    const SizedBox(height: 4),
+                    const Text(
+                      'Cho người khác cùng đăng bản tin và sửa bản đồ.',
+                      style: TextStyle(fontSize: 13, color: AppColors.muted),
+                    ),
+                    const SizedBox(height: 10),
+                    OutlinedButton.icon(
+                      onPressed: () => context.push('/admin/people'),
+                      icon: const Icon(LucideIcons.userPlus, size: 20),
+                      label: const Text('Thêm hoặc gỡ người phụ'),
+                      style: OutlinedButton.styleFrom(minimumSize: const Size(double.infinity, 48)),
+                    ),
+                  ],
                 ],
-              )
-            : const _AdminLogin(),
+              ),
       ),
     );
   }
@@ -93,42 +192,29 @@ class _AdminDashboardState extends State<AdminDashboard> {
   Widget _buildHeader() {
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [AppColors.teal, Color(0xFF0A5A63)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        borderRadius: BorderRadius.circular(16),
-      ),
+      decoration: const BoxDecoration(color: AppColors.tealDark, borderRadius: AppCard.radius),
       child: Row(
         children: [
-          Container(
-            width: 48,
-            height: 48,
-            decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.2),
-              borderRadius: BorderRadius.circular(24),
-            ),
-            alignment: Alignment.center,
-            child: const Icon(Icons.admin_panel_settings,
-                color: Colors.white, size: 26),
-          ),
+          IconTile(LucideIcons.shieldUser, size: 48, color: Colors.white, background: Colors.white.withValues(alpha: 0.14)),
           const SizedBox(width: 14),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Quản trị viên Lý Sơn Go',
-                  style: TextStyle(
+                Text(
+                  switch (_auth.role) {
+                    AccountRole.owner => 'Chủ app',
+                    AccountRole.helper => 'Người phụ quản trị',
+                    _ => 'Quản trị Lý Sơn Go',
+                  },
+                  style: const TextStyle(
                       fontSize: 17,
                       fontWeight: FontWeight.w700,
                       color: Colors.white),
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  _auth.email ?? '',
+                  _auth.email,
                   style: TextStyle(
                       fontSize: 13, color: Colors.white.withValues(alpha: 0.8)),
                 ),
@@ -160,11 +246,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
     if (sea == null) {
       return Container(
         padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          border: Border.all(color: AppColors.border),
-          borderRadius: BorderRadius.circular(14),
-        ),
+        decoration: AppCard.box,
         child: const Center(child: CircularProgressIndicator(strokeWidth: 2)),
       );
     }
@@ -173,19 +255,19 @@ class _AdminDashboardState extends State<AdminDashboard> {
       SeaLevel.ok => (
           AppColors.greenBg,
           AppColors.green,
-          Icons.check_circle,
+          LucideIcons.circleCheck,
           sea.message.isEmpty ? 'Biển êm' : sea.message
         ),
       SeaLevel.warning => (
           AppColors.amberBg,
           AppColors.amber,
-          Icons.warning_amber,
+          LucideIcons.triangleAlert,
           'Cảnh báo — ${sea.message}'
         ),
       SeaLevel.suspended => (
           AppColors.redBg,
           AppColors.red,
-          Icons.dangerous,
+          LucideIcons.octagonX,
           'Tạm dừng — ${sea.message}'
         ),
     };
@@ -222,7 +304,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
             height: 44,
             child: OutlinedButton.icon(
               onPressed: () => _showUpdateSeaStatus(context),
-              icon: const Icon(Icons.edit, size: 18),
+              icon: const Icon(LucideIcons.pencil, size: 18),
               label: const Text('Cập nhật trạng thái'),
             ),
           ),
@@ -419,119 +501,6 @@ class _AdminDashboardState extends State<AdminDashboard> {
           );
         },
       ),
-    );
-  }
-}
-
-class _AdminLogin extends StatefulWidget {
-  const _AdminLogin();
-
-  @override
-  State<_AdminLogin> createState() => _AdminLoginState();
-}
-
-class _AdminLoginState extends State<_AdminLogin> {
-  final _email = TextEditingController();
-  final _password = TextEditingController();
-  bool _loading = false;
-  bool _hide = true;
-  String? _error;
-
-  @override
-  void dispose() {
-    _email.dispose();
-    _password.dispose();
-    super.dispose();
-  }
-
-  Future<void> _submit() async {
-    if (_email.text.trim().isEmpty || _password.text.isEmpty) {
-      setState(() => _error = 'Nhập email và mật khẩu.');
-      return;
-    }
-    setState(() {
-      _loading = true;
-      _error = null;
-    });
-    try {
-      await AdminAuth.instance.signIn(_email.text, _password.text);
-    } on FirebaseRestException catch (e) {
-      if (mounted) setState(() => _error = e.messageVi);
-    } finally {
-      if (mounted) setState(() => _loading = false);
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.all(24),
-      children: [
-        Align(
-          alignment: Alignment.centerLeft,
-          child: Container(
-            width: 64,
-            height: 64,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-                color: AppColors.tealLight,
-                borderRadius: BorderRadius.circular(32)),
-            child: const Icon(Icons.admin_panel_settings,
-                color: AppColors.teal, size: 32),
-          ),
-        ),
-        const SizedBox(height: 16),
-        const Text('Đăng nhập quản trị',
-            style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
-        const SizedBox(height: 6),
-        Text(
-          'Dành cho quản trị viên Lý Sơn Go. Dùng tài khoản đã tạo trong Firebase.',
-          style: TextStyle(fontSize: 14, color: AppColors.muted),
-        ),
-        const SizedBox(height: 24),
-        TextField(
-          controller: _email,
-          keyboardType: TextInputType.emailAddress,
-          autofillHints: const [AutofillHints.email],
-          decoration: const InputDecoration(labelText: 'Email'),
-        ),
-        const SizedBox(height: 12),
-        TextField(
-          controller: _password,
-          obscureText: _hide,
-          autofillHints: const [AutofillHints.password],
-          onSubmitted: (_) => _submit(),
-          decoration: InputDecoration(
-            labelText: 'Mật khẩu',
-            suffixIcon: IconButton(
-              icon: Icon(_hide
-                  ? Icons.visibility_outlined
-                  : Icons.visibility_off_outlined),
-              onPressed: () => setState(() => _hide = !_hide),
-            ),
-          ),
-        ),
-        if (_error != null) ...[
-          const SizedBox(height: 12),
-          Text(_error!,
-              style: const TextStyle(color: AppColors.red, fontSize: 13)),
-        ],
-        const SizedBox(height: 20),
-        SizedBox(
-          height: 52,
-          child: ElevatedButton(
-            onPressed: _loading ? null : _submit,
-            child: _loading
-                ? const SizedBox(
-                    width: 20,
-                    height: 20,
-                    child: CircularProgressIndicator(
-                        strokeWidth: 2, color: Colors.white),
-                  )
-                : const Text('Đăng nhập'),
-          ),
-        ),
-      ],
     );
   }
 }

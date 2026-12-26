@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../../../core/services/language.dart';
 import '../../../core/data/contacts.dart';
 import '../../../core/services/app_refresh.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/pressable.dart';
 import '../../booking/data/ferry_service.dart';
+import '../../trip/data/departure.dart';
+import '../../trip/widgets/reminder_sheet.dart';
 import 'ferry_alerts.dart';
 import 'port_info.dart';
 import 'sea_status_banner.dart';
@@ -21,10 +24,13 @@ bool hasDeparted(FerryTrip f, FerryDay day, DateTime vnNow) =>
     '${day.date} ${f.depart.padLeft(5, '0')}'.compareTo('${_iso(vnNow)} ${vnNow.toIso8601String().substring(11, 16)}') <= 0;
 
 /// Ngày mở sẵn: hôm nay nếu còn chuyến, không thì ngày gần nhất có chuyến.
-int defaultDay(List<FerryDay> days, DateTime vnNow) {
+/// Có [to] thì chỉ xét chuyến tới đó.
+int defaultDay(List<FerryDay> days, DateTime vnNow, {String? to}) {
   final today = days.indexWhere((d) => d.date == _iso(vnNow));
-  if (today >= 0 && days[today].ferries.any((f) => !hasDeparted(f, days[today], vnNow))) return today;
-  final next = nextDayWithTrips(days, today);
+  if (today >= 0 && days[today].ferries.any((f) => (to == null || f.to == to) && !hasDeparted(f, days[today], vnNow))) {
+    return today;
+  }
+  final next = nextDayWithTrips(days, today, to: to);
   return next >= 0 ? next : (today < 0 ? 0 : today);
 }
 
@@ -89,17 +95,28 @@ class _FerryScheduleViewState extends State<FerryScheduleView> {
 
   DateTime get _now => widget.now ?? _vnNow();
 
-  bool _forDirection(FerryTrip f) => f.to == (_toIsland ? 'Lý Sơn' : 'Sa Kỳ');
+  String get _to => _toIsland ? 'Lý Sơn' : 'Sa Kỳ';
+
+  bool _forDirection(FerryTrip f) => f.to == _to;
 
   String _dayLabel(FerryDay day) {
     final dt = DateTime.tryParse(day.date);
     if (dt == null) return '';
-    if (day.date == _iso(_now)) return 'Hôm nay';
-    if (day.date == _iso(_now.add(const Duration(days: 1)))) return 'Ngày mai';
+    if (day.date == _iso(_now)) return say('Hôm nay', 'Today');
+    if (day.date == _iso(_now.add(const Duration(days: 1)))) return say('Ngày mai', 'Tomorrow');
+    if (AppLanguage.english) {
+      return const ['', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][dt.weekday];
+    }
     return const ['', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy', 'Chủ nhật'][dt.weekday];
   }
 
-  static String _dayMonth(String display) => display.split('/').take(2).join('/');
+  static String _dayMonth(String display) {
+    final parts = display.split('/').map(int.tryParse).toList();
+    if (!AppLanguage.english || parts.length < 2 || parts[0] == null || parts[1] == null) {
+      return display.split('/').take(2).join('/');
+    }
+    return dayMonth(parts[0]!, parts[1]!);
+  }
 
   bool _bookable(FerryTrip f, FerryDay day) => f.seats != 0 && !hasDeparted(f, day, _now);
 
@@ -122,12 +139,22 @@ class _FerryScheduleViewState extends State<FerryScheduleView> {
     return null;
   }
 
+  VoidCallback? _remind(FerryTrip f, FerryDay day) {
+    // So trên cùng dạng giờ: bỏ dấu múi giờ, chỉ giữ giờ Việt Nam.
+    final n = _now;
+    final d = Departure.ofTrip(f, day.date, DateTime(n.year, n.month, n.day, n.hour, n.minute));
+    return d == null ? null : () => showReminderSheet(context, d);
+  }
+
   Future<void> _ask() async {
     final messenger = ScaffoldMessenger.of(context);
     final ok = await launchUrl(Uri.parse(PortInfo.zaloUrl), mode: LaunchMode.externalApplication);
     if (!ok) {
       messenger.showSnackBar(
-        const SnackBar(content: Text('Không mở được Zalo. Gọi cảng Sa Kỳ: ${PortInfo.saKyPhoneLabel}')),
+        SnackBar(
+          content: Text(say('Không mở được Zalo. Gọi cảng Sa Kỳ: ${PortInfo.saKyPhoneLabel}',
+              'Zalo could not be opened. Call Sa Kỳ port: ${PortInfo.saKyPhoneLabel}')),
+        ),
       );
     }
   }
@@ -137,7 +164,7 @@ class _FerryScheduleViewState extends State<FerryScheduleView> {
     final s = widget.schedule;
     final days = s.days;
     final pickedIndex = days.indexWhere((d) => d.date == _picked);
-    final index = pickedIndex >= 0 ? pickedIndex : defaultDay(days, _now);
+    final index = pickedIndex >= 0 ? pickedIndex : defaultDay(days, _now, to: _to);
     final day = days.isEmpty ? null : days[index];
     final isToday = day?.date == _iso(_now);
     final alert = s.seaStatus.level != SeaLevel.ok;
@@ -190,10 +217,10 @@ class _FerryScheduleViewState extends State<FerryScheduleView> {
       decoration: _box(false),
       child: Row(
         children: [
-          end('Khởi hành', from, CrossAxisAlignment.start),
+          end(say('Khởi hành', 'From'), from, CrossAxisAlignment.start),
           Pressable(
             onTap: () => setState(() => _toIsland = !_toIsland),
-            label: 'Đổi chiều, đang xem $from đi $to',
+            label: say('Đổi chiều, đang xem $from đi $to', 'Swap direction, now $from to $to'),
             child: Container(
               width: 44,
               height: 44,
@@ -201,7 +228,7 @@ class _FerryScheduleViewState extends State<FerryScheduleView> {
               child: const Icon(LucideIcons.arrowLeftRight, size: 18, color: AppColors.teal),
             ),
           ),
-          end('Điểm đến', to, CrossAxisAlignment.end),
+          end(say('Điểm đến', 'To'), to, CrossAxisAlignment.end),
         ],
       ),
     );
@@ -217,7 +244,7 @@ class _FerryScheduleViewState extends State<FerryScheduleView> {
     return Pressable(
       onTap: () => setState(() => _picked = day.date),
       selected: active,
-      label: day.suspended ? 'Không xuất tàu' : null,
+      label: day.suspended ? say('Không xuất tàu', 'No ferries') : null,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 9),
         decoration: _box(active),
@@ -248,28 +275,31 @@ class _FerryScheduleViewState extends State<FerryScheduleView> {
     );
   }
 
-  /// Đang xem ngày khác: vẫn nhắc hôm nay tàu ngừng, trong một dòng.
+  /// Đang xem ngày khác: vẫn nhắc thông báo của cảng, trong một dòng.
   Widget _alertStrip(FerrySchedule s) {
+    final stopped = s.seaStatus.isSuspended;
+    final accent = stopped ? AppColors.redText : AppColors.amber;
     return Pressable(
       onTap: () => showFerryAlerts(context, s, onFindStay: widget.onFindStay),
       child: Container(
+        constraints: const BoxConstraints(minHeight: 44),
         padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 11),
         decoration: BoxDecoration(
-          color: AppColors.alertBg,
-          border: Border.all(color: AppColors.alertBorder),
+          color: stopped ? AppColors.alertBg : AppColors.amberBg,
+          border: Border.all(color: stopped ? AppColors.alertBorder : AppColors.amber.withValues(alpha: 0.25)),
           borderRadius: BorderRadius.circular(13),
         ),
         child: Row(
           children: [
-            const Icon(LucideIcons.triangleAlert, size: 17, color: AppColors.redText),
+            Icon(LucideIcons.triangleAlert, size: 17, color: accent),
             const SizedBox(width: 8),
             Expanded(
               child: Text(
-                s.seaStatus.message,
-                style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: AppColors.redText),
+                s.seaStatus.title,
+                style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: accent),
               ),
             ),
-            const Icon(LucideIcons.chevronRight, size: 17, color: AppColors.redText),
+            Icon(LucideIcons.chevronRight, size: 17, color: accent),
           ],
         ),
       ),
@@ -277,40 +307,45 @@ class _FerryScheduleViewState extends State<FerryScheduleView> {
   }
 
   List<Widget> _trips(List<FerryDay> days, int index) {
-    if (days.isEmpty) return [_empty('Chưa có dữ liệu lịch tàu')];
+    if (days.isEmpty) return [_empty(say('Chưa có dữ liệu lịch tàu', 'No ferry times yet'))];
     final day = days[index];
     if (day.suspended) {
-      final next = nextDayWithTrips(days, index);
+      final next = nextDayWithTrips(days, index, to: _to);
+      final count = next < 0 ? 0 : days[next].ferries.where(_forDirection).length;
       return [
         SuspendedDayNotice(
           day: day,
           brief: widget.schedule.seaStatus.isSuspended && day.date == _iso(_now),
-          nextLabel: next < 0 ? null : 'Xem ${_dayLabel(days[next]).toLowerCase()} (${days[next].ferries.length} chuyến)',
+          nextLabel: next < 0 ? null : say('Xem ${_dayLabel(days[next]).toLowerCase()} ($count chuyến)',
+                  'See ${_dayLabel(days[next])} ($count ${count == 1 ? 'trip' : 'trips'})'),
           onNext: next < 0 ? null : () => setState(() => _picked = days[next].date),
         ),
       ];
     }
     final trips = day.ferries.where(_forDirection).toList()..sort((a, b) => a.depart.padLeft(5, '0').compareTo(b.depart.padLeft(5, '0')));
-    final way = _toIsland ? 'ra đảo' : 'về đất liền';
-    if (trips.isEmpty) return [_empty('Cảng chưa có lịch chuyến $way ngày ${_dayMonth(day.display)}')];
+    final way = _toIsland ? say('ra đảo', 'to the island') : say('về đất liền', 'to the mainland');
+    if (trips.isEmpty) {
+      final date = _dayMonth(day.display);
+      return [_empty(say('Cảng chưa có lịch chuyến $way ngày $date', 'No ferries $way listed for $date yet'))];
+    }
     final other = _otherTrip(days, index, trips);
     return [
       Row(
         children: [
           Expanded(
             child: Text(
-              '${trips.length} chuyến $way',
+              say('${trips.length} chuyến $way', '${trips.length} ${trips.length == 1 ? 'ferry' : 'ferries'} $way'),
               style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w600, letterSpacing: -0.3),
             ),
           ),
-          Text(day.display, style: const TextStyle(fontSize: 13, color: AppColors.muted)),
+          Text(say(day.display, _dayMonth(day.display)), style: const TextStyle(fontSize: 13, color: AppColors.muted)),
         ],
       ),
       for (final (i, f) in trips.indexed)
         Padding(
           key: _tripKeys.putIfAbsent(i, GlobalKey.new),
           padding: const EdgeInsets.only(top: 12),
-          child: TripCard(trip: f, departed: hasDeparted(f, day, _now), onAsk: _ask, onOther: other),
+          child: TripCard(trip: f, departed: hasDeparted(f, day, _now), onAsk: _ask, onOther: other, onRemind: _remind(f, day)),
         ),
     ];
   }
@@ -326,10 +361,10 @@ class _FerryScheduleViewState extends State<FerryScheduleView> {
     if (scraped != null) {
       final d = DateTime.now().difference(scraped);
       ago = d.inMinutes < 60
-          ? 'Cập nhật ${d.inMinutes} phút trước'
+          ? say('Cập nhật ${d.inMinutes} phút trước', 'Updated ${d.inMinutes} min ago')
           : d.inHours < 24
-              ? 'Cập nhật ${d.inHours} giờ trước'
-              : 'Cập nhật ${d.inDays} ngày trước';
+              ? say('Cập nhật ${d.inHours} giờ trước', 'Updated ${d.inHours} h ago')
+              : say('Cập nhật ${d.inDays} ngày trước', 'Updated ${d.inDays} days ago');
     }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -341,21 +376,27 @@ class _FerryScheduleViewState extends State<FerryScheduleView> {
           spacing: 10,
           runSpacing: 4,
           children: [
-            const Row(
+            Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(LucideIcons.circleCheck, size: 16, color: AppColors.teal),
-                SizedBox(width: 7),
-                Text('Nguồn Cảng Sa Kỳ', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.teal)),
+                const Icon(LucideIcons.circleCheck, size: 16, color: AppColors.teal),
+                const SizedBox(width: 7),
+                Text(say('Nguồn Cảng Sa Kỳ', 'Source: Sa Kỳ port'),
+                    style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.teal)),
               ],
             ),
             Text(ago, style: const TextStyle(fontSize: 12.5, color: AppColors.muted)),
           ],
         ),
-        const Text(
-          'Cần kiểm tra lại với cảng Sa Kỳ trước khi đi.',
-          style: TextStyle(fontSize: 13, color: AppColors.muted),
+        Text(
+          say('Cần kiểm tra lại với cảng Sa Kỳ trước khi đi.', 'Please check with Sa Kỳ port before you travel.'),
+          style: const TextStyle(fontSize: 13, color: AppColors.muted),
         ),
+        if (AppLanguage.english)
+          const Text(
+            'Zalo is the messaging app most people use in Vietnam. No Zalo? Call the port, numbers are below.',
+            style: TextStyle(fontSize: 13, color: AppColors.muted),
+          ),
       ],
     );
   }

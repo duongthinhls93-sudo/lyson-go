@@ -2,7 +2,7 @@
 // cangsaky.com.vn), ví dụ: "Ngày 20/12/2026 KHÔNG XUẤT TÀU cho đến khi có thông báo mới".
 //
 // - ocrImage(): đọc chữ trong ảnh bằng Tesseract (tiếng Việt).
-// - analyzeNotice(): phân loại thông báo: cấm/tạm dừng tàu, chạy lại, hay tin khác.
+// - analyzeNotice(): phân loại thông báo: cấm/tạm dừng tàu, chạy lại, đổi lịch, hay tin khác.
 // - banCovers(): ngày nào bị ảnh hưởng.
 
 const { execFileSync } = require('child_process');
@@ -51,6 +51,16 @@ const RESUME_PATTERNS = [
   /(hoat dong|chay|khai thac) binh thuong/,
 ];
 
+// Cảng đổi giờ, bớt hoặc thêm chuyến nhưng tàu vẫn chạy (vd. "ĐIỀU CHỈNH LỊCH TÀU").
+const CHANGE_PATTERNS = [
+  /(dieu chinh|thay doi|doi) (lai )?(lich|gio)/,
+  /(dieu chinh|thay doi) (lai )?(thoi gian|so chuyen|chuyen)/,
+  /(lich|gio|thoi gian)( [^ ]+){0,14} duoc (dieu chinh|thay doi)/,
+  /(tang cuong|bo sung|tang them|cat giam|giam) (them )?(\d+ )?chuyen/,
+];
+/** Số chuyến còn chạy mà thông báo ghi, vd. "tổ chức 02 chuyến buổi sáng". */
+const TRIPS_RE = /(to chuc|con|con lai|bo tri|khai thac) (\d{1,2}) chuyen/;
+
 const DATE_RE = /(\d{1,2})\s*[/.-]\s*(\d{1,2})(?:\s*[/.-]\s*(\d{4}))?/g;
 
 function toIso(d, m, y, fallbackYear) {
@@ -67,11 +77,48 @@ function fmt(iso) {
   return `${d}/${m}/${y}`;
 }
 
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/** Ngày viết cho khách nước ngoài: "24 Dec 2026", không nhầm ngày với tháng. */
+function fmtEn(iso) {
+  if (!iso) return '';
+  const [y, m, d] = iso.split('-').map(Number);
+  return `${d} ${MONTHS[m - 1]} ${y}`;
+}
+
+/**
+ * Bản tiếng Anh của summary. Dựng từ ngày đã đọc được chứ không dịch chữ,
+ * nên lệnh cấm nhớ từ lần trước cũng có.
+ */
+function summaryEn(n) {
+  if (n.kind === 'ban') {
+    let s = 'Sa Kỳ port says ferries are not running';
+    if (n.from) s += ` from ${fmtEn(n.from)}`;
+    if (n.until) s += ` until the end of ${fmtEn(n.until)}`;
+    else if (n.untilFurtherNotice) s += ', until further notice';
+    if (n.expectedDate) s += `. Ferries are expected to run again on ${fmtEn(n.expectedDate)}`;
+    return s;
+  }
+  if (n.kind === 'change') {
+    if (!n.from) return 'The port has changed the ferry times';
+    if (n.until) return `Ferry times changed from ${fmtEn(n.from)} to ${fmtEn(n.until)}`;
+    return `Ferry times ${n.onwards ? 'change from' : 'changed for'} ${fmtEn(n.from)}`;
+  }
+  if (n.kind !== 'resume') return '';
+  if (n.expected) {
+    return `Sa Kỳ port expects ferries to run again${n.from ? ` on ${fmtEn(n.from)}` : ''}`;
+  }
+  return `Sa Kỳ port says ferries are running again${n.from ? ` from ${fmtEn(n.from)}` : ''}`;
+}
+
 /**
  * @param {string} text  chữ đọc được từ ảnh thông báo
  * @param {string} todayIso  hôm nay theo giờ Việt Nam, dạng yyyy-mm-dd
- * @returns {{kind:'ban'|'resume'|'other', from:string|null, until:string|null,
- *            untilFurtherNotice:boolean, summary:string, expected?:boolean, expectedDate?:string}}
+ * @returns {{kind:'ban'|'resume'|'change'|'other', from:string|null, until:string|null,
+ *            untilFurtherNotice:boolean, summary:string, expected?:boolean, expectedDate?:string,
+ *            partial?:object}}
+ *   partial: lệnh cấm có ghi cả "điều chỉnh lịch, tổ chức N chuyến". Có thể chỉ bỏ vài chuyến,
+ *   port_status.js so với lịch trên trang cảng rồi mới kết luận.
  */
 function analyzeNotice(text, todayIso) {
   const p = plain(text);
@@ -79,7 +126,11 @@ function analyzeNotice(text, todayIso) {
 
   const strongBan = STRONG_BAN_PATTERNS.some(r => r.test(p));
   const isResume = !strongBan && RESUME_PATTERNS.some(r => r.test(p));
-  const isBan = strongBan || (!isResume && BAN_PATTERNS.some(r => r.test(p)));
+  const weakBan = !strongBan && !isResume && BAN_PATTERNS.some(r => r.test(p));
+  const change = CHANGE_PATTERNS.some(r => r.test(p)) ? describeChange(p, year) : null;
+  // "Điều chỉnh lịch, tạm dừng chuyến 15:00, tổ chức 02 chuyến": tàu vẫn chạy, không phải lệnh cấm.
+  if (change && !strongBan && !isResume && (!weakBan || change.trips > 0)) return change;
+  const isBan = strongBan || weakBan;
   const kind = isResume ? 'resume' : isBan ? 'ban' : 'other';
 
   // "đến (hết) ngày 22/12/2026" = ngày kết thúc; ngày còn lại đầu tiên = ngày bắt đầu.
@@ -130,7 +181,57 @@ function analyzeNotice(text, todayIso) {
     kind, from, until, untilFurtherNotice, summary,
     ...(isResume ? { expected } : {}),
     ...(isBan && expectedDate ? { expectedDate } : {}),
+    ...(isBan && change && change.trips > 0 ? { partial: change } : {}),
   };
+}
+
+/** Thông báo đổi lịch: áp dụng ngày nào, vì sao, còn mấy chuyến, giờ nào. */
+function describeChange(p, year) {
+  // Chữ được đọc hai lượt, nên khi thấy nhiều ngày thì ngày chỉ có một lần có thể do máy đọc sai.
+  const seen = {};
+  for (const m of p.matchAll(DATE_RE)) {
+    const iso = toIso(m[1], m[2], m[3], year);
+    if (iso) seen[iso] = (seen[iso] || 0) + 1;
+  }
+  const all = Object.keys(seen).sort();
+  const often = all.filter(d => seen[d] > 1);
+  const dates = often.length ? often : all;
+  const from = dates[0] || null;
+  const until = dates.length > 1 ? dates[dates.length - 1] : null;
+  const onwards = !!from && !until && /\btu (ngay )?\d{1,2}\s*[/.-]/.test(p);
+  const trips = p.match(TRIPS_RE);
+  const times = [...p.matchAll(/\b(\d{1,2})\s*[:hg]\s*(\d{2})\b/g)]
+    .filter(m => Number(m[1]) < 24 && Number(m[2]) < 60)
+    .map(m => `${m[1].padStart(2, '0')}:${m[2]}`);
+
+  let summary = 'Cảng có thông báo đổi lịch tàu';
+  if (until) summary = `Cảng đổi lịch tàu từ ngày ${fmt(from)} đến ngày ${fmt(until)}`;
+  else if (from) summary = `Cảng đổi lịch tàu${onwards ? ' từ' : ''} ngày ${fmt(from)}`;
+  return {
+    kind: 'change', from, until, untilFurtherNotice: false, summary, onwards,
+    weather: /thoi tiet|bien dong|gio (manh|mua)|song (lon|cao)|ap thap|bao so/.test(p),
+    trips: trips ? Number(trips[2]) : null,
+    times: [...new Set(times)].sort(),
+  };
+}
+
+/** Thông báo đổi lịch còn hiệu lực không. Không ghi ngày thì còn đăng là còn hiệu lực. */
+function changeActive(notice, todayIso) {
+  return notice.kind === 'change' && (!notice.from || (notice.until || notice.from) >= todayIso);
+}
+
+/**
+ * Các chuyến của một ngày đổi lịch, lấy từ lịch trên trang cảng chứ không từ chữ đọc trong ảnh.
+ * Null khi lịch chưa khớp với ảnh (cảng chưa kịp sửa lịch), hoặc ảnh không ghi gì để so.
+ */
+function changedTrips(notice, day) {
+  if (!day || !day.ferries.length) return null;
+  const time = f => f.depart.padStart(5, '0');
+  const { trips, times } = notice;
+  if (trips == null && !times.length) return null;
+  if (trips != null && trips !== day.ferries.length) return null;
+  if (times.length && !day.ferries.every(f => times.includes(time(f)))) return null;
+  return [...day.ferries].sort((a, b) => time(a).localeCompare(time(b)));
 }
 
 /** Thông báo cấm tàu có áp dụng cho ngày dayIso không. */
@@ -179,16 +280,44 @@ function decideBan({ shownBan, shownResume, prevBan, hasTripsToday, hasUnread, t
   return { ban: null, resume: null, source: '' };
 }
 
+/**
+ * Thông báo về tuyến tàu, còn hiệu lực, nhưng không hiểu được là cấm hay chạy lại
+ * (thường vì máy đọc sai dòng chữ chính). Không được coi như không có gì.
+ */
+function isUnclear(text, notice, todayIso) {
+  if (notice.kind !== 'other') return false;
+  if (notice.from && notice.from < todayIso) return false;
+  return /sa ky.{0,8}ly son|ly son.{0,8}sa ky|hanh khach/.test(plain(text));
+}
+
+/** Tăng số này khi đổi cách đọc, để ảnh đang đăng được đọc lại. */
+const OCR_VERSION = 2;
+
 /** Đọc chữ trong ảnh. Trả về null nếu máy chưa cài Tesseract hoặc đọc lỗi. */
 function ocrImage(buffer) {
   const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'notice-')), 'notice.png');
-  try {
-    fs.writeFileSync(file, buffer);
-    return execFileSync('tesseract', [file, 'stdout', '-l', 'vie'], {
+  const read = image =>
+    execFileSync('tesseract', [image, 'stdout', '-l', 'vie'], {
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'ignore'],
       timeout: 60000,
     });
+  try {
+    fs.writeFileSync(file, buffer);
+    const original = read(file);
+    // Dòng chính hay là chữ vàng hoặc trắng trên nền đỏ, đọc thẳng thì sai.
+    // Trong kênh màu xanh lá, nền đỏ thành đen nên chữ hiện rõ.
+    try {
+      const green = `${file}.green.png`;
+      execFileSync('convert', [file, '-channel', 'G', '-separate', '-resize', '1400x', green], {
+        stdio: 'ignore',
+        timeout: 60000,
+      });
+      return `${read(green)}\n\n${original}`;
+    } catch (e) {
+      console.log(`  Không tách được màu ảnh (${e.code || e.message.split('\n')[0]}), dùng bản đọc thẳng`);
+      return original;
+    }
   } catch (e) {
     console.log(`  Không đọc được chữ trong ảnh (${e.code || e.message.split('\n')[0]})`);
     return null;
@@ -197,4 +326,4 @@ function ocrImage(buffer) {
   }
 }
 
-module.exports = { analyzeNotice, banCovers, decideBan, ocrImage, plain, fmt };
+module.exports = { analyzeNotice, banCovers, changeActive, changedTrips, decideBan, isUnclear, ocrImage, OCR_VERSION, plain, fmt, fmtEn, summaryEn };

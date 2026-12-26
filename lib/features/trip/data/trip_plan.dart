@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
+import '../../../core/services/language.dart';
 import '../../../core/services/storage_service.dart';
-import '../../../core/utils/sun_times.dart';
 import '../../booking/data/ferry_service.dart';
 
 enum Interest {
@@ -13,6 +13,7 @@ enum Interest {
 
   final String label;
   const Interest(this.label);
+  String get title => tr(label);
 }
 
 enum Vehicle {
@@ -21,6 +22,7 @@ enum Vehicle {
 
   final String label;
   const Vehicle(this.label);
+  String get title => tr(label);
 }
 
 /// Chuyến tàu khách đã chọn, giữ lại để so với lịch mới của cảng.
@@ -71,6 +73,9 @@ class TripPlan {
   /// Hoạt động khách đã bỏ khỏi lịch trình.
   final Set<String> skipped;
 
+  /// Mã các cơ sở khách đã thêm: chỗ ở, quán ăn, tour, thuê xe.
+  final Set<String> places;
+
   const TripPlan({
     required this.start,
     this.days = 2,
@@ -83,15 +88,11 @@ class TripPlan {
     this.back,
     this.note = '',
     this.skipped = const {},
+    this.places = const {},
   });
 
   int get nights => days - 1;
 
-  /// Đi về trong ngày mà tàu về rời đảo trước khi kịp tham quan.
-  bool get tooShort {
-    final arrive = minutesOf(out?.arrive ?? ''), leave = minutesOf(back?.depart ?? '');
-    return days == 1 && arrive != null && leave != null && leave - arrive < 120;
-  }
   DateTime get end => DateTime(start.year, start.month, start.day + days - 1);
   String get startIso => isoDate(start);
   String get endIso => isoDate(end);
@@ -99,9 +100,16 @@ class TripPlan {
   TripPlan withLeg({required bool outbound, required FerryLeg? leg}) =>
       _copy(out: outbound ? leg : out, back: outbound ? back : leg);
 
+  TripPlan withLegs(FerryLeg? out, FerryLeg? back) => _copy(out: out, back: back);
+
+  /// Đổi số ngày. Ngày về khác đi nên tàu về phải chọn lại.
+  TripPlan withDays(int value) => _copy(out: out, back: value == days ? back : null, days: value);
+
   TripPlan withNote(String value) => _copy(out: out, back: back, note: value);
 
   TripPlan withSkipped(Set<String> value) => _copy(out: out, back: back, skipped: value);
+
+  TripPlan withPlaces(Set<String> value) => _copy(out: out, back: back, places: value);
 
   /// Lịch người khác gửi, giữ lại ngân sách và ghi chú vé của chính máy này.
   TripPlan keepingPrivate(TripPlan? mine) => TripPlan(
@@ -116,11 +124,20 @@ class TripPlan {
         back: back,
         note: mine?.note ?? '',
         skipped: skipped,
+        places: places,
       );
 
-  TripPlan _copy({required FerryLeg? out, required FerryLeg? back, String? note, Set<String>? skipped}) => TripPlan(
+  TripPlan _copy({
+    required FerryLeg? out,
+    required FerryLeg? back,
+    String? note,
+    Set<String>? skipped,
+    Set<String>? places,
+    int? days,
+  }) =>
+      TripPlan(
         start: start,
-        days: days,
+        days: days ?? this.days,
         people: people,
         interests: interests,
         vehicle: vehicle,
@@ -130,6 +147,7 @@ class TripPlan {
         back: back,
         note: note ?? this.note,
         skipped: skipped ?? this.skipped,
+        places: places ?? this.places,
       );
 
   factory TripPlan.fromJson(Map<String, dynamic> j) {
@@ -149,6 +167,7 @@ class TripPlan {
       back: leg('back'),
       note: j['note'] as String? ?? '',
       skipped: {...(j['skipped'] as List? ?? const []).cast<String>()},
+      places: {...(j['places'] as List? ?? const []).cast<String>()},
     );
   }
 
@@ -164,14 +183,15 @@ class TripPlan {
         'back': back?.toJson(),
         'note': note,
         'skipped': skipped.toList(),
+        if (places.isNotEmpty) 'places': places.toList(),
       };
 }
 
-/// Chuyến đi đang chuẩn bị. Chỉ lưu trên máy này, không gửi đi đâu.
+/// Chuyến đi đang chuẩn bị. Lưu trên máy; khách đăng nhập thì có thêm bản sao trong tài khoản.
 class TripStore extends ChangeNotifier {
   TripStore._();
   static final instance = TripStore._();
-  static const _key = 'my_trip_v1';
+  static const _key = 'my_trip_v1', _waitingKey = 'trip_waiting_v1';
 
   bool _loaded = false;
   TripPlan? _plan;
@@ -189,18 +209,55 @@ class TripStore extends ChangeNotifier {
     return _plan;
   }
 
+  /// Chuyến cũ đã qua thì không nhận thêm nơi mới nữa.
+  static bool isOver(TripPlan p) =>
+      p.endIso.compareTo(isoDate(DateTime.now().toUtc().add(const Duration(hours: 7)))) < 0;
+
+  TripPlan? get _open => switch (plan) { final p? when !isOver(p) => p, _ => null };
+
+  /// Nơi khách thêm trước khi lập chuyến đi. Lập xong thì chuyển vào chuyến.
+  Set<String> get _waiting =>
+      {...(StorageService.getString(_waitingKey) ?? '').split(',').where((s) => s.isNotEmpty)};
+
+  bool get hasOpenTrip => _open != null;
+  Set<String> get placeIds => _open?.places ?? _waiting;
+
+  /// Thêm hoặc bỏ một cơ sở. Chưa lập chuyến thì giữ lại chờ.
+  void togglePlace(String id) {
+    final ids = {...placeIds};
+    if (!ids.remove(id)) ids.add(id);
+    if (_open case final p?) return save(p.withPlaces(ids));
+    _keepWaiting(ids);
+    notifyListeners();
+  }
+
+  void _keepWaiting(Set<String> ids) {
+    if (ids.isEmpty) {
+      StorageService.remove(_waitingKey);
+    } else {
+      StorageService.setString(_waitingKey, ids.join(','));
+    }
+  }
+
   void save(TripPlan plan) {
+    if (_open == null && !isOver(plan) && _waiting.isNotEmpty) {
+      plan = plan.withPlaces({...plan.places, ..._waiting});
+      _keepWaiting(const {});
+    }
     _loaded = true;
     _plan = plan;
     notifyListeners();
     StorageService.setString(_key, jsonEncode(plan.toJson()));
   }
 
-  void clear() {
+  /// Xoá chuyến đi. Nơi khách thêm sau khi chuyến cũ đã qua vẫn được giữ chờ chuyến mới,
+  /// trừ khi [everything] (đăng xuất, gỡ hết khỏi máy).
+  void clear({bool everything = false}) {
     _loaded = true;
     _plan = null;
-    notifyListeners();
     StorageService.remove(_key);
+    if (everything) _keepWaiting(const {});
+    notifyListeners();
   }
 
   /// Đọc lại từ máy, dùng khi kiểm thử.

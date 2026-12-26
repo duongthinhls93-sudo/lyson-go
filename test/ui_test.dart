@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lyson_go/features/listen/data/audio_guides.dart';
 import 'package:lyson_go/core/theme/app_theme.dart';
 import 'package:lyson_go/core/widgets/choice_pill.dart';
 import 'package:lyson_go/features/account/screens/account_screen.dart';
@@ -13,6 +14,8 @@ import 'package:lyson_go/features/booking/screens/place_detail_screen.dart';
 import 'package:lyson_go/features/ferry/widgets/sea_status_banner.dart';
 import 'package:lyson_go/features/ferry/widgets/suspended_day_notice.dart';
 import 'package:lyson_go/features/handbook/screens/handbook_screen.dart';
+import 'package:lyson_go/features/help/data/help_topics.dart';
+import 'package:lyson_go/features/help/screens/help_screen.dart';
 import 'package:lyson_go/features/home/screens/home_screen.dart';
 import 'package:lyson_go/features/itinerary/data/itinerary_data.dart';
 import 'package:lyson_go/features/itinerary/screens/itinerary_detail_screen.dart';
@@ -43,6 +46,13 @@ FerrySchedule _stopped() => FerrySchedule.fromJson({
       'days': [],
     });
 
+const _posted = FerrySchedule(
+  source: '',
+  scrapedAt: '',
+  seaStatus: SeaStatus(level: SeaLevel.ok, message: '', detail: '', updatedAt: ''),
+  days: [],
+);
+
 Widget _app(Widget child, {double scale = 1}) => MaterialApp(
       theme: AppTheme.light,
       builder: (context, c) => MediaQuery(
@@ -66,10 +76,19 @@ void main() {
 
   final screens = <String, Widget Function()>{
     'Trang chủ': () => const HomeScreen(),
+    'Trang chủ tiếng Anh': () {
+      GuideVoice.chosen.value = GuideVoice.english;
+      return const HomeScreen();
+    },
+    'Dịch vụ tiếng Anh': () {
+      GuideVoice.chosen.value = GuideVoice.english;
+      return const BookingScreen();
+    },
     'Điểm đến': () => const SightListScreen(),
     'Đã lưu': () => const SightListScreen(savedOnly: true),
     'Dịch vụ': () => const BookingScreen(),
     'Chuyến đi': () => const ItineraryScreen(),
+    'Hành trình': () => const ItineraryScreen(journey: true),
     for (final it in sampleItineraries) 'Lịch trình ${it.id}': () => ItineraryDetailScreen(itineraryId: it.id),
     'Lập chuyến đi': () => const TripEditScreen(),
     'Chuyến đi của tôi': () {
@@ -78,11 +97,11 @@ void main() {
         start: DateTime(2026, 12, 22), days: 3, people: 5, budget: 2000000, foodPerDay: 200000,
         interests: Interest.values.toSet(), out: leg, back: leg, skipped: const {'toi'}, //
       ));
-      return TripScreen(schedule: _stopped(), today: '2026-12-22');
+      return TripScreen(schedule: _stopped(), today: '2026-12-22', now: () => DateTime(2026, 12, 22, 9));
     },
     'Gửi lịch cho nhóm': () {
       TripStore.instance.save(TripPlan(start: DateTime(2026, 12, 22), interests: Interest.values.toSet()));
-      return const TripShareScreen();
+      return TripShareScreen(schedule: _posted, now: () => DateTime(2026, 12, 22, 7));
     },
     'Chia tiền': () {
       final book = TripMoney.instance..clear();
@@ -99,12 +118,14 @@ void main() {
       return const PassportScreen();
     },
     'Cẩm nang': () => const HandbookScreen(),
+    'Trợ giúp': () => const HelpScreen(),
     'Cá nhân': () => const AccountScreen(),
     'Cơ sở': () => PlaceDetailScreen(placeId: samplePlaces.first.id),
   };
   for (final MapEntry(key: name, value: build) in screens.entries) {
     for (final scale in [1.0, 1.5]) {
       testWidgets('$name không tràn trên máy rộng 320, chữ ${scale}x', (tester) async {
+        addTearDown(() => GuideVoice.chosen.value = GuideVoice.female);
         // Màn hình rất cao để dựng hết nội dung cuộn.
         tester.view.physicalSize = const Size(320, 6000);
         tester.view.devicePixelRatio = 1;
@@ -117,6 +138,19 @@ void main() {
       });
     }
   }
+
+  testWidgets('Mở hết các mục Trợ giúp không tràn', (tester) async {
+    tester.view.physicalSize = const Size(320, 12000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(_app(const HelpScreen(), scale: 1.5));
+    for (final t in [...troubleTopics, ...howToTopics]) {
+      await tester.tap(find.text(t.title));
+      await tester.pumpAndSettle();
+      expect(find.text(t.steps.last), findsOneWidget);
+    }
+    expect(tester.takeException(), isNull);
+  });
 
   testWidgets('Mở hết các thẻ đặc sản không tràn', (tester) async {
     tester.view.physicalSize = const Size(320, 9000);

@@ -45,11 +45,11 @@ final handbookSections = <HandbookSection>[
     items: [
       HandbookItem(
         title: 'Giấy tờ',
-        content: 'CMND/CCCD hoặc hộ chiếu (bắt buộc khi mua vé tàu). Ảnh chụp lưu trên điện thoại phòng mất.',
+        content: 'Căn cước hoặc hộ chiếu, cần khi mua vé và khi lên tàu. Chụp ảnh lưu trong điện thoại phòng khi mất.',
       ),
       HandbookItem(
         title: 'Thuốc cá nhân',
-        content: 'Thuốc say sóng (uống trước 30 phút lên tàu), thuốc chống nắng, thuốc tiêu hóa. Trạm y tế trên đảo chỉ có thuốc cơ bản.',
+        content: 'Thuốc say sóng (uống trước khi lên tàu 30 phút), thuốc tiêu hóa và thuốc bạn đang dùng hằng ngày.',
         warning: 'Người có bệnh nền nên mang đủ thuốc cho cả chuyến, không trông chờ mua trên đảo.',
       ),
       HandbookItem(
@@ -62,8 +62,8 @@ final handbookSections = <HandbookSection>[
       ),
       HandbookItem(
         title: 'Tiền mặt',
-        content: 'Mang đủ tiền mặt. ATM trên đảo ít và hay hết tiền mùa cao điểm. Nhiều quán ăn, chợ chưa nhận chuyển khoản.',
-        warning: 'Chỉ có 1–2 cây ATM trên Đảo Lớn, không có ATM trên Đảo Bé.',
+        content: 'Mang đủ tiền mặt. ATM trên đảo ít và có lúc hết tiền. Có nơi chỉ nhận tiền mặt.',
+        warning: 'Sang Đảo Bé nhớ mang sẵn tiền mặt.',
       ),
       HandbookItem(
         title: 'Túi chống nước',
@@ -83,7 +83,7 @@ final handbookSections = <HandbookSection>[
     items: [
       HandbookItem(
         title: 'Tắm biển an toàn',
-        content: 'Chỉ tắm ở bãi có người. Bãi An Hải là bãi chính, nước nông, an toàn. Tránh tắm ở vùng đá ngầm, dòng chảy xiết.',
+        content: 'Chỉ tắm ở bãi có người. Hỏi người dân chỗ nào tắm được hôm đó. Tránh vùng đá ngầm, dòng chảy xiết.',
         warning: 'Không tắm biển khi sóng lớn trên 1,5m hoặc khi có cờ đỏ cảnh báo.',
       ),
       HandbookItem(
@@ -101,7 +101,7 @@ final handbookSections = <HandbookSection>[
       ),
       HandbookItem(
         title: 'Sóng điện thoại',
-        content: 'Viettel phủ sóng tốt nhất. Đảo Bé sóng yếu hơn Đảo Lớn. Tải bản đồ offline trước khi ra đảo.',
+        content: 'Có nơi trên đảo sóng yếu hoặc mất sóng. Trước khi ra đảo, bạn mở tab Cá nhân, bấm "Tải về máy" để dùng bản đồ và thuyết minh khi mất mạng.',
       ),
       HandbookItem(
         title: 'Thời tiết thay đổi',
@@ -155,7 +155,7 @@ final handbookSections = <HandbookSection>[
       ),
       HandbookItem(
         title: 'Điện',
-        content: 'Lý Sơn đã có điện lưới quốc gia ổn định. Tuy nhiên, Đảo Bé vẫn hay cúp điện vào giờ cao điểm.',
+        content: 'Cả Đảo Lớn và Đảo Bé đều có điện lưới quốc gia. Nên sạc đầy pin trước ngày mưa bão, phòng khi mất điện.',
       ),
       HandbookItem(
         title: 'Đi lại trên đảo',
@@ -180,11 +180,11 @@ final handbookSections = <HandbookSection>[
     items: [
       HandbookItem(
         title: 'ATM & ngân hàng',
-        content: 'Agribank và BIDV có cây ATM gần trung tâm Đảo Lớn (khu vực An Vĩnh). Giới hạn rút: 2–5 triệu/lần. Hay hết tiền cuối tuần và lễ.',
+        content: 'Agribank có chi nhánh và cây ATM trên Đảo Lớn. Máy có lúc hết tiền, nhất là cuối tuần và dịp lễ.',
       ),
       HandbookItem(
         title: 'Trạm xăng',
-        content: 'Có 2 trạm xăng trên Đảo Lớn. Đảo Bé mua xăng lẻ tại nhà dân. Đổ đầy bình trước khi vòng đảo.',
+        content: 'Trên Đảo Lớn có cây xăng, xem vị trí ở tab Bản đồ, nhóm Tiện ích. Đổ đầy bình trước khi đi vòng đảo.',
       ),
       HandbookItem(
         title: 'Y tế',
@@ -192,11 +192,11 @@ final handbookSections = <HandbookSection>[
       ),
       HandbookItem(
         title: 'Nhà vệ sinh công cộng',
-        content: 'Có tại cảng Bến Đình, khu vực Chùa Hang, Đỉnh Thới Lới. Mang theo giấy vệ sinh dự phòng khi đi xa.',
+        content: 'Ít nơi có nhà vệ sinh công cộng. Nên đi ở cảng hoặc nơi bạn nghỉ trước khi đi chơi xa, và mang theo giấy vệ sinh.',
       ),
       HandbookItem(
         title: 'Chợ',
-        content: 'Chợ Lý Sơn (gần cảng Bến Đình): hải sản tươi, rau, tỏi, hành. Mở sáng sớm 5h–9h. Chợ chiều nhỏ hơn.',
+        content: 'Chợ ở An Vĩnh, gần bưu điện, bán hải sản tươi, rau, tỏi, hành. Nên đi sáng sớm, hỏi người dân giờ họp chợ.',
       ),
       HandbookItem(
         title: 'Wi-Fi',
@@ -209,14 +209,20 @@ final handbookSections = <HandbookSection>[
 final lySonEvents = <LySonEvent>[
   LySonEvent(
     name: 'Lễ Khao lề thế lính Hoàng Sa',
-    time: 'Tháng 3 âm lịch (khoảng tháng 4 dương lịch)',
-    description: 'Lễ hội lớn nhất Lý Sơn, tưởng nhớ những người lính Hải đội Hoàng Sa. Tái hiện nghi lễ truyền thống tại Đình làng An Vĩnh. Di sản văn hóa phi vật thể quốc gia.',
+    time: 'Đình An Hải: 19 và 20 tháng 2 âm lịch. Đình An Vĩnh: 15 và 16 tháng 3 âm lịch',
+    description: 'Lễ hội lớn nhất Lý Sơn, tưởng nhớ những người lính Hải đội Hoàng Sa. Ngày sau là lễ chính. Người dân thả năm chiếc thuyền nhỏ ra biển. Có năm lễ dời một vài ngày, nên hỏi trước khi đi. Di sản văn hóa phi vật thể quốc gia từ năm 2013.',
     category: 'tradition',
   ),
   LySonEvent(
-    name: 'Lễ hội Đua thuyền truyền thống',
-    time: 'Mùng 4 Tết Nguyên đán',
-    description: 'Đua thuyền trên vùng biển quanh đảo, thu hút đông đảo ngư dân và du khách. Không khí sôi động, nhiều hoạt động văn hóa đi kèm.',
+    name: 'Lễ hội đua thuyền Tứ linh',
+    time: 'Mùng 4 đến mùng 7 Tết Nguyên đán',
+    description: 'Mỗi làng An Hải, An Vĩnh có bốn thuyền mang tên Long, Lân, Quy, Phụng, mỗi thuyền 20–25 tay chèo. Mùng 8 Tết, thuyền hai làng đua chung. Di sản văn hóa phi vật thể quốc gia từ năm 2020.',
+    category: 'tradition',
+  ),
+  LySonEvent(
+    name: 'Hội dồi bòng An Hải',
+    time: 'Chiều mùng 7 Tết Nguyên đán',
+    description: 'Hai phe tranh nhau một quả bưởi to, gọi là quả bòng, rồi ném vào sọt tre treo trên cột cao của phe mình. Người dân tin ai giành được quả bòng sẽ gặp may cả năm.',
     category: 'tradition',
   ),
   LySonEvent(

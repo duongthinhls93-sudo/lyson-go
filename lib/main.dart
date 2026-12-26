@@ -3,29 +3,68 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'core/theme/app_theme.dart';
 import 'core/router/app_router.dart';
 import 'core/services/storage_service.dart';
-import 'core/services/firebase_rest.dart';
+import 'core/services/account.dart';
 import 'core/services/app_refresh.dart';
+import 'core/services/language.dart';
 import 'core/services/push/push_service.dart';
+import 'features/account/data/account_sync.dart';
+import 'features/booking/data/ferry_service.dart';
+import 'features/booking/data/places.dart';
 import 'features/map/data/map_points.dart';
+import 'features/partner/data/partner_access.dart';
+import 'features/reviews/data/reviews.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   try {
     await StorageService.init();
-    await AdminAuth.instance.restore();
+    Account.instance.restore();
   } catch (_) {}
   AppRefresh.instance.start();
   // Sau khung hình đầu: script thông báo đẩy (tải 'defer') chắc chắn đã sẵn sàng.
   WidgetsBinding.instance.addPostFrameCallback((_) {
     PushService.instance.init();
     MapPoints.instance.refresh();
+    Places.instance.refresh();
+    Reviews.instance.refresh();
+    PartnerAccess.instance.start();
+    AccountSync.instance.start();
+    Account.instance.refresh();
   });
+  // Đứng đầu danh sách: các thẻ tải lại ngay sau đó phải nhận lịch tàu mới, không phải bản trong bộ nhớ.
+  AppRefresh.instance.tick.addListener(FerryService.clearCache);
   AppRefresh.instance.tick.addListener(MapPoints.instance.refresh);
+  AppRefresh.instance.tick.addListener(Places.instance.refresh);
+  AppRefresh.instance.tick.addListener(Reviews.instance.refresh);
+  AppRefresh.instance.tick.addListener(AccountSync.instance.sync);
+  AppRefresh.instance.tick.addListener(PartnerAdmin.count);
   runApp(const LySonGoApp());
 }
 
-class LySonGoApp extends StatelessWidget {
+class LySonGoApp extends StatefulWidget {
   const LySonGoApp({super.key});
+
+  @override
+  State<LySonGoApp> createState() => _LySonGoAppState();
+}
+
+class _LySonGoAppState extends State<LySonGoApp> {
+  @override
+  void initState() {
+    super.initState();
+    AppLanguage.changes.addListener(_languageChanged);
+  }
+
+  @override
+  void dispose() {
+    AppLanguage.changes.removeListener(_languageChanged);
+    super.dispose();
+  }
+
+  void _languageChanged() {
+    setState(() {});
+    AppLanguage.redraw(context);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -34,9 +73,9 @@ class LySonGoApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       routerConfig: appRouter,
-      // Chữ có sẵn của Flutter (lịch chọn ngày, nút quay lại) cũng là tiếng Việt.
-      locale: const Locale('vi'),
-      supportedLocales: const [Locale('vi')],
+      // Chữ có sẵn của Flutter (lịch chọn ngày, nút quay lại) cũng theo thứ tiếng khách chọn.
+      locale: Locale(say('vi', 'en')),
+      supportedLocales: const [Locale('vi'), Locale('en')],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
     );
   }

@@ -1,16 +1,25 @@
 #!/usr/bin/env node
 // Gửi thông báo đẩy tới các máy đã bật. watch_port.js gọi sendAlert() khi có tin mới.
 //
-// Chạy tay: node tools/send_push.js --check | --test
+// Chạy tay: node tools/send_push.js --check | --test | --message
 // Cần biến môi trường FIREBASE_SERVICE_ACCOUNT = nội dung file khoá tài khoản dịch vụ
 // Firebase (lưu trong GitHub Secrets, KHÔNG để trong code). Thiếu thì chỉ in ra và bỏ qua.
 // --check: thử quyền gửi mà KHÔNG gửi thật. --test: gửi thật một thông báo thử.
+// --message: gửi thật nội dung chủ app tự viết ở ô "message" khi chạy workflow.
 
 const crypto = require('crypto');
+const fs = require('fs');
 
 const PROJECT = 'lyson-go';
 const APP_URL = 'https://duongthinhls93-sudo.github.io/lyson-go/';
 const TOPIC = 'ferry_alerts';
+
+// Mỗi loại tin có nhãn riêng để không đè lên nhau trên máy, và mở đúng trang khi bấm.
+const FERRY = { type: 'ferry_status', tag: 'ferry-status', page: '#/ferry' };
+const KINDS = {
+  message: { type: 'app_message', tag: 'app-message', page: '' },
+  partner: { type: 'partner_request', tag: 'partner-request', page: '#/admin/partners' },
+};
 
 const b64url = buf =>
   Buffer.from(buf).toString('base64').replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
@@ -32,6 +41,20 @@ function signJwt(sa, scope, nowSec = Math.floor(Date.now() / 1000)) {
   return `${header}.${claims}.${b64url(signer.sign(sa.private_key))}`;
 }
 
+/**
+ * Khoá tài khoản dịch vụ trong GitHub Secrets, null nếu chưa có. Khoá hỏng thì không in lỗi gốc
+ * của JSON.parse, vì câu đó có thể kèm một đoạn khoá mà nhật ký chạy là công khai.
+ */
+function serviceAccount() {
+  const raw = process.env.FIREBASE_SERVICE_ACCOUNT;
+  if (!raw) return null;
+  try {
+    return JSON.parse(raw);
+  } catch {
+    throw new Error('FIREBASE_SERVICE_ACCOUNT không đúng dạng JSON');
+  }
+}
+
 async function accessToken(sa) {
   const jwt = signJwt(
     sa,
@@ -49,36 +72,55 @@ async function accessToken(sa) {
 
 const FS_BASE = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents`;
 
-async function listTokens(token) {
+/**
+ * Đọc hết một danh sách trên Firestore, chỉ lấy các mục cần (kiểu chữ).
+ * @returns {Promise<{doc: string}[]>} mỗi dòng có các mục đã xin và địa chỉ tài liệu.
+ */
+async function listDocs(token, collection, fields) {
   const out = [];
   let pageToken = '';
   do {
-    const url = `${FS_BASE}/push_tokens?pageSize=300${pageToken ? `&pageToken=${pageToken}` : ''}`;
-    const resp = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
+    const query = new URLSearchParams([
+      ['pageSize', '300'],
+      ...fields.map(f => ['mask.fieldPaths', f]),
+      ...(pageToken ? [['pageToken', pageToken]] : []),
+    ]);
+    const resp = await fetch(`${FS_BASE}/${collection}?${query}`, { headers: { Authorization: `Bearer ${token}` } });
     const body = await resp.json();
-    if (!resp.ok) throw new Error(`Không đọc được danh sách đăng ký: ${JSON.stringify(body.error || resp.status)}`);
+    if (!resp.ok) throw new Error(`Không đọc được ${collection}: ${(body.error && body.error.status) || resp.status}`);
     for (const d of body.documents || []) {
-      const t = d.fields && d.fields.token && d.fields.token.stringValue;
-      if (t) out.push({ token: t, doc: d.name });
+      const row = { doc: d.name };
+      for (const f of fields) row[f] = (d.fields && d.fields[f] && d.fields[f].stringValue) || '';
+      out.push(row);
     }
     pageToken = body.nextPageToken || '';
   } while (pageToken);
   return out;
 }
 
+/** Các máy trong một danh sách nhận tin: push_tokens (khách) hoặc owner_devices (chủ app). */
+const listTokens = async (token, collection = 'push_tokens') =>
+  (await listDocs(token, collection, ['token'])).filter(d => d.token);
+
 function buildMessage(alert, target) {
+  const { type, tag, page } = KINDS[alert.kind] || FERRY;
   return {
     message: {
       ...target,
       notification: { title: alert.title, body: alert.body },
-      data: { type: 'ferry_status', kind: alert.kind },
+      // Bản tiếng Anh đi kèm: máy nào đang dùng tiếng Anh thì tự thay chữ (web/push_language.js).
+      data: {
+        type,
+        kind: alert.kind,
+        ...(alert.title_en && alert.body_en ? { title_en: alert.title_en, body_en: alert.body_en } : {}),
+      },
       webpush: {
         // Urgency high: máy đang ngủ lúc sáng sớm vẫn nhận ngay. Tin cũ quá 12 giờ thì bỏ.
         headers: { Urgency: 'high', TTL: '43200' },
-        notification: { icon: `${APP_URL}icons/Icon-192.png`, tag: 'ferry-status', renotify: true },
-        fcm_options: { link: `${APP_URL}#/ferry` },
+        notification: { icon: `${APP_URL}icons/Icon-192.png`, tag, renotify: true },
+        fcm_options: { link: APP_URL + page },
       },
-      android: { priority: 'high', notification: { tag: 'ferry-status' } },
+      android: { priority: 'high', notification: { tag } },
       apns: { payload: { aps: { sound: 'default' } } },
     },
   };
@@ -101,64 +143,81 @@ async function send(token, alert, target, validateOnly = false) {
   return status;
 }
 
-/**
- * Gửi một tin tới mọi máy đã bật thông báo.
- * @returns {Promise<boolean>} true nếu đã gửi xong; false hoặc lỗi thì lần sau gửi lại.
- */
-async function sendAlert(alert) {
-  const raw = process.env.FIREBASE_SERVICE_ACCOUNT;
-  if (!raw) {
-    console.log('Chưa cấu hình FIREBASE_SERVICE_ACCOUNT trong GitHub Secrets: chưa gửi.');
-    return false;
-  }
-  const token = await accessToken(JSON.parse(raw));
-  const devices = await listTokens(token);
-  // Gửi theo chủ đề (cho app Android sau này) và tới từng máy đã đăng ký trên web.
-  console.log(`Gửi theo chủ đề ${TOPIC}: ${await send(token, alert, { topic: TOPIC })}`);
-  let ok = 0;
-  let removed = 0;
-  let failed = 0;
+/** Gửi một tin tới từng máy, mỗi lượt 10 máy. Máy đã gỡ app thì xoá khỏi danh sách. */
+async function sendToAll(token, alert, devices) {
+  const n = { ok: 0, removed: 0, failed: 0 };
   for (let i = 0; i < devices.length; i += 10) {
     await Promise.all(
       devices.slice(i, i + 10).map(async d => {
         const r = await send(token, alert, { token: d.token }).catch(e => e.message);
-        if (r === 'ok') ok++;
+        if (r === 'ok') n.ok++;
         else if (r === 'gone') {
-          removed++;
+          n.removed++;
           await fetch(`https://firestore.googleapis.com/v1/${d.doc}`, {
             method: 'DELETE',
             headers: { Authorization: `Bearer ${token}` },
           }).catch(() => {});
-        } else failed++;
+        } else n.failed++;
       })
     );
   }
-  console.log(`Đã gửi tới ${ok}/${devices.length} máy, xoá ${removed} mã hết hạn, lỗi ${failed}.`);
+  console.log(`Đã gửi tới ${n.ok}/${devices.length} máy, xoá ${n.removed} mã hết hạn, lỗi ${n.failed}.`);
+  return n;
+}
+
+/**
+ * Gửi một tin tàu tới mọi máy đã bật thông báo.
+ * @returns {Promise<boolean>} true nếu đã gửi xong; false hoặc lỗi thì lần sau gửi lại.
+ */
+async function sendAlert(alert) {
+  const sa = serviceAccount();
+  if (!sa) {
+    console.log('Chưa cấu hình FIREBASE_SERVICE_ACCOUNT trong GitHub Secrets: chưa gửi.');
+    return false;
+  }
+  const token = await accessToken(sa);
+  const devices = await listTokens(token);
+  // Gửi theo chủ đề (cho app Android sau này) và tới từng máy đã đăng ký trên web.
+  console.log(`Gửi theo chủ đề ${TOPIC}: ${await send(token, alert, { topic: TOPIC })}`);
+  const { ok, failed } = await sendToAll(token, alert, devices);
   // Có máy nhận được thì coi là đã báo, để những máy đó không bị báo lặp.
   return ok > 0 || failed === 0;
 }
 
+/**
+ * Tin chủ app tự viết. Đọc thẳng từ file sự kiện của GitHub, không qua biến môi trường,
+ * vì nhật ký chạy là công khai và sẽ in biến môi trường ra.
+ */
+function ownMessage(event) {
+  const body = String((event && event.inputs && event.inputs.message) || '').trim();
+  if (!body) throw new Error('Chưa nhập nội dung tin');
+  if (body.length > 200) throw new Error('Tin dài quá 200 ký tự');
+  return { kind: 'message', title: 'Lý Sơn Go', body };
+}
+
 async function main() {
-  const test = process.argv.includes('--test');
-  if (!test && !process.argv.includes('--check')) throw new Error('Dùng --check hoặc --test');
-  const raw = process.env.FIREBASE_SERVICE_ACCOUNT;
-  if (!raw) throw new Error('Chưa có FIREBASE_SERVICE_ACCOUNT trong GitHub Secrets');
-  const sa = JSON.parse(raw);
+  const own = process.argv.includes('--message');
+  const test = own || process.argv.includes('--test');
+  if (!test && !process.argv.includes('--check')) throw new Error('Dùng --check, --test hoặc --message');
+  const sa = serviceAccount();
+  if (!sa) throw new Error('Chưa có FIREBASE_SERVICE_ACCOUNT trong GitHub Secrets');
   console.log(`Khoá thuộc dự án: ${sa.project_id}`);
   const token = await accessToken(sa);
   console.log('Lấy quyền gửi: OK');
   const devices = await listTokens(token);
   console.log(`Số máy đã bật thông báo: ${devices.length}`);
-  const sample = {
+  const sample = own ? ownMessage(JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'))) : {
     kind: 'test',
     title: 'Thử thông báo Lý Sơn Go',
     body: 'Nếu bạn thấy tin này, thông báo tàu đã hoạt động.',
+    title_en: 'Lý Sơn Go test alert',
+    body_en: 'If you can see this, ferry alerts are working.',
   };
   console.log(`Kiểm tra gửi theo chủ đề (không gửi thật): ${await send(token, sample, { topic: TOPIC }, true)}`);
   if (test) {
     let ok = 0;
     for (const d of devices) if ((await send(token, sample, { token: d.token })) === 'ok') ok++;
-    console.log(`Đã gửi thông báo thử tới ${ok}/${devices.length} máy.`);
+    console.log(`Đã gửi ${own ? 'tin tự viết' : 'thông báo thử'} tới ${ok}/${devices.length} máy.`);
   }
 }
 
@@ -169,4 +228,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { signJwt, buildMessage, sendAlert };
+module.exports = { FS_BASE, serviceAccount, signJwt, accessToken, listDocs, listTokens, buildMessage, sendToAll, ownMessage, sendAlert };

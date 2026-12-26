@@ -1,3 +1,16 @@
+import '../../../core/services/language.dart';
+import '../../../core/utils/money.dart' as money;
+import '../../map/data/map_data.dart' show MapPoint;
+
+/// Tình trạng do cơ sở tự báo.
+enum Availability { open, full, closed }
+
+/// Giờ Việt Nam, dù máy khách để múi giờ nào.
+DateTime vnTime(DateTime t) => t.toUtc().add(const Duration(hours: 7));
+
+/// Ngày theo giờ Việt Nam, dạng 2026-12-23.
+String _vnDay(DateTime t) => vnTime(t).toIso8601String().substring(0, 10);
+
 class Place {
   final String id;
   final String name;
@@ -9,9 +22,19 @@ class Place {
   final String tags;
   final String priceRange;
   final String hours;
-  final double? rating;
-  final int reviewCount;
-  final String imageUrl;
+
+  /// Tình trạng cơ sở báo, và lúc báo.
+  final Availability? status;
+  final DateTime? statusAt;
+
+  /// Lúc cơ sở cập nhật thông tin. Null nếu chưa lần nào.
+  final DateTime? updatedAt;
+
+  /// Lần gần nhất Lý Sơn Go gọi hoặc đến kiểm tra. Null nếu chưa kiểm tra.
+  final DateTime? verifiedAt;
+
+  /// Giờ đổi ảnh gần nhất, dùng để biết ảnh giữ trên máy còn mới không. Null nếu chưa có ảnh.
+  final String? photoAt;
 
   const Place({
     required this.id,
@@ -24,13 +47,107 @@ class Place {
     required this.tags,
     required this.priceRange,
     required this.hours,
-    this.rating,
-    this.reviewCount = 0,
-    required this.imageUrl,
+    this.status,
+    this.statusAt,
+    this.updatedAt,
+    this.verifiedAt,
+    this.photoAt,
   });
+
+  static const missing = '[cần cập nhật]';
+
+  /// Cơ sở mới do chủ app duyệt. Null nếu dữ liệu thiếu tên hoặc sai loại.
+  static Place? added(String id, Map<String, dynamic> j) {
+    final name = '${j['name'] ?? ''}'.trim(), category = '${j['category'] ?? ''}', area = '${j['area'] ?? ''}';
+    if (name.isEmpty || !const ['stay', 'eat', 'tour', 'bike'].contains(category)) return null;
+    return Place(
+      id: id, name: name, category: category, area: area, address: area,
+      phone: '', description: '', tags: '', priceRange: missing, hours: '', //
+    );
+  }
+
+  /// Cơ sở mới chỉ có trên bản đồ, chưa có giá và giới thiệu.
+  static Place onMap(MapPoint p) {
+    final area = p.needsBoat ? 'Đảo Bé' : 'Đảo Lớn';
+    return Place(
+      id: p.id, name: p.name, category: p.category, area: area, address: area,
+      phone: p.phone, description: p.description, tags: '', priceRange: missing, hours: p.hours, //
+    );
+  }
+
+  /// Số điện thoại, giờ mở cửa còn thiếu thì lấy ở điểm trên bản đồ.
+  Place filledFrom(MapPoint p) => withInfo({
+        if (!hasPhone && p.phone.isNotEmpty) 'phone': p.phone,
+        if (!hasHours && p.hours.isNotEmpty) 'hours': p.hours,
+      });
+
+  /// Đè phần cơ sở tự cập nhật. Ô cơ sở để trống là không có, không lấy lại thông tin cũ.
+  Place withInfo(Map<String, dynamic> j) {
+    String pick(String key, String old) => j[key] == null ? old : '${j[key]}'.trim();
+
+    return Place(
+      id: id, name: name, category: category, area: area, address: address, tags: tags,
+      phone: pick('phone', phone),
+      description: pick('description', description),
+      hours: pick('hours', hours),
+      priceRange: pick('price', priceRange),
+      status: Availability.values.asNameMap()[j['status']],
+      statusAt: DateTime.tryParse('${j['status_at'] ?? ''}'),
+      updatedAt: DateTime.tryParse('${j['updated_at'] ?? ''}'),
+      verifiedAt: verifiedAt, photoAt: photoAt, //
+    );
+  }
+
+  Place withCheck({DateTime? verifiedAt, String? photoAt}) => Place(
+        id: id, name: name, category: category, area: area, address: address, tags: tags,
+        phone: phone, description: description, hours: hours,
+        priceRange: priceRange, status: status, statusAt: statusAt, updatedAt: updatedAt,
+        verifiedAt: verifiedAt, photoAt: photoAt, //
+      );
+
+  /// Ngày thông tin được cập nhật hoặc kiểm tra gần nhất.
+  DateTime? get freshAt {
+    final a = updatedAt, b = verifiedAt;
+    return a == null || (b != null && b.isAfter(a)) ? b : a;
+  }
+
+  /// Tình trạng còn dùng được để báo khách. "Còn chỗ", "hết chỗ" chỉ đúng trong ngày báo;
+  /// "tạm nghỉ" giữ tới khi cơ sở mở lại.
+  Availability? availabilityOn(DateTime now) {
+    if (status == Availability.closed) return status;
+    final at = statusAt;
+    return at != null && _vnDay(at) == _vnDay(now) ? status : null;
+  }
+
+  Availability? get availability => availabilityOn(DateTime.now());
+
+  /// Đơn vị tính giá: đêm, ngày, người...
+  String get priceUnit =>
+      RegExp(r'/ (.+)$').firstMatch(priceRange)?[1] ??
+      switch (category) { 'stay' => 'đêm', 'bike' => 'ngày', 'eat' => 'món', _ => 'người' };
+
+  // Chữ hiện cho khách theo thứ tiếng đang chọn.
+  String get shownName => tr(name);
+  String get shownArea => tr(area);
+  String get shownAddress => tr(address);
+  String get shownDescription => _shown(description);
+  String get shownTags => tr(tags);
+  String get shownHours => _shown(hours.replaceFirstMapped(
+      RegExp(r'^Nhận phòng từ (\d.*)$'), (m) => say(m[0]!, 'Check-in from ${m[1]}')));
+
+  /// Chữ cơ sở tự gõ thì app không có bản dịch: nói rõ là tiếng Việt.
+  String _shown(String text) {
+    final translated = tr(text);
+    return AppLanguage.english && translated == text && RegExp('[à-ỹđ]', caseSensitive: false).hasMatch(text)
+        ? 'In Vietnamese: $text'
+        : translated;
+  }
+
+  String get shownPrice => hasPrice ? money.shownPrice(priceRange) : say('Chưa cập nhật giá', 'No price yet');
 
   /// Thông tin còn thiếu được ghi dạng "[cần cập nhật]".
   bool get hasPhone => phone.isNotEmpty && !phone.startsWith('[');
+  bool get hasHours => hours.isNotEmpty && !hours.startsWith('[');
   bool get hasPrice => priceRange.isNotEmpty && !priceRange.startsWith('[');
 
   /// Giá thấp nhất trong khoảng giá, tính bằng đồng. Null nếu chưa có giá.
@@ -64,7 +181,6 @@ const samplePlaces = [
     tags: 'Thân thiện · Đón cảng · Bữa sáng',
     priceRange: '250.000đ / đêm',
     hours: 'Nhận phòng từ 13:00',
-    imageUrl: 'assets/images/h1.png',
   ),
   Place(
     id: 'h2',
@@ -81,23 +197,21 @@ const samplePlaces = [
     tags: 'Bungalow sát biển · Lặn san hô',
     priceRange: '400.000 – 600.000đ / đêm',
     hours: 'Nhận phòng từ 14:00',
-    imageUrl: 'assets/images/h2.png',
   ),
   Place(
     id: 'h3',
     name: 'Khách sạn Central Lý Sơn',
     category: 'stay',
     area: 'An Vĩnh, Đảo Lớn',
-    address: 'Thôn Đông, An Vĩnh, Lý Sơn, Quảng Ngãi',
+    address: 'Thôn Tây, An Vĩnh, Lý Sơn, Quảng Ngãi',
     phone: '[cần cập nhật]',
     description:
-        'Khách sạn tiêu chuẩn tại trung tâm đảo Lớn. '
+        'Khách sạn tiêu chuẩn trên Đảo Lớn. '
         'Phòng có điều hòa, wifi, nước nóng, TV. '
-        'Gần chợ Lý Sơn và các quán ăn. Phù hợp gia đình.',
-    tags: 'Trung tâm · Tiện nghi · Gia đình',
+        'Phù hợp gia đình.',
+    tags: 'Tiện nghi · Gia đình',
     priceRange: '[cần cập nhật]',
     hours: 'Nhận phòng từ 14:00',
-    imageUrl: 'assets/images/h3.png',
   ),
   Place(
     id: 'h4',
@@ -113,7 +227,6 @@ const samplePlaces = [
     tags: 'View biển · Bể bơi · Mới xây',
     priceRange: '[cần cập nhật]',
     hours: 'Nhận phòng từ 14:00',
-    imageUrl: 'assets/images/h4.png',
   ),
   Place(
     id: 'h5',
@@ -129,7 +242,6 @@ const samplePlaces = [
     tags: 'Đảo Bé · Hải sản nhà làm · Yên tĩnh',
     priceRange: '[cần cập nhật]',
     hours: 'Nhận phòng từ 13:00',
-    imageUrl: 'assets/images/h5.png',
   ),
 
   // --- ĂN UỐNG ---
@@ -148,7 +260,6 @@ const samplePlaces = [
     tags: 'Hải sản tươi · Gỏi tỏi non · Món nướng',
     priceRange: '55.000 – 120.000đ / món',
     hours: '14:00 – 23:00',
-    imageUrl: 'assets/images/e1.png',
   ),
   Place(
     id: 'e2',
@@ -164,7 +275,6 @@ const samplePlaces = [
     tags: 'Gỏi tỏi Lý Sơn · View biển · Giá tốt',
     priceRange: '30.000 – 150.000đ / món',
     hours: '08:00 – 22:00',
-    imageUrl: 'assets/images/e2.png',
   ),
   Place(
     id: 'e3',
@@ -180,7 +290,6 @@ const samplePlaces = [
     tags: 'Ốc hương · Bình dân · Gần chợ',
     priceRange: '30.000 – 80.000đ / món',
     hours: '15:00 – 22:00',
-    imageUrl: 'assets/images/e3.png',
   ),
   Place(
     id: 'e4',
@@ -196,7 +305,6 @@ const samplePlaces = [
     tags: 'Cơm bình dân · Giá rẻ · Nhanh gọn',
     priceRange: '25.000 – 40.000đ / suất',
     hours: '10:00 – 14:00',
-    imageUrl: 'assets/images/e4.png',
   ),
   Place(
     id: 'e5',
@@ -212,7 +320,6 @@ const samplePlaces = [
     tags: 'Sinh tố · Nước mía tỏi · Wifi',
     priceRange: '15.000 – 35.000đ',
     hours: '08:00 – 22:00',
-    imageUrl: 'assets/images/e5.png',
   ),
 
   // --- TOUR ---
@@ -231,7 +338,6 @@ const samplePlaces = [
     tags: 'Cano khứ hồi · Thuyền thúng · Lặn san hô',
     priceRange: '60.000 – 300.000đ / người',
     hours: 'Khởi hành 06:30 hoặc 07:00',
-    imageUrl: 'assets/images/t1.png',
   ),
   Place(
     id: 't2',
@@ -248,7 +354,6 @@ const samplePlaces = [
     tags: 'Lặn bình hơi · Có hướng dẫn · Chụp ảnh',
     priceRange: '250.000 – 400.000đ / người',
     hours: 'Theo lịch cano ra Đảo Bé',
-    imageUrl: 'assets/images/t2.png',
   ),
   Place(
     id: 't3',
@@ -265,7 +370,6 @@ const samplePlaces = [
     tags: 'Vòng đảo · Xe điện · Nửa ngày',
     priceRange: '50.000 – 150.000đ / người',
     hours: '07:00 – 11:00 hoặc 14:00 – 17:00',
-    imageUrl: 'assets/images/t3.png',
   ),
   Place(
     id: 't4',
@@ -282,7 +386,6 @@ const samplePlaces = [
     tags: 'Câu cá · Hoàng hôn · Trải nghiệm',
     priceRange: '[cần cập nhật]',
     hours: '15:00 – 18:00',
-    imageUrl: 'assets/images/t4.png',
   ),
 
   // --- CHO THUÊ XE MÁY ---
@@ -300,7 +403,6 @@ const samplePlaces = [
     tags: 'Giao tận cảng · Xe đời mới · Có nón bảo hiểm',
     priceRange: '100.000 – 150.000đ / ngày',
     hours: '05:30 – 22:00',
-    imageUrl: 'assets/images/v1.png',
   ),
   Place(
     id: 'v2',
@@ -316,7 +418,6 @@ const samplePlaces = [
     tags: 'Giá rẻ · Gần cảng · Sửa xe miễn phí',
     priceRange: '80.000 – 150.000đ / ngày',
     hours: '06:00 – 21:00',
-    imageUrl: 'assets/images/v2.png',
   ),
   Place(
     id: 'v3',
@@ -333,6 +434,5 @@ const samplePlaces = [
     tags: 'Có tài xế · Vòng quanh đảo · Gia đình',
     priceRange: '50.000 – 80.000đ / người',
     hours: '07:00 – 17:00',
-    imageUrl: 'assets/images/v3.png',
   ),
 ];

@@ -1,15 +1,28 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
-import 'package:url_launcher/url_launcher.dart';
+import '../../../core/data/spots.dart';
+import '../../../core/services/here.dart';
+import '../../../core/services/language.dart';
+import '../../../core/services/search_keyword.dart';
+import '../../../core/widgets/search_notes.dart';
+import '../../../core/widgets/search_again.dart';
+import '../../../core/widgets/tab_title.dart';
+import '../../map/data/map_focus.dart';
+import '../../../core/widgets/language_switch.dart';
 import '../../../core/data/service_kinds.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../ferry/widgets/ferry_alerts.dart';
 import '../../ferry/widgets/ferry_section.dart';
-import '../../specialty/widgets/specialty_link.dart';
+import '../../home/widgets/link_rows.dart';
+import '../data/places.dart';
+import '../widgets/place_card.dart';
+import '../widgets/place_facts.dart' show metersTo;
 import '../data/sample_places.dart';
 import '../../../core/widgets/pressable.dart';
 import '../../../core/widgets/choice_pill.dart';
+import '../../../core/widgets/empty_view.dart';
+import '../../../core/widgets/link_card.dart';
 
 class BookingScreen extends StatefulWidget {
   const BookingScreen({super.key});
@@ -17,7 +30,9 @@ class BookingScreen extends StatefulWidget {
   /// Mục cần mở khi vào tab Dịch vụ từ nơi khác: tau, stay, eat, tour, bike.
   static final requestedSegment = ValueNotifier<String?>(null);
 
-  static void open(BuildContext context, String segment) {
+  /// Mở mục khác thì bỏ từ khoá cũ, trừ khi đi từ kết quả tìm kiếm sang.
+  static void open(BuildContext context, String segment, {bool keepKeyword = false}) {
+    if (!keepKeyword) SearchKeyword.text.value = '';
     requestedSegment.value = segment;
     context.go('/booking');
   }
@@ -29,13 +44,18 @@ class BookingScreen extends StatefulWidget {
 class _BookingScreenState extends State<BookingScreen> {
   String _seg = 'tau';
   String _areaFilter = 'all';
-  String _sortBy = 'name';
+
+  /// Null là để app tự xếp: theo tên, hoặc theo đúng ý khách vừa tìm.
+  String? _sortBy;
+  bool _locating = false;
+  final _search = KeywordController();
 
   @override
   void initState() {
     super.initState();
     BookingScreen.requestedSegment.addListener(_applyRequestedSegment);
     _applyRequestedSegment();
+    Here.instance.refresh();
   }
 
   void _applyRequestedSegment() {
@@ -49,31 +69,32 @@ class _BookingScreenState extends State<BookingScreen> {
     setState(() {
       _seg = seg;
       _areaFilter = 'all';
-      _sortBy = 'name';
+      _sortBy = null;
     });
   }
 
   @override
   void dispose() {
     BookingScreen.requestedSegment.removeListener(_applyRequestedSegment);
+    _search.dispose();
     super.dispose();
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      ListenableBuilder(
+        listenable: Listenable.merge([AppLanguage.changes, Places.instance, SearchKeyword.text, Here.instance]),
+        builder: (context, _) => _page(context),
+      );
+
+  Widget _page(BuildContext context) {
     return SafeArea(
       bottom: false,
       child: ListView(
         padding: const EdgeInsets.fromLTRB(18, 16, 18, 100),
         children: [
-          Row(
-            children: [
-              const Expanded(
-                child: Text('Dịch vụ', style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700, letterSpacing: -0.5)),
-              ),
-              FerryBell(onFindStay: () => _selectSeg('stay')),
-            ],
-          ),
+          TabTitle(say('Dịch vụ', 'Services'),
+              actions: [const LanguageSwitch(), FerryBell(onFindStay: () => _selectSeg('stay'))]),
           const SizedBox(height: 12),
           _buildSegments(),
           const SizedBox(height: 18),
@@ -82,7 +103,7 @@ class _BookingScreenState extends State<BookingScreen> {
           if (_seg == 'eat') ...[
             _buildPlaceSection('eat'),
             const SizedBox(height: 12),
-            const SpecialtyLink(),
+            LinkCard([specialtyRow(context)]),
           ],
           if (_seg == 'tour') _buildPlaceSection('tour'),
           if (_seg == 'bike') _buildPlaceSection('bike'),
@@ -122,7 +143,7 @@ class _BookingScreenState extends State<BookingScreen> {
                       FittedBox(
                         fit: BoxFit.scaleDown,
                         child: Text(
-                          kind.label,
+                          kind.title,
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
@@ -140,39 +161,116 @@ class _BookingScreenState extends State<BookingScreen> {
     );
   }
 
-  List<Place> _filteredPlaces(String category) {
-    var places = samplePlaces.where((p) => p.category == category).toList();
-    if (_areaFilter == 'dao_lon') {
-      places = places.where((p) => p.area.contains('Đảo Lớn') || p.area.contains('An Vĩnh') || p.area.contains('An Hải') || p.area.contains('Bến Đình')).toList();
-    } else if (_areaFilter == 'dao_be') {
-      places = places.where((p) => p.area.contains('Đảo Bé') || p.area.contains('An Bình')).toList();
+  bool? get _smallIsland => switch (_areaFilter) { 'dao_be' => true, 'dao_lon' => false, _ => null };
+
+  List<Place> _filteredPlaces(String category, SpotSearch? search) {
+    var places = [
+      if (search == null)
+        ...allPlaces.where((p) => p.category == category)
+      else
+        for (final s in search.found)
+          if (s.place case final p? when p.category == category) p,
+    ];
+    if (_smallIsland case final small?) {
+      places = places.where((p) => Spot(place: p, point: pointOf(p.id)).isOn(smallIsland: small)).toList();
     }
-    if (_sortBy == 'name') {
+    if ((_sortBy ?? _autoSort(search)) == 'name') {
       places.sort((a, b) => a.name.compareTo(b.name));
     } else if (_sortBy == 'price_low') {
       places.sort(comparePrice);
-    } else if (_sortBy == 'reviews') {
-      places.sort((a, b) => b.reviewCount.compareTo(a.reviewCount));
+    } else if (_sortBy == 'near') {
+      // Nơi chưa có vị trí xếp cuối, theo tên.
+      final away = {for (final p in places) p.id: metersTo(p) ?? double.infinity};
+      places.sort((a, b) {
+        final byDistance = away[a.id]!.compareTo(away[b.id]!);
+        return byDistance != 0 ? byDistance : a.name.compareTo(b.name);
+      });
     }
     return places;
   }
 
+  static String _autoSort(SpotSearch? search) => search != null && search.ordered ? '' : 'name';
+
   Widget _buildPlaceSection(String category) {
-    final places = _filteredPlaces(category);
+    final search = findSpots(_search.text);
+    final places = _filteredPlaces(category, search);
+    final onMap = places.where((p) => pointOf(p.id) != null).length;
+    final kind = ServiceKind.of(category)?.title ?? '';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildAreaFilter(),
-        const SizedBox(height: 8),
-        _buildSortChips(),
+        TextField(
+          controller: _search,
+          textInputAction: TextInputAction.search,
+          decoration: InputDecoration(
+            hintText: say('Tìm trong $kind', 'Search in $kind'),
+            prefixIcon: const Icon(LucideIcons.search, size: 20),
+            suffixIcon: _search.text.isEmpty
+                ? null
+                : IconButton(
+                    icon: const Icon(LucideIcons.x, size: 20),
+                    tooltip: say('Xoá chữ đã gõ', 'Clear search'),
+                    onPressed: _search.clear,
+                  ),
+          ),
+        ),
+        if (SearchKeyword.isEmpty && SearchKeyword.last.isNotEmpty)
+          const Padding(padding: EdgeInsets.only(top: 8), child: SearchAgain()),
         const SizedBox(height: 12),
-        if (places.isEmpty)
+        _buildAreaFilter(),
+        const SizedBox(height: 4),
+        SizedBox(
+          width: double.infinity,
+          // Máy hẹp thì nút bản đồ tự xuống hàng dưới.
+          child: Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 12,
+            children: [
+              _buildSort(_sortBy ?? _autoSort(search), near: onMap > 0),
+              if (onMap > 0)
+                TextButton.icon(
+                  onPressed: () {
+                    MapFocus.picked.value = PickedPlaces(
+                      category: category,
+                      smallIsland: _smallIsland,
+                      keyword: _search.text.trim(),
+                      placeIds: [for (final p in places) p.id],
+                    );
+                    context.go('/map');
+                  },
+                  style: TextButton.styleFrom(padding: EdgeInsets.zero, minimumSize: const Size(44, 44)),
+                  icon: const Icon(LucideIcons.map, size: 18),
+                  label: Text(say('Xem $onMap nơi trên bản đồ', 'Show $onMap on the map')),
+                ),
+            ],
+          ),
+        ),
+        if (places.length - onMap case final left when left > 0 && onMap > 0)
+          Text(
+            say('$left nơi còn lại chưa có vị trí trên bản đồ.',
+                left == 1 ? '1 other place has no map location yet.' : '$left other places have no map location yet.'),
+            style: const TextStyle(fontSize: 12.5, color: AppColors.muted),
+          ),
+        if (Here.instance.onIsland != null && onMap > 0)
           Padding(
-            padding: const EdgeInsets.all(20),
-            child: Center(child: Text('Không có kết quả', style: TextStyle(color: AppColors.muted))),
+            padding: const EdgeInsets.only(top: 8),
+            child: Text(say('Khoảng cách tính theo đường thẳng, đường đi thật sẽ dài hơn.', 'Distances are in a straight line. The road is longer.'),
+                style: const TextStyle(fontSize: 12.5, color: AppColors.muted)),
+          ),
+        const SizedBox(height: 10),
+        if (search != null) SearchNotes(search),
+        if (places.isEmpty)
+          EmptyView(
+            icon: LucideIcons.searchX,
+            title: SearchKeyword.isEmpty
+                ? say('Không có kết quả', 'No results')
+                : say('Không có "${_search.text.trim()}" trong $kind', 'No "${_search.text.trim()}" in $kind'),
+            action: SearchKeyword.isEmpty ? null : say('Tìm trong cả app', 'Search the whole app'),
+            onAction: () => context.push('/search'),
           )
         else
-          ...places.map((p) => _buildPlaceCard(p)),
+          for (final p in places) Padding(padding: const EdgeInsets.only(bottom: 14), child: PlaceCard(p)),
       ],
     );
   }
@@ -181,7 +279,10 @@ class _BookingScreenState extends State<BookingScreen> {
     return Wrap(
       spacing: 8,
       runSpacing: 8,
-      children: [_areaChip('Tất cả', 'all'), _areaChip('Đảo Lớn', 'dao_lon'), _areaChip('Đảo Bé', 'dao_be')],
+      children: [_areaChip(say('Tất cả',
+          'All'), 'all'), _areaChip(say('Đảo Lớn',
+          'Main island'), 'dao_lon'), _areaChip(say('Đảo Bé',
+          'Đảo Bé'), 'dao_be')],
     );
   }
 
@@ -191,142 +292,76 @@ class _BookingScreenState extends State<BookingScreen> {
         onTap: () => setState(() => _areaFilter = value),
       );
 
-  Widget _buildSortChips() {
-    return Wrap(
-      spacing: 8,
-      runSpacing: 8,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      children: [
-        const Text('Sắp xếp', style: TextStyle(fontSize: 13, color: AppColors.muted)),
-        _sortChip('Tên A–Z', 'name'),
-        _sortChip('Giá thấp trước', 'price_low'),
-      ],
-    );
+  /// Bấm "Gần nhất" mới hỏi quyền xem vị trí.
+  Future<void> _sortNear() async {
+    final messenger = ScaffoldMessenger.of(context);
+    if (Here.instance.onIsland == null) {
+      setState(() => _locating = true);
+      final found = await Here.instance.ask();
+      if (!mounted) return;
+      setState(() => _locating = false);
+      if (Here.instance.onIsland == null) {
+        messenger.showSnackBar(SnackBar(
+          content: Text(found
+              ? say('Bạn đang không ở Lý Sơn, nên app chưa tính khoảng cách.',
+                  'You are not on Lý Sơn, so distances are not shown.')
+              : say('Chưa lấy được vị trí. Bạn bật định vị và cho phép app dùng vị trí rồi thử lại.',
+                  'Could not find your location. Turn on location and allow the app to use it, then try again.')),
+        ));
+        return;
+      }
+    }
+    setState(() => _sortBy = 'near');
   }
 
-  Widget _sortChip(String label, String value) => ChoicePill(
-        label: label,
-        selected: _sortBy == value,
-        onTap: () => setState(() => _sortBy = value),
-      );
-
-  Widget _buildPlaceCard(Place p) {
-    final actionLabel = switch (p.category) {
-      'stay' => 'Đặt phòng',
-      'eat' => 'Đặt bàn',
-      'tour' => 'Đặt tour',
-      'bike' => 'Thuê xe',
-      _ => 'Liên hệ',
+  /// Cách sắp xếp, gọn trong một nút ghi rõ đang xếp theo gì.
+  Widget _buildSort(String current, {required bool near}) {
+    final ways = {
+      'name': say('Tên A–Z', 'Name A–Z'),
+      'price_low': say('Giá thấp trước', 'Lowest price'),
+      if (near) 'near': say('Gần nhất', 'Nearest'),
     };
-
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: Pressable(
-        onTap: () => context.push('/place/${p.id}'),
-        child: Container(
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(18),
-            boxShadow: AppShadows.card,
-          ),
-          clipBehavior: Clip.antiAlias,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+    return MergeSemantics(
+      child: Semantics(
+        button: true,
+        child: PopupMenuButton<String>(
+          enabled: !_locating,
+          tooltip: say('Sắp xếp', 'Sort'),
+          position: PopupMenuPosition.under,
+          onSelected: (v) => v == 'near' ? _sortNear() : setState(() => _sortBy = v),
+          itemBuilder: (_) => [
+            for (final MapEntry(:key, :value) in ways.entries)
+              PopupMenuItem(
+                value: key,
+                child: Row(
                   children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(p.name, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
-                              const SizedBox(height: 2),
-                              Text(p.area, style: const TextStyle(fontSize: 13, color: AppColors.muted)),
-                              const SizedBox(height: 4),
-                              Text(p.tags, style: const TextStyle(fontSize: 13, color: AppColors.textSecondary)),
-                            ],
-                          ),
-                        ),
-                        const Icon(LucideIcons.chevronRight, color: AppColors.muted),
-                      ],
+                    Expanded(
+                      child: Text(value,
+                          style: TextStyle(fontSize: 15, fontWeight: key == current ? FontWeight.w700 : FontWeight.w500)),
                     ),
-                    const SizedBox(height: 12),
-                    Text(
-                      p.hasPrice ? p.priceRange : 'Chưa cập nhật giá',
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: p.hasPrice ? FontWeight.w700 : FontWeight.w500,
-                        color: p.hasPrice ? AppColors.text : AppColors.muted,
-                      ),
-                    ),
-                    if (p.hasPhone) ...[
-                      const SizedBox(height: 10),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: _quickActionButton(
-                              icon: LucideIcons.messageCircle,
-                              label: actionLabel,
-                              onTap: () => _openZalo(p.phone),
-                            ),
-                          ),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: _quickActionButton(
-                              icon: LucideIcons.phone,
-                              label: 'Gọi',
-                              onTap: () => _makeCall(p.phone),
-                              outlined: true,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
+                    if (key == current) const Icon(LucideIcons.check, size: 18, color: AppColors.teal),
                   ],
                 ),
               ),
-            ],
+          ],
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 44),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(LucideIcons.arrowUpDown, size: 17, color: AppColors.teal),
+                const SizedBox(width: 7),
+                Text(
+                  _locating ? say('Đang tìm vị trí', 'Finding you') : ways[current] ?? say('Sắp xếp', 'Sort'),
+                  style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.teal),
+                ),
+                const SizedBox(width: 4),
+                const Icon(LucideIcons.chevronDown, size: 15, color: AppColors.teal),
+              ],
+            ),
           ),
         ),
       ),
     );
-  }
-
-  Widget _quickActionButton({
-    required IconData icon,
-    required String label,
-    required VoidCallback onTap,
-    bool outlined = false,
-  }) {
-    final style = ButtonStyle(
-      minimumSize: const WidgetStatePropertyAll(Size(0, 44)),
-      padding: const WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 10, vertical: 8)),
-    );
-    final leading = Icon(icon, size: 18);
-    return outlined
-        ? OutlinedButton.icon(onPressed: onTap, icon: leading, label: Text(label), style: style)
-        : ElevatedButton.icon(onPressed: onTap, icon: leading, label: Text(label), style: style);
-  }
-
-  Future<void> _openZalo(String phone) async {
-    final cleaned = phone.replaceAll(RegExp(r'\s+'), '');
-    final uri = Uri.parse('https://zalo.me/$cleaned');
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri, mode: LaunchMode.externalApplication);
-    }
-  }
-
-  Future<void> _makeCall(String phone) async {
-    final cleaned = phone.replaceAll(RegExp(r'\s+'), '');
-    final uri = Uri(scheme: 'tel', path: cleaned);
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri);
-    }
   }
 }

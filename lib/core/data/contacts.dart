@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import '../services/language.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 /// Số điện thoại dùng trong app. Chỉ thêm số khi đã có nguồn chính thức.
 class PhoneContact {
   final String name;
+
   final String phone;
   final String description;
 
@@ -15,6 +17,9 @@ class PhoneContact {
     required this.description,
     required this.icon,
   });
+
+  String get shownName => tr(name);
+  String get shownDescription => tr(description);
 
   /// Số chỉ gồm chữ số, dùng để gọi.
   String get dial => phone.replaceAll(RegExp(r'[^0-9+]'), '');
@@ -79,6 +84,31 @@ const portContacts = <PhoneContact>[
   ),
 ];
 
-/// Hiện dưới danh sách khẩn cấp cho tới khi có số được xác nhận.
-const localEmergencyNote =
-    'Số riêng của Trung tâm Y tế và Đồn Biên phòng Lý Sơn đang chờ xác nhận.';
+/// Số trên đảo do chủ app, người sống ở Lý Sơn, cung cấp ngày 23/12/2026.
+/// Số tổng đài 113, 115 vẫn đứng trước trong mọi danh sách.
+class IslandNumbers {
+  static const medical = '0255 3867 211';
+  static const police = '0255 3867 231';
+  static const borderGuard = '0255 3867 233';
+}
+
+const islandEmergency = <PhoneContact>[
+  PhoneContact(
+    name: 'Trung tâm Y tế Quân dân y',
+    phone: IslandNumbers.medical,
+    description: 'Bệnh viện trên đảo',
+    icon: LucideIcons.briefcaseMedical,
+  ),
+  PhoneContact(
+    name: 'Công an Lý Sơn',
+    phone: IslandNumbers.police,
+    description: 'Mất giấy tờ, mất cắp, an ninh trật tự',
+    icon: LucideIcons.shield,
+  ),
+  PhoneContact(
+    name: 'Đồn Biên phòng Lý Sơn',
+    phone: IslandNumbers.borderGuard,
+    description: 'Sự cố ở cảng, trên biển quanh đảo',
+    icon: LucideIcons.lifeBuoy,
+  ),
+];

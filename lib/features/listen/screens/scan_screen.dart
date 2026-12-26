@@ -8,12 +8,14 @@ import 'package:go_router/go_router.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../passport/data/passport.dart';
+import '../../reviews/data/visits.dart' show reviewFromQr;
 import '../../sights/data/sights.dart';
 import '../../trip/data/trip_share.dart';
 import '../data/audio_guides.dart';
 import '../widgets/scan_frame.dart';
 
-/// Quét mã QR trên bảng ở điểm tham quan để nghe, hoặc mã lịch chuyến đi bạn bè gửi.
+/// Quét mã QR trên bảng ở điểm tham quan để nghe, mã đánh giá ở quầy của cơ sở,
+/// hoặc mã lịch chuyến đi bạn bè gửi.
 class ScanScreen extends StatefulWidget {
   const ScanScreen({super.key});
 
@@ -68,14 +70,26 @@ class _ScanScreenState extends State<ScanScreen> {
         context.pushReplacement('/trip/join?d=${Uri.encodeQueryComponent(trip)}');
         return;
       }
+      if (reviewFromQr(code.rawValue) case (final place, final secret)?) {
+        _done = true;
+        _forget?.cancel();
+        HapticFeedback.mediumImpact();
+        context.pushReplacement('/review/$place?ma=$secret');
+        return;
+      }
       final id = sightIdFromQr(code.rawValue);
       if (id != null) {
         _done = true;
         _forget?.cancel();
         HapticFeedback.mediumImpact();
-        if (Passport.instance.stamp(id)) {
+        var stamped = false;
+        final title = Passport.instance.titleGainedBy(() => stamped = Passport.instance.stamp(id));
+        if (stamped) {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Đã đóng dấu ${sightById(id)!.name} vào Hộ chiếu Lý Sơn.')),
+            SnackBar(
+              content: Text(say('Đã đóng dấu ${sightById(id)!.name} vào Hộ chiếu Lý Sơn.'
+                  '${title == null ? '' : ' Bạn vừa đạt danh hiệu "$title".'}', '${sightById(id)!.shownName} is now stamped in your Lý Sơn Passport.${title == null ? '' : ' You just earned the title "$title".'}')),
+            ),
           );
         }
         context.pushReplacement('/listen/$id', extra: listenFromApp);
@@ -96,7 +110,7 @@ class _ScanScreenState extends State<ScanScreen> {
     return Scaffold(
       backgroundColor: AppColors.dark,
       appBar: AppBar(
-        title: const Text('Quét mã QR'),
+        title: Text(say('Quét mã QR', 'Scan QR code')),
         backgroundColor: AppColors.dark,
         foregroundColor: Colors.white,
         titleTextStyle: const TextStyle(
@@ -106,7 +120,7 @@ class _ScanScreenState extends State<ScanScreen> {
           color: Colors.white,
         ),
         leading: IconButton(
-          tooltip: context.canPop() ? 'Quay lại' : 'Về Trang chủ',
+          tooltip: context.canPop() ? say('Quay lại', 'Back') : say('Về Trang chủ', 'Go to Home'),
           icon: Icon(context.canPop() ? LucideIcons.arrowLeft : LucideIcons.house),
           onPressed: () => context.canPop() ? context.pop() : context.go('/home'),
         ),
@@ -115,19 +129,23 @@ class _ScanScreenState extends State<ScanScreen> {
         children: [
           Expanded(
             child: _failed
-                ? const _CameraMessage(icon: LucideIcons.cameraOff, text: _cannotOpen)
+                ? _CameraMessage(icon: LucideIcons.cameraOff, text: _cannotOpen)
                 : MobileScanner(
                     controller: _controller,
                     overlayBuilder: (_, __) => ScanFrame(wrongCode: _wrongCode),
-                    placeholderBuilder: (_, __) => const _CameraMessage(
+                    placeholderBuilder: (_, __) => _CameraMessage(
                       icon: LucideIcons.camera,
-                      text: 'Đang mở máy ảnh. Nếu điện thoại hỏi, bạn chọn Cho phép.',
+                      text: say('Đang mở máy ảnh. Nếu điện thoại hỏi, bạn chọn Cho phép.',
+                          'Opening the camera. If your phone asks, tap Allow.'),
                     ),
                     errorBuilder: (_, error, __) => _CameraMessage(
                       icon: LucideIcons.cameraOff,
                       text: error.errorCode == MobileScannerErrorCode.permissionDenied
-                          ? 'App chưa được dùng máy ảnh. Bạn cho phép máy ảnh trong cài đặt, '
-                              'hoặc chọn bài nghe trong danh sách.'
+                          ? say(
+                              'App chưa được dùng máy ảnh. Bạn cho phép máy ảnh trong cài đặt, '
+                                  'hoặc chọn bài nghe trong danh sách.',
+                              'The app may not use the camera. Allow it in your settings, '
+                                  'or pick a guide from the list.')
                           : _cannotOpen,
                     ),
                   ),
@@ -149,8 +167,10 @@ class _ScanScreenState extends State<ScanScreen> {
                         liveRegion: true,
                         child: Text(
                           _wrongCode
-                              ? 'Mã này không phải mã của Lý Sơn Go. Bạn tìm bảng có tên Lý Sơn Go.'
-                              : 'Đưa mã QR vào trong khung. App tự mở bài nghe hoặc lịch bạn bè gửi.',
+                              ? say('Mã này không phải mã của Lý Sơn Go. Bạn tìm bảng có tên Lý Sơn Go.',
+                                  'This is not a Lý Sơn Go code. Look for a sign with the name Lý Sơn Go.')
+                              : say('Đưa mã QR vào trong khung. App tự mở bài nghe, trang đánh giá hoặc lịch bạn bè gửi.',
+                                  'Point the camera at the QR code. The audio guide or review page opens by itself.'),
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: 15,
@@ -168,7 +188,7 @@ class _ScanScreenState extends State<ScanScreen> {
                       foregroundColor: Colors.white,
                       side: const BorderSide(color: Colors.white70),
                     ),
-                    child: const Text('Chọn trong danh sách'),
+                    child: Text(say('Chọn trong danh sách', 'Pick from the list')),
                   ),
                 ],
               ),
@@ -180,7 +200,8 @@ class _ScanScreenState extends State<ScanScreen> {
   }
 }
 
-const _cannotOpen = 'Không mở được máy ảnh trên máy này. Bạn có thể chọn bài nghe trong danh sách.';
+String get _cannotOpen => say('Không mở được máy ảnh trên máy này. Bạn có thể chọn bài nghe trong danh sách.',
+    'The camera could not be opened. You can pick a guide from the list.');
 
 class _CameraMessage extends StatelessWidget {
   final IconData icon;

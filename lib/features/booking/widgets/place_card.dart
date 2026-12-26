@@ -1,0 +1,148 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import '../../../core/services/here.dart';
+import '../../../core/services/language.dart';
+import '../../../core/theme/app_theme.dart';
+import '../../../core/widgets/favorite_button.dart';
+import '../../../core/widgets/pressable.dart';
+import '../../passport/data/passport.dart' show formatMeters;
+import '../../reviews/widgets/stars.dart';
+import '../data/sample_places.dart';
+import 'place_facts.dart';
+
+/// Thẻ khách sạn, quán ăn, tour, thuê xe. Có ảnh thật thì ảnh lớn nằm trên cùng;
+/// chưa có thì chỉ để biểu tượng của nhóm, không để ô ảnh trống.
+class PlaceCard extends StatelessWidget {
+  final Place place;
+  const PlaceCard(this.place, {super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final p = place, hasPhoto = p.photoAt != null;
+    final heart = FavoriteButton(id: p.id, name: p.shownName, background: hasPhoto ? Colors.white : AppColors.ground);
+    return Pressable(
+      onTap: () => context.push('/place/${p.id}'),
+      child: Container(
+        decoration: AppCard.box,
+        clipBehavior: Clip.antiAlias,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (hasPhoto)
+              AspectRatio(
+                aspectRatio: 16 / 9,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    PlacePhoto(p, empty: const ColoredBox(color: AppColors.placeholder)),
+                    Positioned(top: 6, right: 6, child: heart),
+                  ],
+                ),
+              ),
+            Padding(
+              padding: const EdgeInsets.all(14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (!hasPhoto) ...[KindTile(p.category), const SizedBox(width: 12)],
+                      Expanded(child: _Title(p)),
+                      if (!hasPhoto) Transform.translate(offset: const Offset(6, -6), child: heart),
+                    ],
+                  ),
+                  if (p.tags.isNotEmpty) ...[
+                    const SizedBox(height: 10),
+                    Text(p.shownTags, style: const TextStyle(fontSize: 13, height: 1.4, color: AppColors.textSecondary)),
+                  ],
+                  const SizedBox(height: 8),
+                  PriceLine(p),
+                  const SizedBox(height: 6),
+                  PlaceStatus(p),
+                  const SizedBox(height: 12),
+                  PlaceActions(p, trip: true),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _Title extends StatelessWidget {
+  final Place place;
+  const _Title(this.place);
+
+  @override
+  Widget build(BuildContext context) {
+    final p = place;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(p.shownName, style: const TextStyle(fontSize: 16, height: 1.3, fontWeight: FontWeight.w700)),
+        const SizedBox(height: 2),
+        PlaceWhere(p),
+        const SizedBox(height: 2),
+        VerifiedLine(p),
+        RatingLine(p.id, padding: const EdgeInsets.only(top: 2)),
+      ],
+    );
+  }
+}
+
+/// "An Hải, Đảo Lớn · cách bạn 850 m".
+class PlaceWhere extends StatelessWidget {
+  final Place place;
+  final String? text;
+
+  /// Cỡ chữ cho trang chi tiết.
+  final bool large;
+  const PlaceWhere(this.place, {super.key, this.text, this.large = false});
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+        listenable: Here.instance,
+        builder: (_, __) {
+          final m = metersTo(place);
+          return Text.rich(
+            TextSpan(
+              text: text ?? place.shownArea,
+              children: [
+                if (m != null)
+                  TextSpan(
+                    // Dấu cách không ngắt dòng, để số và đơn vị luôn đi cùng nhau.
+                    text: ' · ${say('cách bạn ${formatMeters(m)}', '${formatMeters(m)} away').replaceAll(' ', '\u00A0')}',
+                    style: const TextStyle(fontWeight: FontWeight.w600, color: AppColors.teal),
+                  ),
+              ],
+            ),
+            style: large
+                ? const TextStyle(fontSize: 15, height: 1.4, color: AppColors.text)
+                : const TextStyle(fontSize: 13, height: 1.4, color: AppColors.muted),
+          );
+        },
+      );
+}
+
+class PriceLine extends StatelessWidget {
+  final Place place;
+  const PriceLine(this.place, {super.key});
+
+  @override
+  Widget build(BuildContext context) => place.hasPrice
+      // Dài quá thì cả cụm "Giá tham khảo" xuống hàng, giá không bị ngắt giữa chừng.
+      ? Wrap(
+          spacing: 8,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            Text(place.shownPrice, style: const TextStyle(fontSize: 15, height: 1.4, fontWeight: FontWeight.w700)),
+            Text(say('Giá tham khảo', 'Guide price'),
+                style: const TextStyle(fontSize: 13, height: 1.4, color: AppColors.muted)),
+          ],
+        )
+      : Text(place.shownPrice,
+          style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w500, color: AppColors.muted));
+}

@@ -6,7 +6,7 @@
 // - Gửi lỗi thì lần kiểm tra sau gửi lại, không mất tin.
 // - Tàu chạy lại sau nhiều bước trung gian vẫn được báo.
 
-const { fmt } = require('./port_notice');
+const { fmt, fmtEn, summaryEn } = require('./port_notice');
 
 /** Trước giờ này (giờ Việt Nam) cảng còn có thể đăng lệnh cấm cho hôm nay. */
 const MORNING_NOTICE_HOUR = 6;
@@ -25,8 +25,9 @@ function stateOf(schedule, todayIso) {
     const plan = ban.expectedDate ? `|${ban.expectedDate}` : '';
     return { kind: 'ban', group: 'stop', key: `ban|${id}${plan}` };
   }
-  const level = schedule.sea_status.level;
-  if (level === 'ok') return { kind: 'ok', group: 'run', key: 'ok' };
+  const { level, topic } = schedule.sea_status;
+  // Đổi lịch là tàu vẫn chạy: tin đổi lịch báo riêng, xem decideAlert.
+  if (level === 'ok' || topic === 'change') return { kind: 'ok', group: 'run', key: 'ok' };
   const resume = schedule.port_resume;
   if (resume && (!resume.from || !todayIso || resume.from >= todayIso)) {
     return { kind: 'resume_notice', group: 'run', key: `resume|${resume.from || resume.image || ''}` };
@@ -39,23 +40,46 @@ function todayTrips(schedule, todayIso) {
   const day = (schedule.days || []).find(d => d.date === todayIso);
   if (!day || day.suspended) return '';
   const times = [...new Set(day.ferries.filter(f => f.from === 'Sa Kỳ').map(f => f.depart))].sort();
-  return times.length ? `Sa Kỳ → Lý Sơn hôm nay: ${times.join(', ')}.` : '';
+  return times.join(', ');
 }
 
 /**
- * @param {{group:string,key:string}|null} notified  tin đã báo gần nhất
+ * @param {{group:string,key:string,change?:string}|null} notified  tin đã báo gần nhất;
+ *   change: lần đổi lịch đã báo
  * @param {object} next  lịch tàu mới
  * @param {string} todayIso
  * @param {number} vnHour  giờ Việt Nam hiện tại (0–23)
- * @returns {{alert:{title:string,body:string,kind:string}|null, notified:object|null}}
+ * @returns {{alert:{title:string,body:string,title_en:string,body_en:string,kind:string}|null, notified:object|null}}
  *   notified: trạng thái cần ghi lại (sau khi gửi xong, nếu có alert).
  */
 function decideAlert(notified, next, todayIso, vnHour) {
+  const main = decideRunning(notified, next, todayIso, vnHour);
+  const told = main.notified;
+  const c = next.port_change;
+  const key = c ? (c.from ? `${c.from}|${c.until || ''}` : c.image) : null;
+  if (!key || !told || told.change === key) return main;
+  // Tin chạy lại đã nói luôn các chuyến. Tin cấm tàu thì gửi trước, lần kiểm tra sau mới tới tin đổi lịch.
+  if (main.alert) return main.alert.kind === 'resume' ? { ...main, notified: { ...told, change: key } } : main;
+  return {
+    notified: { ...told, change: key },
+    alert: {
+      kind: 'change',
+      title: c.summary,
+      body: `${c.detail} Cần kiểm tra lại với cảng Sa Kỳ.`,
+      title_en: summaryEn(c),
+      body_en: `${c.detail_en} Please check with Sa Kỳ port.`,
+    },
+  };
+}
+
+/** Tin tàu ngừng, sắp chạy lại hoặc đã chạy lại. */
+function decideRunning(notified, next, todayIso, vnHour) {
   const s = stateOf(next, todayIso);
   const keep = { alert: null, notified };
   if (!s.key || (notified && notified.key === s.key)) return keep;
-  const mark = { group: s.group, key: s.key };
+  const mark = { group: s.group, key: s.key, ...(notified && notified.change ? { change: notified.change } : {}) };
   const check = ' Cần kiểm tra lại với cảng Sa Kỳ.';
+  const checkEn = ' Please check with Sa Kỳ port.';
 
   if (s.kind === 'ban') {
     const ban = next.port_ban;
@@ -66,6 +90,8 @@ function decideAlert(notified, next, todayIso, vnHour) {
         kind: 'ban',
         title: startsLater ? 'Tàu Sa Kỳ – Lý Sơn sắp ngừng chạy' : 'Tàu Sa Kỳ – Lý Sơn: không xuất tàu',
         body: `${ban.summary}.${check}`,
+        title_en: startsLater ? 'Sa Kỳ – Lý Sơn ferries will stop soon' : 'Sa Kỳ – Lý Sơn: no ferries',
+        body_en: `${summaryEn(ban)}.${checkEn}`,
       },
     };
   }
@@ -79,6 +105,8 @@ function decideAlert(notified, next, todayIso, vnHour) {
         kind: 'no_trips',
         title: 'Trang cảng không có chuyến tàu nào',
         body: `Tàu Sa Kỳ – Lý Sơn có thể đang tạm dừng.${check}`,
+        title_en: 'The port lists no ferries',
+        body_en: `Sa Kỳ – Lý Sơn ferries may be suspended.${checkEn}`,
       },
     };
   }
@@ -96,6 +124,12 @@ function decideAlert(notified, next, todayIso, vnHour) {
             ? `Dự kiến có tàu Sa Kỳ – Lý Sơn vào ngày ${fmt(from)}`
             : 'Tàu Sa Kỳ – Lý Sơn dự kiến chạy lại',
         body: `${next.port_resume.summary}.${check}`,
+        title_en: !expected
+          ? 'Sa Kỳ – Lý Sơn ferries will run again soon'
+          : from
+            ? `Sa Kỳ – Lý Sơn ferries expected on ${fmtEn(from)}`
+            : 'Sa Kỳ – Lý Sơn ferries expected to run again',
+        body_en: `${summaryEn(next.port_resume)}.${checkEn}`,
       },
     };
   }
@@ -113,7 +147,9 @@ function decideAlert(notified, next, todayIso, vnHour) {
     alert: {
       kind: 'resume',
       title: 'Tàu Sa Kỳ – Lý Sơn chạy lại',
-      body: `Trang cảng đã có chuyến tàu trở lại.${trips ? ' ' + trips : ''}${check}`,
+      body: `Trang cảng đã có chuyến tàu trở lại.${trips ? ` Sa Kỳ → Lý Sơn hôm nay: ${trips}.` : ''}${check}`,
+      title_en: 'Sa Kỳ – Lý Sơn ferries are running again',
+      body_en: `The port lists ferries again.${trips ? ` Sa Kỳ → Lý Sơn today: ${trips}.` : ''}${checkEn}`,
     },
   };
 }

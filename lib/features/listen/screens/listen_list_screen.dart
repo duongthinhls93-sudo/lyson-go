@@ -1,80 +1,200 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
+import '../../../core/services/offline/offline_card.dart';
+import '../../../core/services/language.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/widgets/choice_pill.dart';
 import '../../../core/widgets/icon_tile.dart';
 import '../../../core/widgets/pressable.dart';
+import '../../../core/widgets/section_title.dart';
+import '../../passport/data/passport.dart';
+import '../../sights/data/sight_photos.dart';
 import '../../sights/data/sights.dart';
+import '../../sights/widgets/sight_thumb.dart';
 import '../data/audio_guides.dart';
+import '../data/stories.dart';
+import '../../../core/widgets/home_leading.dart';
 
-/// Danh sách bài thuyết minh, kèm nút quét mã QR.
-class ListenListScreen extends StatelessWidget {
+/// Danh sách bài thuyết minh theo nhóm điểm đến, kèm nút quét mã QR.
+class ListenListScreen extends StatefulWidget {
   const ListenListScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  State<ListenListScreen> createState() => _ListenListScreenState();
+}
+
+class _ListenListScreenState extends State<ListenListScreen> {
+  /// Đang xem: null là tất cả, một [SightGroup], hoặc [_stories].
+  Object? _shown;
+  static const _stories = 'stories';
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+      listenable: Listenable.merge([GuideVoice.chosen, Passport.instance]), builder: (context, _) => _page(context));
+
+  Widget _page(BuildContext context) {
+    const side = EdgeInsets.symmetric(horizontal: 20);
+    final storiesTitle = say('Câu chuyện của đảo', 'Island stories');
+    final filters = [
+      (null, say('Tất cả (${audioGuides.length})', 'All (${audioGuides.length})')),
+      for (final g in SightGroup.values) (g, '${g.title} (${_in(g).length})'),
+      (_stories, '$storiesTitle (${stories.length})'),
+    ];
     return Scaffold(
-      appBar: AppBar(title: const Text('Nghe thuyết minh')),
+      appBar: AppBar(leading: homeLeading(context), title: Text(say('Nghe thuyết minh', 'Audio guide'))),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+        padding: const EdgeInsets.only(top: 8, bottom: 32),
         children: [
-          const Text(
-            'Đến điểm tham quan có bảng Lý Sơn Go, bạn bấm nút dưới đây và quét mã để nghe. '
-            'Bạn cũng có thể chọn bài trong danh sách.',
-            style: TextStyle(fontSize: 14, height: 1.5, color: AppColors.textSecondary),
+          Padding(
+            padding: side,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    ChoicePill(
+                      label: 'Tiếng Việt',
+                      selected: !GuideVoice.inEnglish,
+                      onTap: () => AppLanguage.useEnglish(false),
+                    ),
+                    ChoicePill(
+                        label: 'English', selected: GuideVoice.inEnglish, onTap: () => AppLanguage.useEnglish(true)),
+                  ],
+                ),
+                const SizedBox(height: 14),
+                Text(
+                  say(
+                    'Mỗi điểm đến trên đảo có một bài nghe khoảng một phút. Bạn chọn bài bên dưới. '
+                        'Nếu tại điểm có bảng Lý Sơn Go, bạn quét mã trên bảng để nghe ngay.',
+                    'Every sight on the island has an audio guide of about a minute and a half. Pick one below. '
+                        'If you see a Lý Sơn Go sign at the sight, scan its code to listen at once.',
+                  ),
+                  style: const TextStyle(fontSize: 14, height: 1.5, color: AppColors.textSecondary),
+                ),
+                const SizedBox(height: 16),
+                ElevatedButton.icon(
+                  onPressed: () => context.push('/scan'),
+                  icon: const Icon(LucideIcons.scanQrCode, size: 20),
+                  label: Text(say('Quét mã QR', 'Scan QR code')),
+                ),
+                const OfflineCard(),
+                const SizedBox(height: 20),
+              ],
+            ),
           ),
-          const SizedBox(height: 16),
-          ElevatedButton.icon(
-            onPressed: () => context.push('/scan'),
-            icon: const Icon(LucideIcons.scanQrCode, size: 20),
-            label: const Text('Quét mã QR'),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            padding: side,
+            child: Row(
+              spacing: 8,
+              children: [
+                for (final (value, label) in filters)
+                  ChoicePill(label: label, selected: _shown == value, onTap: () => setState(() => _shown = value)),
+              ],
+            ),
           ),
-          const SizedBox(height: 20),
-          for (final g in audioGuides) _GuideRow(guide: g),
+          for (final g in SightGroup.values)
+            if (_shown == null || _shown == g)
+              Padding(
+                padding: side,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    _header(g.icon, g.title),
+                    for (final (sight, guide) in _in(g))
+                      _GuideRow(
+                        guide: guide,
+                        title: sight.name,
+                        sub: sight.sub,
+                        icon: g.icon,
+                        photo: showsPhoto(sight) ? SightThumb(sight) : null,
+                      ),
+                  ],
+                ),
+              ),
+          if (_shown == null || _shown == _stories)
+            Padding(
+              padding: side,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  _header(LucideIcons.bookOpen, storiesTitle),
+                  Text(
+                    say('Nghe ở đâu cũng được, hợp lúc ngồi tàu hoặc buổi tối.',
+                        'Listen anywhere, for example on the ferry or in the evening.'),
+                    style: const TextStyle(fontSize: 13, height: 1.5, color: AppColors.muted),
+                  ),
+                  const SizedBox(height: 12),
+                  for (final s in stories)
+                    if (audioGuideFor(s.id) case final g?) _GuideRow(guide: g, title: s.title, sub: s.sub, icon: s.icon),
+                ],
+              ),
+            ),
         ],
       ),
     );
   }
+
+  static Widget _header(IconData icon, String title) => Padding(
+        padding: const EdgeInsets.only(top: 22, bottom: 12),
+        child: Row(
+          children: [
+            Icon(icon, size: 20, color: AppColors.teal),
+            const SizedBox(width: 8),
+            Expanded(child: SectionTitle(title)),
+          ],
+        ),
+      );
+
+  static List<(Sight, AudioGuide)> _in(SightGroup group) => [
+        for (final s in sights)
+          if (s.group == group)
+            if (audioGuideFor(s.id) case final guide?) (s, guide),
+      ];
 }
 
 class _GuideRow extends StatelessWidget {
   final AudioGuide guide;
-  const _GuideRow({required this.guide});
+  final String title;
+  final String sub;
+  final IconData icon;
+
+  /// Ảnh đại diện, không có thì hiện [icon].
+  final Widget? photo;
+  const _GuideRow({required this.guide, required this.title, required this.sub, required this.icon, this.photo});
 
   @override
   Widget build(BuildContext context) {
-    final sight = sightById(guide.sightId);
-    if (sight == null) return const SizedBox.shrink();
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Pressable(
         onTap: () => context.push('/listen/${guide.sightId}', extra: listenFromApp),
         child: Container(
           padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            color: AppColors.surface,
-            borderRadius: BorderRadius.circular(16),
-            boxShadow: AppShadows.soft,
-          ),
+          decoration: AppCard.box,
           child: Row(
             children: [
-              if (sight.thumb == null)
-                const IconTile(LucideIcons.headphones, size: 64)
+              if (photo case final photo?)
+                ClipRRect(borderRadius: BorderRadius.circular(14), child: SizedBox.square(dimension: 64, child: photo))
               else
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(14),
-                  child:
-                      Image.asset(sight.thumb!, width: 64, height: 64, fit: BoxFit.cover, excludeFromSemantics: true),
-                ),
+                IconTile(icon, size: 64),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(sight.name, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+                    Text(say(title, guide.english.title),
+                        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
                     const SizedBox(height: 2),
                     Text(
-                      '${sight.sub} · ${guide.length}',
+                      [
+                        say(sub, guide.english.sub),
+                        guide.length,
+                        if (Passport.instance.heard.contains(guide.sightId)) say('đã nghe', 'played'),
+                      ].join(' · '),
                       style: const TextStyle(fontSize: 13, color: AppColors.muted),
                     ),
                   ],

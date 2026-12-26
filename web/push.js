@@ -22,6 +22,9 @@
     return e.message || e.name || String(e);
   }
 
+  // Mỗi loại tin một nhãn, để tin này không đè lên tin kia. Giống KINDS trong tools/send_push.js.
+  const tags = { app_message: 'app-message', partner_request: 'partner-request' };
+
   let messaging = null;
   function getMessaging() {
     if (!messaging) {
@@ -29,18 +32,31 @@
       messaging = firebase.messaging();
       messaging.onMessage((payload) => {
         // App đang mở: tự hiện thông báo và báo app tải lại lịch tàu.
-        const n = payload.notification || {};
-        registration().then((reg) =>
-          reg.showNotification(n.title || 'Lý Sơn Go', {
+        registration().then(async (reg) => {
+          const n = (await self.lysonPushLanguage.english(payload.data)) || payload.notification || {};
+          return reg.showNotification(n.title || 'Lý Sơn Go', {
             body: n.body || '',
             icon: new URL('icons/Icon-192.png', base).href,
-            tag: 'ferry-status',
-          })
-        ).catch(() => {});
+            tag: tags[(payload.data || {}).type] || 'ferry-status',
+            // Để bấm vào thông báo này cũng mở app như khi app đang đóng.
+            data: { FCM_MSG: payload },
+          });
+        }).catch(() => {});
         if (typeof window.lysonOnPush === 'function') window.lysonOnPush();
       });
     }
     return messaging;
+  }
+
+  // Bấm vào thông báo khi app còn mở: Firebase chỉ đưa app ra trước, nên tự mở đúng trang và lấy tin mới.
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.addEventListener('message', (event) => {
+      const m = event.data;
+      if (!m || !m.isFirebaseMessaging || m.messageType !== 'notification-clicked') return;
+      if (typeof window.lysonOnPush === 'function') window.lysonOnPush();
+      const hash = new URL((m.fcmOptions && m.fcmOptions.link) || '', base).hash;
+      if (hash) location.hash = hash;
+    });
   }
 
   async function registration() {
@@ -63,6 +79,8 @@
   }
 
   window.lysonPush = {
+    /** 'vi' | 'en': thứ tiếng hiện trong thông báo. */
+    language: (lang) => self.lysonPushLanguage.save(lang),
     /** 'unsupported' | 'default' | 'granted' | 'denied' */
     status: function () {
       return supported() ? Notification.permission : 'unsupported';

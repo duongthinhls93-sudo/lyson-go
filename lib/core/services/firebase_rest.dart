@@ -1,13 +1,25 @@
+import 'language.dart';
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
-import 'storage_service.dart';
 
 /// Dự án Firebase "lyson-go". apiKey chỉ là mã định danh công khai của dự án;
 /// quyền đọc/ghi do quy tắc bảo mật Firestore quyết định.
 class FirebaseConfig {
   static const apiKey = 'AIzaSyAF1PHRqNvv-luZEyB9TqdMvNpHhoTFjDA';
   static const projectId = 'lyson-go';
+
+  /// Chỉ dùng khi thử với Firebase giả lập, ví dụ 127.0.0.1. Bản thật để trống.
+  static const _emulator = String.fromEnvironment('FIREBASE_EMULATOR');
+
+  static const firestore =
+      _emulator == '' ? 'https://firestore.googleapis.com' : 'http://$_emulator:8085';
+  static const identity = _emulator == ''
+      ? 'https://identitytoolkit.googleapis.com'
+      : 'http://$_emulator:9099/identitytoolkit.googleapis.com';
+  static const secureToken = _emulator == ''
+      ? 'https://securetoken.googleapis.com'
+      : 'http://$_emulator:9099/securetoken.googleapis.com';
 }
 
 class FirebaseRestException implements Exception {
@@ -17,31 +29,84 @@ class FirebaseRestException implements Exception {
   String get messageVi {
     if (code.contains('INVALID_LOGIN_CREDENTIALS') ||
         code.contains('INVALID_PASSWORD') ||
-        code.contains('EMAIL_NOT_FOUND') ||
-        code.contains('INVALID_EMAIL')) {
-      return 'Sai email hoặc mật khẩu.';
+        code.contains('EMAIL_NOT_FOUND')) {
+      return say('Sai email hoặc mật khẩu.', 'Wrong email or password.');
+    }
+    if (code.contains('INVALID_EMAIL')) {
+      return say('Địa chỉ email chưa đúng.',
+        'That email address does not look right.');
+    }
+    if (code.contains('EMAIL_EXISTS')) {
+      return say('Email này đã có tài khoản. Hãy đăng nhập.',
+        'This email already has an account. Please sign in.');
+    }
+    if (code.contains('WEAK_PASSWORD') || code.contains('PASSWORD_DOES_NOT_MEET')) {
+      return say('Mật khẩu quá yếu. Hãy đặt mật khẩu dài hơn.',
+          'This password is too weak. Please choose a longer one.');
+    }
+    if (code.contains('OPERATION_NOT_ALLOWED') || code.contains('ADMIN_ONLY_OPERATION')) {
+      return say('Hiện chưa mở đăng ký tài khoản.', 'New accounts are not open at the moment.');
+    }
+    if (code == 'GOOGLE_CANCELLED') {
+      return say('Bạn chưa chọn tài khoản Google.',
+        'You did not choose a Google account.');
+    }
+    if (code == 'GOOGLE_EXPIRED' || code.contains('INVALID_IDP_RESPONSE') || code.contains('SESSION')) {
+      return say('Lần đăng nhập Google này không dùng được nữa. Bấm lại nút Google.',
+          'This Google sign-in can no longer be used. Tap the Google button again.');
+    }
+    if (code == 'GOOGLE_OTHER_ACCOUNT') {
+      return say('Bạn vừa chọn một tài khoản Google khác. Hãy chọn đúng tài khoản đang dùng.',
+        'You chose a different Google account. Please choose the one you are using here.');
+    }
+    if (code == 'GOOGLE_NEEDS_PASSWORD') {
+      return say('Email này đã có tài khoản bằng mật khẩu. Hãy đăng nhập bằng mật khẩu.',
+          'This email already has an account with a password. Please sign in with the password.');
+    }
+    if (code.contains('CREDENTIAL_TOO_OLD')) {
+      return say('Hãy đăng nhập lại rồi thử lần nữa.',
+        'Please sign in again, then try once more.');
+    }
+    if (code == 'NO_VISIT') {
+      return say('Chưa thấy lần bạn đến cơ sở này. Xác nhận lại rồi thử tiếp.',
+          'We could not find your visit to this place. Confirm it again, then retry.');
+    }
+    if (code == 'WRONG_CODE') {
+      return say('Mã này không còn đúng. Quét lại mã đang đặt tại cơ sở.',
+          'This code no longer works. Scan the code now shown at the place.');
+    }
+    if (code == 'REVIEW_REMOVED') {
+      return say('Quản trị đã gỡ đánh giá trước của bạn, nên bạn không viết lại được cho cơ sở này.',
+          'Your earlier review was removed by the app team, so you cannot review this place again.');
+    }
+    if (code == 'REVIEW_REFUSED') {
+      return say('Chưa đăng được đánh giá này. Đợi một phút rồi thử lại.',
+          'This review could not be posted. Wait a minute and try again.');
     }
     if (code.contains('TOO_MANY_ATTEMPTS')) {
-      return 'Đăng nhập sai quá nhiều lần. Thử lại sau ít phút.';
+      return say('Thử quá nhiều lần. Đợi ít phút rồi thử lại.', 'Too many tries. Wait a few minutes and try again.');
     }
-    if (code.contains('USER_DISABLED')) return 'Tài khoản đã bị khóa.';
+    if (code.contains('USER_DISABLED')) return say('Tài khoản đã bị khóa.', 'This account has been locked.');
     if (code.contains('PERMISSION_DENIED')) {
-      return 'Tài khoản này chưa có quyền admin trong quy tắc bảo mật Firestore.';
+      return say('Tài khoản này chưa có quyền admin trong quy tắc bảo mật Firestore.',
+          'This account does not have admin rights in the Firestore security rules.');
     }
     if (code.contains('TOKEN_EXPIRED') || code.contains('UNAUTHENTICATED')) {
-      return 'Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.';
+      return say('Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.',
+          'Your sign-in has expired. Please sign in again.');
     }
     if (code == 'NETWORK') {
-      return 'Không kết nối được. Kiểm tra mạng rồi thử lại.';
+      return say('Không kết nối được. Kiểm tra mạng rồi thử lại.',
+          'Could not connect. Check your internet and try again.');
     }
-    return 'Có lỗi xảy ra ($code).';
+    return say('Có lỗi xảy ra ($code).', 'Something went wrong ($code).');
   }
 
   @override
   String toString() => 'FirebaseRestException($code)';
 }
 
-String _errorCode(String body) {
+String firebaseErrorCode(String body) {
   try {
     final err = (jsonDecode(body) as Map<String, dynamic>)['error'];
     if (err is Map) {
@@ -55,7 +120,7 @@ String _errorCode(String body) {
 /// Đọc/ghi tài liệu Firestore qua REST API.
 class FirestoreRest {
   static String _docUrl(String path) =>
-      'https://firestore.googleapis.com/v1/projects/${FirebaseConfig.projectId}'
+      '${FirebaseConfig.firestore}/v1/projects/${FirebaseConfig.projectId}'
       '/databases/(default)/documents/$path';
 
   static Future<Map<String, dynamic>?> getDoc(String path) async {
@@ -70,6 +135,34 @@ class FirestoreRest {
       debugPrint('Firestore get $path failed: $e');
       return null;
     }
+  }
+
+  static Map<String, String> _auth(String? idToken) => {if (idToken != null) 'Authorization': 'Bearer $idToken'};
+
+  /// Quy tắc bảo mật có cho đọc địa chỉ này không. Null nếu chưa biết (không có mạng).
+  static Future<bool?> canRead(String path, [String? idToken]) async {
+    try {
+      final resp = await http
+          .get(Uri.parse('${_docUrl(path)}?key=${FirebaseConfig.apiKey}'), headers: _auth(idToken))
+          .timeout(const Duration(seconds: 8));
+      return switch (resp.statusCode) { 200 || 404 => true, 401 || 403 => false, _ => null };
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Đọc tài liệu riêng của người đang đăng nhập. Null nếu chưa có tài liệu.
+  static Future<Map<String, dynamic>?> getPrivate(String path, String idToken) async {
+    final http.Response resp;
+    try {
+      resp = await http.get(Uri.parse(_docUrl(path)), headers: _auth(idToken)).timeout(const Duration(seconds: 10));
+    } catch (_) {
+      throw const FirebaseRestException('NETWORK');
+    }
+    if (resp.statusCode == 404) return null;
+    if (resp.statusCode != 200) throw FirebaseRestException(firebaseErrorCode(resp.body));
+    final body = jsonDecode(resp.body) as Map<String, dynamic>;
+    return decodeFields(body['fields'] as Map<String, dynamic>? ?? {});
   }
 
   /// Ghi tài liệu. idToken = null: ghi không đăng nhập (chỉ được khi quy tắc bảo mật cho phép,
@@ -94,19 +187,21 @@ class FirestoreRest {
       throw const FirebaseRestException('NETWORK');
     }
     if (resp.statusCode != 200) {
-      throw FirebaseRestException(_errorCode(resp.body));
+      throw FirebaseRestException(firebaseErrorCode(resp.body));
     }
   }
 
   /// Mọi tài liệu trong một collection, theo mã. Null nếu không tải được.
-  static Future<Map<String, Map<String, dynamic>>?> list(String collection) async {
+  /// [only]: chỉ lấy mục này của mỗi tài liệu, để khỏi tải phần nặng.
+  static Future<Map<String, Map<String, dynamic>>?> list(String collection, {String? idToken, String? only}) async {
     final docs = <String, Map<String, dynamic>>{};
     var page = '';
     try {
       do {
         final resp = await http
-            .get(Uri.parse('${_docUrl(collection)}?key=${FirebaseConfig.apiKey}&pageSize=300'
-                '${page.isEmpty ? '' : '&pageToken=${Uri.encodeQueryComponent(page)}'}'))
+            .get(Uri.parse('${_docUrl(collection)}?key=${FirebaseConfig.apiKey}&pageSize=300${only == null ? '' : '&mask.fieldPaths=$only'}'
+                '${page.isEmpty ? '' : '&pageToken=${Uri.encodeQueryComponent(page)}'}'),
+                headers: _auth(idToken))
             .timeout(const Duration(seconds: 10));
         if (resp.statusCode != 200) return null;
         final body = jsonDecode(resp.body) as Map<String, dynamic>;
@@ -132,7 +227,7 @@ class FirestoreRest {
     } catch (_) {
       throw const FirebaseRestException('NETWORK');
     }
-    if (resp.statusCode != 200) throw FirebaseRestException(_errorCode(resp.body));
+    if (resp.statusCode != 200) throw FirebaseRestException(firebaseErrorCode(resp.body));
   }
 
   /// Xoá tài liệu không cần đăng nhập (nếu quy tắc bảo mật cho phép).
@@ -183,121 +278,4 @@ class FirestoreRest {
         }
         return MapEntry(k, value);
       });
-}
-
-/// Đăng nhập admin bằng Email/Mật khẩu của Firebase Authentication.
-class AdminAuth extends ChangeNotifier {
-  static final instance = AdminAuth._();
-  AdminAuth._();
-
-  static const _refreshKey = 'admin_refresh_token';
-  static const _emailKey = 'admin_email';
-
-  String? _email;
-  String? _idToken;
-  String? _refreshToken;
-  DateTime? _expiresAt;
-  bool _restored = false;
-
-  String? get email => _email;
-  bool get isSignedIn => _refreshToken != null;
-
-  Future<Map<String, dynamic>> _post(String url, Object body,
-      {bool form = false}) async {
-    final http.Response resp;
-    try {
-      resp = await http
-          .post(
-            Uri.parse(url),
-            headers: {
-              'Content-Type': form
-                  ? 'application/x-www-form-urlencoded'
-                  : 'application/json'
-            },
-            body: form ? body : jsonEncode(body),
-          )
-          .timeout(const Duration(seconds: 10));
-    } catch (_) {
-      throw const FirebaseRestException('NETWORK');
-    }
-    if (resp.statusCode != 200) {
-      throw FirebaseRestException(_errorCode(resp.body));
-    }
-    return jsonDecode(resp.body) as Map<String, dynamic>;
-  }
-
-  void _setSession(
-      String email, String idToken, String refreshToken, String expiresIn) {
-    _email = email;
-    _idToken = idToken;
-    _refreshToken = refreshToken;
-    _expiresAt =
-        DateTime.now().add(Duration(seconds: int.tryParse(expiresIn) ?? 3600));
-    StorageService.setString(_refreshKey, refreshToken);
-    StorageService.setString(_emailKey, email);
-    notifyListeners();
-  }
-
-  Future<void> signIn(String email, String password) async {
-    final data = await _post(
-      'https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${FirebaseConfig.apiKey}',
-      {'email': email.trim(), 'password': password, 'returnSecureToken': true},
-    );
-    _setSession(
-      data['email'] as String,
-      data['idToken'] as String,
-      data['refreshToken'] as String,
-      data['expiresIn'] as String,
-    );
-  }
-
-  /// Khôi phục phiên đăng nhập đã lưu trên máy (không cần nhập lại mật khẩu).
-  Future<void> restore() async {
-    if (_restored || isSignedIn) return;
-    _restored = true;
-    final saved = StorageService.getString(_refreshKey);
-    if (saved == null) return;
-    _refreshToken = saved;
-    _email = StorageService.getString(_emailKey);
-    notifyListeners();
-  }
-
-  Future<String> idToken() async {
-    if (_refreshToken == null) {
-      throw const FirebaseRestException('UNAUTHENTICATED');
-    }
-    final expires = _expiresAt;
-    if (_idToken != null &&
-        expires != null &&
-        DateTime.now().isBefore(expires.subtract(const Duration(minutes: 2)))) {
-      return _idToken!;
-    }
-    try {
-      final data = await _post(
-        'https://securetoken.googleapis.com/v1/token?key=${FirebaseConfig.apiKey}',
-        'grant_type=refresh_token&refresh_token=${Uri.encodeQueryComponent(_refreshToken!)}',
-        form: true,
-      );
-      _setSession(
-        _email ?? '',
-        data['id_token'] as String,
-        data['refresh_token'] as String,
-        '${data['expires_in']}',
-      );
-      return _idToken!;
-    } on FirebaseRestException catch (e) {
-      if (e.code != 'NETWORK') signOut();
-      rethrow;
-    }
-  }
-
-  void signOut() {
-    _email = null;
-    _idToken = null;
-    _refreshToken = null;
-    _expiresAt = null;
-    StorageService.remove(_refreshKey);
-    StorageService.remove(_emailKey);
-    notifyListeners();
-  }
 }
