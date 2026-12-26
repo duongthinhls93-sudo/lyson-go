@@ -136,7 +136,7 @@ const historySections = <String, SightMore>{
     ),
     SightSection(
       SightTopic.see,
-      'Có hai nơi để ghé: ngôi mộ và ngôi đền. Nên đi cùng nhà thờ tộc Võ Văn, nơi giữ tờ chỉ thị, để hiểu '
+      'Có hai nơi để ghé: ngôi mộ và ngôi đền. Nên đi cùng nhà thờ họ Võ Văn, nơi giữ tờ chỉ thị, để hiểu '
       'thêm về cả dòng họ.\nÔng quê ở thôn Tây An Vĩnh.',
       'There are two places to visit, the tomb and the temple. See them together with the Võ Văn family '
       'temple, which keeps the order, to learn more about the whole family.\nHe came from Tây An Vĩnh village.',

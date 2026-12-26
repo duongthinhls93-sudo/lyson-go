@@ -193,7 +193,7 @@ const historySights = <Sight>[
       'Ông làm cai đội đến năm 1803 rồi về lo việc làng An Vĩnh.',
     ],
     tips: [templeTip, askKeeperTip],
-    aliases: ['Võ Văn Khiết'],
+    aliases: ['Võ Văn Khiết', 'Lân Vĩnh Thành'],
     group: SightGroup.hoangSa,
     heritage: Heritage.provincial,
     listedIn: 2006,
@@ -213,7 +213,7 @@ const historySights = <Sight>[
   ),
   Sight(
     id: 'sight_tocvo',
-    name: 'Nhà thờ tộc Võ Văn',
+    name: 'Nhà thờ họ Võ Văn',
     sub: 'Dòng họ có nhiều lính Hoàng Sa',
     area: 'Làng An Vĩnh, Đảo Lớn',
     intro: 'Nhà thờ của một trong những dòng họ mở đất lập làng An Vĩnh. Nhiều người trong họ từng là cai đội và '
@@ -223,7 +223,7 @@ const historySights = <Sight>[
       'Con cháu làm lễ thế lính Hoàng Sa vào ngày 16 tháng 2 âm lịch hằng năm.',
     ],
     tips: [templeTip, askKeeperTip],
-    aliases: ['nhà thờ họ Võ', 'tộc Võ'],
+    aliases: ['nhà thờ tộc Võ Văn', 'tộc Võ'],
     group: SightGroup.hoangSa,
     heritage: Heritage.provincial,
     listedIn: 2015,
