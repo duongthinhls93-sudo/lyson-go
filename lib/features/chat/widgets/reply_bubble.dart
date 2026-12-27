@@ -104,7 +104,7 @@ const _bodyStyle = TextStyle(fontSize: 14.5, height: 1.5, color: AppColors.text)
 
 /// Giữ số điện thoại và "đ / đêm" trên cùng một dòng.
 String _keepTogether(String s) => s
-    .replaceAllMapped(RegExp(r'0\d{2,3} \d{3} \d{3,4}'), (m) => m[0]!.replaceAll(' ', '\u00a0'))
+    .replaceAllMapped(RegExp(r'((ĐT|phone|call) )?0\d{2,3} \d{3} \d{3,4}'), (m) => m[0]!.replaceAll(' ', '\u00a0'))
     .replaceAllMapped(RegExp(r'(đ|VND) / '), (m) => '${m[1]}\u00a0/\u00a0');
 
 /// Dòng "• …" thành gạch đầu dòng thụt lề đúng hàng, dòng thụt vào ngay sau nó là chi tiết chữ nhạt.
