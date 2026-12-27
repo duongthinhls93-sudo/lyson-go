@@ -2,8 +2,10 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lyson_go/core/router/app_router.dart';
+import 'package:lyson_go/core/services/language.dart';
 import 'package:lyson_go/core/services/storage_service.dart';
 import 'package:lyson_go/features/sights/data/sights.dart';
+import 'package:lyson_go/features/sights/screens/sight_panorama_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -38,4 +40,26 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(minutes: 1));
   });
+
+  for (final english in [false, true]) {
+    testWidgets('trang ảnh 360° ghi chụp từ đâu, máy nhỏ chữ to không tràn (${english ? 'Anh' : 'Việt'})', (tester) async {
+      AppLanguage.useEnglish(english);
+      addTearDown(() => AppLanguage.useEnglish(false));
+      final sight = sights.firstWhere((s) => s.panorama != null);
+      addTearDown(tester.view.reset);
+      tester.view.devicePixelRatio = 1;
+      for (final size in const [Size(320, 568), Size(390, 844)]) {
+        tester.view.physicalSize = size;
+        await tester.pumpWidget(MaterialApp(
+          home: MediaQuery(
+            data: MediaQueryData(size: size, textScaler: const TextScaler.linear(2)),
+            child: SightPanoramaScreen(id: sight.id),
+          ),
+        ));
+        expect(tester.takeException(), isNull);
+        expect(find.text(sight.panorama!.shownFrom), findsOneWidget);
+        expect(find.byTooltip(english ? 'Back' : 'Quay lại'), findsOneWidget);
+      }
+    });
+  }
 }

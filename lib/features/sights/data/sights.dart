@@ -182,6 +182,15 @@ const sights = <Sight>[
     ],
     tips: ['Đường lên quanh co: người chưa quen lái xe máy nên đi xe điện.', 'Mang theo nước và mũ che nắng.'],
     thumb: 'assets/images/sights/thoiloi_thumb.webp',
+    // Ảnh chủ app chụp, tháng 12/2026. Đã cắt phần có nhà riêng.
+    panorama: SightPanorama(
+      asset: 'assets/images/sights/thoiloi_360.webp',
+      author: 'Lý Sơn Go',
+      from: ('Núi Thới Lới nhìn từ khu dân cư, không phải từ trên đỉnh', 'Thới Lới seen from a residential area, not from the top'),
+      wide: 210,
+      tall: 57.6,
+      horizon: 1.9,
+    ),
     photos: [
       SightPhoto(
         asset: 'assets/images/sights/thoiloi_1.webp',

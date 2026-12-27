@@ -12,7 +12,7 @@ const SKIP = [
 ];
 // Khung app: tự lưu ngay lần mở đầu. Phần còn lại lưu khi xem tới hoặc khi bấm "Tải về máy".
 const SHELL = [
-  /^[^/]+\.(html|js|json|png)$/, /^firebase\//, /^icons\/(splash\.webp|Icon-192\.png)$/,
+  /^[^/]+\.(html|js|json|png)$/, /^firebase\//, /^pano\//, /^icons\/(splash\.webp|Icon-192\.png)$/,
   /^assets\/[^/]+\.(json|bin|frag)$/, /^assets\/(assets\/)?fonts\//, /^assets\/packages\//, /^assets\/shaders\//,
   /^assets\/assets\/data\//,
 ];

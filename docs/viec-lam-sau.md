@@ -4,7 +4,7 @@ Ghi các việc đã bàn, đã đồng ý hoãn. Muốn làm việc nào thì m
 
 ## Ảnh 360 tại điểm tham quan
 
-Ngày 27/12/2026: khung xem đã làm xong, còn chờ ảnh. Chưa nơi nào có ảnh nên khách chưa thấy nút.
+Ngày 27/12/2026: khung xem đã làm xong. Đỉnh Thới Lới có ảnh đầu tiên, chụp từ khu dân cư, xoay được 210 độ. Có ảnh chụp trên đỉnh thì thay tấm này.
 
 **Thêm ảnh cho một nơi**
 
