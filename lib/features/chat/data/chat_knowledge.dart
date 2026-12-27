@@ -1,13 +1,16 @@
 import '../../../core/l10n/english.dart';
 import '../../../core/services/language.dart';
 import '../../help/data/help_topics.dart';
+import 'chat_ferry.dart' show FerryPart;
+import 'chat_reply.dart';
+import 'chat_text.dart';
 
 /// Nội dung cho trợ lý chat.
 ///
 /// Chỉ ghi điều có nguồn trong app (điểm đến, danh sách cơ sở, lịch cảng) hoặc
 /// lời khuyên chung. Lịch tàu, cơ sở và số khẩn cấp KHÔNG viết cứng ở đây mà
 /// lấy từ dữ liệu thật, xem [LiveTopic].
-enum LiveTopic { ferry, stay, eat, tour, bike, emergency, sight }
+enum LiveTopic { ferry, stay, eat, tour, bike, emergency, sight, weather }
 
 typedef EnglishKnowledge = ({List<String> keywords, String answer, List<String> followUps});
 
@@ -26,6 +29,24 @@ class KnowledgeEntry {
   /// Phần tiếng Anh: từ khóa viết không dấu, chữ thường.
   final EnglishKnowledge english;
 
+  /// Bài dạy: câu hỏi phải có đủ mọi nhóm từ, mỗi nhóm chỉ cần một từ (ngăn bằng "|").
+  /// Nhờ vậy "vé tàu nhiêu tiền" và "giá vé tàu" đều hiểu mà không phải liệt kê từng câu.
+  final List<String> needs, englishNeeds;
+
+  /// Có một trong các từ này thì không phải câu hỏi của mục này.
+  final String not, englishNot;
+
+  /// Câu trả lời tính theo câu hỏi, thay cho [answer].
+  final Reply Function(Question q)? reply;
+
+  /// Ý khách hỏi khi [live] là [LiveTopic.ferry].
+  final FerryPart part;
+  final String? note;
+  final List<CallTo> Function()? calls;
+
+  /// Từ khóa quá chung ("giá", "bao lâu"): chỉ dùng khi câu hỏi không nhắc tới chuyện nào khác.
+  final bool vague;
+
   const KnowledgeEntry({
     required this.keywords,
     this.answer = '',
@@ -34,7 +55,33 @@ class KnowledgeEntry {
     this.route,
     this.followUps = const [],
     required this.english,
+    this.needs = const [],
+    this.englishNeeds = const [],
+    this.not = '',
+    this.englishNot = '',
+    this.reply,
+    this.part = FerryPart.times,
+    this.note,
+    this.calls,
+    this.vague = false,
   });
+
+  /// Mục này hợp với câu hỏi tới đâu, 0 là không liên quan. Từ khớp càng dài điểm càng cao.
+  int score(Question q, {bool inEnglish = false}) {
+    final stop = inEnglish ? englishNot : not;
+    if (stop.isNotEmpty && (inEnglish ? q.hasEn(stop) : q.has(stop, loose: true))) return 0;
+    var total = 0;
+    final groups = inEnglish ? englishNeeds : needs;
+    for (final g in groups) {
+      final hit = q.find(g, loose: groups.length > 1, english: inEnglish);
+      if (hit == null) return 0;
+      total += hit.length + 6;
+    }
+    for (final k in inEnglish ? english.keywords : keywords) {
+      total += q.find(k, english: inEnglish)?.length ?? 0;
+    }
+    return total;
+  }
 
   String get shownAnswer => say(answer, english.answer);
   List<String> get shownFollowUps => AppLanguage.english ? english.followUps : followUps;
@@ -58,7 +105,7 @@ const knowledgeBase = [
     ),
   ),
   KnowledgeEntry(
-    keywords: ['kẹt lại đảo', 'kẹt lại', 'kẹt đảo', 'bị kẹt', 'mắc kẹt'],
+    keywords: ['kẹt lại đảo', 'kẹt lại', 'kẹt đảo', 'bị kẹt', 'mắc kẹt', 'kẹt trên đảo', 'kẹt ở đảo', 'kẹt ngoài đảo', 'đang kẹt'],
     answer: 'Nếu tàu tạm dừng và bạn chưa về được:\n\n'
         '• Hỏi nơi đang ở về việc ở thêm đêm\n'
         '• Gọi cảng để hỏi đổi hoặc trả vé\n'
@@ -80,7 +127,7 @@ const knowledgeBase = [
 
   // --- THAM QUAN ---
   KnowledgeEntry(
-    keywords: ['đi đâu', 'tham quan', 'chơi gì', 'nên đi', 'điểm đẹp', 'check in', 'chụp ảnh', 'điểm đến'],
+    keywords: ['đi đâu', 'tham quan', 'chơi gì', 'chỗ chơi', 'nên đi', 'nên ghé', 'nên đến', 'điểm đẹp', 'cảnh đẹp', 'chỗ đẹp', 'check in', 'chụp ảnh', 'chụp hình', 'sống ảo', 'điểm đến', 'địa điểm', 'điểm du lịch', 'danh lam', 'thắng cảnh'],
     answer: 'Các điểm đến nổi bật ở Lý Sơn:\n\n'
         '• Đảo Bé: biển trong, bãi cát nhỏ giữa ghềnh đá\n'
         '• Cổng Tò Vò: vòm đá núi lửa sát biển, ngắm hoàng hôn\n'
@@ -151,7 +198,7 @@ const knowledgeBase = [
     ),
   ),
   KnowledgeEntry(
-    keywords: ['lễ hội', 'hội', 'đua thuyền', 'tứ linh', 'dồi bòng', 'lễ hội Lý Sơn', 'lễ hội đầu năm'],
+    keywords: ['lễ hội', 'lễ gì', 'lễ nào', 'ngày lễ', 'có lễ', 'cúng', 'hội', 'đua thuyền', 'tứ linh', 'dồi bòng', 'lễ hội Lý Sơn', 'lễ hội đầu năm'],
     answer: 'Các lễ hội chính trên đảo, tính theo âm lịch:\n\n'
         '• Mùng 4 đến mùng 7 Tết: đua thuyền tứ linh ở hai làng An Hải và An Vĩnh. Mùng 8 hai làng đua chung\n'
         '• Chiều mùng 7 Tết: hội dồi bòng ở An Hải\n'
@@ -232,18 +279,18 @@ const knowledgeBase = [
     ),
   ),
   KnowledgeEntry(
-    keywords: ['ăn', 'ăn gì', 'ăn uống', 'quán', 'quán ăn', 'quán nào', 'hải sản', 'nhà hàng', 'gỏi tỏi', 'món ngon'],
+    keywords: ['ăn', 'ăn gì', 'đói', 'đói bụng', 'thèm', 'khát', 'khát nước', 'trà sữa', 'uống nước', 'giải khát', 'ăn ở', 'ăn sáng', 'ăn trưa', 'ăn tối', 'ăn uống', 'quán nhậu', 'cà phê', 'bún', 'phở', 'cháo', 'lẩu', 'bánh xèo', 'cua huỳnh đế', 'quán', 'quán ăn', 'quán nào', 'hải sản', 'nhà hàng', 'gỏi tỏi', 'món ngon'],
     live: LiveTopic.eat,
     route: '/booking?seg=eat',
     followUps: ['Đặc sản nào nên mua?', 'Thuê xe máy ở đâu?'],
     english: (
-      keywords: ['eat', 'food', 'eating', 'restaurant', 'restaurants', 'places to eat', 'seafood', 'garlic salad', 'lunch', 'dinner', 'breakfast', 'hungry', 'cafe', 'coffee'],
+      keywords: ['eat', 'food', 'eating', 'restaurant', 'restaurants', 'places to eat', 'seafood', 'garlic salad', 'lunch', 'dinner', 'breakfast', 'hungry', 'thirsty', 'cafe', 'coffee', 'bubble tea', 'milk tea', 'smoothie', 'drinks', 'juice'],
       answer: '',
       followUps: ['What should I buy to take home?', 'Where can I rent a motorbike?'],
     ),
   ),
   KnowledgeEntry(
-    keywords: ['homestay', 'phòng', 'đặt phòng', 'giá phòng', 'nghỉ', 'khách sạn', 'lưu trú', 'chỗ ở', 'ngủ', 'ở lại'],
+    keywords: ['homestay', 'phòng', 'đặt phòng', 'giá phòng', 'nghỉ', 'khách sạn', 'lưu trú', 'chỗ ở', 'nơi ở', 'chỗ nào ở', 'nhà nghỉ', 'nhà trọ', 'nấu ăn', 'tự nấu', 'giặt đồ', 'ngủ', 'ở lại'],
     live: LiveTopic.stay,
     route: '/booking?seg=stay',
     followUps: ['Thuê xe máy ở đâu?', 'Lần đầu đến Lý Sơn'],
@@ -335,7 +382,7 @@ const knowledgeBase = [
 
   // --- MẸO DU LỊCH ---
   KnowledgeEntry(
-    keywords: ['mẹo', 'lần đầu', 'lần đầu đến Lý Sơn', 'chuẩn bị', 'mang gì', 'lưu ý', 'kinh nghiệm', 'cẩm nang'],
+    keywords: ['mẹo', 'muốn đi lý sơn', 'định đi lý sơn', 'sắp đi lý sơn', 'tư vấn', 'giúp tôi với', 'giúp mình với', 'bắt đầu từ đâu', 'cần biết gì', 'lần đầu', 'lần đầu đến Lý Sơn', 'chuẩn bị', 'mang gì', 'mang theo', 'mang theo gì', 'đem gì', 'đem theo', 'đồ dùng', 'lưu ý', 'kinh nghiệm', 'cẩm nang'],
     answer: 'Cho người lần đầu đến Lý Sơn:\n\n'
         '• Kiểm tra lịch tàu ngay trước ngày đi, biển động là tàu dừng\n'
         '• Mang giấy tờ tùy thân để mua vé tàu\n'
@@ -360,6 +407,7 @@ const knowledgeBase = [
     ),
   ),
   KnowledgeEntry(
+    vague: true,
     keywords: ['bao lâu', 'mấy ngày', 'đi mấy ngày', 'lịch trình', 'kế hoạch', '2 ngày 1 đêm', '3 ngày'],
     answer: 'App có lịch trình mẫu 1 ngày, 2 ngày 1 đêm và 3 ngày 2 đêm. '
         'Bạn cũng có thể lập chuyến đi riêng theo ngày đi, số người và sở thích.\n\n'
@@ -375,6 +423,7 @@ const knowledgeBase = [
     ),
   ),
   KnowledgeEntry(
+    vague: true,
     keywords: ['giá', 'bao nhiêu tiền', 'chi phí', 'ngân sách', 'tốn bao nhiêu'],
     answer: 'Bạn muốn hỏi giá mục nào? Mình có giá tham khảo của một số nơi ở, quán ăn, tour và xe. '
         'Giá có thể thay đổi, nên hỏi lại trước khi đặt.',
@@ -386,7 +435,7 @@ const knowledgeBase = [
     ),
   ),
   KnowledgeEntry(
-    keywords: ['Lý Sơn ở đâu', 'giới thiệu', 'bao xa', 'dân số', 'thuộc tỉnh nào'],
+    keywords: ['Lý Sơn ở đâu', 'giới thiệu', 'mấy hòn', 'mấy đảo', 'mấy hòn đảo', 'bao nhiêu đảo', 'gồm những đảo nào', 'bao xa', 'dân số', 'thuộc tỉnh nào'],
     answer: 'Lý Sơn là đặc khu thuộc tỉnh Quảng Ngãi, gồm Đảo Lớn và Đảo Bé, rộng khoảng 10,4 km². '
         'Đảo do núi lửa tạo nên khoảng 1 triệu năm trước, nổi tiếng với cây hành, cây tỏi. '
         'Tên cũ của đảo là Cù Lao Ré.\n\n'
@@ -406,12 +455,22 @@ const knowledgeBase = [
   KnowledgeEntry(
     keywords: [
       'SOS', 'cấp cứu', 'bệnh viện', 'trạm y tế', 'công an', 'khẩn cấp', 'số khẩn cấp', 'cứu',
-      'tai nạn', 'đuối nước', 'hỏa hoạn', 'bị cháy', 'cháy nhà', 'mất tích',
+      'tai nạn', 'đuối nước', 'chết đuối', 'hỏa hoạn', 'bị cháy', 'cháy nhà', 'cháy rừng', 'mất tích', 'cứu nạn', 'cứu hộ',
+      // Người bị nạn, bị bệnh nặng.
+      'ngất', 'bất tỉnh', 'xỉu', 'khó thở', 'chảy máu', 'co giật', 'ngộ độc', 'đột quỵ', 'gãy tay', 'gãy chân', 'gãy xương',
+      'đau tim', 'đau dữ dội', 'đau bụng dữ dội', 'đau quá', 'sốt cao', 'rắn cắn', 'sứa cắn', 'bị sứa', 'bị đốt', 'cầu gai', 'nhum đâm',
+      'điện giật', 'say nắng', 'bị bỏng', 'té xe', 'ngã xe', 'đụng xe', 'tông xe', 'bác sĩ',
+      // Trên biển, an ninh.
+      'biên phòng', 'gặp nạn', 'bị trôi', 'trôi dạt', 'chìm tàu', 'tàu chìm', 'bị cướp', 'bị trộm', 'bị đánh', 'bị hành hung', 'bị đe dọa',
     ],
     live: LiveTopic.emergency,
     route: '/account',
     english: (
-      keywords: ['sos', 'emergency', 'emergencies', 'emergency numbers', 'ambulance', 'hospital', 'doctor', 'police', 'accident', 'drowning', 'fire', 'missing person', 'rescue'],
+      keywords: [
+        'sos', 'emergency', 'emergencies', 'emergency numbers', 'ambulance', 'hospital', 'doctor', 'police', 'accident', 'drowning', //
+        'fire', 'missing person', 'rescue', 'fainted', 'unconscious', 'bleeding', 'cannot breathe', 'can t breathe', 'seizure', 'heart attack',
+        'stroke', 'snake bite', 'jellyfish', 'stung', 'broken leg', 'broken arm', 'heat stroke', 'food poisoning', 'crashed', 'robbed', 'attacked', 'sinking', 'border guard', 'coast guard',
+      ],
       answer: '',
       followUps: [],
     ),
@@ -454,24 +513,25 @@ const knowledgeBase = [
   KnowledgeEntry(
     keywords: ['xăng', 'đổ xăng', 'cây xăng'],
     answer: 'Có cây xăng trên Đảo Lớn, cạnh ngã ba phía đông bắc núi Hòn Vung. '
-        'Mở Bản đồ, chọn nhóm Tiện ích để xem đường đi. Nên đổ đủ xăng trước khi đi vòng đảo.',
-    route: '/map?layer=util',
+        'Nên đổ đủ xăng trước khi đi vòng đảo.',
+    route: '/map?point=util_fuel',
     followUps: ['Thuê xe máy ở đâu?'],
     english: (
       keywords: ['gas', 'petrol', 'fuel', 'gas station', 'petrol station'],
-      answer: 'There is a gas station on the main island, by the junction northeast of Hòn Vung mountain. Open the Map and choose Useful places to see the way. Fill up before you ride around the island.',
+      answer: 'There is a gas station on the main island, by the junction northeast of Hòn Vung mountain. Fill up before you ride around the island.',
       followUps: ['Where can I rent a motorbike?'],
     ),
   ),
   KnowledgeEntry(
-    keywords: ['ATM', 'rút tiền', 'ngân hàng', 'tiền mặt'],
-    answer: 'Trên đảo ít cây ATM và có lúc hết tiền. Nên mang đủ tiền mặt cho cả chuyến, '
-        'nhất là khi sang Đảo Bé.',
+    keywords: ['ATM', 'rút tiền', 'ngân hàng', 'tiền mặt', 'quẹt thẻ', 'thẻ tín dụng', 'đổi tiền', 'chuyển khoản'],
+    answer: 'Agribank có chi nhánh và cây ATM trên Đảo Lớn. Máy có lúc hết tiền, nhất là cuối tuần và dịp lễ.\n\n'
+        'Nên mang đủ tiền mặt cho cả chuyến, nhất là khi sang Đảo Bé. Có nơi chỉ nhận tiền mặt.',
     route: '/handbook',
     followUps: ['Lần đầu đến Lý Sơn'],
     english: (
       keywords: ['atm', 'atms', 'withdraw', 'bank', 'banks', 'cash', 'money exchange', 'exchange money', 'credit card', 'cards'],
-      answer: 'There are few ATMs on the island, and they sometimes run out of money. Bring enough cash for the whole trip, especially if you go to Đảo Bé.',
+      answer: 'Agribank has a branch and an ATM on the main island. The ATM sometimes runs out of money, mostly on weekends and holidays.\n\n'
+          'Bring enough cash for the whole trip, especially if you go to Đảo Bé. Some places only take cash.',
       followUps: ['First time on Lý Sơn'],
     ),
   ),

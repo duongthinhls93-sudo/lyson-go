@@ -21,6 +21,7 @@ import 'package:lyson_go/features/booking/data/sample_places.dart';
 import 'package:lyson_go/features/booking/screens/booking_screen.dart';
 import 'package:lyson_go/features/booking/screens/place_detail_screen.dart';
 import 'package:lyson_go/features/chat/data/chat_knowledge.dart';
+import 'package:lyson_go/features/chat/data/chat_reply.dart';
 import 'package:lyson_go/features/chat/data/chat_service.dart';
 import 'package:lyson_go/features/chat/screens/chat_screen.dart';
 import 'package:lyson_go/features/handbook/data/handbook_data.dart';
@@ -61,6 +62,8 @@ import 'package:lyson_go/features/trip/screens/trip_screen.dart';
 import 'package:lyson_go/features/trip/screens/trip_share_screen.dart';
 import 'package:lyson_go/main.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'chat_bank.dart';
+import 'chat_bank_test.dart' show newChat;
 import 'sight_names.dart';
 
 /// Tên riêng, địa chỉ và tên báo giữ đúng như trên biển hiệu.
@@ -441,6 +444,20 @@ void main() {
   });
 
   group('trợ lý', () {
+    test('trả lời tiếng Anh cho cả bộ câu mẫu: không lẫn tiếng Việt', () async {
+      final bad = <String>[];
+      for (final a in [...taughtEnglish, ...examEnglish, ...exam2English]) {
+        final chat = newChat();
+        for (final q in a.before) {
+          await chat.getResponse(q);
+        }
+        final r = await chat.getResponse(a.q);
+        final shown = [r.text, for (final c in r.calls) c.label, if (r.route case final route?) routeLabel(route), ...r.followUps].join('\n');
+        if (_viet.hasMatch(_strip(shown))) bad.add('${a.q}: ${[for (final l in shown.split('\n')) if (_viet.hasMatch(_strip(l))) _strip(l)].join(' | ')}');
+      }
+      expect(bad, isEmpty, reason: bad.join('\n'));
+    });
+
     final clock = RegExp(r'\d{1,2}[:h]\d{2}');
     Future<String> ask(String q, {bool stopped = false}) async =>
         (await ChatService(loadFerry: () async => _schedule(stopped: stopped), now: () => DateTime(2026, 12, 22, 5)).getResponse(q)).text;
@@ -472,7 +489,7 @@ void main() {
       expect(route('I lost my wallet'), '/map?point=util_police');
       expect(route('can I use the map with no internet'), '/account');
       expect(route('How to use the app'), '/help');
-      expect(route('where can i get gas'), '/map?layer=util');
+      expect(route('where can i get gas'), '/map?point=util_fuel');
       expect(route('Hoang Sa fleet'), '/listen/story_hoangsa');
       expect(topic('Tôi muốn thuê xe máy'), LiveTopic.bike, reason: 'câu có dấu vẫn hiểu');
       expect(ChatService.findEntry('asdf'), isNull);

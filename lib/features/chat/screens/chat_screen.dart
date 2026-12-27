@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
-import '../../../core/router/open_route.dart';
 import '../../../core/services/language.dart';
 import '../../../core/theme/app_theme.dart';
 import '../data/chat_service.dart';
 import '../data/chat_knowledge.dart';
 import '../../../core/widgets/pressable.dart';
+import '../widgets/reply_bubble.dart';
 
 class ChatScreen extends StatefulWidget {
   const ChatScreen({super.key});
@@ -21,6 +21,9 @@ class _ChatScreenState extends State<ChatScreen> {
   final _chatService = ChatService();
   final _focusNode = FocusNode();
   final List<ChatMessage> _messages = [];
+
+  /// Câu hỏi mới nhất, để câu trả lời dài vẫn hiện từ dòng đầu.
+  final _lastAsked = GlobalKey();
   bool _isTyping = false;
   /// Null là chưa hỏi gì: hiện gợi ý mặc định theo thứ tiếng đang chọn.
   List<String>? _suggestions;
@@ -39,7 +42,7 @@ class _ChatScreenState extends State<ChatScreen> {
     _controller.clear();
 
     setState(() {
-      _messages.add(ChatMessage(text: text.trim(), isUser: true));
+      _messages.add(ChatMessage.user(text.trim()));
       _isTyping = true;
       _suggestions = const [];
     });
@@ -52,7 +55,17 @@ class _ChatScreenState extends State<ChatScreen> {
         _messages.add(response);
         _suggestions = response.followUps.isNotEmpty ? response.followUps : null;
       });
-      _scrollToBottom();
+      _showFromQuestion();
+    });
+  }
+
+  void _showFromQuestion() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final asked = _lastAsked.currentContext;
+      if (!mounted) return;
+      if (asked == null || !asked.mounted) return _scrollToBottom();
+      Scrollable.ensureVisible(asked,
+          duration: (MediaQuery.maybeDisableAnimationsOf(context) ?? false) ? Duration.zero : const Duration(milliseconds: 300), curve: Curves.easeOut);
     });
   }
 
@@ -60,7 +73,7 @@ class _ChatScreenState extends State<ChatScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (_scrollController.hasClients) {
         _scrollController.animateTo(
-          _scrollController.position.maxScrollExtent + 100,
+          _scrollController.position.maxScrollExtent,
           duration: const Duration(milliseconds: 300),
           curve: Curves.easeOut,
         );
@@ -80,17 +93,7 @@ class _ChatScreenState extends State<ChatScreen> {
         ),
         title: Row(
           children: [
-            Container(
-              width: 32,
-              height: 32,
-              decoration: BoxDecoration(
-                color: AppColors.teal,
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: const Center(
-                child: Text('LS', style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w700)),
-              ),
-            ),
+            const AssistantBadge(size: 32),
             const SizedBox(width: 10),
             Flexible(
               child: Column(
@@ -103,7 +106,7 @@ class _ChatScreenState extends State<ChatScreen> {
                   Text(
                     _isTyping
                         ? say('Đang trả lời...', 'Typing...')
-                        : say('Luôn sẵn sàng giúp bạn', 'Always here to help'),
+                        : say('Trả lời từ dữ liệu trong app', 'Answers from the data in the app'),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(fontSize: 12.5, color: _isTyping ? AppColors.green : AppColors.muted),
@@ -117,19 +120,19 @@ class _ChatScreenState extends State<ChatScreen> {
       body: Column(
         children: [
           Expanded(
-            child: ListView.builder(
+            // Dựng hết các câu, vì phải cuộn tới đúng câu hỏi mới nhất dù nó ở đâu.
+            child: SingleChildScrollView(
               controller: _scrollController,
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-              itemCount: _messages.length + (_messages.isEmpty ? 1 : 0) + (_isTyping ? 1 : 0),
-              itemBuilder: (context, index) {
-                if (_messages.isEmpty && index == 0) {
-                  return _buildWelcome();
-                }
-                if (index < _messages.length) {
-                  return _buildMessageBubble(_messages[index]);
-                }
-                return _buildTypingIndicator();
-              },
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (_messages.isEmpty) _buildWelcome(),
+                  for (final (i, m) in _messages.indexed)
+                    m.isUser ? _buildQuestion(m, last: i == _messages.lastIndexWhere((e) => e.isUser)) : ReplyBubble(m),
+                  if (_isTyping) _buildTypingIndicator(),
+                ],
+              ),
             ),
           ),
           if (_currentSuggestions.isNotEmpty) _buildSuggestions(),
@@ -143,17 +146,7 @@ class _ChatScreenState extends State<ChatScreen> {
     return Column(
       children: [
         const SizedBox(height: 40),
-        Container(
-          width: 64,
-          height: 64,
-          decoration: BoxDecoration(
-            color: AppColors.teal,
-            borderRadius: BorderRadius.circular(32),
-          ),
-          child: const Center(
-            child: Text('LS', style: TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.w700)),
-          ),
-        ),
+        const AssistantBadge(size: 64),
         const SizedBox(height: 16),
         Text(
           say('Trợ lý Lý Sơn', 'Lý Sơn assistant'),
@@ -161,8 +154,8 @@ class _ChatScreenState extends State<ChatScreen> {
         ),
         const SizedBox(height: 6),
         Text(
-          say('Hỏi bất cứ gì về đảo Lý Sơn\nLịch tàu, chỗ ở, ăn uống, tham quan...',
-              'Ask anything about Lý Sơn island\nFerries, stays, food, sights...'),
+          say('Hỏi mình về chuyến đi Lý Sơn: lịch tàu, chỗ ở, ăn uống, điểm đến, thời tiết, số khẩn cấp.',
+              'Ask me about your trip to Lý Sơn: ferries, stays, food, sights, weather, emergency numbers.'),
           style: TextStyle(fontSize: 14, color: AppColors.muted, height: 1.5),
           textAlign: TextAlign.center,
         ),
@@ -179,8 +172,8 @@ class _ChatScreenState extends State<ChatScreen> {
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
-                  say('Trả lời tự động từ dữ liệu trong app. Lịch tàu lấy từ cảng Sa Kỳ, cần kiểm tra lại với cảng trước khi đi.',
-                      'Automatic answers from the data in the app. Ferry times come from Sa Kỳ port, please check with the port before you travel.'),
+                  say('Đây là trả lời tự động từ dữ liệu trong app, không phải người thật. Câu bạn hỏi chỉ xử lý trên máy này, không gửi đi.\n\nLịch tàu lấy từ cảng Sa Kỳ, cần kiểm tra lại với cảng trước khi đi.',
+                      'These are automatic answers from the data in the app, not from a real person. Your questions stay on this device.\n\nFerry times come from Sa Kỳ port, please check with the port before you travel.'),
                   style: const TextStyle(fontSize: 13, color: AppColors.tealDark, height: 1.45),
                 ),
               ),
@@ -192,18 +185,16 @@ class _ChatScreenState extends State<ChatScreen> {
     );
   }
 
-  Widget _buildMessageBubble(ChatMessage msg) {
-    if (msg.isUser) {
-      return Padding(
-        padding: const EdgeInsets.only(bottom: 12),
+  Widget _buildQuestion(ChatMessage msg, {required bool last}) => Padding(
+        key: last ? _lastAsked : null,
+        padding: const EdgeInsets.only(bottom: 12, left: 40),
         child: Align(
           alignment: Alignment.centerRight,
           child: Container(
-            constraints: const BoxConstraints(maxWidth: 280),
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-            decoration: BoxDecoration(
+            decoration: const BoxDecoration(
               color: AppColors.teal,
-              borderRadius: const BorderRadius.only(
+              borderRadius: BorderRadius.only(
                 topLeft: Radius.circular(18),
                 topRight: Radius.circular(18),
                 bottomLeft: Radius.circular(18),
@@ -214,95 +205,13 @@ class _ChatScreenState extends State<ChatScreen> {
           ),
         ),
       );
-    }
-
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                width: 28,
-                height: 28,
-                margin: const EdgeInsets.only(top: 2),
-                decoration: BoxDecoration(
-                  color: AppColors.teal,
-                  borderRadius: BorderRadius.circular(14),
-                ),
-                child: const Center(
-                  child: Text('LS', style: TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w700)),
-                ),
-              ),
-              const SizedBox(width: 8),
-              Flexible(
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    border: Border.all(color: AppColors.border),
-                    borderRadius: const BorderRadius.only(
-                      topLeft: Radius.circular(4),
-                      topRight: Radius.circular(18),
-                      bottomLeft: Radius.circular(18),
-                      bottomRight: Radius.circular(18),
-                    ),
-                  ),
-                  child: Text(msg.text, style: const TextStyle(fontSize: 14, height: 1.5)),
-                ),
-              ),
-            ],
-          ),
-          if (msg.route != null) ...[
-            const SizedBox(height: 8),
-            Padding(
-              padding: const EdgeInsets.only(left: 36),
-              child: Pressable(
-                onTap: () => openAppRoute(context, msg.route!),
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                  decoration: BoxDecoration(
-                    color: AppColors.tealLight,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(LucideIcons.externalLink, size: 14, color: AppColors.teal),
-                      const SizedBox(width: 6),
-                      Text(
-                        say('Xem trong app', 'See in the app'),
-                        style: TextStyle(fontSize: 13, color: AppColors.teal, fontWeight: FontWeight.w600),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
 
   Widget _buildTypingIndicator() {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Row(
         children: [
-          Container(
-            width: 28,
-            height: 28,
-            decoration: BoxDecoration(
-              color: AppColors.teal,
-              borderRadius: BorderRadius.circular(14),
-            ),
-            child: const Center(
-              child: Text('LS', style: TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w700)),
-            ),
-          ),
+          const AssistantBadge(),
           const SizedBox(width: 8),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
@@ -325,6 +234,7 @@ class _ChatScreenState extends State<ChatScreen> {
 
   Widget _buildSuggestions() {
     return Container(
+      width: double.infinity,
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 16),

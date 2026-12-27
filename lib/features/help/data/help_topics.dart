@@ -53,7 +53,7 @@ const troubleTopics = <HelpTopic>[
       HelpAction.call('Gọi Trung tâm Y tế', IslandNumbers.medical),
       HelpAction.open('Đường tới Trung tâm Y tế', '/map?point=health_center'),
     ],
-    keywords: ['bị thương', 'bị bệnh', 'bị ốm', 'bị sốt'],
+    keywords: ['bị thương', 'bị bệnh', 'bị ốm', 'bị sốt', 'sốt', 'đau bụng', 'tiêu chảy', 'dị ứng', 'đau răng', 'nhức đầu', 'đau đầu', 'khám bệnh', 'trầy xước', 'chuột rút'],
     englishKeywords: ['injured', 'hurt', 'sick', 'ill', 'fever', 'medical center', 'medicine', 'pharmacy'],
   ),
   HelpTopic(
@@ -87,7 +87,7 @@ const troubleTopics = <HelpTopic>[
       HelpAction.call('Gọi Công an Lý Sơn', IslandNumbers.police),
       HelpAction.open('Đường tới Công an', '/map?point=util_police'),
     ],
-    keywords: ['mất đồ', 'bỏ quên', 'quên đồ', 'mất ví', 'mất điện thoại', 'mất giấy tờ', 'thất lạc', 'mất cắp', 'đánh rơi'],
+    keywords: ['mất đồ', 'bỏ quên', 'quên đồ', 'mất ví', 'mất điện thoại', 'mất giấy tờ', 'thất lạc', 'mất cắp', 'đánh rơi', 'mất hộ chiếu', 'mất căn cước', 'mất bóp', 'rơi ví', 'móc túi', 'giật đồ', 'giật túi', 'mất trộm', 'mất tiền', 'mất máy', 'mất chìa khóa'],
     englishKeywords: ['lost', 'i lost', 'lost my', 'lost wallet', 'lost phone', 'lost passport', 'stolen', 'left behind', 'forgot', 'lost and found'],
   ),
   HelpTopic(
@@ -140,7 +140,7 @@ const howToTopics = <HelpTopic>[
       'Trên iPhone, phải đưa app ra màn hình chính trước. Xem mục "Đưa app ra màn hình chính" trong Trợ giúp.',
     ],
     actions: [HelpAction.open('Mở tab Cá nhân', '/account')],
-    keywords: ['bật thông báo', 'nhận thông báo', 'nhận tin', 'báo khi tàu ngừng'],
+    keywords: ['bật thông báo', 'nhận thông báo', 'nhận tin', 'báo khi tàu ngừng', 'báo khi có tàu'],
     englishKeywords: ['notification', 'notifications', 'alert', 'alerts', 'tell me when ferries stop', 'get a message'],
   ),
   HelpTopic(
@@ -241,7 +241,7 @@ const howToTopics = <HelpTopic>[
       'Bấm Lưu ảnh hoặc Chia sẻ để đăng lên Facebook, Zalo, TikTok.',
     ],
     actions: [HelpAction.open('Mở Hộ chiếu', '/passport')],
-    keywords: ['hộ chiếu', 'con dấu', 'đóng dấu', 'danh hiệu', 'huy hiệu', 'chứng nhận', 'ảnh kỷ niệm', 'check-in'],
+    keywords: ['hộ chiếu', 'con dấu', 'đóng dấu', 'danh hiệu', 'huy hiệu', 'chứng nhận', 'ảnh kỷ niệm', 'check-in', 'tem'],
     englishKeywords: ['stamp', 'stamps', 'ly son passport', 'title', 'titles', 'certificate', 'souvenir photo'],
   ),
   HelpTopic(

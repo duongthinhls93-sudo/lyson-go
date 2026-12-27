@@ -105,7 +105,7 @@ void main() {
       expect(route('lịch tàu hôm nay'), '/booking?seg=tau');
       expect(ChatService.findEntry('tàu ngừng chạy thì sao')?.live, LiveTopic.ferry);
       expect(ChatService.findEntry('bị kẹt lại đảo')!.answer, contains('ở thêm đêm'));
-      expect(route('đổ xăng ở đâu'), '/map?layer=util');
+      expect(route('đổ xăng ở đâu'), '/map?point=util_fuel');
       expect(route('hai doi hoang sa'), '/listen/story_hoangsa');
       expect(route('lễ khao lề thế lính là gì'), '/listen/story_hoangsa');
       expect(route('kể câu chuyện của đảo'), '/listen');

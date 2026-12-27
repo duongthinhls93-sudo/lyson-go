@@ -20,3 +20,6 @@ final sightEntries = [
         ),
       ),
 ];
+
+/// Điểm đến của một mục.
+Sight sightOf(KnowledgeEntry e) => sightById(e.sightId!)!;

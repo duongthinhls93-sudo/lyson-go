@@ -8,32 +8,37 @@ import '../../booking/widgets/availability_badge.dart' show availabilityText;
 import '../../map/data/map_data.dart';
 import '../../passport/data/passport.dart';
 import '../../sights/data/sights.dart';
+import 'chat_reply.dart';
 
 /// Câu trả lời tính từ dữ liệu trong app theo đúng con số, địa điểm khách nêu.
-typedef SmartAnswer = ({String text, String? route, List<String> followUps});
-
 /// Null khi câu hỏi không thuộc các dạng này, để trợ lý tìm trong phần kiến thức.
-SmartAnswer? smartAnswer(String input, {DateTime? now}) {
+Reply? smartAnswer(String input, {DateTime? now}) {
   final q = foldVi(wordsOf(input));
   bool has(List<String> words) => words.any((w) => q.contains(' $w '));
   final money = moneyIn(input);
-  final days = RegExp(r' (\d) ngay ').firstMatch(q)?.group(1) ?? RegExp(r' (\d)n\dd ').firstMatch(q)?.group(1) ?? RegExp(r' (\d) days? ').firstMatch(q)?.group(1);
+  const digits = {'mot': '1', 'hai': '2', 'ba': '3', 'bon': '4', 'nam': '5', 'one': '1', 'two': '2', 'three': '3', 'four': '4', 'five': '5'};
+  final spelled = RegExp(r' (mot|hai|ba|bon|nam|one|two|three|four|five) (?:ngay|days?) ').firstMatch(q)?.group(1);
+  final days = digits[spelled] ?? RegExp(r' (\d) ngay ').firstMatch(q)?.group(1) ?? RegExp(r' (\d)n\dd ').firstMatch(q)?.group(1) ?? RegExp(r' (\d) days? ').firstMatch(q)?.group(1);
   final kids = has(['tre nho', 'tre em', 'em be', 'con nho', 'kids', 'kid', 'child', 'children', 'baby', 'toddler']);
 
-  if (has(['lap lich', 'len lich', 'len ke hoach', 'lap ke hoach', 'xep lich', 'plan', 'make a plan']) || (days != null && money != null)) {
+  final asksCost = has(['bao nhieu tien', 'het bao nhieu', 'ton bao nhieu', 'ton co nao', 'ton khoang', 'ton nhieu', 'ton kem', 'ton tien', 'het khoang', 'het co', 'het nhieu', 'mat bao nhieu', 'bao nhieu la du', 'du khong', 'tam bao nhieu', 'chi phi', 'ngan sach', 'can bao nhieu', 'budget', 'how much money', 'cost', 'how much for', 'how much is it for']);
+  // "Xếp giúp mình lịch 2 ngày", "làm cho tôi cái lịch trình".
+  final asksPlan = RegExp(r' (?:xep|sap xep|lap|len|soan|lam|tao|goi y) (?:\S+ ){0,4}(?:lich|lich trinh|ke hoach) (?!tau )').hasMatch(q);
+  if (asksPlan || has(['lap lich', 'len lich', 'len ke hoach', 'lap ke hoach', 'xep lich', 'plan', 'make a plan']) ||
+      (days != null && (money != null || (asksCost && !has(['xe', 'xe may', 'phong', 'thue', 'motorbike', 'room', 'rent', 'hotel']))))) {
     final d = days == null ? null : int.parse(days).clamp(1, 5);
     final query = {
       if (d != null) 'days': '$d',
       if (money != null) 'budget': '$money',
       if (kids) 'interest': 'family',
     };
-    return (
-      text: say(
+    return Reply(
+      say(
           'Mình xếp được lịch${d == null ? '' : ' $d ngày'} theo giờ tàu và sở thích của bạn'
-              '${money == null ? '' : ', rồi so chi phí với ngân sách ${vnd(money)}'}.\n\n'
+              '${money == null ? (asksCost ? ', rồi ước tính chi phí' : '') : ', rồi so chi phí với ngân sách ${vnd(money)}'}.\n\n'
               'Bấm nút bên dưới để chọn ngày đi và số người.',
           'I can plan ${d == null ? 'your trip' : '$d ${d == 1 ? 'day' : 'days'}'} around the ferry times and your interests'
-              '${money == null ? '' : ', then compare the cost with your ${vnd(money)} budget'}.\n\n'
+              '${money == null ? (asksCost ? ', then estimate the cost' : '') : ', then compare the cost with your ${vnd(money)} budget'}.\n\n'
               'Tap the button below to choose the dates and number of people.'),
       route: Uri(path: '/trip/edit', queryParameters: query.isEmpty ? null : query).toString(),
       followUps: AppLanguage.english ? const ['Ferry times today', 'What should I see on the island?'] : const ['Lịch tàu hôm nay', 'Đi đâu trên đảo?'],
@@ -44,15 +49,17 @@ SmartAnswer? smartAnswer(String input, {DateTime? now}) {
     return _staysUnder(money);
   }
 
-  if (has(['gan day', 'quanh day', 'gan toi', 'gan nhat', 'gan', 'dang o', 'near', 'nearby', 'nearest', 'closest', 'close to'])) {
+  // "Homestay gần chợ" là lọc nơi ở, không phải hỏi quanh chợ có gì.
+  final wantsBooking = has(['homestay', 'khach san', 'nha nghi', 'phong', 'cho o', 'cho ngu', 'thue xe', 'tour', 'hotel', 'hotels', 'room', 'rooms', 'rental']);
+  if (!wantsBooking && has(['gan day', 'quanh day', 'gan toi', 'gan nhat', 'gan', 'dang o', 'near', 'nearby', 'nearest', 'closest', 'close to'])) {
     final near = _near(q, wantsFood: has(['an', 'quan', 'quan an', 'nha hang', 'ca phe', 'eat', 'food', 'restaurant', 'restaurants', 'cafe', 'coffee', 'lunch', 'dinner']));
     if (near != null) return near;
   }
 
-  if (has(['hoang hon', 'mat troi lan', 'sunset'])) {
+  if (!wantsBooking && !has(['cau ca']) && has(['hoang hon', 'mat troi lan', 'sunset'])) {
     final sun = sunTimes(vnTime(now ?? DateTime.now()));
-    return (
-      text: say(
+    return Reply(
+      say(
           'Hôm nay mặt trời lặn khoảng ${clock(sun.sunset)}. Nhiều người ngắm hoàng hôn ở Cổng Tò Vò.\n\n'
               'Nên đến trước 30–45 phút. Đá ở đây trơn và sắc, chú ý sóng khi đứng sát mép.',
           'Today the sun sets at about ${clock(sun.sunset)}. Many people watch it at Tò Vò Gate.\n\n'
@@ -64,17 +71,21 @@ SmartAnswer? smartAnswer(String input, {DateTime? now}) {
 
   if (has(['binh minh', 'mat troi moc', 'sunrise'])) {
     final sun = sunTimes(vnTime(now ?? DateTime.now()));
-    return (
-      text: say('Hôm nay mặt trời mọc khoảng ${clock(sun.sunrise)}.',
-          'Today the sun rises at about ${clock(sun.sunrise)}.'),
-      route: null,
+    return Reply(
+      say(
+          'Hôm nay mặt trời mọc khoảng ${clock(sun.sunrise)}. Hòn Mù Cu, phía đông Đảo Lớn, là nơi đón bình minh quen thuộc.\n\n'
+              'Nên đến trước 30 phút và mang đèn pin, vì trời còn tối.',
+          'Today the sun rises at about ${clock(sun.sunrise)}. Hòn Mù Cu, east of the main island, is a favourite place to watch it.\n\n'
+              'Get there 30 minutes early and bring a torch, because it is still dark.'),
+      route: '/sight/sight_mucu',
       followUps: AppLanguage.english ? const ['What time is sunset?', 'What should I see on the island?'] : const ['Hoàng hôn mấy giờ?', 'Đi đâu trên đảo?'],
     );
   }
 
-  if (kids) {
-    return (
-      text: say(
+  // "Trẻ em mấy tuổi mua vé tàu" là hỏi chuyện tàu.
+  if (kids && !has(['ve', 've tau', 'tau', 'tuoi', 'ticket', 'tickets', 'ferry', 'fare', 'boat', 'life jacket', 'ao phao'])) {
+    return Reply(
+      say(
           'Đi cùng trẻ nhỏ, bạn có thể chọn:\n\n'
               '• Xe điện có tài xế để đi vòng đảo\n'
               '• Ngắm ruộng tỏi từ lối đi\n'
@@ -93,14 +104,14 @@ SmartAnswer? smartAnswer(String input, {DateTime? now}) {
   return null;
 }
 
-SmartAnswer _staysUnder(int limit) {
+Reply _staysUnder(int limit) {
   final stays = allPlaces.where((p) => p.category == 'stay' && p.availability != Availability.closed).toList();
   final fits = stays.where((p) => (p.minPrice ?? limit + 1) <= limit).toList()..sort(comparePrice);
   final unknown = stays.where((p) => !p.hasPrice).length;
   final lines = fits.map((p) => '• ${p.shownName} (${p.shownArea})\n  ${p.shownPrice}${p.hasPhone ? ', ${say('ĐT', 'phone')} ${p.phone}' : ''}'
       '${p.availability == Availability.full ? '. ${availabilityText(p.availability!, 'stay')}' : ''}');
-  return (
-    text: [
+  return Reply(
+    [
       fits.isEmpty
           ? say('Trong app chưa có nơi ở nào ghi giá từ ${vnd(limit)} trở xuống.',
               'No stay in the app lists a price of ${vnd(limit)} or less.')
@@ -126,7 +137,7 @@ Iterable<String> _names(MapPoint p) sync* {
   yield foldVi(p.shownName).split(' (').first.replaceFirst(RegExp(r' (peak|gate|port|cave)$'), '');
 }
 
-SmartAnswer? _near(String q, {required bool wantsFood}) {
+Reply? _near(String q, {required bool wantsFood}) {
   // "Cây xăng gần nhất" là hỏi tìm cây xăng, không phải đang đứng ở cây xăng.
   final looking = RegExp(' gan nhat | nearest | closest ').hasMatch(q);
   final here = mapPoints
@@ -149,8 +160,8 @@ SmartAnswer? _near(String q, {required bool wantsFood}) {
   if (here == null) {
     // Nơi có trong app nhưng chưa có vị trí, ví dụ Ruộng tỏi.
     if (!RegExp(' day | toi | here | me | nearby ').hasMatch(q) && !wantsFood) return null;
-    return (
-      text: wantsFood
+    return Reply(
+      wantsFood
           ? foodText.trim()
           : say(
               'Bạn mở Bản đồ, bấm danh sách địa điểm rồi chọn "Xếp theo khoảng cách". '
@@ -165,8 +176,8 @@ SmartAnswer? _near(String q, {required bool wantsFood}) {
     for (final p in mapPoints)
       if (p.id != here.id && !p.needsBoat && p.category == 'sight') (p, metersBetween(here.position, p.position)),
   ]..sort((a, b) => a.$2.compareTo(b.$2));
-  return (
-    text: wantsFood
+  return Reply(
+    wantsFood
         ? foodText.trim()
         : '${say('Gần ${here.name} (tính đường chim bay)', 'Near ${here.shownName} (straight-line distance)')}:\n\n'
             '${others.take(3).map((o) => '• ${o.$1.shownName}: ${formatMeters(o.$2)}').join('\n')}',
