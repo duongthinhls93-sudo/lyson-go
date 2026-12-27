@@ -8,7 +8,7 @@ import '../../../core/services/language.dart';
 /// Mỗi câu ở đây phải đúng với việc app thật sự làm. Thêm một nơi lưu, một thứ gửi đi
 /// hoặc một dịch vụ mới thì sửa luôn ở đây và đổi [policyUpdated].
 /// Quyền của khách theo Điều 4 Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15, hiệu lực 1/1/2026.
-final policyUpdated = DateTime(2026, 12, 26);
+final policyUpdated = DateTime(2026, 12, 27);
 
 class PolicyPart {
   final IconData icon;
@@ -86,8 +86,6 @@ List<PolicyPart> get privacyParts => [
         say('Firebase của Google giữ tài khoản, bản sao lưu, đánh giá và gửi thông báo. Máy chủ có thể nằm ngoài Việt Nam.',
             'Google Firebase holds accounts, backups and reviews, and delivers alerts. Its servers may be outside Vietnam.'),
         say('GitHub là nơi đặt app và chạy phần tự gửi tin tàu.', 'GitHub hosts the app and runs the automatic ferry alerts.'),
-        say('OpenStreetMap gửi hình bản đồ khi có mạng, nên biết vùng bản đồ bạn đang xem.',
-            'OpenStreetMap sends the map pictures when you are online, so it knows which part of the map you are viewing.'),
         say('Open-Meteo gửi dự báo thời tiết. App chỉ hỏi cho đảo Lý Sơn, không gửi vị trí của bạn.',
             'Open-Meteo sends the weather forecast. The app only asks about Lý Sơn island and does not send your location.'),
         say('Google Maps và Zalo chỉ mở khi bạn bấm, và theo quy định riêng của họ.',
@@ -176,7 +174,8 @@ List<PolicyPart> get termsParts => [
         say('Bài về di tích, lịch sử và văn hoá dựa theo sách Địa chí huyện Lý Sơn (NXB Khoa học xã hội, 2024) và các nguồn ghi ở cuối bài.',
             'Articles on monuments, history and culture are based on the book Địa chí huyện Lý Sơn (2024) and the sources listed under each article.'),
         say('Ảnh lấy từ nguồn mở có ghi tác giả và giấy phép ngay dưới ảnh.', 'Photos from open sources show the author and the license under the photo.'),
-        say('Dữ liệu bản đồ của những người đóng góp OpenStreetMap.', 'Map data by OpenStreetMap contributors.'),
+        say('Bản đồ do app tự vẽ từ dữ liệu mở của những người đóng góp OpenStreetMap, Overture Maps Foundation và Google Open Buildings.',
+            'The app draws its own map from open data by OpenStreetMap contributors, Overture Maps Foundation and Google Open Buildings.'),
         say('Lời thuyết minh do máy đọc.', 'The audio guides are read by a computer voice.'),
       ]),
       PolicyPart(LucideIcons.scale, say('Trách nhiệm', 'Responsibility'), [

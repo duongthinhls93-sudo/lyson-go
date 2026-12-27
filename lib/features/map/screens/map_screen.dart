@@ -468,7 +468,7 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
                   _mapReady = true;
                   WidgetsBinding.instance.addPostFrameCallback((_) => _applyFocus());
                 },
-                backgroundColor: const Color(0xFFAAD3DF),
+                backgroundColor: IslandMap.sea,
                 minZoom: MapConfig.minZoom,
                 maxZoom: MapConfig.maxZoom,
                 cameraConstraint: CameraConstraint.containCenter(
@@ -484,18 +484,17 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
               ),
               children: [
                 TileLayer(
-                  urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                  userAgentPackageName: 'com.lyson.go',
-                  maxNativeZoom: OfflineTiles.maxZoom,
+                  minNativeZoom: IslandMap.minZoom,
+                  maxNativeZoom: IslandMap.maxZoom,
                   keepBuffer: 3,
                   tileProvider: IslandTileProvider(),
-                ),
-                // Zoom sâu (17+) lấy tile nét từ mạng; mất mạng thì lớp dưới vẫn hiện.
-                TileLayer(
-                  urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                  userAgentPackageName: 'com.lyson.go',
-                  minZoom: OfflineTiles.maxZoom + 1,
-                  tileProvider: NetworkTileProvider(silenceExceptions: true),
+                  // Mỗi mảnh rộng thêm chưa tới 1 điểm ảnh để không hở vệt mảnh khi phóng to lẻ nấc.
+                  tileBuilder: (_, tile, __) => FractionallySizedBox(
+                    alignment: Alignment.topLeft,
+                    widthFactor: 1.003,
+                    heightFactor: 1.003,
+                    child: tile,
+                  ),
                 ),
                 PlaceMarkers(
                   points: _filteredPoints,
@@ -590,14 +589,24 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
                       ],
                     ),
                   ),
-                  // OpenStreetMap yêu cầu luôn ghi nguồn bản đồ.
+                  // Giấy phép dữ liệu bản đồ yêu cầu luôn ghi nguồn.
                   Pressable(
                     onTap: () => launchUrl(Uri.parse('https://www.openstreetmap.org/copyright')),
-                    child: const Padding(
-                      padding: EdgeInsets.fromLTRB(16, 8, 16, 8),
-                      child: Text(
-                        '© OpenStreetMap contributors',
-                        style: TextStyle(fontSize: 11, color: AppColors.textSecondary),
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 6, 16, 6),
+                      child: DecoratedBox(
+                        // Nền mờ để đọc được khi bản đồ hoặc tên ghim nằm ngay dưới.
+                        decoration: BoxDecoration(
+                          color: AppColors.ground.withValues(alpha: 0.85),
+                          borderRadius: BorderRadius.circular(6),
+                        ),
+                        child: const Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                          child: Text(
+                            '© OpenStreetMap contributors, Overture Maps',
+                            style: TextStyle(fontSize: 11, color: AppColors.textSecondary),
+                          ),
+                        ),
                       ),
                     ),
                   ),

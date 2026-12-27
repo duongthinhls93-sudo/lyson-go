@@ -2,7 +2,9 @@ import 'package:lyson_go/features/help/data/help_topics.dart';
 import 'package:lyson_go/features/map/data/map_data.dart';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 
+import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lyson_go/core/data/contacts.dart';
 import 'package:lyson_go/core/utils/vi_text.dart';
@@ -11,6 +13,7 @@ import 'package:lyson_go/features/booking/data/sample_places.dart';
 import 'package:lyson_go/features/chat/data/chat_knowledge.dart';
 import 'package:lyson_go/features/chat/data/chat_service.dart';
 import 'package:lyson_go/core/data/spots.dart';
+import 'package:lyson_go/features/map/data/map_tiles.g.dart';
 import 'package:lyson_go/features/map/data/tile_cache.dart';
 
 FerrySchedule _schedule({required String level, bool suspended = false}) => FerrySchedule.fromJson({
@@ -146,20 +149,40 @@ void main() {
     expect(searchSpots(''), isEmpty);
   });
 
-  test('gói bản đồ offline đủ ô, gồm cả Đảo Bé', () {
-    final be = mapPoints.firstWhere((p) => p.id == 'sight_daobe').position;
-    expect(MapConfig.bounds.contains(be), isTrue);
-    var n = 0;
-    for (var z = OfflineTiles.minZoom; z <= OfflineTiles.maxZoom; z++) {
-      final x0 = 3288 << (z - 12), y0 = 1869 << (z - 12), k = 1 << (z - 12);
-      for (var x = x0; x < x0 + 2 * k; x++) {
-        for (var y = y0; y < y0 + 4 * k; y++) {
-          if (!OfflineTiles.contains(z, x, y)) continue;
-          n++;
-          expect(File(OfflineTiles.assetPath(z, x, y)).existsSync(), isTrue, reason: '$z/$x/$y');
-        }
+  test('bản đồ có sẵn trong app: đủ mảnh ở mọi mức phóng to, đủ mọi điểm có ghim', () {
+    final files = {
+      for (final f in Directory('assets/map').listSync(recursive: true).whereType<File>()) f.path,
+    };
+    final listed = {
+      for (final MapEntry(key: z, value: columns) in mapTiles.entries)
+        for (final MapEntry(key: x, value: rows) in columns.entries)
+          for (final y in rows) IslandMap.assetPath(z, x, y),
+    };
+    expect(listed, files);
+    expect(mapTiles.keys, [for (var z = IslandMap.minZoom; z <= IslandMap.maxZoom; z++) z]);
+    // Điểm nào có ghim thì nơi đó phải có hình, kể cả Đảo Bé và cầu cảng.
+    for (final p in mapPoints) {
+      for (var z = IslandMap.minZoom; z <= IslandMap.maxZoom; z++) {
+        final n = pow(2, z), r = p.position.latitude * pi / 180;
+        final x = ((p.position.longitude + 180) / 360 * n).floor();
+        final y = ((1 - log(tan(r) + 1 / cos(r)) / pi) / 2 * n).floor();
+        expect(IslandMap.contains(z, x, y), isTrue, reason: '${p.name} ở mức $z');
       }
     }
-    expect(n, greaterThan(200));
+    final yaml = File('pubspec.yaml').readAsStringSync();
+    for (final z in mapTiles.keys) {
+      expect(yaml, contains('- assets/map/$z/'));
+    }
+  });
+
+  test('app không lấy hình bản đồ từ máy chủ OpenStreetMap', () {
+    // Chính sách của họ cấm đóng gói sẵn và dùng khi mất mạng.
+    for (final f in Directory('lib').listSync(recursive: true).whereType<File>()) {
+      expect(f.readAsStringSync(), isNot(contains('//tile.openstreetmap')), reason: f.path);
+    }
+    expect(File('lib/features/map/screens/map_screen.dart').readAsStringSync(), contains('© OpenStreetMap contributors, Overture Maps'));
+    // Màu nền ngoài các mảnh phải trùng màu biển trong hình.
+    expect(IslandMap.sea, const Color(0xFFB9DFE3));
+    expect(File('tools/map/draw_map.js').readAsStringSync(), contains("sea: '#B9DFE3'"));
   });
 }

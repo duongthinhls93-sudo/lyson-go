@@ -1,49 +1,33 @@
-import 'dart:math';
+import 'dart:convert';
+
 import 'package:flutter/painting.dart';
 import 'package:flutter_map/flutter_map.dart';
 
-/// Tile OSM của đảo (zoom 12–16) được đóng gói sẵn trong assets/tiles,
-/// tải một lần lúc build nên app dùng được không cần mạng.
-class OfflineTiles {
-  /// Các vùng đã đóng gói: (nam, tây, bắc, đông).
-  static const areas = [
-    (15.355, 109.065, 15.410, 109.145), // Đảo Lớn
-    (15.420, 109.070, 15.437, 109.092), // Đảo Bé
-  ];
+import 'map_tiles.g.dart';
+
+/// Bản đồ đảo có sẵn trong app, dùng được khi mất mạng.
+///
+/// Hình do app tự vẽ từ dữ liệu mở (tools/map). Không gọi máy chủ tile.openstreetmap.org:
+/// chính sách của họ cấm đóng gói sẵn và dùng khi mất mạng.
+class IslandMap {
   static const minZoom = 12;
-  static const maxZoom = 16;
+  static const maxZoom = 17;
 
-  static int _x(double lng, int z) => ((lng + 180.0) / 360.0 * pow(2, z)).floor();
+  /// Màu biển, trùng màu `sea` trong tools/map/draw_map.js.
+  static const sea = Color(0xFFB9DFE3);
 
-  static int _y(double lat, int z) {
-    final r = lat * pi / 180.0;
-    return ((1.0 - log(tan(r) + 1.0 / cos(r)) / pi) / 2.0 * pow(2, z)).floor();
-  }
+  static bool contains(int z, int x, int y) => mapTiles[z]?[x]?.contains(y) ?? false;
 
-  static bool contains(int z, int x, int y) {
-    if (z < minZoom || z > maxZoom) return false;
-    return areas.any((a) {
-      final (south, west, north, east) = a;
-      return x >= _x(west, z) &&
-          x <= _x(east, z) &&
-          y >= _y(north, z) &&
-          y <= _y(south, z);
-    });
-  }
-
-  static String assetPath(int z, int x, int y) => 'assets/tiles/$z/$x/$y.png';
+  static String assetPath(int z, int x, int y) => 'assets/map/$z/${x}_$y.webp';
 }
 
-/// Lấy tile từ assets nếu có, còn lại tải từ mạng (mỗi tile chỉ tải 1 lần).
-class IslandTileProvider extends NetworkTileProvider {
-  IslandTileProvider() : super(silenceExceptions: true);
+/// Lấy mảnh bản đồ trong app. Chỗ không có mảnh là biển: để trong suốt cho thấy màu nền.
+class IslandTileProvider extends TileProvider {
+  static final _empty = MemoryImage(base64Decode('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'));
 
   @override
   ImageProvider getImage(TileCoordinates coordinates, TileLayer options) {
-    final c = coordinates;
-    if (OfflineTiles.contains(c.z, c.x, c.y)) {
-      return AssetImage(OfflineTiles.assetPath(c.z, c.x, c.y));
-    }
-    return super.getImage(coordinates, options);
+    final TileCoordinates(:x, :y, :z) = coordinates;
+    return IslandMap.contains(z, x, y) ? AssetImage(IslandMap.assetPath(z, x, y)) : _empty;
   }
 }
