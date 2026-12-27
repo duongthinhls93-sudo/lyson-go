@@ -151,8 +151,17 @@ class _SightDetailScreenState extends State<SightDetailScreen> {
                       style: ElevatedButton.styleFrom(minimumSize: const Size(double.infinity, 48)),
                     ),
                   ],
-                  if (sightPoint(sight) != null) ...[
+                  if (sight.panorama != null) ...[
                     SizedBox(height: audioGuideFor(sight.id) == null ? 20 : 10),
+                    OutlinedButton.icon(
+                      onPressed: () => context.push('/sight/${sight.id}/360'),
+                      icon: const Icon(LucideIcons.rotate3d, size: 20),
+                      label: Text(say('Xem ảnh 360°', '360° photo')),
+                      style: OutlinedButton.styleFrom(minimumSize: const Size(double.infinity, 48)),
+                    ),
+                  ],
+                  if (sightPoint(sight) != null) ...[
+                    SizedBox(height: audioGuideFor(sight.id) == null && sight.panorama == null ? 20 : 10),
                     SizedBox(
                       width: double.infinity,
                       child: OutlinedButton.icon(

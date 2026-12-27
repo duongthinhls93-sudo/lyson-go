@@ -48,6 +48,9 @@ class Sight {
   final List<String> tips;
   final List<SightPhoto> photos;
 
+  /// Ảnh xoay quanh được. Có thì trang hiện nút "Xem ảnh 360°".
+  final SightPanorama? panorama;
+
   /// Ảnh nhỏ cho thẻ ở Trang chủ (nhẹ hơn ảnh lớn).
   final String? thumb;
   final List<SightSource> sources;
@@ -77,6 +80,7 @@ class Sight {
     this.facts = const [],
     this.tips = const [],
     this.photos = const [],
+    this.panorama,
     this.thumb,
     this.sources = const [],
     required this.group,
@@ -126,6 +130,29 @@ class SightEnglish {
     this.bestTime,
     this.notice,
   });
+}
+
+/// Ảnh xoay quanh được, tạo bằng tools/pano.py từ ảnh toàn cảnh chụp bằng điện thoại.
+class SightPanorama {
+  final String asset;
+  final String author;
+
+  /// Đứng ở đâu mà chụp, chụp khi nào. Luôn ghi, để khách biết đang nhìn từ chỗ nào.
+  final (String, String) from;
+
+  /// Ba số do tools/pano.py in ra: độ rộng, độ cao và độ lệch chân trời, tính bằng độ.
+  final double wide, tall, horizon;
+
+  const SightPanorama({
+    required this.asset,
+    required this.author,
+    required this.from,
+    this.wide = 360,
+    required this.tall,
+    this.horizon = 0,
+  });
+
+  String get shownFrom => say(from.$1, from.$2);
 }
 
 class SightPhoto {

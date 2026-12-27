@@ -4,21 +4,22 @@ Ghi các việc đã bàn, đã đồng ý hoãn. Muốn làm việc nào thì m
 
 ## Ảnh 360 tại điểm tham quan
 
-Hoãn ngày 26/12/2026. Đánh giá: làm được và nên làm, bắt đầu từ 1 nơi.
+Ngày 27/12/2026: khung xem đã làm xong, còn chờ ảnh. Chưa nơi nào có ảnh nên khách chưa thấy nút.
 
-**Các bước**
+**Thêm ảnh cho một nơi**
 
-1. Chụp thử 1 ảnh 360 ở Cổng Tò Vò (điện thoại hoặc máy ảnh 360 mượn, thuê).
-2. Gắn nút "Xem 360°" cho riêng Cổng Tò Vò, thử trên điện thoại thật.
-3. Đẹp và mượt thì làm thêm 5–6 nơi: Hang Câu, sân Chùa Hang, ruộng tỏi, bãi biển Đảo Bé, đỉnh Thới Lới (nếu đường đang mở). Không cần làm cả 49 nơi.
+1. Chụp bằng chế độ Toàn cảnh (Panorama) của điện thoại, quay đủ một vòng. Không cần máy ảnh 360.
+2. Đổi ảnh: `python3 tools/pano.py anh.jpg assets/images/sights/ten_360.webp --chan-troi 0.54 --giua 0`. Có nhà riêng trong ảnh thì cắt bằng `--bo`.
+3. Thêm `panorama: SightPanorama(...)` vào nơi đó trong `lib/features/sights/data/`, điền ba số vừa in ra và ghi rõ đứng ở đâu mà chụp.
+4. Làm 5–6 nơi là đủ: đỉnh Thới Lới (nếu đường đang mở), Cổng Tò Vò, Hang Câu, sân Chùa Hang, ruộng tỏi, bãi biển Đảo Bé.
 
 **Kỹ thuật**
 
-- Phần mềm xem ảnh: Pannellum 2.5.7, giấy phép MIT, khoảng 20 KB sau khi nén. Chép hẳn vào app, không tải từ trang ngoài.
-- Ảnh đủ vòng 360 × 180 độ, rộng gấp đôi cao, nên 4096 × 2048. Ước tính 1–2 MB mỗi ảnh (chưa đo).
-- Chỉ tải khi khách bấm xem. Ghi rõ dung lượng trên nút. Không đưa vào gói tải sẵn khi mất mạng, trừ khi khách chọn.
-- Máy không mở được ảnh 360 thì hiện ảnh thường.
-- Nút "Thêm ảnh thật" của quản trị chỉ nhận ảnh nhỏ (khoảng 120 KB), không dùng cho ảnh 360. Lúc đầu gắn ảnh thẳng vào mã nguồn.
+- Phần mềm xem ảnh: Pannellum 2.5.7, giấy phép MIT, chép sẵn trong `web/pano/`, không tải từ trang ngoài.
+- Ảnh toàn cảnh của điện thoại nhìn lên xuống được khoảng 58 độ. Muốn thấy cả trời và đất thì cần máy ảnh 360.
+- Ảnh rộng 2.576 điểm nặng khoảng 0,1 MB, nhưng phóng to thì mờ. Nên gửi ảnh gốc (dạng tệp), rồi thu về rộng 4.096 điểm.
+- Chỉ tải khi khách bấm xem. Máy không xoay được thì hiện ảnh phẳng, kéo ngang.
+- Nút "Thêm ảnh thật" của quản trị chỉ nhận ảnh nhỏ, không dùng cho ảnh 360.
 
 **Khi chụp**
 

@@ -22,7 +22,9 @@ import '../../features/handbook/screens/handbook_screen.dart';
 import '../../features/legal/screens/policy_screen.dart';
 import '../../features/help/screens/help_screen.dart';
 import '../widgets/app_shell.dart';
+import '../../features/sights/data/sights.dart';
 import '../../features/sights/screens/sight_detail_screen.dart';
+import '../../features/sights/screens/sight_panorama_screen.dart';
 import '../../features/sights/screens/sight_list_screen.dart';
 import '../widgets/not_found_view.dart';
 import '../../features/listen/screens/listen_list_screen.dart';
@@ -87,6 +89,13 @@ final appRouter = GoRouter(
       builder: (_, state) => SightDetailScreen(
         id: state.pathParameters['id']!,
       ),
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
+      path: '/sight/:id/360',
+      // Nơi chưa có ảnh 360° thì về trang của nơi đó.
+      redirect: (_, state) => sightById(state.pathParameters['id']!)?.panorama == null ? '/sight/${state.pathParameters['id']}' : null,
+      builder: (_, state) => SightPanoramaScreen(id: state.pathParameters['id']!),
     ),
     GoRoute(
       parentNavigatorKey: _rootNavigatorKey,
