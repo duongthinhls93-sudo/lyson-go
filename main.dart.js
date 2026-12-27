@@ -36103,7 +36103,7 @@ _.c=_.a=null},
 b4Y:function b4Y(a){this.a=a},
 b4X:function b4X(a){this.a=a},
 Td:function Td(){},
-bgG(a){return A.jx(A.jx(a,A.ah("0\\d{2,3} \\d{3} \\d{3,4}",!0,!1),new A.b7a(),null),A.ah("(\u0111|VND) / ",!0,!1),new A.b7b(),null)},
+bgG(a){return A.jx(A.jx(a,A.ah("((\u0110T|phone|call) )?0\\d{2,3} \\d{3} \\d{3,4}",!0,!1),new A.b7a(),null),A.ah("(\u0111|VND) / ",!0,!1),new A.b7b(),null)},
 bLU(a){var s,r,q,p,o,n,m=null,l=t.p,k=A.a([],l)
 for(s=a.split("\n"),r=s.length,q=!1,p=0;p<r;++p){o=s[p]
 n=B.d.bP(o)
@@ -120204,7 +120204,7 @@ o.push(B.MF)
 o.push(B.K)
 o.push(this.an0())
 if(q.w==null){s=p.a===B.b?"For administrators":"D\xe0nh cho qu\u1ea3n tr\u1ecb vi\xean"
-B.c.B(o,A.a([B.Q,A.d2(A.bq(!1,A.f(s,r,r,r,A.aU(r,r,B.y,r,r,r,r,r,r,r,r,12,r,r,r,r,r,!0,r,r,r,r,r,r,r,r),r,r,r),r,r,B.u,r,r,r,r,new A.aLi(a),r,r),r,r)],n))}o.push(A.f(p.a===B.b?"Version 10:49 27/12/2026":"B\u1ea3n 10:49 27/12/2026",r,r,r,B.w9,B.b8,r,r))
+B.c.B(o,A.a([B.Q,A.d2(A.bq(!1,A.f(s,r,r,r,A.aU(r,r,B.y,r,r,r,r,r,r,r,r,12,r,r,r,r,r,!0,r,r,r,r,r,r,r,r),r,r,r),r,r,B.u,r,r,r,r,new A.aLi(a),r,r),r,r)],n))}o.push(A.f(p.a===B.b?"Version 10:54 27/12/2026":"B\u1ea3n 10:54 27/12/2026",r,r,r,B.w9,B.b8,r,r))
 return A.dX(!1,A.dv(o,r,r,B.a1M,r,!1),B.J,!0)},
 amE(a){var s=null,r=B.j.eJ(0.14),q=$.d().a===B.b?"Admin panel":"B\u1ea3ng qu\u1ea3n tr\u1ecb",p=t.p
 return new A.bj(new A.aKY(a),A.aa(s,A.a5(A.a([new A.fb(B.A9,44,B.j,r,s),B.bt,A.aE(A.a2(A.a([A.f(q,s,s,s,A.aU(s,s,B.j,s,s,s,s,s,s,s,s,16,s,s,B.B,s,s,!0,s,-0.2,s,s,s,s,s,s),s,s,s),A.co(s,3,s),new A.fp($.ajt(),new A.aKZ(),s,s,t.Id)],p),B.r,B.h,B.i,0),1),B.aR,B.AG],p),B.o,B.h,B.i,0),B.k,s,s,B.r0,s,s,s,s,B.av,s,s,s),s,s,s)},
