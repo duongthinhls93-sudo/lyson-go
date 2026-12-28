@@ -1,8 +1,8 @@
 {
   "source": "cangsaky.com.vn",
-  "scraped_at": "2026-12-28T22:50:21.819Z",
+  "scraped_at": "2026-12-28T23:00:21.589Z",
   "sea_status": {
-    "updated_at": "2026-12-28T22:50:21.819Z",
+    "updated_at": "2026-12-28T23:00:21.589Z",
     "suspended_until": null,
     "resume_estimate": null,
     "notice_image": null,
@@ -67,7 +67,7 @@
           "boat": "An Vĩnh Express",
           "duration": "45 phút",
           "price": "180.000đ",
-          "seats": 39
+          "seats": 33
         },
         {
           "depart": "15:00",
