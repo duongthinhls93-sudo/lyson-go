@@ -25,9 +25,7 @@
   // Mỗi loại tin một nhãn, để tin này không đè lên tin kia. Giống KINDS trong tools/send_push.js.
   const tags = { app_message: 'app-message', partner_request: 'partner-request' };
 
-  // Tin nào cũng mang logo app. badge là hình một màu trên thanh trạng thái Android.
   const NAME = 'Lý Sơn Go';
-  const look = { icon: new URL('icons/Icon-192.png', base).href, badge: new URL('icons/badge-96.png', base).href };
 
   let messaging = null;
   function getMessaging() {
@@ -38,13 +36,12 @@
         // App đang mở: tự hiện thông báo và báo app tải lại lịch tàu.
         registration().then(async (reg) => {
           const n = (await self.lysonPushLanguage.english(payload.data)) || payload.notification || {};
-          return reg.showNotification(n.title || NAME, {
+          return reg.showNotification(n.title || NAME, self.lysonPushLook(base, {
             body: n.body || '',
-            ...look,
             tag: tags[(payload.data || {}).type] || 'ferry-status',
             // Để bấm vào thông báo này cũng mở app như khi app đang đóng.
             data: { FCM_MSG: payload },
-          });
+          }));
         }).catch(() => {});
         if (typeof window.lysonOnPush === 'function') window.lysonOnPush();
       });
@@ -96,9 +93,8 @@
       if (!canNotify() || Notification.permission !== 'granted') return;
       try {
         const reg = await registration();
-        await reg.showNotification(`${NAME} · ${title}`, {
+        await reg.showNotification(`${NAME} · ${title}`, self.lysonPushLook(base, {
           body,
-          ...look,
           tag: 'near-sight',
           renotify: true,
           // Cùng dạng với tin của Firebase, để bấm vào cũng đi qua một đường.
@@ -109,7 +105,7 @@
               fcmOptions: { link: new URL(hash, base).href },
             },
           },
-        });
+        }));
       } catch (e) {}
     },
     /** 'vi' | 'en': thứ tiếng hiện trong thông báo. */
