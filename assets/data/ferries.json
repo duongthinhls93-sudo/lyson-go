@@ -1,8 +1,8 @@
 {
   "source": "cangsaky.com.vn",
-  "scraped_at": "2026-12-28T00:01:18.856Z",
+  "scraped_at": "2026-12-28T00:16:07.937Z",
   "sea_status": {
-    "updated_at": "2026-12-28T00:01:18.856Z",
+    "updated_at": "2026-12-28T00:16:07.937Z",
     "suspended_until": null,
     "resume_estimate": "Ngày 29/12/2026",
     "notice_image": "https://cangsaky.com.vn/uploads/banners/8e722c08-29f1-4fc2-a654-6b7c17d183c5.png",
@@ -24,7 +24,7 @@
     "summary": "Cảng Sa Kỳ thông báo không xuất tàu từ ngày 28/12/2026, cho đến khi có thông báo mới. Dự kiến sẽ có tàu vào ngày 29/12/2026",
     "expectedDate": "2026-12-29",
     "first_seen": "2026-12-28T00:01:18.856Z",
-    "last_seen": "2026-12-28T00:01:18.856Z"
+    "last_seen": "2026-12-28T00:16:07.937Z"
   },
   "port_resume": null,
   "port_change": null,
@@ -61,23 +61,13 @@
       "ferries": [
         {
           "depart": "08:00",
-          "arrive": "08:45",
-          "from": "Sa Kỳ",
-          "to": "Lý Sơn",
-          "boat": "An Vĩnh Express",
-          "duration": "45 phút",
-          "price": "180.000đ",
-          "seats": 131
-        },
-        {
-          "depart": "08:00",
           "arrive": "08:35",
           "from": "Lý Sơn",
           "to": "Sa Kỳ",
           "boat": "An Vĩnh Express 01",
           "duration": "35 phút",
           "price": "180.000đ",
-          "seats": 189
+          "seats": 194
         },
         {
           "depart": "15:00",
@@ -88,16 +78,6 @@
           "duration": "35 phút",
           "price": "180.000đ",
           "seats": 200
-        },
-        {
-          "depart": "15:00",
-          "arrive": "15:45",
-          "from": "Lý Sơn",
-          "to": "Sa Kỳ",
-          "boat": "Super 2 Biển Đông",
-          "duration": "45 phút",
-          "price": "180.000đ",
-          "seats": 150
         }
       ],
       "suspended": true,
@@ -116,7 +96,7 @@
           "boat": "Super 2 Biển Đông",
           "duration": "45 phút",
           "price": "180.000đ",
-          "seats": 109
+          "seats": 100
         },
         {
           "depart": "08:00",
@@ -126,7 +106,7 @@
           "boat": "An Vĩnh Express",
           "duration": "45 phút",
           "price": "180.000đ",
-          "seats": 116
+          "seats": 112
         },
         {
           "depart": "15:00",
