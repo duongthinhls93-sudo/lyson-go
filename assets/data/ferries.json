@@ -1,8 +1,8 @@
 {
   "source": "cangsaky.com.vn",
-  "scraped_at": "2026-12-28T06:46:13.332Z",
+  "scraped_at": "2026-12-28T07:16:29.743Z",
   "sea_status": {
-    "updated_at": "2026-12-28T06:46:13.332Z",
+    "updated_at": "2026-12-28T07:16:29.743Z",
     "suspended_until": null,
     "resume_estimate": "Ngày 29/12/2026",
     "notice_image": "https://cangsaky.com.vn/uploads/banners/8e722c08-29f1-4fc2-a654-6b7c17d183c5.png",
@@ -24,7 +24,7 @@
     "summary": "Cảng Sa Kỳ thông báo không xuất tàu từ ngày 28/12/2026, cho đến khi có thông báo mới. Dự kiến sẽ có tàu vào ngày 29/12/2026",
     "expectedDate": "2026-12-29",
     "first_seen": "2026-12-28T00:01:18.856Z",
-    "last_seen": "2026-12-28T06:46:13.332Z"
+    "last_seen": "2026-12-28T07:16:29.743Z"
   },
   "port_resume": null,
   "port_change": null,
@@ -75,7 +75,7 @@
           "boat": "An Vĩnh Express 01",
           "duration": "35 phút",
           "price": "180.000đ",
-          "seats": 85
+          "seats": 79
         },
         {
           "depart": "09:30",
@@ -85,7 +85,7 @@
           "boat": "An Vĩnh Express 01",
           "duration": "35 phút",
           "price": "180.000đ",
-          "seats": 10
+          "seats": 6
         },
         {
           "depart": "15:00",
@@ -95,7 +95,7 @@
           "boat": "An Vĩnh Express",
           "duration": "45 phút",
           "price": "180.000đ",
-          "seats": 134
+          "seats": 133
         },
         {
           "depart": "15:00",
@@ -105,7 +105,7 @@
           "boat": "Siêu Tốc Hòa Bình",
           "duration": "45 phút",
           "price": "180.000đ",
-          "seats": 139
+          "seats": 137
         }
       ],
       "suspended": true,
@@ -144,7 +144,7 @@
           "boat": "Super 2 Biển Đông",
           "duration": "45 phút",
           "price": "180.000đ",
-          "seats": 151
+          "seats": 150
         },
         {
           "depart": "15:00",
