@@ -14,6 +14,11 @@ const PROJECT = 'lyson-go';
 const APP_URL = 'https://duongthinhls93-sudo.github.io/lyson-go/';
 const TOPIC = 'ferry_alerts';
 
+// Tên app đứng đầu mọi tin để khách nhận ra ngay, kể cả khi điện thoại ghi tên trình duyệt ở dòng trên.
+// Tiêu đề phải ngắn, vì điện thoại cắt bớt phần dài hơn khoảng 40 chữ.
+const APP_NAME = 'Lý Sơn Go';
+const named = title => (title === APP_NAME ? title : `${APP_NAME} · ${title}`);
+
 // Mỗi loại tin có nhãn riêng để không đè lên nhau trên máy, và mở đúng trang khi bấm.
 const FERRY = { type: 'ferry_status', tag: 'ferry-status', page: '#/ferry' };
 const KINDS = {
@@ -107,17 +112,23 @@ function buildMessage(alert, target) {
   return {
     message: {
       ...target,
-      notification: { title: alert.title, body: alert.body },
+      notification: { title: named(alert.title), body: alert.body },
       // Bản tiếng Anh đi kèm: máy nào đang dùng tiếng Anh thì tự thay chữ (web/push_language.js).
       data: {
         type,
         kind: alert.kind,
-        ...(alert.title_en && alert.body_en ? { title_en: alert.title_en, body_en: alert.body_en } : {}),
+        ...(alert.title_en && alert.body_en ? { title_en: named(alert.title_en), body_en: alert.body_en } : {}),
       },
       webpush: {
         // Urgency high: máy đang ngủ lúc sáng sớm vẫn nhận ngay. Tin cũ quá 12 giờ thì bỏ.
         headers: { Urgency: 'high', TTL: '43200' },
-        notification: { icon: `${APP_URL}icons/Icon-192.png`, tag, renotify: true },
+        // icon: logo màu trong tin. badge: hình một màu trên thanh trạng thái Android, thay cho hình của Chrome.
+        notification: {
+          icon: `${APP_URL}icons/Icon-192.png`,
+          badge: `${APP_URL}icons/badge-96.png`,
+          tag,
+          renotify: true,
+        },
         fcm_options: { link: APP_URL + page },
       },
       android: { priority: 'high', notification: { tag } },
@@ -192,7 +203,7 @@ function ownMessage(event) {
   const body = String((event && event.inputs && event.inputs.message) || '').trim();
   if (!body) throw new Error('Chưa nhập nội dung tin');
   if (body.length > 200) throw new Error('Tin dài quá 200 ký tự');
-  return { kind: 'message', title: 'Lý Sơn Go', body };
+  return { kind: 'message', title: APP_NAME, body };
 }
 
 async function main() {
@@ -208,9 +219,9 @@ async function main() {
   console.log(`Số máy đã bật thông báo: ${devices.length}`);
   const sample = own ? ownMessage(JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'))) : {
     kind: 'test',
-    title: 'Thử thông báo Lý Sơn Go',
+    title: 'Thử thông báo',
     body: 'Nếu bạn thấy tin này, thông báo tàu đã hoạt động.',
-    title_en: 'Lý Sơn Go test alert',
+    title_en: 'Test alert',
     body_en: 'If you can see this, ferry alerts are working.',
   };
   console.log(`Kiểm tra gửi theo chủ đề (không gửi thật): ${await send(token, sample, { topic: TOPIC }, true)}`);

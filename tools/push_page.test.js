@@ -115,6 +115,8 @@ test('báo gần điểm tham quan: máy tự hiện, không cần mã Firebase;
   await p.go.lysonPush.notice('Bạn đang ở gần Chùa Hang', 'Cách khoảng 120 m.', '#/sight/sight_chuahang');
   assert.equal(p.shown.length, 1);
   assert.equal(p.shown[0].tag, 'near-sight');
+  assert.equal(p.shown[0].title, 'Lý Sơn Go · Bạn đang ở gần Chùa Hang');
+  assert.equal(p.shown[0].badge, 'https://vidu.vn/lyson-go/icons/badge-96.png');
   const m = p.shown[0].data.FCM_MSG;
   assert.equal(m.fcmOptions.link, 'https://vidu.vn/lyson-go/#/sight/sight_chuahang');
   p.fromWorker({ ...m, isFirebaseMessaging: true, messageType: 'notification-clicked' });
@@ -129,4 +131,33 @@ test('chưa cho phép thông báo thì không hiện gì và không lỗi', asyn
   delete p.go.Notification;
   assert.equal(p.go.lysonPush.noticeStatus(), 'unsupported');
   assert.equal(await p.go.lysonPush.noticeEnable(), 'unsupported');
+});
+
+test('app đang đóng: tin nào cũng có logo app, tiếng Anh vẫn giữ logo, các mục khác còn nguyên', async () => {
+  const web = path.join(__dirname, '../web');
+  const shown = [];
+  let english = false;
+  const sw = {
+    URL,
+    location: { href: 'https://vidu.vn/lyson-go/firebase-messaging-sw.js' },
+    importScripts: (...files) => files.forEach((f) => assert.ok(fs.existsSync(path.join(web, f)), f)),
+    registration: { showNotification: async (title, options) => shown.push({ title, ...options }) },
+    lysonPushLanguage: { english: async (d) => (english && d ? { title: d.title_en, body: d.body_en } : null) },
+    firebase: { initializeApp() {}, messaging() {} },
+    addEventListener() {},
+  };
+  sw.self = sw;
+  vm.runInContext(fs.readFileSync(path.join(web, 'firebase-messaging-sw.js'), 'utf8'), vm.createContext(sw));
+  const options = { body: 'B', tag: 'ferry-status', data: { FCM_MSG: ferry } };
+  await sw.registration.showNotification('Lý Sơn Go · Không xuất tàu', options);
+  english = true;
+  await sw.registration.showNotification('Lý Sơn Go · Không xuất tàu', options);
+  assert.deepEqual(shown.map((n) => [n.title, n.body]), [['Lý Sơn Go · Không xuất tàu', 'B'], ['Ferry times changed', '2 ferries']]);
+  for (const n of shown) {
+    assert.deepEqual([n.tag, n.data.FCM_MSG], ['ferry-status', ferry]);
+    for (const [k, file] of [['icon', 'icons/Icon-192.png'], ['badge', 'icons/badge-96.png']]) {
+      assert.equal(n[k], `https://vidu.vn/lyson-go/${file}`);
+      assert.ok(fs.existsSync(path.join(web, file)));
+    }
+  }
 });

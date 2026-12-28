@@ -138,6 +138,7 @@ const howToTopics = <HelpTopic>[
       'Mở tab Cá nhân, tìm ô "Báo khi tàu ngừng chạy" rồi bật lên.',
       'Điện thoại hỏi quyền thông báo thì chọn Cho phép.',
       'Trên iPhone, phải đưa app ra màn hình chính trước. Xem mục "Đưa app ra màn hình chính" trong Trợ giúp.',
+      'Trên Android, nên đưa app ra màn hình chính để tin hiện dưới tên Lý Sơn Go thay cho tên trình duyệt.',
     ],
     actions: [HelpAction.open('Mở tab Cá nhân', '/account')],
     keywords: ['bật thông báo', 'nhận thông báo', 'nhận tin', 'báo khi tàu ngừng', 'báo khi có tàu'],

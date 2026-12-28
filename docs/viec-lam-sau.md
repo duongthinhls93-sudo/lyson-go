@@ -26,3 +26,12 @@ Ngày 27/12/2026: khung xem đã làm xong. Đỉnh Thới Lới có ảnh đầ
 - Không vào chỗ đang chặn lối (Chùa Đục, miệng núi Giếng Tiền), chỉ đứng ở nơi được phép.
 - Bên trong đình, chùa: hỏi người trông coi trước. Tránh chụp rõ mặt khách.
 - Chụp lúc vắng và lặng gió để ảnh ghép không bị lệch.
+
+## Đổi địa chỉ app
+
+Chờ chủ app chọn. Trên Android, Chrome luôn in địa chỉ trang vào thông báo, kể cả khi app đã đưa ra màn hình chính (đọc trong mã nguồn Chromium, `StandardNotificationBuilder.setSubText(mOrigin)`). App không tắt được dòng này, chỉ đổi được địa chỉ cho dễ nhận ra. iPhone chỉ hiện tên app.
+
+- Cách 1: tên miền riêng, trỏ về GitHub Pages.
+- Cách 2: lập một tổ chức trên GitHub mang tên app, miễn phí.
+- Nên đổi trước khi in mã QR và mời khách, vì khách phải bật lại thông báo và đưa app ra màn hình chính lần nữa. Dữ liệu chỉ lưu trong máy không tự chuyển sang địa chỉ mới.
+- Nơi cần sửa: `git grep github.io`, đường dẫn gốc trong `tools/build_web.sh`, tên miền được phép đăng nhập trong Firebase, trang chuyển hướng ở địa chỉ cũ.

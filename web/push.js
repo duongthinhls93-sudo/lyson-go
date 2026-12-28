@@ -25,6 +25,10 @@
   // Mỗi loại tin một nhãn, để tin này không đè lên tin kia. Giống KINDS trong tools/send_push.js.
   const tags = { app_message: 'app-message', partner_request: 'partner-request' };
 
+  // Tin nào cũng mang logo app. badge là hình một màu trên thanh trạng thái Android.
+  const NAME = 'Lý Sơn Go';
+  const look = { icon: new URL('icons/Icon-192.png', base).href, badge: new URL('icons/badge-96.png', base).href };
+
   let messaging = null;
   function getMessaging() {
     if (!messaging) {
@@ -34,9 +38,9 @@
         // App đang mở: tự hiện thông báo và báo app tải lại lịch tàu.
         registration().then(async (reg) => {
           const n = (await self.lysonPushLanguage.english(payload.data)) || payload.notification || {};
-          return reg.showNotification(n.title || 'Lý Sơn Go', {
+          return reg.showNotification(n.title || NAME, {
             body: n.body || '',
-            icon: new URL('icons/Icon-192.png', base).href,
+            ...look,
             tag: tags[(payload.data || {}).type] || 'ferry-status',
             // Để bấm vào thông báo này cũng mở app như khi app đang đóng.
             data: { FCM_MSG: payload },
@@ -92,9 +96,9 @@
       if (!canNotify() || Notification.permission !== 'granted') return;
       try {
         const reg = await registration();
-        await reg.showNotification(title, {
+        await reg.showNotification(`${NAME} · ${title}`, {
           body,
-          icon: new URL('icons/Icon-192.png', base).href,
+          ...look,
           tag: 'near-sight',
           renotify: true,
           // Cùng dạng với tin của Firebase, để bấm vào cũng đi qua một đường.

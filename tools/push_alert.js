@@ -64,9 +64,9 @@ function decideAlert(notified, next, todayIso, vnHour) {
     notified: { ...told, change: key },
     alert: {
       kind: 'change',
-      title: c.summary,
+      title: c.summary.replace(/^Cảng đổi/, 'Đổi').replace(/\/\d{4}/g, ''),
       body: `${c.detail} Cần kiểm tra lại với cảng Sa Kỳ.`,
-      title_en: summaryEn(c),
+      title_en: summaryEn(c).replace(/ \d{4}\b/g, ''),
       body_en: `${c.detail_en} Please check with Sa Kỳ port.`,
     },
   };
@@ -88,9 +88,9 @@ function decideRunning(notified, next, todayIso, vnHour) {
       notified: mark,
       alert: {
         kind: 'ban',
-        title: startsLater ? 'Tàu Sa Kỳ – Lý Sơn sắp ngừng chạy' : 'Tàu Sa Kỳ – Lý Sơn: không xuất tàu',
+        title: startsLater ? 'Tàu sắp ngừng chạy' : 'Không xuất tàu',
         body: `${ban.summary}.${check}`,
-        title_en: startsLater ? 'Sa Kỳ – Lý Sơn ferries will stop soon' : 'Sa Kỳ – Lý Sơn: no ferries',
+        title_en: startsLater ? 'Ferries will stop soon' : 'No ferries',
         body_en: `${summaryEn(ban)}.${checkEn}`,
       },
     };
@@ -103,10 +103,10 @@ function decideRunning(notified, next, todayIso, vnHour) {
       notified: mark,
       alert: {
         kind: 'no_trips',
-        title: 'Trang cảng không có chuyến tàu nào',
-        body: `Tàu Sa Kỳ – Lý Sơn có thể đang tạm dừng.${check}`,
-        title_en: 'The port lists no ferries',
-        body_en: `Sa Kỳ – Lý Sơn ferries may be suspended.${checkEn}`,
+        title: 'Chưa thấy chuyến tàu nào',
+        body: `Trang cảng không có chuyến nào. Tàu Sa Kỳ – Lý Sơn có thể đang tạm dừng.${check}`,
+        title_en: 'No ferries listed',
+        body_en: `The port lists no ferries. Sa Kỳ – Lý Sơn ferries may be suspended.${checkEn}`,
       },
     };
   }
@@ -119,16 +119,16 @@ function decideRunning(notified, next, todayIso, vnHour) {
       alert: {
         kind: 'resume',
         title: !expected
-          ? 'Tàu Sa Kỳ – Lý Sơn sắp chạy lại'
+          ? 'Tàu sắp chạy lại'
           : from
-            ? `Dự kiến có tàu Sa Kỳ – Lý Sơn vào ngày ${fmt(from)}`
-            : 'Tàu Sa Kỳ – Lý Sơn dự kiến chạy lại',
+            ? `Dự kiến có tàu ngày ${fmt(from).slice(0, 5)}`
+            : 'Tàu dự kiến chạy lại',
         body: `${next.port_resume.summary}.${check}`,
         title_en: !expected
-          ? 'Sa Kỳ – Lý Sơn ferries will run again soon'
+          ? 'Ferries will run again soon'
           : from
-            ? `Sa Kỳ – Lý Sơn ferries expected on ${fmtEn(from)}`
-            : 'Sa Kỳ – Lý Sơn ferries expected to run again',
+            ? `Ferries expected on ${fmtEn(from).slice(0, -5)}`
+            : 'Ferries expected to run again',
         body_en: `${summaryEn(next.port_resume)}.${checkEn}`,
       },
     };
@@ -146,9 +146,9 @@ function decideRunning(notified, next, todayIso, vnHour) {
     notified: mark,
     alert: {
       kind: 'resume',
-      title: 'Tàu Sa Kỳ – Lý Sơn chạy lại',
+      title: 'Tàu đã chạy lại',
       body: `Trang cảng đã có chuyến tàu trở lại.${trips ? ` Sa Kỳ → Lý Sơn hôm nay: ${trips}.` : ''}${check}`,
-      title_en: 'Sa Kỳ – Lý Sơn ferries are running again',
+      title_en: 'Ferries are running again',
       body_en: `The port lists ferries again.${trips ? ` Sa Kỳ → Lý Sơn today: ${trips}.` : ''}${checkEn}`,
     },
   };

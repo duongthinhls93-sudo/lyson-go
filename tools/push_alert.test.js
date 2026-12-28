@@ -33,6 +33,10 @@ function replay(steps, notified = { group: 'run', key: 'ok' }) {
       const en = `${r.alert.title_en} ${r.alert.body_en}`.replace(/Sa Kỳ|Lý Sơn/g, '');
       assert.doesNotMatch(en, /undefined|NaN|[ăâđêôơưàáảãạ]|\d\/\d/i);
       assert.match(r.alert.body_en, /Please check with Sa Kỳ port\.$/);
+      // Tiêu đề ngắn để điện thoại không cắt mất ý chính. Tin phải nói rõ là tàu của cảng nào.
+      const { notification: n, data } = buildMessage(r.alert, {}).message;
+      for (const t of [n.title, data.title_en]) assert.ok(t.startsWith('Lý Sơn Go · ') && t.length <= 42, t);
+      assert.match(n.body, /[Cc]ảng/);
     }
     if (r.alert) out.push({ d, hour, ...r.alert });
     if (!(r.alert && fail)) notified = r.notified;
@@ -52,10 +56,10 @@ test('chuỗi thật 21–23/12: báo cấm từng ngày, báo dự kiến chạ
     { d: 23, hour: 9, notices: [notice('c', REAL_RESUME)], days: [day(23, trips), day(24, trips)] },
   ]);
   assert.deepEqual(sent.map(a => [a.d, a.hour, a.title]), [
-    [21, 5, 'Tàu Sa Kỳ – Lý Sơn: không xuất tàu'],
-    [22, 6, 'Tàu Sa Kỳ – Lý Sơn: không xuất tàu'],
-    [22, 14, 'Dự kiến có tàu Sa Kỳ – Lý Sơn vào ngày 23/12/2026'],
-    [23, 6, 'Tàu Sa Kỳ – Lý Sơn chạy lại'],
+    [21, 5, 'Không xuất tàu'],
+    [22, 6, 'Không xuất tàu'],
+    [22, 14, 'Dự kiến có tàu ngày 23/12'],
+    [23, 6, 'Tàu đã chạy lại'],
   ]);
   assert.equal(
     sent[2].body,
@@ -63,10 +67,10 @@ test('chuỗi thật 21–23/12: báo cấm từng ngày, báo dự kiến chạ
   );
   assert.match(sent[3].body, /Sa Kỳ → Lý Sơn hôm nay: 08:00, 15:00\./);
   assert.deepEqual(sent.map(a => a.title_en), [
-    'Sa Kỳ – Lý Sơn: no ferries',
-    'Sa Kỳ – Lý Sơn: no ferries',
-    'Sa Kỳ – Lý Sơn ferries expected on 23 Dec 2026',
-    'Sa Kỳ – Lý Sơn ferries are running again',
+    'No ferries',
+    'No ferries',
+    'Ferries expected on 23 Dec',
+    'Ferries are running again',
   ]);
   assert.match(sent[3].body_en, /today: 08:00, 15:00\./);
 });
@@ -78,14 +82,14 @@ test('cảng đổi ngày dự kiến: báo lại ngày mới', () => {
     [REAL_RESUME, later, later].map((t, i) => ({ d: 22, hour: 14, notices: [notice(`p${i}`, t)], days })),
     { group: 'stop', key: 'ban|2026-12-22|' }
   );
-  assert.deepEqual(sent.map(a => a.title.slice(-10)), ['23/12/2026', '24/12/2026']);
+  assert.deepEqual(sent.map(a => a.title.slice(-5)), ['23/12', '24/12']);
 });
 
 test('ảnh cấm tàu có ghi ngày dự kiến: báo cấm kèm ngày dự kiến', () => {
   const text = 'KHÔNG XUẤT TÀU. Dự kiến tàu hoạt động trở lại vào ngày 24/12/2026';
   const sent = replay([{ d: 22, notices: [notice('q', text)], days: [day(22), day(23)] }]);
   assert.equal(sent.length, 1);
-  assert.equal(sent[0].title, 'Tàu Sa Kỳ – Lý Sơn: không xuất tàu');
+  assert.equal(sent[0].title, 'Không xuất tàu');
   assert.match(sent[0].body, /Dự kiến sẽ có tàu vào ngày 24\/12\/2026/);
 });
 
@@ -129,7 +133,7 @@ test('ảnh mới chưa đọc được: giữ lệnh cấm, không báo chạy 
 
 test('lệnh cấm bắt đầu ngày sau: báo "sắp ngừng chạy"', () => {
   const sent = replay([{ d: 20, notices: [notice('a', BAN(21))], days: [day(20, trips), day(21)] }]);
-  assert.equal(sent[0].title, 'Tàu Sa Kỳ – Lý Sơn sắp ngừng chạy');
+  assert.equal(sent[0].title, 'Tàu sắp ngừng chạy');
 });
 
 test('hết chuyến mà không có ảnh thông báo: báo một lần, có tàu lại thì báo', () => {
@@ -191,11 +195,13 @@ test('JWT ký đúng bằng khoá tài khoản dịch vụ', () => {
 test('nội dung gửi tới FCM', () => {
   const m = buildMessage({ title: 'T', body: 'B', kind: 'ban' }, { token: 'abc' }).message;
   assert.equal(m.token, 'abc');
-  assert.equal(m.notification.title, 'T');
+  assert.equal(m.notification.title, 'Lý Sơn Go · T');
+  assert.match(m.webpush.notification.icon, /\/icons\/Icon-192\.png$/);
+  assert.match(m.webpush.notification.badge, /\/icons\/badge-96\.png$/);
   assert.deepEqual(m.data, { type: 'ferry_status', kind: 'ban' });
   const en = buildMessage({ title: 'T', body: 'B', title_en: 'E', body_en: 'F', kind: 'ban' }, {}).message;
   // Câu chính luôn là tiếng Việt: máy chưa cập nhật app vẫn hiện đúng.
-  assert.deepEqual([en.notification.title, en.data.title_en, en.data.body_en], ['T', 'E', 'F']);
+  assert.deepEqual([en.notification.title, en.data.title_en, en.data.body_en], ['Lý Sơn Go · T', 'Lý Sơn Go · E', 'F']);
   assert.equal(m.webpush.headers.Urgency, 'high');
   assert.equal(m.webpush.fcm_options.link, 'https://duongthinhls93-sudo.github.io/lyson-go/#/ferry');
 });
@@ -226,11 +232,11 @@ test('cảng đổi lịch: báo một lần, qua ngày đó không báo "chạy
     { d: 27, hour: 9, notices: [notice('n3', CHANGE(28))], days: [day(27, trips), day(28, two)] },
   ]);
   assert.deepEqual(sent.map(a => [a.d, a.kind, a.title]), [
-    [24, 'change', 'Cảng đổi lịch tàu ngày 25/12/2026'],
-    [27, 'change', 'Cảng đổi lịch tàu ngày 28/12/2026'],
+    [24, 'change', 'Đổi lịch tàu ngày 25/12'],
+    [27, 'change', 'Đổi lịch tàu ngày 28/12'],
   ]);
   assert.equal(sent[0].body, 'Do thời tiết, ngày 25/12 có 2 chuyến: 08:00 Lý Sơn → Sa Kỳ, 09:00 Sa Kỳ → Lý Sơn. Cần kiểm tra lại với cảng Sa Kỳ.');
-  assert.equal(sent[0].title_en, 'Ferry times changed for 25 Dec 2026');
+  assert.equal(sent[0].title_en, 'Ferry times changed for 25 Dec');
 });
 
 test('đổi lịch rồi cấm tàu đúng ngày đó: báo cấm, có tàu lại thì báo', () => {

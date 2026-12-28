@@ -374,6 +374,8 @@ const englishTexts = <String, String>{
   'Điện thoại hỏi quyền thông báo thì chọn Cho phép.': 'When your phone asks about notifications, choose Allow.',
   'Trên iPhone, phải đưa app ra màn hình chính trước. Xem mục "Đưa app ra màn hình chính" trong Trợ giúp.':
       'On iPhone, add the app to your home screen first. See "Add the app to your home screen" in Help.',
+  'Trên Android, nên đưa app ra màn hình chính để tin hiện dưới tên Lý Sơn Go thay cho tên trình duyệt.':
+      'On Android, add the app to your home screen so alerts appear under Lý Sơn Go instead of your browser.',
   'Mở tab Cá nhân': 'Open the Profile tab',
   'Dùng app khi mất mạng': 'Use the app offline',
   'Lúc còn mạng khoẻ, mở tab Cá nhân, tìm ô "Dùng khi mất mạng".':
