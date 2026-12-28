@@ -1,8 +1,8 @@
 {
   "source": "cangsaky.com.vn",
-  "scraped_at": "2026-12-28T02:16:09.239Z",
+  "scraped_at": "2026-12-28T02:25:19.084Z",
   "sea_status": {
-    "updated_at": "2026-12-28T02:16:09.239Z",
+    "updated_at": "2026-12-28T02:25:19.084Z",
     "suspended_until": null,
     "resume_estimate": "Ngày 29/12/2026",
     "notice_image": "https://cangsaky.com.vn/uploads/banners/8e722c08-29f1-4fc2-a654-6b7c17d183c5.png",
@@ -24,7 +24,7 @@
     "summary": "Cảng Sa Kỳ thông báo không xuất tàu từ ngày 28/12/2026, cho đến khi có thông báo mới. Dự kiến sẽ có tàu vào ngày 29/12/2026",
     "expectedDate": "2026-12-29",
     "first_seen": "2026-12-28T00:01:18.856Z",
-    "last_seen": "2026-12-28T02:16:09.239Z"
+    "last_seen": "2026-12-28T02:25:19.084Z"
   },
   "port_resume": null,
   "port_change": null,
@@ -75,7 +75,7 @@
           "boat": "An Vĩnh Express",
           "duration": "45 phút",
           "price": "180.000đ",
-          "seats": 27
+          "seats": 24
         },
         {
           "depart": "08:00",
@@ -85,7 +85,7 @@
           "boat": "An Vĩnh Express 01",
           "duration": "35 phút",
           "price": "180.000đ",
-          "seats": 125
+          "seats": 120
         },
         {
           "depart": "15:00",
