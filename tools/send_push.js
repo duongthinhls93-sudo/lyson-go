@@ -60,11 +60,10 @@ function serviceAccount() {
   }
 }
 
-async function accessToken(sa) {
-  const jwt = signJwt(
-    sa,
-    'https://www.googleapis.com/auth/firebase.messaging https://www.googleapis.com/auth/datastore'
-  );
+const PUSH_SCOPE = 'https://www.googleapis.com/auth/firebase.messaging https://www.googleapis.com/auth/datastore';
+
+async function accessToken(sa, scope = PUSH_SCOPE) {
+  const jwt = signJwt(sa, scope);
   const resp = await fetch(sa.token_uri || 'https://oauth2.googleapis.com/token', {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
