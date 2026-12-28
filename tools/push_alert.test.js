@@ -36,7 +36,9 @@ function replay(steps, notified = { group: 'run', key: 'ok' }) {
       // Tiêu đề ngắn để điện thoại không cắt mất ý chính. Tin phải nói rõ là tàu của cảng nào.
       const { notification: n, data } = buildMessage(r.alert, {}).message;
       for (const t of [n.title, data.title_en]) assert.ok(t.startsWith('Lý Sơn Go · ') && t.length <= 42, t);
-      assert.match(n.body, /[Cc]ảng/);
+      // Nội dung đọc được ngay trên màn hình khoá: không năm, không câu thừa.
+      for (const t of [n.body, data.body_en]) assert.ok(t.length <= 130 && !/20\d\d/.test(t), t);
+      assert.match(n.body, /Cần kiểm tra lại với cảng Sa Kỳ\.$/);
     }
     if (r.alert) out.push({ d, hour, ...r.alert });
     if (!(r.alert && fail)) notified = r.notified;
@@ -63,8 +65,9 @@ test('chuỗi thật 21–23/12: báo cấm từng ngày, báo dự kiến chạ
   ]);
   assert.equal(
     sent[2].body,
-    'Dự kiến sẽ có tàu vào ngày 23/12/2026, theo thông báo của cảng Sa Kỳ. Cần kiểm tra lại với cảng Sa Kỳ.'
+    'Đây mới là dự kiến. Cần kiểm tra lại với cảng Sa Kỳ.'
   );
+  assert.equal(sent[0].body, 'Từ 21/12 đến khi có thông báo mới. Cần kiểm tra lại với cảng Sa Kỳ.');
   assert.match(sent[3].body, /Sa Kỳ → Lý Sơn hôm nay: 08:00, 15:00\./);
   assert.deepEqual(sent.map(a => a.title_en), [
     'No ferries',
@@ -90,7 +93,8 @@ test('ảnh cấm tàu có ghi ngày dự kiến: báo cấm kèm ngày dự ki�
   const sent = replay([{ d: 22, notices: [notice('q', text)], days: [day(22), day(23)] }]);
   assert.equal(sent.length, 1);
   assert.equal(sent[0].title, 'Không xuất tàu');
-  assert.match(sent[0].body, /Dự kiến sẽ có tàu vào ngày 24\/12\/2026/);
+  assert.match(sent[0].body, /Dự kiến có tàu 24\/12\. Cần/);
+  assert.match(sent[0].body_en, /Ferries expected on 24 Dec\. Please/);
 });
 
 test('dự kiến chạy lại nhưng 5 giờ sáng cảng cấm tiếp: báo cấm, không báo có tàu', () => {

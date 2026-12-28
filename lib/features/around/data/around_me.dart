@@ -294,7 +294,6 @@ String arrivalTitle(Sight s) => s.id == 'sight_daobe'
     : say('Bạn đang ở gần ${s.name}', 'You are near ${s.english.name}');
 
 String arrivalText(Sight s, double meters) => [
-      '${s.shownSub}.',
       if (s.id != 'sight_daobe') say('Cách khoảng ${roughMeters(meters)}.', 'About ${roughMeters(meters)} away.'),
       s.notice == null
           ? say('Chạm để xem và nghe thuyết minh.', 'Tap to read and listen.')

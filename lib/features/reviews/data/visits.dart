@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:math';
 import 'package:flutter/foundation.dart';
+import '../../../core/data/app_address.dart';
 import '../../../core/services/account.dart';
 import '../../../core/services/firebase_rest.dart';
 import '../../../core/services/storage_service.dart';
@@ -130,14 +131,14 @@ class Visits extends ChangeNotifier {
 }
 
 /// Địa chỉ trong mã QR ở quầy. Quét bằng máy ảnh của điện thoại hay bằng app đều mở trang viết đánh giá.
-const reviewBase = 'https://duongthinhls93-sudo.github.io/lyson-go/#/review/';
+const _reviewPage = '#/review/';
+const reviewBase = '$appAddress$_reviewPage';
 
 String reviewUrl(String placeId, String code) => '$reviewBase$placeId?ma=$code';
 
 /// Mã cơ sở và mã bí mật trong QR, hoặc null nếu không phải mã đánh giá của Lý Sơn Go.
 (String, String)? reviewFromQr(String? raw) {
-  final m = RegExp(r'^([A-Za-z0-9_]{1,40})\?ma=([A-Z0-9]{8,16})$')
-      .firstMatch(raw != null && raw.trim().startsWith(reviewBase) ? raw.trim().substring(reviewBase.length) : '');
+  final m = RegExp(r'^([A-Za-z0-9_]{1,40})\?ma=([A-Z0-9]{8,16})$').firstMatch(afterPage(raw, _reviewPage) ?? '');
   return m == null ? null : (m[1]!, m[2]!);
 }
 

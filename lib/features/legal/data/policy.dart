@@ -8,7 +8,7 @@ import '../../../core/services/language.dart';
 /// Mỗi câu ở đây phải đúng với việc app thật sự làm. Thêm một nơi lưu, một thứ gửi đi
 /// hoặc một dịch vụ mới thì sửa luôn ở đây và đổi [policyUpdated].
 /// Quyền của khách theo Điều 4 Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15, hiệu lực 1/1/2026.
-final policyUpdated = DateTime(2026, 12, 27);
+final policyUpdated = DateTime(2026, 12, 28);
 
 class PolicyPart {
   final IconData icon;
@@ -83,9 +83,10 @@ List<PolicyPart> get privacyParts => [
             'What you post for the business, such as phone number, prices, hours, description and photo, can be seen by every guest.'),
       ]),
       PolicyPart(LucideIcons.globe, say('Các bên khác', 'Other services'), [
-        say('Firebase của Google giữ tài khoản, bản sao lưu, đánh giá và gửi thông báo. Máy chủ có thể nằm ngoài Việt Nam.',
-            'Google Firebase holds accounts, backups and reviews, and delivers alerts. Its servers may be outside Vietnam.'),
-        say('GitHub là nơi đặt app và chạy phần tự gửi tin tàu.', 'GitHub hosts the app and runs the automatic ferry alerts.'),
+        say('Firebase của Google là nơi đặt app, giữ tài khoản, bản sao lưu, đánh giá và gửi thông báo. Máy chủ có thể nằm ngoài Việt Nam.',
+            'Google Firebase hosts the app, holds accounts, backups and reviews, and delivers alerts. Its servers may be outside Vietnam.'),
+        say('GitHub giữ lịch tàu, giọng đọc để tải về máy và chạy phần tự gửi tin tàu.',
+            'GitHub holds the ferry times and the audio downloads, and runs the automatic ferry alerts.'),
         say('Open-Meteo gửi dự báo thời tiết. App chỉ hỏi cho đảo Lý Sơn, không gửi vị trí của bạn.',
             'Open-Meteo sends the weather forecast. The app only asks about Lý Sơn island and does not send your location.'),
         say('Google Maps và Zalo chỉ mở khi bạn bấm, và theo quy định riêng của họ.',

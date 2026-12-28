@@ -16,6 +16,7 @@ const { stamp } = require('./offline_files');
 
 const API = 'https://firebasehosting.googleapis.com/v1beta1';
 const SITE = 'sites/lyson-go';
+const HOME = 'https://lyson-go.web.app/';
 /** Giữ vài bản cũ để quay lại được, bỏ bớt cho khỏi đầy chỗ chứa miễn phí. */
 const KEEP_VERSIONS = 3;
 
@@ -81,6 +82,24 @@ async function check(call) {
   console.log(`Đọc được trang trên Firebase Hosting. Số lần đã đưa lên trước đây: ${releases.length}.`);
 }
 
+/** Mở thử địa chỉ thật như khách: vài file chính phải đúng từng chữ với bản vừa đưa lên. */
+async function verify(dir) {
+  const names = ['index.html', 'main.dart.js', 'offline_sw.js', 'firebase-messaging-sw.js', 'icons/badge-96.png'];
+  let wrong = names;
+  for (let i = 0; i < 6 && wrong.length; i++) {
+    if (i) await new Promise(r => setTimeout(r, 5000));
+    const same = await Promise.all(
+      wrong.map(async n => {
+        const r = await fetch(`${HOME}${n === 'index.html' ? '' : n}`, { cache: 'no-store' }).catch(() => null);
+        return !!r && r.ok && Buffer.from(await r.arrayBuffer()).equals(fs.readFileSync(path.join(dir, n)));
+      })
+    );
+    wrong = wrong.filter((_, k) => !same[k]);
+  }
+  if (wrong.length) throw new Error(`Địa chỉ mới chưa trả đúng bản: ${wrong.join(', ')}`);
+  console.log(`Mở thử ${HOME}: đúng bản vừa đưa lên.`);
+}
+
 async function deploy(call, dir) {
   moveToRoot(dir);
   const { files, bodies } = pack(dir);
@@ -107,6 +126,8 @@ async function deploy(call, dir) {
   await call('PATCH', `${version.name}?updateMask=status`, { status: 'FINALIZED' });
   await call('POST', `${SITE}/releases?versionName=${encodeURIComponent(version.name)}`);
   console.log(`Đã đưa lên ${names.length} file, trong đó ${total} file mới.`);
+
+  await verify(dir);
 
   const { versions = [] } = await call('GET', `${SITE}/versions?pageSize=50&filter=${encodeURIComponent('status="FINALIZED"')}`);
   const old = versions

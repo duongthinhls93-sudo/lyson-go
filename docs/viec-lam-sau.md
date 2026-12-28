@@ -27,11 +27,14 @@ Ngày 27/12/2026: khung xem đã làm xong. Đỉnh Thới Lới có ảnh đầ
 - Bên trong đình, chùa: hỏi người trông coi trước. Tránh chụp rõ mặt khách.
 - Chụp lúc vắng và lặng gió để ảnh ghép không bị lệch.
 
-## Đổi địa chỉ app
+## Địa chỉ app
 
-Chờ chủ app chọn. Trên Android, Chrome luôn in địa chỉ trang vào thông báo, kể cả khi app đã đưa ra màn hình chính (đọc trong mã nguồn Chromium, `StandardNotificationBuilder.setSubText(mOrigin)`). App không tắt được dòng này, chỉ đổi được địa chỉ cho dễ nhận ra. iPhone chỉ hiện tên app.
+Từ 28/12/2026 app nằm ở https://lyson-go.web.app (Firebase Hosting, gói miễn phí). Địa chỉ cũ `duongthinhls93-sudo.github.io/lyson-go` vẫn chạy và mời khách chuyển sang.
 
-- Cách 1: tên miền riêng, trỏ về GitHub Pages.
-- Cách 2: lập một tổ chức trên GitHub mang tên app, miễn phí.
-- Nên đổi trước khi in mã QR và mời khách, vì khách phải bật lại thông báo và đưa app ra màn hình chính lần nữa. Dữ liệu chỉ lưu trong máy không tự chuyển sang địa chỉ mới.
-- Nơi cần sửa: `git grep github.io`, đường dẫn gốc trong `tools/build_web.sh`, tên miền được phép đăng nhập trong Firebase, trang chuyển hướng ở địa chỉ cũ.
+Lý do đổi: trên Android, Chrome luôn in địa chỉ trang vào thông báo, kể cả khi app đã đưa ra màn hình chính (mã nguồn Chromium, `StandardNotificationBuilder.setSubText(mOrigin)`). App không tắt được dòng này. Muốn thông báo không có địa chỉ nào thì phải làm app Android cài từ file hoặc Google Play.
+
+- `tools/deploy_web.sh` đưa bản mới lên cả hai nơi. Phần Firebase chạy trong GitHub Actions (`deploy-hosting.yml`).
+- Hạn mức miễn phí: 360 MB tải về mỗi ngày. Giọng đọc và bản đồ tải về máy đã lấy từ GitHub Pages để đỡ tốn, nên chưa được tắt trang cũ.
+- Đăng nhập Google ở địa chỉ mới cần chủ app thêm `https://lyson-go.web.app/` vào "Authorized redirect URIs" trên Google Cloud.
+- Khi không còn máy nào nhận tin ở địa chỉ cũ: đổi `APP_URL` trong `tools/send_push.js`.
+- Đông khách thì mua tên miền riêng, hoặc chuyển Firebase sang gói trả theo lượng dùng.

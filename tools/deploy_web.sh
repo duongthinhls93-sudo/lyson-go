@@ -19,3 +19,6 @@ git -C "$site" add -A
 git -C "$site" commit -qm "$message"
 git -C "$site" push -q origin HEAD:gh-pages
 git -C "$site" log -1 --oneline
+# Cùng bản đó đưa lên https://lyson-go.web.app. Chạy trong GitHub Actions, nơi có khoá Firebase.
+gh api -X POST 'repos/{owner}/{repo}/actions/workflows/deploy-hosting.yml/dispatches' -f ref=main
+echo "Đã gọi việc đưa lên lyson-go.web.app"

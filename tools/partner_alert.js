@@ -21,13 +21,13 @@ const CATEGORY = { stay: 'lưu trú', eat: 'ăn uống', tour: 'tour', bike: 'th
 /** Soạn tin từ các yêu cầu chưa báo, cũ trước mới sau. */
 function compose(requests) {
   const names = requests.map(r => r.name.replace(/\s+/g, ' ').trim().slice(0, 60));
-  const rest = 'muốn tự cập nhật thông tin trong app. Bấm để xem và duyệt.';
+  const rest = 'Bấm để duyệt.';
   if (names.length === 1) {
     const kind = CATEGORY[requests[0].category];
-    return { kind: 'partner', title: 'Có cơ sở gửi yêu cầu', body: `${names[0]}${kind ? ` (${kind})` : ''} ${rest}` };
+    return { kind: 'partner', title: 'Có cơ sở gửi yêu cầu', body: `${names[0]}${kind ? ` (${kind})` : ''}. ${rest}` };
   }
   const shown = names.slice(0, 3).join(', ') + (names.length > 3 ? ` và ${names.length - 3} nơi khác` : '');
-  return { kind: 'partner', title: `Có ${names.length} cơ sở gửi yêu cầu`, body: `${shown} ${rest}` };
+  return { kind: 'partner', title: `Có ${names.length} cơ sở gửi yêu cầu`, body: `${shown}. ${rest}` };
 }
 
 /**

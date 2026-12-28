@@ -27,11 +27,25 @@ async function hashOf(buffer) {
   return [...new Uint8Array(digest)].slice(0, 8).map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
+// Bản ở lyson-go.web.app nằm ở gốc địa chỉ và có hạn mức tải mỗi ngày. Giọng đọc, ảnh, mảnh bản đồ
+// tải về máy thì lấy ở kho GitHub Pages trước, không được mới lấy tại chỗ. File nào cũng so mã trước khi lưu.
+const STORE = new URL(scope).pathname === '/' ? 'https://duongthinhls93-sudo.github.io/lyson-go/' : null;
+
 /** Lưu một file nếu đúng nội dung của bản này. Sai (máy chủ chưa kịp đổi bản) thì báo lỗi, không lưu. */
 async function save(path, response) {
   const cache = await caches.open(CACHE);
-  if (!response && (await cache.match(keyOf(path)))) return;
-  const res = response || (await fetch(new URL(encodeURI(path), scope), { cache: 'no-cache' }));
+  if (response) return keep(cache, path, response);
+  if (await cache.match(keyOf(path))) return;
+  const from = (base) => fetch(new URL(encodeURI(path), base), { cache: 'no-cache' }).then((r) => keep(cache, path, r));
+  if (STORE && !FILES[path][2]) {
+    try {
+      return await from(STORE);
+    } catch (_) {}
+  }
+  await from(scope);
+}
+
+async function keep(cache, path, res) {
   if (res.status !== 200) throw new Error(path + ': ' + res.status);
   const body = await res.arrayBuffer();
   if ((await hashOf(body)) !== FILES[path][0]) throw new Error(path + ': sai bản');

@@ -5,7 +5,8 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('node:vm');
 
-const code = fs.readFileSync(path.join(__dirname, '../web/push.js'), 'utf8');
+const read = (name) => fs.readFileSync(path.join(__dirname, '../web', name), 'utf8');
+const code = read('push_look.js') + read('push.js');
 const settle = () => new Promise((r) => setTimeout(r, 20));
 
 /** Một trang giả, đủ những gì push.js cần. */
@@ -75,7 +76,7 @@ test('app đang mở: hiện thông báo, tải lại lịch, giữ đủ dữ l
     ['Lý Sơn Go', 'Chào bạn', 'app-message'],
     ['Có cơ sở gửi yêu cầu', 'Nhà Lan', 'partner-request'],
   ]);
-  assert.equal(p.shown[0].data.FCM_MSG, ferry);
+  assert.deepEqual(JSON.parse(JSON.stringify(p.shown[0].data.FCM_MSG)), ferry);
   assert.equal(p.reloads, 3);
 });
 
@@ -133,31 +134,40 @@ test('chưa cho phép thông báo thì không hiện gì và không lỗi', asyn
   assert.equal(await p.go.lysonPush.noticeEnable(), 'unsupported');
 });
 
-test('app đang đóng: tin nào cũng có logo app, tiếng Anh vẫn giữ logo, các mục khác còn nguyên', async () => {
-  const web = path.join(__dirname, '../web');
-  const shown = [];
-  let english = false;
-  const sw = {
-    URL,
-    location: { href: 'https://vidu.vn/lyson-go/firebase-messaging-sw.js' },
-    importScripts: (...files) => files.forEach((f) => assert.ok(fs.existsSync(path.join(web, f)), f)),
-    registration: { showNotification: async (title, options) => shown.push({ title, ...options }) },
-    lysonPushLanguage: { english: async (d) => (english && d ? { title: d.title_en, body: d.body_en } : null) },
-    firebase: { initializeApp() {}, messaging() {} },
-    addEventListener() {},
-  };
-  sw.self = sw;
-  vm.runInContext(fs.readFileSync(path.join(web, 'firebase-messaging-sw.js'), 'utf8'), vm.createContext(sw));
-  const options = { body: 'B', tag: 'ferry-status', data: { FCM_MSG: ferry } };
-  await sw.registration.showNotification('Lý Sơn Go · Không xuất tàu', options);
-  english = true;
-  await sw.registration.showNotification('Lý Sơn Go · Không xuất tàu', options);
-  assert.deepEqual(shown.map((n) => [n.title, n.body]), [['Lý Sơn Go · Không xuất tàu', 'B'], ['Ferry times changed', '2 ferries']]);
-  for (const n of shown) {
-    assert.deepEqual([n.tag, n.data.FCM_MSG], ['ferry-status', ferry]);
-    for (const [k, file] of [['icon', 'icons/Icon-192.png'], ['badge', 'icons/badge-96.png']]) {
-      assert.equal(n[k], `https://vidu.vn/lyson-go/${file}`);
-      assert.ok(fs.existsSync(path.join(web, file)));
+test('app đang đóng: tin nào cũng có logo app, và mở đúng địa chỉ app đang dùng trên máy', async () => {
+  for (const home of ['https://vidu.vn/lyson-go/', 'https://moi.vn/']) {
+    const shown = [];
+    let english = false;
+    const sw = {
+      URL,
+      location: { href: `${home}firebase-messaging-sw.js` },
+      importScripts: (...files) =>
+        files.forEach((f) => (f === 'push_look.js' ? vm.runInContext(read(f), sw) : assert.ok(read(f)))),
+      registration: { showNotification: async (title, options) => shown.push({ title, ...options }) },
+      lysonPushLanguage: { english: async (d) => (english && d ? { title: d.title_en, body: d.body_en } : null) },
+      firebase: { initializeApp() {}, messaging() {} },
+      addEventListener() {},
+    };
+    sw.self = sw;
+    vm.runInContext(read('firebase-messaging-sw.js'), vm.createContext(sw));
+    const show = (message) =>
+      sw.registration.showNotification('Lý Sơn Go · Không xuất tàu', { body: 'B', tag: 'ferry-status', data: { FCM_MSG: message } });
+    await show(ferry);
+    english = true;
+    await show(ferry);
+    english = false;
+    await show(own);
+    assert.deepEqual(shown.map((n) => [n.title, n.body]), [
+      ['Lý Sơn Go · Không xuất tàu', 'B'], ['Ferry times changed', '2 ferries'], ['Lý Sơn Go · Không xuất tàu', 'B'],
+    ]);
+    // Bấm vào tin thì Firebase mở đường dẫn này. Khác địa chỉ với app thì Firebase bỏ qua, không mở gì.
+    assert.deepEqual(shown.map((n) => n.data.FCM_MSG.fcmOptions.link), [`${home}#/ferry`, `${home}#/ferry`, home]);
+    for (const n of shown) {
+      assert.equal(n.tag, 'ferry-status');
+      for (const [k, file] of [['icon', 'icons/Icon-192.png'], ['badge', 'icons/badge-96.png']]) {
+        assert.equal(n[k], home + file);
+        assert.ok(fs.existsSync(path.join(__dirname, '../web', file)));
+      }
     }
   }
 });

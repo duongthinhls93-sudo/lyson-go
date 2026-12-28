@@ -1,10 +1,12 @@
 import 'dart:convert';
+import '../../../core/data/app_address.dart';
 import 'planner.dart';
 import 'trip_plan.dart';
 
 /// Địa chỉ trong mã QR của chuyến đi. Toàn bộ lịch nằm ngay trong địa chỉ,
 /// không cần máy chủ và không gửi dữ liệu đi đâu.
-const tripShareBase = 'https://duongthinhls93-sudo.github.io/lyson-go/#/trip/join?d=';
+const _joinPage = '#/trip/join?d=';
+const tripShareBase = '$appAddress$_joinPage';
 
 /// Không gửi ngân sách, tiền ăn và ghi chú vé: đó là chuyện riêng của người lập.
 String tripShareUrl(TripPlan p) {
@@ -18,10 +20,7 @@ String tripShareUrl(TripPlan p) {
 }
 
 /// Phần dữ liệu trong mã QR, hoặc null nếu mã không phải chuyến đi của Lý Sơn Go.
-String? tripCodeFromQr(String? raw) {
-  final text = raw?.trim() ?? '';
-  return text.startsWith(tripShareBase) ? text.substring(tripShareBase.length) : null;
-}
+String? tripCodeFromQr(String? raw) => afterPage(raw, _joinPage);
 
 /// Nhiều nơi quá thì mã QR dày, máy khó quét.
 const maxSharedPlaces = 20;

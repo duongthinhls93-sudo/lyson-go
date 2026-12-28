@@ -92,7 +92,9 @@ void main() {
 
   test('mã QR: nhận mã của app, từ chối mã lạ', () {
     // Địa chỉ đã in ra bảng: nếu dòng này hỏng thì các bảng đã in sẽ hỏng theo.
-    expect(listenUrl('sight_tovo'), 'https://duongthinhls93-sudo.github.io/lyson-go/#/listen/sight_tovo');
+    expect(listenUrl('sight_tovo'), 'https://lyson-go.web.app/#/listen/sight_tovo');
+    // Mã đã in trước khi đổi địa chỉ vẫn quét được.
+    expect(sightIdFromQr('https://duongthinhls93-sudo.github.io/lyson-go/#/listen/sight_tovo'), 'sight_tovo');
     for (final g in audioGuides) {
       expect(sightIdFromQr(listenUrl(g.sightId)), g.sightId);
     }
@@ -105,6 +107,8 @@ void main() {
       'https://example.com/lyson-go/#/listen/sight_tovo',
       'https://duongthinhls93-sudo.github.io.example.com/lyson-go/#/listen/sight_tovo',
       'https://duongthinhls93-sudo.github.io/lyson-go/#/admin',
+      'https://lyson-go.web.app.example.com/#/listen/sight_tovo',
+      'https://lyson-go.web.app/#/admin',
       listenUrl('khong_co'),
       '$listenBaseUrl../admin',
     ]) {

@@ -69,12 +69,12 @@ test('mỗi yêu cầu chỉ báo một lần, gửi lại yêu cầu khác thì
   const s = fakeServer();
   assert.deepEqual(await s.run(), []);
   s.ask('u1', 'Nhà  Lan\n', '2026-12-24T04:00:00Z');
-  assert.deepEqual(await s.run(), ['Lý Sơn Go · Có cơ sở gửi yêu cầu: Nhà Lan (lưu trú) muốn tự cập nhật thông tin trong app. Bấm để xem và duyệt.']);
+  assert.deepEqual(await s.run(), ['Lý Sơn Go · Có cơ sở gửi yêu cầu: Nhà Lan (lưu trú). Bấm để duyệt.']);
   assert.deepEqual(await s.run(), []);
   s.ask('u2', 'Quán Bé', '2026-12-24T04:30:00Z', 'eat');
   s.ask('u3', 'Tour Tám', '2026-12-24T04:20:00Z', 'tour');
   // Yêu cầu cũ còn chờ thì không nhắc lại; cái gửi trước đứng trước.
-  assert.deepEqual(await s.run(), ['Lý Sơn Go · Có 2 cơ sở gửi yêu cầu: Tour Tám, Quán Bé muốn tự cập nhật thông tin trong app. Bấm để xem và duyệt.']);
+  assert.deepEqual(await s.run(), ['Lý Sơn Go · Có 2 cơ sở gửi yêu cầu: Tour Tám, Quán Bé. Bấm để duyệt.']);
   s.docs.delete('partner_requests/u1');
   assert.deepEqual(await s.run(), []);
   s.ask('u1', 'Nhà Lan', '2026-12-24T06:00:00Z');
@@ -155,8 +155,8 @@ test('khoá hỏng thì báo lỗi mà không in đoạn khoá nào', async () =
 test('nhiều yêu cầu thì gọn lại, bấm vào mở trang duyệt', () => {
   const many = ['A', 'B', 'C', 'D', 'E'].map((name, i) => ({ doc: `x/u${i}`, name, category: 'lạ', created_at: `${i}` }));
   const alert = compose(decide(many, {}).fresh);
-  assert.equal(alert.body, 'A, B, C và 2 nơi khác muốn tự cập nhật thông tin trong app. Bấm để xem và duyệt.');
-  assert.match(compose([many[0]]).body, /^A muốn/);
+  assert.equal(alert.body, 'A, B, C và 2 nơi khác. Bấm để duyệt.');
+  assert.match(compose([many[0]]).body, /^A\. Bấm để duyệt\.$/);
   const m = buildMessage(alert, { token: 'x' }).message;
   assert.deepEqual([m.data.type, m.webpush.notification.tag], ['partner_request', 'partner-request']);
   assert.match(m.webpush.fcm_options.link, /#\/admin\/partners$/);
