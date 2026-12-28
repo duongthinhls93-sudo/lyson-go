@@ -1,16 +1,16 @@
 {
   "source": "cangsaky.com.vn",
-  "scraped_at": "2026-12-28T10:16:13.215Z",
+  "scraped_at": "2026-12-28T10:46:08.085Z",
   "sea_status": {
-    "updated_at": "2026-12-28T10:16:13.215Z",
+    "updated_at": "2026-12-28T10:46:08.085Z",
     "suspended_until": null,
     "resume_estimate": "Ngày 29/12/2026",
     "notice_image": "https://cangsaky.com.vn/uploads/banners/8e722c08-29f1-4fc2-a654-6b7c17d183c5.png",
     "level": "suspended",
     "message": "Cảng thông báo không xuất tàu",
-    "detail": "Cảng Sa Kỳ thông báo không xuất tàu từ ngày 28/12/2026, cho đến khi có thông báo mới. Dự kiến sẽ có tàu vào ngày 29/12/2026. Cần kiểm tra lại với cảng Sa Kỳ trước khi đi. Bấm \"Xem thông báo của cảng Sa Kỳ\" để xem bản gốc.",
+    "detail": "Cảng Sa Kỳ thông báo không xuất tàu từ ngày 28/12/2026, cho đến khi có thông báo mới. Dự kiến sẽ có tàu vào ngày 29/12/2026. Cảng chưa đăng thông báo chạy lại. Cần kiểm tra lại với cảng Sa Kỳ trước khi đi. Bấm \"Xem thông báo của cảng Sa Kỳ\" để xem bản gốc.",
     "message_en": "Ferries are not running",
-    "detail_en": "Sa Kỳ port says ferries are not running from 28 Dec 2026, until further notice. Ferries are expected to run again on 29 Dec 2026. Please check with Sa Kỳ port before you travel.",
+    "detail_en": "Sa Kỳ port says ferries are not running from 28 Dec 2026, until further notice. Ferries are expected to run again on 29 Dec 2026. The port has not posted a restart notice yet. Please check with Sa Kỳ port before you travel.",
     "resume_estimate_en": "29 Dec 2026"
   },
   "port_ban": {
@@ -28,14 +28,7 @@
   },
   "port_resume": null,
   "port_change": null,
-  "port_notices": [
-    {
-      "image": "https://cangsaky.com.vn/uploads/banners/8e722c08-29f1-4fc2-a654-6b7c17d183c5.png",
-      "text": "“Â)“THÔNG BÁO\nTuyến Sa Kỳ - Lý Sơn\nNgày 28/12/2026\n\nKHÔNG XUẤT TÀU\n\nDự kiến hoạt động trở lại vào\n\nngày 29/12/2026.\n\n—\n\nKính mong Quý hành khách, doanh nghiệp và các đơn vị liên quan\nquan tâm, theo dõi các thông báo tiếp theo.\n\na\n\n\n) THôNG BÁo\nTuyến Sa Kỳ - Lý Sơn\nNgày 28/12/2026\n\nKHÔNG XUẤT TÀU\n\nDự kiến hoạt động trở lại vào\n\nngày 29/12/2026.\n\nỊ®\n\nKính mong Quý hành khách, doanh nghiệp và các đơn vị liên quan\nquan tâm, theo dõi các thông báo tiếp theo.\n\n",
-      "kind": "ban",
-      "ocr": 2
-    }
-  ],
+  "port_notices": [],
   "notified": {
     "group": "stop",
     "key": "ban|2026-12-28||2026-12-29",
@@ -75,7 +68,7 @@
           "boat": "An Vĩnh Express 01",
           "duration": "35 phút",
           "price": "180.000đ",
-          "seats": 43
+          "seats": 35
         },
         {
           "depart": "09:30",
@@ -95,7 +88,7 @@
           "boat": "An Vĩnh Express",
           "duration": "45 phút",
           "price": "180.000đ",
-          "seats": 96
+          "seats": 90
         },
         {
           "depart": "15:00",
@@ -105,7 +98,7 @@
           "boat": "Siêu Tốc Hòa Bình",
           "duration": "45 phút",
           "price": "180.000đ",
-          "seats": 131
+          "seats": 129
         }
       ],
       "suspended": true,
