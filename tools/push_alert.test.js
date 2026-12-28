@@ -3,7 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 const crypto = require('crypto');
 const { decideAlert } = require('./push_alert');
-const { signJwt, buildMessage, ownMessage } = require('./send_push');
+const { signJwt, buildMessage, ownMessage, deviceLine } = require('./send_push');
 const { buildStatus } = require('./port_status');
 const { nextWait } = require('./watch_port');
 
@@ -262,4 +262,13 @@ test('đang ngừng tàu mà cảng đăng lịch điều chỉnh cho ngày mai:
     { d: 25, hour: 8, notices: [notice('n', CHANGE(25))], days: [day(25, two)] },
   ]);
   assert.deepEqual(sent.map(a => [a.d, a.hour, a.kind]), [[24, 9, 'ban'], [24, 14, 'resume'], [25, 7, 'resume']]);
+});
+
+test('kết quả gửi từng máy: chỉ nói đăng ký bao lâu, không lộ mã máy', () => {
+  const now = Date.parse('2026-12-28T04:00:00Z');
+  const line = (updated_at, result) => deviceLine({ token: 'ma-bi-mat', doc: 'push_tokens/ma-bi-mat', updated_at }, result, now);
+  assert.equal(line('2026-12-28T03:55:00Z', 'ok'), '- Máy đăng ký 5 phút trước: nhận được');
+  assert.equal(line('2026-12-20T04:00:00Z', 'gone'), '- Máy đăng ký 8 ngày trước: mã hết hạn (đã gỡ app hoặc tắt thông báo)');
+  assert.equal(line('', 'UNAVAILABLE'), '- Máy đăng ký không rõ lúc nào: lỗi UNAVAILABLE');
+  assert.ok(!line('2026-12-28T00:00:00Z', 'ok').includes('ma-bi-mat'));
 });

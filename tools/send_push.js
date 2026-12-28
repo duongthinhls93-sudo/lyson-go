@@ -104,7 +104,7 @@ async function listDocs(token, collection, fields) {
 
 /** Các máy trong một danh sách nhận tin: push_tokens (khách) hoặc owner_devices (chủ app). */
 const listTokens = async (token, collection = 'push_tokens') =>
-  (await listDocs(token, collection, ['token'])).filter(d => d.token);
+  (await listDocs(token, collection, ['token', 'updated_at'])).filter(d => d.token);
 
 function buildMessage(alert, target) {
   const { type, tag, page } = KINDS[alert.kind] || FERRY;
@@ -205,6 +205,17 @@ function ownMessage(event) {
   return { kind: 'message', title: APP_NAME, body };
 }
 
+/** Kết quả từng máy, chỉ ghi máy đăng ký đã bao lâu. Nhật ký là công khai nên không in mã máy. */
+function deviceLine(device, result, now = Date.now()) {
+  const minutes = Math.round((now - Date.parse(device.updated_at)) / 60000);
+  const age = !Number.isFinite(minutes) ? 'không rõ lúc nào'
+    : minutes < 120 ? `${Math.max(minutes, 0)} phút trước`
+    : minutes < 2880 ? `${Math.round(minutes / 60)} giờ trước`
+    : `${Math.round(minutes / 1440)} ngày trước`;
+  const state = { ok: 'nhận được', gone: 'mã hết hạn (đã gỡ app hoặc tắt thông báo)' }[result] || `lỗi ${result}`;
+  return `- Máy đăng ký ${age}: ${state}`;
+}
+
 async function main() {
   const own = process.argv.includes('--message');
   const test = own || process.argv.includes('--test');
@@ -224,9 +235,14 @@ async function main() {
     body_en: 'If you can see this, ferry alerts are working.',
   };
   console.log(`Kiểm tra gửi theo chủ đề (không gửi thật): ${await send(token, sample, { topic: TOPIC }, true)}`);
+  // --check hỏi máy chủ xem từng máy còn nhận được không, không máy nào hiện tin.
+  let ok = 0;
+  for (const d of devices) {
+    const result = await send(token, sample, { token: d.token }, !test);
+    if (result === 'ok') ok++;
+    console.log(deviceLine(d, result));
+  }
   if (test) {
-    let ok = 0;
-    for (const d of devices) if ((await send(token, sample, { token: d.token })) === 'ok') ok++;
     console.log(`Đã gửi ${own ? 'tin tự viết' : 'thông báo thử'} tới ${ok}/${devices.length} máy.`);
   }
 }
@@ -238,4 +254,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { FS_BASE, serviceAccount, signJwt, accessToken, listDocs, listTokens, buildMessage, sendToAll, ownMessage, sendAlert };
+module.exports = { FS_BASE, serviceAccount, signJwt, accessToken, listDocs, listTokens, buildMessage, sendToAll, ownMessage, deviceLine, sendAlert };
