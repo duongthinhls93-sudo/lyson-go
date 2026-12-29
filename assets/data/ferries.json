@@ -1,38 +1,21 @@
 {
   "source": "cangsaky.com.vn",
-  "scraped_at": "2026-12-29T16:16:37.908Z",
+  "scraped_at": "2026-12-29T16:46:11.588Z",
   "sea_status": {
-    "updated_at": "2026-12-29T16:16:37.908Z",
+    "updated_at": "2026-12-29T16:46:11.588Z",
     "suspended_until": null,
     "resume_estimate": null,
-    "notice_image": "https://cangsaky.com.vn/uploads/banners/9285b81d-2d9c-4e15-b019-2214a5df159f.png",
+    "notice_image": null,
     "level": "ok",
     "message": "Tàu chạy theo lịch cảng Sa Kỳ",
-    "detail": "Cảng Sa Kỳ thông báo tàu chạy trở lại từ ngày 29/12/2026. Lịch lấy tự động từ cangsaky.com.vn. Khi biển động, cần kiểm tra lại với cảng Sa Kỳ. Bấm \"Xem thông báo của cảng Sa Kỳ\" để xem bản gốc.",
+    "detail": "Lịch lấy tự động từ cangsaky.com.vn. Khi biển động, cần kiểm tra lại với cảng Sa Kỳ.",
     "message_en": "Ferries are running to schedule",
-    "detail_en": "Sa Kỳ port says ferries are running again from 29 Dec 2026. Times come from cangsaky.com.vn. Please check with Sa Kỳ port before you travel."
+    "detail_en": "Times come from cangsaky.com.vn. Please check with Sa Kỳ port before you travel."
   },
   "port_ban": null,
-  "port_resume": {
-    "image": "https://cangsaky.com.vn/uploads/banners/9285b81d-2d9c-4e15-b019-2214a5df159f.png",
-    "text": "Tuyến Sa Kỳ - Lý Sơn\n\nHE TẢ 29/12/2026\n\nKính mong Quý hành khách, doanh nghiệp và các đơn vị liên quan\nquan tâm, chủ động sắp xếp kế hoạch di lại.\n\n\nTuyến Sa Kỳ - Lý Sơn\n\n(:) novy EEĐNEDTH:\n\n@) TÀU HOẠT ĐỘNG TRỞ LẠI\n\nKính mong Quý hành khách, doanh nghiệp và các đơn vị liên quan\nquan tâm, chủ động sắp xếp kế hoạch đi lại.\n",
-    "ocr": 2,
-    "kind": "resume",
-    "from": "2026-12-29",
-    "until": null,
-    "untilFurtherNotice": false,
-    "summary": "Cảng Sa Kỳ thông báo tàu chạy trở lại từ ngày 29/12/2026",
-    "expected": false
-  },
+  "port_resume": null,
   "port_change": null,
-  "port_notices": [
-    {
-      "image": "https://cangsaky.com.vn/uploads/banners/9285b81d-2d9c-4e15-b019-2214a5df159f.png",
-      "text": "Tuyến Sa Kỳ - Lý Sơn\n\nHE TẢ 29/12/2026\n\nKính mong Quý hành khách, doanh nghiệp và các đơn vị liên quan\nquan tâm, chủ động sắp xếp kế hoạch di lại.\n\n\nTuyến Sa Kỳ - Lý Sơn\n\n(:) novy EEĐNEDTH:\n\n@) TÀU HOẠT ĐỘNG TRỞ LẠI\n\nKính mong Quý hành khách, doanh nghiệp và các đơn vị liên quan\nquan tâm, chủ động sắp xếp kế hoạch đi lại.\n",
-      "kind": "resume",
-      "ocr": 2
-    }
-  ],
+  "port_notices": [],
   "notified": {
     "group": "run",
     "key": "ok",
@@ -120,7 +103,7 @@
           "boat": "Super 2 Biển Đông",
           "duration": "45 phút",
           "price": "180.000đ",
-          "seats": 65
+          "seats": 62
         },
         {
           "depart": "15:00",
