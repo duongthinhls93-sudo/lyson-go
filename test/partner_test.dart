@@ -25,8 +25,8 @@ import 'package:lyson_go/features/booking/data/places.dart';
 import 'package:lyson_go/features/booking/data/sample_places.dart';
 import 'package:lyson_go/features/booking/screens/place_detail_screen.dart';
 import 'package:lyson_go/features/partner/data/partner_access.dart';
-import 'package:lyson_go/features/partner/screens/partner_edit_screen.dart';
 import 'package:lyson_go/features/partner/screens/partner_screen.dart';
+import 'package:lyson_go/features/partner/widgets/place_info_fields.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'account_test.dart' show FakeFirebase;
 import 'package:lyson_go/features/sights/data/nearby_sights.dart';
@@ -184,6 +184,11 @@ void main() {
     expect(formatPhone('+84 912.345.678'), '0912 345 678');
     expect(formatPhone('02553867211'), '0255 3867 211');
     expect(formatPhone('12345'), isNull);
+    // Di động dư một chữ số từng lọt vào app, khách bấm gọi không được.
+    expect(formatPhone('0398 8874 846'), isNull);
+    expect(phoneProblem('0398 8874 846'), contains('số này có 11'));
+    expect(phoneProblem('0912 345 678'), isNull);
+    expect(formatPhone('0255 386 721'), isNull);
     for (final p in samplePlaces.where((p) => p.hasPhone)) {
       expect(formatPhone(p.phone), p.phone);
     }

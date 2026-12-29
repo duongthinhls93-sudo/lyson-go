@@ -221,6 +221,18 @@ class PartnerAdmin {
 
   static Future<void> remove(String email) async =>
       FirestoreRest.deleteDoc(partnerPath(email), await Account.instance.idToken());
+
+  /// Gỡ một cơ sở vừa xoá khỏi mọi người đang quản lý nó.
+  static Future<void> forget(String placeId) async {
+    final token = await Account.instance.idToken();
+    for (final MapEntry(key: email, value: ids) in (await partners() ?? const {}).entries) {
+      if (!ids.contains(placeId)) continue;
+      final left = ids.where((id) => id != placeId);
+      await (left.isEmpty
+          ? FirestoreRest.deleteDoc(partnerPath(email), token)
+          : FirestoreRest.setDoc(partnerPath(email), {'places': left.join(','), 'added_at': _nowIso()}, token));
+    }
+  }
 }
 
 /// Tài liệu cơ sở tự cập nhật, luôn đủ các mục như quy tắc bảo mật yêu cầu.
@@ -242,12 +254,22 @@ Map<String, dynamic> placeInfo({
       'updated_at': _nowIso(),
     };
 
-/// "0379647871" → "0379 647 871". Null nếu không phải số điện thoại Việt Nam.
+/// "0379647871" → "0379 647 871". Null nếu không phải số điện thoại Việt Nam:
+/// di động có 10 số, máy bàn (bắt đầu bằng 02) có 11 số.
 String? formatPhone(String raw) {
   var d = raw.replaceAll(RegExp(r'[\s.\-()]'), '');
   if (d.startsWith('+84')) d = '0${d.substring(3)}';
   final m = RegExp(r'^(0\d{3})(\d{3,4})(\d{3})$').firstMatch(d);
-  return m == null ? null : '${m[1]} ${m[2]} ${m[3]}';
+  return m == null || d.length != (d.startsWith('02') ? 11 : 10) ? null : '${m[1]} ${m[2]} ${m[3]}';
+}
+
+/// Lời báo khi số điện thoại sai. Null nếu số đúng.
+String? phoneProblem(String raw) {
+  if (formatPhone(raw) != null) return null;
+  final d = raw.replaceAll(RegExp(r'\D'), '');
+  return RegExp('^0[35789]').hasMatch(d) && d.length != 10
+      ? 'Số di động có 10 chữ số, số này có ${d.length}. Bạn xem lại.'
+      : 'Nhập đúng số điện thoại, ví dụ 0912 345 678.';
 }
 
 /// Thông tin đang hiện của cơ sở, dạng sẵn sàng để sửa một phần rồi lưu lại.

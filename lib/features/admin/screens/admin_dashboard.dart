@@ -1,15 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
+import '../../../core/data/service_kinds.dart';
 import '../../../core/services/account.dart';
 import '../../../core/services/firebase_rest.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/icon_tile.dart';
+import '../../../core/widgets/pressable.dart';
 import '../../auth/widgets/login_form.dart';
 import '../../booking/data/ferry_service.dart';
+import '../../booking/data/places.dart';
+import '../../booking/data/sample_places.dart';
 import '../../partner/data/partner_access.dart';
 import '../../reviews/data/reviews.dart';
+import '../data/place_gaps.dart';
 import '../widgets/admin_access.dart';
+import 'admin_places_screen.dart';
 
 class AdminDashboard extends StatefulWidget {
   const AdminDashboard({super.key});
@@ -28,6 +34,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
     _auth.addListener(_onAuth);
     _auth.refresh();
     PartnerAdmin.count();
+    Places.instance.refresh(force: true);
     _countReports();
     _loadData();
   }
@@ -89,7 +96,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
                   _buildHeader(),
                   const SizedBox(height: 20),
                   if (_auth.rulesReady == false ||
-                      (_auth.isOwner && [_auth.partnersReady, _auth.cardsReady, _auth.alertsReady, _auth.reviewsReady, _auth.kindsReady].contains(false))) ...[
+                      (_auth.isOwner && [_auth.partnersReady, _auth.cardsReady, _auth.alertsReady, _auth.reviewsReady, _auth.kindsReady, _auth.editsReady].contains(false))) ...[
                     const UpdateRulesCard(),
                     const SizedBox(height: 20),
                   ],
@@ -102,12 +109,9 @@ class _AdminDashboardState extends State<AdminDashboard> {
                   const SizedBox(height: 10),
                   _buildSeaStatusCard(),
                   const SizedBox(height: 20),
-                  _sectionTitle('Bản đồ'),
-                  const SizedBox(height: 4),
-                  const Text(
-                    'Thêm ATM, tiệm thuốc tây, cây xăng, quán ăn, chỗ ở. Sửa vị trí, số điện thoại, giờ mở cửa.',
-                    style: TextStyle(fontSize: 13, color: AppColors.muted),
-                  ),
+                  const _ServicesCard(),
+                  const SizedBox(height: 20),
+                  _sectionTitle('Bản đồ và điểm đến'),
                   const SizedBox(height: 10),
                   OutlinedButton.icon(
                     onPressed: () => context.push('/admin/map'),
@@ -115,18 +119,11 @@ class _AdminDashboardState extends State<AdminDashboard> {
                     label: const Text('Quản lý điểm trên bản đồ'),
                     style: OutlinedButton.styleFrom(minimumSize: const Size(double.infinity, 48)),
                   ),
-                  const SizedBox(height: 20),
-                  _sectionTitle('Xác minh và ảnh'),
-                  const SizedBox(height: 4),
-                  const Text(
-                    'Gọi kiểm tra rồi đánh dấu đã xác minh. Đưa ảnh thật của cơ sở và điểm đến lên.',
-                    style: TextStyle(fontSize: 13, color: AppColors.muted),
-                  ),
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 8),
                   OutlinedButton.icon(
-                    onPressed: () => context.push('/admin/places'),
-                    icon: const Icon(LucideIcons.badgeCheck, size: 20),
-                    label: const Text('Xác minh và thêm ảnh'),
+                    onPressed: () => context.push('/admin/places?loai=${AdminPlacesScreen.sightTab}'),
+                    icon: const Icon(LucideIcons.imagePlus, size: 20),
+                    label: const Text('Thêm ảnh điểm đến'),
                     style: OutlinedButton.styleFrom(minimumSize: const Size(double.infinity, 48)),
                   ),
                   if (_auth.reviewsReady == true) ...[
@@ -150,24 +147,6 @@ class _AdminDashboardState extends State<AdminDashboard> {
                     ),
                   ],
                   if (_auth.isOwner) ...[
-                    const SizedBox(height: 20),
-                    _sectionTitle('Cơ sở dịch vụ'),
-                    const SizedBox(height: 4),
-                    const Text(
-                      'Duyệt nhà nghỉ, quán ăn, tour, cho thuê xe muốn tự cập nhật thông tin.',
-                      style: TextStyle(fontSize: 13, color: AppColors.muted),
-                    ),
-                    const SizedBox(height: 10),
-                    OutlinedButton.icon(
-                      onPressed: () => context.push('/admin/partners'),
-                      icon: const Icon(LucideIcons.store, size: 20),
-                      label: ValueListenableBuilder(
-                        valueListenable: PartnerAdmin.waiting,
-                        builder: (_, waiting, __) =>
-                            Text(waiting == 0 ? 'Duyệt và quản lý cơ sở' : 'Duyệt cơ sở, $waiting đang chờ'),
-                      ),
-                      style: OutlinedButton.styleFrom(minimumSize: const Size(double.infinity, 48)),
-                    ),
                     const SizedBox(height: 20),
                     _sectionTitle('Người quản trị'),
                     const SizedBox(height: 4),
@@ -500,6 +479,85 @@ class _AdminDashboardState extends State<AdminDashboard> {
             ),
           );
         },
+      ),
+    );
+  }
+}
+
+/// Mọi cơ sở dịch vụ, gom theo loại. Chạm vào một loại để mở danh sách và sửa.
+class _ServicesCard extends StatelessWidget {
+  const _ServicesCard();
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+        listenable: Places.instance,
+        builder: (context, _) {
+          final all = allPlaces;
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text('Cơ sở dịch vụ (${all.length})', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+              const SizedBox(height: 10),
+              Container(
+                decoration: AppCard.box,
+                child: Column(
+                  children: [
+                    for (final (i, c) in placeCategories.indexed) ...[
+                      if (i > 0) const Divider(height: 1, indent: 68),
+                      _row(context, ServiceKind.of(c)!, all.where((p) => p.category == c).toList()),
+                    ],
+                  ],
+                ),
+              ),
+              const SizedBox(height: 10),
+              ElevatedButton.icon(
+                onPressed: () => context.push('/admin/places'),
+                icon: const Icon(LucideIcons.pencil, size: 18),
+                label: const Text('Xem và sửa tất cả cơ sở'),
+              ),
+              if (Account.instance.isOwner) ...[
+                const SizedBox(height: 8),
+                OutlinedButton.icon(
+                  onPressed: () => context.push('/admin/partners'),
+                  icon: const Icon(LucideIcons.store, size: 20),
+                  label: ValueListenableBuilder(
+                    valueListenable: PartnerAdmin.waiting,
+                    builder: (_, waiting, __) =>
+                        Text(waiting == 0 ? 'Duyệt và quản lý chủ cơ sở' : 'Duyệt cơ sở, $waiting đang chờ'),
+                  ),
+                  style: OutlinedButton.styleFrom(minimumSize: const Size(double.infinity, 48)),
+                ),
+              ],
+            ],
+          );
+        },
+      );
+
+  Widget _row(BuildContext context, ServiceKind kind, List<Place> places) {
+    final work = places.where(needsWork).length;
+    return Pressable(
+      onTap: () => context.push('/admin/places?loai=${kind.name}'),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+        child: Row(
+          children: [
+            IconTile(kind.icon, size: 40, color: kind.color, background: kind.background),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(kind.label, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
+                  Text(
+                    places.isEmpty ? 'Chưa có nơi nào' : '${places.length} nơi${work == 0 ? '' : ', $work nơi cần bổ sung'}',
+                    style: TextStyle(fontSize: 13, height: 1.4, color: work == 0 ? AppColors.muted : AppColors.amber),
+                  ),
+                ],
+              ),
+            ),
+            const Icon(LucideIcons.chevronRight, size: 18, color: AppColors.muted),
+          ],
+        ),
       ),
     );
   }

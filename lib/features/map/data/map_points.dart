@@ -73,6 +73,18 @@ class MapPoints extends ChangeNotifier {
   Future<void> remove(MapPoint p, String idToken) =>
       isBuiltIn(p.id) ? _write(p.id, {...p.toJson(), 'hidden': true}, idToken) : restore(p.id, idToken);
 
+  /// Tạm giấu ghim của một cơ sở vừa bỏ khỏi app, giữ lại vị trí để đưa về được.
+  Future<void> hide(MapPoint p, String idToken) => _write(p.id, {...p.toJson(), 'hidden': true}, idToken);
+
+  /// Hiện lại ghim mã [id], hoặc ghim của cơ sở mã [id]. Không có thì thôi.
+  Future<void> show(String id, String idToken) async {
+    for (final e in _docs.entries.toList()) {
+      if (e.value['hidden'] == true && (e.key == id || e.value['place_id'] == id)) {
+        await _write(e.key, {...e.value}..remove('hidden'), idToken);
+      }
+    }
+  }
+
   /// Bỏ phần admin đã sửa: điểm có sẵn trở về như ban đầu.
   Future<void> restore(String id, String idToken) async {
     await FirestoreRest.deleteDoc('$collection/$id', idToken);

@@ -287,10 +287,9 @@ class _PartnerRequestFormState extends State<PartnerRequestForm> {
     'stay': 'Lưu trú', 'eat': 'Ăn uống', 'tour': 'Tour', 'bike': 'Thuê xe', //
     'pharmacy': 'Tiệm thuốc tây', 'fuel': 'Cây xăng',
   };
-  static const _areas = ['An Vĩnh, Đảo Lớn', 'An Hải, Đảo Lớn', 'An Bình, Đảo Bé'];
 
   final _name = TextEditingController(), _phone = TextEditingController();
-  String _category = 'stay', _area = _areas.first;
+  String _category = 'stay', _area = placeAreas.first;
 
   /// Null: chưa chọn. Rỗng: cơ sở mới.
   String? _placeId;
@@ -310,7 +309,7 @@ class _PartnerRequestFormState extends State<PartnerRequestForm> {
     final name = old?.name ?? _name.text.trim();
     if (_placeId == null) return setState(() => _error = 'Chọn cơ sở của bạn.');
     if (name.isEmpty) return setState(() => _error = 'Nhập tên cơ sở.');
-    if (phone == null) return setState(() => _error = 'Nhập đúng số điện thoại, ví dụ 0912 345 678.');
+    if (phone == null) return setState(() => _error = phoneProblem(_phone.text));
     setState(() {
       _busy = true;
       _error = null;
@@ -400,7 +399,7 @@ class _PartnerRequestFormState extends State<PartnerRequestForm> {
             spacing: 8,
             runSpacing: 8,
             children: [
-              for (final a in _areas)
+              for (final a in placeAreas)
                 ChoicePill(label: a, selected: a == _area, onTap: () => setState(() => _area = a)),
             ],
           ),

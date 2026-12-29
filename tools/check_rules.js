@@ -13,7 +13,7 @@ async function user(email, verified = false) {
   return post(`${AUTH}/accounts:signInWithPassword?key=x`, { email, password: 'matkhau-thu', returnSecureToken: true });
 }
 const call = async (method, path, who, data) => {
-  const fields = data && Object.fromEntries(Object.entries(data).map(([k, v]) => [k, Number.isInteger(v) ? { integerValue: `${v}` } : typeof v === 'number' ? { doubleValue: v } : { stringValue: v }]));
+  const fields = data && Object.fromEntries(Object.entries(data).map(([k, v]) => [k, Number.isInteger(v) ? { integerValue: `${v}` } : typeof v === 'number' ? { doubleValue: v } : typeof v === 'boolean' ? { booleanValue: v } : { stringValue: v }]));
   const r = await fetch(`${DB}/${path}`, {
     method,
     headers: { ...json, ...(who ? { Authorization: `Bearer ${who.idToken}` } : {}) },
@@ -221,6 +221,22 @@ const call = async (method, path, who, data) => {
   await expect('cơ sở tự thêm vào app', false, call('PATCH', 'places/c9', lam, place));
   await expect('chủ thêm cơ sở mới', true, call('PATCH', 'places/c9', owner, place));
   await expect('ai cũng đọc cơ sở mới', true, call('GET', 'places'));
+  await expect('ai cũng đọc meta/edits', true, call('GET', 'meta/edits'));
+  const more = { ...place, address: 'Gần chợ', tags: 'Đón cảng · Bữa sáng' };
+  await expect('chủ sửa địa chỉ, điểm nổi bật của cơ sở có sẵn', true, call('PATCH', 'places/h1', owner, more));
+  await expect('chủ ẩn cơ sở có sẵn', true, call('PATCH', 'places/h1', owner, { ...more, hidden: true }));
+  await expect('ẩn mà ghi chữ thay cho đúng hoặc sai', false, call('PATCH', 'places/h1', owner, { ...more, hidden: 'true' }));
+  await expect('địa chỉ quá dài', false, call('PATCH', 'places/h1', owner, { ...more, address: 'x'.repeat(121) }));
+  await expect('điểm nổi bật quá dài', false, call('PATCH', 'places/h1', owner, { ...more, tags: 'x'.repeat(121) }));
+  await expect('cơ sở có mục lạ', false, call('PATCH', 'places/h1', owner, { ...more, email: 'x' }));
+  for (const [n, who] of [['người phụ', helper], ['chủ cơ sở', lam], ['khách', guest], ['chưa đăng nhập', null]]) {
+    await expect(`${n} sửa tên, địa chỉ cơ sở`, false, call('PATCH', 'places/h1', who, more));
+    await expect(`${n} ẩn cơ sở`, false, call('PATCH', 'places/h1', who, { ...more, hidden: true }));
+    await expect(`${n} xoá cơ sở`, false, call('DELETE', 'places/h1', who));
+  }
+  await expect('người phụ sửa số điện thoại, giá', true, call('PATCH', 'place_info/h2', helper, info));
+  await expect('người phụ bỏ ghim trên bản đồ', true, call('DELETE', 'map_points/p7', helper));
+  await expect('chủ xoá cơ sở', true, call('DELETE', 'places/h1', owner));
   await expect('chủ gỡ cơ sở', true, call('DELETE', 'partners/coso@vidu.vn', owner));
   await expect('cơ sở đã gỡ còn sửa', false, call('PATCH', 'place_info/h1', lam, info));
   await expect('cơ sở huỷ yêu cầu', true, call('DELETE', `partner_requests/${lam.localId}`, lam));

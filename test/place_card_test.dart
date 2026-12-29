@@ -28,6 +28,7 @@ import 'package:lyson_go/features/trip/data/planner.dart';
 import 'package:lyson_go/features/trip/data/trip_plan.dart';
 import 'package:lyson_go/features/trip/data/trip_share.dart';
 import 'package:lyson_go/features/trip/screens/trip_screen.dart';
+import 'package:lyson_go/features/admin/screens/admin_place_screen.dart';
 import 'package:lyson_go/features/admin/screens/map_points_screen.dart';
 import 'package:lyson_go/features/sights/data/nearby_sights.dart';
 import 'package:lyson_go/features/sights/data/sight_photos.dart';
@@ -389,11 +390,11 @@ void main() {
   testWidgets('quản trị đánh dấu xác minh phải xác nhận đã kiểm tra', (t) => run(() async {
         await account.signUp(name: 'Chủ', email: 'chu@vidu.vn', password: 'matkhau123');
         await account.refresh();
-        await show(t, const AdminPlacesScreen(), size: const Size(320, 6000));
+        final first = allPlaces.firstWhere((p) => p.category == 'stay');
+        await show(t, AdminPlaceScreen(id: first.id), size: const Size(320, 6000));
         await t.pump(const Duration(milliseconds: 100));
-        expect(find.byType(PlacePhotoEditor), findsWidgets);
-        final first = (allPlaces.where((p) => p.category == 'stay').toList()..sort((a, b) => a.name.compareTo(b.name))).first;
-        await t.tap(find.text('Đánh dấu đã xác minh').first);
+        expect(find.byType(PlacePhotoEditor), findsOneWidget);
+        await t.tap(find.text('Đánh dấu đã xác minh'));
         await t.pumpAndSettle();
         expect(placeById(first.id)!.verifiedAt, isNull);
         await t.tap(find.text('Đã kiểm tra'));
@@ -474,11 +475,11 @@ void main() {
           expect(t.takeException(), isNull);
         }));
 
-    testWidgets('trang Xác minh và ảnh: điểm chưa có ảnh xếp trước', (t) => run(() async {
+    testWidgets('trang ảnh điểm đến: điểm chưa có ảnh xếp trước', (t) => run(() async {
           await asOwner();
           await show(t, const AdminPlacesScreen(), size: const Size(320, 9000), text: 1.3);
           await t.pump(const Duration(milliseconds: 100));
-          await t.tap(find.text('Điểm đến'));
+          await t.tap(find.text('Ảnh điểm đến'));
           await t.pumpAndSettle();
           final none = sights.where((s) => !s.hasPhoto).length;
           expect(find.textContaining('Còn $none điểm chưa có ảnh'), findsOneWidget);

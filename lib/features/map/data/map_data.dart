@@ -30,6 +30,9 @@ class MapPoint {
   /// Giờ mở cửa dạng "07:00 – 21:00" hoặc "24/24". Rỗng nếu chưa biết.
   final String hours;
 
+  /// Chỉ cơ sở chỉ có trên bản đồ mới dùng: khu vực, địa chỉ, điểm nổi bật do quản trị ghi.
+  final String area, address, tags;
+
   /// Bản tiếng Anh, chỉ điểm có sẵn trong app mới có.
   final ({String name, String description})? english;
 
@@ -43,8 +46,19 @@ class MapPoint {
     this.needsBoat = false,
     this.phone = '',
     this.hours = '',
+    this.area = '',
+    this.address = '',
+    this.tags = '',
     this.english,
   });
+
+  /// Cùng vị trí, đổi phần quản trị sửa ở trang cơ sở.
+  MapPoint withProfile({required String name, required String category, String? area, String? address, String? tags}) =>
+      MapPoint(
+        id: id, name: name, category: category, position: position, description: description, placeId: placeId,
+        needsBoat: needsBoat, phone: phone, hours: hours, english: english,
+        area: area ?? this.area, address: address ?? this.address, tags: tags ?? this.tags, //
+      );
 
   /// Admin sửa điểm có sẵn thì chỉ dùng bản dịch cho phần chữ còn y nguyên.
   MapPoint? get _original => builtInPoints.where((p) => p.id == id).firstOrNull;
@@ -84,6 +98,9 @@ class MapPoint {
         'hours': hours,
         'place_id': placeId ?? '',
         'needs_boat': needsBoat,
+        if (area.isNotEmpty) 'area': area,
+        if (address.isNotEmpty) 'address': address,
+        if (tags.isNotEmpty) 'tags': tags,
       };
 
   /// Null nếu dữ liệu thiếu tên, sai nhóm hoặc nằm ngoài khu vực đảo.
@@ -104,6 +121,9 @@ class MapPoint {
       needsBoat: j['needs_boat'] == true,
       phone: '${j['phone'] ?? ''}',
       hours: '${j['hours'] ?? ''}',
+      area: '${j['area'] ?? ''}',
+      address: '${j['address'] ?? ''}',
+      tags: '${j['tags'] ?? ''}',
     );
   }
 }
