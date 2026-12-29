@@ -9,6 +9,7 @@
 
 const crypto = require('crypto');
 const fs = require('fs');
+const path = require('path');
 
 const PROJECT = 'lyson-go';
 const APP_URL = 'https://duongthinhls93-sudo.github.io/lyson-go/';
@@ -195,6 +196,24 @@ async function sendAlert(alert) {
 }
 
 /**
+ * Ghi lịch tàu vừa đọc vào mục "port" của status/sea trên Firestore, để người bấm thông báo thấy ngay.
+ * App vốn đã đọc tài liệu này (bản tin của quản trị) và chọn bản lịch mới hơn. Các mục của quản trị giữ nguyên.
+ * @returns {Promise<boolean>} false nếu chưa có khoá.
+ */
+async function saveLiveSchedule(data) {
+  const sa = serviceAccount();
+  if (!sa) return false;
+  const { notified, port_notices, ...schedule } = data;
+  const resp = await fetch(`${FS_BASE}/status/sea?updateMask.fieldPaths=port`, {
+    method: 'PATCH',
+    headers: { Authorization: `Bearer ${await accessToken(sa)}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ fields: { port: { stringValue: JSON.stringify(schedule) } } }),
+  });
+  if (!resp.ok) throw new Error(`mã ${resp.status}`);
+  return true;
+}
+
+/**
  * Tin chủ app tự viết. Đọc thẳng từ file sự kiện của GitHub, không qua biến môi trường,
  * vì nhật ký chạy là công khai và sẽ in biến môi trường ra.
  */
@@ -235,6 +254,10 @@ async function main() {
     body_en: 'If you can see this, ferry alerts are working.',
   };
   console.log(`Kiểm tra gửi theo chủ đề (không gửi thật): ${await send(token, sample, { topic: TOPIC }, true)}`);
+  if (!test) {
+    const schedule = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'data', 'ferries.json'), 'utf8'));
+    console.log(`Ghi lịch tàu lên Firebase: ${await saveLiveSchedule(schedule).then(() => 'ok', e => e.message)}`);
+  }
   // --check hỏi máy chủ xem từng máy còn nhận được không, không máy nào hiện tin.
   let ok = 0;
   for (const d of devices) {
@@ -254,4 +277,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { FS_BASE, serviceAccount, signJwt, accessToken, listDocs, listTokens, buildMessage, sendToAll, ownMessage, deviceLine, sendAlert };
+module.exports = { FS_BASE, serviceAccount, signJwt, accessToken, listDocs, listTokens, buildMessage, sendToAll, ownMessage, deviceLine, sendAlert, saveLiveSchedule };

@@ -3,9 +3,11 @@ const test = require('node:test');
 const assert = require('node:assert');
 const crypto = require('crypto');
 const { decideAlert } = require('./push_alert');
-const { signJwt, buildMessage, ownMessage, deviceLine } = require('./send_push');
+const fs = require('fs');
+const path = require('path');
+const { signJwt, buildMessage, ownMessage, deviceLine, saveLiveSchedule } = require('./send_push');
 const { buildStatus } = require('./port_status');
-const { nextWait } = require('./watch_port');
+const { inWatchWindow, noticeMark, needsFull, WATCH_FROM, WATCH_END, FULL_EVERY, PROBE_EVERY } = require('./watch_port');
 
 const trips = [
   { depart: '15:00', from: 'Sa Kỳ', to: 'Lý Sơn' },
@@ -61,21 +63,21 @@ test('chuỗi thật 21–23/12: báo cấm từng ngày, báo dự kiến chạ
     [21, 5, 'Không xuất tàu'],
     [22, 6, 'Không xuất tàu'],
     [22, 14, 'Dự kiến có tàu ngày 23/12'],
-    [23, 6, 'Tàu đã chạy lại'],
+    [23, 6, 'Hôm nay có lịch tàu'],
   ]);
   assert.equal(
     sent[2].body,
     'Đây mới là dự kiến. Cần kiểm tra lại với cảng Sa Kỳ.'
   );
   assert.equal(sent[0].body, 'Từ 21/12 đến khi có thông báo mới. Cần kiểm tra lại với cảng Sa Kỳ.');
-  assert.match(sent[3].body, /Sa Kỳ → Lý Sơn hôm nay: 08:00, 15:00\./);
+  assert.equal(sent[3].body, 'Sa Kỳ → Lý Sơn: 08:00, 15:00. Cảng chưa xác nhận chạy lại. Cần kiểm tra lại với cảng Sa Kỳ.');
   assert.deepEqual(sent.map(a => a.title_en), [
     'No ferries',
     'No ferries',
     'Ferries expected on 23 Dec',
-    'Ferries are running again',
+    'Ferries listed for today',
   ]);
-  assert.match(sent[3].body_en, /today: 08:00, 15:00\./);
+  assert.match(sent[3].body_en, /08:00, 15:00\. Not yet confirmed/);
 });
 
 test('cảng đổi ngày dự kiến: báo lại ngày mới', () => {
@@ -109,12 +111,46 @@ test('dự kiến chạy lại nhưng 5 giờ sáng cảng cấm tiếp: báo c�
   assert.deepEqual(sent.map(a => [a.hour, a.kind]), [[5, 'ban']]);
 });
 
-test('cảng thông báo chắc chắn chạy lại hôm nay: báo ngay, không chờ 6 giờ', () => {
+test('cảng thông báo chắc chắn chạy lại hôm nay: báo ngay, không chờ 5 giờ', () => {
   const sent = replay(
-    [{ d: 23, hour: 5, notices: [notice('e', 'Tàu hoạt động trở lại từ ngày 23/12/2026')], days: [day(23, trips)] }],
+    [{ d: 23, hour: 4, notices: [notice('e', 'Tàu hoạt động trở lại từ ngày 23/12/2026')], days: [day(23, trips)] }],
     { group: 'stop', key: 'ban|2026-12-22|' }
   );
-  assert.deepEqual(sent.map(a => a.kind), ['resume']);
+  assert.deepEqual(sent.map(a => a.title), ['Tàu đã chạy lại']);
+});
+
+test('chuỗi thật sáng 29/12: có lịch thì báo lúc 5 giờ, cảng xác nhận 6:45 thì báo ngay, không báo lặp', () => {
+  const confirm = notice('e', 'Tàu hoạt động trở lại từ ngày 29/12/2026');
+  const days = [day(29, trips), day(30, trips)];
+  const steps = [
+    { d: 29, hour: 3, days }, { d: 29, hour: 4, days }, { d: 29, hour: 5, days }, { d: 29, hour: 6, days },
+    { d: 29, hour: 6, notices: [confirm], days }, { d: 29, hour: 7, notices: [confirm], days }, { d: 29, hour: 12, days },
+    { d: 30, hour: 6, notices: [confirm], days: [day(30, trips)] },
+  ];
+  const sent = replay(steps, { group: 'stop', key: 'ban|2026-12-28||2026-12-29' });
+  assert.deepEqual(sent.map(a => [a.d, a.hour, a.title]), [
+    [29, 5, 'Hôm nay có lịch tàu'],
+    [29, 6, 'Tàu đã chạy lại'],
+  ]);
+  assert.equal(sent[1].body, 'Sa Kỳ → Lý Sơn hôm nay: 08:00, 15:00. Cần kiểm tra lại với cảng Sa Kỳ.');
+});
+
+test('đã báo có lịch mà cảng cấm lại: báo cấm ngay', () => {
+  const days = [day(29, trips)];
+  const sent = replay(
+    [{ d: 29, hour: 5, days }, { d: 29, hour: 6, notices: [notice('d', BAN(29))], days }],
+    { group: 'stop', key: 'ban|2026-12-28||2026-12-29' }
+  );
+  assert.deepEqual(sent.map(a => a.title), ['Hôm nay có lịch tàu', 'Không xuất tàu']);
+});
+
+test('hôm sau cảng mới đăng ảnh chạy lại: không báo lại chuyện cũ', () => {
+  const sent = replay(
+    [{ d: 29, hour: 5, days: [day(29, trips), day(30, trips)] },
+      { d: 30, hour: 6, notices: [notice('e', 'Tàu hoạt động trở lại từ ngày 29/12/2026')], days: [day(30, trips)] }],
+    { group: 'stop', key: 'ban|2026-12-28|' }
+  );
+  assert.equal(sent.length, 1);
 });
 
 test('gửi lỗi thì lần sau gửi lại', () => {
@@ -166,17 +202,49 @@ test('hôm nay còn chờ: app hiện "chưa xuất tàu" và ngày dự kiến'
   assert.equal(s.days[1].suspended, undefined);
 });
 
-test('canh sáng sớm: lượt bắt đầu bất kỳ lúc nào từ 2 giờ đều phủ hết 4–6 giờ', () => {
-  for (let start = 2 * 60; start <= 5 * 60 + 48; start += 7) {
-    const checks = [start];
-    for (let t = start; nextWait(t) != null; ) checks.push((t += nextWait(t)));
-    const inBusy = checks.filter(t => t >= Math.max(240, start) && t <= 360);
-    for (let i = 1; i < inBusy.length; i++) assert.ok(inBusy[i] - inBusy[i - 1] <= 10);
-    if (start < 230) assert.ok(inBusy[0] <= 250, `bắt đầu ${start}`);
-    assert.ok(checks.at(-1) >= 7 * 60 && checks.length < 30);
-  }
-  assert.equal(nextWait(8 * 60), null);
-  assert.equal(nextWait(60), null);
+test('canh sáng sớm: cảng đăng lúc nào từ 3 tới 8 giờ cũng thấy trong 2 phút, chạy không quá giờ cho phép', () => {
+  assert.deepEqual([179, 180, 285, 405, 479, 480].map(inWatchWindow), [false, true, true, true, true, false]);
+  assert.equal(PROBE_EVERY, 2);
+  // Ảnh như cũ thì chưa đọc lại cả trang; đổi ảnh, gỡ ảnh, hoặc đủ 10 phút thì đọc.
+  assert.equal(needsFull('a.png', 'a.png', 2), false);
+  assert.equal(needsFull('b.png', 'a.png', 2), true);
+  assert.equal(needsFull('', 'a.png', 2), true);
+  assert.equal(needsFull('a.png', 'a.png', FULL_EVERY), true);
+  // Trang lỗi thì chờ tới lượt đọc đủ, không coi là cảng gỡ thông báo.
+  assert.equal(needsFull(null, 'a.png', 2), false);
+  const yml = fs.readFileSync(path.join(__dirname, '../.github/workflows/update-ferries.yml'), 'utf8');
+  assert.ok(WATCH_END - WATCH_FROM + 25 <= Number(yml.match(/timeout-minutes: (\d+)/)[1]));
+  // Thiếu dòng này thì lượt xếp hàng chờ dùng dữ liệu cũ và gửi lặp tin đã gửi (sáng 28 và 29/12/2026).
+  assert.match(yml, /actions\/checkout@v4\s+with:[^-]*?\n\s+ref: main\n/);
+});
+
+test('xem nhanh trang cảng: lấy đúng ảnh trong cửa sổ thông báo', () => {
+  const page = popup => `<img src="/uploads/banners/taxi.png"><span class="cal-video-49"></span>${popup}<script></script><img src="/khac.png">`;
+  const box = imgs => `<div class="modal fade" id="modal_popup"><div class="modal-body">${imgs}</div></div>`;
+  assert.equal(noticeMark(page(box('<a href=""><img src="/uploads/banners/9285.png" /></a>'))), '/uploads/banners/9285.png');
+  assert.equal(noticeMark(page(box('<img alt="" src="/b.png"><img src="/a.png">'))), '/a.png /b.png');
+  assert.equal(noticeMark(page(box(''))), '');
+  assert.equal(noticeMark(page('')), '');
+  assert.equal(noticeMark('<title>Just a moment...</title>'), null);
+});
+
+test('ghi lịch mới lên Firebase: chỉ thêm mục port, không đụng bản tin của quản trị', async t => {
+  const { privateKey } = crypto.generateKeyPairSync('rsa', { modulusLength: 2048 });
+  const calls = [];
+  t.mock.method(globalThis, 'fetch', async (url, opts) => {
+    calls.push([url, opts]);
+    return { ok: true, status: 200, json: async () => ({ access_token: 'q' }) };
+  });
+  assert.equal(await saveLiveSchedule({}), false);
+  process.env.FIREBASE_SERVICE_ACCOUNT = JSON.stringify({
+    client_email: 'x@lyson-go.iam.gserviceaccount.com', private_key: privateKey.export({ type: 'pkcs8', format: 'pem' }),
+  });
+  t.after(() => delete process.env.FIREBASE_SERVICE_ACCOUNT);
+  assert.equal(await saveLiveSchedule({ scraped_at: 't', days: [], notified: { key: 'ok' }, port_notices: [1] }), true);
+  const [url, { method, body }] = calls.at(-1);
+  assert.match(url, /\/documents\/status\/sea\?updateMask\.fieldPaths=port$/);
+  assert.equal(method, 'PATCH');
+  assert.deepEqual(JSON.parse(JSON.parse(body).fields.port.stringValue), { scraped_at: 't', days: [] });
 });
 
 test('JWT ký đúng bằng khoá tài khoản dịch vụ', () => {

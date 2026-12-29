@@ -329,6 +329,19 @@ class FerryService {
   static DateTime? _adminSeaFetchedAt;
   static const _adminSeaKey = 'admin_sea_status';
 
+  /// Lịch tàu máy chủ ghi kèm bản tin này ngay trước khi gửi thông báo đẩy. File trên GitHub
+  /// có thể còn là bản cũ tới 5 phút, nên người bấm thông báo cần bản này mới thấy đúng.
+  static String? _live;
+
+  /// Dùng [live] nếu mới hơn [schedule], và lưu lại để mất mạng vẫn còn.
+  @visibleForTesting
+  static FerrySchedule withLive(FerrySchedule schedule, String? live) {
+    final newer = live == null ? null : _parse(live);
+    if (newer == null || identical(_newer(schedule, newer), schedule)) return schedule;
+    StorageService.setString(_cacheKey, live!);
+    return _cache = newer;
+  }
+
   static Future<void>? _adminInflight;
 
   static Future<void> _refreshAdminSea({bool force = false}) {
@@ -345,6 +358,7 @@ class FerryService {
   static Future<void> _fetchAdminSea() async {
     final doc = await FirestoreRest.getDoc('status/sea');
     if (doc != null) {
+      _live = doc['port'] as String?;
       _adminSea = SeaStatus.fromJson(doc);
       _adminSeaFetchedAt = DateTime.now();
       StorageService.setString(_adminSeaKey, jsonEncode(_adminSea!.toJson()));
@@ -384,7 +398,7 @@ class FerryService {
       _loadSchedule(forceRefresh: forceRefresh),
       _refreshAdminSea(force: forceRefresh),
     ]);
-    return _withLatestSea(_fromToday(results[0] as FerrySchedule));
+    return _withLatestSea(_fromToday(withLive(results[0] as FerrySchedule, _live)));
   }
 
   static Future<FerrySchedule> _loadSchedule({bool forceRefresh = false}) {

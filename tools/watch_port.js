@@ -6,26 +6,32 @@
 //                                       liên tục tới hết giờ, ngoài giờ thì một lần
 //   thêm --no-git, --no-push để thử trên máy
 //
-// Cảng thường đăng tin mới khoảng 4–6 giờ sáng. GitHub hay chạy trễ hoặc bỏ lượt hẹn
-// giờ, nên lượt nào bắt đầu từ 2 giờ sáng sẽ ở lại canh, không phụ thuộc lượt sau.
+// Cảng thường đăng tin mới khoảng 4–7 giờ sáng (29/12/2026 là 6:45). GitHub hay chạy trễ
+// hoặc bỏ lượt hẹn giờ, nên lượt nào bắt đầu từ 3 giờ sáng sẽ ở lại canh tới 8 giờ.
+// Trong lúc canh: 2 phút xem ảnh thông báo một lần, có ảnh mới thì đọc và báo ngay.
 
 const fs = require('fs');
 const path = require('path');
 const { spawnSync, execFileSync } = require('child_process');
 const { decideAlert } = require('./push_alert');
-const { sendAlert } = require('./send_push');
+const { sendAlert, saveLiveSchedule } = require('./send_push');
 
 const ROOT = path.join(__dirname, '..');
 const FILE = path.join(ROOT, 'assets', 'data', 'ferries.json');
 
 const MIN = 60e3;
-// Phút trong ngày, giờ Việt Nam.
-const WATCH_FROM = 2 * 60;
-const BUSY_FROM = 3 * 60 + 50;
-const WATCH_END = 7 * 60;
-const BUSY_EVERY = 10;
-const QUIET_EVERY = 60;
-/** GitHub lưu tạm ferries.json tới 5 phút: chờ để người bấm thông báo thấy đúng dữ liệu mới. */
+// Phút trong ngày, giờ Việt Nam. Từ 3 giờ tới 8 giờ là 300 phút, phải ngắn hơn timeout-minutes
+// trong update-ferries.yml.
+const WATCH_FROM = 3 * 60;
+const WATCH_END = 8 * 60;
+/** Đọc lại cả lịch chuyến. */
+const FULL_EVERY = 10;
+/** Chỉ xem cảng có đổi ảnh thông báo không: một lần tải trang, không mở trình duyệt. */
+const PROBE_EVERY = 2;
+/**
+ * GitHub lưu tạm ferries.json tới 5 phút. Chỉ phải chờ khi không ghi được lịch mới vào Firebase,
+ * để người bấm thông báo không thấy dữ liệu cũ.
+ */
 const CACHE_WAIT = 5 * MIN;
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -36,12 +42,30 @@ function inWatchWindow(minutes) {
   return minutes >= WATCH_FROM && minutes < WATCH_END;
 }
 
-/** Số phút chờ tới lần kiểm tra sau; null khi hết giờ canh. */
-function nextWait(minutes) {
-  if (!inWatchWindow(minutes)) return null;
-  if (minutes < BUSY_FROM) return Math.min(QUIET_EVERY, BUSY_FROM - minutes);
-  return BUSY_EVERY;
+/**
+ * Các ảnh trong cửa sổ thông báo của trang cảng, nối thành một chuỗi để so với lần trước.
+ * Rỗng khi cảng không đăng gì; null khi không phải trang cảng (trang lỗi, trang chặn).
+ */
+function noticeMark(html) {
+  if (!html.includes('cal-video-49')) return null;
+  const at = html.indexOf('id="modal_popup"');
+  if (at < 0) return '';
+  const popup = html.slice(at).split('<script', 1)[0];
+  return [...popup.matchAll(/<img[^>]*?\ssrc="([^"]+)"/g)].map(m => m[1]).sort().join(' ');
 }
+
+async function probe() {
+  try {
+    const resp = await fetch('https://cangsaky.com.vn/', { signal: AbortSignal.timeout(20000) });
+    return resp.ok ? noticeMark(await resp.text()) : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Đã tới lúc đọc lại cả trang chưa: cảng vừa đổi ảnh thông báo, hoặc đủ 10 phút. */
+const needsFull = (mark, seen, minutesSince) =>
+  minutesSince >= FULL_EVERY || (mark != null && mark !== seen);
 
 const readJson = () => JSON.parse(fs.readFileSync(FILE, 'utf8'));
 const writeJson = d => fs.writeFileSync(FILE, JSON.stringify(d, null, 2) + '\n', 'utf8');
@@ -83,7 +107,11 @@ async function checkOnce({ useGit, usePush }) {
   if (alert) {
     console.log(`Thông báo: ${alert.title} — ${alert.body}`);
     if (!usePush) return true;
-    if (useGit) await sleep(CACHE_WAIT);
+    const live = await saveLiveSchedule(data).catch(e => {
+      console.log(`Không ghi được lịch mới vào Firebase: ${e.message}`);
+      return false;
+    });
+    if (!live && useGit) await sleep(CACHE_WAIT);
     let sent = false;
     try {
       sent = await sendAlert(alert);
@@ -110,20 +138,31 @@ async function main() {
   if (opts.useGit && !process.env.GITHUB_ACTIONS) {
     throw new Error('Ngoài GitHub Actions phải thêm --no-git');
   }
+  const watch = has('--watch');
   let good = 0;
+  let seen = null;
+  let mark = await probe();
+  console.log(mark == null ? 'Xem nhanh trang cảng: không được.' : 'Xem nhanh trang cảng: được.');
   for (;;) {
     console.log(`\n=== ${vnTime().toISOString().slice(0, 16).replace('T', ' ')} giờ Việt Nam ===`);
     const started = Date.now();
     try {
-      if (await checkOnce(opts)) good++;
+      if (await checkOnce(opts)) {
+        good++;
+        seen = mark;
+      }
     } catch (e) {
       console.log(`Lần kiểm tra này lỗi: ${e.message}`);
     }
-    const wait = has('--watch') ? nextWait(vnMinutes()) : null;
-    if (wait == null) break;
-    await sleep(Math.max(MIN, wait * MIN - (Date.now() - started)));
+    do {
+      if (!watch || !inWatchWindow(vnMinutes())) {
+        if (!good) process.exitCode = 1;
+        return;
+      }
+      await sleep(PROBE_EVERY * MIN);
+      mark = await probe();
+    } while (!needsFull(mark, seen, (Date.now() - started) / MIN));
   }
-  if (!good) process.exitCode = 1;
 }
 
 if (require.main === module) {
@@ -133,4 +172,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { inWatchWindow, nextWait };
+module.exports = { inWatchWindow, noticeMark, needsFull, WATCH_FROM, WATCH_END, FULL_EVERY, PROBE_EVERY };

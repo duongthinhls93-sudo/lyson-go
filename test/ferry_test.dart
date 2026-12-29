@@ -1,5 +1,9 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lyson_go/core/services/storage_service.dart';
 import 'package:lyson_go/features/booking/data/ferry_service.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   test('ngày cảng thông báo không xuất tàu thì không hiện chuyến nào', () {
@@ -36,5 +40,24 @@ void main() {
     expect(s.days[0].ferries, isEmpty);
     expect(s.days[1].suspended, isFalse);
     expect(s.days[1].ferries.length, 1);
+  });
+
+  test('bấm thông báo đẩy: dùng lịch máy chủ vừa ghi nếu mới hơn file trên GitHub', () async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    SharedPreferences.setMockInitialValues({});
+    await StorageService.init();
+    String schedule(String at, String level) => jsonEncode({
+          'scraped_at': at,
+          'sea_status': {'level': level, 'message': 'm', 'detail': '', 'updated_at': at},
+          'days': [],
+        });
+    final old = FerrySchedule.fromJson(jsonDecode(schedule('2026-12-29T00:00:00.000Z', 'ok')) as Map<String, dynamic>);
+    final live = schedule('2026-12-29T00:02:00.000Z', 'suspended');
+    expect(FerryService.withLive(old, live).seaStatus.isSuspended, isTrue);
+    expect(StorageService.getString('ferry_schedule_cache'), live);
+    // Bản ghi từ hôm trước, chưa có, hoặc hỏng: giữ lịch đang có.
+    expect(FerryService.withLive(old, schedule('2026-12-28T00:00:00.000Z', 'suspended')), same(old));
+    expect(FerryService.withLive(old, null), same(old));
+    expect(FerryService.withLive(old, '{'), same(old));
   });
 }

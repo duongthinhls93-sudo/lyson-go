@@ -2,7 +2,7 @@
 //
 // So trạng thái tàu bây giờ với TIN ĐÃ BÁO gần nhất (ferries.json → notified),
 // không so với lần lấy lịch trước. Nhờ vậy:
-// - Mỗi tin chỉ báo một lần, dù kiểm tra 10 phút một lần.
+// - Mỗi tin chỉ báo một lần, dù kiểm tra vài phút một lần.
 // - Gửi lỗi thì lần kiểm tra sau gửi lại, không mất tin.
 // - Tàu chạy lại sau nhiều bước trung gian vẫn được báo.
 
@@ -29,8 +29,8 @@ function banText({ from, until, untilFurtherNotice, expectedDate }) {
     : [vi, en];
 }
 
-/** Trước giờ này (giờ Việt Nam) cảng còn có thể đăng lệnh cấm cho hôm nay. */
-const MORNING_NOTICE_HOUR = 6;
+/** Mới chỉ thấy lịch chuyến thì tới giờ này (giờ Việt Nam) mới báo: trước đó cảng còn hay đăng lệnh cấm. */
+const MORNING_NOTICE_HOUR = 5;
 
 /**
  * Trạng thái rút gọn của một bản lịch tàu.
@@ -65,8 +65,8 @@ function todayTrips(schedule, todayIso) {
 }
 
 /**
- * @param {{group:string,key:string,change?:string}|null} notified  tin đã báo gần nhất;
- *   change: lần đổi lịch đã báo
+ * @param {{group:string,key:string,change?:string,unconfirmed?:string}|null} notified  tin đã báo gần nhất;
+ *   change: lần đổi lịch đã báo; unconfirmed: ngày đã báo có lịch tàu mà cảng chưa xác nhận
  * @param {object} next  lịch tàu mới
  * @param {string} todayIso
  * @param {number} vnHour  giờ Việt Nam hiện tại (0–23)
@@ -97,7 +97,11 @@ function decideAlert(notified, next, todayIso, vnHour) {
 function decideRunning(notified, next, todayIso, vnHour) {
   const s = stateOf(next, todayIso);
   const keep = { alert: null, notified };
-  if (!s.key || (notified && notified.key === s.key)) return keep;
+  const resume = next.port_resume;
+  const confirmed = !!resume && !resume.expected && (!resume.from || resume.from <= todayIso);
+  // Sáng nay mới báo "có lịch tàu": cảng ra thông báo chạy lại thì báo thêm một tin.
+  const nowConfirmed = confirmed && s.key === 'ok' && !!notified && notified.unconfirmed === todayIso;
+  if (!s.key || (notified && notified.key === s.key && !nowConfirmed)) return keep;
   const mark = { group: s.group, key: s.key, ...(notified && notified.change ? { change: notified.change } : {}) };
   const check = ' Cần kiểm tra lại với cảng Sa Kỳ.';
   const checkEn = ' Please check with Sa Kỳ port.';
@@ -158,12 +162,21 @@ function decideRunning(notified, next, todayIso, vnHour) {
 
   // Hôm nay có chuyến trở lại.
   if (!notified) return { alert: null, notified: mark };
-  const resume = next.port_resume;
-  const confirmed = !!resume && !resume.expected;
-  // Mới chỉ thấy lịch chuyến (hoặc "dự kiến"): sáng sớm cảng vẫn có thể cấm tàu,
-  // nên chờ hết giờ cảng hay cập nhật rồi mới báo là chạy lại.
+  // Mới chỉ thấy lịch chuyến (hoặc "dự kiến"): sáng sớm cảng vẫn có thể cấm tàu.
   if (!confirmed && vnHour < MORNING_NOTICE_HOUR) return keep;
   const trips = todayTrips(next, todayIso);
+  if (!confirmed) {
+    return {
+      notified: { ...mark, unconfirmed: todayIso },
+      alert: {
+        kind: 'resume',
+        title: 'Hôm nay có lịch tàu',
+        body: `${trips ? `Sa Kỳ → Lý Sơn: ${trips}. ` : ''}Cảng chưa xác nhận chạy lại.${check}`,
+        title_en: 'Ferries listed for today',
+        body_en: `${trips ? `Sa Kỳ → Lý Sơn: ${trips}. ` : ''}Not yet confirmed by the port.${checkEn}`,
+      },
+    };
+  }
   return {
     notified: mark,
     alert: {

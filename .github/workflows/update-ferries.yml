@@ -4,8 +4,9 @@ name: Update Ferry Schedule
 # cảng báo không xuất tàu, đổi lịch hoặc chạy lại.
 #
 # - Cả ngày: hẹn 2 giờ một lần (GitHub có thể chạy trễ hoặc bỏ lượt).
-# - Sáng sớm (giờ Việt Nam): cảng hay đăng tin khoảng 4–6 giờ. Hẹn nhiều mốc từ 2 giờ;
-#   chỉ cần một mốc chạy được là lượt đó ở lại canh, 10 phút kiểm tra một lần, tới 7:00.
+# - Sáng sớm (giờ Việt Nam): cảng hay đăng tin khoảng 4–7 giờ. Hẹn nhiều mốc; chỉ cần một mốc
+#   chạy được từ 3 giờ là lượt đó ở lại canh tới 8:00: 2 phút xem ảnh thông báo một lần,
+#   10 phút đọc lại cả lịch một lần.
 #
 # Không lấy được lịch thì GIỮ NGUYÊN dữ liệu cũ. Xem tools/watch_port.js.
 on:
@@ -18,7 +19,7 @@ on:
   workflow_dispatch:
     inputs:
       watch:
-        description: 'Nếu đang sáng sớm (2:00–7:00) thì ở lại canh tới 7:00'
+        description: 'Nếu đang sáng sớm (3:00–8:00) thì ở lại canh tới 8:00'
         type: boolean
         default: false
       push_check:
@@ -44,6 +45,10 @@ jobs:
     timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Lấy bản mới nhất lúc bắt đầu chạy. Mặc định GitHub lấy bản lúc lượt này được hẹn: lượt
+          # xếp hàng chờ lượt canh sáng sẽ không biết tin nào đã gửi, rồi gửi lặp.
+          ref: main
 
       - uses: actions/setup-node@v4
         with:
