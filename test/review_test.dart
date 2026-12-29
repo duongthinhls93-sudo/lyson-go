@@ -66,7 +66,11 @@ void main() {
           final now = appRouter.routerDelegate.currentConfiguration.uri.path;
           expect(now, isNot(ids[path] ?? path));
           // Trang viết đánh giá quay về đúng cơ sở đang xem.
-          expect(['/home', '/account', '/admin', '/itinerary', if (path == '/review/:id') '/place/h1'], contains(now));
+          expect([
+            '/home', '/account', '/admin', '/itinerary', //
+            if (path == '/review/:id') '/place/h1',
+            if (path.startsWith('/admin/place')) '/admin/places',
+          ], contains(now));
         }, () => MockClient((_) async => http.Response('', 503)));
         await tester.pumpWidget(const SizedBox());
         await tester.pump(const Duration(minutes: 1));

@@ -43,7 +43,12 @@ class PlaceSheet extends StatelessWidget {
     final hours = place == null ? point.shownHours : (place.hasHours ? place.shownHours : '');
     final open = place == null ? point.isOpen() : isOpenAt(place.hours);
     final phone = place == null ? point.phone : (place.hasPhone ? place.phone : '');
-    final about = point.shownDescription.isNotEmpty ? point.shownDescription : place?.shownDescription ?? sight?.shownSub ?? '';
+    // Cơ sở đã cập nhật thì theo lời của cơ sở, không lấy ghi chú cũ của cái ghim.
+    final about = place?.updatedAt != null
+        ? place!.shownDescription
+        : point.shownDescription.isNotEmpty
+            ? point.shownDescription
+            : place?.shownDescription ?? sight?.shownSub ?? '';
     final detail = place != null ? '/place/${place.id}' : (sight == null ? null : '/sight/${sight.id}');
     final icon = ColoredBox(
       color: AppColors.tealLight,

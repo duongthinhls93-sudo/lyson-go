@@ -15,6 +15,7 @@ import '../../map/data/map_data.dart';
 import '../../map/data/map_focus.dart';
 import '../../map/data/map_points.dart';
 import '../../map/widgets/place_marker.dart';
+import '../../partner/data/partner_access.dart' show phoneProblem;
 import '../../sights/data/nearby_sights.dart';
 import '../../sights/data/sights.dart';
 import '../../../core/widgets/home_leading.dart';
@@ -50,7 +51,10 @@ class _MapPointsScreenState extends State<MapPointsScreen> {
         final allowed = Account.instance.isAdmin;
         final missing =
             allPlaces.where((p) => mapLayers.containsKey(p.category) && pointOf(p.id) == null).toList();
-        final hidden = builtInPoints.where((p) => _points.isHidden(p.id)).toList();
+        // Ghim của cơ sở đã bỏ thì đưa lại ở trang Cơ sở dịch vụ.
+        final hidden = builtInPoints
+            .where((p) => _points.isHidden(p.id) && !Places.instance.isHidden(p.placeId ?? ''))
+            .toList();
         final noPin = sights.where((s) => sightPoint(s) == null && !_points.isHidden(s.id)).toList();
         return Scaffold(
           appBar: AppBar(leading: homeLeading(context, to: '/admin'), title: const Text('Điểm trên bản đồ')),
@@ -164,7 +168,10 @@ class MapPointForm extends StatefulWidget {
 
   /// Thêm vị trí cho một điểm đến đã có bài viết: ghim lấy luôn mã của điểm đó.
   final Sight? sight;
-  const MapPointForm({super.key, this.point, this.place, this.sight});
+
+  /// Mở từ trang sửa cơ sở: chỉ hỏi vị trí, vì tên, số điện thoại, giờ đã sửa ở trang đó.
+  final bool positionOnly;
+  const MapPointForm({super.key, this.point, this.place, this.sight, this.positionOnly = false});
 
   @override
   State<MapPointForm> createState() => _MapPointFormState();
@@ -234,7 +241,7 @@ class _MapPointFormState extends State<MapPointForm> {
         final p = id == null ? null : placeById(id);
         if (p == null) return;
         _name.text = p.name;
-        if (p.hasPhone) _phone.text = p.phone;
+        if (p.hasPhone && phoneProblem(p.phone) == null) _phone.text = p.phone;
         if (parseHours(p.hours) != null) _hours.text = p.hours;
       });
 
@@ -248,6 +255,10 @@ class _MapPointFormState extends State<MapPointForm> {
           : 'Chưa có vị trí. Bấm "Tôi đang đứng ở đây" hoặc dán toạ độ.';
     }
     if (!MapConfig.contains(p)) return 'Vị trí này nằm ngoài đảo Lý Sơn. Kiểm tra lại dãy số.';
+    // Số tổng đài như 1900 xxxx vẫn nhận, chỉ chặn số di động thiếu hoặc dư chữ số.
+    if (!widget.positionOnly && RegExp(r'^\s*0[35789]').hasMatch(_phone.text)) {
+      if (phoneProblem(_phone.text) case final wrong?) return wrong;
+    }
     if (_hours.text.trim().isNotEmpty && parseHours(_hours.text) == null) {
       return 'Giờ mở cửa ghi như sau: 07:00 – 21:00 hoặc 24/24.';
     }
@@ -290,6 +301,9 @@ class _MapPointFormState extends State<MapPointForm> {
       needsBoat: MapConfig.onSmallIsland(_position!),
       phone: _phone.text.trim(),
       hours: _hours.text.trim(),
+      area: _old?.area ?? '',
+      address: _old?.address ?? '',
+      tags: _old?.tags ?? '',
     );
     _run((t) => MapPoints.instance.save(point, t), 'Đã lưu. Khách sẽ thấy trong vòng 6 giờ.');
   }
@@ -327,9 +341,11 @@ class _MapPointFormState extends State<MapPointForm> {
     final p = _position;
     return Scaffold(
       appBar: AppBar(
-        title: Text(_old == null ? 'Thêm điểm' : 'Sửa điểm'),
+        leading: homeLeading(context, to: '/admin/places'),
+        title: Text(widget.positionOnly ? 'Vị trí trên bản đồ' : _old == null ? 'Thêm điểm' : 'Sửa điểm'),
         actions: [
-          if (_old != null)
+          // Cơ sở chỉ có trên bản đồ thì cái ghim chính là cơ sở, bỏ ở trang sửa cơ sở.
+          if (_old != null && !(widget.positionOnly && _old.placeId == null))
             IconButton(
               tooltip: 'Bỏ khỏi bản đồ',
               onPressed: _busy ? null : _delete,
@@ -341,44 +357,49 @@ class _MapPointFormState extends State<MapPointForm> {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
           children: [
-            _label('Loại địa điểm'),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                for (final e in mapLayers.entries)
-                  // Firebase còn quy tắc cũ thì chưa lưu được hai loại mới.
-                  if (Account.instance.kindsReady != false || !utilityCategories.contains(e.key) || e.key == _category)
-                    ChoicePill(
-                    label: e.value.label,
-                    selected: e.key == _category,
-                    onTap: () => setState(() {
-                      if (_category != e.key) _placeId = null;
-                      _category = e.key;
-                    }),
-                  ),
-              ],
-            ),
-            if (places.isNotEmpty) ...[
-              _label('Cơ sở đã có trong app (nếu đúng)'),
-              DropdownButtonFormField<String?>(
-                key: ValueKey(_category),
-                value: places.any((p) => p.id == _placeId) ? _placeId : null,
-                isExpanded: true,
-                items: [
-                  const DropdownMenuItem(child: Text('Không, đây là nơi khác')),
-                  for (final p in places)
-                    DropdownMenuItem(value: p.id, child: Text(p.name, overflow: TextOverflow.ellipsis)),
+            if (widget.positionOnly)
+              Text((_old == null ? widget.place : placeOf(_old))?.name ?? _name.text,
+                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700))
+            else ...[
+              _label('Loại địa điểm'),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final e in mapLayers.entries)
+                    // Firebase còn quy tắc cũ thì chưa lưu được hai loại mới.
+                    if (Account.instance.kindsReady != false || !utilityCategories.contains(e.key) || e.key == _category)
+                      ChoicePill(
+                      label: e.value.label,
+                      selected: e.key == _category,
+                      onTap: () => setState(() {
+                        if (_category != e.key) _placeId = null;
+                        _category = e.key;
+                      }),
+                    ),
                 ],
-                onChanged: _pickPlace,
+              ),
+              if (places.isNotEmpty) ...[
+                _label('Cơ sở đã có trong app (nếu đúng)'),
+                DropdownButtonFormField<String?>(
+                  key: ValueKey(_category),
+                  value: places.any((p) => p.id == _placeId) ? _placeId : null,
+                  isExpanded: true,
+                  items: [
+                    const DropdownMenuItem(child: Text('Không, đây là nơi khác')),
+                    for (final p in places)
+                      DropdownMenuItem(value: p.id, child: Text(p.name, overflow: TextOverflow.ellipsis)),
+                  ],
+                  onChanged: _pickPlace,
+                ),
+              ],
+              _label('Tên'),
+              TextField(
+                controller: _name,
+                maxLength: 60,
+                decoration: const InputDecoration(hintText: 'VD: ATM Agribank'),
               ),
             ],
-            _label('Tên'),
-            TextField(
-              controller: _name,
-              maxLength: 60,
-              decoration: const InputDecoration(hintText: 'VD: ATM Agribank'),
-            ),
             _label('Vị trí', top: 4),
             OutlinedButton.icon(
               onPressed: _locating ? null : _useMyPosition,
@@ -411,16 +432,18 @@ class _MapPointFormState extends State<MapPointForm> {
                         : AppColors.red,
               ),
             ),
-            _label('Số điện thoại (không bắt buộc)'),
-            TextField(controller: _phone, keyboardType: TextInputType.phone, maxLength: 20),
-            _label('Giờ mở cửa (không bắt buộc)', top: 4),
-            TextField(
-              controller: _hours,
-              maxLength: 20,
-              decoration: const InputDecoration(hintText: '07:00 – 21:00 hoặc 24/24'),
-            ),
-            _label('Ghi chú cho khách (không bắt buộc)', top: 4),
-            TextField(controller: _note, maxLines: 3, maxLength: 200),
+            if (!widget.positionOnly) ...[
+              _label('Số điện thoại (không bắt buộc)'),
+              TextField(controller: _phone, keyboardType: TextInputType.phone, maxLength: 20),
+              _label('Giờ mở cửa (không bắt buộc)', top: 4),
+              TextField(
+                controller: _hours,
+                maxLength: 20,
+                decoration: const InputDecoration(hintText: '07:00 – 21:00 hoặc 24/24'),
+              ),
+              _label('Ghi chú cho khách (không bắt buộc)', top: 4),
+              TextField(controller: _note, maxLines: 3, maxLength: 200),
+            ],
             if (_error != null)
               Padding(
                 padding: const EdgeInsets.only(top: 4, bottom: 8),

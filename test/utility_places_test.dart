@@ -10,7 +10,7 @@ import 'package:lyson_go/core/services/language.dart';
 import 'package:lyson_go/core/services/storage_service.dart';
 import 'package:lyson_go/core/theme/app_theme.dart';
 import 'package:lyson_go/features/admin/screens/admin_dashboard.dart';
-import 'package:lyson_go/features/admin/screens/admin_places_screen.dart';
+import 'package:lyson_go/features/admin/screens/admin_place_screen.dart';
 import 'package:lyson_go/features/admin/screens/map_points_screen.dart';
 import 'package:lyson_go/features/booking/data/places.dart';
 import 'package:lyson_go/features/booking/data/sample_places.dart';
@@ -236,11 +236,9 @@ void main() {
 
     testWidgets('trang xác minh: hỏi giờ mở cửa thay vì giá', (t) => run(() async {
           await signIn('chu@vidu.vn');
-          await show(t, const AdminPlacesScreen());
-          await t.tap(find.text('Cây xăng'));
-          await t.pumpAndSettle();
-          expect(find.textContaining('số điện thoại, giờ mở cửa'), findsOneWidget);
-          expect(find.text('Chưa có giờ mở cửa'), findsOneWidget);
+          await show(t, const AdminPlaceScreen(id: 'util_fuel'));
+          expect(find.textContaining('Gọi hỏi tên, số điện thoại, giờ mở cửa'), findsOneWidget);
+          expect(find.textContaining('Giá mỗi'), findsNothing);
           expect(find.text('Mã để khách đánh giá'), findsNothing);
           expect(t.takeException(), isNull);
         }));

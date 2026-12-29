@@ -17,6 +17,9 @@ const placeCategories = ['stay', 'eat', 'tour', 'bike', ...utilityCategories];
 /// Nơi khách ghé khi cần chứ không đặt trước: không có giá, không xếp vào chuyến đi, không chấm sao.
 const utilityCategories = ['pharmacy', 'fuel'];
 
+/// Khu vực để chọn khi thêm cơ sở.
+const placeAreas = ['An Vĩnh, Đảo Lớn', 'An Hải, Đảo Lớn', 'An Bình, Đảo Bé'];
+
 class Place {
   final String id;
   final String name;
@@ -74,15 +77,30 @@ class Place {
     return Place(
       id: id, name: name, category: category, area: area, address: area,
       phone: '', description: '', tags: '', priceRange: missing, hours: '', //
+    ).edited(j);
+  }
+
+  /// Đè phần chủ app sửa: tên, loại, khu vực, địa chỉ, điểm nổi bật.
+  /// Tên, loại, khu vực trống hoặc sai thì giữ cái cũ.
+  Place edited(Map<String, dynamic>? j) {
+    if (j == null) return this;
+    String pick(String key, String old) => switch ('${j[key] ?? ''}'.trim()) { '' => old, final v => v };
+    final kind = pick('category', category), where = pick('area', area);
+    return Place(
+      id: id, name: pick('name', name), category: placeCategories.contains(kind) ? kind : category, area: where,
+      address: j['address'] == null ? address : pick('address', where),
+      tags: j['tags'] == null ? tags : '${j['tags']}'.trim(),
+      phone: phone, description: description, hours: hours, priceRange: priceRange,
+      status: status, statusAt: statusAt, updatedAt: updatedAt, verifiedAt: verifiedAt, photoAt: photoAt, //
     );
   }
 
   /// Cơ sở mới chỉ có trên bản đồ, chưa có giá và giới thiệu.
   static Place onMap(MapPoint p) {
-    final area = p.needsBoat ? 'Đảo Bé' : 'Đảo Lớn';
+    final area = p.area.isNotEmpty ? p.area : (p.needsBoat ? 'Đảo Bé' : 'Đảo Lớn');
     return Place(
-      id: p.id, name: p.name, category: p.category, area: area, address: area,
-      phone: p.phone, description: p.description, tags: '', priceRange: missing, hours: p.hours, //
+      id: p.id, name: p.name, category: p.category, area: area, address: p.address.isEmpty ? area : p.address,
+      phone: p.phone, description: p.description, tags: p.tags, priceRange: missing, hours: p.hours, //
     );
   }
 
@@ -134,7 +152,9 @@ class Place {
 
   /// Đơn vị tính giá: đêm, ngày, người...
   String get priceUnit =>
-      RegExp(r'/ (.+)$').firstMatch(priceRange)?[1] ??
+      RegExp(r'/ (.+)$').firstMatch(priceRange)?[1] ?? unitOf(category);
+
+  static String unitOf(String category) =>
       switch (category) { 'stay' => 'đêm', 'bike' => 'ngày', 'eat' => 'món', _ => 'người' };
 
   // Chữ hiện cho khách theo thứ tiếng đang chọn.

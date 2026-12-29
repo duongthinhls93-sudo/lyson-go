@@ -5,130 +5,261 @@ import '../../../core/data/service_kinds.dart';
 import '../../../core/services/account.dart';
 import '../../../core/services/firebase_rest.dart';
 import '../../../core/theme/app_theme.dart';
-import '../../../core/utils/contact.dart';
+import '../../../core/utils/vi_text.dart';
 import '../../../core/widgets/choice_pill.dart';
 import '../../../core/widgets/home_leading.dart';
+import '../../../core/widgets/icon_tile.dart';
+import '../../../core/widgets/pressable.dart';
 import '../../booking/data/places.dart';
 import '../../booking/data/sample_places.dart';
-import '../../booking/widgets/place_facts.dart' show dateText;
+import '../../map/data/map_points.dart';
 import '../../partner/widgets/place_photo_editor.dart';
-import '../../reviews/screens/place_code_screen.dart';
 import '../../sights/data/sight_photos.dart';
 import '../../sights/data/sights.dart';
+import '../data/place_gaps.dart';
 import '../widgets/admin_access.dart';
+import 'admin_place_screen.dart';
 
-/// Quản trị gọi kiểm tra từng cơ sở, đánh dấu đã xác minh và đưa ảnh lên.
-/// Điểm đến thì chỉ có phần ảnh.
+/// Mọi cơ sở dịch vụ trong app, chạm vào là sửa được mọi thông tin.
+/// Mục cuối là ảnh của các điểm đến.
 class AdminPlacesScreen extends StatefulWidget {
-  const AdminPlacesScreen({super.key});
+  /// Loại mở sẵn: một trong [placeCategories], hoặc [sightTab]. Null là tất cả.
+  final String? category;
+  const AdminPlacesScreen({super.key, this.category});
+
+  static const sightTab = 'sight';
 
   @override
   State<AdminPlacesScreen> createState() => _AdminPlacesScreenState();
 }
 
 class _AdminPlacesScreenState extends State<AdminPlacesScreen> {
-  static const _sight = 'sight';
-  String _category = 'stay';
-  String? _busy, _error;
+  static const _sight = AdminPlacesScreen.sightTab;
+  static const _title = TextStyle(fontSize: 16, fontWeight: FontWeight.w700);
+  final _search = TextEditingController();
+  late String? _category =
+      [...placeCategories, _sight].contains(widget.category) ? widget.category : null;
+  String? _error;
+  bool _busy = false;
 
   @override
   void initState() {
     super.initState();
     Places.instance.refresh(force: true);
+    MapPoints.instance.refresh(force: true);
     Account.instance.refresh();
   }
 
-  Future<void> _set(Place p, bool verified) async {
-    if (verified && !await _sure(p)) return;
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  Future<void> _restore(Place p) async {
     setState(() {
-      _busy = p.id;
+      _busy = true;
       _error = null;
     });
     try {
-      await Places.instance.setVerified(p.id, verified, await Account.instance.idToken());
+      await Places.instance.restore(p.id, await Account.instance.idToken());
     } on FirebaseRestException catch (e) {
-      if (mounted) setState(() => _error = '${p.name}: ${e.messageVi}');
+      if (mounted) _error = '${p.name}: ${e.messageVi}';
     } finally {
-      if (mounted) setState(() => _busy = null);
+      if (mounted) setState(() => _busy = false);
     }
   }
 
-  Future<bool> _sure(Place p) async =>
-      await showDialog<bool>(
-        context: context,
-        builder: (ctx) => AlertDialog(
-          title: const Text('Bạn đã kiểm tra chưa?'),
-          content: Text('Chỉ đánh dấu khi bạn đã gọi hoặc đến ${p.name}, và hỏi đúng ba điều này:\n\n'
-              '· Tên: ${p.name}\n'
-              '· Số điện thoại: ${p.hasPhone ? p.phone : 'chưa có'}\n'
-              '${p.isUtility ? '· Giờ mở cửa: ${p.hasHours ? p.hours : 'chưa có'}' : '· Giá: ${p.hasPrice ? p.priceRange : 'chưa có'}'}'),
-          actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Chưa')),
-            TextButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Đã kiểm tra')),
-          ],
-        ),
-      ) ==
-      true;
-
   @override
-  Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(leading: homeLeading(context, to: '/admin'), title: const Text('Xác minh và ảnh')),
-        body: ListenableBuilder(
-          listenable: Listenable.merge([Places.instance, Account.instance]),
-          builder: (context, _) => switch (Account.instance.role) {
-            AccountRole.owner || AccountRole.helper => _list(),
-            _ => const AdminOnly(),
-          },
-        ),
+  Widget build(BuildContext context) => ListenableBuilder(
+        listenable: Listenable.merge([Places.instance, MapPoints.instance, Account.instance]),
+        builder: (context, _) {
+          final allowed = Account.instance.isAdmin;
+          return Scaffold(
+            appBar: AppBar(
+              leading: homeLeading(context, to: '/admin'),
+              title: Text(_category == _sight ? 'Ảnh điểm đến' : 'Cơ sở dịch vụ'),
+            ),
+            floatingActionButton: Account.instance.isOwner && _category != _sight
+                ? FloatingActionButton.extended(
+                    onPressed: () => AdminPlaceScreen.open(context, category: _category ?? 'stay'),
+                    backgroundColor: AppColors.teal,
+                    foregroundColor: Colors.white,
+                    icon: const Icon(LucideIcons.plus),
+                    label: const Text('Thêm cơ sở'),
+                  )
+                : null,
+            body: allowed ? _list() : const AdminOnly(),
+          );
+        },
       );
 
   Widget _list() {
-    final places = allPlaces.where((p) => p.category == _category).toList()..sort((a, b) => a.name.compareTo(b.name));
-    // Điểm chưa có ảnh xếp trước.
-    final bare = sights.where((s) => !showsPhoto(s)).toList();
-    final spots = _category == _sight ? [...bare, ...sights.where(showsPhoto)] : const <Sight>[];
+    final photos = _category == _sight, words = foldVi(_search.text).trim();
+    final all = allPlaces;
+    int count(String c) => all.where((p) => p.category == c).length;
     return SafeArea(
       child: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 96),
         children: [
-          Text(
-            Account.instance.cardsReady == false
-                ? 'Firebase còn dùng quy tắc cũ nên chưa lưu được ở đây. Chủ app vào trang Quản trị và làm theo thẻ "Cần cập nhật quy tắc bảo mật".'
-                : _category == _sight
-                    ? bare.isEmpty
-                        ? 'Điểm nào cũng đã có ảnh. Bạn có thể thêm ảnh mới hơn.\n${PlacePhotoEditor.sightNote}'
-                        : 'Còn ${bare.length} điểm chưa có ảnh, xếp ở trên. Thêm xong, khách thấy ảnh trong vòng 30 phút.\n${PlacePhotoEditor.sightNote}'
-                    : 'Gọi hỏi tên, số điện thoại, ${utilityCategories.contains(_category) ? 'giờ mở cửa' : 'giá'}. Đúng thì đánh dấu, khách sẽ thấy chữ "Đã xác minh".',
-            style: const TextStyle(fontSize: 14, height: 1.5, color: AppColors.muted),
-          ),
-          const SizedBox(height: 14),
+          if (!photos) ...[
+            TextField(
+              controller: _search,
+              onChanged: (_) => setState(() {}),
+              decoration: InputDecoration(
+                hintText: 'Tìm tên hoặc số điện thoại',
+                prefixIcon: const Icon(LucideIcons.search, size: 20),
+                suffixIcon: _search.text.isEmpty
+                    ? null
+                    : IconButton(
+                        tooltip: 'Xoá chữ đang tìm',
+                        onPressed: () => setState(_search.clear),
+                        icon: const Icon(LucideIcons.x, size: 18),
+                      ),
+              ),
+            ),
+            const SizedBox(height: 12),
+          ],
           Wrap(
             spacing: 8,
             runSpacing: 8,
             children: [
+              ChoicePill(
+                label: 'Tất cả (${all.length})',
+                selected: _category == null,
+                onTap: () => setState(() => _category = null),
+              ),
               for (final c in placeCategories)
                 ChoicePill(
-                  label: ServiceKind.of(c)!.label,
+                  label: '${ServiceKind.of(c)!.label} (${count(c)})',
                   selected: c == _category,
                   onTap: () => setState(() => _category = c),
                 ),
-              ChoicePill(
-                label: 'Điểm đến',
-                selected: _category == _sight,
-                onTap: () => setState(() => _category = _sight),
-              ),
+              ChoicePill(label: 'Ảnh điểm đến', selected: photos, onTap: () => setState(() => _category = _sight)),
             ],
           ),
-          if (_error case final error?) ...[
-            const SizedBox(height: 12),
-            Text(error, style: const TextStyle(fontSize: 14, color: AppColors.red)),
-          ],
           const SizedBox(height: 14),
-          for (final p in places) _card(p),
-          for (final s in spots) _spot(s),
+          if (_error case final error?) ...[
+            Text(error, style: const TextStyle(fontSize: 14, color: AppColors.red)),
+            const SizedBox(height: 12),
+          ],
+          if (photos) ..._sights() else ..._places(all, words),
         ],
       ),
     );
+  }
+
+  bool _matches(Place p, String words) {
+    final digits = words.replaceAll(RegExp(r'\D'), '');
+    return words.isEmpty ||
+        foldVi(p.name).contains(words) ||
+        (digits.length >= 3 && p.phone.replaceAll(' ', '').contains(digits));
+  }
+
+  List<Widget> _places(List<Place> all, String words) {
+    final groups = [
+      for (final c in placeCategories)
+        if (_category == null || _category == c)
+          (c, all.where((p) => p.category == c && _matches(p, words)).toList()..sort((a, b) => a.name.compareTo(b.name))),
+    ];
+    final removed = [
+      for (final p in Places.instance.removed)
+        if ((_category == null || _category == p.category) && _matches(p, words)) p,
+    ];
+    if (groups.every((g) => g.$2.isEmpty) && removed.isEmpty) {
+      return [
+        Text(words.isEmpty ? 'Chưa có cơ sở nào thuộc loại này.' : 'Không có cơ sở nào khớp với "${_search.text.trim()}".',
+            style: const TextStyle(fontSize: 15, height: 1.5)),
+      ];
+    }
+    return [
+      const Text('Chạm vào một cơ sở để sửa tên, giá, số điện thoại, giờ, ảnh, vị trí.',
+          style: TextStyle(fontSize: 14, height: 1.5, color: AppColors.muted)),
+      for (final (c, list) in groups)
+        if (list.isNotEmpty) ...[
+          Padding(
+            padding: const EdgeInsets.fromLTRB(0, 18, 0, 10),
+            child: Text('${ServiceKind.of(c)!.label} (${list.length})', style: _title),
+          ),
+          for (final p in list) _row(p),
+        ],
+      if (removed.isNotEmpty) ...[
+        Padding(
+          padding: const EdgeInsets.fromLTRB(0, 18, 0, 4),
+          child: Text('Đã bỏ khỏi app (${removed.length})', style: _title),
+        ),
+        for (final p in removed)
+          Row(
+            children: [
+              Expanded(child: Text(p.name, style: const TextStyle(fontSize: 15, color: AppColors.muted))),
+              TextButton(onPressed: _busy ? null : () => _restore(p), child: const Text('Đưa lại')),
+            ],
+          ),
+      ],
+    ];
+  }
+
+  Widget _row(Place p) {
+    final kind = ServiceKind.of(p.category)!, gaps = gapsOf(p), wrong = wrongPhone(p);
+    const small = TextStyle(fontSize: 13, height: 1.45, color: AppColors.muted);
+    const alert = TextStyle(fontSize: 13, height: 1.45, fontWeight: FontWeight.w600, color: AppColors.amber);
+    return Padding(
+      key: ValueKey(p.id),
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Pressable(
+        onTap: () => AdminPlaceScreen.open(context, id: p.id),
+        child: Container(
+          padding: const EdgeInsets.all(14),
+          decoration: AppCard.box,
+          child: Row(
+            children: [
+              IconTile(kind.icon, size: 42, color: kind.color, background: kind.background),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(p.name, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
+                    Text(
+                      [
+                        p.area,
+                        if (p.hasPhone && !wrong) p.phone,
+                        if (!p.isUtility && p.hasPrice) p.priceRange,
+                        if (p.isUtility && p.hasHours) p.hours,
+                      ].join(' · '),
+                      style: small,
+                    ),
+                    if (wrong) Text('Số điện thoại sai: ${p.phone}', style: alert),
+                    if (gaps.isNotEmpty) Text('Thiếu ${gaps.join(', ')}', style: alert),
+                    if (p.verifiedAt != null)
+                      Text('Đã xác minh', style: small.copyWith(color: AppColors.teal, fontWeight: FontWeight.w600)),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              const Icon(LucideIcons.pencil, size: 18, color: AppColors.teal),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  List<Widget> _sights() {
+    // Điểm chưa có ảnh xếp trước.
+    final bare = sights.where((s) => !showsPhoto(s)).toList();
+    return [
+      Text(
+        Account.instance.cardsReady == false
+            ? 'Firebase còn dùng quy tắc cũ nên chưa lưu được ở đây. Chủ app vào trang Quản trị và làm theo thẻ "Cần cập nhật quy tắc bảo mật".'
+            : bare.isEmpty
+                ? 'Điểm nào cũng đã có ảnh. Bạn có thể thêm ảnh mới hơn.\n${PlacePhotoEditor.sightNote}'
+                : 'Còn ${bare.length} điểm chưa có ảnh, xếp ở trên. Thêm xong, khách thấy ảnh trong vòng 30 phút.\n${PlacePhotoEditor.sightNote}',
+        style: const TextStyle(fontSize: 14, height: 1.5, color: AppColors.muted),
+      ),
+      const SizedBox(height: 14),
+      for (final s in [...bare, ...sights.where(showsPhoto)]) _spot(s),
+    ];
   }
 
   Widget _spot(Sight s) => Container(
@@ -139,7 +270,7 @@ class _AdminPlacesScreenState extends State<AdminPlacesScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(s.name, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+            Text(s.name, style: _title),
             const SizedBox(height: 4),
             Text(s.area, style: const TextStyle(fontSize: 14, height: 1.5)),
             if (s.hasPhoto && ownPhotoAt(s) == null)
@@ -157,57 +288,4 @@ class _AdminPlacesScreenState extends State<AdminPlacesScreen> {
           ],
         ),
       );
-
-  Widget _card(Place p) {
-    final at = p.verifiedAt;
-    const text = TextStyle(fontSize: 14, height: 1.5);
-    return Container(
-      key: ValueKey(p.id),
-      margin: const EdgeInsets.only(bottom: 14),
-      padding: const EdgeInsets.all(16),
-      decoration: AppCard.box,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(p.name, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
-          const SizedBox(height: 4),
-          Text(
-              p.isUtility
-                  ? (p.hasHours ? p.hours : 'Chưa có giờ mở cửa')
-                  : p.hasPrice
-                      ? p.priceRange
-                      : 'Chưa có giá',
-              style: text),
-          Text(at == null ? 'Chưa xác minh' : 'Đã xác minh ngày ${dateText(at)}',
-              style: text.copyWith(color: at == null ? AppColors.muted : AppColors.teal, fontWeight: FontWeight.w600)),
-          const SizedBox(height: 10),
-          if (p.hasPhone)
-            OutlinedButton.icon(
-              onPressed: () => callPhone(context, p.phone),
-              icon: const Icon(LucideIcons.phone, size: 18),
-              label: Text('Gọi ${p.phone}'),
-            )
-          else
-            const Text('Chưa có số điện thoại', style: text),
-          const SizedBox(height: 8),
-          ElevatedButton(
-            onPressed: _busy != null || Account.instance.cardsReady == false ? null : () => _set(p, true),
-            child: Text(_busy == p.id ? 'Đang lưu' : at == null ? 'Đánh dấu đã xác minh' : 'Vừa kiểm tra lại hôm nay'),
-          ),
-          if (at != null)
-            TextButton(onPressed: _busy != null ? null : () => _set(p, false), child: const Text('Bỏ dấu xác minh')),
-          const Divider(height: 28),
-          if (Account.instance.reviewsReady != false && !p.isUtility) ...[
-            OutlinedButton.icon(
-              onPressed: () => PlaceCodeScreen.open(context, p),
-              icon: const Icon(LucideIcons.qrCode, size: 18),
-              label: const Text('Mã để khách đánh giá'),
-            ),
-            const SizedBox(height: 10),
-          ],
-          PlacePhotoEditor(id: p.id, name: p.name),
-        ],
-      ),
-    );
-  }
 }

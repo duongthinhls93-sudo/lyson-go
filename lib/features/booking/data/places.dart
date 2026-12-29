@@ -34,7 +34,7 @@ class Places extends ChangeNotifier {
   }
   static final instance = Places._();
 
-  /// Cơ sở mới, chỉ chủ app thêm được.
+  /// Cơ sở mới, và phần chủ app sửa cho cơ sở có sẵn. Chỉ chủ app ghi được.
   static const collection = 'places';
 
   /// Phần cơ sở tự sửa, mỗi cơ sở một tài liệu.
@@ -73,9 +73,11 @@ class Places extends ChangeNotifier {
   Iterable<Place> _merge() sync* {
     final pinned = {for (final p in mapPoints) if (p.placeId case final id?) id: p};
     for (final p in [
-      ...samplePlaces,
+      for (final p in samplePlaces)
+        if (!isHidden(p.id)) p.edited(_addedDocs[p.id]),
       for (final e in _addedDocs.entries)
-        if (Place.added(e.key, e.value) case final p?) p,
+        if (!isBuiltIn(e.key))
+          if (Place.added(e.key, e.value) case final p?) p,
     ]) {
       final point = pinned[p.id];
       yield _withInfo(point == null ? p : p.filledFrom(point));
@@ -95,7 +97,22 @@ class Places extends ChangeNotifier {
   /// Giờ đổi ảnh của một cơ sở hoặc điểm đến. Null khi chưa có ảnh.
   String? photoAt(String id) => switch ('${_photoDocs[id]?['updated_at'] ?? ''}') { '' => null, final at => at };
 
-  bool isAdded(String id) => _addedDocs.containsKey(id);
+  /// Cơ sở ghi sẵn trong app. Bỏ thì chỉ ẩn, đưa lại được.
+  static bool isBuiltIn(String id) => samplePlaces.any((p) => p.id == id);
+
+  /// Cơ sở có sẵn mà chủ app đã bỏ.
+  bool isHidden(String id) => _addedDocs[id]?['hidden'] == true;
+
+  /// Nơi chỉ có trên bản đồ: tên và loại nằm ở chính cái ghim.
+  static bool isOnMap(String id) => pointOf(id) != null && pointOf(id)!.placeId == null;
+
+  /// Cơ sở đã bỏ mà còn đưa lại được.
+  List<Place> get removed => [
+        for (final p in samplePlaces)
+          if (isHidden(p.id)) p.edited(_addedDocs[p.id]),
+        for (final p in builtInPoints)
+          if (MapPoints.instance.isHidden(p.id) && p.placeId == null && placeIdOf(p) != null) Place.onMap(p),
+      ];
 
   void _set({
     Map<String, Map<String, dynamic>>? added,
@@ -167,11 +184,62 @@ class Places extends ChangeNotifier {
     _set(added: {..._addedDocs, id: data});
   }
 
-  /// Bỏ phần cơ sở đã sửa. Cơ sở thêm sau thì bỏ hẳn khỏi app.
-  Future<void> reset(String id, String idToken) async {
-    if (isAdded(id)) await FirestoreRest.deleteDoc('$collection/$id', idToken);
-    await FirestoreRest.deleteDoc('$infoCollection/$id', idToken);
-    _set(added: {..._addedDocs}..remove(id), info: {..._infoDocs}..remove(id));
+  /// Lưu tên, loại, khu vực, địa chỉ, điểm nổi bật; cũng dùng để thêm cơ sở mới.
+  /// Địa chỉ và điểm nổi bật để null khi Firebase chưa có quy tắc cho hai mục này.
+  Future<void> saveProfile(String id, String idToken,
+      {required String name, required String category, required String area, String? address, String? tags}) async {
+    final old = placeById(id), pin = pointOf(id);
+    if (pin != null && isOnMap(id)) {
+      return MapPoints.instance
+          .save(pin.withProfile(name: name, category: category, area: area, address: address, tags: tags), idToken);
+    }
+    // Ghim trước, cơ sở sau: lỡ mất mạng giữa chừng thì bấm Lưu lại vẫn đủ cả hai.
+    if (pin != null && old != null && (old.name != name || old.category != category)) {
+      await MapPoints.instance.save(pin.withProfile(name: name, category: category), idToken);
+    }
+    await add(
+      id,
+      {
+        'name': name,
+        'category': category,
+        'area': area,
+        'added_at': '${_addedDocs[id]?['added_at'] ?? DateTime.now().toUtc().toIso8601String()}',
+        if (address != null) 'address': address,
+        if (tags != null) 'tags': tags,
+      },
+      idToken,
+    );
+  }
+
+  /// Bỏ một cơ sở khỏi app. Nơi có sẵn thì ẩn, nơi thêm sau thì xoá hẳn.
+  Future<void> remove(String id, String idToken) async {
+    final p = placeById(id), pin = pointOf(id);
+    if (p == null) return;
+    if (isBuiltIn(id)) {
+      if (pin != null) await MapPoints.instance.hide(pin, idToken);
+      final data = {'name': p.name, 'category': p.category, 'area': p.area, 'added_at': '', ...?_addedDocs[id], 'hidden': true};
+      return add(id, data, idToken);
+    }
+    if (pin != null && isOnMap(id) && MapPoints.isBuiltIn(pin.id)) return MapPoints.instance.remove(pin, idToken);
+    // Xoá phần kèm theo trước. Lỡ mất mạng thì cơ sở vẫn còn trong danh sách để bấm lại.
+    await Future.wait([
+      for (final c in [infoCollection, checksCollection, 'place_photos', 'place_codes'])
+        FirestoreRest.deleteDoc('$c/$id', idToken),
+    ]);
+    if (_addedDocs.containsKey(id)) await FirestoreRest.deleteDoc('$collection/$id', idToken);
+    if (pin != null) await MapPoints.instance.remove(pin, idToken);
+    _set(
+      added: {..._addedDocs}..remove(id),
+      info: {..._infoDocs}..remove(id),
+      checks: {..._checkDocs}..remove(id),
+      photos: {..._photoDocs}..remove(id),
+    );
+  }
+
+  /// Đưa lại cơ sở đã bỏ.
+  Future<void> restore(String id, String idToken) async {
+    if (isBuiltIn(id)) await add(id, {..._addedDocs[id]!}..remove('hidden'), idToken);
+    await MapPoints.instance.show(id, idToken);
   }
 
   @visibleForTesting

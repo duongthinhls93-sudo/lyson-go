@@ -12,6 +12,7 @@ import '../../features/admin/screens/admin_dashboard.dart';
 import '../../features/account/screens/profile_screen.dart';
 import '../../features/admin/screens/admin_people_screen.dart';
 import '../../features/admin/screens/admin_partners_screen.dart';
+import '../../features/admin/screens/admin_place_screen.dart';
 import '../../features/admin/screens/admin_places_screen.dart';
 import '../../features/admin/screens/admin_reviews_screen.dart';
 import '../../features/admin/screens/map_points_screen.dart';
@@ -246,8 +247,9 @@ final appRouter = GoRouter(
     GoRoute(
       parentNavigatorKey: _rootNavigatorKey,
       path: '/admin/places',
-      builder: (_, __) => const AdminPlacesScreen(),
+      builder: (_, s) => AdminPlacesScreen(category: s.uri.queryParameters['loai']),
     ),
+    ...AdminPlaceScreen.routes(_rootNavigatorKey),
     GoRoute(
       parentNavigatorKey: _rootNavigatorKey,
       path: '/admin/reviews',
