@@ -12,9 +12,15 @@ String availabilityText(Availability a, String category) => switch ((a, category
       (Availability.full, 'bike') => say('Hôm nay hết xe', 'None left today'),
       (Availability.open, 'eat') => say('Hôm nay mở cửa', 'Open today'),
       (Availability.full, 'eat') => say('Hôm nay hết bàn', 'Full today'),
+      (Availability.open, 'pharmacy' || 'fuel') => say('Hôm nay mở cửa', 'Open today'),
+      (Availability.full, 'fuel') => say('Hôm nay hết xăng', 'Out of gas today'),
       (Availability.open, _) => say('Hôm nay còn chỗ', 'Places left today'),
       (Availability.full, _) => say('Hôm nay hết chỗ', 'Full today'),
     };
+
+/// Các tình trạng một loại cơ sở báo được. Tiệm thuốc không có chuyện "hết chỗ".
+List<Availability> availabilitiesOf(String category) =>
+    [for (final a in Availability.values) if (a != Availability.full || category != 'pharmacy') a];
 
 /// Nhãn tình trạng do cơ sở tự báo. Không hiện gì khi chưa báo hoặc tin đã qua ngày.
 class AvailabilityBadge extends StatelessWidget {

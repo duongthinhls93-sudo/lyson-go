@@ -61,7 +61,7 @@ class _AdminPlacesScreenState extends State<AdminPlacesScreen> {
           content: Text('Chỉ đánh dấu khi bạn đã gọi hoặc đến ${p.name}, và hỏi đúng ba điều này:\n\n'
               '· Tên: ${p.name}\n'
               '· Số điện thoại: ${p.hasPhone ? p.phone : 'chưa có'}\n'
-              '· Giá: ${p.hasPrice ? p.priceRange : 'chưa có'}'),
+              '${p.isUtility ? '· Giờ mở cửa: ${p.hasHours ? p.hours : 'chưa có'}' : '· Giá: ${p.hasPrice ? p.priceRange : 'chưa có'}'}'),
           actions: [
             TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Chưa')),
             TextButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Đã kiểm tra')),
@@ -98,7 +98,7 @@ class _AdminPlacesScreenState extends State<AdminPlacesScreen> {
                     ? bare.isEmpty
                         ? 'Điểm nào cũng đã có ảnh. Bạn có thể thêm ảnh mới hơn.\n${PlacePhotoEditor.sightNote}'
                         : 'Còn ${bare.length} điểm chưa có ảnh, xếp ở trên. Thêm xong, khách thấy ảnh trong vòng 30 phút.\n${PlacePhotoEditor.sightNote}'
-                    : 'Gọi hỏi tên, số điện thoại, giá. Đúng thì đánh dấu, khách sẽ thấy chữ "Đã xác minh".',
+                    : 'Gọi hỏi tên, số điện thoại, ${utilityCategories.contains(_category) ? 'giờ mở cửa' : 'giá'}. Đúng thì đánh dấu, khách sẽ thấy chữ "Đã xác minh".',
             style: const TextStyle(fontSize: 14, height: 1.5, color: AppColors.muted),
           ),
           const SizedBox(height: 14),
@@ -106,7 +106,7 @@ class _AdminPlacesScreenState extends State<AdminPlacesScreen> {
             spacing: 8,
             runSpacing: 8,
             children: [
-              for (final c in const ['stay', 'eat', 'tour', 'bike'])
+              for (final c in placeCategories)
                 ChoicePill(
                   label: ServiceKind.of(c)!.label,
                   selected: c == _category,
@@ -171,7 +171,13 @@ class _AdminPlacesScreenState extends State<AdminPlacesScreen> {
         children: [
           Text(p.name, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
           const SizedBox(height: 4),
-          Text(p.hasPrice ? p.priceRange : 'Chưa có giá', style: text),
+          Text(
+              p.isUtility
+                  ? (p.hasHours ? p.hours : 'Chưa có giờ mở cửa')
+                  : p.hasPrice
+                      ? p.priceRange
+                      : 'Chưa có giá',
+              style: text),
           Text(at == null ? 'Chưa xác minh' : 'Đã xác minh ngày ${dateText(at)}',
               style: text.copyWith(color: at == null ? AppColors.muted : AppColors.teal, fontWeight: FontWeight.w600)),
           const SizedBox(height: 10),
@@ -191,7 +197,7 @@ class _AdminPlacesScreenState extends State<AdminPlacesScreen> {
           if (at != null)
             TextButton(onPressed: _busy != null ? null : () => _set(p, false), child: const Text('Bỏ dấu xác minh')),
           const Divider(height: 28),
-          if (Account.instance.reviewsReady != false) ...[
+          if (Account.instance.reviewsReady != false && !p.isUtility) ...[
             OutlinedButton.icon(
               onPressed: () => PlaceCodeScreen.open(context, p),
               icon: const Icon(LucideIcons.qrCode, size: 18),

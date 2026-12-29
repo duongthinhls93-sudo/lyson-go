@@ -217,6 +217,7 @@ class PlaceActions extends StatelessWidget {
       if (point == null && place.category != 'tour') say('vị trí trên bản đồ', 'map location'),
     ];
     final zalo = place.hasPhone && hasZalo(place.phone);
+    final trip = this.trip && !place.isUtility;
     final count = [place.hasPhone, zalo, point != null, trip].where((on) => on).length;
     // Một hai nút thì hình và chữ cùng hàng, nhiều hơn thì hình trên chữ dưới cho vừa máy hẹp.
     final flat = count < 3;

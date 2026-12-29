@@ -2,6 +2,7 @@ import '../../../core/l10n/english.dart';
 import '../../../core/services/language.dart';
 import '../../help/data/help_topics.dart';
 import 'chat_ferry.dart' show FerryPart;
+import 'chat_places.dart' show fuelReply;
 import 'chat_reply.dart';
 import 'chat_text.dart';
 
@@ -512,13 +513,12 @@ const knowledgeBase = [
   // --- XĂNG, ATM ---
   KnowledgeEntry(
     keywords: ['xăng', 'đổ xăng', 'cây xăng'],
-    answer: 'Có cây xăng trên Đảo Lớn, cạnh ngã ba phía đông bắc núi Hòn Vung. '
-        'Nên đổ đủ xăng trước khi đi vòng đảo.',
+    reply: _fuel,
     route: '/map?point=util_fuel',
     followUps: ['Thuê xe máy ở đâu?'],
     english: (
       keywords: ['gas', 'petrol', 'fuel', 'gas station', 'petrol station'],
-      answer: 'There is a gas station on the main island, by the junction northeast of Hòn Vung mountain. Fill up before you ride around the island.',
+      answer: '',
       followUps: ['Where can I rent a motorbike?'],
     ),
   ),
@@ -574,3 +574,5 @@ const vietnameseSuggestions = [
   'Đi đâu trên đảo?',
   'Cách dùng app',
 ];
+
+Reply _fuel(Question _) => fuelReply();

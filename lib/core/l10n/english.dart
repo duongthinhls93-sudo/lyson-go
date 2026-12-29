@@ -271,8 +271,11 @@ const englishTexts = <String, String>{
   'Agribank có chi nhánh và cây ATM trên Đảo Lớn. Máy có lúc hết tiền, nhất là cuối tuần và dịp lễ.':
       'Agribank has a branch and an ATM on the main island. It sometimes runs out of cash, mostly on weekends and holidays.',
   'Trạm xăng': 'Gas stations',
-  'Trên Đảo Lớn có cây xăng, xem vị trí ở tab Bản đồ, nhóm Tiện ích. Đổ đầy bình trước khi đi vòng đảo.':
-      'There is gas on the main island. See where on the Map tab, under Useful places. Fill up before you ride around the island.',
+  'Cây xăng': 'Gas station',
+  'Cạnh ngã ba phía đông bắc núi Hòn Vung. Nên đổ đủ xăng trước khi đi vòng đảo.':
+      'By the junction northeast of Hòn Vung mountain. Fill up before you ride around the island.',
+  'Trên Đảo Lớn có cây xăng, xem vị trí ở tab Bản đồ, nhóm Cây xăng. Đổ đầy bình trước khi đi vòng đảo.':
+      'There is gas on the main island. See where on the Map tab, under Gas stations. Fill up before you ride around the island.',
   'Y tế': 'Medical care',
   'Trung tâm Y tế Quân dân y Lý Sơn nằm trên Đảo Lớn, xử lý được cấp cứu cơ bản. Ca nặng sẽ chuyển về đất liền bằng tàu hoặc trực thăng.':
       'The Lý Sơn military-civilian medical center is on the main island and can handle basic emergencies. Serious cases are taken to the mainland by boat or helicopter.',

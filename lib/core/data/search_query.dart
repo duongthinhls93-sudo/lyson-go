@@ -1,3 +1,4 @@
+import '../../features/booking/data/places.dart' show allPlaces;
 import '../../features/map/data/map_data.dart';
 import '../services/language.dart';
 import '../utils/money.dart';
@@ -8,7 +9,7 @@ import '../utils/vi_text.dart';
 typedef Term = ({List<String> words, bool open});
 
 enum _Means {
-  stay, hotel, homestay, eat, bike, motorbike, tour, sight, health, //
+  stay, hotel, homestay, eat, bike, motorbike, tour, sight, health, pharmacy, fuel, //
   smallIsland, mainIsland, cheap, kids,
 
   /// Từ đệm: chỗ, nơi, cho, ở... Bỏ qua khi còn từ khác để tìm.
@@ -35,6 +36,14 @@ const _phrases = <_Means, List<String>>{
   _Means.tour: ['tour', 'tours'],
   _Means.sight: ['tham quan', 'điểm tham quan', 'điểm đến', 'chỗ chơi', 'nơi chơi', 'sight', 'sights', 'attractions'],
   _Means.health: ['bệnh viện', 'trạm y tế', 'phòng khám', 'bác sĩ', 'cấp cứu', 'hospital', 'clinic', 'doctor'],
+  _Means.pharmacy: [
+    'tiệm thuốc tây', 'tiệm thuốc', 'nhà thuốc tây', 'nhà thuốc', 'hiệu thuốc', 'quầy thuốc', 'mua thuốc', 'thuốc tây', //
+    'pharmacy', 'pharmacies', 'drugstore', 'chemist',
+  ],
+  _Means.fuel: [
+    'cây xăng', 'trạm xăng', 'cửa hàng xăng dầu', 'xăng dầu', 'đổ xăng', 'hết xăng', 'xăng', //
+    'gas station', 'gas stations', 'petrol station', 'gas', 'petrol', 'fuel',
+  ],
   _Means.smallIsland: ['đảo bé', 'đảo nhỏ', 'small island'],
   _Means.mainIsland: ['đảo lớn', 'main island', 'big island'],
   _Means.cheap: ['giá rẻ', 'rẻ nhất', 'giá thấp', 'giá tốt', 'tiết kiệm', 'phải chăng', 'cheap', 'cheapest', 'budget'],
@@ -67,12 +76,8 @@ const _synonyms = {
   'mặt trời lặn': 'hoàng hôn',
   'đồ biển': 'hải sản',
   'hồ bơi': 'bể bơi',
-  'trạm xăng': 'xăng',
-  'đổ xăng': 'xăng',
   'view đẹp': 'view',
   'cà phê': 'cafe',
-  'fuel': 'xăng',
-  'petrol': 'xăng',
 };
 
 /// Tên gọi khác của các mốc khách hay nói sau chữ "gần".
@@ -145,7 +150,7 @@ class SearchQuery {
   /// Từng từ khách gõ, để so với tên.
   final List<String> typed;
 
-  /// Nhóm địa điểm: stay, eat, bike, tour, sight, health. Null là mọi nhóm.
+  /// Nhóm địa điểm: stay, eat, bike, tour, sight, health, pharmacy, fuel. Null là mọi nhóm.
   final String? category;
   final bool hotelOnly, homestayOnly, motorbikeOnly;
 
@@ -280,6 +285,10 @@ class SearchQuery {
         // Tour đứng trước nơi ở, chỗ ăn: "tour Đảo Bé có phòng" vẫn là tìm tour.
         case _Means.stay || _Means.eat || _Means.bike || _Means.tour || _Means.sight || _Means.health:
           if (category != 'tour') category = hit!.means.name;
+        case _Means.pharmacy || _Means.fuel:
+          // App chưa có tiệm thuốc nào thì chỉ tới Trung tâm Y tế, nơi có thuốc.
+          final kind = hit!.means.name;
+          category = mapPoints.any((p) => p.category == kind) || allPlaces.any((p) => p.category == kind) ? kind : 'health';
         case _Means.smallIsland:
           small = true;
         case _Means.mainIsland:

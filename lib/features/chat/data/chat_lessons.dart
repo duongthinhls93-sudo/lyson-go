@@ -689,13 +689,18 @@ List<KnowledgeEntry> _build() => [
       _lesson(
         vi: ['hiệu thuốc|nhà thuốc|tiệm thuốc|quầy thuốc|mua thuốc'], en: ['pharmacy|drugstore|chemist|buy medicine'],
         not: 'say sóng|say tàu', //
-        reply: (_) => Reply(
-          say('Mình chưa có địa chỉ nhà thuốc nào trên đảo. Cần thuốc hoặc khám bệnh, bạn tới Trung tâm Y tế Quân dân y, gần cảng Bến Đình, hoặc gọi ${IslandNumbers.medical}.',
-              'I do not have the address of a pharmacy on the island. For medicine or a doctor, go to the Medical Center near Bến Đình port, or call ${IslandNumbers.medical}.'),
-          note: say('Thuốc uống hằng ngày nên mang đủ từ nhà.', 'Bring enough of your daily medicine from home.'),
-          route: '/map?point=health_center', calls: [callHealth(), call115()], //
-          followUps: AppLanguage.english ? const ['Emergency numbers', 'What should I pack?'] : const ['Số khẩn cấp', 'Cần mang theo gì?'],
-        ),
+        reply: (_) => utilityPlaces('pharmacy').isNotEmpty
+            ? utilityReply('pharmacy', say('Tiệm thuốc tây có trong app:', 'Pharmacies in the app:'),
+                note: say('Nên gọi hỏi trước. Cần khám bệnh hoặc cấp cứu, bạn tới Trung tâm Y tế Quân dân y, gần cảng Bến Đình, hoặc gọi ${IslandNumbers.medical}.',
+                    'Call before you go. For a doctor or an emergency, go to the Medical Center near Bến Đình port, or call ${IslandNumbers.medical}.'),
+                followUps: AppLanguage.english ? const ['Emergency numbers', 'What should I pack?'] : const ['Số khẩn cấp', 'Cần mang theo gì?'])
+            : Reply(
+                say('Mình chưa có địa chỉ nhà thuốc nào trên đảo. Cần thuốc hoặc khám bệnh, bạn tới Trung tâm Y tế Quân dân y, gần cảng Bến Đình, hoặc gọi ${IslandNumbers.medical}.',
+                    'I do not have the address of a pharmacy on the island. For medicine or a doctor, go to the Medical Center near Bến Đình port, or call ${IslandNumbers.medical}.'),
+                note: say('Thuốc uống hằng ngày nên mang đủ từ nhà.', 'Bring enough of your daily medicine from home.'),
+                route: '/map?point=health_center', calls: [callHealth(), call115()], //
+                followUps: AppLanguage.english ? const ['Emergency numbers', 'What should I pack?'] : const ['Số khẩn cấp', 'Cần mang theo gì?'],
+              ),
       ),
 
       // --- Điều chưa có thông tin, chỉ nơi hỏi ---

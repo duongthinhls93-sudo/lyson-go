@@ -11,10 +11,10 @@ List<Place> get allPlaces => Places.instance.all;
 
 Place? placeById(String id) => allPlaces.where((p) => p.id == id).firstOrNull;
 
-/// Mã cơ sở của một điểm trên bản đồ. Khách sạn, quán ăn, chỗ thuê xe chỉ có trên
-/// bản đồ thì chính điểm đó cũng là một cơ sở, dùng luôn mã của điểm.
+/// Mã cơ sở của một điểm trên bản đồ. Khách sạn, quán ăn, chỗ thuê xe, tiệm thuốc,
+/// cây xăng chỉ có trên bản đồ thì chính điểm đó cũng là một cơ sở, dùng luôn mã của điểm.
 String? placeIdOf(MapPoint p) =>
-    p.placeId ?? (const ['stay', 'eat', 'bike'].contains(p.category) ? p.id : null);
+    p.placeId ?? (const ['stay', 'eat', 'bike', ...utilityCategories].contains(p.category) ? p.id : null);
 
 Place? placeOf(MapPoint p) => switch (placeIdOf(p)) { null => null, final id => placeById(id) };
 

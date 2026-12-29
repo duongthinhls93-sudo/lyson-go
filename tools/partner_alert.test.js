@@ -161,3 +161,11 @@ test('nhiều yêu cầu thì gọn lại, bấm vào mở trang duyệt', () =>
   assert.deepEqual([m.data.type, m.webpush.notification.tag], ['partner_request', 'partner-request']);
   assert.match(m.webpush.fcm_options.link, /#\/admin\/partners$/);
 });
+
+test('nói rõ là tiệm thuốc tây hay cây xăng', async () => {
+  const s = fakeServer();
+  s.ask('u1', 'Tiệm Thử', '2026-12-29T04:00:00Z', 'pharmacy');
+  assert.deepEqual(await s.run(), ['Lý Sơn Go · Có cơ sở gửi yêu cầu: Tiệm Thử (tiệm thuốc tây). Bấm để duyệt.']);
+  s.ask('u2', 'Trạm Thử', '2026-12-29T04:30:00Z', 'fuel');
+  assert.deepEqual(await s.run(), ['Lý Sơn Go · Có cơ sở gửi yêu cầu: Trạm Thử (cây xăng). Bấm để duyệt.']);
+});

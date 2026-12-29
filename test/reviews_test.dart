@@ -321,6 +321,7 @@ void main() {
         expect(find.text('Chưa có đánh giá'), findsOneWidget);
         expect(find.text('Viết đánh giá'), findsNothing);
 
+        server.reviewRules = true;
         reviews.debugSet({});
         await tester.pumpAndSettle();
         expect(find.text('Chưa có đánh giá. Chỉ khách đã đến mới viết được.'), findsOneWidget);

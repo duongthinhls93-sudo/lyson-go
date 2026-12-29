@@ -9,7 +9,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/open_hours.dart';
 import '../../../core/widgets/choice_pill.dart';
 import '../../booking/data/places.dart';
-import '../../booking/data/sample_places.dart' show Place;
+import '../../booking/data/sample_places.dart' show Place, utilityCategories;
 import '../../map/data/geo_text.dart';
 import '../../map/data/map_data.dart';
 import '../../map/data/map_focus.dart';
@@ -347,7 +347,9 @@ class _MapPointFormState extends State<MapPointForm> {
               runSpacing: 8,
               children: [
                 for (final e in mapLayers.entries)
-                  ChoicePill(
+                  // Firebase còn quy tắc cũ thì chưa lưu được hai loại mới.
+                  if (Account.instance.kindsReady != false || !utilityCategories.contains(e.key) || e.key == _category)
+                    ChoicePill(
                     label: e.value.label,
                     selected: e.key == _category,
                     onTap: () => setState(() {

@@ -16,7 +16,7 @@ const STATE = `${FS_BASE}/bot/partner_alerts`;
 const isNight = hour => hour < 7 || hour >= 22;
 const vnHour = now => new Date(now + 7 * 3600e3).getUTCHours();
 
-const CATEGORY = { stay: 'lưu trú', eat: 'ăn uống', tour: 'tour', bike: 'thuê xe' };
+const CATEGORY = { stay: 'lưu trú', eat: 'ăn uống', tour: 'tour', bike: 'thuê xe', pharmacy: 'tiệm thuốc tây', fuel: 'cây xăng' };
 
 /** Soạn tin từ các yêu cầu chưa báo, cũ trước mới sau. */
 function compose(requests) {

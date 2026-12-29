@@ -18,8 +18,8 @@ class MapPoint {
   final LatLng position;
   final String description;
 
-  /// Mã cơ sở trong danh sách Dịch vụ. Null mà thuộc nhóm lưu trú, ăn uống, thuê xe
-  /// thì chính điểm này là một cơ sở (xem placeIdOf).
+  /// Mã cơ sở trong danh sách Dịch vụ. Null mà thuộc nhóm lưu trú, ăn uống, thuê xe,
+  /// tiệm thuốc, cây xăng thì chính điểm này là một cơ sở (xem placeIdOf).
   final String? placeId;
 
   /// Phải đi tàu mới tới được, không chỉ đường bộ thẳng tới đó.
@@ -135,6 +135,8 @@ const mapLayers = <String, ({String label, String english, IconData icon, Color 
   'sight': (label: 'Tham quan', english: 'Sights', icon: LucideIcons.camera, color: AppColors.teal),
   'service': (label: 'Bến cảng', english: 'Ports', icon: LucideIcons.anchor, color: AppColors.teal),
   'health': (label: 'Y tế', english: 'Medical', icon: LucideIcons.briefcaseMedical, color: AppColors.red),
+  'pharmacy': (label: 'Tiệm thuốc tây', english: 'Pharmacies', icon: LucideIcons.pill, color: AppColors.red),
+  'fuel': (label: 'Cây xăng', english: 'Gas stations', icon: LucideIcons.fuel, color: AppColors.sandText),
   'util': (label: 'Tiện ích', english: 'Useful places', icon: LucideIcons.mapPin, color: AppColors.skyText),
   'shop': (label: 'Mua sắm', english: 'Shopping', icon: LucideIcons.shoppingBasket, color: AppColors.sandText),
   'eat': (label: 'Ăn uống', english: 'Food', icon: LucideIcons.utensils, color: AppColors.peachText),
@@ -370,7 +372,7 @@ const builtInPoints = <MapPoint>[
   MapPoint(
     id: 'util_fuel',
     name: 'Cây xăng',
-    category: 'util',
+    category: 'fuel',
     position: LatLng(15.3754, 109.1196),
     description: 'Cạnh ngã ba phía đông bắc núi Hòn Vung. Nên đổ đủ xăng trước khi đi vòng đảo.',
     english: (

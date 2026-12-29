@@ -8,6 +8,7 @@ import '../../../core/widgets/section_title.dart';
 import '../../../core/widgets/search_again.dart';
 import '../../../core/widgets/search_notes.dart';
 import '../../booking/screens/booking_screen.dart';
+import '../../map/data/map_data.dart' show mapPoints;
 import '../../map/data/map_focus.dart';
 import '../../map/widgets/place_marker.dart' show pointIcon;
 import 'package:flutter/material.dart';
@@ -214,6 +215,8 @@ class _SearchScreenState extends State<SearchScreen> {
             _category(ServiceKind.eat, say('quán', 'places')),
             _category(ServiceKind.bike, say('dịch vụ', 'services')),
             _category(ServiceKind.tour, say('tour', 'tours')),
+            for (final kind in const [ServiceKind.fuel, ServiceKind.pharmacy])
+              if (mapPoints.any((p) => p.category == kind.name)) _onMap(kind),
           ]),
           const SizedBox(height: 12),
           LinkCard([assistantRow(context)]),
@@ -221,6 +224,19 @@ class _SearchScreenState extends State<SearchScreen> {
       ),
     );
   }
+
+  /// Cây xăng, tiệm thuốc không có danh sách ở tab Dịch vụ: mở thẳng bản đồ.
+  LinkRow _onMap(ServiceKind kind) => LinkRow(
+        kind.icon,
+        kind.title,
+        () {
+          MapFocus.layer.value = kind.name;
+          context.go('/map');
+        },
+        sub: say('Xem trên bản đồ', 'See on the map'),
+        color: kind.color,
+        background: kind.background,
+      );
 
   LinkRow _category(ServiceKind kind, String unit) => LinkRow(
         kind.icon,

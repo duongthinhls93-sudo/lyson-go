@@ -26,8 +26,8 @@ class Spot {
   /// "Lưu trú", "Tham quan", "Y tế"...
   String get kindName => ServiceKind.of(category)?.title ?? layerTitle(category);
 
-  /// Trang chi tiết. Null thì chỉ xem được trên bản đồ, ví dụ cây xăng.
-  String? get route => place != null
+  /// Trang chi tiết. Null thì mở thẳng bản đồ: người tìm cây xăng, tiệm thuốc cần đường đi trước.
+  String? get route => place != null && !(place!.isUtility && point != null)
       ? '/place/${place!.id}'
       : sight != null
           ? '/sight/${sight!.id}'

@@ -96,18 +96,20 @@ class _PartnerEditScreenState extends State<PartnerEditScreen> {
           children: [
             Text(widget.place.name, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
             const SizedBox(height: 16),
-            Text('Giá mỗi ${widget.place.priceUnit}', style: label),
-            const SizedBox(height: 8),
-            Row(
-              children: [
-                Expanded(child: MoneyField(controller: _low, hint: 'Từ')),
-                const SizedBox(width: 10),
-                Expanded(child: MoneyField(controller: _high, hint: 'Đến')),
-              ],
-            ),
-            const SizedBox(height: 6),
-            const Text('Chỉ có một giá thì để trống ô thứ hai.', style: hint),
-            const SizedBox(height: 18),
+            if (!widget.place.isUtility) ...[
+              Text('Giá mỗi ${widget.place.priceUnit}', style: label),
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  Expanded(child: MoneyField(controller: _low, hint: 'Từ')),
+                  const SizedBox(width: 10),
+                  Expanded(child: MoneyField(controller: _high, hint: 'Đến')),
+                ],
+              ),
+              const SizedBox(height: 6),
+              const Text('Chỉ có một giá thì để trống ô thứ hai.', style: hint),
+              const SizedBox(height: 18),
+            ],
             const Text('Số điện thoại, Zalo cho khách', style: label),
             const SizedBox(height: 8),
             TextField(controller: _phone, keyboardType: TextInputType.phone),
@@ -118,7 +120,11 @@ class _PartnerEditScreenState extends State<PartnerEditScreen> {
               controller: _hours,
               maxLength: 40,
               decoration: InputDecoration(
-                hintText: widget.place.category == 'stay' ? 'Nhận phòng từ 14:00' : '07:00 – 21:00',
+                hintText: switch (widget.place.category) {
+                  'stay' => 'Nhận phòng từ 14:00',
+                  'pharmacy' || 'fuel' => '06:00 – 21:00 hoặc 24/24',
+                  _ => '07:00 – 21:00',
+                },
               ),
             ),
             const SizedBox(height: 8),
@@ -131,8 +137,14 @@ class _PartnerEditScreenState extends State<PartnerEditScreen> {
               maxLines: 10,
               textCapitalization: TextCapitalization.sentences,
             ),
-            const Text('Ghi đúng những gì cơ sở đang có. Ô để trống thì khách không thấy.',
-                style: hint),
+            Text(
+              switch (widget.place.category) {
+                'pharmacy' => 'Ví dụ: có dược sĩ tư vấn, bán ngoài giờ khi gọi trước. Không ghi tên thuốc, công dụng hay giá thuốc.',
+                'fuel' => 'Ví dụ: loại xăng dầu đang bán, có bơm lốp, có nhà vệ sinh. Không cần ghi giá.',
+                _ => 'Ghi đúng những gì cơ sở đang có. Ô để trống thì khách không thấy.',
+              },
+              style: hint,
+            ),
             if (_error case final error?) ...[
               const SizedBox(height: 12),
               Text(error, style: const TextStyle(fontSize: 14, color: AppColors.red)),

@@ -241,12 +241,48 @@ Reply placesReply(String category, Question q) {
   );
 }
 
+/// Tiệm thuốc, cây xăng đang có trong app, nơi có số điện thoại đứng trước.
+List<Place> utilityPlaces(String category) => [
+      for (final phone in const [true, false])
+        ...allPlaces.where((p) => p.category == category && p.hasPhone == phone && p.availability != Availability.closed),
+    ];
+
+/// Kể các tiệm thuốc hoặc cây xăng: tên, khu vực, số điện thoại, giờ mở cửa.
+Reply utilityReply(String category, String lead, {String? note, List<String> followUps = const []}) {
+  final list = utilityPlaces(category), shown = list.take(5).toList();
+  final point = list.length == 1 ? pointOf(list.single.id) : null;
+  return Reply(
+    '$lead\n\n${shown.map((p) => _line(p, hours: true)).join('\n')}',
+    note: note,
+    route: point == null ? '/map?layer=$category' : '/map?point=${point.id}',
+    calls: [if (shown.length == 1 && shown.single.hasPhone) (label: say('Gọi ${shown.single.phone}', 'Call ${shown.single.phone}'), phone: shown.single.phone)],
+    followUps: followUps,
+  );
+}
+
+/// Đổ xăng ở đâu. App chỉ có cây xăng ghim sẵn thì tả chỗ, có thêm nơi khác thì kể ra.
+Reply fuelReply() {
+  final follow = [say('Thuê xe máy ở đâu?', 'Where can I rent a motorbike?')];
+  final list = utilityPlaces('fuel');
+  if (list.length > 1 || list.any((p) => p.hasPhone || p.hasHours || p.availability != null)) {
+    return utilityReply('fuel', say('Cây xăng có trong app:', 'Gas stations in the app:'),
+        note: say('Nên đổ đủ xăng trước khi đi vòng đảo.', 'Fill up before you ride around the island.'), followUps: follow);
+  }
+  return Reply(
+    say('Có cây xăng trên Đảo Lớn, cạnh ngã ba phía đông bắc núi Hòn Vung. Nên đổ đủ xăng trước khi đi vòng đảo.',
+        'There is a gas station on the main island, by the junction northeast of Hòn Vung mountain. Fill up before you ride around the island.'),
+    route: '/map?point=util_fuel',
+    followUps: follow,
+  );
+}
+
 // ---------------------------------------------------------------------------
 // Một cơ sở khách gọi tên
 
 /// Chữ chung, không đủ để biết khách nói cơ sở nào.
 final _generic = {
   for (final w in 'homestay hotel khách sạn nhà hàng quán ốc cơm trà sữa sinh tố cho thuê xe điện máy tham quan đảo bé lớn lý sơn tour nửa '
+          'cây xăng trạm dầu tiệm hiệu quầy thuốc tây cửa gas station pharmacy drugstore '
           'ngày lặn bình hơi ngắm san hô vòng quanh câu cá hoàng hôn hostel bungalow ly son nghỉ phòng cô chị bà anh ông'
       .split(' '))
     w,
@@ -288,7 +324,7 @@ Reply placeReply(Place p, Question q) {
       : '${features.map((w) => _mentions(p, w.text) ? say('Có, nơi này ghi là ${w.label}.', 'Yes, it is listed ${w.labelEn}.') : say('App chưa ghi nơi này ${w.label}, bạn gọi hỏi giúp nhé.', 'The app does not say if it is ${w.labelEn}, so please ask them.')).join(' ')}\n\n';
   final facts = <(bool, String)>[
     (phone, '${say('Điện thoại', 'Phone')}: ${p.hasPhone ? p.phone : missing}'),
-    (price, '${say('Giá tham khảo', 'Guide price')}: ${p.hasPrice ? p.shownPrice : missing}'),
+    if (!p.isUtility) (price, '${say('Giá tham khảo', 'Guide price')}: ${p.hasPrice ? p.shownPrice : missing}'),
     (hours, '${say('Giờ', 'Hours')}: ${p.hasHours ? p.shownHours : missing}'),
     (false, '${say('Địa chỉ', 'Address')}: ${p.shownAddress}'),
   ];
@@ -300,8 +336,8 @@ Reply placeReply(Place p, Question q) {
     route: '/place/${p.id}',
     calls: [if (p.hasPhone) (label: say('Gọi ${p.phone}', 'Call ${p.phone}'), phone: p.phone)],
     followUps: AppLanguage.english
-        ? [switch (p.category) { 'stay' => 'Places to stay', 'eat' => 'Places to eat', 'bike' => 'Motorbike rental', _ => 'Đảo Bé tour' }, 'Ferry times today']
-        : [switch (p.category) { 'stay' => 'Chỗ ở khác', 'eat' => 'Quán ăn khác', 'bike' => 'Chỗ thuê xe khác', _ => 'Tour khác' }, 'Lịch tàu hôm nay'],
+        ? [switch (p.category) { 'stay' => 'Places to stay', 'eat' => 'Places to eat', 'bike' => 'Motorbike rental', 'pharmacy' => 'Emergency numbers', 'fuel' => 'Where can I rent a motorbike?', _ => 'Đảo Bé tour' }, 'Ferry times today']
+        : [switch (p.category) { 'stay' => 'Chỗ ở khác', 'eat' => 'Quán ăn khác', 'bike' => 'Chỗ thuê xe khác', 'pharmacy' => 'Số khẩn cấp', 'fuel' => 'Thuê xe máy ở đâu?', _ => 'Tour khác' }, 'Lịch tàu hôm nay'],
     about: name,
   );
 }

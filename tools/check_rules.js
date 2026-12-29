@@ -13,7 +13,7 @@ async function user(email, verified = false) {
   return post(`${AUTH}/accounts:signInWithPassword?key=x`, { email, password: 'matkhau-thu', returnSecureToken: true });
 }
 const call = async (method, path, who, data) => {
-  const fields = data && Object.fromEntries(Object.entries(data).map(([k, v]) => [k, Number.isInteger(v) ? { integerValue: `${v}` } : { stringValue: v }]));
+  const fields = data && Object.fromEntries(Object.entries(data).map(([k, v]) => [k, Number.isInteger(v) ? { integerValue: `${v}` } : typeof v === 'number' ? { doubleValue: v } : { stringValue: v }]));
   const r = await fetch(`${DB}/${path}`, {
     method,
     headers: { ...json, ...(who ? { Authorization: `Bearer ${who.idToken}` } : {}) },
@@ -64,6 +64,17 @@ const call = async (method, path, who, data) => {
   const info = { phone: '0912 345 678', price: '250.000đ / đêm', hours: '', description: '', status: 'open', status_at: 'x', updated_at: 'x' };
   const ask = (email, more) => ({ place: 'h1', name: 'Nhà A', category: 'stay', area: 'An Hải', phone: '0912 345 678', email, created_at: 'x', ...more });
   const runs = { places: 'h1,c1a2', added_at: 'x' };
+  await expect('ai cũng đọc meta/kinds', true, call('GET', 'meta/kinds'));
+  for (const category of ['pharmacy', 'fuel']) {
+    await expect(`cơ sở ${category} gửi yêu cầu`, true, call('PATCH', `partner_requests/${lam.localId}`, lam, ask('coso@vidu.vn', { place: '', category })));
+    await expect(`chủ thêm cơ sở ${category}`, true, call('PATCH', 'places/c7', owner, { name: 'Nơi C', category, area: 'An Hải', added_at: 'x' }));
+    await expect(`khách thêm cơ sở ${category}`, false, call('PATCH', 'places/c8', guest, { name: 'Nơi C', category, area: 'An Hải', added_at: 'x' }));
+  }
+  const pin = category => call('PATCH', 'map_points/p7', owner, { name: 'Nơi C', category, lat: 15.375, lng: 109.112 });
+  await expect('chủ ghim tiệm thuốc lên bản đồ', true, pin('pharmacy'));
+  await expect('chủ ghim cây xăng lên bản đồ', true, pin('fuel'));
+  await expect('chủ ghim loại lạ', false, pin('bank'));
+  await expect('gửi yêu cầu loại lạ', false, call('PATCH', `partner_requests/${lam.localId}`, lam, ask('coso@vidu.vn', { category: 'bank' })));
   await expect('ai cũng đọc meta/partners', true, call('GET', 'meta/partners'));
   await expect('cơ sở gửi yêu cầu', true, call('PATCH', `partner_requests/${lam.localId}`, lam, ask('coso@vidu.vn')));
   await expect('gửi yêu cầu bằng email người khác', false, call('PATCH', `partner_requests/${lam.localId}`, lam, ask('khach@vidu.vn')));

@@ -105,13 +105,15 @@ class _PlaceDetailScreenState extends State<PlaceDetailScreen> {
                   decoration: AppCard.box,
                   child: Column(
                     children: [
-                      _Fact(
-                        LucideIcons.banknote,
-                        text: place.shownPrice,
-                        strong: place.hasPrice,
-                        note: place.hasPrice ? say('Giá tham khảo, nên hỏi lại khi đặt', 'Guide price, ask when you book') : null,
-                      ),
-                      const _Line(),
+                      if (!place.isUtility) ...[
+                        _Fact(
+                          LucideIcons.banknote,
+                          text: place.shownPrice,
+                          strong: place.hasPrice,
+                          note: place.hasPrice ? say('Giá tham khảo, nên hỏi lại khi đặt', 'Guide price, ask when you book') : null,
+                        ),
+                        const _Line(),
+                      ],
                       _Fact(LucideIcons.clock, child: PlaceStatus(place, icon: false)),
                       const _Line(),
                       _Fact(
@@ -145,8 +147,7 @@ class _PlaceDetailScreenState extends State<PlaceDetailScreen> {
                     ],
                   ),
                 ),
-                const SizedBox(height: 12),
-                AddToTripButton(place),
+                if (!place.isUtility) ...[const SizedBox(height: 12), AddToTripButton(place)],
                 if (place.description.isNotEmpty || place.tags.isNotEmpty) ...[
                   const SizedBox(height: 24),
                   SectionTitle(say('Giới thiệu', 'About')),
@@ -172,8 +173,7 @@ class _PlaceDetailScreenState extends State<PlaceDetailScreen> {
                     ],
                   ),
                 ],
-                const SizedBox(height: 26),
-                PlaceReviews(place),
+                if (!place.isUtility) ...[const SizedBox(height: 26), PlaceReviews(place)],
               ],
             ),
           ),

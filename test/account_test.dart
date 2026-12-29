@@ -28,7 +28,7 @@ class FakeFirebase {
   final users = <String, Map<String, dynamic>>{}; // theo email
   final docs = <String, Map<String, dynamic>>{};
   final helpers = <String>{};
-  bool online = true, newRules = true, partnerRules = true, alertRules = true, reviewRules = true;
+  bool online = true, newRules = true, partnerRules = true, alertRules = true, reviewRules = true, kindRules = true;
   int writes = 0;
 
   late final client = MockClient(_handle);
@@ -52,6 +52,10 @@ class FakeFirebase {
 
   static String? _field(http.Request r, String key) => (jsonDecode(r.body)['fields'][key] as Map?)?['stringValue'] as String?;
   String? _doc(String path, String key) => docs[path]?['fields'][key]?['stringValue'] as String?;
+
+  /// Quy tắc cũ chưa biết tiệm thuốc tây và cây xăng.
+  bool _knownKind(http.Request r) =>
+      r.method == 'DELETE' || kindRules || !const ['pharmacy', 'fuel'].contains(_field(r, 'category'));
 
   bool _mayVisit(http.Request r, String place) => switch (_field(r, 'how')) {
         'gps' => _field(r, 'code') == '',
@@ -153,6 +157,7 @@ class FakeFirebase {
           'meta/partners' || 'meta/cards' => partnerRules,
           'meta/alerts' => partnerRules && alertRules,
           'meta/reviews' => reviewRules,
+          'meta/kinds' => kindRules,
           _ when group == 'reviews' => reviewRules &&
               (read || (verified == 'true' && id.endsWith('_$uid') && (r.method == 'DELETE' || _mayReview(r, id, uid!, runs))) ||
                   (admin && r.method == 'DELETE')),
@@ -165,14 +170,14 @@ class FakeFirebase {
           _ when group == 'push_tokens' => !read,
           _ when group == 'owner_devices' =>
             partnerRules && alertRules && (r.method == 'DELETE' || (owner && r.method == 'PATCH')),
-          _ when group == 'map_points' => read || admin,
-          _ when group == 'places' => partnerRules && (read || owner),
+          _ when group == 'map_points' => read || (admin && _knownKind(r)),
+          _ when group == 'places' => partnerRules && (read || (owner && _knownKind(r))),
           _ when group == 'place_info' => partnerRules && (read || admin || runs.contains(id)),
           _ when group == 'place_checks' => partnerRules && (read || admin),
           _ when group == 'place_photos' => partnerRules && (read || admin || runs.contains(id)),
           _ when group == 'partners' => partnerRules && (owner || (id == who && r.method != 'PATCH')),
           _ when group == 'partner_requests' =>
-            partnerRules && (owner || (id == users[who]?['uid'] && (read || verified == 'true'))),
+            partnerRules && (owner || (id == users[who]?['uid'] && (read || (verified == 'true' && _knownKind(r))))),
           'meta/public' => true,
           'meta/owner' => owner,
           'meta/admin' => admin,

@@ -18,7 +18,7 @@ import 'partner_edit_screen.dart';
 const _muted = TextStyle(fontSize: 14, height: 1.5, color: AppColors.muted);
 const _title = TextStyle(fontSize: 20, fontWeight: FontWeight.w700);
 
-/// Dành cho chủ nhà nghỉ, quán ăn, tour, cho thuê xe: đăng nhập, nhận cơ sở, cập nhật.
+/// Dành cho chủ nhà nghỉ, quán ăn, tour, cho thuê xe, tiệm thuốc tây, cây xăng: đăng nhập, nhận cơ sở, cập nhật.
 class PartnerScreen extends StatefulWidget {
   const PartnerScreen({super.key});
 
@@ -153,7 +153,7 @@ class _PartnerScreenState extends State<PartnerScreen> {
         Text('Tự cập nhật cơ sở của bạn', style: _title),
         SizedBox(height: 8),
         Text(
-          'Nhà nghỉ, quán ăn, tour, cho thuê xe: tự sửa giá, số điện thoại, giờ mở cửa, báo còn chỗ hay hết chỗ. Khách thấy ngay trong app.',
+          'Nhà nghỉ, quán ăn, tour, cho thuê xe, tiệm thuốc tây, cây xăng: tự sửa giá, số điện thoại, giờ mở cửa, báo còn chỗ hay tạm nghỉ. Khách thấy ngay trong app.',
           style: _muted,
         ),
         SizedBox(height: 8),
@@ -214,7 +214,7 @@ class _PartnerScreenState extends State<PartnerScreen> {
             spacing: 8,
             runSpacing: 8,
             children: [
-              for (final a in Availability.values)
+              for (final a in availabilitiesOf(p.category))
                 ChoicePill(
                   label: availabilityText(a, p.category),
                   selected: a == now,
@@ -236,7 +236,7 @@ class _PartnerScreenState extends State<PartnerScreen> {
           const Divider(height: 28),
           PlacePhotoEditor(id: p.id, name: p.name),
           const Divider(height: 28),
-          _line(LucideIcons.banknote, p.hasPrice ? p.priceRange : 'Chưa có giá'),
+          if (!p.isUtility) _line(LucideIcons.banknote, p.hasPrice ? p.priceRange : 'Chưa có giá'),
           _line(LucideIcons.phone, p.hasPhone ? p.phone : 'Chưa có số điện thoại'),
           _line(LucideIcons.clock, p.hasHours ? p.hours : 'Chưa có giờ mở cửa'),
           const SizedBox(height: 8),
@@ -245,7 +245,7 @@ class _PartnerScreenState extends State<PartnerScreen> {
                 Navigator.push(context, MaterialPageRoute<void>(builder: (_) => PartnerEditScreen(place: p))),
             child: const Text('Sửa thông tin'),
           ),
-          if (_account.reviewsReady != false) ...[
+          if (_account.reviewsReady != false && !p.isUtility) ...[
             const SizedBox(height: 10),
             OutlinedButton.icon(
               onPressed: () => PlaceCodeScreen.open(context, p),
@@ -283,7 +283,10 @@ class PartnerRequestForm extends StatefulWidget {
 }
 
 class _PartnerRequestFormState extends State<PartnerRequestForm> {
-  static const _kinds = {'stay': 'Lưu trú', 'eat': 'Ăn uống', 'tour': 'Tour', 'bike': 'Thuê xe'};
+  static const _kinds = {
+    'stay': 'Lưu trú', 'eat': 'Ăn uống', 'tour': 'Tour', 'bike': 'Thuê xe', //
+    'pharmacy': 'Tiệm thuốc tây', 'fuel': 'Cây xăng',
+  };
   static const _areas = ['An Vĩnh, Đảo Lớn', 'An Hải, Đảo Lớn', 'An Bình, Đảo Bé'];
 
   final _name = TextEditingController(), _phone = TextEditingController();
@@ -348,7 +351,8 @@ class _PartnerRequestFormState extends State<PartnerRequestForm> {
           runSpacing: 8,
           children: [
             for (final e in _kinds.entries)
-              ChoicePill(
+              // Firebase còn quy tắc cũ thì chưa nhận hai loại mới, nên chưa cho chọn.
+              if (Account.instance.kindsReady != false || !utilityCategories.contains(e.key)) ChoicePill(
                 label: e.value,
                 selected: e.key == _category,
                 onTap: () => setState(() {
@@ -370,6 +374,14 @@ class _PartnerRequestFormState extends State<PartnerRequestForm> {
             ChoicePill(label: 'Chưa có ở đây', selected: _placeId == '', onTap: () => setState(() => _placeId = '')),
           ],
         ),
+        // Cây xăng trên bản đồ không có tên riêng, nên ghi rõ là cây nào.
+        for (final p in places)
+          if (p.isUtility && p.description.isNotEmpty && (p.id == _placeId || places.length == 1))
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Text('${p.name}: ${p.description.split('. ').first}.'.replaceAll('..', '.'),
+                  style: const TextStyle(fontSize: 13, height: 1.4, color: AppColors.muted)),
+            ),
         if (_placeId == '') ...[
           const SizedBox(height: 16),
           // Tách riêng để trình đọc màn hình không đọc gộp cả trang vào ô này.

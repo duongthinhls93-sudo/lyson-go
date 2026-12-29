@@ -11,10 +11,18 @@ DateTime vnTime(DateTime t) => t.toUtc().add(const Duration(hours: 7));
 /// Ngày theo giờ Việt Nam, dạng 2026-12-23.
 String _vnDay(DateTime t) => vnTime(t).toIso8601String().substring(0, 10);
 
+/// Các loại cơ sở có trong app.
+const placeCategories = ['stay', 'eat', 'tour', 'bike', ...utilityCategories];
+
+/// Nơi khách ghé khi cần chứ không đặt trước: không có giá, không xếp vào chuyến đi, không chấm sao.
+const utilityCategories = ['pharmacy', 'fuel'];
+
 class Place {
   final String id;
   final String name;
-  final String category; // 'stay', 'eat', 'tour', 'bike'
+
+  /// Một trong [placeCategories].
+  final String category;
   final String area;
   final String address;
   final String phone;
@@ -56,10 +64,13 @@ class Place {
 
   static const missing = '[cần cập nhật]';
 
+  /// Tiệm thuốc tây, cây xăng.
+  bool get isUtility => utilityCategories.contains(category);
+
   /// Cơ sở mới do chủ app duyệt. Null nếu dữ liệu thiếu tên hoặc sai loại.
   static Place? added(String id, Map<String, dynamic> j) {
     final name = '${j['name'] ?? ''}'.trim(), category = '${j['category'] ?? ''}', area = '${j['area'] ?? ''}';
-    if (name.isEmpty || !const ['stay', 'eat', 'tour', 'bike'].contains(category)) return null;
+    if (name.isEmpty || !placeCategories.contains(category)) return null;
     return Place(
       id: id, name: name, category: category, area: area, address: area,
       phone: '', description: '', tags: '', priceRange: missing, hours: '', //

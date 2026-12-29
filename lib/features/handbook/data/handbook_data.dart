@@ -184,7 +184,7 @@ final handbookSections = <HandbookSection>[
       ),
       HandbookItem(
         title: 'Trạm xăng',
-        content: 'Trên Đảo Lớn có cây xăng, xem vị trí ở tab Bản đồ, nhóm Tiện ích. Đổ đầy bình trước khi đi vòng đảo.',
+        content: 'Trên Đảo Lớn có cây xăng, xem vị trí ở tab Bản đồ, nhóm Cây xăng. Đổ đầy bình trước khi đi vòng đảo.',
       ),
       HandbookItem(
         title: 'Y tế',

@@ -11,6 +11,8 @@ enum ServiceKind {
   eat('Ăn uống', 'Food', LucideIcons.utensils, AppColors.peach, AppColors.peachText),
   bike('Di chuyển', 'Transport', LucideIcons.carFront, AppColors.sky, AppColors.skyText),
   tour('Tour', 'Tours', LucideIcons.sailboat, AppColors.tealLight, AppColors.teal),
+  pharmacy('Tiệm thuốc tây', 'Pharmacies', LucideIcons.pill, AppColors.redBg, AppColors.red),
+  fuel('Cây xăng', 'Gas stations', LucideIcons.fuel, AppColors.sand, AppColors.sandText),
   handbook('Cẩm nang', 'Handbook', LucideIcons.bookOpen, AppColors.sand, AppColors.sandText),
   // Không dùng bong bóng chat: hình đó dành cho nút nhắn Zalo.
   assistant('Hỏi trợ lý', 'Ask', LucideIcons.circleQuestionMark, AppColors.tealLight, AppColors.teal);
@@ -25,6 +27,6 @@ enum ServiceKind {
   final Color background;
   final Color color;
 
-  /// Tra theo mã nhóm trong dữ liệu cơ sở (stay, eat, bike, tour).
+  /// Tra theo mã nhóm trong dữ liệu cơ sở (stay, eat, bike, tour, pharmacy, fuel).
   static ServiceKind? of(String category) => values.asNameMap()[category];
 }

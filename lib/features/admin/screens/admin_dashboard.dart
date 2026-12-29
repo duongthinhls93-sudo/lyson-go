@@ -89,7 +89,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
                   _buildHeader(),
                   const SizedBox(height: 20),
                   if (_auth.rulesReady == false ||
-                      (_auth.isOwner && [_auth.partnersReady, _auth.cardsReady, _auth.alertsReady, _auth.reviewsReady].contains(false))) ...[
+                      (_auth.isOwner && [_auth.partnersReady, _auth.cardsReady, _auth.alertsReady, _auth.reviewsReady, _auth.kindsReady].contains(false))) ...[
                     const UpdateRulesCard(),
                     const SizedBox(height: 20),
                   ],
@@ -105,7 +105,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
                   _sectionTitle('Bản đồ'),
                   const SizedBox(height: 4),
                   const Text(
-                    'Thêm ATM, nhà thuốc, quán ăn, chỗ ở. Sửa vị trí, số điện thoại, giờ mở cửa.',
+                    'Thêm ATM, tiệm thuốc tây, cây xăng, quán ăn, chỗ ở. Sửa vị trí, số điện thoại, giờ mở cửa.',
                     style: TextStyle(fontSize: 13, color: AppColors.muted),
                   ),
                   const SizedBox(height: 10),

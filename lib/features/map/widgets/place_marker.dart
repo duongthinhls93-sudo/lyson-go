@@ -31,10 +31,10 @@ IconData? _iconByName(String name) {
   final words = ' ${foldVi(name)} ';
   for (final (keys, icon) in const [
     (['atm', 'ngan hang', 'agribank'], LucideIcons.banknote),
-    (['cay xang', 'tram xang'], LucideIcons.fuel),
+    (['cay xang', 'tram xang', 'xang dau'], LucideIcons.fuel),
     (['nha ve sinh', 'wc'], LucideIcons.toilet),
     (['do xe', 'giu xe'], LucideIcons.squareParking),
-    (['nha thuoc', 'quay thuoc'], LucideIcons.pill),
+    (['nha thuoc', 'quay thuoc', 'tiem thuoc', 'hieu thuoc', 'thuoc tay'], LucideIcons.pill),
     (['buu dien'], LucideIcons.mail),
     (['cong an', 'bien phong'], LucideIcons.shield),
     (['sua xe'], LucideIcons.wrench),

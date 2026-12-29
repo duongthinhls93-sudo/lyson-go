@@ -37,7 +37,7 @@ class Account extends ChangeNotifier {
   bool _verified = false;
   bool _hasPassword = true;
   AccountRole? _role;
-  bool? _rulesReady, _partnersReady, _cardsReady, _alertsReady, _reviewsReady;
+  bool? _rulesReady, _partnersReady, _cardsReady, _alertsReady, _reviewsReady, _kindsReady;
   DateTime? _expiresAt;
 
   bool get isSignedIn => _refreshToken != null;
@@ -68,6 +68,9 @@ class Account extends ChangeNotifier {
 
   /// False: quy tắc trên Firebase chưa có phần đánh giá của khách.
   bool? get reviewsReady => _reviewsReady;
+
+  /// Firebase đã có quy tắc cho tiệm thuốc tây và cây xăng chưa. Null là chưa biết.
+  bool? get kindsReady => _kindsReady;
 
   /// Tên để hiện: tên đã đặt, không có thì phần đầu của email.
   String get displayName => _name.isNotEmpty ? _name : email.split('@').first;
@@ -231,7 +234,7 @@ class Account extends ChangeNotifier {
 
   Future<void> _refreshRole(String token) async {
     final who = _uid;
-    final [ready, owner, admin, partners, cards, alerts, reviews] = await Future.wait([
+    final [ready, owner, admin, partners, cards, alerts, reviews, kinds] = await Future.wait([
       FirestoreRest.canRead('meta/public'),
       FirestoreRest.canRead('meta/owner', token),
       FirestoreRest.canRead('meta/admin', token),
@@ -239,6 +242,7 @@ class Account extends ChangeNotifier {
       FirestoreRest.canRead('meta/cards'),
       FirestoreRest.canRead('meta/alerts'),
       FirestoreRest.canRead('meta/reviews'),
+      FirestoreRest.canRead('meta/kinds'),
     ]);
     if (_uid != who || !isSignedIn) return;
     if (ready != null) _rulesReady = ready;
@@ -246,6 +250,7 @@ class Account extends ChangeNotifier {
     if (cards != null) _cardsReady = cards;
     if (alerts != null) _alertsReady = alerts;
     if (reviews != null) _reviewsReady = reviews;
+    if (kinds != null) _kindsReady = kinds;
     if (ready == false) {
       _setRole(null);
     } else if (owner == true) {
