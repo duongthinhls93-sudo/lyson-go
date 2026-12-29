@@ -1,8 +1,8 @@
 {
   "source": "cangsaky.com.vn",
-  "scraped_at": "2026-12-29T05:16:09.747Z",
+  "scraped_at": "2026-12-29T06:16:03.537Z",
   "sea_status": {
-    "updated_at": "2026-12-29T05:16:09.747Z",
+    "updated_at": "2026-12-29T06:16:03.537Z",
     "suspended_until": null,
     "resume_estimate": null,
     "notice_image": "https://cangsaky.com.vn/uploads/banners/9285b81d-2d9c-4e15-b019-2214a5df159f.png",
@@ -94,7 +94,7 @@
           "boat": "Siêu Tốc Hòa Bình",
           "duration": "45 phút",
           "price": "180.000đ",
-          "seats": 52
+          "seats": 48
         }
       ]
     },
@@ -110,7 +110,7 @@
           "boat": "Siêu Tốc Hòa Bình",
           "duration": "45 phút",
           "price": "180.000đ",
-          "seats": 117
+          "seats": 113
         },
         {
           "depart": "08:00",
@@ -120,7 +120,7 @@
           "boat": "Super 2 Biển Đông",
           "duration": "45 phút",
           "price": "180.000đ",
-          "seats": 119
+          "seats": 117
         },
         {
           "depart": "15:00",
@@ -130,7 +130,7 @@
           "boat": "Super 2 Biển Đông",
           "duration": "45 phút",
           "price": "180.000đ",
-          "seats": 133
+          "seats": 131
         },
         {
           "depart": "15:00",
@@ -176,7 +176,7 @@
           "boat": "Siêu Tốc Hòa Bình",
           "duration": "45 phút",
           "price": "180.000đ",
-          "seats": 146
+          "seats": 145
         },
         {
           "depart": "15:00",
