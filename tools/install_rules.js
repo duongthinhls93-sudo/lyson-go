@@ -30,7 +30,7 @@ function client(token) {
       ...(body ? { body: JSON.stringify(body) } : {}),
     });
     const j = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(`${method} trả lời ${r.status} ${j.error?.status || ''}`);
+    if (!r.ok) throw new Error(`${method} ${path.split('/').pop().slice(0, 15)} trả lời ${r.status} ${j.error?.status || ''}`);
     return j;
   };
 }
@@ -42,10 +42,7 @@ async function install(call, fresh, known) {
   const next = nextRules(live, fresh, known);
   if (tidy(next) === tidy(live)) return console.log('Firebase đã dùng đúng bản này, không cần cài.');
   const source = { files: [{ name: 'firestore.rules', content: next }] };
-  const { issues = [] } = await call('POST', `${PROJECT}:test`, { source });
-  const bad = issues.filter(i => i.severity === 'ERROR');
-  if (bad.length) throw new Error(`Firebase báo ${bad.length} lỗi trong bản mới: chưa cài`);
-  console.log('Firebase đọc bản mới: không lỗi.');
+  // Tạo bản mới thì Firebase tự soát, sai cú pháp là trả lời 400 và chưa có gì thay đổi.
   const { name } = await call('POST', `${PROJECT}/rulesets`, { source });
   const point = rulesetName => call('PATCH', RELEASE, { release: { name: RELEASE, rulesetName } });
   try {
