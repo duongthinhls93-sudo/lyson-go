@@ -21,6 +21,7 @@ service cloud.firestore {
     match /meta/alerts { allow get: if true; }
     match /meta/reviews { allow get: if true; }
     match /meta/kinds { allow get: if true; }
+    match /meta/edits { allow get: if true; }
     match /meta/admin { allow get: if isAdmin(); }
     match /meta/owner { allow get: if isOwner(); }
 
@@ -71,15 +72,18 @@ service cloud.firestore {
         && request.resource.data.phone.matches('[0-9 ]{9,20}')
         && text(request.resource.data.created_at, 40);
     }
-    // Cơ sở mới, chỉ chủ app thêm hoặc bỏ.
+    // Cơ sở mới, hoặc phần chủ app sửa cho cơ sở có sẵn. Chỉ chủ app thêm, sửa, bỏ.
     match /places/{id} {
       allow read: if true;
       allow delete: if isOwner();
       allow create, update: if isOwner()
-        && request.resource.data.keys().hasOnly(['name', 'category', 'area', 'added_at'])
+        && request.resource.data.keys().hasOnly(['name', 'category', 'area', 'added_at', 'address', 'tags', 'hidden'])
         && text(request.resource.data.name, 60) && request.resource.data.name.size() > 0
         && request.resource.data.category in ['stay', 'eat', 'tour', 'bike', 'pharmacy', 'fuel']
-        && text(request.resource.data.area, 60);
+        && text(request.resource.data.area, 60)
+        && text(request.resource.data.get('address', ''), 120)
+        && text(request.resource.data.get('tags', ''), 120)
+        && request.resource.data.get('hidden', false) is bool;
     }
     // Phần cơ sở tự cập nhật. Khách nào cũng đọc được, nên không có email ở đây.
     match /place_info/{id} {
