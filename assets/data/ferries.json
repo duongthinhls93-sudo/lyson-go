@@ -1,8 +1,8 @@
 {
   "source": "cangsaky.com.vn",
-  "scraped_at": "2026-12-29T00:00:22.227Z",
+  "scraped_at": "2026-12-29T00:01:12.613Z",
   "sea_status": {
-    "updated_at": "2026-12-29T00:00:22.227Z",
+    "updated_at": "2026-12-29T00:01:12.613Z",
     "suspended_until": null,
     "resume_estimate": null,
     "notice_image": "https://cangsaky.com.vn/uploads/banners/9285b81d-2d9c-4e15-b019-2214a5df159f.png",
@@ -34,10 +34,10 @@
     }
   ],
   "notified": {
-    "group": "run",
-    "key": "ok",
+    "group": "stop",
+    "key": "ban|2026-12-28||2026-12-29",
     "change": "2026-12-25|",
-    "at": "2026-12-28T23:05:27.227Z"
+    "at": "2026-12-28T00:06:24.320Z"
   },
   "port_contacts": {
     "sa_ky": {
