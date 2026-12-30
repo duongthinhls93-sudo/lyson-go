@@ -1,8 +1,8 @@
 {
   "source": "cangsaky.com.vn",
-  "scraped_at": "2026-12-30T01:46:07.663Z",
+  "scraped_at": "2026-12-30T02:16:31.262Z",
   "sea_status": {
-    "updated_at": "2026-12-30T01:46:07.663Z",
+    "updated_at": "2026-12-30T02:16:31.262Z",
     "suspended_until": null,
     "resume_estimate": null,
     "notice_image": null,
@@ -67,7 +67,7 @@
           "boat": "Super 2 Biển Đông",
           "duration": "45 phút",
           "price": "180.000đ",
-          "seats": 77
+          "seats": 59
         },
         {
           "depart": "15:00",
@@ -77,7 +77,7 @@
           "boat": "Super Biển Đông",
           "duration": "45 phút",
           "price": "180.000đ",
-          "seats": 36
+          "seats": 34
         }
       ]
     },
@@ -103,7 +103,7 @@
           "boat": "Siêu Tốc Hòa Bình",
           "duration": "45 phút",
           "price": "180.000đ",
-          "seats": 132
+          "seats": 130
         },
         {
           "depart": "15:00",
@@ -113,7 +113,7 @@
           "boat": "Siêu Tốc Hòa Bình",
           "duration": "45 phút",
           "price": "180.000đ",
-          "seats": 144
+          "seats": 143
         },
         {
           "depart": "15:00",
@@ -123,7 +123,7 @@
           "boat": "An Vĩnh Express 01",
           "duration": "35 phút",
           "price": "180.000đ",
-          "seats": 193
+          "seats": 192
         }
       ]
     },
@@ -142,6 +142,16 @@
           "seats": 138
         },
         {
+          "depart": "08:00",
+          "arrive": "08:35",
+          "from": "Sa Kỳ",
+          "to": "Lý Sơn",
+          "boat": "An Vĩnh Express 01",
+          "duration": "35 phút",
+          "price": "180.000đ",
+          "seats": 200
+        },
+        {
           "depart": "15:00",
           "arrive": "15:45",
           "from": "Lý Sơn",
@@ -150,6 +160,16 @@
           "duration": "45 phút",
           "price": "180.000đ",
           "seats": 152
+        },
+        {
+          "depart": "15:00",
+          "arrive": "15:45",
+          "from": "Sa Kỳ",
+          "to": "Lý Sơn",
+          "boat": "Super Biển Đông",
+          "duration": "45 phút",
+          "price": "180.000đ",
+          "seats": 139
         }
       ]
     }
