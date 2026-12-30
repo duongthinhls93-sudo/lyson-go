@@ -1,8 +1,8 @@
 {
   "source": "cangsaky.com.vn",
-  "scraped_at": "2026-12-30T10:16:01.486Z",
+  "scraped_at": "2026-12-30T10:46:03.817Z",
   "sea_status": {
-    "updated_at": "2026-12-30T10:16:01.486Z",
+    "updated_at": "2026-12-30T10:46:03.817Z",
     "suspended_until": null,
     "resume_estimate": null,
     "notice_image": null,
@@ -93,7 +93,7 @@
           "boat": "Super Biển Đông",
           "duration": "45 phút",
           "price": "180.000đ",
-          "seats": 96
+          "seats": 94
         },
         {
           "depart": "08:00",
@@ -113,7 +113,7 @@
           "boat": "Siêu Tốc Hòa Bình",
           "duration": "45 phút",
           "price": "180.000đ",
-          "seats": 130
+          "seats": 129
         },
         {
           "depart": "15:00",
