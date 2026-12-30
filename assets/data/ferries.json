@@ -1,8 +1,8 @@
 {
   "source": "cangsaky.com.vn",
-  "scraped_at": "2026-12-30T09:46:08.421Z",
+  "scraped_at": "2026-12-30T10:16:01.486Z",
   "sea_status": {
-    "updated_at": "2026-12-30T09:46:08.421Z",
+    "updated_at": "2026-12-30T10:16:01.486Z",
     "suspended_until": null,
     "resume_estimate": null,
     "notice_image": null,
@@ -93,7 +93,7 @@
           "boat": "Super Biển Đông",
           "duration": "45 phút",
           "price": "180.000đ",
-          "seats": 104
+          "seats": 96
         },
         {
           "depart": "08:00",
@@ -103,7 +103,7 @@
           "boat": "Siêu Tốc Hòa Bình",
           "duration": "45 phút",
           "price": "180.000đ",
-          "seats": 85
+          "seats": 82
         },
         {
           "depart": "15:00",
@@ -113,7 +113,7 @@
           "boat": "Siêu Tốc Hòa Bình",
           "duration": "45 phút",
           "price": "180.000đ",
-          "seats": 131
+          "seats": 130
         },
         {
           "depart": "15:00",
@@ -123,7 +123,7 @@
           "boat": "An Vĩnh Express 01",
           "duration": "35 phút",
           "price": "180.000đ",
-          "seats": 164
+          "seats": 160
         }
       ]
     },
@@ -149,7 +149,7 @@
           "boat": "An Vĩnh Express 01",
           "duration": "35 phút",
           "price": "180.000đ",
-          "seats": 191
+          "seats": 190
         },
         {
           "depart": "15:00",
