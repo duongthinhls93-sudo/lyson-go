@@ -147,8 +147,8 @@ Reply ferryReply(FerryPart part, Question q, FerrySchedule? schedule, DateTime n
         ? null
         : stopped
             ? (again
-                ? schedule.seaStatus.resume ?? say('Cảng chưa báo ngày tàu chạy lại. Bật "Báo khi tàu ngừng chạy" ở tab Cá nhân, app báo ngay khi có tin mới.',
-                    'The port has not said when ferries will run again. Turn on "Tell me when ferries stop" on the Profile tab to get the news.')
+                ? schedule.seaStatus.resume ?? say('Cảng chưa báo ngày tàu chạy lại. Bật "Báo khi tàu ngừng chạy" ở tab Cá nhân, mục Thông báo lịch tàu, app báo ngay khi có tin mới.',
+                    'The port has not said when ferries will run again. Turn on "Tell me when ferries stop" on the Profile tab, under Ferry alerts, to get the news.')
                 : null)
             : rough
                 ? say('Biển động mạnh thì tàu dừng chạy. Lịch cảng đang đăng:', 'Ferries stop when the sea is rough. The port has posted:')

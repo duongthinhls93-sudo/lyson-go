@@ -12,6 +12,7 @@ import 'package:lyson_go/features/trip/data/trip_fit.dart';
 import 'package:lyson_go/features/trip/data/trip_plan.dart';
 import 'package:lyson_go/features/trip/data/trip_share.dart';
 import 'package:lyson_go/features/trip/screens/trip_edit_screen.dart';
+import 'package:lyson_go/features/trip/screens/trip_ferries_screen.dart';
 import 'package:lyson_go/features/trip/screens/trip_screen.dart';
 import 'package:lyson_go/features/trip/screens/trip_share_screen.dart';
 import 'package:qr_flutter/qr_flutter.dart';
@@ -174,6 +175,7 @@ void main() {
     }
 
     Widget trip() => TripScreen(schedule: _schedule(), now: () => _now);
+    Widget ferries() => TripFerriesScreen(schedule: _schedule(), now: () => _now);
     bool canSend(WidgetTester t) =>
         t.widget<ButtonStyleButton>(find.ancestor(of: find.text('Gửi cho nhóm'), matching: find.bySubtype<OutlinedButton>()).first).enabled;
 
@@ -189,33 +191,35 @@ void main() {
       await t.pumpAndSettle();
       expect(_times(TripStore.instance.plan), ('08:00', '15:00'));
       expect(TripStore.instance.plan!.note, 'Vé AB12');
-      expect(find.text('Còn khoảng 4 giờ 30 phút để tham quan, ăn uống'), findsOneWidget);
+      expect(find.text('Đã chọn tàu đi và về'), findsOneWidget);
       expect(find.text('Ngày 1'), findsOneWidget);
       expect(canSend(t), isTrue);
+      await show(t, ferries());
+      expect(find.text('Còn khoảng 4 giờ 30 phút để tham quan, ăn uống'), findsOneWidget);
       expect(t.takeException(), isNull);
     });
 
     testWidgets('chuyến về không kịp thì không bấm được', (t) async {
       TripStore.instance.save(_plan(out: _am));
-      await show(t, trip());
+      await show(t, ferries());
       await t.tap(find.text('Chọn chuyến'));
       await t.pumpAndSettle();
       expect(find.text('Rời đảo trước khi bạn tới (08:45)'), findsOneWidget);
       expect(find.text('Còn khoảng 4 giờ 30 phút tham quan'), findsOneWidget);
-      await t.tap(find.text('08:00 → 08:45').last);
+      await t.tap(find.text('08:00 – 08:45').last);
       await t.pumpAndSettle();
       expect(TripStore.instance.plan!.back, isNull);
-      await t.tap(find.text('15:00 → 15:45'));
+      await t.tap(find.text('15:00 – 15:45'));
       await t.pumpAndSettle();
       expect(_times(TripStore.instance.plan), ('08:00', '15:00'));
     });
 
     testWidgets('đổi tàu đi làm tàu về không kịp thì bỏ tàu về', (t) async {
       TripStore.instance.save(_plan(days: 2, out: _am, back: _am));
-      await show(t, trip());
+      await show(t, ferries());
       await t.tap(find.text('Đổi chuyến').first);
       await t.pumpAndSettle();
-      await t.tap(find.text('15:00 → 15:45').last);
+      await t.tap(find.text('15:00 – 15:45').last);
       await t.pump();
       await t.pump(const Duration(seconds: 1));
       expect(_times(TripStore.instance.plan), ('15:00', null));

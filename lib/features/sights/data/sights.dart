@@ -193,19 +193,19 @@ const sights = <Sight>[
     ),
     photos: [
       SightPhoto(
-        asset: 'assets/images/sights/thoiloi_1.webp',
-        author: 'Nghiem DangVi (Panoramio)',
-        license: 'CC BY 3.0',
-        licenseUrl: ccBy3,
-        sourceUrl: '${commons}H%E1%BB%93_Th%E1%BB%9Bi_L%E1%BB%9Bi_(An_H%E1%BA%A3i-L%C3%BD_S%C6%A1n-Qu%E1%BA%A3ng_Ng%C3%A3i)_-_panoramio.jpg',
-      ),
-      SightPhoto(
         asset: 'assets/images/sights/thoiloi_2.webp',
         author: 'minhphuc_99kdd',
         license: publicDomain,
         licenseUrl: pdMark,
         sourceUrl: '${commons}Ly_Son_Islands_(14817868968).jpg',
         caption: ('Vách núi và cột cờ', 'The cliff and the flagpole'),
+      ),
+      SightPhoto(
+        asset: 'assets/images/sights/thoiloi_1.webp',
+        author: 'Nghiem DangVi (Panoramio)',
+        license: 'CC BY 3.0',
+        licenseUrl: ccBy3,
+        sourceUrl: '${commons}H%E1%BB%93_Th%E1%BB%9Bi_L%E1%BB%9Bi_(An_H%E1%BA%A3i-L%C3%BD_S%C6%A1n-Qu%E1%BA%A3ng_Ng%C3%A3i)_-_panoramio.jpg',
       ),
     ],
     group: SightGroup.nature,

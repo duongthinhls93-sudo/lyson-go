@@ -168,7 +168,7 @@ class FerryHomeCardView extends StatelessWidget {
                 Icon(LucideIcons.chevronRight, size: 19, color: accent),
               ],
             ),
-            _pair(Text(outbound ? 'Sa Kỳ → Lý Sơn' : 'Lý Sơn → Sa Kỳ', style: strong), _when(right, soft)),
+            _pair(Text(outbound ? 'Sa Kỳ – Lý Sơn' : 'Lý Sơn – Sa Kỳ', style: strong), _when(right, soft)),
             _pair(
               Row(
                 mainAxisSize: MainAxisSize.min,

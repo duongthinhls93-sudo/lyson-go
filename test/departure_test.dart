@@ -70,7 +70,7 @@ void main() {
     final ics = calendarFile(go, createdUtc: DateTime.utc(2026, 12, 23, 5)).replaceAll('\r\n ', '');
     expect(ics, contains('DTSTART:20261224T000000Z'));
     expect(ics, contains(r'SUMMARY:Có mặt ở cảng Sa Kỳ\, tàu 8:00'));
-    expect(ics, contains('Sa Kỳ → Lý Sơn'));
+    expect(ics, contains('Sa Kỳ – Lý Sơn'));
     expect(ics, contains('UID:lysongo-di-2026-12-24'));
     final back = Departure.ofTrip(trip('Lý Sơn', 'Sa Kỳ'), '2026-12-24', _noon)!;
     expect(googleCalendarLink(back).queryParameters['location'], startsWith('Cảng Bến Đình'));

@@ -182,7 +182,7 @@ class AroundMe extends ChangeNotifier with WidgetsBindingObserver {
     disable();
   }
 
-  /// Khách không cần: không mời nữa. Vẫn bật được ở tab Cá nhân.
+  /// Khách không cần: không mời nữa. Vẫn bật được ở trang Thông báo.
   void decline() {
     _load();
     _asked = true;

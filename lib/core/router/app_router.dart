@@ -4,6 +4,8 @@ import '../../features/home/screens/home_screen.dart';
 import '../../features/map/screens/map_screen.dart';
 import '../../features/booking/screens/booking_screen.dart';
 import '../../features/itinerary/screens/itinerary_screen.dart';
+import '../../features/account/screens/alerts_screen.dart';
+import '../../features/account/screens/settings_screen.dart';
 import '../../features/account/screens/account_screen.dart';
 import '../../features/booking/screens/place_detail_screen.dart';
 import '../../features/chat/screens/chat_screen.dart';
@@ -38,6 +40,7 @@ import '../../features/passport/screens/passport_screen.dart';
 import '../../features/reviews/screens/review_screen.dart';
 import '../../features/trip/screens/trip_edit_screen.dart';
 import '../../features/specialty/screens/specialty_screen.dart';
+import '../../features/trip/screens/trip_ferries_screen.dart';
 import '../../features/trip/screens/trip_money_screen.dart';
 import '../../features/trip/screens/trip_screen.dart';
 import '../../features/trip/screens/trip_share_screen.dart';
@@ -105,6 +108,16 @@ final appRouter = GoRouter(
     ),
     GoRoute(
       parentNavigatorKey: _rootNavigatorKey,
+      path: '/settings',
+      builder: (_, __) => const SettingsScreen(),
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
+      path: '/alerts',
+      builder: (_, __) => const AlertsScreen(),
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
       path: '/saved',
       builder: (_, __) => const SightListScreen(savedOnly: true),
     ),
@@ -151,6 +164,11 @@ final appRouter = GoRouter(
       parentNavigatorKey: _rootNavigatorKey,
       path: '/trip',
       builder: (_, __) => const TripScreen(),
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
+      path: '/trip/ferries',
+      builder: (_, __) => const TripFerriesScreen(),
     ),
     GoRoute(
       parentNavigatorKey: _rootNavigatorKey,

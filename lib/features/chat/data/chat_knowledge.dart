@@ -110,7 +110,7 @@ const knowledgeBase = [
     answer: 'Nếu tàu tạm dừng và bạn chưa về được:\n\n'
         '• Hỏi nơi đang ở về việc ở thêm đêm\n'
         '• Gọi cảng để hỏi đổi hoặc trả vé\n'
-        '• Bật "Báo khi tàu ngừng chạy" ở tab Cá nhân để nhận tin mới\n'
+        '• Bật "Báo khi tàu ngừng chạy" ở tab Cá nhân, mục Thông báo lịch tàu, để nhận tin mới\n'
         '• Không thuê tàu cá hoặc ca nô nhỏ để vượt biển',
     route: '/booking?seg=tau',
     followUps: ['Lịch tàu hôm nay', 'Số khẩn cấp'],
@@ -120,7 +120,7 @@ const knowledgeBase = [
           '\n'
           '• Ask the place where you are staying about extra nights\n'
           '• Call the port to ask about changing or returning your ticket\n'
-          '• Turn on "Tell me when ferries stop" on the Profile tab to get news\n'
+          '• Turn on "Tell me when ferries stop" on the Profile tab, under Ferry alerts, to get news\n'
           '• Do not hire a fishing boat or a small speedboat to cross the sea',
       followUps: ['Ferry times today', 'Emergency numbers'],
     ),

@@ -11,7 +11,11 @@ class FavoriteButton extends StatelessWidget {
   final String name;
   final Color background;
 
-  const FavoriteButton({super.key, required this.id, required this.name, this.background = Colors.white});
+  /// Trên nền xanh đậm: chỉ có hình tim, không có hình tròn phía sau.
+  final bool onDark;
+
+  const FavoriteButton(
+      {super.key, required this.id, required this.name, this.background = Colors.white, this.onDark = false});
 
   @override
   Widget build(BuildContext context) {
@@ -29,11 +33,15 @@ class FavoriteButton extends StatelessWidget {
               child: Container(
                 width: 32,
                 height: 32,
-                decoration: BoxDecoration(color: background, shape: BoxShape.circle),
+                decoration: BoxDecoration(color: onDark ? null : background, shape: BoxShape.circle),
                 child: Icon(
                   saved ? Icons.favorite_rounded : LucideIcons.heart,
-                  size: 18,
-                  color: saved ? AppColors.coral : AppColors.tealDark,
+                  size: onDark ? 26 : 18,
+                  color: onDark
+                      ? (saved ? AppColors.sun : Colors.white)
+                      : saved
+                          ? AppColors.coral
+                          : AppColors.tealDark,
                 ),
               ),
             ),

@@ -119,8 +119,8 @@ class _PolicyScreenState extends State<PolicyScreen> {
             LinkCard([
               LinkRow(LucideIcons.circleUserRound, say('Tài khoản của tôi', 'My account'), () => context.push('/profile'),
                   sub: say('Xem, sửa hoặc xoá tài khoản', 'See, change or delete your account')),
-              LinkRow(LucideIcons.bell, say('Thông báo và vị trí', 'Alerts and location'), () => context.go('/account'),
-                  sub: say('Bật hoặc tắt ở tab Cá nhân', 'Turn them on or off on the Profile tab')),
+              LinkRow(LucideIcons.bell, say('Thông báo và vị trí', 'Alerts and location'), () => context.push('/alerts'),
+                  sub: say('Bật hoặc tắt từng loại tin', 'Turn each kind on or off')),
               LinkRow(LucideIcons.trash2, say('Xoá dữ liệu trên máy này', 'Delete the data on this phone'), _erase,
                   sub: _busy
                       ? say('Đang xoá', 'Deleting')

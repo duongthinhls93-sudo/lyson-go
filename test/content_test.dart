@@ -100,7 +100,7 @@ void main() {
       expect(route('dat chuong nhac gio ra cang'), '/booking?seg=tau');
       expect(route('cách dùng app'), '/help');
       expect(route('tôi bị mất ví'), '/map?point=util_police');
-      expect(route('mất mạng có dùng được không'), '/account');
+      expect(route('mất mạng có dùng được không'), '/settings');
       // Câu hỏi cũ không bị đổi câu trả lời.
       expect(route('lịch tàu hôm nay'), '/booking?seg=tau');
       expect(ChatService.findEntry('tàu ngừng chạy thì sao')?.live, LiveTopic.ferry);

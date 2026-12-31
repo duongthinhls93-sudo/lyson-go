@@ -196,7 +196,7 @@ const taught = [
 
   // --- App ---
   Ask('cách dùng app', to: '/help'),
-  Ask('mất mạng dùng được không', to: '/account', has: ['tải về máy']),
+  Ask('mất mạng dùng được không', to: '/settings', has: ['tải về máy']),
   Ask('đổi sang tiếng anh'),
   Ask('làm sao để viết đánh giá', has: ['viết đánh giá']),
   Ask('app có thu phí không', has: ['miễn phí|không thu']),
@@ -335,7 +335,7 @@ const exam = [
   Ask('xếp giúp mình lịch 2 ngày', to: '/trip/edit?days=2'),
   Ask('đi hai người 3 ngày 2 đêm tốn cỡ nào', to: '/trip/edit?days=3', has: ['chi phí']),
   Ask('chia tiền nhóm', to: '/trip/money'),
-  Ask('bật báo khi tàu ngừng', to: '/account'),
+  Ask('bật báo khi tàu ngừng', to: '/alerts'),
   Ask('app này của ai', has: ['lý sơn go|người dân|trợ lý']),
   Ask('mày ngu quá', has: ['xin lỗi']),
   Ask('hello em', has: ['chào bạn']),
@@ -422,7 +422,7 @@ const examEnglish = [
   Ask('is tap water ok', has: ['water']),
   Ask('hospital phone number', has: ['0255 3867 211']),
   Ask('is one day enough', to: '/itinerary', has: ['1 day']),
-  Ask('does the app work offline', to: '/account'),
+  Ask('does the app work offline', to: '/settings'),
   Ask('who won the world cup', has: ['do not have information']),
 ];
 

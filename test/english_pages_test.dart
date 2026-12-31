@@ -57,6 +57,10 @@ import 'package:lyson_go/features/trip/data/trip_money.dart';
 import 'package:lyson_go/features/trip/data/trip_plan.dart';
 import 'package:lyson_go/features/trip/data/trip_share.dart';
 import 'package:lyson_go/features/trip/screens/trip_edit_screen.dart';
+import 'package:lyson_go/features/account/screens/alerts_screen.dart';
+import 'package:lyson_go/features/account/screens/settings_screen.dart';
+import 'package:lyson_go/features/account/widgets/sos.dart';
+import 'package:lyson_go/features/trip/screens/trip_ferries_screen.dart';
 import 'package:lyson_go/features/trip/screens/trip_money_screen.dart';
 import 'package:lyson_go/features/trip/screens/trip_screen.dart';
 import 'package:lyson_go/features/trip/screens/trip_share_screen.dart';
@@ -70,7 +74,7 @@ import 'sight_names.dart';
 final _names = RegExp(
     // Chữ Việt được giải nghĩa ngay trong lời thuyết minh, ví dụ "sỏi means pebble".
     '(sỏi|Đục|Tân|Yàng|Bà|Ông|Chánh|Thứ|cồn) means|xó is|a vạn,|Bình Hải|Nguyễn Văn Tuất|'
-    'Tiếng Việt|Chuyển sang tiếng Việt|Cảng Bến Đình, An Vĩnh|Lê Quý Đôn|Phú Xuân|Âm Linh Temple|Sa Kỳ|Lý Sơn|Bến Đình|Quảng Ngãi|Đảo Bé|ĐẢO BÉ|Tò Vò|Thới Lới|Chùa Hang|Hang Câu|Hoàng Sa|Bãi Sau|'
+    'Tiếng Việt|Chuyển sang tiếng Việt|Cảng Bến Đình, An Vĩnh|Lê Quý Đôn|Phú Xuân|Âm Linh Temple|Sa Kỳ|Lý Sơn|LÝ SƠN|Bến Đình|Quảng Ngãi|Đảo Bé|ĐẢO BÉ|Tò Vò|Thới Lới|Chùa Hang|Hang Câu|Hoàng Sa|HOÀNG SA|Bãi Sau|'
     'Đôi Ta Đi|Bờ Bãi|Bắc An Bình|Giếng Tiền|tò vò|Thiên Khổng Thạch Tự|Tết|Chùa Đục|Hòn Vung|An Vĩnh|An Hải|An Bình|'
     'Chợ Huyện|Mường Thanh|Đại Dương|Hiệp Sĩ|Thôn [^,]+, [^,]+, tỉnh|Âm Linh Tự|Khao lề thế lính|Siêu Tốc Hòa Bình|'
     'Nguyễn Thị Thu Hương|Bình|Trần Văn Quốc Cường|Đảo Lớn|Nguyễn|Tân Vinh|Bình Châu|Bình Sơn|Tịnh Kỳ|Võ Văn Kiệt|Thôn (Tân An|Tây|Đông)|Đình làng|tỏi cô đơn|Ninh Hiển|Khánh Hoà|Phú Sinh|[Rr]au câu|rau đông|[Rr]ong mơ|'
@@ -272,7 +276,22 @@ void main() {
     'Trợ giúp': () => const HelpScreen(),
     'Quyền riêng tư': () => const PolicyScreen(),
     'Điều khoản': () => const PolicyScreen(terms: true),
+    'Tàu của chuyến đi': () {
+      _trip();
+      return TripFerriesScreen(schedule: _schedule(), now: () => DateTime(2026, 12, 22, 7));
+    },
+    'Tàu của chuyến đi lúc tàu ngừng': () {
+      _trip();
+      return TripFerriesScreen(schedule: _schedule(stopped: true), now: () => DateTime(2026, 12, 22, 7));
+    },
+    'Tàu của chuyến đi trống': () => const TripFerriesScreen(),
+    'Chuyến đi đã xong': () {
+      _trip();
+      return TripScreen(schedule: _schedule(), now: () => DateTime(2026, 12, 30));
+    },
     'Cá nhân': () => const AccountScreen(),
+    'Cài đặt': () => const SettingsScreen(),
+    'Thông báo lịch tàu': () => const AlertsScreen(),
     'Tài khoản': () => const ProfileScreen(),
     'Đăng nhập': () => const LoginScreen(),
     'Tìm kiếm': () => const SearchScreen(),
@@ -350,11 +369,7 @@ void main() {
       _size(tester, const Size(320, 568));
       await tester.pumpWidget(_app(const AccountScreen(), scale: 1.5));
       await tester.pump(const Duration(seconds: 1));
-      final sos = find.text(say('Gọi số khẩn cấp', 'Emergency numbers'), skipOffstage: false);
-      await tester.scrollUntilVisible(sos, 200, scrollable: find.byType(Scrollable).first);
-      await tester.ensureVisible(sos);
-      await tester.pump(const Duration(milliseconds: 300));
-      await tester.tap(sos);
+      await tester.tap(find.byType(SosButton));
       await tester.pump(const Duration(seconds: 1));
       for (final c in [...nationalEmergency, ...islandEmergency]) {
         expect(find.descendant(of: find.byType(AlertDialog), matching: find.text(c.phone, skipOffstage: false)), findsOneWidget);
@@ -419,7 +434,7 @@ void main() {
     expect(vnd(1410000), '1.410.000đ');
   });
 
-  testWidgets('đổi thứ tiếng ở tab Cá nhân: trang đổi ngay', (tester) async {
+  testWidgets('đổi thứ tiếng trong Cài đặt: trang đổi ngay, quay lại Cá nhân cũng đã đổi', (tester) async {
     _size(tester, const Size(390, 5000));
     AppLanguage.useEnglish(false);
     await tester.pumpWidget(const LySonGoApp());
@@ -428,8 +443,17 @@ void main() {
     await tester.tap(find.text('Cá nhân').last);
     await tester.pump(const Duration(seconds: 1));
     expect(find.byType(AccountScreen), findsOneWidget);
-    await tester.tap(find.descendant(of: find.byType(AccountScreen), matching: find.byType(LanguageSwitch)));
+    await tester.tap(find.byTooltip('Cài đặt'));
+    await tester.pump();
     await tester.pump(const Duration(seconds: 1));
+    await tester.tap(find.descendant(of: find.byType(SettingsScreen), matching: find.byType(LanguageSwitch)));
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('Settings'), findsOneWidget);
+    expect(_leftover(tester), isEmpty);
+    await tester.tap(find.byTooltip('Back'));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.byType(AccountScreen), findsOneWidget);
     expect(_leftover(tester), isEmpty);
     expect(find.text('Cá nhân'), findsNothing);
     await tester.pumpWidget(const SizedBox());
@@ -487,7 +511,7 @@ void main() {
       expect(topic('Someone is drowning!'), LiveTopic.emergency);
       expect(topic('snorkeling'), LiveTopic.tour);
       expect(route('I lost my wallet'), '/map?point=util_police');
-      expect(route('can I use the map with no internet'), '/account');
+      expect(route('can I use the map with no internet'), '/settings');
       expect(route('How to use the app'), '/help');
       expect(route('where can i get gas'), '/map?point=util_fuel');
       expect(route('Hoang Sa fleet'), '/listen/story_hoangsa');

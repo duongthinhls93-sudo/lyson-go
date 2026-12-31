@@ -8,7 +8,7 @@ import '../../../core/widgets/icon_tile.dart';
 import '../../../core/widgets/pressable.dart';
 import '../../booking/data/ferry_service.dart';
 import '../data/departure.dart' show vnNow;
-import '../data/trip_fit.dart';
+import '../data/trip_status.dart';
 import '../data/trip_plan.dart';
 
 /// Lối vào chuyến đi của khách, hoặc lời mời lập chuyến đi khi chưa có.
@@ -51,37 +51,6 @@ class _MyTripCardState extends State<MyTripCard> {
     if (mounted) setState(() => _schedule = s);
   }
 
-  /// Tình trạng chuyến đi, và có phải tin xấu không.
-  (String, bool) _state(TripPlan p) {
-    final now = widget.now();
-    if (p.endIso.compareTo(isoDate(now)) < 0) return (say('Đã đi xong', 'Finished'), false);
-    if (tripProblem(p, _schedule, now) case final problem?) {
-      return (
-        switch (problem) {
-          TripProblem.suspendedOut => say('Cảng báo không xuất tàu ngày đi', 'No ferries on the day you go'),
-          TripProblem.suspendedBack => say('Cảng báo không xuất tàu ngày về', 'No ferries on the day you return'),
-          TripProblem.changedOut || TripProblem.changedBack =>
-            say('Chuyến đã chọn không còn trong lịch cảng', 'Your ferry is no longer in the port schedule'),
-          _ => say('Giờ tàu chưa ổn, cần đổi chuyến', 'Ferry times do not work, please change'),
-        },
-        true,
-      );
-    }
-    final legs = [for (final o in [true, false]) legState(p, _schedule, now, outbound: o)];
-    if (legs.contains(LegState.leftStopped)) {
-      return (say('Cảng báo hôm nay không xuất tàu', 'The port says no ferries today'), true);
-    }
-    if (legs.contains(LegState.unsure)) {
-      return (say('Tàu đang ngừng, chưa chắc ngày chạy lại', 'Ferries have stopped, restart not certain'), true);
-    }
-    return (
-      p.out == null || p.back == null
-          ? say('Chưa chọn đủ chuyến tàu', 'Ferries not chosen yet')
-          : say('Đã chọn tàu đi và về', 'Both ferries chosen'),
-      false,
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final dark = widget.dark;
@@ -90,12 +59,8 @@ class _MyTripCardState extends State<MyTripCard> {
       builder: (context, _) {
         final p = widget.invite ? null : TripStore.instance.plan;
         final kept = p == null ? TripStore.instance.placeIds.length : 0;
-        final range = p == null
-            ? ''
-            : p.days == 1
-                ? dayMonth(p.start.day, p.start.month)
-                : '${dayMonth(p.start.day, p.start.month)} – ${dayMonth(p.end.day, p.end.month)}';
-        final (state, bad) = p == null ? ('', false) : _state(p);
+        final range = p == null ? '' : tripDates(p);
+        final (state, bad) = p == null ? ('', false) : tripStatus(p, _schedule, widget.now());
         final soft = TextStyle(fontSize: 13, height: 1.4, color: dark ? AppColors.onDark : AppColors.muted);
         return Pressable(
           onTap: () => context.push(p == null ? '/trip/edit' : '/trip'),
@@ -106,8 +71,8 @@ class _MyTripCardState extends State<MyTripCard> {
             child: Row(
               children: [
                 dark
-                    ? IconTile(LucideIcons.luggage, color: Colors.white, background: Colors.white.withValues(alpha: 0.14))
-                    : const IconTile(LucideIcons.luggage),
+                    ? IconTile(LucideIcons.route, color: Colors.white, background: Colors.white.withValues(alpha: 0.14))
+                    : const IconTile(LucideIcons.route),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(

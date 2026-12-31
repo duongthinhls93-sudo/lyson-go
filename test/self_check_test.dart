@@ -438,7 +438,7 @@ void main() {
 
     await tap(find.text('Cổng Tò Vò'));
     await tap(find.byTooltip('Nghe'));
-    await tap(find.text('Nghe bài khác'));
+    await tap(find.byTooltip('Danh sách bài nghe'));
     expect(players.single.calls, ['play'], reason: 'xem danh sách thì vẫn nghe tiếp');
     await tap(find.text('Chùa Hang'));
     await tap(find.byTooltip('Nghe'));

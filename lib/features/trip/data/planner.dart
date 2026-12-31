@@ -108,13 +108,17 @@ class PlanItem {
   /// Tin tàu làm việc này có thể không thực hiện được, hiện chữ đỏ. Rỗng nếu không có gì.
   final String alert;
 
-  const PlanItem(this.start, this.minutes, this.kind, this.title, [this.note = '', this.activity, this.alert = '']);
+  /// Tên nơi và một dòng ngắn cho dòng thời gian, khi [title] và [note] dài. Null thì dùng hai chữ đó.
+  final ({String title, String sub})? brief;
+
+  const PlanItem(this.start, this.minutes, this.kind, this.title,
+      [this.note = '', this.activity, this.alert = '', this.brief]);
   int get end => start + minutes;
 
   /// Việc này có đoạn đi ca nô giữa hai đảo.
   bool get byBoat => kind == PlanKind.boat || identical(activity, _daoBe);
 
-  PlanItem withAlert(String text) => PlanItem(start, minutes, kind, title, note, activity, text);
+  PlanItem withAlert(String text) => PlanItem(start, minutes, kind, title, note, activity, text, brief);
 }
 
 /// Giờ tạm tính khi khách chưa chọn chuyến tàu.
@@ -146,6 +150,8 @@ String _chosenFood(TripPlan p, int minute, {required bool small}) => _chosen(pic
       if (h == null) return true;
       return h.close > h.open ? minute >= h.open && minute < h.close : minute >= h.open || minute < h.close;
     }));
+
+({String title, String sub}) _pier(String sub) => (title: say('Cảng Bến Đình', 'Bến Đình port'), sub: sub);
 
 String _upperFirst(String s) => s.replaceFirstMapped(RegExp('^.'), (m) => m[0]!.toUpperCase());
 
@@ -221,16 +227,26 @@ _Schedule _build(TripPlan p) {
   }
 
   PlanItem checkIn(int at, {required bool onSmall}) {
-    final time = checkInOf(p, small: onSmall);
+    final time = checkInOf(p, small: onSmall), stays = staysOn(p, small: onSmall);
     return PlanItem(
         at,
         checkInMinutes,
         PlanKind.stay,
         onSmall ? say('Nhận phòng ở Đảo Bé', 'Check in on Đảo Bé') : say('Nhận phòng', 'Check in'),
-        _chosen(staysOn(p, small: onSmall)) +
+        _chosen(stays) +
             (time.known
                 ? say('Nơi ở nhận khách từ ${clock(time.at)}.', 'Check-in starts at ${clock(time.at)}.')
-                : say('Giờ tạm tính, gọi hỏi lại nơi ở.', 'This time is a guess. Call to ask.')));
+                : say('Giờ tạm tính, gọi hỏi lại nơi ở.', 'This time is a guess. Call to ask.')),
+        null,
+        '',
+        (
+          title: say('Nhận phòng', 'Check in'),
+          sub: stays.isNotEmpty
+              ? stays.map((s) => s.shownName).join(', ')
+              : onSmall
+                  ? say('Lưu trú trên Đảo Bé', 'Your stay on Đảo Bé')
+                  : say('Lưu trú trên Đảo Lớn', 'Your stay on the main island'),
+        ));
   }
 
   final result = <List<PlanItem>>[];
@@ -249,33 +265,38 @@ _Schedule _build(TripPlan p) {
     if (first) {
       final leg = p.out;
       items.add(leg == null
-          ? PlanItem(assumedArrival - 45, 45, PlanKind.ferry, say('Tàu Sa Kỳ → Lý Sơn',
-              'Ferry Sa Kỳ → Lý Sơn'), say('Chưa chọn chuyến, giờ tạm tính.',
+          ? PlanItem(assumedArrival - 45, 45, PlanKind.ferry, say('Tàu Sa Kỳ – Lý Sơn',
+              'Ferry Sa Kỳ – Lý Sơn'), say('Chưa chọn chuyến, giờ tạm tính.',
               'No ferry chosen yet, the time is a guess.'))
           : PlanItem(minutesOf(leg.depart) ?? arrival - 45, arrival - (minutesOf(leg.depart) ?? arrival - 45),
-              PlanKind.ferry, say('Tàu Sa Kỳ → Lý Sơn',
-                  'Ferry Sa Kỳ → Lý Sơn'), say('${leg.boat}. Có mặt ở cảng trước 1 tiếng.',
+              PlanKind.ferry, say('Tàu Sa Kỳ – Lý Sơn',
+                  'Ferry Sa Kỳ – Lý Sơn'), say('${leg.boat}. Có mặt ở cảng trước 1 tiếng.',
                   '${leg.boat}. Be at the port 1 hour early.')));
       if (onSmall) {
         items.add(PlanItem(arrival, settleMinutes, PlanKind.port, say('Xuống tàu, ra bến ca nô', 'Get off and find the boat to Đảo Bé'),
-            say('Hỏi giờ ca nô và giá vé ngay tại bến.', 'Ask at the pier for the boat times and fare.')));
+            say('Hỏi giờ ca nô và giá vé ngay tại bến.', 'Ask at the pier for the boat times and fare.'), null, '', _pier(
+                say('Đến Đảo Lớn, ra bến ca nô', 'Arrive, then find the boat to Đảo Bé'))));
       } else {
         // Tới sớm hơn giờ nhận phòng thì chỉ gửi đồ, nhận phòng xếp sau.
         final early = newStay && arrival + 15 < opens;
+        final jobs = [
+          if (early) say('gửi hành lý', 'drop your bags') else if (newStay) say('nhận phòng', 'check in'),
+          ride,
+        ].join(', ');
         items.add(PlanItem(
             arrival,
             settleMinutes,
             PlanKind.port,
-            _upperFirst([
-              if (early) say('Gửi hành lý', 'Drop your bags') else if (newStay) say('Nhận phòng', 'Check in'),
-              ride,
-            ].join(', ')),
+            _upperFirst(jobs),
             [
               if (newStay && !early) _chosen(staysOn(p, small: false)).trim(),
               rideNames,
               if (early)
                 say('Chưa tới giờ nhận phòng, gọi nơi ở hỏi gửi đồ trước.', 'It is too early to check in. Call to ask about leaving your bags.'),
-            ].where((t) => t.isNotEmpty).join(' ')));
+            ].where((t) => t.isNotEmpty).join(' '),
+            null,
+            '',
+            _pier(say('Đến Đảo Lớn, $jobs', 'Arrive, $jobs'))));
       }
     }
 
@@ -397,14 +418,19 @@ _Schedule _build(TripPlan p) {
             'Return the motorbike, be at Bến Đình port') : say('Có mặt ở cảng Bến Đình',
             'Be at Bến Đình port'), p.nights > 0 && !wokeSmall
             ? say('Nhớ trả phòng trước. Hỏi nơi ở giờ trả phòng.', 'Check out before this. Ask your host for the check-out time.')
-            : ''));
+            : '',
+            null,
+            '',
+            _pier(bike && hasRide
+                ? say('Trả xe, chờ tàu về', 'Return the motorbike, wait for the ferry')
+                : say('Chờ tàu về', 'Wait for the ferry'))));
       }
       items.add(leg == null
-          ? PlanItem(assumedDeparture, 45, PlanKind.ferry, say('Tàu Lý Sơn → Sa Kỳ',
-              'Ferry Lý Sơn → Sa Kỳ'), say('Chưa chọn chuyến, giờ tạm tính.',
+          ? PlanItem(assumedDeparture, 45, PlanKind.ferry, say('Tàu Lý Sơn – Sa Kỳ',
+              'Ferry Lý Sơn – Sa Kỳ'), say('Chưa chọn chuyến, giờ tạm tính.',
               'No ferry chosen yet, the time is a guess.'))
           : PlanItem(departure, (minutesOf(leg.arrive) ?? departure + 45) - departure, PlanKind.ferry,
-              say('Tàu Lý Sơn → Sa Kỳ', 'Ferry Lý Sơn → Sa Kỳ'), leg.boat));
+              say('Tàu Lý Sơn – Sa Kỳ', 'Ferry Lý Sơn – Sa Kỳ'), leg.boat));
     } else {
       items.add(PlanItem(18 * 60 + 30, 90, PlanKind.meal, say('Ăn tối',
           'Dinner'), _chosenFood(p, 18 * 60 + 30, small: onSmall) + (onSmall

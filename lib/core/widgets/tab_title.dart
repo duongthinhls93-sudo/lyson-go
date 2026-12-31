@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 
 /// Tên trang ở đầu một tab, các nút nhỏ nằm bên phải.
 class TabTitle extends StatelessWidget {
@@ -17,8 +18,7 @@ class TabTitle extends StatelessWidget {
               alignment: Alignment.centerLeft,
               child: Semantics(
                 header: true,
-                child: Text(text,
-                    style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w700, letterSpacing: -0.5)),
+                child: Text(text, style: AppTheme.display(29)),
               ),
             ),
           ),

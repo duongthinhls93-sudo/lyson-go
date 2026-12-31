@@ -160,15 +160,14 @@ class _KeepsakeRow extends StatelessWidget {
 /// Số con dấu, danh hiệu và còn thiếu bao nhiêu để lên bậc sau.
 class PassportProgress extends StatelessWidget {
   final int count;
-  final VoidCallback? onTap;
-  const PassportProgress({super.key, required this.count, this.onTap});
+  const PassportProgress({super.key, required this.count});
 
   @override
   Widget build(BuildContext context) {
     final next = passportLevels.where((l) => l.$1 > count).firstOrNull;
-    final card = Container(
+    return Container(
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(color: AppColors.tealDark, borderRadius: BorderRadius.circular(16)),
+      decoration: BoxDecoration(color: AppColors.passport, borderRadius: BorderRadius.circular(16)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -176,18 +175,12 @@ class PassportProgress extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  onTap == null ? (levelFor(count) ?? say('Chưa có danh hiệu',
-                      'No title yet')) : say('Hộ chiếu Lý Sơn',
-                      'Lý Sơn Passport'),
-                  style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: Colors.white),
+                  levelFor(count) ?? say('Bắt đầu khám phá', 'Start exploring'),
+                  style: AppTheme.display(20, color: Colors.white),
                 ),
               ),
               Text('$count/${passportSights.length}',
                   style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: Colors.white)),
-              if (onTap != null) ...[
-                const SizedBox(width: 6),
-                const Icon(LucideIcons.chevronRight, size: 20, color: Colors.white),
-              ],
             ],
           ),
           const SizedBox(height: 12),
@@ -196,8 +189,8 @@ class PassportProgress extends StatelessWidget {
             child: LinearProgressIndicator(
               value: count / passportSights.length,
               minHeight: 8,
-              color: const Color(0xFFF2A27E),
-              backgroundColor: const Color(0xFF1B5458),
+              color: AppColors.sun,
+              backgroundColor: const Color(0xFF436F70),
               semanticsLabel: say('Số con dấu đã có', 'Stamps collected'),
             ),
           ),
@@ -212,7 +205,6 @@ class PassportProgress extends StatelessWidget {
         ],
       ),
     );
-    return onTap == null ? card : Pressable(onTap: onTap, child: card);
   }
 }
 

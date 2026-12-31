@@ -49,8 +49,8 @@ class AppShell extends StatelessWidget {
     (LucideIcons.house, say('Trang chủ', 'Home')),
     (LucideIcons.map, say('Bản đồ', 'Map')),
     (LucideIcons.ticket, say('Dịch vụ', 'Services')),
-    (LucideIcons.luggage, say('Chuyến đi', 'My trip')),
-    (LucideIcons.circleUserRound, say('Cá nhân', 'Profile')),
+    (LucideIcons.route, say('Chuyến đi', 'My trip')),
+    (LucideIcons.userRound, say('Cá nhân', 'Profile')),
   ];
 }
 

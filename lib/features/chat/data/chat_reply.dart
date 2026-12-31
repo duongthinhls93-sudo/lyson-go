@@ -101,6 +101,10 @@ String routeLabel(String route) {
       return say('Xem Quyền riêng tư', 'See Privacy');
     case '/account':
       return say('Mở tab Cá nhân', 'Open the Profile tab');
+    case '/alerts':
+      return say('Mở phần Thông báo', 'Open Alerts');
+    case '/settings':
+      return say('Mở Cài đặt', 'Open Settings');
     case '/passport':
       return say('Mở Hộ chiếu', 'Open the Passport');
     case '/login':

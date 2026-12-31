@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lyson_go/core/theme/app_theme.dart';
-import 'package:lyson_go/features/trip/screens/trip_screen.dart';
+import 'package:lyson_go/features/trip/widgets/cost_card.dart';
 import 'package:lyson_go/core/utils/money.dart';
 import 'package:lyson_go/core/utils/sun_times.dart';
 import 'package:lyson_go/features/booking/data/ferry_service.dart';
