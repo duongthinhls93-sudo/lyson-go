@@ -1,8 +1,8 @@
 {
   "source": "cangsaky.com.vn",
-  "scraped_at": "2026-12-31T09:16:19.386Z",
+  "scraped_at": "2026-12-31T09:46:17.481Z",
   "sea_status": {
-    "updated_at": "2026-12-31T09:16:19.386Z",
+    "updated_at": "2026-12-31T09:46:17.481Z",
     "suspended_until": null,
     "resume_estimate": null,
     "notice_image": null,
@@ -93,7 +93,7 @@
           "boat": "Super 5 Biển Đông",
           "duration": "35 phút",
           "price": "185.000đ",
-          "seats": 117
+          "seats": 114
         },
         {
           "depart": "08:00",
@@ -159,7 +159,7 @@
           "boat": "Super Biển Đông",
           "duration": "45 phút",
           "price": "185.000đ",
-          "seats": 129
+          "seats": 127
         },
         {
           "depart": "15:00",
