@@ -8,11 +8,15 @@ import '../../booking/widgets/availability_badge.dart' show availabilityText;
 import '../../map/data/map_data.dart';
 import '../../passport/data/passport.dart';
 import '../../sights/data/sights.dart';
+import 'chat_places.dart' show findPlaces, islandIn;
 import 'chat_reply.dart';
+import 'chat_talk.dart';
+import 'chat_text.dart' show Question;
 
 /// Câu trả lời tính từ dữ liệu trong app theo đúng con số, địa điểm khách nêu.
 /// Null khi câu hỏi không thuộc các dạng này, để trợ lý tìm trong phần kiến thức.
-Reply? smartAnswer(String input, {DateTime? now}) {
+/// [talk] là những điều khách đã kể ở các câu trước, để điền sẵn vào trang lập chuyến.
+Reply? smartAnswer(String input, {DateTime? now, TripTalk talk = const TripTalk()}) {
   final q = foldVi(wordsOf(input));
   bool has(List<String> words) => words.any((w) => q.contains(' $w '));
   final money = moneyIn(input);
@@ -26,27 +30,26 @@ Reply? smartAnswer(String input, {DateTime? now}) {
   final asksPlan = RegExp(r' (?:xep|sap xep|lap|len|soan|lam|tao|goi y) (?:\S+ ){0,4}(?:lich|lich trinh|ke hoach) (?!tau )').hasMatch(q);
   if (asksPlan || has(['lap lich', 'len lich', 'len ke hoach', 'lap ke hoach', 'xep lich', 'plan', 'make a plan']) ||
       (days != null && (money != null || (asksCost && !has(['xe', 'xe may', 'phong', 'thue', 'motorbike', 'room', 'rent', 'hotel']))))) {
-    final d = days == null ? null : int.parse(days).clamp(1, 5);
-    final query = {
-      if (d != null) 'days': '$d',
-      if (money != null) 'budget': '$money',
-      if (kids) 'interest': 'family',
-    };
+    final known = talk.merge(TripTalk(days: days == null ? null : int.parse(days).clamp(1, 5), budget: money, kids: kids));
+    final d = known.days;
+    // Nhắc lại điều đã nhớ, để khách thấy lịch sẽ tính theo đúng ý mình.
+    final facts = TripTalk(people: known.people, sleepsSmall: known.sleepsSmall, kids: known.kids).facts;
+    final told = facts.isEmpty ? '' : ' (${facts.join(', ')})';
     return Reply(
       say(
-          'Mình xếp được lịch${d == null ? '' : ' $d ngày'} theo giờ tàu và sở thích của bạn'
+          'Mình xếp được lịch${d == null ? '' : ' $d ngày'} theo giờ tàu và sở thích của bạn$told'
               '${money == null ? (asksCost ? ', rồi ước tính chi phí' : '') : ', rồi so chi phí với ngân sách ${vnd(money)}'}.\n\n'
               'Bấm nút bên dưới để chọn ngày đi và số người.',
-          'I can plan ${d == null ? 'your trip' : '$d ${d == 1 ? 'day' : 'days'}'} around the ferry times and your interests'
+          'I can plan ${d == null ? 'your trip' : '$d ${d == 1 ? 'day' : 'days'}'} around the ferry times and your interests$told'
               '${money == null ? (asksCost ? ', then estimate the cost' : '') : ', then compare the cost with your ${vnd(money)} budget'}.\n\n'
               'Tap the button below to choose the dates and number of people.'),
-      route: Uri(path: '/trip/edit', queryParameters: query.isEmpty ? null : query).toString(),
+      route: known.planRoute,
       followUps: AppLanguage.english ? const ['Ferry times today', 'What should I see on the island?'] : const ['Lịch tàu hôm nay', 'Đi đâu trên đảo?'],
     );
   }
 
   if (money != null && has(['homestay', 'khach san', 'nha nghi', 'phong', 'cho o', 'luu tru', 'homestays', 'hotel', 'hotels', 'room', 'rooms', 'stay', 'accommodation'])) {
-    return _staysUnder(money);
+    return _staysUnder(money, Question(input), known: talk);
   }
 
   // "Homestay gần chợ" là lọc nơi ở, không phải hỏi quanh chợ có gì.
@@ -104,18 +107,22 @@ Reply? smartAnswer(String input, {DateTime? now}) {
   return null;
 }
 
-Reply _staysUnder(int limit) {
-  final stays = allPlaces.where((p) => p.category == 'stay' && p.availability != Availability.closed).toList();
-  final fits = stays.where((p) => (p.minPrice ?? limit + 1) <= limit).toList()..sort(comparePrice);
-  final unknown = stays.where((p) => !p.hasPrice).length;
+Reply _staysUnder(int limit, Question q, {TripTalk known = const TripTalk()}) {
+  final small = islandIn(q) ?? known.sleepsSmall;
+  final found = findPlaces('stay', q, small: small);
+  final fits = found.list.where((p) => (p.minPrice ?? limit + 1) <= limit).toList()..sort(comparePrice);
+  final unknown = found.list.where((p) => !p.hasPrice).length;
+  final where = small == null ? '' : say(small ? ' trên Đảo Bé' : ' trên Đảo Lớn', small ? ' on Đảo Bé' : ' on the main island');
   final lines = fits.map((p) => '• ${p.shownName} (${p.shownArea})\n  ${p.shownPrice}${p.hasPhone ? ', ${say('ĐT', 'phone')} ${p.phone}' : ''}'
       '${p.availability == Availability.full ? '. ${availabilityText(p.availability!, 'stay')}' : ''}');
   return Reply(
     [
       fits.isEmpty
-          ? say('Trong app chưa có nơi ở nào ghi giá từ ${vnd(limit)} trở xuống.',
-              'No stay in the app lists a price of ${vnd(limit)} or less.')
-          : '${say('Nơi ở có giá từ ${vnd(limit)} trở xuống', 'Stays for ${vnd(limit)} or less')}:\n\n${lines.join('\n')}',
+          ? say('Trong app chưa có nơi ở nào$where ghi giá từ ${vnd(limit)} trở xuống.',
+              'No stay in the app$where lists a price of ${vnd(limit)} or less.')
+          : '${say('Nơi ở$where có giá từ ${vnd(limit)} trở xuống', 'Stays$where for ${vnd(limit)} or less')}:\n\n${lines.join('\n')}',
+      if (found.missing.isNotEmpty && fits.isNotEmpty)
+        say('App chưa ghi nơi nào ${found.missing.join(', ')}.', 'The app has no stay listed ${found.missing.join(', ')}.'),
       if (unknown > 0)
         say('Còn $unknown nơi ở chưa có giá trong app, bạn gọi hỏi thêm.',
             '$unknown more ${unknown == 1 ? 'stay has' : 'stays have'} no price in the app yet, please ask them.'),

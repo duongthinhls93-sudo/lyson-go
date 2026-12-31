@@ -8,7 +8,10 @@ import 'pressable.dart';
 class LanguageSwitch extends StatelessWidget {
   /// Nằm trên ảnh tối ở đầu Trang chủ, ghi tắt cho vừa một hàng với thời tiết.
   final bool onPhoto;
-  const LanguageSwitch({super.key, this.onPhoto = false});
+
+  /// Thanh trên cùng đã có tên trang và nút khác thì chỉ ghi EN hoặc VI.
+  final bool short;
+  const LanguageSwitch({super.key, this.onPhoto = false, this.short = false});
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +41,7 @@ class LanguageSwitch extends StatelessWidget {
                         Icon(LucideIcons.languages, size: 17, color: color),
                         const SizedBox(width: 6),
                       ],
-                      Text(onPhoto ? say('EN', 'VI') : say('English', 'Tiếng Việt'),
+                      Text(onPhoto || short ? say('EN', 'VI') : say('English', 'Tiếng Việt'),
                           style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: color)),
                     ],
                   ),

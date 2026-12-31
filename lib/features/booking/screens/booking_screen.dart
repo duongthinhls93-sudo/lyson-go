@@ -30,10 +30,13 @@ class BookingScreen extends StatefulWidget {
 
   /// Mục cần mở khi vào tab Dịch vụ từ nơi khác: tau, stay, eat, tour, bike.
   static final requestedSegment = ValueNotifier<String?>(null);
+  static bool? _requestedIsland;
 
   /// Mở mục khác thì bỏ từ khoá cũ, trừ khi đi từ kết quả tìm kiếm sang.
-  static void open(BuildContext context, String segment, {bool keepKeyword = false}) {
+  /// [smallIsland] lọc sẵn theo đảo: true là Đảo Bé, false là Đảo Lớn.
+  static void open(BuildContext context, String segment, {bool keepKeyword = false, bool? smallIsland}) {
     if (!keepKeyword) SearchKeyword.text.value = '';
+    _requestedIsland = smallIsland;
     requestedSegment.value = segment;
     context.go('/booking');
   }
@@ -63,13 +66,15 @@ class _BookingScreenState extends State<BookingScreen> {
     final seg = BookingScreen.requestedSegment.value;
     if (seg == null) return;
     BookingScreen.requestedSegment.value = null;
-    _selectSeg(seg);
+    final small = BookingScreen._requestedIsland;
+    BookingScreen._requestedIsland = null;
+    _selectSeg(seg, area: switch (small) { true => 'dao_be', false => 'dao_lon', null => 'all' });
   }
 
-  void _selectSeg(String seg) {
+  void _selectSeg(String seg, {String area = 'all'}) {
     setState(() {
       _seg = seg;
-      _areaFilter = 'all';
+      _areaFilter = area;
       _sortBy = null;
     });
   }

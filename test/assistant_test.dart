@@ -6,6 +6,7 @@ import 'package:lyson_go/core/theme/app_theme.dart';
 import 'package:lyson_go/core/utils/vi_text.dart';
 import 'package:lyson_go/features/chat/data/chat_reply.dart';
 import 'package:lyson_go/features/chat/data/chat_service.dart';
+import 'package:lyson_go/features/chat/data/chat_session.dart';
 import 'package:lyson_go/features/chat/data/chat_text.dart';
 import 'package:lyson_go/features/chat/screens/chat_screen.dart';
 import 'package:lyson_go/features/chat/widgets/reply_bubble.dart';
@@ -30,7 +31,10 @@ Widget _screen(Widget child, {double scale = 1}) => MaterialApp.router(
     );
 
 void main() {
-  setUp(() => AppLanguage.useEnglish(false));
+  setUp(() {
+    AppLanguage.useEnglish(false);
+    ChatSession.reset();
+  });
   tearDown(() => AppLanguage.useEnglish(false));
 
   group('Cách viết câu hỏi', () {
@@ -105,8 +109,8 @@ void main() {
   });
 
   for (final (name, english, bank) in [
-    ('tiếng Việt', false, [...taught, ...exam, ...exam2]),
-    ('tiếng Anh', true, [...taughtEnglish, ...examEnglish, ...exam2English]),
+    ('tiếng Việt', false, [...taught, ...exam, ...exam2, ...complex]),
+    ('tiếng Anh', true, [...taughtEnglish, ...examEnglish, ...exam2English, ...complexEnglish]),
   ]) {
     test('Mọi câu trả lời $name theo một khuôn', () async {
       AppLanguage.useEnglish(english);
@@ -129,6 +133,11 @@ void main() {
             'có giờ tàu mà không nhắc hỏi lại cảng');
         need(!RegExp(say(r'đ / (?:đêm|món|ngày)', r'VND / (?:night|dish|day)')).hasMatch(r.body) || r.text.contains(say('gọi hỏi', 'call')), 'có giá mà không nhắc gọi hỏi lại');
         need(r.route == null || routeLabel(r.route!) != generic || r.route!.startsWith('/sight/') || r.route!.startsWith('/place/'), 'nút "$generic" cho ${r.route}');
+        need(r.routes.length <= 4 && r.routes.toSet().length == r.routes.length, 'nút thừa hoặc trùng: ${r.routes}');
+        need({for (final x in r.routes) routeLabel(x)}.length == r.routes.length, 'hai nút cùng tên: ${r.routes.map(routeLabel)}');
+        // Tên mục phải có nội dung bên dưới.
+        need(!RegExp(r'^# [^\n]*(?:\n\n|\n# |$(?![\s\S]))', multiLine: true).hasMatch(r.body), 'mục trống');
+        need(!r.text.contains('# '), 'lẫn dấu #');
         need(r.calls.every((c) => RegExp(r'^[\d. ]{3,}$').hasMatch(c.phone)), 'số gọi sai');
         followUps.addAll(r.followUps);
       }

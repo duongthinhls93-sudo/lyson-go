@@ -81,6 +81,8 @@ void main() {
     ('thi, tiếng Anh', true, examEnglish),
     ('thi 2', false, exam2),
     ('thi 2, tiếng Anh', true, exam2English),
+    ('nhiều ý', false, complex),
+    ('nhiều ý, tiếng Anh', true, complexEnglish),
   ]) {
     test('Bộ câu $name', () async {
       AppLanguage.useEnglish(english);

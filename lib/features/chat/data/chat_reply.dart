@@ -8,11 +8,16 @@ import '../../sights/data/sights.dart';
 typedef CallTo = ({String label, String phone});
 
 /// Mọi câu trả lời theo cùng một khuôn: câu đầu trả lời thẳng điều khách hỏi, rồi các ý
-/// chính, rồi một lưu ý ([note]), rồi nút mở trang ([route]) hoặc nút gọi ([calls]).
+/// chính, rồi một lưu ý ([note]), rồi nút mở trang ([route], [more]) hoặc nút gọi ([calls]).
+///
+/// Câu hỏi nhiều ý thì [body] chia mục, dòng bắt đầu bằng "# " là tên mục.
 class Reply {
   final String body;
   final String? note;
   final String? route;
+
+  /// Các trang khác có ích cho câu này, sau [route]: bản đồ, nơi ở, lập lịch.
+  final List<String> more;
   final List<CallTo> calls;
   final List<String> followUps;
 
@@ -20,14 +25,25 @@ class Reply {
   /// ("cao bao nhiêu"). Để hiểu câu hỏi nối tiếp như "còn Chùa Đục?".
   final String? about, asked;
 
-  const Reply(this.body, {this.note, this.route, this.calls = const [], this.followUps = const [], this.about, this.asked});
+  /// Khách nhờ đổi thứ tiếng: true là sang tiếng Anh.
+  final bool? toEnglish;
 
-  String get text => note == null ? body : '$body\n\n$note';
+  const Reply(this.body,
+      {this.note, this.route, this.more = const [], this.calls = const [], this.followUps = const [], this.about, this.asked, this.toEnglish});
 
-  Reply copyWith({String? body, String? about, String? asked, List<String>? followUps}) => Reply(body ?? this.body,
-      note: note, route: route, calls: calls, //
+  String get text => plainText(note == null ? body : '$body\n\n$note');
+
+  Reply withRoutes(String Function(String) change) => Reply(body,
+      note: note, route: route == null ? null : change(route!), more: more.map(change).toList(), //
+      calls: calls, followUps: followUps, about: about, asked: asked, toEnglish: toEnglish);
+
+  Reply copyWith({String? body, String? about, String? asked, List<String>? followUps, List<String>? more}) => Reply(body ?? this.body,
+      note: note, route: route, calls: calls, toEnglish: toEnglish, more: more ?? this.more, //
       followUps: followUps ?? this.followUps, about: about ?? this.about, asked: asked ?? this.asked);
 }
+
+/// Bỏ dấu "# " ở đầu tên mục.
+String plainText(String s) => s.replaceAll(RegExp(r'^# ', multiLine: true), '');
 
 CallTo callPort() => (label: say('Gọi cảng Sa Kỳ', 'Call Sa Kỳ port'), phone: PortInfo.saKyPhone);
 CallTo callIslandPort() => (label: say('Gọi cảng Bến Đình', 'Call Bến Đình port'), phone: PortInfo.benDinhPhone);
@@ -39,7 +55,10 @@ CallTo callBorderGuard() => (label: say('Gọi Đồn Biên phòng', 'Call the b
 String routeLabel(String route) {
   final uri = Uri.parse(route);
   final id = uri.pathSegments.length > 1 ? uri.pathSegments[1] : '';
+  final small = uri.queryParameters['island'] == 'small';
   switch (uri.path) {
+    case '/booking' when small && uri.queryParameters['seg'] == 'stay':
+      return say('Nơi ở trên Đảo Bé', 'Stays on Đảo Bé');
     case '/booking':
       return switch (uri.queryParameters['seg']) {
         'stay' => say('Xem nơi ở', 'See stays'),
@@ -48,6 +67,10 @@ String routeLabel(String route) {
         'bike' => say('Xem chỗ thuê xe', 'See rentals'),
         _ => say('Xem lịch tàu', 'See ferry times'),
       };
+    case '/map' when uri.queryParameters.containsKey('list'):
+      return say(small ? 'Bản đồ chỗ ở Đảo Bé' : 'Xem trên bản đồ', small ? 'Đảo Bé on the map' : 'See on the map');
+    case '/map' when uri.queryParameters['point'] == 'sight_cang':
+      return say('Đường ra cảng Bến Đình', 'Way to Bến Đình port');
     case '/map':
       final point = mapPoints.where((p) => p.id == uri.queryParameters['point']).firstOrNull;
       return point == null ? say('Mở bản đồ', 'Open the map') : say('Chỉ đường trên bản đồ', 'Show on the map');
@@ -61,6 +84,11 @@ String routeLabel(String route) {
       return say('Xem đặc sản', 'See local products');
     case '/itinerary':
       return say('Xem lịch trình', 'See itineraries');
+    case '/trip/edit' when uri.queryParameters.containsKey('days'):
+      final days = int.parse(uri.queryParameters['days']!), nights = days - 1;
+      return nights == 0
+          ? say('Lập lịch 1 ngày', 'Plan 1 day')
+          : say('Lập lịch $days ngày $nights đêm', 'Plan $days days, $nights ${nights == 1 ? 'night' : 'nights'}');
     case '/trip/edit':
       return say('Xếp lịch cho tôi', 'Plan my trip');
     case '/trip/money':

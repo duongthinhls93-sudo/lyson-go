@@ -5,11 +5,15 @@ import '../../../core/services/language.dart';
 import '../../../core/theme/app_theme.dart';
 import '../data/chat_service.dart';
 import '../data/chat_knowledge.dart';
+import '../data/chat_session.dart';
+import '../../../core/widgets/language_switch.dart';
 import '../../../core/widgets/pressable.dart';
 import '../widgets/reply_bubble.dart';
 
 class ChatScreen extends StatefulWidget {
-  const ChatScreen({super.key});
+  /// Cuộc trò chuyện để hiện, mặc định là cuộc đang diễn ra trong app.
+  final ChatSession? session;
+  const ChatScreen({super.key, this.session});
 
   @override
   State<ChatScreen> createState() => _ChatScreenState();
@@ -18,19 +22,32 @@ class ChatScreen extends StatefulWidget {
 class _ChatScreenState extends State<ChatScreen> {
   final _controller = TextEditingController();
   final _scrollController = ScrollController();
-  final _chatService = ChatService();
   final _focusNode = FocusNode();
-  final List<ChatMessage> _messages = [];
+  late final ChatSession _session = widget.session ?? ChatSession.current;
+  List<ChatMessage> get _messages => _session.messages;
 
   /// Câu hỏi mới nhất, để câu trả lời dài vẫn hiện từ dòng đầu.
   final _lastAsked = GlobalKey();
-  bool _isTyping = false;
-  /// Null là chưa hỏi gì: hiện gợi ý mặc định theo thứ tiếng đang chọn.
-  List<String>? _suggestions;
-  List<String> get _currentSuggestions => _suggestions ?? defaultSuggestions;
+  bool get _isTyping => _session.typing;
+  List<String> get _currentSuggestions => _session.suggestions ?? defaultSuggestions;
+
+  @override
+  void initState() {
+    super.initState();
+    _session.addListener(_changed);
+    // Quay lại sau khi xem bản đồ: hiện ngay câu vừa hỏi, không cuộn từ đầu.
+    if (_messages.isNotEmpty) _showFromQuestion(jump: true);
+  }
+
+  void _changed() {
+    if (!mounted) return;
+    setState(() {});
+    _isTyping || _messages.isEmpty ? _scrollToBottom() : _showFromQuestion();
+  }
 
   @override
   void dispose() {
+    _session.removeListener(_changed);
     _controller.dispose();
     _scrollController.dispose();
     _focusNode.dispose();
@@ -38,34 +55,18 @@ class _ChatScreenState extends State<ChatScreen> {
   }
 
   void _sendMessage(String text) {
-    if (text.trim().isEmpty) return;
+    if (text.trim().isEmpty || _isTyping) return;
     _controller.clear();
-
-    setState(() {
-      _messages.add(ChatMessage.user(text.trim()));
-      _isTyping = true;
-      _suggestions = const [];
-    });
-    _scrollToBottom();
-
-    _chatService.getResponse(text.trim()).then((response) {
-      if (!mounted) return;
-      setState(() {
-        _isTyping = false;
-        _messages.add(response);
-        _suggestions = response.followUps.isNotEmpty ? response.followUps : null;
-      });
-      _showFromQuestion();
-    });
+    _session.ask(text);
   }
 
-  void _showFromQuestion() {
+  void _showFromQuestion({bool jump = false}) {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final asked = _lastAsked.currentContext;
       if (!mounted) return;
       if (asked == null || !asked.mounted) return _scrollToBottom();
       Scrollable.ensureVisible(asked,
-          duration: (MediaQuery.maybeDisableAnimationsOf(context) ?? false) ? Duration.zero : const Duration(milliseconds: 300), curve: Curves.easeOut);
+          duration: jump || (MediaQuery.maybeDisableAnimationsOf(context) ?? false) ? Duration.zero : const Duration(milliseconds: 300), curve: Curves.easeOut);
     });
   }
 
@@ -116,6 +117,17 @@ class _ChatScreenState extends State<ChatScreen> {
             ),
           ],
         ),
+        actions: [
+          const LanguageSwitch(short: true),
+          if (_messages.isNotEmpty)
+            IconButton(
+              tooltip: say('Trò chuyện mới, xoá các câu đã hỏi', 'New chat, clear the questions'),
+              onPressed: _session.clear,
+              icon: const Icon(LucideIcons.messageSquarePlus, size: 21),
+            )
+          else
+            const SizedBox(width: 8),
+        ],
       ),
       body: Column(
         children: [

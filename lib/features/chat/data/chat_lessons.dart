@@ -248,7 +248,7 @@ List<KnowledgeEntry> _build() => [
         reply: (q) => placesReply('stay', q),
       ),
       _lesson(
-        vi: ['đảo bé|đảo nhỏ', 'bao lâu|mấy tiếng|mấy giờ là đủ|đủ|nửa ngày|trong ngày|đi về'],
+        vi: ['đảo bé|đảo nhỏ', 'sáng đi|bao lâu|mấy tiếng|mấy giờ là đủ|đủ|nửa ngày|trong ngày|đi về'],
         en: ['dao be|small island', 'how long|how many hours|half a day|enough|day trip'],
         not: 'ca nô|tàu|qua|sang|ra', englishNot: 'boat|get to', //
         say: (
@@ -258,6 +258,22 @@ List<KnowledgeEntry> _build() => [
         route: '/sight/sight_daobe',
         followUps: const ['Đi Đảo Bé bằng gì?', 'Chỗ ở trên Đảo Bé'],
         englishFollowUps: const ['How do I get to Đảo Bé?', 'Places to stay on Đảo Bé'],
+      ),
+
+      _lesson(
+        vi: ['ca nô|tàu|thuyền|đảo bé|áo phao', 'an toàn|nguy hiểm|áo phao|sợ'],
+        en: ['boat|boats|ferry|speedboat|life jacket|life jackets', 'safe|safety|dangerous|life jacket|life jackets|scared'],
+        not: 'lặn|bơi', englishNot: 'swim|snorkel', //
+        say: (
+          'Lên tàu, ca nô thì mặc áo phao, ngồi yên và để trẻ ngồi cạnh người lớn.\n\n'
+              'App chưa có thông tin của từng ca nô. Trước khi lên, bạn hỏi người chạy ca nô có đủ áo phao không, có cỡ cho trẻ em không.',
+          'On the ferry or boat, wear a life jacket, stay seated and keep children next to an adult.\n\n'
+              'The app has no details about each boat. Before you get on, ask the boat owner if there are enough life jackets, including child sizes.'
+        ),
+        note: ('Biển động thì tàu và ca nô nghỉ. Thấy sóng lớn thì đừng cố đi.', 'Ferries and boats stop when the sea is rough. Do not push to go if the waves are big.'),
+        route: '/booking?seg=tau', calls: () => [callIslandPort()], //
+        followUps: const ['Thời tiết hôm nay', 'Đi Đảo Bé bằng gì?'],
+        englishFollowUps: const ['Weather today', 'How do I get to Đảo Bé?'],
       ),
 
       // --- Đặt chỗ, trả tiền ---
@@ -841,6 +857,7 @@ Reply itineraryReply(Question q) {
     '\n\n${list.map((t) => '• ${tr(t.name)}: ${tr(t.subtitle)}').join('\n')}',
     note: say('Giờ trong lịch trình chỉ để tham khảo. Giờ tàu thật xem ở mục Lịch tàu.', 'Times are only a guide. For the real ferry times, see Ferries.'),
     route: '/itinerary',
+    more: const ['/trip/edit'],
     followUps: AppLanguage.english ? ['Plan ${days ?? 2} ${days == 1 ? 'day' : 'days'}', 'Ferry times today'] : ['Lập lịch ${days ?? 2} ngày', 'Lịch tàu hôm nay'],
     about: say('lịch trình', 'itinerary'),
   );

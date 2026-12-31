@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../core/data/service_kinds.dart';
 import '../../../core/router/open_route.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/contact.dart';
@@ -26,6 +27,17 @@ class AssistantBadge extends StatelessWidget {
       );
 }
 
+/// Hình của nút theo trang sẽ mở: bản đồ, chỗ ngủ, lịch trình.
+IconData _iconOf(String route) {
+  final uri = Uri.parse(route);
+  return switch (uri.path) {
+    '/map' => LucideIcons.map,
+    '/trip/edit' => LucideIcons.calendarPlus,
+    '/booking' => ServiceKind.of(uri.queryParameters['seg'] == 'tau' ? 'ferry' : uri.queryParameters['seg'] ?? '')?.icon ?? LucideIcons.arrowUpRight,
+    _ => LucideIcons.arrowUpRight,
+  };
+}
+
 /// Một câu trả lời: ý chính trước, danh sách thẳng hàng, lưu ý chữ nhạt, rồi các nút.
 class ReplyBubble extends StatelessWidget {
   final ChatMessage message;
@@ -39,8 +51,8 @@ class ReplyBubble extends StatelessWidget {
     // Đang gặp chuyện thì nút gọi đứng trước, màu đỏ.
     final urgent = message.calls.any((c) => _urgent.contains(c.phone));
     final open = [
-      if (message.route case final route?)
-        _ReplyButton(routeLabel(route), icon: LucideIcons.arrowUpRight, onTap: () => openAppRoute(context, route)),
+      for (final route in message.routes.take(4))
+        _ReplyButton(routeLabel(route), icon: _iconOf(route), onTap: () => openAppRoute(context, route)),
     ];
     final calls = [
       for (final c in message.calls.take(3))
@@ -118,7 +130,15 @@ List<Widget> replyLines(String body) {
     }
     if (gap) out.add(const SizedBox(height: 10));
     gap = false;
-    if (line.startsWith('•')) {
+    if (line.startsWith('# ')) {
+      out.add(Padding(
+        padding: const EdgeInsets.only(bottom: 3),
+        child: Semantics(
+          header: true,
+          child: Text(line.substring(2), style: _bodyStyle.copyWith(fontWeight: FontWeight.w700, color: AppColors.tealDark)),
+        ),
+      ));
+    } else if (line.startsWith('•')) {
       out.add(Padding(
         padding: EdgeInsets.only(top: out.isEmpty || out.last is SizedBox ? 0 : 4),
         child: Row(

@@ -1,12 +1,15 @@
 import 'dart:math' show min;
 
 import '../../../core/services/language.dart';
+import '../../../core/utils/money.dart' show moneyIn;
 import '../../../core/utils/vi_text.dart';
 import '../../booking/data/ferry_service.dart';
 import '../../booking/data/places.dart';
 import '../../home/data/weather_service.dart';
 import '../../trip/data/departure.dart' show vnNow;
+import '../../sights/data/sights.dart';
 import '../../trip/data/trip_plan.dart' show isoDate;
+import 'chat_compose.dart';
 import 'chat_ferry.dart';
 import 'chat_index.dart';
 import 'chat_knowledge.dart';
@@ -16,6 +19,7 @@ import 'chat_reply.dart';
 import 'chat_season.dart';
 import 'chat_sights.dart';
 import 'chat_smart.dart';
+import 'chat_talk.dart';
 import 'chat_text.dart';
 
 export 'chat_ferry.dart' show ferryAnswer;
@@ -25,31 +29,40 @@ class ChatMessage {
   final String body;
   final String? note;
   final bool isUser;
-  final String? route;
+
+  /// Các trang mở được từ câu trả lời, trang chính đứng đầu.
+  final List<String> routes;
   final List<CallTo> calls;
   final List<String> followUps;
+
+  /// Khách nhờ đổi thứ tiếng: true là sang tiếng Anh.
+  final bool? toEnglish;
 
   ChatMessage.user(this.body)
       : isUser = true,
         note = null,
-        route = null,
+        routes = const [],
         calls = const [],
-        followUps = const [];
+        followUps = const [],
+        toEnglish = null;
 
   ChatMessage.reply(Reply r)
       : isUser = false,
         body = r.body,
         note = r.note,
-        route = r.route,
+        routes = {if (r.route != null) r.route!, ...r.more}.toList(),
         calls = r.calls,
-        followUps = r.followUps;
+        followUps = r.followUps,
+        toEnglish = r.toEnglish;
 
-  String get text => note == null ? body : '$body\n\n$note';
+  String? get route => routes.firstOrNull;
+  String get text => plainText(note == null ? body : '$body\n\n$note');
 }
 
 /// Trợ lý trả lời ngay trên máy, không gửi câu hỏi đi đâu và không lưu lại.
 ///
-/// Thứ tự hiểu một câu: chuyện khẩn cấp, câu có con số hoặc địa điểm cụ thể, bài đã dạy
+/// Một câu có nhiều điều cần thì tách ra ([splitAsks]) rồi trả lời từng điều ([composeReply]).
+/// Thứ tự hiểu một câu một ý: chuyện khẩn cấp, câu có con số hoặc địa điểm cụ thể, bài đã dạy
 /// ([lessons]), tên nơi chốn và cơ sở, từ khóa, câu nối tiếp câu trước, lỗi gõ, rồi tra
 /// mọi nội dung trong app ([ChatIndex]). Không có gì đủ khớp thì nói là chưa biết.
 class ChatService {
@@ -64,8 +77,18 @@ class ChatService {
   final DateTime Function() _now;
 
   /// Câu trả lời trước nói về cái gì và khách hỏi gì về nó, để hiểu câu nối tiếp.
-  /// Chỉ giữ trong lúc mở màn hình trò chuyện.
+  /// Mọi điều nhớ ở đây chỉ nằm trong bộ nhớ khi app đang mở.
   String? _about, _asked;
+
+  /// Điều khách đã kể về chuyến đi: mấy đêm, mấy người, ngủ đảo nào.
+  TripTalk _talk = const TripTalk();
+  TripTalk get talk => _talk;
+
+  /// Cuộc trò chuyện đang nói về Đảo Bé (true) hay Đảo Lớn (false).
+  bool? _focus;
+
+  /// Các điều vừa trả lời, để khi khách nói thêm "đi 4 người" thì tính lại đúng chuyện đó.
+  List<Ask> _last = const [];
 
   Future<ChatMessage> getResponse(String input) async {
     final r = await _withBan(await _reply(Question(input)));
@@ -73,23 +96,68 @@ class ChatService {
       _about = r.about;
       _asked = r.asked;
     }
-    return ChatMessage.reply(r);
+    return ChatMessage.reply(r.withRoutes(_filled));
+  }
+
+  /// Nút "Lập lịch" mở trang đã điền sẵn những điều khách vừa kể.
+  String _filled(String route) {
+    final uri = Uri.parse(route);
+    if (uri.path != '/trip/edit') return route;
+    final query = {...uri.queryParameters, ...Uri.parse(_talk.planRoute).queryParameters};
+    return Uri(path: uri.path, queryParameters: query.isEmpty ? null : query).toString();
+  }
+
+  /// Ghi nhớ điều khách kể và đảo khách đang nói tới. Trả về phần khách vừa kể.
+  TripTalk _remember(Question q, List<Ask> asks) {
+    final needs = {for (final a in asks) a.need};
+    var told = TripTalk.of(q, _now());
+    // "Sáng mai mấy giờ có tàu về" cũng không phải ngày đi.
+    if (q.either('về|rời đảo', 'back|return|leave the island')) told = told.withoutDate();
+    if (told.days == null && needs.intersection(const {Need.ferry, Need.plan, Need.total, Need.stay}).isEmpty) told = told.withoutDate();
+    final islands = islandsIn(q);
+    if (islands.small != islands.main) {
+      _focus = islands.small;
+    } else if (q.has('lý sơn') || geosIn(q).any((g) => g.sight != null && g.sight!.group != SightGroup.smallIsland)) {
+      // Hỏi sang Chùa Hang, hay hỏi cả Lý Sơn, thì không còn nói chuyện Đảo Bé.
+      _focus = null;
+    }
+    final stay = asks.where((a) => a.need == Need.stay).firstOrNull;
+    if (placeNamed(q) case final p? when p.category == 'stay') {
+      told = told.sleepingOn(small: placeOnSmallIsland(p), stayId: p.id);
+    } else if (stay != null && (stay.small ?? _focus) != null) {
+      told = told.sleepingOn(small: stay.small ?? _focus);
+    }
+    _talk = _talk.merge(told);
+    return told;
   }
 
   /// Đường sang Đảo Bé: cảng đang cấm tàu thì nói trước.
   Future<Reply> _withBan(Reply r) async {
     if (r.about != 'Đảo Bé' || r.asked != say('đường đi thế nào', 'how do I get to')) return r;
+    if (r.body.startsWith(_banText)) return r;
+    return _banFirst(r, await _ferry());
+  }
+
+  static String get _banText => say('Cảng Sa Kỳ đang báo không xuất tàu. Ca nô sang Đảo Bé có thể cũng nghỉ, bạn hỏi ở bến trước.', 'Sa Kỳ port says there are no ferries now. The boat to Đảo Bé may have stopped too, so ask at the pier first.');
+
+  Reply _banFirst(Reply r, FerrySchedule? ferry) {
     final today = isoDate(_now());
-    if ((await _ferry())?.stopOn(today, today: today) != FerryStop.stopped) return r;
+    if (ferry?.stopOn(today, today: today) != FerryStop.stopped) return r;
     return r.copyWith(
-        body: '${say('Cảng Sa Kỳ đang báo không xuất tàu. Ca nô sang Đảo Bé có thể cũng nghỉ, bạn hỏi ở bến trước.', 'Sa Kỳ port says there are no ferries now. The boat to Đảo Bé may have stopped too, so ask at the pier first.')}\n\n${r.body}');
+        body: '$_banText\n\n${r.body}');
   }
 
   Future<Reply> _reply(Question q) async {
     if (q.isEmpty) return _dontKnow;
     if (_emergency(q) case final words?) return emergencyReply(q, words: words);
+    if (_language(q) case final r?) return r;
+    q = _thereIsSmall(q);
+    final split = splitAsks(q, focus: _focus);
+    final told = _remember(q, split.asks);
+    if (await _manyNeeds(q, split, told) case final r?) return r;
+    if (split.asks.isEmpty) _last = const [];
     // Nối với câu trước khi câu này thiếu chủ ngữ: "còn Đảo Bé?", "giá bao nhiêu?".
-    if (_followUp(q) case final full?) {
+    if (_followUp(q, _about, _asked) case final full?) {
       if (await _understand(Question(full)) case final r?) return r;
     }
     if (await _both(q) case final r?) return r;
@@ -107,8 +175,13 @@ class ChatService {
   // --- Hiểu một câu ---
 
   Future<Reply?> _understand(Question q) async {
+    // "Bị sốt ở Đảo Bé thì làm sao": chuyện bệnh trước, không phải giới thiệu đảo.
+    if (islandsIn(q).small && q.either('sốt|bị sốt|ốm|bị ốm|bị thương|ngộ độc|đau bụng', 'fever|sick|injured|hurt')) {
+      final rest = q.text.replaceAll(RegExp(r'(?:ở |trên |on |in )?(?:đảo bé|dao be|đảo nhỏ|small island|an bình)'), ' ').trim();
+      if (await _understand(Question(rest)) case final r?) return r;
+    }
     if (seasonReply(q, _now()) case final r?) return r;
-    if (smartAnswer(q.text, now: _now()) case final r?) {
+    if (smartAnswer(q.text, now: _now(), talk: _talk) case final r?) {
       // "Em bé bị sốt", "trẻ em mặc áo phao không": bài đã dạy đứng trước lời khuyên chung khi đi với trẻ.
       final taught = r.route == '/trip/edit?interest=family' ? _bestEntry(q)?.entry : null;
       if (taught == null || taught.vague || taught.live != null || taught.route == '/sights') return r;
@@ -125,6 +198,8 @@ class ChatService {
       return distanceReply(geos[0], geos[1]);
     }
     if (placeNamed(q) case final p?) return placeReply(p, q);
+    // Đang nói chuyện ngủ ở Đảo Bé thì "giá phòng bao nhiêu" là phòng ở Đảo Bé.
+    final on = geos.isNotEmpty ? null : category == LiveTopic.stay ? _talk.sleepsSmall ?? _focus : category == LiveTopic.eat ? _focus : null;
 
     final entry = _bestEntry(q);
     final geo = geos.where((g) => category == null || !_yields(g, aspect?.aspect)).firstOrNull;
@@ -140,9 +215,9 @@ class ChatService {
     }
     if (entry == null) return null;
     // "Tìm phòng ở Đảo Bé": tên đảo chỉ để lọc.
-    if (category != null && entry.entry.live == LiveTopic.sight) return placesReply(category.name, q);
+    if (category != null && entry.entry.live == LiveTopic.sight) return placesReply(category.name, q, on: on);
     final about = _aboutOf(entry.entry.live);
-    final r = await _answer(entry.entry, q);
+    final r = await _answer(entry.entry, q, on: on);
     return r.about == null && about != null ? r.copyWith(about: about) : r;
   }
 
@@ -222,7 +297,7 @@ class ChatService {
     }
   }
 
-  Future<Reply> _answer(KnowledgeEntry e, Question q) async {
+  Future<Reply> _answer(KnowledgeEntry e, Question q, {bool? on}) async {
     if (e.reply case final f?) return f(q);
     switch (e.live) {
       case null:
@@ -238,7 +313,7 @@ class ChatService {
         }
         return weatherReply(weather, q, _now());
       case LiveTopic.stay || LiveTopic.eat || LiveTopic.bike || LiveTopic.tour:
-        return placesReply(e.live!.name, q);
+        return placesReply(e.live!.name, q, on: on);
       case LiveTopic.emergency:
         return emergencyReply(q);
       case LiveTopic.sight:
@@ -248,18 +323,155 @@ class ChatService {
 
   // --- Nhiều ý và nối tiếp ---
 
+  /// Một câu có nhiều điều cần, hoặc kể thêm về chuyến đi. Null thì hiểu như câu một ý.
+  Future<Reply?> _manyNeeds(Question q, Split split, TripTalk told) async {
+    var asks = split.asks;
+    if (_between(q)) return null;
+
+    final only = asks.length == 1 ? asks.single : null;
+    if (asks.isEmpty) {
+      // "Đi 4 người", "còn 2 đêm thì sao": không hỏi gì mới, tính lại câu trước với điều vừa kể.
+      final islands = islandsIn(q);
+      final island = islands.small != islands.main && q.length <= 7 && (q.length <= 3 || _opening.hasMatch(q.text) || _ending.hasMatch(q.text));
+      bool had(Need n) => _last.any((a) => a.need == n);
+      final swaps = _last.length > 1 || had(Need.total) || had(Need.plan);
+      // "Còn Đảo Lớn thì sao" sau khi hỏi chỗ ngủ: từ giờ tính ngủ ở Đảo Lớn.
+      if (island && had(Need.stay)) _talk = _talk.sleepingOn(small: islands.small);
+      if ((told.hasTrip || (island && swaps)) && split.rest.every((r) => island || !_asksElse(r.part)) && q.length <= 12) {
+        if (_last.isEmpty) return told.hasTrip && !isQuestion(q) ? _noted() : null;
+        asks = [
+          for (final a in _last)
+            // Ngủ ở Đảo Lớn thì không cần ca nô nữa.
+            if (!(island && a.need == Need.boat && !islands.small)) island ? a.copyWith(small: islands.small) : a,
+        ];
+        if (island && asks.any((a) => a.need == Need.total || a.need == Need.plan)) _talk = _talk.sleepingOn(small: islands.small);
+        return _compose(q, asks, keep: true);
+      }
+      return null;
+    }
+
+    final others = <({int after, Section section})>[];
+    if (asks.length + split.rest.length > 1) {
+      for (final (:part, :after) in split.rest) {
+        if (others.length >= 2 || !_asksElse(part) || (!isQuestion(part) && TripTalk.of(part, _now()).hasTrip)) continue;
+        final full = _followUp(part, others.lastOrNull?.section.about, others.lastOrNull?.section.aboutAsked);
+        final r = (full == null ? null : await _understand(Question(full))) ?? await _understand(part);
+        if (r == null || r.body.isEmpty) continue;
+        // Đã kể đường sang Đảo Bé thì khỏi giới thiệu chung về đảo.
+        if (asks.any((a) => a.need == Need.boat) && r.about == 'Đảo Bé' && aspectIn(part) == null) continue;
+        others.add((after: after, section: Section(
+          // Tên nơi chốn thì làm tên mục được, còn lại nhắc lại câu khách hỏi.
+          _titled(r.about != null && (geosIn(Question(r.about!)).isNotEmpty || placeNamed(Question(r.about!)) != null) ? r.about! : part.raw.trim()),
+          _brief(r.body),
+          asked: true,
+          routes: [if (r.route != null) r.route!],
+          calls: r.calls.take(1).toList(),
+          note: r.note,
+          about: r.about,
+          aboutAsked: r.asked,
+          followUps: r.followUps.take(1).toList(),
+        )));
+      }
+    }
+    if (only != null && others.isEmpty) {
+      switch (only.need) {
+        case Need.boat when only.price || asksWay(q) || _bestEntry(q)?.entry.live != null || _bestEntry(q)?.entry.reply != null:
+          // Một mình câu "vé ca nô bao nhiêu": giá vé, không phải giá tour.
+          _last = asks;
+          final r = daoBeReply(price: only.price);
+          return _talk.hasTrip ? r.copyWith(more: [...r.more, '/trip/edit']) : r;
+        case Need.total when _talk.days != null || _talk.people != null || q.either('cả chuyến|chuyến đi|tổng cộng|tổng chi phí', 'in total|total cost|whole trip|altogether'):
+          return _compose(q, asks);
+        case Need.stay when told.hasTrip && moneyIn(q.raw) == null:
+          return _compose(q, asks);
+        default:
+          _last = asks;
+          return null;
+      }
+    }
+    return asks.length + others.length < 2 ? null : _compose(q, asks, others: others);
+  }
+
+  /// "Từ Chùa Hang và Hang Câu bao xa" là một câu. "Chùa Hang mở mấy giờ, từ cảng tới đó bao xa" là hai.
+  static bool _between(Question q) =>
+      geosIn(q).length > 1 && !_there.hasMatch(q.text) && (aspectIn(q)?.aspect == Aspect.far || q.either('từ|cách|gần hơn', 'from|between'));
+
+
+  Future<Reply> _compose(Question q, List<Ask> asks, {List<({int after, Section section})> others = const [], bool keep = false}) async {
+    final needs = {for (final a in asks) a.need};
+    WeatherNow? weather;
+    if (needs.contains(Need.weather)) {
+      try {
+        weather = await _loadWeather();
+      } catch (_) {
+        // Câu trả lời tự nói là chưa tải được.
+      }
+    }
+    final ferry = needs.contains(Need.ferry) || needs.contains(Need.total) || needs.contains(Need.boat) ? await _ferry() : null;
+    final r = composeReply(asks, _talk, (ferry: ferry, weather: weather, now: _now()), others: others);
+    if (!keep) _last = asks;
+    return needs.contains(Need.boat) && !needs.contains(Need.ferry) ? _banFirst(r, ferry) : r;
+  }
+
+  /// "Sang đó bằng gì", "có quán ăn ở đó không" khi đang nói chỗ ngủ ở Đảo Bé: "đó" là Đảo Bé.
+  Question _thereIsSmall(Question q) {
+    final named = placeNamed(q);
+    if (!_yonder.hasMatch(q.text) || geosIn(q).any((g) => g.id != 'sight_cang')) return q;
+    if (!(named == null ? _focus == true && geosIn(Question(_about ?? '')).isEmpty : placeOnSmallIsland(named) && asksWay(q))) return q;
+    if (!q.has('ở đó|tới đó|đến đó|ra đó|qua đó|sang đó|chỗ đó|nơi đó|bên đó|ngoài đó') && !_farThere.hasMatch(q.text)) return q;
+    return Question(q.raw.replaceFirst(RegExp(_yonder.pattern, caseSensitive: false), asksWay(q) ? say('sang đảo bé', 'to dao be') : say('ở đảo bé', 'on dao be')));
+  }
+
+  static final _yonder = RegExp(r'(?<![a-zà-ỹđ])(?:ở đó|tới đó|đến đó|ra đó|qua đó|sang đó|chỗ đó|nơi đó|bên đó|ngoài đó|over there|there)(?![a-zà-ỹđ])');
+
+  /// "Is there a boat" không nói tới nơi nào.
+  static final _farThere = RegExp(r'over there|(?<!is |are )(?<![a-z])there(?! is| are)(?![a-z])');
+
+  /// Phần câu hỏi một chuyện khác hẳn, không chỉ kể thêm.
+  static bool _asksElse(Question part) => part.length > 1 && (geosIn(part).isNotEmpty || placeNamed(part) != null || (_bestEntry(part)?.entry.vague == false));
+
+  static String _titled(String s) => s.isEmpty ? s : '${s[0].toUpperCase()}${s.substring(1)}';
+
+  /// Khách chỉ kể về chuyến đi, chưa hỏi gì.
+  Reply _noted() => Reply(
+        say('Mình ghi nhớ rồi: ${_talk.facts.join(', ')}.\n\nBạn muốn biết gì trước: tàu, chỗ ngủ, hay để app xếp lịch luôn?',
+            'Got it: ${_talk.facts.join(', ')}.\n\nWhat would you like first: ferries, a place to sleep, or a full plan?'),
+        route: _talk.planRoute,
+        more: [listRoute('stay', _talk.sleepsSmall), '/booking?seg=tau'],
+        followUps: AppLanguage.english ? const ['Ferry times today', 'Places to stay', 'How much will it cost in total?'] : const ['Lịch tàu hôm nay', 'Chỗ ở', 'Cả chuyến hết bao nhiêu tiền?'],
+        about: say('lịch trình', 'itinerary'),
+      );
+
+  /// "English please", "nói tiếng Việt": đổi thứ tiếng ngay trong cuộc trò chuyện.
+  static Reply? _language(Question q) {
+    if (q.length > 8 || q.either('thuyết minh|giọng|bài nghe|hướng dẫn viên', 'audio|guide|voice')) return null;
+    final english = q.either('tiếng anh', 'english'), vietnamese = q.either('tiếng việt', 'vietnamese|tieng viet');
+    if (english == vietnamese) return null;
+    final asks = q.either('đổi|chuyển|nói|trả lời|dùng|sang|bằng', 'please|switch|change|speak|answer|in|use|can you|do you') || q.length <= 2;
+    if (!asks) return null;
+    return Reply(
+      say('Từ giờ mình trả lời bằng tiếng Việt. Muốn đổi sang tiếng Anh (English), bấm nút EN ở góc trên.',
+          'I will answer in English from now on. To change back to Vietnamese, tap VI at the top.'),
+      toEnglish: english,
+      followUps: AppLanguage.english ? const ['Ferry times today', 'What should I see on the island?'] : const ['Lịch tàu hôm nay', 'Đi đâu trên đảo?'],
+    );
+  }
+
   static final _joiners = RegExp(r'\s+(?:và|va|với lại|với|rồi|and|also)\s+|[,;?]\s*', caseSensitive: false);
 
   /// "Thuê xe ở đâu và quán ăn nào ngon": hai chuyện khác nhau thì trả lời cả hai.
   Future<Reply?> _both(Question q) async {
     final parts = [for (final p in q.raw.split(_joiners)) if (p.trim().isNotEmpty) Question(p)];
     if (parts.length < 2 || parts.length > 3 || smartAnswer(q.text, now: _now()) != null) return null;
-    // "Từ Chùa Hang và Hang Câu bao xa" là một câu.
-    if (geosIn(q).length > 1 && (aspectIn(q)?.aspect == Aspect.far || q.either('từ|cách|gần hơn', 'from|between'))) return null;
+    if (_between(q)) return null;
     final replies = <Reply>[];
     for (final p in parts) {
       if (p.length < 2) return null;
-      final r = await _understand(p);
+      // "Mua tỏi ở đâu và giá bao nhiêu": phần sau không đứng một mình được.
+      if (replies.isNotEmpty && _bestEntry(p)?.entry.vague == true && _followUp(p, replies.last.about, replies.last.asked) == null) continue;
+      final before = replies.lastOrNull;
+      final full = _followUp(p, before?.about, before?.asked);
+      final r = (full == null ? null : await _understand(Question(full))) ?? await _understand(p);
       if (r == null) continue;
       if (replies.every((o) => o.route != r.route && o.body != r.body)) replies.add(r);
     }
@@ -270,6 +482,7 @@ class ChatService {
       '${_brief(a.body)}\n\n${_brief(b.body)}',
       note: notes.isEmpty ? null : notes.join(' '),
       route: a.route,
+      more: {if (b.route != null) b.route!, ...a.more}.take(2).toList(),
       calls: a.calls.take(1).toList(),
       followUps: {...b.followUps.take(2), ...a.followUps.take(2)}.toList(),
       about: b.about,
@@ -297,8 +510,8 @@ class ChatService {
   static final _there = RegExp(r'(?<![a-zà-ỹđ])(?:ở đó|tới đó|đến đó|ra đó|qua đó|sang đó|vào đó|vô đó|lên đó|xuống đó|về đó|chỗ đó|nơi đó|chỗ này|nơi này|chỗ ấy|nơi ấy|ở đấy|quán đó|chùa đó|hang đó|nó|over there|there|that place|this place|it)(?![a-zà-ỹđ])');
 
   /// Câu đầy đủ khi khách hỏi nối tiếp, null khi câu này tự đủ nghĩa.
-  String? _followUp(Question q) {
-    final about = _about;
+  /// [about] và [asked] là chuyện câu trước nói tới.
+  String? _followUp(Question q, String? about, String? asked) {
     if (about == null || q.length > 9) return null;
     final text = q.text;
     final opened = _opening.hasMatch(text), points = _there.hasMatch(text) && !q.hasEn('is there|are there|there is|there are|is it');
@@ -310,12 +523,12 @@ class ChatService {
       if (!opened) return null;
       // "Còn hải đăng thì sao": hỏi cùng điều đó về nơi khác. "Còn ở Đảo Bé": vẫn chuyện cũ, ở đảo khác.
       if (islandIn(q) != null && _categoryIn(Question(about)) != null) return '$about $rest';
-      return _asked == null || aspectIn(q) != null ? null : '$rest $_asked';
+      return asked == null || aspectIn(q) != null ? null : '$rest $asked';
     }
     if (points) return '$about ${rest.replaceAll(_there, ' ').trim()}';
     // Đang nói về Đảo Bé rồi hỏi "có chỗ ngủ không": hỏi chỗ ngủ trên Đảo Bé.
     if (_categoryIn(q) != null) {
-      return islandIn(Question(about)) == true && islandIn(q) == null && q.length <= 7 ? '$rest ${say('đảo bé', 'dao be')}' : null;
+      return islandIn(Question(about)) == true && islandIn(q) == null && !q.has('lý sơn') && q.length <= 7 ? '$rest ${say('đảo bé', 'dao be')}' : null;
     }
     final entry = _bestEntry(q)?.entry;
     if (opened && (entry == null || entry.vague)) return '$about $rest';

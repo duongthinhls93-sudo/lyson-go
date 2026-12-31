@@ -160,11 +160,7 @@ Reply ferryReply(FerryPart part, Question q, FerrySchedule? schedule, DateTime n
     return Reply(lead == null ? text : '$lead\n\n$text',
         route: route, calls: [callPort(), if (from == 'Lý Sơn') callIslandPort()], followUps: follow, about: about);
   }
-  final trips = [
-    if (!(schedule?.seaStatus.isSuspended ?? true))
-      for (final d in schedule!.days)
-        if (d.date.compareTo(isoDate(now)) >= 0) ...d.ferries,
-  ];
+  final trips = comingTrips(schedule, now);
   final body = switch (part) {
     FerryPart.price => _price(trips),
     FerryPart.ride => _ride(trips),
@@ -204,14 +200,30 @@ Reply ferryReply(FerryPart part, Question q, FerrySchedule? schedule, DateTime n
   );
 }
 
-String _price(List<FerryTrip> trips) {
+/// Giá vé tàu một lượt theo lịch cảng, null khi cảng không ghi.
+({int low, int high})? ferryFare(List<FerryTrip> trips) {
   final prices = [for (final t in trips) priceRangeOf(t.price)].nonNulls.toList();
-  if (prices.isEmpty) {
+  if (prices.isEmpty) return null;
+  return (
+    low: prices.map((p) => p.low).reduce((a, b) => a < b ? a : b),
+    high: prices.map((p) => p.high).reduce((a, b) => a > b ? a : b),
+  );
+}
+
+/// Các chuyến từ hôm nay trở đi trong lịch cảng.
+List<FerryTrip> comingTrips(FerrySchedule? schedule, DateTime now) => [
+      if (!(schedule?.seaStatus.isSuspended ?? true))
+        for (final d in schedule!.days)
+          if (d.date.compareTo(isoDate(now)) >= 0) ...d.ferries,
+    ];
+
+String _price(List<FerryTrip> trips) {
+  final fare = ferryFare(trips);
+  if (fare == null) {
     return say('Lịch của cảng lúc này không ghi giá vé, nên mình không đoán. Bạn xem trên cangsaky.com.vn hoặc gọi phòng vé.',
         'The port schedule has no fares right now, so I will not guess. See cangsaky.com.vn or call the ticket office.');
   }
-  final low = prices.map((p) => p.low).reduce((a, b) => a < b ? a : b);
-  final high = prices.map((p) => p.high).reduce((a, b) => a > b ? a : b);
+  final (:low, :high) = fare;
   return say(
       'Vé tàu người lớn ${vndRange(low, high)} một lượt, theo lịch của cảng. Khứ hồi là hai lượt: ${vndRange(low * 2, high * 2)}.\n\n'
           'Trẻ từ 6 tuổi phải có vé riêng, hỏi phòng vé về giá.',
