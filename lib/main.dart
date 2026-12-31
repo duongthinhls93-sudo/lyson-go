@@ -7,6 +7,7 @@ import 'core/services/account.dart';
 import 'core/services/app_refresh.dart';
 import 'core/services/language.dart';
 import 'core/services/push/push_service.dart';
+import 'core/widgets/calm_motion.dart';
 import 'features/account/data/account_sync.dart';
 import 'features/around/data/around_me.dart';
 import 'features/around/widgets/around_host.dart';
@@ -76,7 +77,7 @@ class _LySonGoAppState extends State<LySonGoApp> {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       routerConfig: appRouterConfig,
-      builder: (_, child) => AroundHost(router: appRouter, child: child!),
+      builder: (_, child) => CalmMotion(child: AroundHost(router: appRouter, child: child!)),
       // Chữ có sẵn của Flutter (lịch chọn ngày, nút quay lại) cũng theo thứ tiếng khách chọn.
       locale: Locale(say('vi', 'en')),
       supportedLocales: const [Locale('vi'), Locale('en')],
