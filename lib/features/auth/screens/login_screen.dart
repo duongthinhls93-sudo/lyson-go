@@ -5,6 +5,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../core/services/account.dart';
 import '../../../core/services/google/google_login.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/utils/close_page.dart';
 import '../widgets/login_form.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -49,7 +50,8 @@ class _LoginScreenState extends State<LoginScreen> {
               back: _google?.back,
               onDone: (created) {
                 final messenger = ScaffoldMessenger.of(context);
-                _google?.back == null ? leave() : context.go(_google!.back!);
+                // Khách bỏ đi trong lúc chờ đăng nhập thì để yên trang đang xem.
+                if (isOpenPage(context)) _google?.back == null ? leave() : context.go(_google!.back!);
                 messenger.showSnackBar(SnackBar(
                   content: Text(created && !Account.instance.isVerified
                       ? say('Đã tạo tài khoản. Mở email để xác minh, nhớ xem cả mục Thư rác.',

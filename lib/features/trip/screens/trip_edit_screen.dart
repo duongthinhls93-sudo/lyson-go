@@ -6,6 +6,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/choice_pill.dart';
 import '../../../core/widgets/money_field.dart';
 import '../../../core/widgets/pressable.dart';
+import '../../../core/widgets/unsaved_guard.dart';
 import '../../booking/data/ferry_service.dart';
 import '../../booking/data/places.dart';
 import '../../booking/data/sample_places.dart';
@@ -84,8 +85,16 @@ class _TripEditScreenState extends State<TripEditScreen> {
   @override
   void initState() {
     super.initState();
+    _before;
     if (_schedule == null) _loadSchedule();
   }
+
+  /// Mọi điều khách chọn và gõ ở trang này, để biết có gì đổi so với lúc mở trang.
+  late final _before = _filled;
+  String get _filled => [
+        isoDate(_start), _days, _people, _vehicle.name, _stay, _budget.text, _food.text,
+        for (final i in Interest.values) _interests.contains(i), //
+      ].join('|');
 
   Future<void> _loadSchedule() async {
     final s = await FerryService.load();
@@ -152,7 +161,7 @@ class _TripEditScreenState extends State<TripEditScreen> {
 
   void _save() {
     final draft = TripPlan(start: _start, days: _days);
-    // Chuyến cũ đã đi xong thì chuyến mới không mang theo tàu, nơi đã chọn và nơi đã bỏ.
+    // Chuyến cũ đã đi xong thì chuyến mới không mang theo tàu, mã vé, nơi đã chọn và nơi đã bỏ.
     final old = _editing ? _old : null;
     // Đổi ngày thì chuyến tàu cũ không còn đúng, khách chọn lại.
     final keepOut = old != null && old.startIso == draft.startIso;
@@ -167,7 +176,7 @@ class _TripEditScreenState extends State<TripEditScreen> {
       foodPerDay: MoneyField.read(_food),
       out: keepOut ? old.out : null,
       back: keepBack ? old.back : null,
-      note: _old?.note ?? '',
+      note: old?.note ?? '',
       skipped: old?.skipped ?? const {},
       places: {...?old?.places, if (_days > 1 && _stay != null) _stay!},
     ));
@@ -180,7 +189,13 @@ class _TripEditScreenState extends State<TripEditScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => UnsavedGuard(
+        fields: Listenable.merge([_budget, _food]),
+        changed: () => _filled != _before,
+        child: _page(context),
+      );
+
+  Widget _page(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
           leading: homeLeading(context),

@@ -72,8 +72,12 @@ class TripCover extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                // Khách để cỡ chữ rất to thì tên tác giả xuống dòng dưới, không tràn ra ngoài ảnh.
+                OverflowBar(
+                  alignment: MainAxisAlignment.spaceBetween,
+                  overflowAlignment: OverflowBarAlignment.start,
+                  spacing: 12,
+                  overflowSpacing: 8,
                   children: [
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
@@ -83,19 +87,18 @@ class TripCover extends StatelessWidget {
                         children: [
                           Icon(icon, size: 15, color: AppColors.passport),
                           const SizedBox(width: 6),
-                          Text(chip,
-                              style: const TextStyle(
-                                  fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.passport)),
+                          Flexible(
+                            child: Text(chip,
+                                style: const TextStyle(
+                                    fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.passport)),
+                          ),
                         ],
                       ),
                     ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Text(
-                        '${say('Ảnh', 'Photo')}: ${_photo.author}\n${_photo.shownLicense}',
-                        textAlign: TextAlign.right,
-                        style: const TextStyle(fontSize: 10, height: 1.35, color: Color(0xD9FFFFFF)),
-                      ),
+                    Text(
+                      '${say('Ảnh', 'Photo')}: ${_photo.author}\n${_photo.shownLicense}',
+                      textAlign: TextAlign.right,
+                      style: const TextStyle(fontSize: 10, height: 1.35, color: Color(0xD9FFFFFF)),
                     ),
                   ],
                 ),

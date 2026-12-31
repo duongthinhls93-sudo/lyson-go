@@ -6,6 +6,7 @@ import '../../../core/services/account.dart';
 import '../../../core/services/firebase_rest.dart';
 import '../../../core/services/location_service.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/utils/close_page.dart';
 import '../../../core/utils/open_hours.dart';
 import '../../../core/widgets/choice_pill.dart';
 import '../../booking/data/places.dart';
@@ -19,6 +20,7 @@ import '../../partner/data/partner_access.dart' show phoneProblem;
 import '../../sights/data/nearby_sights.dart';
 import '../../sights/data/sights.dart';
 import '../../../core/widgets/home_leading.dart';
+import '../../../core/widgets/unsaved_guard.dart';
 import '../widgets/admin_access.dart';
 
 /// Admin xem, thêm, sửa và xoá điểm trên bản đồ.
@@ -196,13 +198,18 @@ class _MapPointFormState extends State<MapPointForm> {
   void initState() {
     super.initState();
     if (widget.place case final place?) _pickPlace(place.id);
+    _before;
   }
+
+  late final _fields = [_name, _where, _phone, _hours, _note];
+  late final _before = _filled;
+  String get _filled => [_category, _placeId, for (final c in _fields) c.text].join('|');
 
   static String _format(LatLng p) => '${p.latitude.toStringAsFixed(6)}, ${p.longitude.toStringAsFixed(6)}';
 
   @override
   void dispose() {
-    for (final c in [_name, _where, _phone, _hours, _note]) {
+    for (final c in _fields) {
       c.dispose();
     }
     super.dispose();
@@ -267,14 +274,13 @@ class _MapPointFormState extends State<MapPointForm> {
 
   Future<void> _run(Future<void> Function(String token) action, String done) async {
     final messenger = ScaffoldMessenger.of(context);
-    final navigator = Navigator.of(context);
     setState(() {
       _busy = true;
       _error = null;
     });
     try {
       await action(await Account.instance.idToken());
-      navigator.pop();
+      if (mounted) closePage(context);
       messenger.showSnackBar(SnackBar(content: Text(done), backgroundColor: AppColors.green));
     } on FirebaseRestException catch (e) {
       if (!mounted) return;
@@ -333,7 +339,13 @@ class _MapPointFormState extends State<MapPointForm> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => UnsavedGuard(
+        fields: Listenable.merge(_fields),
+        changed: () => !_busy && _filled != _before,
+        child: _page(context),
+      );
+
+  Widget _page(BuildContext context) {
     // Chỉ những cơ sở chưa ghim, để một cơ sở không có hai vị trí.
     final places = allPlaces
         .where((p) => p.category == _category && (p.id == _old?.placeId || pointOf(p.id) == null))

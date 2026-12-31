@@ -40,7 +40,10 @@ class _TripMoneyScreenState extends State<TripMoneyScreen> {
   }
 
   void _addMember() {
-    if (_name.text.trim().isEmpty) return;
+    if (_name.text.trim().isEmpty) {
+      setState(() => _nameError = say('Bạn nhập tên trước.', 'Enter a name first.'));
+      return _nameFocus.requestFocus();
+    }
     final ok = _book.addMember(_name.text);
     setState(() => _nameError = ok ? null : say('Nhóm đã có tên này. Bạn thêm chữ để phân biệt.',
         'Your group already has this name. Add something to tell them apart.'));
@@ -119,6 +122,9 @@ class _TripMoneyScreenState extends State<TripMoneyScreen> {
                       textCapitalization: TextCapitalization.words,
                       textInputAction: TextInputAction.done,
                       onSubmitted: (_) => _addMember(),
+                      onChanged: (_) {
+                        if (_nameError != null) setState(() => _nameError = null);
+                      },
                       style: const TextStyle(fontSize: 15),
                       decoration: _input(say('Tên một người',
                           "A person's name")).copyWith(counterText: '', errorText: _nameError, errorMaxLines: 3),

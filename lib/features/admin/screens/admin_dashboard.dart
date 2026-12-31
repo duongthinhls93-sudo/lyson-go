@@ -67,6 +67,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
+          tooltip: 'Quay lại',
           icon: const Icon(LucideIcons.arrowLeft),
           onPressed: () =>
               context.canPop() ? context.pop() : context.go('/account'),

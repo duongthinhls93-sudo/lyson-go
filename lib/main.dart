@@ -75,7 +75,7 @@ class _LySonGoAppState extends State<LySonGoApp> {
       title: 'Lý Sơn Go',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
-      routerConfig: appRouter,
+      routerConfig: appRouterConfig,
       builder: (_, child) => AroundHost(router: appRouter, child: child!),
       // Chữ có sẵn của Flutter (lịch chọn ngày, nút quay lại) cũng theo thứ tiếng khách chọn.
       locale: Locale(say('vi', 'en')),

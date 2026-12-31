@@ -31,7 +31,13 @@ class FakeFirebase {
   bool online = true, newRules = true, partnerRules = true, alertRules = true, reviewRules = true, kindRules = true, editRules = true;
   int writes = 0;
 
-  late final client = MockClient(_handle);
+  /// Máy chủ trả lời chậm, để thử lúc khách rời trang khi việc chưa xong.
+  Future<void>? wait;
+
+  late final client = MockClient((r) async {
+    if (wait case final w?) await w;
+    return _handle(r);
+  });
 
   http.Response _ok(Object body) =>
       http.Response.bytes(utf8.encode(jsonEncode(body)), 200, headers: {'content-type': 'application/json'});

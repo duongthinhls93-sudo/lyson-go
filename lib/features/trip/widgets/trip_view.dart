@@ -41,12 +41,22 @@ class _TripViewState extends State<TripView> {
   /// Tab đang mở. Null là để app chọn: đang đi thì mở đúng ngày hôm nay.
   int? _tab;
 
+  /// Cuộn khung này ra khỏi màn hình hay sang tab Hành trình là Flutter bỏ nó đi, nên ngày đang xem
+  /// phải cất riêng theo từng chuyến để quay lại vẫn đúng chỗ. Sang hôm sau thì mở theo ngày mới.
+  Object get _tabKey => 'trip-tab-$_start-${isoDate(widget.now())}';
+
+  void _open(int tab) {
+    setState(() => _tab = tab);
+    PageStorage.maybeOf(context)?.writeState(context, tab, identifier: _tabKey);
+  }
+
   /// Ngày ra đảo của chuyến đang xem, để đổi sang chuyến khác thì mở lại từ đầu.
   String? _start = TripStore.instance.plan?.startIso;
 
   @override
   void initState() {
     super.initState();
+    _tab = PageStorage.maybeOf(context)?.readState(context, identifier: _tabKey) as int?;
     TripStore.instance.addListener(_changed);
     if (widget.schedule == null) {
       _load();
@@ -99,7 +109,10 @@ class _TripViewState extends State<TripView> {
                 : plan.out == null || plan.back == null
                     ? (LucideIcons.calendarDays, say('Bản nháp', 'Draft'))
                     : (LucideIcons.circleCheck, say('Đã chọn tàu', 'Ferries chosen'));
-    final today = DateTime(now.year, now.month, now.day).difference(plan.start).inDays;
+    // Tính bằng ngày UTC: máy của khách nước ngoài có thể đang đổi giờ mùa hè, ngày chỉ có 23 tiếng.
+    final today = DateTime.utc(now.year, now.month, now.day)
+        .difference(DateTime.utc(plan.start.year, plan.start.month, plan.start.day))
+        .inDays;
     final tab = (_tab ?? (running ? today : 0)).clamp(0, schedule.length);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -146,7 +159,7 @@ class _TripViewState extends State<TripView> {
               say('Chi phí', 'Costs'),
             ],
             index: tab,
-            onChanged: (i) => setState(() => _tab = i),
+            onChanged: _open,
           ),
           if (tab < schedule.length) ..._day(plan, tab, schedule[tab], problem) else ..._costs(plan),
         ] else ...[

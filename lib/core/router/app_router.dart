@@ -25,6 +25,7 @@ import '../../features/handbook/screens/handbook_screen.dart';
 import '../../features/legal/screens/policy_screen.dart';
 import '../../features/help/screens/help_screen.dart';
 import '../widgets/app_shell.dart';
+import 'browser_back.dart';
 import '../../features/sights/data/sights.dart';
 import '../../features/sights/screens/sight_detail_screen.dart';
 import '../../features/sights/screens/sight_panorama_screen.dart';
@@ -46,28 +47,38 @@ import '../../features/trip/screens/trip_screen.dart';
 import '../../features/trip/screens/trip_share_screen.dart';
 
 final _rootNavigatorKey = GlobalKey<NavigatorState>();
+final _openRoutes = OpenRoutes();
+
+/// Bộ chia trang của app, đã nối với nút Back của trình duyệt.
+final appRouterConfig = RouterConfig<Object>(
+  routerDelegate: appRouter.routerDelegate,
+  routeInformationParser: appRouter.routeInformationParser,
+  routeInformationProvider: BrowserBack(appRouter.routeInformationProvider, root: _rootNavigatorKey, open: _openRoutes),
+  backButtonDispatcher: appRouter.backButtonDispatcher,
+);
 
 final appRouter = GoRouter(
   navigatorKey: _rootNavigatorKey,
+  observers: [_openRoutes.observer()],
   initialLocation: '/home',
   errorBuilder: (_, __) => const NotFoundView(),
   routes: [
     StatefulShellRoute.indexedStack(
       builder: (context, state, shell) => AppShell(navigationShell: shell),
       branches: [
-        StatefulShellBranch(routes: [
+        StatefulShellBranch(observers: [_openRoutes.observer()], routes: [
           GoRoute(path: '/home', builder: (_, __) => const HomeScreen()),
         ]),
-        StatefulShellBranch(routes: [
+        StatefulShellBranch(observers: [_openRoutes.observer()], routes: [
           GoRoute(path: '/map', builder: (_, __) => const MapScreen()),
         ]),
-        StatefulShellBranch(routes: [
+        StatefulShellBranch(observers: [_openRoutes.observer()], routes: [
           GoRoute(path: '/booking', builder: (_, __) => const BookingScreen()),
         ]),
-        StatefulShellBranch(routes: [
+        StatefulShellBranch(observers: [_openRoutes.observer()], routes: [
           GoRoute(path: '/itinerary', builder: (_, __) => const ItineraryScreen()),
         ]),
-        StatefulShellBranch(routes: [
+        StatefulShellBranch(observers: [_openRoutes.observer()], routes: [
           GoRoute(path: '/account', builder: (_, __) => const AccountScreen()),
         ]),
       ],

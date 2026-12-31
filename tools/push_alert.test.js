@@ -215,7 +215,7 @@ test('canh sáng sớm: cảng đăng lúc nào từ 3 tới 8 giờ cũng thấ
   const yml = fs.readFileSync(path.join(__dirname, '../.github/workflows/update-ferries.yml'), 'utf8');
   assert.ok(WATCH_END - WATCH_FROM + 25 <= Number(yml.match(/timeout-minutes: (\d+)/)[1]));
   // Thiếu dòng này thì lượt xếp hàng chờ dùng dữ liệu cũ và gửi lặp tin đã gửi (sáng 28 và 29/12/2026).
-  assert.match(yml, /actions\/checkout@v4\s+with:[^-]*?\n\s+ref: main\n/);
+  assert.match(yml, /actions\/checkout@v\d+\s+with:[^-]*?\n\s+ref: main\n/);
 });
 
 test('xem nhanh trang cảng: lấy đúng ảnh trong cửa sổ thông báo', () => {

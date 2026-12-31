@@ -173,8 +173,10 @@ class FerryHomeCardView extends StatelessWidget {
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(say('Xem lịch tàu', 'See ferry times'),
-                      style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: AppColors.teal)),
+                  Flexible(
+                    child: Text(say('Xem lịch tàu', 'See ferry times'),
+                        style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: AppColors.teal)),
+                  ),
                   const SizedBox(width: 5),
                   const Icon(LucideIcons.arrowRight, size: 15, color: AppColors.teal),
                 ],

@@ -447,7 +447,7 @@ class _Section extends StatelessWidget {
             children: [
               Icon(icon, size: 20, color: AppColors.teal),
               const SizedBox(width: 8),
-              Text(title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+              Expanded(child: Text(title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700))),
             ],
           ),
           const SizedBox(height: 10),

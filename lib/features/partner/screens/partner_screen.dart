@@ -4,6 +4,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../core/services/account.dart';
 import '../../../core/services/firebase_rest.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/utils/close_page.dart';
 import '../../../core/widgets/choice_pill.dart';
 import '../../auth/widgets/login_form.dart';
 import '../../auth/widgets/verify_email.dart';
@@ -133,12 +134,12 @@ class _PartnerScreenState extends State<PartnerScreen> {
           onPressed: () => Navigator.push(
             context,
             MaterialPageRoute<void>(
-              builder: (_) => Scaffold(
+              builder: (form) => Scaffold(
                 appBar: AppBar(title: const Text('Nhận thêm cơ sở')),
                 body: SafeArea(
                   child: ListView(
                     padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
-                    children: [PartnerRequestForm(onSent: () => Navigator.pop(context))],
+                    children: [PartnerRequestForm(onSent: () => closePage(form))],
                   ),
                 ),
               ),
@@ -322,7 +323,7 @@ class _PartnerRequestFormState extends State<PartnerRequestForm> {
         area: old?.area ?? _area,
         phone: phone,
       );
-      widget.onSent?.call();
+      if (mounted) widget.onSent?.call();
     } on FirebaseRestException catch (e) {
       if (mounted) setState(() => _error = e.messageVi);
     } finally {

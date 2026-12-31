@@ -405,8 +405,10 @@ class _FerryScheduleViewState extends State<FerryScheduleView> {
               children: [
                 const Icon(LucideIcons.circleCheck, size: 16, color: AppColors.teal),
                 const SizedBox(width: 7),
-                Text(say('Nguồn Cảng Sa Kỳ', 'Source: Sa Kỳ port'),
-                    style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.teal)),
+                Flexible(
+                  child: Text(say('Nguồn Cảng Sa Kỳ', 'Source: Sa Kỳ port'),
+                      style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.teal)),
+                ),
               ],
             ),
             Text(ago, style: const TextStyle(fontSize: 12.5, color: AppColors.muted)),

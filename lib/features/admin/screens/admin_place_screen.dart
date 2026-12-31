@@ -6,9 +6,11 @@ import '../../../core/data/service_kinds.dart';
 import '../../../core/services/account.dart';
 import '../../../core/services/firebase_rest.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/utils/close_page.dart';
 import '../../../core/utils/contact.dart';
 import '../../../core/widgets/choice_pill.dart';
 import '../../../core/widgets/home_leading.dart';
+import '../../../core/widgets/unsaved_guard.dart';
 import '../../booking/data/places.dart';
 import '../../booking/data/sample_places.dart';
 import '../../booking/widgets/availability_badge.dart';
@@ -302,9 +304,7 @@ class _AdminPlaceScreenState extends State<AdminPlaceScreen> {
 
   bool get _mayGo => _leaving || _busy || _removing || !_allowed || !_dirty;
 
-  Future<bool> _askToLeave() => _asking ??=
-      _ask('Bạn chưa bấm Lưu', 'Những chỗ vừa sửa sẽ mất.', 'Ở lại', 'Bỏ thay đổi', danger: true)
-          .whenComplete(() => _asking = null);
+  Future<bool> _askToLeave() => _asking ??= UnsavedGuard.ask(context).whenComplete(() => _asking = null);
 
   /// Bấm mũi tên ở đầu trang.
   Future<void> _leave() async {
@@ -313,7 +313,7 @@ class _AdminPlaceScreenState extends State<AdminPlaceScreen> {
     _close();
   }
 
-  void _close() => context.canPop() ? context.pop() : context.go('/admin/places');
+  void _close() => closePage(context, home: '/admin/places');
 
   /// Bấm nút Back của trình duyệt hay điện thoại.
   FutureOr<bool> _mayExit() async {
