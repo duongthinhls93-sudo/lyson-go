@@ -6,6 +6,7 @@ import '../../booking/data/ferry_service.dart';
 import '../../booking/data/places.dart';
 import '../../home/data/weather_service.dart';
 import '../../trip/data/departure.dart' show vnNow;
+import '../../trip/data/trip_plan.dart' show isoDate;
 import 'chat_ferry.dart';
 import 'chat_index.dart';
 import 'chat_knowledge.dart';
@@ -78,7 +79,8 @@ class ChatService {
   /// Đường sang Đảo Bé: cảng đang cấm tàu thì nói trước.
   Future<Reply> _withBan(Reply r) async {
     if (r.about != 'Đảo Bé' || r.asked != say('đường đi thế nào', 'how do I get to')) return r;
-    if ((await _ferry())?.seaStatus.isSuspended != true) return r;
+    final today = isoDate(_now());
+    if ((await _ferry())?.stopOn(today, today: today) != FerryStop.stopped) return r;
     return r.copyWith(
         body: '${say('Cảng Sa Kỳ đang báo không xuất tàu. Ca nô sang Đảo Bé có thể cũng nghỉ, bạn hỏi ở bến trước.', 'Sa Kỳ port says there are no ferries now. The boat to Đảo Bé may have stopped too, so ask at the pier first.')}\n\n${r.body}');
   }

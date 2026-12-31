@@ -27,9 +27,8 @@ import '../../../core/widgets/home_leading.dart';
 class TripScreen extends StatefulWidget {
   /// Chỉ truyền vào khi kiểm thử.
   final FerrySchedule? schedule;
-  final String? today;
   final DateTime Function()? now;
-  const TripScreen({super.key, this.schedule, this.today, this.now});
+  const TripScreen({super.key, this.schedule, this.now});
 
   @override
   State<TripScreen> createState() => _TripScreenState();
@@ -63,7 +62,7 @@ class _TripScreenState extends State<TripScreen> {
 
   void _choose(FerryLeg? leg, {required bool outbound}) {
     var next = TripStore.instance.plan!.withLeg(outbound: outbound, leg: leg);
-    if (outbound && next.back != null && !timesFit(next)) {
+    if (outbound && next.back != null && !tripFits(next)) {
       next = next.withLegs(leg, null);
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text(say('Tàu về cũ không còn kịp giờ. Bạn chọn lại tàu về nhé.',
@@ -140,12 +139,10 @@ class _TripScreenState extends State<TripScreen> {
       );
 
   Widget _body(TripPlan plan) {
-    final today = widget.today ?? isoDate(vnToday());
     final now = (widget.now ?? vnNow)();
     final problem = tripProblem(plan, _schedule, now);
     // Giờ tàu chưa khớp nhau thì chưa xếp lịch từng ngày, tránh khách làm theo.
-    final ready = canSchedule(plan) && problem != TripProblem.tooShort;
-    final schedule = ready ? buildSchedule(plan) : const <List<PlanItem>>[];
+    final schedule = scheduleFor(plan, _schedule, now), ready = schedule.isNotEmpty;
     return ListView(
       padding: const EdgeInsets.fromLTRB(18, 4, 18, 32),
       children: [
@@ -199,7 +196,6 @@ class _TripScreenState extends State<TripScreen> {
             plan: plan,
             outbound: outbound,
             schedule: _schedule,
-            today: today,
             now: now,
             onChoose: (leg) => _choose(leg, outbound: outbound),
           ),
@@ -329,6 +325,11 @@ class _ItemRow extends StatelessWidget {
           if (item.note.isNotEmpty) ...[
             const SizedBox(height: 2),
             Text(item.note, style: const TextStyle(fontSize: 13, height: 1.4, color: AppColors.muted)),
+          ],
+          if (item.alert.isNotEmpty) ...[
+            const SizedBox(height: 2),
+            Text(item.alert,
+                style: const TextStyle(fontSize: 13, height: 1.4, fontWeight: FontWeight.w600, color: AppColors.redText)),
           ],
         ],
       ),

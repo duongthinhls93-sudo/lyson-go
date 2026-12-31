@@ -63,21 +63,20 @@ class FerryHomeCardView extends StatelessWidget {
   /// Tiêu đề và dòng bên phải.
   (String, String) _content(FerrySchedule s) {
     final status = s.seaStatus;
-    if (status.isSuspended) {
-      final date = RegExp(r'\d{1,2}/\d{1,2}').firstMatch(status.resumeEstimate ?? '')?[0];
-      // "Sau ngày 24/12": hết ngày 24 vẫn chưa có tàu.
-      final after = (status.resumeEstimate ?? '').toLowerCase().contains('sau');
-      return (
-        status.title,
-        date == null
-            ? say('Chưa rõ ngày chạy lại', 'Restart date not known')
-            : after
-                ? say('Chưa có tàu đến hết $date', 'None until after ${_dayMonth(date)}')
-                : say('Dự kiến có tàu $date', 'Expected again ${_dayMonth(date)}')
-      );
-    }
     final vn = _vnNow;
     final today = vn.toIso8601String().substring(0, 10);
+    if (status.isSuspended) {
+      final resume = status.resumeOn(today);
+      if (resume == null) return (status.title, say('Chưa rõ ngày chạy lại', 'Restart date not known'));
+      final d = DateTime.parse(resume.date), before = DateTime(d.year, d.month, d.day - 1);
+      return (
+        status.title,
+        // "Sau ngày 24/12": hết ngày 24 vẫn chưa có tàu, ngày sau đó chưa chắc.
+        status.resumeIsAfter
+            ? say('Chưa có tàu đến hết ${before.day}/${before.month}', 'None until after ${dayMonth(before.day, before.month)}')
+            : say('Dự kiến có tàu ${d.day}/${d.month}', 'Expected again ${dayMonth(d.day, d.month)}')
+      );
+    }
     final hm = vn.toIso8601String().substring(11, 16);
     final i = s.days.indexWhere((d) => d.date == today);
     final trips = i < 0
@@ -89,7 +88,8 @@ class FerryHomeCardView extends StatelessWidget {
     final left = trips.where((t) => t.compareTo(hm) > 0).toList()..sort();
     // Cảng có thông báo thì luôn hiện tiêu đề của thông báo, kể cả khi đã hết chuyến hôm nay.
     final notice = status.isOk ? null : status.title;
-    if (left.isNotEmpty) {
+    final stopped = s.stopOn(today, today: today) == FerryStop.stopped;
+    if (left.isNotEmpty && !stopped) {
       return (
         notice ??
             (s.oldSince(_vnNow) == null
@@ -100,13 +100,15 @@ class FerryHomeCardView extends StatelessWidget {
         say('Chuyến kế ${left.first}', 'Next at ${left.first}')
       );
     }
-    final next = nextDayWithTrips(s.days, i, to: outbound ? 'Lý Sơn' : 'Sa Kỳ');
+    final next = nextDayWithTrips(s, i, today: today, to: outbound ? 'Lý Sơn' : 'Sa Kỳ');
     final nextText = next < 0
         ? say('Chưa có lịch ngày tới', 'No later times listed')
         : say('Có lịch ngày ${_dayMonth(s.days[next].display)}', 'Next listed ${_dayMonth(s.days[next].display)}');
     return (
       notice ??
-          (trips.isEmpty
+          (stopped
+              ? say('Hôm nay không xuất tàu', 'No ferries today')
+              : trips.isEmpty
               ? outbound
                   ? say('Hôm nay chưa có lịch tàu ra đảo', 'No ferries out listed today')
                   : say('Hôm nay chưa có lịch tàu về', 'No ferries back listed today')
@@ -130,10 +132,12 @@ class FerryHomeCardView extends StatelessWidget {
       );
     }
     final (title, right) = _content(s);
-    final ok = s.seaStatus.isOk;
+    final today = _vnNow.toIso8601String().substring(0, 10);
+    final level = s.stopOn(today, today: today) == FerryStop.stopped ? SeaLevel.suspended : s.seaStatus.level;
+    final ok = level == SeaLevel.ok;
     final old = s.oldSince(_vnNow);
     // Đỏ khi tàu ngừng chạy, vàng khi chỉ cần lưu ý, xanh khi tàu chạy bình thường.
-    final (Color accent, Color background, Color border) = switch (s.seaStatus.level) {
+    final (Color accent, Color background, Color border) = switch (level) {
       SeaLevel.suspended => (AppColors.redText, AppColors.alertBg, AppColors.alertBorder),
       SeaLevel.warning => (AppColors.amber, AppColors.amberBg, AppColors.amber.withValues(alpha: 0.25)),
       SeaLevel.ok when old == null => (AppColors.greenDark, AppColors.greenBg, AppColors.green.withValues(alpha: 0.2)),

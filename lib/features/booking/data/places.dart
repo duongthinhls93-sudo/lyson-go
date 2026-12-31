@@ -21,6 +21,18 @@ Place? placeOf(MapPoint p) => switch (placeIdOf(p)) { null => null, final id => 
 /// Vị trí trên bản đồ của một cơ sở. Null nếu chưa có toạ độ xác minh.
 MapPoint? pointOf(String placeId) => mapPoints.where((p) => placeIdOf(p) == placeId).firstOrNull;
 
+/// Cơ sở nằm trên Đảo Bé: phải đi ca nô mới tới.
+bool placeOnSmallIsland(Place p) {
+  if (pointOf(p.id) case final pin?) return pin.needsBoat || MapConfig.onSmallIsland(pin.position);
+  return p.area.contains('Đảo Bé') || p.area.contains('An Bình');
+}
+
+/// Cơ sở khách đã thêm vào chuyến, bỏ qua nơi không còn trong app.
+List<Place> pickedPlaces(Iterable<String> ids, [String? category]) => [
+      for (final id in ids)
+        if (placeById(id) case final p? when category == null || p.category == category) p,
+    ];
+
 /// Cơ sở có sẵn trong app, cơ sở mới chủ app đã duyệt, cơ sở chỉ có trên bản đồ, rồi đè lên
 /// phần thông tin do chính cơ sở cập nhật (giá, số điện thoại, giờ, còn chỗ hay không).
 ///

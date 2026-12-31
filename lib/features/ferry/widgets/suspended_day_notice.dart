@@ -7,6 +7,9 @@ import '../../booking/data/ferry_service.dart';
 class SuspendedDayNotice extends StatelessWidget {
   final FerryDay day;
 
+  /// Lý do khi chính ngày này không có ghi chú của cảng: tiêu đề bản tin đang hiện.
+  final String? reason;
+
   /// Đầu trang đã giải thích lý do: chỉ hiện một dòng ngắn.
   final bool brief;
 
@@ -14,7 +17,7 @@ class SuspendedDayNotice extends StatelessWidget {
   final String? nextLabel;
   final VoidCallback? onNext;
 
-  const SuspendedDayNotice({super.key, required this.day, this.brief = false, this.nextLabel, this.onNext});
+  const SuspendedDayNotice({super.key, required this.day, this.reason, this.brief = false, this.nextLabel, this.onNext});
 
   String get _title {
     final d = DateTime.tryParse(day.date);
@@ -39,8 +42,8 @@ class SuspendedDayNotice extends StatelessWidget {
           if (!brief) ...[
             const SizedBox(height: 4),
             Text(
-              say('${day.note ?? 'Theo thông báo của cảng Sa Kỳ'}. Cần kiểm tra lại với cảng Sa Kỳ trước khi đi.',
-                  '${day.noteEn ?? 'Sa Kỳ port says ferries are not running'}. Please check with Sa Kỳ port before you travel.'),
+              say('${day.note ?? reason ?? 'Theo thông báo của cảng Sa Kỳ'}. Cần kiểm tra lại với cảng Sa Kỳ trước khi đi.',
+                  '${day.noteEn ?? reason ?? 'Sa Kỳ port says ferries are not running'}. Please check with Sa Kỳ port before you travel.'),
               textAlign: TextAlign.center,
               style: const TextStyle(fontSize: 13, height: 1.45, color: AppColors.textSecondary),
             ),
@@ -57,5 +60,6 @@ class SuspendedDayNotice extends StatelessWidget {
 
 /// Ngày gần nhất sau [from] có chuyến theo lịch cảng, -1 nếu chưa có.
 /// Có [to] ("Lý Sơn" hoặc "Sa Kỳ") thì chỉ tính chuyến tới đó: cảng có khi mới đăng một chiều.
-int nextDayWithTrips(List<FerryDay> days, int from, {String? to}) =>
-    days.indexWhere((d) => !d.suspended && d.ferries.any((f) => to == null || f.to == to), from + 1);
+int nextDayWithTrips(FerrySchedule s, int from, {required String today, String? to}) => s.days.indexWhere(
+    (d) => s.stopOn(d.date, today: today) != FerryStop.stopped && d.ferries.any((f) => to == null || f.to == to),
+    from + 1);

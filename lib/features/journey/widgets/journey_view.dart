@@ -85,7 +85,7 @@ class _JourneyViewState extends State<JourneyView> {
         ...switch (stage) {
           TripStage.explore => [
               card(const FerryHomeCard()),
-              card(MyTripCard(invite: over)),
+              card(MyTripCard(invite: over, schedule: widget.schedule)),
               const FeaturedSights(),
               const SizedBox(height: 20),
               card(LinkCard([assistantRow(context)])),
@@ -100,7 +100,7 @@ class _JourneyViewState extends State<JourneyView> {
             ],
           TripStage.onIsland => [
               card(DepartureCard(soonOnly: true, schedule: _schedule, now: widget.now, gap: 12), gap: 0),
-              card(TodayPlanCard(plan: plan, now: now)),
+              card(TodayPlanCard(plan: plan, schedule: _schedule, now: now)),
               card(const TodayStrip()),
               card(const NearbyCard()),
               card(const AroundCard()),

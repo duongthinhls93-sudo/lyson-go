@@ -66,18 +66,31 @@ String ferryAnswer(FerrySchedule? schedule, {DateTime? now, DateTime? day, Strin
   if (!sea.isOk) {
     parts.add([sea.title, sea.body].where((t) => t.isNotEmpty).join('.\n'));
   }
-  // Đang tạm dừng thì không đưa giờ tàu, tránh khách tưởng vẫn có chuyến.
-  if (!sea.isSuspended) {
+  final today = isoDate(vn);
+  FerryStop stop(String date) => schedule.stopOn(date, today: today);
+  // Đang tạm dừng thì chỉ kể ngày cảng đã ghi rõ là chạy lại, và ngày khách hỏi.
+  final running = [for (final d in posted) if (stop(d.date) == FerryStop.none) d];
+  if (!sea.isSuspended || running.isNotEmpty || day != null) {
     if (schedule.oldSince(vn) case final old?) {
       parts.add(say('Lịch này lấy lúc $old, có thể đã thay đổi.', 'These times are from $old and may have changed.'));
     }
-    final days = day == null ? posted : [for (final d in posted) if (d.date == isoDate(day)) d];
-    if (days.isEmpty) {
+    final days = day != null
+        ? [for (final d in posted) if (d.date == isoDate(day)) d]
+        : sea.isSuspended
+            ? running
+            : posted;
+    if (days.isEmpty && day != null && stop(isoDate(day)) == FerryStop.stopped) {
+      final label = dayMonth(day.day, day.month);
+      parts.add(say('$label: cảng báo không xuất tàu.', '$label: the port says no ferries are running.'));
+    } else if (days.isEmpty && posted.isNotEmpty) {
       parts.add(say('Cảng chưa đăng lịch ngày ${dayMonth(day!.day, day.month)}. App có lịch tới ngày ${posted.last.shownDate}.',
           'The port has not posted ferries for ${dayMonth(day.day, day.month)} yet. The app has times up to ${posted.last.shownDate}.'));
     }
     for (final d in days) {
-      if (d.suspended) {
+      if (stop(d.date) == FerryStop.unsure) {
+        // Không đưa giờ tàu, tránh khách tưởng chắc chắn có chuyến.
+        parts.add(say('${d.display}: chưa chắc có tàu. Gọi cảng trước khi đi.', '${d.shownDate}: ferries may not run. Call the port before you go.'));
+      } else if (stop(d.date) == FerryStop.stopped) {
         parts.add(say('${d.display}: cảng báo không xuất tàu.', '${d.shownDate}: the port says no ferries are running.'));
       } else if (d.ferries.isEmpty) {
         parts.add(say('${d.display}: cảng chưa đăng chuyến.', '${d.shownDate}: the port has not posted any ferries yet.'));

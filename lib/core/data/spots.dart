@@ -50,8 +50,7 @@ class Spot {
   bool get onSmallIsland {
     if (point case final p?) return p.needsBoat || MapConfig.onSmallIsland(p.position);
     if (sight case final s?) return s.group == SightGroup.smallIsland;
-    final area = place?.area ?? '';
-    return area.contains('Đảo Bé') || area.contains('An Bình');
+    return place != null && placeOnSmallIsland(place!);
   }
 
   /// Nơi chưa có vị trí mà ghi cả hai đảo (tour) thì tính cho cả hai.

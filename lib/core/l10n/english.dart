@@ -681,6 +681,13 @@ const englishTexts = <String, String>{
   'Đảo Bé: tắm biển, ngắm san hô': 'Đảo Bé: swimming and coral',
   'Ca nô phụ thuộc thời tiết. Hỏi giờ chạy ở cảng từ hôm trước.':
       'Boats depend on the weather. Ask at the port for the times the day before.',
+  'Chỉ tắm khi biển êm. Hỏi người dân chỗ nước sâu.': 'Swim only when the sea is calm. Ask local people where it gets deep.',
+  'Hòn Đụn': 'Hòn Đụn',
+  'Đá núi lửa vụn và dễ trượt: đi giày kín, đừng đứng sát mép.': 'Loose volcanic rock. Wear closed shoes and stay back from the edge.',
+  'Làng bích họa An Bình': 'An Bình Mural Village',
+  'Tranh trên tường nhà dân: không vào sân khi chưa hỏi.': 'The paintings are on people\'s homes. Ask before you enter a yard.',
+  'Bãi Sau': 'Bãi Sau Beach',
+  'Chỉ tắm khi biển êm, không bơi một mình.': 'Swim only when the sea is calm, and never alone.',
   'Hỏi rõ giá theo kg trước khi mua.': 'Ask the price per kilo before you buy.',
   'Nơi thờ tự: mặc kín đáo, giữ yên lặng.': 'A place of worship: dress modestly and keep quiet.',
   'Hang Câu': 'Hang Câu Cave',

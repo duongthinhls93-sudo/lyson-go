@@ -75,10 +75,21 @@ class _TripEditScreenState extends State<TripEditScreen> {
   Widget? _noFerry() {
     final plan = TripPlan(start: _start, days: _days);
     final problem = tripProblem(plan, _schedule, _now);
-    if (problem == null || (problem != TripProblem.suspendedOut && problem != TripProblem.suspendedBack)) return null;
+    if (problem == null || !problem.suspended) {
+      // Tàu đang ngừng mà cảng chưa chắc ngày chạy lại: vẫn cho lập, nhưng nói trước.
+      final unsure = [true, false].any((o) => legState(plan, _schedule, _now, outbound: o) == LegState.unsure);
+      return unsure
+          ? _NoFerry(
+              text: say('Tàu đang ngừng, cảng chưa chắc những ngày này có tàu.',
+                  'Ferries have stopped and the port is not certain about these dates.'),
+              next: null,
+              onPick: (_) {},
+            )
+          : null;
+    }
     final days = _schedule?.days ?? const <FerryDay>[];
     final next = problem == TripProblem.suspendedOut
-        ? nextDayWithTrips(days, days.indexWhere((d) => d.date == plan.startIso), to: 'Lý Sơn')
+        ? nextDayWithTrips(_schedule!, days.indexWhere((d) => d.date == plan.startIso), today: isoDate(_now), to: 'Lý Sơn')
         : -1;
     return _NoFerry(
       text: problemText(plan, problem),

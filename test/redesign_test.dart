@@ -120,10 +120,10 @@ void main() {
 
   group('Lịch tàu trong Đặt chỗ', () {
     test('mở sẵn ngày có chuyến gần nhất', () {
-      expect(defaultDay(_schedule().days, _noon), 1);
-      expect(defaultDay(_schedule(stopped: false).days, _noon), 0);
-      expect(defaultDay(_schedule(stopped: false).days, DateTime.utc(2026, 12, 22, 20)), 1);
-      expect(defaultDay(const [], _noon), 0);
+      expect(defaultDay(_schedule(), _noon), 1);
+      expect(defaultDay(_schedule(stopped: false), _noon), 0);
+      expect(defaultDay(_schedule(stopped: false), DateTime.utc(2026, 12, 22, 20)), 1);
+      expect(defaultDay(_schedule().withDays(const []), _noon), 0);
     });
 
     test('giờ một chữ số vẫn so đúng', () {

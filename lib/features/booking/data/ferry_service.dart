@@ -101,6 +101,17 @@ class FerryDay {
 
 enum SeaLevel { ok, warning, suspended }
 
+/// Ngày này tàu có bị ngừng không, xem [FerrySchedule.stopOn].
+enum FerryStop {
+  none,
+
+  /// Cảng báo không xuất tàu ngày này.
+  stopped,
+
+  /// Tàu đang ngừng mà cảng chưa chắc ngày chạy lại: ngày này có thể không có tàu.
+  unsure,
+}
+
 class SeaStatus {
   final SeaLevel level;
   final String message;
@@ -185,6 +196,36 @@ class SeaStatus {
 
   DateTime? get updatedTime => DateTime.tryParse(updatedAt);
 
+  /// Bản tin ghi ngày cuối còn ngừng tàu ("Sau ngày 22/12"), không phải ngày chạy lại.
+  bool get resumeIsAfter => suspendedUntil != null || RegExp('sau|hết').hasMatch((resumeEstimate ?? '').toLowerCase());
+
+  /// Ngày đầu tiên có thể có tàu lại, đọc từ "Sau ngày 22/12/2026", "Từ ngày 24/12", "Sáng 16/12".
+  /// [sure] sai khi mới là dự kiến. Null nếu bản tin không ghi ngày, hoặc ngày đó đã qua.
+  ({String date, bool sure})? resumeOn(String today) {
+    final now = DateTime.tryParse(today);
+    if (now == null) return null;
+    ({String date, bool sure})? on(DateTime d, {required bool sure}) {
+      final iso = _isoDay(d);
+      return iso.compareTo(today) > 0 ? (date: iso, sure: sure) : null;
+    }
+
+    if (DateTime.tryParse(suspendedUntil ?? '') case final u?) {
+      return on(DateTime(u.year, u.month, u.day + 1), sure: true);
+    }
+    final text = (resumeEstimate ?? '').toLowerCase();
+    final m = RegExp(r'(\d{1,2})\s*[/.-]\s*(\d{1,2})(?:\s*[/.-]\s*(\d{4}))?').firstMatch(text);
+    if (m == null) return null;
+    final day = int.parse(m[1]!), month = int.parse(m[2]!);
+    var d = DateTime(int.tryParse(m[3] ?? '') ?? now.year, month, day);
+    if (d.month != month) return null;
+    // Cuối tháng 12 báo "chạy lại 2/1" là năm sau.
+    if (m[3] == null && now.difference(d).inDays > 180) d = DateTime(now.year + 1, month, day);
+    final maybe = RegExp('dự kiến|chờ|có thể|khoảng').hasMatch(text);
+    return resumeIsAfter
+        ? on(DateTime(d.year, d.month, d.day + 1), sure: !maybe)
+        : on(d, sure: !maybe && RegExp(r'từ|kể từ').hasMatch(text));
+  }
+
   Map<String, dynamic> toJson() => {
         'level': level.name,
         'message': message,
@@ -195,6 +236,9 @@ class SeaStatus {
         if (noticeImage != null) 'notice_image': noticeImage,
       };
 }
+
+String _isoDay(DateTime d) =>
+    '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 
 class PortContact {
   final String name;
@@ -234,6 +278,10 @@ class FerrySchedule {
   final PortContact? lySonPort;
   final List<FerryDay> days;
 
+  /// Lệnh ngừng tàu cảng đang đăng, có ghi ngày kết thúc: từ ngày này đến hết ngày này.
+  /// Dùng cho những ngày cảng chưa đăng lịch.
+  final ({String from, String until})? ban;
+
   const FerrySchedule({
     required this.source,
     required this.scrapedAt,
@@ -241,16 +289,40 @@ class FerrySchedule {
     this.saKyPort,
     this.lySonPort,
     required this.days,
+    this.ban,
   });
 
-  FerrySchedule withSeaStatus(SeaStatus sea) => FerrySchedule(
+  FerrySchedule withSeaStatus(SeaStatus sea) => _with(seaStatus: sea);
+
+  FerrySchedule withDays(List<FerryDay> value) => _with(days: value);
+
+  FerrySchedule _with({SeaStatus? seaStatus, List<FerryDay>? days}) => FerrySchedule(
         source: source,
         scrapedAt: scrapedAt,
-        seaStatus: sea,
+        seaStatus: seaStatus ?? this.seaStatus,
         saKyPort: saKyPort,
         lySonPort: lySonPort,
-        days: days,
+        days: days ?? this.days,
+        ban: ban,
       );
+
+  /// Ngày [date] tàu có bị ngừng không. Mọi màn hình hỏi ở đây, để không nơi nào nói khác nơi nào.
+  ///
+  /// Gộp cả ba nguồn: ngày máy chủ đánh dấu theo thông báo của cảng, lệnh ngừng tàu có ghi ngày
+  /// kết thúc, và bản tin tạm dừng do chủ app đăng (không ghi rõ từng ngày).
+  FerryStop stopOn(String date, {required String today}) {
+    if (date.compareTo(today) < 0) return FerryStop.none;
+    if (dayOf(date)?.suspended ?? false) return FerryStop.stopped;
+    if (ban case final b? when date.compareTo(b.from) >= 0 && date.compareTo(b.until) <= 0) return FerryStop.stopped;
+    if (!seaStatus.isSuspended) return FerryStop.none;
+    if (date == today) return FerryStop.stopped;
+    final resume = seaStatus.resumeOn(today);
+    if (resume == null) return FerryStop.unsure;
+    if (date.compareTo(resume.date) < 0) return FerryStop.stopped;
+    return resume.sure ? FerryStop.none : FerryStop.unsure;
+  }
+
+  FerryDay? dayOf(String date) => days.where((d) => d.date == date).firstOrNull;
 
   factory FerrySchedule.fromJson(Map<String, dynamic> json) {
     final contacts = json['port_contacts'] as Map<String, dynamic>?;
@@ -269,6 +341,13 @@ class FerrySchedule {
               ?.map((e) => FerryDay.fromJson(e as Map<String, dynamic>))
               .toList() ??
           [],
+      ban: switch (json['port_ban']) {
+        {'kind': 'ban', 'until': final String until} && final Map<String, dynamic> b => (
+            from: b['from'] as String? ?? '',
+            until: until,
+          ),
+        _ => null,
+      },
     );
   }
 }
@@ -298,15 +377,7 @@ class FerryService {
   static FerrySchedule _fromToday(FerrySchedule s) {
     final today = _vnDateStr();
     final days = s.days.where((d) => d.date.compareTo(today) >= 0).toList();
-    if (days.length == s.days.length) return s;
-    return FerrySchedule(
-      source: s.source,
-      scrapedAt: s.scrapedAt,
-      seaStatus: s.seaStatus,
-      saKyPort: s.saKyPort,
-      lySonPort: s.lySonPort,
-      days: days,
-    );
+    return days.length == s.days.length ? s : s.withDays(days);
   }
 
   static FerrySchedule? _parse(String raw) {

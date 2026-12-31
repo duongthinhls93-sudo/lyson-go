@@ -220,7 +220,7 @@ void main() {
       Future<void> show(FerryLeg? back) => t.pumpWidget(_app(_card(LegCard(
           key: UniqueKey(),
           plan: TripPlan(start: DateTime(2026, 12, 25), days: 2, back: back),
-          outbound: false, schedule: oneWay, today: '2026-12-25', now: morning, onChoose: (_) {}))));
+          outbound: false, schedule: oneWay, now: morning, onChoose: (_) {}))));
       await show(null);
       expect(find.text('Cảng chưa đăng chuyến chiều này. App tự cập nhật khi cảng đăng.'), findsOneWidget);
       await show(const FerryLeg(depart: '15:00', arrive: '15:45', boat: _boat, price: '180.000đ'));
@@ -353,7 +353,7 @@ void main() {
       out: const FerryLeg(depart: '08:00', arrive: '08:45', boat: _boat, price: '180.000đ'),
     );
     Future<void> show(WidgetTester t, FerrySchedule s, DateTime now) => t.pumpWidget(_app(_card(LegCard(
-          key: UniqueKey(), plan: plan, outbound: true, schedule: s, today: '2026-12-24', now: now, onChoose: (_) {}))));
+          key: UniqueKey(), plan: plan, outbound: true, schedule: s, now: now, onChoose: (_) {}))));
 
     testWidgets('qua giờ tàu chạy thì không bảo ra cảng nữa', (t) async {
       _narrow(t);

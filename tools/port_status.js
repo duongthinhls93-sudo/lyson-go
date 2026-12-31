@@ -80,7 +80,9 @@ function buildStatus({ days, notices: raw, previous, todayIso, now }) {
   const waiting = !!resume && !!resume.from && resume.from > todayIso && !hasTripsToday;
 
   const outDays = days.map(d => {
-    if (banCovers(ban, d.date, todayIso)) {
+    // "Dự kiến có tàu ngày 24/12": từ ngày đó chưa chắc còn cấm. Có lịch thì vẫn đưa, app tự ghi "chưa chắc có tàu".
+    const mayRun = !!ban && !ban.until && !!ban.expectedDate && d.date > todayIso && d.date >= ban.expectedDate;
+    if (!mayRun && banCovers(ban, d.date, todayIso)) {
       return { ...d, suspended: true, note: 'Không xuất tàu theo thông báo của cảng Sa Kỳ', note_en: 'Sa Kỳ port says ferries are not running' };
     }
     if (waiting && d.date < resume.from) {

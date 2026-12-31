@@ -224,11 +224,11 @@ void main() {
     'Lập chuyến đi': () => const TripEditScreen(),
     'Chuyến đi của tôi': () {
       _trip();
-      return TripScreen(schedule: _schedule(), today: '2026-12-22', now: () => DateTime(2026, 12, 22, 9));
+      return TripScreen(schedule: _schedule(), now: () => DateTime(2026, 12, 22, 9));
     },
     'Chuyến đi lúc tàu ngừng': () {
       _trip();
-      return TripScreen(schedule: _schedule(stopped: true), today: '2026-12-22', now: () => DateTime(2026, 12, 22, 9));
+      return TripScreen(schedule: _schedule(stopped: true), now: () => DateTime(2026, 12, 22, 9));
     },
     'Chuyến đi trống': () => const TripScreen(),
     'Gửi lịch': () {
@@ -243,7 +243,7 @@ void main() {
     'Chuyến đi không đủ giờ': () {
       _trip();
       TripStore.instance.save(TripStore.instance.plan!.withDays(1).withLegs(_late, _late));
-      return TripScreen(schedule: _schedule(), today: '2026-12-22', now: () => DateTime(2026, 12, 22, 7));
+      return TripScreen(schedule: _schedule(), now: () => DateTime(2026, 12, 22, 7));
     },
     'Nhận lịch không đủ giờ': () {
       _trip();

@@ -173,7 +173,7 @@ void main() {
       await t.pump();
     }
 
-    Widget trip() => TripScreen(schedule: _schedule(), today: '2026-12-23', now: () => _now);
+    Widget trip() => TripScreen(schedule: _schedule(), now: () => _now);
     bool canSend(WidgetTester t) =>
         t.widget<ButtonStyleButton>(find.ancestor(of: find.text('Gửi cho nhóm'), matching: find.bySubtype<OutlinedButton>()).first).enabled;
 
