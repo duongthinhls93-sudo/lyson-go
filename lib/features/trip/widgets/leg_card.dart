@@ -184,6 +184,7 @@ class LegCard extends StatelessWidget {
       backgroundColor: AppColors.surface,
       showDragHandle: true,
       isScrollControlled: true,
+      useRootNavigator: true,
       builder: (sheet) => SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.only(bottom: 16),

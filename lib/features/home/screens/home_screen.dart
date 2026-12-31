@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/utils/bar_space.dart';
 import '../../../core/services/language.dart';
 import '../../../core/widgets/link_card.dart';
 import '../../sights/widgets/featured_sights.dart';
@@ -26,7 +27,7 @@ class HomeScreen extends StatelessWidget {
   Widget _page(BuildContext context) {
     const side = EdgeInsets.symmetric(horizontal: 18);
     return ListView(
-      padding: const EdgeInsets.only(bottom: 100),
+      padding: EdgeInsets.only(bottom: barSpace(context)),
       children: [
         const HomeHero(),
         const SizedBox(height: 16),

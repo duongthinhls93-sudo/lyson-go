@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
+import '../../../core/utils/bar_space.dart';
 import '../../../core/services/location_service.dart';
 import '../../../core/data/spots.dart';
 import '../../../core/services/here.dart';
@@ -97,7 +98,7 @@ class _BookingScreenState extends State<BookingScreen> {
     return SafeArea(
       bottom: false,
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(18, 16, 18, 100),
+        padding: EdgeInsets.fromLTRB(18, 16, 18, barSpace(context)),
         children: [
           TabTitle(say('Dịch vụ', 'Services'),
               actions: [const LanguageSwitch(), FerryBell(onFindStay: () => _selectSeg('stay'))]),

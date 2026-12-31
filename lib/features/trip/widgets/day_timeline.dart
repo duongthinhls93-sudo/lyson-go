@@ -59,6 +59,7 @@ class DayTimeline extends StatelessWidget {
         backgroundColor: AppColors.surface,
         showDragHandle: true,
         isScrollControlled: true,
+        useRootNavigator: true,
         builder: (sheet) => _Sheet(
           item: item,
           onSkip: item.activity == null

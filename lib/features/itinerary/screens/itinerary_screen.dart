@@ -1,3 +1,4 @@
+import '../../../core/utils/bar_space.dart';
 import '../../../core/services/language.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -77,7 +78,7 @@ class _ItineraryScreenState extends State<ItineraryScreen> {
     final filtered = _filtered;
     return ListView(
         key: const PageStorageKey('trip'),
-        padding: const EdgeInsets.fromLTRB(18, 0, 18, 100),
+        padding: EdgeInsets.fromLTRB(18, 0, 18, barSpace(context)),
         children: [
           TripView(schedule: widget.schedule, now: widget.now),
           const SizedBox(height: 28),

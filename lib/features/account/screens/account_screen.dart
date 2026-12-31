@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../core/utils/bar_space.dart';
 import '../../../core/services/account.dart';
 import '../../../core/services/language.dart';
 import '../../../core/theme/app_theme.dart';
@@ -27,7 +28,7 @@ class AccountScreen extends StatelessWidget {
           builder: (context, _) {
             final account = Account.instance;
             return ListView(
-              padding: const EdgeInsets.fromLTRB(18, 16, 18, 32),
+              padding: EdgeInsets.fromLTRB(18, 16, 18, barSpace(context)),
               children: [
                 TabTitle(say('Cá nhân', 'Profile'), actions: [
                   const SosButton(),

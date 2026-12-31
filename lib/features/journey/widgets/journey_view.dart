@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import '../../../core/utils/bar_space.dart';
 import '../../../core/services/app_refresh.dart';
 import '../../../core/services/language.dart';
 import '../../../core/widgets/link_card.dart';
@@ -78,7 +79,7 @@ class _JourneyViewState extends State<JourneyView> {
     return ListView(
       // Đổi chặng thì trang mới bắt đầu từ đầu.
       key: ValueKey(stage),
-      padding: const EdgeInsets.only(bottom: 100),
+      padding: EdgeInsets.only(bottom: barSpace(context)),
       children: [
         card(JourneyBanner(stage: stage, plan: plan, now: now), gap: 10),
         card(StageStrip(stage: stage, now: now), gap: 10),
