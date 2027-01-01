@@ -16,10 +16,6 @@ class HeroPhoto {
 
   Sight get sight => sightById(sightId)!;
   SightPhoto get photo => sight.photos.firstWhere((p) => p.asset == asset);
-
-  /// Dòng chữ nhỏ trên tên trang.
-  String get place =>
-      sightId == 'sight_daobe' ? say('ĐẢO BÉ / AN BÌNH', 'ĐẢO BÉ ISLET') : sight.shownName.toUpperCase();
 }
 
 /// Các ảnh đổi lần lượt. Chỉ chọn ảnh ngang, rõ cảnh; không lấy ảnh tàu, công trình, người chụp đã nhiều năm.

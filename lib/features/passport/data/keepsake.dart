@@ -28,7 +28,7 @@ enum KeepsakeKind {
 const keepsakeSize = Size(1080, 1350);
 
 /// Vẽ ảnh kỷ niệm ngay trên máy, không gửi gì đi đâu.
-/// [photo] là ảnh nền của [KeepsakeKind.photo]; [credit] là tên tác giả ảnh.
+/// [photo] là ảnh nền của [KeepsakeKind.photo]; [credit] là nơi xem tác giả ảnh.
 Future<Uint8List> drawKeepsake({
   required KeepsakeKind kind,
   required Map<String, DateTime> stamps,
@@ -96,8 +96,8 @@ void _paintPhoto(Canvas canvas, ui.Image logo, ui.Image? back, List<(Sight, Date
   // Dựng từ dưới lên để chữ luôn sát chân ảnh, dù tên dài hay ngắn.
   const left = 64.0, width = 952.0;
   var y = 1350.0 - 44;
-  final foot = _text(credit == null ? 'Lý Sơn Go' : say('Lý Sơn Go · Ảnh: $credit',
-      'Lý Sơn Go · Photo: $credit'), 22, const Color(0xCCFFFFFF), width);
+  final foot = _text(credit == null ? 'Lý Sơn Go' : say('Lý Sơn Go · Nguồn ảnh: $credit',
+      'Lý Sơn Go · Photo credits: $credit'), 22, const Color(0xCCFFFFFF), width);
   foot.paint(canvas, Offset(left, y -= foot.height));
   y -= 34 + 120;
   for (final (i, (s, _)) in visited.indexed) {

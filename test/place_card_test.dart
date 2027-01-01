@@ -455,17 +455,17 @@ void main() {
           await show(t, const FeaturedSights(), size: const Size(390, 900));
           expect(own(bare.id), findsOneWidget);
 
-          // Điểm đã có ảnh trong app: ảnh mới đứng trước, ảnh cũ và tên tác giả vẫn còn.
+          // Điểm đã có ảnh trong app: ảnh mới đứng trước, ảnh cũ vẫn còn. Cạnh ảnh không có chữ.
           account.signOut();
           await show(t, SightDetailScreen(id: withPhoto.id), size: const Size(320, 4000));
           expect(own(withPhoto.id), findsOneWidget);
-          expect(find.text('Ảnh: Lý Sơn Go'), findsOneWidget);
-          expect(find.text('Ảnh 1: Lý Sơn Go'), findsOneWidget);
-          expect(find.textContaining('Ảnh 2: ${withPhoto.photos.first.author}'), findsOneWidget);
+          expect(find.textContaining('Ảnh: '), findsNothing);
+          expect(find.textContaining(withPhoto.photos.first.author), findsNothing);
+          expect(find.text('Nguồn ảnh và thông tin'), findsOneWidget);
           AppLanguage.useEnglish(true);
           await t.pump();
-          expect(find.text('Photo: Lý Sơn Go'), findsOneWidget);
-          expect(find.text('Photo 1: Lý Sơn Go'), findsOneWidget);
+          expect(find.textContaining('Photo: '), findsNothing);
+          expect(find.text('Photo and information sources'), findsOneWidget);
           AppLanguage.useEnglish(false);
           await t.pump();
           expect(t.takeException(), isNull);

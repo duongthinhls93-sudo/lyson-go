@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../../../core/services/language.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/pressable.dart';
 import '../../sights/data/sights.dart';
@@ -72,35 +71,24 @@ class TripCover extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               mainAxisSize: MainAxisSize.min,
               children: [
-                // Khách để cỡ chữ rất to thì tên tác giả xuống dòng dưới, không tràn ra ngoài ảnh.
-                OverflowBar(
-                  alignment: MainAxisAlignment.spaceBetween,
-                  overflowAlignment: OverflowBarAlignment.start,
-                  spacing: 12,
-                  overflowSpacing: 8,
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                      decoration: BoxDecoration(color: AppColors.creamChip, borderRadius: BorderRadius.circular(10)),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(icon, size: 15, color: AppColors.passport),
-                          const SizedBox(width: 6),
-                          Flexible(
-                            child: Text(chip,
-                                style: const TextStyle(
-                                    fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.passport)),
-                          ),
-                        ],
-                      ),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                    decoration: BoxDecoration(color: AppColors.creamChip, borderRadius: BorderRadius.circular(10)),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(icon, size: 15, color: AppColors.passport),
+                        const SizedBox(width: 6),
+                        Flexible(
+                          child: Text(chip,
+                              style: const TextStyle(
+                                  fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.passport)),
+                        ),
+                      ],
                     ),
-                    Text(
-                      '${say('Ảnh', 'Photo')}: ${_photo.author}\n${_photo.shownLicense}',
-                      textAlign: TextAlign.right,
-                      style: const TextStyle(fontSize: 10, height: 1.35, color: Color(0xD9FFFFFF)),
-                    ),
-                  ],
+                  ),
                 ),
                 const SizedBox(height: 26),
                 Row(
@@ -117,7 +105,9 @@ class TripCover extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 12),
-                    wholeCard ? round : Tooltip(message: action, child: Pressable(onTap: onAction, label: action, child: round)),
+                    wholeCard
+                        ? round
+                        : Tooltip(message: action, child: Pressable(onTap: onAction, label: action, child: round)),
                   ],
                 ),
               ],

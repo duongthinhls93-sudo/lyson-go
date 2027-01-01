@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
-import 'package:url_launcher/url_launcher.dart';
 import '../../../core/services/language.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/favorite_button.dart';
@@ -44,7 +43,6 @@ class ListenScreen extends StatelessWidget {
       return NotFoundView(message: say('Điểm này chưa có bài nghe', 'There is no audio guide here yet'));
     }
     final vietnamese = sight?.name ?? story!.title;
-    final photo = sight?.photos.firstOrNull ?? story?.photo;
     final notice = sight?.shownNotice;
     return Scaffold(
       backgroundColor: AppColors.night.last,
@@ -84,14 +82,6 @@ class ListenScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Center(child: _cover(context, sight, story, box, title: say(vietnamese, guide.english.title))),
-                  if (photo != null) ...[
-                    const SizedBox(height: 8),
-                    Text(
-                      '${say('Ảnh', 'Photo')}: ${photo.author} · ${photo.shownLicense}',
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(fontSize: 11, color: AppColors.onDark),
-                    ),
-                  ],
                   const SizedBox(height: 18),
                   Text(
                     'LÝ SƠN   /   ${_kind(sight).toUpperCase()}',
@@ -227,15 +217,22 @@ class ListenScreen extends StatelessWidget {
               TextButton(onPressed: () => context.push('/listen'), child: Text(say('Nghe bài khác', 'More guides'))),
               const SizedBox(height: 12),
               Text(
-                say(
-                  'Giọng đọc do máy tạo, không phải người thật: VieNeu-TTS của Phạm Nguyễn Ngọc Bảo (Apache 2.0). '
-                      'Nội dung tổng hợp từ các nguồn ghi ${story == null ? 'ở trang điểm đến' : 'ở trên'} '
-                      'và có thể chưa cập nhật.',
-                  'This is a computer voice, not a real person: Kokoro-82M by hexgrad (Apache 2.0). '
-                      'The text is translated from Vietnamese, based on the sources listed '
-                      '${story == null ? 'on the sight page' : 'above'}, and may be out of date.',
-                ),
+                say('Giọng đọc do máy tạo, không phải người thật. Nội dung có thể chưa cập nhật.',
+                    'This is a computer voice, not a real person. The text is translated from Vietnamese and may be out of date.'),
                 style: const TextStyle(fontSize: 12, height: 1.5, color: AppColors.muted),
+              ),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton(
+                  onPressed: () => context.push('/credits?of=$sightId'),
+                  style: TextButton.styleFrom(
+                    padding: EdgeInsets.zero,
+                    minimumSize: const Size(48, 48),
+                    foregroundColor: AppColors.textSecondary,
+                  ),
+                  child: Text(say('Nguồn ảnh và thông tin', 'Photo and information sources'),
+                      style: const TextStyle(fontSize: 13)),
+                ),
               ),
             ],
           )),
@@ -249,26 +246,6 @@ class ListenScreen extends StatelessWidget {
               onPressed: () => context.push('/sight/$id'),
               icon: const Icon(LucideIcons.mapPin, size: 18),
               label: Text(say('Xem ${sightById(id)!.shownName}', audioGuideFor(id)?.english.title ?? sightById(id)!.shownName)),
-            ),
-          ),
-        const SizedBox(height: 8),
-        Text(say('Nguồn', 'Sources'), style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
-        for (final s in story.sources.where((s) => s.isBook))
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 8),
-            child: Text(s.shownTitle, style: const TextStyle(fontSize: 13, height: 1.5, color: AppColors.muted)),
-          ),
-        for (final s in story.sources.where((s) => !s.isBook))
-          Align(
-            alignment: Alignment.centerLeft,
-            child: TextButton(
-              onPressed: () => launchUrl(Uri.parse(s.url), mode: LaunchMode.externalApplication),
-              style: TextButton.styleFrom(
-                padding: EdgeInsets.zero,
-                minimumSize: const Size(44, 44),
-                alignment: Alignment.centerLeft,
-              ),
-              child: Text(s.shownTitle, style: const TextStyle(fontSize: 13, decoration: TextDecoration.underline)),
             ),
           ),
       ];

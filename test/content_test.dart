@@ -180,7 +180,7 @@ void main() {
     for (final f in Directory('lib').listSync(recursive: true).whereType<File>()) {
       expect(f.readAsStringSync(), isNot(contains('//tile.openstreetmap')), reason: f.path);
     }
-    expect(File('lib/features/map/screens/map_screen.dart').readAsStringSync(), contains('© OpenStreetMap contributors, Overture Maps'));
+    expect(File('lib/features/map/widgets/map_credit.dart').readAsStringSync(), contains('© OpenStreetMap contributors, Overture Maps'));
     // Màu nền ngoài các mảnh phải trùng màu biển trong hình.
     expect(IslandMap.sea, const Color(0xFFB9DFE3));
     expect(File('tools/map/draw_map.js').readAsStringSync(), contains("sea: '#B9DFE3'"));

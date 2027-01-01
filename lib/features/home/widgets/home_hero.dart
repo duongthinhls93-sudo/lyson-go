@@ -21,14 +21,11 @@ class HomeHero extends StatelessWidget {
   /// Trả về khoảng trống mỗi bên.
   static double sideRoom(BuildContext context) => max(0, (MediaQuery.sizeOf(context).width - 1160) / 2);
 
-  /// Viền tối mờ quanh chữ nhỏ, để đọc được trên cả chỗ ảnh sáng.
-  static const _glow = [Shadow(color: Color(0xCC073B3B), blurRadius: 4)];
-
   @override
   Widget build(BuildContext context) => HeroSlides(builder: _page);
 
   Widget _page(BuildContext context, HeroPhoto shown, Widget background, Widget control) {
-    final sight = shown.sight, photo = shown.photo;
+    final sight = shown.sight;
     final extra = sideRoom(context);
     final top = MediaQuery.paddingOf(context).top;
     // Chữ nằm trên ảnh có chỗ giới hạn: phóng to tối đa 1,3 lần.
@@ -50,7 +47,7 @@ class HomeHero extends StatelessWidget {
                 ),
               ),
               child: Container(
-                // Tối thêm bên trái, sau dòng chữ nhỏ; bên phải ảnh vẫn sáng.
+                // Tối thêm bên trái, sau tên trang; bên phải ảnh vẫn sáng.
                 decoration: const BoxDecoration(
                   gradient: LinearGradient(
                       colors: [Color(0xA6073B3B), Color(0xA6073B3B), Color(0x00073B3B)], stops: [0, 0.2, 0.8]),
@@ -80,29 +77,15 @@ class HomeHero extends StatelessWidget {
                         WeatherChip(),
                       ],
                     ),
-                    const SizedBox(height: 44),
+                    const SizedBox(height: 56),
                     Pressable(
                       onTap: () => context.push('/sight/${sight.id}'),
-                      label: say(
-                          'Khám phá Lý Sơn. Ảnh ${sight.shownName}, chụp bởi ${photo.author}. Xem ${sight.shownName}',
-                          'Explore Lý Sơn. Photo of ${sight.shownName} by ${photo.author}. See ${sight.shownName}'),
+                      label: say('Khám phá Lý Sơn. Ảnh ${sight.shownName}. Xem ${sight.shownName}',
+                          'Explore Lý Sơn. Photo of ${sight.shownName}. See ${sight.shownName}'),
                       child: ExcludeSemantics(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(
-                              shown.place,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                fontSize: 11.5,
-                                fontWeight: FontWeight.w700,
-                                letterSpacing: 1.3,
-                                color: Colors.white,
-                                shadows: _glow,
-                              ),
-                            ),
-                            const SizedBox(height: 2),
                             // Máy hẹp: thu chữ lại cho vừa một dòng.
                             FittedBox(
                               fit: BoxFit.scaleDown,
@@ -117,21 +100,8 @@ class HomeHero extends StatelessWidget {
                                 ),
                               ),
                             ),
-                            const SizedBox(height: 2),
-                            // Luôn một dòng, để đổi ảnh thì trang bên dưới không nhảy. Bên phải chừa chỗ cho dấu chấm.
-                            Container(
-                              height: MediaQuery.textScalerOf(context).scale(11) * 1.4,
-                              padding: const EdgeInsets.only(right: 84),
-                              child: FittedBox(
-                                fit: BoxFit.scaleDown,
-                                alignment: Alignment.centerLeft,
-                                child: Text(
-                                  '${say('Ảnh', 'Photo')}: ${photo.author} · ${photo.shownLicense}',
-                                  style:
-                                      const TextStyle(fontSize: 11, height: 1.35, color: Colors.white, shadows: _glow),
-                                ),
-                              ),
-                            ),
+                            // Chỗ cho hàng dấu chấm, để không đè lên tên trang.
+                            const SizedBox(height: 20),
                           ],
                         ),
                       ),

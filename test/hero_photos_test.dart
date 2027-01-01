@@ -9,6 +9,7 @@ import 'package:lyson_go/core/services/language.dart';
 import 'package:lyson_go/core/services/storage_service.dart';
 import 'package:lyson_go/core/theme/app_theme.dart';
 import 'package:lyson_go/core/widgets/calm_motion.dart';
+import 'package:lyson_go/core/widgets/pressable.dart';
 import 'package:lyson_go/features/home/widgets/hero_photos.dart';
 import 'package:lyson_go/features/home/widgets/home_hero.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -53,7 +54,12 @@ Future<void> _wait(WidgetTester t, [Duration time = HeroSlides.every]) async {
 }
 
 String _shown(WidgetTester t) =>
-    heroPhotos.firstWhere((p) => find.text(p.place).evaluate().isNotEmpty).sightId;
+    heroPhotos.firstWhere((p) => _label(t).contains(' ${p.sight.shownName}. ')).sightId;
+
+String _label(WidgetTester t) => t
+    .widgetList<Pressable>(find.byType(Pressable))
+    .map((w) => w.label ?? '')
+    .firstWhere((l) => l.contains('Khám phá Lý Sơn') || l.contains('Explore Lý Sơn'));
 
 void main() {
   setUpAll(() async {
@@ -84,13 +90,15 @@ void main() {
     }
   });
 
-  testWidgets('tự đổi lần lượt hết các ảnh rồi quay lại ảnh đầu; tên nơi, tên người chụp đổi theo; trang không nhảy', (t) async {
+  testWidgets('tự đổi lần lượt hết các ảnh rồi quay lại ảnh đầu; trên ảnh không có chữ chú thích; trang không nhảy', (t) async {
     await _show(t);
     final height = t.getSize(find.byType(HomeHero)).height;
     for (var i = 0; i <= heroPhotos.length; i++) {
       final p = heroPhotos[i % heroPhotos.length];
       expect(_shown(t), p.sightId);
-      expect(find.textContaining(p.photo.author), findsOneWidget);
+      expect(find.textContaining(p.photo.author), findsNothing);
+      expect(find.textContaining(p.photo.license), findsNothing);
+      expect(find.textContaining(RegExp(p.sight.name.split(' (').first, caseSensitive: false)), findsNothing);
       expect(t.getSize(find.byType(HomeHero)).height, height);
       await _wait(t);
     }
@@ -169,8 +177,9 @@ void main() {
         for (final p in heroPhotos) {
           expect(t.takeException(), isNull, reason: '${p.sightId} $width $scale');
           final dots = t.getRect(find.bySemanticsLabel(RegExp('Dừng đổi ảnh|Pause')));
-          final credit = t.getRect(find.textContaining(p.photo.author));
-          expect(credit.right <= dots.left + 1, isTrue, reason: '${p.sightId} $width $scale $credit $dots');
+          final title = t.getRect(find.text(english ? 'Explore Lý Sơn' : 'Khám phá Lý Sơn'));
+          // Ô bấm cao 44 nhưng hình chỉ cao 13, nằm giữa ô.
+          expect(title.bottom <= dots.center.dy - 6.5, isTrue, reason: '${p.sightId} $width $scale $title $dots');
           expect(t.getSize(find.byType(HomeHero)).height, height, reason: 'trang bên dưới bị nhích: ${p.sightId} $width $scale');
           expect(dots.width >= 44 && dots.height >= 44, isTrue);
           await _wait(t);

@@ -52,6 +52,8 @@ class SettingsScreen extends StatelessWidget {
                 LinkRow(null, art: const IslandChat(), say('Hỏi trợ lý', 'Ask Lý Sơn Go'), () => context.push('/chat')),
                 LinkRow(LucideIcons.bookOpen, say('Cẩm nang an toàn biển đảo', 'Guidebook and sea safety'),
                     () => Navigator.push(context, MaterialPageRoute(builder: (_) => const HandbookScreen()))),
+                LinkRow(LucideIcons.copyright, say('Nguồn ảnh và bản quyền', 'Photo and data credits'),
+                    () => context.push('/credits')),
                 LinkRow(LucideIcons.info, say('Về Lý Sơn Go', 'About Lý Sơn Go'), () => _showAbout(context)),
               ]),
               if (Account.instance.role == null) ...[

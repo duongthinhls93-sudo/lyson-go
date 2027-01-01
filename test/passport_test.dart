@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lyson_go/core/data/app_address.dart';
 import 'package:lyson_go/core/theme/app_theme.dart';
 import 'package:lyson_go/features/listen/data/stories.dart';
 import 'package:lyson_go/features/passport/data/keepsake.dart';
@@ -91,7 +92,7 @@ void main() {
             name: name,
             title: n < 3 ? null : 'Nhà thám hiểm',
             photo: kind == KeepsakeKind.photo ? photo : null,
-            credit: kind == KeepsakeKind.photo ? 'Tác giả, CC BY 3.0' : null,
+            credit: kind == KeepsakeKind.photo ? creditsAddress : null,
           );
           final image = (await (await ui.instantiateImageCodec(png)).getNextFrame()).image;
           expect(Size(image.width.toDouble(), image.height.toDouble()), keepsakeSize);
@@ -139,11 +140,11 @@ void main() {
       expect(drawn, isEmpty);
     });
 
-    testWidgets('đổi tên và ảnh nền thì vẽ lại, ghi đúng tác giả', (tester) async {
+    testWidgets('đổi tên và ảnh nền thì vẽ lại, ảnh cần ghi tác giả thì có lối tới trang nguồn', (tester) async {
       Passport.instance.stamp('sight_toi', at: _day);
       final photos = sightById('sight_toi')!.photos;
       await open(tester, const KeepsakeScreen(kind: KeepsakeKind.photo));
-      expect(drawn.last.credit, '${photos[0].author}, ${photos[0].license}');
+      expect(drawn.last.credit, photos[0].license == publicDomain ? isNull : creditsAddress);
       await tester.enterText(find.byType(TextField), 'An');
       await tester.pump();
       expect(find.byType(CircularProgressIndicator), findsOneWidget, reason: 'không để ảnh còn tên cũ');
@@ -153,7 +154,8 @@ void main() {
       expect(drawn.last.name, 'An');
       await tester.tap(find.bySemanticsLabel(RegExp('Ảnh đảo số 2')));
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
-      expect(drawn.last.credit, contains(photos[1].author));
+      expect(drawn.last.credit, photos[1].license == publicDomain ? isNull : creditsAddress);
+      expect({photos[0].license == publicDomain, photos[1].license == publicDomain}, {true, false}, reason: 'hai ảnh thử phải khác loại');
       expect(StorageService.getString('keepsake_name'), 'An');
     });
 

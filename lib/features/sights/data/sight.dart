@@ -32,7 +32,7 @@ enum Heritage {
 ///
 /// Nội dung tự viết lại dựa trên các nguồn ghi trong [Sight.sources].
 /// Ảnh lấy từ Wikimedia Commons, có giấy phép tự do; phải giữ nguyên tên tác
-/// giả và giấy phép ([SightPhoto]) khi hiển thị.
+/// giả và giấy phép ([SightPhoto]); app ghi chung ở trang /credits, không ghi cạnh ảnh.
 /// Không thêm giá vé, giờ mở cửa hay số liệu khi chưa có nguồn.
 class Sight {
   final String id;
@@ -137,7 +137,7 @@ class SightPanorama {
   final String asset;
   final String author;
 
-  /// Đứng ở đâu mà chụp, chụp khi nào. Luôn ghi, để khách biết đang nhìn từ chỗ nào.
+  /// Đứng ở đâu mà chụp, chụp khi nào. Ghi ở trang /credits và đọc cho người dùng trình đọc màn hình.
   final (String, String) from;
 
   /// Ba số do tools/pano.py in ra: độ rộng, độ cao và độ lệch chân trời, tính bằng độ.

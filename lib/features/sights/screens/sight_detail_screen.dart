@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
-import 'package:url_launcher/url_launcher.dart';
 import '../../../core/services/language.dart';
 import '../../../core/services/search_keyword.dart';
 import '../../../core/theme/app_theme.dart';
@@ -208,8 +207,21 @@ class _SightDetailScreenState extends State<SightDetailScreen> {
                         ),
                     ]),
                   ],
-                  const SizedBox(height: 24),
-                  _Credits(sight: sight),
+                  const SizedBox(height: 16),
+                  // Tác giả ảnh, giấy phép và nguồn bài viết nằm ở trang riêng. Giấy phép cần có lối tới trang đó.
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: TextButton(
+                      onPressed: () => context.push('/credits?of=${sight.id}'),
+                      style: TextButton.styleFrom(
+                        padding: EdgeInsets.zero,
+                        minimumSize: const Size(48, 48),
+                        foregroundColor: AppColors.textSecondary,
+                      ),
+                      child: Text(say('Nguồn ảnh và thông tin', 'Photo and information sources'),
+                          style: const TextStyle(fontSize: 13)),
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -261,9 +273,6 @@ class _Tag extends StatelessWidget {
       );
 }
 
-/// Ảnh do quản trị đưa lên thì ghi tên app, không ghi tên người.
-const _ownCredit = 'Lý Sơn Go';
-
 class _PhotoPager extends StatefulWidget {
   final Sight sight;
   const _PhotoPager(this.sight, {super.key});
@@ -280,7 +289,6 @@ class _PhotoPagerState extends State<_PhotoPager> {
     final sight = widget.sight;
     // Ảnh chủ app tự chụp (null trong danh sách) đứng trước ảnh lấy trên mạng.
     final photos = <SightPhoto?>[if (ownPhotoAt(sight) != null) null, ...sight.photos];
-    final shown = photos[_index];
     return Stack(
       fit: StackFit.expand,
       children: [
@@ -308,30 +316,6 @@ class _PhotoPagerState extends State<_PhotoPager> {
                 begin: Alignment.topCenter,
                 end: Alignment.center,
                 colors: [Color(0x55000000), Color(0x00000000)],
-              ),
-            ),
-          ),
-        ),
-        Positioned(
-          left: 12,
-          right: photos.length > 1 ? 24 + photos.length * 12 : 12,
-          bottom: 12,
-          child: IgnorePointer(
-            child: Align(
-              alignment: Alignment.bottomLeft,
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                decoration: BoxDecoration(
-                  color: Colors.black.withValues(alpha: 0.55),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Text(
-                  [
-                    if (shown?.shownCaption case final c?) c,
-                    say('Ảnh: ${shown?.author ?? _ownCredit}', 'Photo: ${shown?.author ?? _ownCredit}'),
-                  ].join('\n'),
-                  style: const TextStyle(fontSize: 11.5, height: 1.4, color: Colors.white),
-                ),
               ),
             ),
           ),
@@ -474,89 +458,6 @@ class _Section extends StatelessWidget {
               ),
             ),
         ],
-      ),
-    );
-  }
-}
-
-/// Tên tác giả, giấy phép ảnh và nguồn thông tin (bắt buộc với ảnh CC BY / CC BY-SA).
-class _Credits extends StatelessWidget {
-  final Sight sight;
-  const _Credits({required this.sight});
-
-  Future<void> _open(String url) async {
-    await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final own = ownPhotoAt(sight) == null ? 0 : 1;
-    const muted = TextStyle(fontSize: 13, height: 1.5, color: AppColors.textSecondary);
-    const link = TextStyle(
-      fontSize: 13,
-      height: 1.5,
-      color: AppColors.teal,
-      decoration: TextDecoration.underline,
-      decorationColor: AppColors.teal,
-    );
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(say('Nguồn ảnh và thông tin', 'Photo and information sources'),
-            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
-        const SizedBox(height: 6),
-        if (own == 1)
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 4),
-            child: Text('${say('Ảnh', 'Photo')} 1: $_ownCredit', style: muted),
-          ),
-        for (var i = 0; i < sight.photos.length; i++)
-          Padding(
-            padding: const EdgeInsets.only(top: 4),
-            child: Wrap(
-              crossAxisAlignment: WrapCrossAlignment.center,
-              children: [
-                Text('${say('Ảnh', 'Photo')} ${i + 1 + own}: ${sight.photos[i].author} · ', style: muted),
-                _LinkText(sight.photos[i].shownLicense, style: link, onTap: () => _open(sight.photos[i].licenseUrl)),
-                const Text(' · ', style: muted),
-                _LinkText('Wikimedia Commons', style: link, onTap: () => _open(sight.photos[i].sourceUrl)),
-              ],
-            ),
-          ),
-        for (final s in sight.sources)
-          Padding(
-            padding: const EdgeInsets.only(top: 4),
-            child: s.isBook
-                ? Text(s.shownTitle, style: muted)
-                : _LinkText(s.shownTitle, style: link, onTap: () => _open(s.url)),
-          ),
-        const SizedBox(height: 8),
-        Text(
-          say('Nội dung được tổng hợp từ các nguồn trên và có thể chưa cập nhật.',
-              'This page is based on the sources above and may be out of date.'),
-          style: const TextStyle(fontSize: 12, height: 1.5, color: AppColors.muted),
-        ),
-      ],
-    );
-  }
-}
-
-class _LinkText extends StatelessWidget {
-  final String text;
-  final TextStyle style;
-  final VoidCallback onTap;
-  const _LinkText(this.text, {required this.style, required this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      link: true,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 4),
-          child: Text(text, style: style),
-        ),
       ),
     );
   }

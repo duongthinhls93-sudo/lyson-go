@@ -22,6 +22,7 @@ import '../../features/partner/screens/partner_screen.dart';
 import '../../features/home/screens/search_screen.dart';
 import '../../features/itinerary/screens/itinerary_detail_screen.dart';
 import '../../features/handbook/screens/handbook_screen.dart';
+import '../../features/legal/screens/credits_screen.dart';
 import '../../features/legal/screens/policy_screen.dart';
 import '../../features/help/screens/help_screen.dart';
 import '../widgets/app_shell.dart';
@@ -237,6 +238,11 @@ final appRouter = GoRouter(
       parentNavigatorKey: _rootNavigatorKey,
       path: '/terms',
       builder: (_, __) => const PolicyScreen(terms: true),
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
+      path: '/credits',
+      builder: (_, s) => CreditsScreen(of: s.uri.queryParameters['of']),
     ),
     GoRoute(
       parentNavigatorKey: _rootNavigatorKey,

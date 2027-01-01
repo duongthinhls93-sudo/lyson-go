@@ -196,7 +196,8 @@ void main() {
       expect(opened.last, ('assets/audio/story_nuilua_english.mp3', 'An Island Born of Fire'));
       expect(find.text(audioGuideFor('story_nuilua')!.english.transcript.last), findsOneWidget);
       expect(find.byTooltip('Play'), findsOneWidget);
-      expect(find.textContaining('Kokoro'), findsOneWidget);
+      expect(find.textContaining('This is a computer voice'), findsOneWidget);
+      expect(find.textContaining('Apache'), findsNothing, reason: 'giấy phép nằm ở trang /credits');
       // Không sót chữ Việt nào ngoài tên riêng, tên nguồn và nút đổi giọng.
       const keep = ['Lý Sơn', 'LÝ SƠN', 'Đảo Bé', 'Hoàng Sa', 'Thới Lới', 'Tò Vò', 'Giếng Tiền', 'Hòn Sỏi', 'Hòn Tai', 'Hòn Vung', 'Giọng', 'tò vò'];
       final viet = RegExp('[àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ]', caseSensitive: false);
@@ -283,7 +284,8 @@ void main() {
       expect(find.byTooltip('Nghe'), findsOneWidget);
       expect(find.text('Lời kể'), findsOneWidget);
       expect(find.text('Xem Cổng Tò Vò'), findsOneWidget);
-      expect(find.textContaining('Địa chí huyện Lý Sơn'), findsOneWidget);
+      expect(find.textContaining('Địa chí huyện Lý Sơn'), findsNothing);
+      expect(find.text('Nguồn ảnh và thông tin'), findsOneWidget);
       expect(find.text('Xem ảnh, lưu ý và nguồn thông tin'), findsNothing);
       await tester.tap(find.byTooltip('Nghe'));
       await tester.pump();

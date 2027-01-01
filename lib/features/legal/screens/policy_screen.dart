@@ -134,6 +134,14 @@ class _PolicyScreenState extends State<PolicyScreen> {
           const SizedBox(height: 10),
           // Đổi tab thì các mục của tab kia đóng lại.
           _Parts(privacy ? privacyParts : termsParts, key: ValueKey(_tab)),
+          if (!privacy) ...[
+            const SizedBox(height: 12),
+            LinkCard([
+              LinkRow(LucideIcons.copyright, say('Nguồn ảnh và bản quyền', 'Photo and data credits'),
+                  () => context.push('/credits'),
+                  sub: say('Tác giả, giấy phép và nguồn dữ liệu', 'Authors, licenses and data sources')),
+            ]),
+          ],
         ],
       ),
     );
