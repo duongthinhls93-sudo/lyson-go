@@ -176,10 +176,10 @@ test('lệnh cấm bắt đầu ngày sau: báo "sắp ngừng chạy"', () => {
   assert.equal(sent[0].title, 'Tàu sắp ngừng chạy');
 });
 
-test('hết chuyến mà không có ảnh thông báo: báo một lần, có tàu lại thì báo', () => {
+test('hết chuyến mà cảng không thông báo gì: không gửi tin nào', () => {
   const none = { d: 20, days: [day(20), day(21)] };
   const sent = replay([none, none, { d: 21, days: [day(21, trips)] }]);
-  assert.deepEqual(sent.map(a => a.kind), ['no_trips', 'resume']);
+  assert.deepEqual(sent, []);
 });
 
 test('ngày thường không gửi gì; tháng sau ảnh "chạy lại" cũ còn treo cũng không báo', () => {

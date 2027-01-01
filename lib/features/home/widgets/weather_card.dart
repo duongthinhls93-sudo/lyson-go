@@ -172,8 +172,8 @@ class _WeatherCardState extends State<WeatherCard> {
                   Expanded(
                     child: Text(
                       rough
-                          ? say('Sóng gió lớn, tàu có thể tạm dừng. Cần kiểm tra lại với cảng Sa Kỳ.',
-                              'Rough sea, ferries may stop. Please check with Sa Kỳ port.')
+                          ? say('Sóng gió lớn, cẩn thận khi xuống biển. Tàu có chạy hay không, xem thông báo của cảng Sa Kỳ.',
+                              'Rough sea, take care near the water. For ferries, see the notices from Sa Kỳ port.')
                           : (calm ? '${say('Hôm nay biển khá êm.', 'The sea is fairly calm today.')} $tip' : tip),
                       style: TextStyle(fontSize: 13.5, height: 1.45, color: rough ? AppColors.redText : Colors.white),
                     ),

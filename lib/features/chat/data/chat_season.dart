@@ -94,7 +94,7 @@ Reply weatherReply(WeatherNow? w, Question q, DateTime now) {
     '${old ? say('Số liệu lưu từ trước, có thể đã khác', 'Saved earlier, it may have changed') : say('Lý Sơn lúc này', 'Lý Sơn right now')}:\n\n'
     '${lines.join('\n')}',
     note: w.isRoughSea
-        ? say('Biển đang động, tàu có thể nghỉ. Xem lịch tàu trước khi ra cảng.', 'The sea is rough and ferries may stop. Check the ferry times before you go to the port.')
+        ? say('Biển đang động. Tàu có chạy hay không do cảng quyết định, xem lịch tàu trước khi ra cảng.', 'The sea is rough. The port decides if ferries run, so check the ferry times before you go to the port.')
         : say('Tàu có chạy hay không do cảng quyết định, xem lịch tàu.', 'The port decides if ferries run, so check the ferry times.'),
     route: '/home', followUps: follow, about: about,
   );

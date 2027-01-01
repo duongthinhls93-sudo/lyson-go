@@ -36,14 +36,21 @@ test('chiều 1/1/2027: trang cảng lúc rỗng lúc đủ chuyến thì không
   assert.deepEqual(new Set(levels), new Set(['ok']));
 });
 
-test('rỗng đủ 60 phút và 3 lần liền thì mới báo, đúng một tin', () => {
-  const { sent, levels } = replay([['03:00', all], ['03:30', none], ['04:00', none], ['04:30', none], ['05:00', none]]);
-  assert.deepEqual(sent.map(a => a.kind), ['no_trips']);
-  assert.deepEqual(levels, ['ok', 'ok', 'ok', 'suspended', 'suspended']);
-  // Chỉ hai lần thấy, dù cách nhau lâu, vẫn chưa đủ.
-  assert.deepEqual(replay([['01:00', all], ['02:00', none], ['06:00', none]]).sent, []);
-  // Canh sáng 10 phút một lần: đủ số lần nhưng chưa đủ giờ.
-  assert.deepEqual(replay([['01:00', all], ['01:10', none], ['01:20', none], ['01:30', none], ['01:40', none]]).sent, []);
+test('trang cảng không có chuyến mà cảng không thông báo: không gửi tin, app không nói là tàu ngừng', () => {
+  const { sent, levels, prev } = replay([['03:00', all], ['03:30', none], ['04:00', none], ['04:30', none], ['05:00', none], ['06:00', all]]);
+  assert.deepEqual(sent, []);
+  // Giữ lịch cũ tới khi vắng đủ 60 phút và 3 lần liền, rồi chỉ nói là cảng chưa đăng chuyến.
+  assert.deepEqual(levels, ['ok', 'ok', 'ok', 'warning', 'warning', 'ok']);
+  const gone = buildStatus({ days: none, notices: [], previous: prev, todayIso: '2027-01-01', now: 't' }).sea_status;
+  assert.equal(gone.message, 'Trang cảng chưa đăng chuyến tàu nào');
+  const unread = buildStatus({ days: none, notices: [{ image: 'a.png', text: null }], previous: prev, todayIso: '2027-01-01', now: 't' }).sea_status;
+  assert.match(unread.detail, /Cảng có thông báo mà app chưa đọc được/);
+  for (const s of [gone, unread]) {
+    assert.doesNotMatch(s.message + s.detail, /tạm dừng|không xuất tàu/i);
+    assert.doesNotMatch(s.message_en + s.detail_en, /suspended|not running/i);
+  }
+  // Canh sáng 10 phút một lần: đủ số lần nhưng chưa đủ giờ thì vẫn giữ lịch.
+  assert.deepEqual(new Set(replay([['01:00', all], ['01:10', none], ['01:20', none], ['01:30', none], ['01:40', none]]).levels), new Set(['ok']));
 });
 
 test('chỉ một ngày bỗng rỗng cũng giữ lịch cũ của ngày đó', () => {
@@ -58,12 +65,11 @@ test('cảng đăng lệnh cấm thì báo ngay, không chờ', () => {
   assert.equal(prev.empty, null);
 });
 
-test('đã báo nhầm mà lịch trở lại: nói rõ, không nêu chuyến đã chạy', () => {
-  const back = time => replay([[time, all]], { group: 'stop', key: 'no_trips' }).sent[0];
-  assert.equal(back('09:15').title, 'Trang cảng đã có lịch tàu');
-  assert.match(back('09:15').body, /^Sa Kỳ → Lý Sơn ngày 02\/01: 08:00, 15:00\. Trước đó trang cảng không hiện chuyến nào\./);
-  assert.match(back('05:00').body, /^Sa Kỳ → Lý Sơn hôm nay: 15:00\./);
-  assert.match(back('09:15').body_en, /on 2 Jan: 08:00, 15:00/);
+test('cảng hết cấm, có lịch lại: không nêu chuyến đã chạy', () => {
+  const back = time => replay([[time, all]], { group: 'stop', key: 'ban|2026-12-31|' }).sent[0];
+  assert.equal(back('09:15').title, 'Có lịch tàu ngày 02/01');
+  assert.match(back('09:15').body, /^Sa Kỳ → Lý Sơn: 08:00, 15:00\./);
+  assert.match(back('05:00').body, /^Sa Kỳ → Lý Sơn: 15:00\./);
 });
 
 test('trang cảng hỏi mã xác minh thì là chưa đọc được, không phải hết chuyến', () => {
@@ -97,9 +103,8 @@ test('không đọc được lịch: giữ lịch cũ, vẫn báo lệnh cấm t
   // Cảng đăng ảnh chạy lại thì báo ngay.
   assert.equal(check(ban.s, ban.notified, 'THÔNG BÁO Tuyến Sa Kỳ - Lý Sơn Tàu hoạt động trở lại từ ngày 01/01/2027', 'c.png').alert.title, 'Tàu đã chạy lại');
 
-  // Đã báo nhầm "chưa thấy chuyến" rồi bị chặn: không gửi thêm gì từ lịch cũ.
-  assert.equal(check({ days: none }, ok).alert, null);
-  assert.equal(check(before, { group: 'stop', key: 'no_trips' }).alert, null);
+  // Đang báo cấm tàu mà chỉ có lịch cũ: không báo chạy lại.
+  assert.equal(check(before, { group: 'stop', key: 'ban|2026-12-31|' }).alert, null);
   // Chưa từng đọc được lịch hôm nay thì không có gì để giữ.
   assert.deepEqual(keptDays({ days: [{ date: '2026-12-31', ferries: trips }] }, todayIso), []);
 });

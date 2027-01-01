@@ -268,7 +268,7 @@ test('đổi lịch cùng lúc với ảnh chưa đọc được, hoặc hôm na
   const unread = status([null, REAL_CHANGE], [DAY(24, TWO), DAY(25, TWO)]);
   assert.match(unread.sea_status.detail, /ngày 25\/12 có 2 chuyến.*App chưa đọc được nội dung/s);
   const none = status(REAL_CHANGE, [DAY(24, []), DAY(25, TWO)]);
-  assert.match(none.sea_status.detail, /ngày 25\/12 có 2 chuyến.*cảng chưa đăng lịch/s);
+  assert.match(none.sea_status.detail, /ngày 25\/12 có 2 chuyến.*App chưa thấy thông báo ngừng tàu/s);
   assert.match(none.sea_status.detail_en, /2 ferries on 25 Dec/);
 });
 

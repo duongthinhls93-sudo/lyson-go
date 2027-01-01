@@ -53,7 +53,7 @@ function stateOf(schedule, todayIso) {
   if (resume && (!resume.from || !todayIso || resume.from >= todayIso)) {
     return { kind: 'resume_notice', group: 'run', key: `resume|${resume.from || resume.image || ''}` };
   }
-  if (level === 'suspended') return { kind: 'no_trips', group: 'stop', key: 'no_trips' };
+  // Không thấy chuyến nào thì không báo gì: chỉ báo ngừng tàu khi cảng Sa Kỳ thông báo.
   return { kind: 'other', group: null, key: null };
 }
 
@@ -132,22 +132,6 @@ function decideRunning(notified, next, todayIso, vnHour, vnMinute) {
     };
   }
 
-  if (s.kind === 'no_trips') {
-    if (next.unread_since) return keep;
-    // Đã báo ngừng rồi thì "không có chuyến" không phải tin mới.
-    if (!notified || notified.key !== 'ok') return keep;
-    return {
-      notified: mark,
-      alert: {
-        kind: 'no_trips',
-        title: 'Chưa thấy chuyến tàu nào',
-        body: `Tàu có thể đang tạm dừng.${check}`,
-        title_en: 'No ferries listed',
-        body_en: `Ferries may be suspended.${checkEn}`,
-      },
-    };
-  }
-
   if (s.kind === 'resume_notice') {
     if (!notified || notified.key === 'ok') return keep;
     const { expected, from } = next.port_resume;
@@ -181,19 +165,6 @@ function decideRunning(notified, next, todayIso, vnHour, vnMinute) {
   // Nêu ngày khi chuyến gần nhất không phải hôm nay.
   const list = trips ? `Sa Kỳ → Lý Sơn ${trips.today ? 'hôm nay' : `ngày ${dm(trips.date)}`}: ${trips.times}.` : '';
   const listEn = trips ? `Sa Kỳ → Lý Sơn ${trips.today ? 'today' : `on ${dmEn(trips.date)}`}: ${trips.times}.` : '';
-  if (!confirmed && notified.key === 'no_trips') {
-    // Cảng không hề báo ngừng, chỉ là trang cảng có lúc không hiện lịch: nói rõ để khách khỏi lo.
-    return {
-      notified: mark,
-      alert: {
-        kind: 'resume',
-        title: 'Trang cảng đã có lịch tàu',
-        body: `${list ? `${list} ` : ''}Trước đó trang cảng không hiện chuyến nào.${check}`,
-        title_en: 'Ferry times are listed again',
-        body_en: `${listEn ? `${listEn} ` : ''}Earlier the port website listed no ferries.${checkEn}`,
-      },
-    };
-  }
   if (!confirmed) {
     const later = !!trips && !trips.today;
     return {

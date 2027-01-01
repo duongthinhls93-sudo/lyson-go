@@ -185,26 +185,23 @@ function buildStatus({ days, notices: raw, previous, todayIso, now, unread = fal
       message_en: 'Ferries are running to schedule',
       detail_en: (resume ? `${summaryEn(resume)}. ` : '') + `Times come from cangsaky.com.vn. ${checkEn}`,
     };
-  } else if (total === 0) {
-    // Trang cảng tải bình thường nhưng không có chuyến nào trong 3 ngày.
-    seaStatus = {
-      ...base,
-      level: 'suspended',
-      message: 'Trang cảng không có chuyến tàu nào',
-      detail:
-        `Trang cangsaky.com.vn không đăng chuyến tàu nào từ ${days[0].display} đến ${days[days.length - 1].display}. Tàu có thể đang tạm dừng. Cần kiểm tra lại với cảng Sa Kỳ.` +
-        noticeNote,
-      message_en: 'The port lists no ferries',
-      detail_en: `The port website lists no ferries from ${fmtEn(days[0].date)} to ${fmtEn(days[days.length - 1].date)}. Service may be suspended. ${checkEn}`,
-    };
   } else {
+    // Không thấy chuyến thì chỉ nói đúng như vậy. Tàu tạm dừng hay không là do cảng thông báo, app không đoán.
+    const from = days[0], to = days[days.length - 1];
     seaStatus = {
       ...base,
       level: 'warning',
-      message: 'Hôm nay trang cảng chưa có chuyến tàu',
-      detail: 'Có thể tàu tạm dừng hoặc cảng chưa đăng lịch. Cần kiểm tra lại với cảng Sa Kỳ.' + noticeNote,
-      message_en: 'No ferries listed for today',
-      detail_en: `Ferries may be suspended, or the port has not posted times yet. ${checkEn}`,
+      message: total === 0 ? 'Trang cảng chưa đăng chuyến tàu nào' : 'Hôm nay trang cảng chưa đăng chuyến tàu',
+      detail:
+        (total === 0 ? `Trang cangsaky.com.vn chưa đăng chuyến nào từ ${from.display} đến ${to.display}. ` : '') +
+        (unclear ? 'Cảng có thông báo mà app chưa đọc được. ' : 'App chưa thấy thông báo ngừng tàu của cảng. ') +
+        'Cần kiểm tra lại với cảng Sa Kỳ.' +
+        noticeNote,
+      message_en: total === 0 ? 'The port has not listed any ferries' : 'No ferries listed for today yet',
+      detail_en:
+        (total === 0 ? `The port website lists no ferries from ${fmtEn(from.date)} to ${fmtEn(to.date)}. ` : '') +
+        (unclear ? 'The port has posted a notice the app could not read. ' : 'The app has not seen a notice that ferries are stopping. ') +
+        checkEn,
     };
   }
 
