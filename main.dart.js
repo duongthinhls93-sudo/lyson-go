@@ -37289,7 +37289,7 @@ else s=""
 if(g>=3)g=h.a===B.b?"Saved earlier, it may have changed":"S\u1ed1 li\u1ec7u l\u01b0u t\u1eeb tr\u01b0\u1edbc, c\xf3 th\u1ec3 \u0111\xe3 kh\xe1c"
 else g=h.a===B.b?"L\xfd S\u01a1n right now":"L\xfd S\u01a1n l\xfac n\xe0y"
 n=B.c.R(n,"\n")
-if(a.gacL())h=h.a===B.b?"The sea is rough and ferries may stop. Check the ferry times before you go to the port.":"Bi\u1ec3n \u0111ang \u0111\u1ed9ng, t\xe0u c\xf3 th\u1ec3 ngh\u1ec9. Xem l\u1ecbch t\xe0u tr\u01b0\u1edbc khi ra c\u1ea3ng."
+if(a.gacL())h=h.a===B.b?"The sea is rough. The port decides if ferries run, so check the ferry times before you go to the port.":"Bi\u1ec3n \u0111ang \u0111\u1ed9ng. T\xe0u c\xf3 ch\u1ea1y hay kh\xf4ng do c\u1ea3ng quy\u1ebft \u0111\u1ecbnh, xem l\u1ecbch t\xe0u tr\u01b0\u1edbc khi ra c\u1ea3ng."
 else h=h.a===B.b?"The port decides if ferries run, so check the ferry times.":"T\xe0u c\xf3 ch\u1ea1y hay kh\xf4ng do c\u1ea3ng quy\u1ebft \u0111\u1ecbnh, xem l\u1ecbch t\xe0u."
 return new A.c6(s+g+":\n\n"+n,h,"/home",B.p,B.am,f,e,k,k)},
 beJ:function beJ(a){this.a=a},
@@ -125426,7 +125426,7 @@ $2(a,b){var s=null,r=$.c(),q=t.p,p=A.a8(s,A.a3(A.a([A.av(A.f(r.a===B.b?"Language
 o=o?"About L\xfd S\u01a1n Go":"V\u1ec1 L\xfd S\u01a1n Go"
 o=A.a([B.aLE,B.M,p,B.O0,B.M,new A.fC(A.a([new A.dN(B.hD,s,n,m,B.l,B.K,new A.aKo(a)),new A.dN(B.uB,s,l,s,B.l,B.K,new A.aKp(a)),new A.dN(s,B.C1,k,s,B.l,B.K,new A.aKq(a)),new A.dN(B.j6,s,j,s,B.l,B.K,new A.aKr(a)),new A.dN(B.uE,s,i,s,B.l,B.K,new A.aKs(a)),new A.dN(B.fy,s,o,s,B.l,B.K,new A.aKt(this.a,a))],t.eF),!0,s)],q)
 if($.aP().w==null)B.c.u(o,A.a([B.J,A.cO(A.bq(!1,A.f(r.a===B.b?"For administrators":"D\xe0nh cho qu\u1ea3n tr\u1ecb vi\xean",s,s,s,s,B.xe,s,s,s),s,s,B.v,s,s,s,s,new A.aKu(a),s,s),s,s)],q))
-o.push(A.f(r.a===B.b?"Version 18:22 01/01/2027":"B\u1ea3n 18:22 01/01/2027",s,s,s,s,B.xe,B.aW,s,s))
+o.push(A.f(r.a===B.b?"Version 20:39 01/01/2027":"B\u1ea3n 20:39 01/01/2027",s,s,s,s,B.xe,B.aW,s,s))
 return A.df(o,s,s,B.f1,s,!1)},
 $S:105}
 A.aKo.prototype={
@@ -133426,7 +133426,7 @@ a0=q?B.e7:B.j.eK(0.12)
 k=A.aV(12)
 j=q?B.c_:B.j7
 j=A.aS(j,q?B.a4:B.j,e,17)
-if(q)i=$.c().a===B.b?"Rough sea, ferries may stop. Please check with Sa K\u1ef3 port.":"S\xf3ng gi\xf3 l\u1edbn, t\xe0u c\xf3 th\u1ec3 t\u1ea1m d\u1eebng. C\u1ea7n ki\u1ec3m tra l\u1ea1i v\u1edbi c\u1ea3ng Sa K\u1ef3."
+if(q)i=$.c().a===B.b?"Rough sea, take care near the water. For ferries, see the notices from Sa K\u1ef3 port.":"S\xf3ng gi\xf3 l\u1edbn, c\u1ea9n th\u1eadn khi xu\u1ed1ng bi\u1ec3n. T\xe0u c\xf3 ch\u1ea1y hay kh\xf4ng, xem th\xf4ng b\xe1o c\u1ee7a c\u1ea3ng Sa K\u1ef3."
 else if(p)i=($.c().a===B.b?"The sea is fairly calm today.":"H\xf4m nay bi\u1ec3n kh\xe1 \xeam.")+" "+r
 else i=r
 l.push(A.a8(e,A.a3(A.a([new A.N(B.kU,j,e),B.aN,A.av(A.f(i,e,e,e,e,A.aR(e,e,q?B.an:B.j,e,e,e,e,e,e,e,e,13.5,e,e,e,e,1.45,!0,e,e,e,e,e,e,e,e),e,e,e),1)],m),B.r,B.f,B.i,0),B.k,e,e,new A.as(a0,e,e,k,e,e,B.x),e,e,e,e,B.ht,e,e,e))
