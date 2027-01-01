@@ -1,7 +1,7 @@
 // Trang cảng chập chờn: danh sách chuyến bỗng rỗng rồi lại có. Không được báo nhầm là hết tàu.
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { buildStatus, holdEmptied } = require('./port_status');
+const { buildStatus, holdEmptied, readAnswer, keptDays } = require('./port_status');
 const { decideAlert } = require('./push_alert');
 
 const trips = ['08:00', '15:00'].flatMap(depart => [
@@ -64,4 +64,42 @@ test('đã báo nhầm mà lịch trở lại: nói rõ, không nêu chuyến đ
   assert.match(back('09:15').body, /^Sa Kỳ → Lý Sơn ngày 02\/01: 08:00, 15:00\. Trước đó trang cảng không hiện chuyến nào\./);
   assert.match(back('05:00').body, /^Sa Kỳ → Lý Sơn hôm nay: 15:00\./);
   assert.match(back('09:15').body_en, /on 2 Jan: 08:00, 15:00/);
+});
+
+test('trang cảng hỏi mã xác minh thì là chưa đọc được, không phải hết chuyến', () => {
+  const json = data => JSON.stringify({ status: 'success', data });
+  assert.equal(readAnswer(json('<div class="trip-card">08:00</div>')), 'trips');
+  // Câu thật của trang cảng cho ngày chưa có lịch.
+  assert.equal(readAnswer(json('<div class="panel-body text-center">Hiện chưa có chuyến tàu đăng ký khai thác trong ngày bạn chọn.</div>')), 'empty');
+  for (const body of ['<style>#captcha-overlay{ position: fixed }</style><div id="captcha-overlay"></div>', '', '{}', json(''), json(null), json('Lỗi')]) {
+    assert.equal(readAnswer(body), 'blocked', body);
+  }
+});
+
+test('không đọc được lịch: giữ lịch cũ, vẫn báo lệnh cấm tàu, không báo chạy lại', () => {
+  const todayIso = '2027-01-01', now = '2027-01-01T02:00:00.000Z';
+  const ok = { group: 'run', key: 'ok' };
+  const check = (previous, notified, text, image = 'b.png') => {
+    const s = buildStatus({
+      days: keptDays(previous, todayIso), notices: text ? [{ image, text }] : [], previous, todayIso, now, unread: true,
+    });
+    return { s, ...decideAlert(notified, { ...s, unread_since: now }, todayIso, 9) };
+  };
+  const before = { days: all };
+  const calm = check(before, ok);
+  assert.deepEqual([calm.alert, calm.s.sea_status.level, calm.s.days.length], [null, 'ok', 3]);
+
+  const ban = check(before, ok, BAN);
+  assert.equal(ban.alert.title, 'Không xuất tàu');
+  // Cảng gỡ ảnh mà chưa đọc được lịch: vẫn nhớ lệnh cấm.
+  const gone = check({ ...ban.s, days: ban.s.days }, ban.notified);
+  assert.deepEqual([gone.alert, gone.s.sea_status.level], [null, 'suspended']);
+  // Cảng đăng ảnh chạy lại thì báo ngay.
+  assert.equal(check(ban.s, ban.notified, 'THÔNG BÁO Tuyến Sa Kỳ - Lý Sơn Tàu hoạt động trở lại từ ngày 01/01/2027', 'c.png').alert.title, 'Tàu đã chạy lại');
+
+  // Đã báo nhầm "chưa thấy chuyến" rồi bị chặn: không gửi thêm gì từ lịch cũ.
+  assert.equal(check({ days: none }, ok).alert, null);
+  assert.equal(check(before, { group: 'stop', key: 'no_trips' }).alert, null);
+  // Chưa từng đọc được lịch hôm nay thì không có gì để giữ.
+  assert.deepEqual(keptDays({ days: [{ date: '2026-12-31', ferries: trips }] }, todayIso), []);
 });

@@ -35,8 +35,9 @@ function changeDetail(change, days) {
  * @param {object} o.previous  ferries.json lần trước
  * @param {string} o.todayIso
  * @param {string} o.now  thời điểm lấy lịch (ISO)
+ * @param {boolean} [o.unread]  lần này không đọc được lịch, days là bản cũ
  */
-function buildStatus({ days, notices: raw, previous, todayIso, now }) {
+function buildStatus({ days, notices: raw, previous, todayIso, now, unread = false }) {
   const notices = raw.map(n => {
     if (n.text == null) return { ...n, kind: 'unread' };
     let read = analyzeNotice(n.text, todayIso);
@@ -68,7 +69,8 @@ function buildStatus({ days, notices: raw, previous, todayIso, now }) {
     shownResume: notices.find(n => n.kind === 'resume') || back,
     hasUnread: !!unclear,
     prevBan,
-    hasTripsToday,
+    // Lịch cũ không đủ để tin là đã hết cấm tàu.
+    hasTripsToday: hasTripsToday && !unread,
     todayIso,
     now,
   });
@@ -223,6 +225,31 @@ function buildStatus({ days, notices: raw, previous, todayIso, now }) {
   };
 }
 
+/**
+ * Trang cảng trả lời gì khi hỏi lịch một ngày: 'trips' có chuyến, 'empty' nói rõ là chưa có chuyến,
+ * 'blocked' là trả thứ khác. Từ 1/1/2027 trang cảng hay hỏi mã xác minh (captcha) thay cho lịch;
+ * app từng tưởng đó là hết chuyến và báo nhầm. Gặp mã xác minh thì dừng, không tìm cách vượt qua.
+ */
+function readAnswer(body) {
+  let data;
+  try {
+    data = JSON.parse(body).data;
+  } catch {
+    return 'blocked';
+  }
+  if (typeof data !== 'string') return 'blocked';
+  if (data.includes('trip-card')) return 'trips';
+  return /chưa có chuyến tàu/i.test(data) ? 'empty' : 'blocked';
+}
+
+/** Lịch đã đọc trước đó, từ hôm nay trở đi, bỏ các dấu ngừng tàu để tính lại. Rỗng nếu chưa từng đọc được hôm nay. */
+function keptDays(previous, todayIso) {
+  const days = (previous.days || [])
+    .filter(d => d.date >= todayIso)
+    .map(({ suspended, note, note_en, ...d }) => d);
+  return days.some(d => d.date === todayIso) ? days : [];
+}
+
 /** Lịch vừa mất phải vắng liền chừng này mới tin. Trang cảng có lúc trả danh sách rỗng rồi lại có đủ chuyến. */
 const EMPTY_MINUTES = 60;
 const EMPTY_CHECKS = 3;
@@ -252,4 +279,4 @@ function holdEmptied({ days, status, previous, todayIso, now }) {
   return { days: kept, empty, held: true };
 }
 
-module.exports = { buildStatus, emptiedDays, holdEmptied };
+module.exports = { buildStatus, emptiedDays, holdEmptied, readAnswer, keptDays };

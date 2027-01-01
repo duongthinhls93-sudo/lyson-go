@@ -8,7 +8,7 @@
 const fs = require('fs');
 const path = require('path');
 const { ocrImage, OCR_VERSION } = require('./port_notice');
-const { buildStatus, emptiedDays, holdEmptied } = require('./port_status');
+const { buildStatus, emptiedDays, holdEmptied, readAnswer, keptDays } = require('./port_status');
 
 const outPath = path.join(__dirname, '..', 'assets', 'data', 'ferries.json');
 
@@ -24,6 +24,7 @@ function readPrevious() {
  * Bấm vào một ngày rồi chờ trang cảng trả về đúng lịch ngày đó.
  * Trang trả lời chậm mà đọc luôn thì ra "0 chuyến", app sẽ báo nhầm là không có tàu.
  * Thử 3 lần vẫn không có trả lời thì báo lỗi, để giữ nguyên lịch cũ.
+ * @returns {Promise<boolean>} false khi trang cảng không cho xem lịch (hỏi mã xác minh): không thử lại.
  */
 async function openDay(page, dateStr) {
   for (let attempt = 1; attempt <= 3; attempt++) {
@@ -38,17 +39,19 @@ async function openDay(page, dateStr) {
     const resp = await answered;
     const body = resp && resp.ok() ? await resp.text().catch(() => null) : null;
     if (body != null) {
+      const answer = readAnswer(body);
+      if (answer === 'blocked') return false;
       // Có chuyến thì chờ chúng hiện ra trên trang rồi mới đọc.
-      if (!body.includes('trip-card')) {
+      if (answer === 'empty') {
         await page.waitForTimeout(500);
-        return;
+        return true;
       }
       const shown = await page
         .waitForSelector('#tlm-list-video-49 .trip-card', { state: 'attached', timeout: 10000 })
         .catch(() => null);
       if (shown) {
         await page.waitForTimeout(300);
-        return;
+        return true;
       }
     }
     console.log(`  ${dateStr}: trang cảng chưa trả lịch (lần ${attempt})`);
@@ -162,8 +165,12 @@ async function scrape() {
     days: [],
   };
 
+  let blocked = false;
   const readDay = async dateStr => {
-    await openDay(page, dateStr);
+    if (!(await openDay(page, dateStr))) {
+      blocked = true;
+      return null;
+    }
 
     const ferries = await page.evaluate(() => {
       const cards = document.querySelectorAll('#tlm-list-video-49 .trip-card');
@@ -196,15 +203,24 @@ async function scrape() {
     console.log(`  ${dateStr}: ${ferries.length} trips`);
     return { date: isoDate, display: dateStr, ferries };
   };
-  for (const dateStr of dates) result.days.push(await readDay(dateStr));
+  for (const dateStr of dates) {
+    const day = await readDay(dateStr);
+    if (blocked) break;
+    result.days.push(day);
+  }
 
   // Lịch bỗng mất: trang cảng hay trả rỗng trong chốc lát, nên hỏi lại trước khi tin.
   for (const wait of [15000, 30000]) {
+    if (blocked) break;
     const gone = emptiedDays(result.days, previous);
     if (!gone.length) break;
     console.log(`  Trang cảng bỗng không hiện chuyến ngày ${gone.map(d => d.display).join(', ')}: hỏi lại.`);
     await page.waitForTimeout(wait);
-    for (const d of gone) result.days[result.days.indexOf(d)] = await readDay(d.display);
+    for (const d of gone) {
+      const again = await readDay(d.display);
+      if (blocked) break;
+      result.days[result.days.indexOf(d)] = again;
+    }
   }
 
   const hasTripList = await page.$('#tlm-list-video-49') !== null;
@@ -215,23 +231,37 @@ async function scrape() {
     day.ferries = day.ferries.filter(f => /^\d{1,2}:\d{2}$/.test(f.depart) && f.from && f.to);
   }
 
+  const todayIso = dates[0] ? dates[0].split('/').reverse().join('-') : '';
+  if (blocked) {
+    // Thông báo của cảng vẫn đọc được, nên vẫn báo lệnh cấm tàu. Riêng lịch chuyến thì dùng bản đọc được gần nhất.
+    console.log('Trang cảng hỏi mã xác minh nên chưa đọc được lịch: giữ lịch đã đọc trước đó.');
+    result.days = keptDays(previous, todayIso);
+    if (!result.days.length) throw new Error('Chưa có lịch nào của hôm nay để giữ lại');
+  }
+
   const total = result.days.reduce((s, d) => s + d.ferries.length, 0);
-  if (result.days.length === 0 || (total === 0 && !hasTripList)) {
+  if (result.days.length === 0 || (total === 0 && !blocked && !hasTripList)) {
     // Trang cảng có thể đã đổi giao diện: giữ dữ liệu cũ, báo lỗi để chủ repo biết
     throw new Error('Không lấy được chuyến tàu nào — giữ nguyên dữ liệu cũ');
   }
 
-  const todayIso = dates[0] ? dates[0].split('/').reverse().join('-') : '';
-  const build = (days, now) => buildStatus({ days, notices: noticeTexts, previous, todayIso, now });
+  const build = (days, now) =>
+    buildStatus({ days, notices: noticeTexts, previous, todayIso, now, unread: blocked });
+  // Không đọc được lịch thì giữ giờ của lần đọc trước, để app nói đúng lịch này lấy từ lúc nào.
+  // Trừ khi cảng vừa đăng ảnh thông báo mới: app chọn bản có giờ mới hơn.
+  const seen = (previous.port_notices || []).map(n => n.image);
+  const keepTime = () => {
+    if (noticeImages.every(i => seen.includes(i)) && previous.scraped_at) result.scraped_at = previous.scraped_at;
+  };
+  const readAt = result.scraped_at;
+  if (blocked) keepTime();
   let status = build(result.days, result.scraped_at);
-  const { days, empty, held } = holdEmptied({
-    days: result.days, status, previous, todayIso, now: result.scraped_at,
-  });
+  const { days, empty, held } = blocked
+    ? { days: result.days, empty: previous.empty || null, held: false }
+    : holdEmptied({ days: result.days, status, previous, todayIso, now: readAt });
   if (held) {
     console.log(`Chưa chắc là hết chuyến (lần ${empty.checks}, từ ${empty.since}): giữ lịch đã thấy trước đó.`);
-    // Ảnh thông báo không đổi thì cả bản lịch vẫn là của lần đọc trước: giữ đúng giờ đó cho khách biết.
-    const same = JSON.stringify(noticeImages) === JSON.stringify((previous.port_notices || []).map(n => n.image));
-    if (same) result.scraped_at = previous.scraped_at;
+    keepTime();
     status = build(days, result.scraped_at);
   }
   if (status.port_ban) {
@@ -252,6 +282,7 @@ async function scrape() {
     port_change: status.port_change,
     port_notices: status.port_notices,
     empty, // trang cảng đang trả danh sách rỗng mà chưa chắc, xem holdEmptied
+    unread_since: blocked ? previous.unread_since || readAt : null, // trang cảng đang hỏi mã xác minh
     notified: previous.notified || null, // tin đã báo gần nhất, xem push_alert.js
     port_contacts: previous.port_contacts || {},
     days: status.days,

@@ -133,6 +133,7 @@ function decideRunning(notified, next, todayIso, vnHour, vnMinute) {
   }
 
   if (s.kind === 'no_trips') {
+    if (next.unread_since) return keep;
     // Đã báo ngừng rồi thì "không có chuyến" không phải tin mới.
     if (!notified || notified.key !== 'ok') return keep;
     return {
@@ -172,6 +173,8 @@ function decideRunning(notified, next, todayIso, vnHour, vnMinute) {
 
   // Hôm nay có chuyến trở lại.
   if (!notified) return { alert: null, notified: mark };
+  // Trang cảng chưa cho đọc lịch: lịch đang có là bản cũ, không đủ để báo tàu chạy lại.
+  if (!confirmed && next.unread_since) return keep;
   // Mới chỉ thấy lịch chuyến (hoặc "dự kiến"): sáng sớm cảng vẫn có thể cấm tàu.
   if (!confirmed && vnHour < MORNING_NOTICE_HOUR) return keep;
   const trips = nextTrips(next, todayIso, vnHour * 60 + vnMinute);

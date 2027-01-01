@@ -203,7 +203,7 @@ async function sendAlert(alert) {
 async function saveLiveSchedule(data) {
   const sa = serviceAccount();
   if (!sa) return false;
-  const { notified, port_notices, empty, ...schedule } = data;
+  const { notified, port_notices, empty, unread_since, ...schedule } = data;
   const resp = await fetch(`${FS_BASE}/status/sea?updateMask.fieldPaths=port`, {
     method: 'PATCH',
     headers: { Authorization: `Bearer ${await accessToken(sa)}`, 'Content-Type': 'application/json' },
