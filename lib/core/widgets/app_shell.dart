@@ -48,9 +48,9 @@ class AppShell extends StatelessWidget {
   static List<(IconData, String)> get _items => [
     (LucideIcons.house, say('Trang chủ', 'Home')),
     (LucideIcons.map, say('Bản đồ', 'Map')),
-    (LucideIcons.ticket, say('Dịch vụ', 'Services')),
-    (LucideIcons.luggage, say('Chuyến đi', 'My trip')),
-    (LucideIcons.circleUserRound, say('Cá nhân', 'Profile')),
+    (LucideIcons.layoutGrid, say('Dịch vụ', 'Services')),
+    (LucideIcons.route, say('Chuyến đi', 'My trip')),
+    (LucideIcons.userRound, say('Cá nhân', 'Profile')),
   ];
 }
 
@@ -80,7 +80,7 @@ class _NavItem extends StatelessWidget {
             AnimatedContainer(
               duration: const Duration(milliseconds: 200),
               curve: Curves.easeOut,
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 3),
               decoration: BoxDecoration(
                 color: active ? AppColors.tealLight : Colors.transparent,
                 borderRadius: BorderRadius.circular(14),
@@ -88,21 +88,23 @@ class _NavItem extends StatelessWidget {
               child: Icon(
                 icon,
                 color: active ? AppColors.teal : AppColors.muted,
-                size: 22,
+                size: 24,
               ),
             ),
             const SizedBox(height: 2),
-            Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              // Thanh dưới có chỗ cố định: chữ phóng to tối đa 1,3 lần.
-              textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.3),
-              style: TextStyle(
-                fontSize: 11,
-                fontWeight: active ? FontWeight.w600 : FontWeight.w500,
-                color: active ? AppColors.teal : AppColors.muted,
-                letterSpacing: active ? 0.1 : 0,
+            // Máy hẹp thì thu nhỏ một chút, không cắt mất chữ.
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                label,
+                maxLines: 1,
+                // Thanh dưới có chỗ cố định: chữ phóng to tối đa 1,3 lần.
+                textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.3),
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: active ? FontWeight.w600 : FontWeight.w500,
+                  color: active ? AppColors.teal : AppColors.muted,
+                ),
               ),
             ),
           ],

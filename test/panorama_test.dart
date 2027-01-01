@@ -42,7 +42,7 @@ void main() {
   });
 
   for (final english in [false, true]) {
-    testWidgets('trang ảnh 360° ghi chụp từ đâu, máy nhỏ chữ to không tràn (${english ? 'Anh' : 'Việt'})', (tester) async {
+    testWidgets('trang ảnh 360° không có chữ chú thích ảnh, máy nhỏ chữ to không tràn (${english ? 'Anh' : 'Việt'})', (tester) async {
       AppLanguage.useEnglish(english);
       addTearDown(() => AppLanguage.useEnglish(false));
       final sight = sights.firstWhere((s) => s.panorama != null);
@@ -57,7 +57,8 @@ void main() {
           ),
         ));
         expect(tester.takeException(), isNull);
-        expect(find.text(sight.panorama!.shownFrom), findsOneWidget);
+        expect(find.text(sight.panorama!.shownFrom), findsNothing);
+        expect(find.textContaining(sight.panorama!.author), findsNothing);
         expect(find.byTooltip(english ? 'Back' : 'Quay lại'), findsOneWidget);
       }
     });

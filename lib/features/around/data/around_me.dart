@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/widgets.dart';
 import 'package:geolocator/geolocator.dart' show Position;
 import 'package:latlong2/latlong.dart';
+import '../../../core/services/app_settings.dart';
 import '../../../core/services/here.dart';
 import '../../../core/services/language.dart';
 import '../../../core/services/location_service.dart';
@@ -67,7 +68,7 @@ class AroundMe extends ChangeNotifier with WidgetsBindingObserver {
 
   bool get isOn {
     _load();
-    return _on;
+    return _on && featureOn(AppFeature.around);
   }
 
   AroundState get state {
@@ -88,7 +89,7 @@ class AroundMe extends ChangeNotifier with WidgetsBindingObserver {
   /// Khách đang ở đảo mà chưa biết có chức năng này: mời một lần.
   bool get shouldInvite {
     _load();
-    return !_on && !_asked && Here.instance.onIsland != null;
+    return featureOn(AppFeature.around) && !_on && !_asked && Here.instance.onIsland != null;
   }
 
   void _load() {
@@ -117,7 +118,7 @@ class AroundMe extends ChangeNotifier with WidgetsBindingObserver {
   /// Gọi khi mở app.
   void start() {
     _load();
-    if (_on) {
+    if (isOn) {
       _watch();
       _check();
     } else if (!_asked) {
@@ -182,7 +183,7 @@ class AroundMe extends ChangeNotifier with WidgetsBindingObserver {
     disable();
   }
 
-  /// Khách không cần: không mời nữa. Vẫn bật được ở tab Cá nhân.
+  /// Khách không cần: không mời nữa. Vẫn bật được ở trang Thông báo.
   void decline() {
     _load();
     _asked = true;
@@ -198,19 +199,19 @@ class AroundMe extends ChangeNotifier with WidgetsBindingObserver {
 
   void _schedule() {
     _timer?.cancel();
-    if (!_on || !_visible) return;
+    if (!isOn || !_visible) return;
     final slow = _blocked || state == AroundState.away;
     _timer = Timer(slow ? everyAway : every, _check);
   }
 
   Future<void> _check() async {
-    if (!_on || _checking) return;
+    if (!isOn || _checking) return;
     _checking = true;
     _timer?.cancel();
     try {
       // Khách đã từ chối thì không hỏi lại quyền, chỉ xem khách có bật lại trong cài đặt không.
       final p = await (_blocked ? locateQuietly : locate)();
-      if (!_on) return;
+      if (!isOn) return;
       _blocked = p == null;
       if (p != null) {
         found(LatLng(p.latitude, p.longitude), p.accuracy);

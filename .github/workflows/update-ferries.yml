@@ -44,13 +44,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 330
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           # Lấy bản mới nhất lúc bắt đầu chạy. Mặc định GitHub lấy bản lúc lượt này được hẹn: lượt
           # xếp hàng chờ lượt canh sáng sẽ không biết tin nào đã gửi, rồi gửi lặp.
           ref: main
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: '20'
 

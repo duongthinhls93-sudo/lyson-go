@@ -181,7 +181,10 @@ class _DepartureCardState extends State<DepartureCard> {
             if (_problem != null) Text(_problem!, style: body),
             const SizedBox(height: 6),
             Text(
-              d.state == LegState.notPosted
+              d.state == LegState.unsure
+                  ? say('Tàu đang ngừng, chuyến này có thể không chạy. Gọi cảng Sa Kỳ trước khi ra.',
+                      'Ferries have stopped, so this one may not run. Call Sa Kỳ port before you go.')
+                  : d.state == LegState.notPosted
                   ? say('App chưa so được chuyến này với lịch cảng. Cần kiểm tra lại với cảng Sa Kỳ.',
                       'The app could not compare this ferry with the port schedule. Please check with Sa Kỳ port.')
                   : old != null

@@ -7,6 +7,7 @@ import '../../../core/services/language.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/contact.dart';
 import '../../../core/utils/open_hours.dart';
+import '../../../core/widgets/fit_text.dart';
 import '../../../core/widgets/icon_tile.dart';
 import '../../../core/widgets/pressable.dart';
 import '../../map/data/map_data.dart';
@@ -98,7 +99,7 @@ class VerifiedLine extends StatelessWidget {
       children: [
         Padding(
           padding: const EdgeInsets.only(top: 1.5),
-          child: Icon(at == null ? LucideIcons.badge : LucideIcons.badgeCheck, size: 15, color: color),
+          child: Icon(at == null ? LucideIcons.info : LucideIcons.badgeCheck, size: 15, color: color),
         ),
         const SizedBox(width: 5),
         Expanded(
@@ -181,10 +182,14 @@ class PlaceStatus extends StatelessWidget {
         Padding(
           padding: EdgeInsets.only(top: place.hasHours || now != null ? 5 : 0),
           child: Text(
-            fresh == null
-                ? say('Cơ sở chưa cập nhật tình trạng.', 'No update from this place yet.') +
-                    (place.hasPhone ? say(' Nên gọi hỏi trước.', ' Call before you go.') : '')
-                : freshText(fresh),
+            switch (fresh) {
+              final at? => freshText(at),
+              // Chỉ nhắc liên hệ khi có số để gọi.
+              null when place.category == 'stay' && place.hasPhone =>
+                say('Liên hệ để kiểm tra tình trạng phòng', 'Contact the property to check availability'),
+              null => say('Cơ sở chưa cập nhật tình trạng.', 'No update from this place yet.') +
+                  (place.hasPhone ? say(' Nên gọi hỏi trước.', ' Call before you go.') : ''),
+            },
             style: const TextStyle(fontSize: 12.5, height: 1.4, color: AppColors.muted),
           ),
         ),
@@ -219,41 +224,61 @@ class PlaceActions extends StatelessWidget {
     final zalo = place.hasPhone && hasZalo(place.phone);
     final trip = this.trip && !place.isUtility;
     final count = [place.hasPhone, zalo, point != null, trip].where((on) => on).length;
-    // Một hai nút thì hình và chữ cùng hàng, nhiều hơn thì hình trên chữ dưới cho vừa máy hẹp.
-    final flat = count < 3;
-    final buttons = [
+    List<Widget> buttonsFor({required bool flat, required bool full}) => [
       if (place.hasPhone)
         PlaceAction(LucideIcons.phone, say('Gọi điện', 'Call'), () => callPhone(context, place.phone),
             main: true, oneLine: flat),
-      if (zalo) PlaceAction(LucideIcons.messageCircle, 'Zalo', () => openZalo(context, place.phone), oneLine: flat),
+      if (zalo) PlaceAction(LucideIcons.messageCircle, say('Nhắn Zalo', 'Chat on Zalo'), () => openZalo(context, place.phone), oneLine: flat),
       if (point != null)
         PlaceAction(LucideIcons.navigation, say('Chỉ đường', 'Directions'), () {
           MapFocus.directions = true;
           MapFocus.pointId.value = point.id;
           context.go('/map');
         }, main: !place.hasPhone, oneLine: flat),
-      if (trip) AddToTripButton(place, compact: count > 1, oneLine: flat),
+      if (trip) AddToTripButton(place, compact: !full, oneLine: flat),
     ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (note && missing.isNotEmpty)
           Padding(
-            padding: EdgeInsets.only(bottom: buttons.isEmpty ? 0 : 10),
+            padding: EdgeInsets.only(bottom: count == 0 ? 0 : 10),
             child: Text(
               say('Chưa có ${missing.join(' và ')}.', 'No ${missing.join(' or ')} yet.'),
               style: const TextStyle(fontSize: 12.5, height: 1.4, color: AppColors.muted),
             ),
           ),
-        if (buttons.isNotEmpty)
-          // Các nút cao bằng nhau, kể cả khi có nút phải thu nhỏ chữ.
-          IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
+        if (count > 0)
+          LayoutBuilder(builder: (context, box) {
+            final names = [
+              if (place.hasPhone) say('Gọi điện', 'Call'),
+              if (zalo) say('Nhắn Zalo', 'Chat on Zalo'),
+              if (point != null) say('Chỉ đường', 'Directions'),
+              if (trip) say('Đã thêm', 'Added'),
+            ];
+            final each = (box.maxWidth - 8 * (count - 1)) / count;
+            bool fits(double room, double size) =>
+                names.every((n) => fitsOneLine(context, n, TextStyle(fontSize: size, fontWeight: FontWeight.w700), room));
+            // Một hai nút thì hình và chữ cùng hàng, nhiều hơn thì hình trên chữ dưới.
+            // Chữ không vừa một hàng thì chia hai nút một hàng, không thu chữ nhỏ tới mức khó đọc.
+            final flat = count < 3;
+            final perRow = flat || fits(each - 10, 12.5) ? count : 2;
+            final buttons = buttonsFor(flat: flat || perRow < count, full: count == 1);
+            return Column(
               spacing: 8,
-              children: [for (final b in buttons) Expanded(child: b)],
-            ),
-          ),
+              children: [
+                for (var i = 0; i < count; i += perRow)
+                  // Các nút cao bằng nhau, kể cả khi có nút phải thu nhỏ chữ.
+                  IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      spacing: 8,
+                      children: [for (final b in buttons.skip(i).take(perRow)) Expanded(child: b)],
+                    ),
+                  ),
+              ],
+            );
+          }),
       ],
     );
   }
@@ -294,7 +319,7 @@ class PlaceAction extends StatelessWidget {
       child: ExcludeSemantics(
         excluding: fullLabel != null,
         child: Container(
-          constraints: BoxConstraints(minHeight: oneLine ? 46 : 54),
+          constraints: BoxConstraints(minHeight: oneLine ? 48 : 54),
           padding: EdgeInsets.symmetric(horizontal: oneLine ? 8 : 4, vertical: 7),
           decoration: BoxDecoration(
             color: main ? AppColors.teal : done ? AppColors.tealLight : AppColors.surface,
@@ -338,9 +363,9 @@ class AddToTripButton extends StatelessWidget {
     messenger.hideCurrentSnackBar();
     messenger.showSnackBar(SnackBar(
       content: Text(added
-          ? say('Đã bỏ khỏi hành trình', 'Removed from your trip')
+          ? say('Đã bỏ khỏi chuyến', 'Removed from your trip')
           : store.hasOpenTrip
-              ? say('Đã thêm vào chuyến đi của bạn', 'Added to your trip')
+              ? say('Đã thêm vào chuyến', 'Added to your trip')
               : say('Đã giữ lại. Lập chuyến đi để app xếp lịch.', 'Kept for later. Plan a trip and the app will use it.')),
       action: added
           ? SnackBarAction(label: say('Thêm lại', 'Undo'), onPressed: () {
@@ -357,14 +382,19 @@ class AddToTripButton extends StatelessWidget {
         listenable: TripStore.instance,
         builder: (context, _) {
           final added = TripStore.instance.placeIds.contains(place.id);
-          final full = added ? say('Đã có trong hành trình', 'In your trip') : say('Thêm vào hành trình', 'Add to my trip');
+          final full = added ? say('Đã thêm vào chuyến', 'Added to your trip') : say('Thêm vào chuyến', 'Add to trip');
           return PlaceAction(
-            added ? LucideIcons.check : LucideIcons.calendarPlus,
-            !compact ? full : added ? say('Đã thêm', 'Added') : say('Hành trình', 'My trip'),
+            added ? LucideIcons.check : LucideIcons.mapPinPlus,
+            !compact ? full : added ? say('Đã thêm', 'Added') : say('Thêm', 'Add'),
             () => _toggle(context, added),
             done: added,
             oneLine: oneLine,
-            fullLabel: compact ? full : null,
+            // Nói rõ chạm lần nữa thì bỏ, để người nghe máy đọc không tưởng là thêm lần hai.
+            fullLabel: added
+                ? '$full. ${say('Chạm để bỏ khỏi chuyến', 'Tap to remove it')}'
+                : compact
+                    ? full
+                    : null,
           );
         },
       );

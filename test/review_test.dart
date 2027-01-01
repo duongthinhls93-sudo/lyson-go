@@ -132,7 +132,7 @@ void main() {
       theme: AppTheme.light,
       home: const Scaffold(body: Center(child: SizedBox(width: 284, child: ShortcutRow()))),
     ));
-    final heights = {for (final t in ['Transport', 'Handbook', 'Stays']) tester.getSize(find.text(t)).height};
+    final heights = {for (final t in ['Transport', 'Guidebook', 'Stays']) tester.getSize(find.text(t)).height};
     expect(heights.length, 1);
   });
 }

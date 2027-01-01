@@ -46,17 +46,11 @@ class SightPanoramaScreen extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(panorama.shownFrom,
-                            style: const TextStyle(fontSize: 16, height: 1.5, fontWeight: FontWeight.w600, color: Colors.white)),
-                        const SizedBox(height: 10),
                         Text(
                           say('Kéo sang hai bên để xoay. Chụm hai ngón để phóng to. Để máy nằm ngang thì ảnh lớn hơn.',
                               'Drag sideways to look around. Pinch to zoom. Turn your phone sideways for a bigger view.'),
                           style: const TextStyle(fontSize: 14.5, height: 1.5, color: AppColors.tealLight),
                         ),
-                        const SizedBox(height: 10),
-                        Text(say('Ảnh: ${panorama.author}', 'Photo: ${panorama.author}'),
-                            style: const TextStyle(fontSize: 13.5, height: 1.5, color: AppColors.tealLight)),
                       ],
                     ),
                   ),

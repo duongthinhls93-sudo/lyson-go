@@ -176,10 +176,10 @@ test('lệnh cấm bắt đầu ngày sau: báo "sắp ngừng chạy"', () => {
   assert.equal(sent[0].title, 'Tàu sắp ngừng chạy');
 });
 
-test('hết chuyến mà không có ảnh thông báo: báo một lần, có tàu lại thì báo', () => {
+test('hết chuyến mà cảng không thông báo gì: không gửi tin nào', () => {
   const none = { d: 20, days: [day(20), day(21)] };
   const sent = replay([none, none, { d: 21, days: [day(21, trips)] }]);
-  assert.deepEqual(sent.map(a => a.kind), ['no_trips', 'resume']);
+  assert.deepEqual(sent, []);
 });
 
 test('ngày thường không gửi gì; tháng sau ảnh "chạy lại" cũ còn treo cũng không báo', () => {
@@ -215,7 +215,7 @@ test('canh sáng sớm: cảng đăng lúc nào từ 3 tới 8 giờ cũng thấ
   const yml = fs.readFileSync(path.join(__dirname, '../.github/workflows/update-ferries.yml'), 'utf8');
   assert.ok(WATCH_END - WATCH_FROM + 25 <= Number(yml.match(/timeout-minutes: (\d+)/)[1]));
   // Thiếu dòng này thì lượt xếp hàng chờ dùng dữ liệu cũ và gửi lặp tin đã gửi (sáng 28 và 29/12/2026).
-  assert.match(yml, /actions\/checkout@v4\s+with:[^-]*?\n\s+ref: main\n/);
+  assert.match(yml, /actions\/checkout@v\d+\s+with:[^-]*?\n\s+ref: main\n/);
 });
 
 test('xem nhanh trang cảng: lấy đúng ảnh trong cửa sổ thông báo', () => {
@@ -275,7 +275,7 @@ test('nội dung gửi tới FCM', () => {
   // Câu chính luôn là tiếng Việt: máy chưa cập nhật app vẫn hiện đúng.
   assert.deepEqual([en.notification.title, en.data.title_en, en.data.body_en], ['Lý Sơn Go · T', 'Lý Sơn Go · E', 'F']);
   assert.equal(m.webpush.headers.Urgency, 'high');
-  assert.equal(m.webpush.fcm_options.link, 'https://duongthinhls93-sudo.github.io/lyson-go/#/ferry');
+  assert.equal(m.webpush.fcm_options.link, 'https://lyson-go.web.app/#/ferry');
 });
 
 test('tin chủ app tự viết: giữ nguyên chữ, không đè lên tin tàu', () => {

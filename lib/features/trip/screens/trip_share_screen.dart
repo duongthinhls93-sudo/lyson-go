@@ -140,13 +140,36 @@ class _TripShareScreenState extends State<TripShareScreen> {
 }
 
 /// Mở từ mã QR hoặc đường dẫn: xem trước rồi mới lưu vào máy.
-class TripJoinScreen extends StatelessWidget {
+class TripJoinScreen extends StatefulWidget {
   final String code;
-  const TripJoinScreen({super.key, required this.code});
+
+  /// Chỉ truyền vào khi kiểm thử.
+  final FerrySchedule? schedule;
+  final DateTime Function() now;
+  const TripJoinScreen({super.key, required this.code, this.schedule, this.now = vnNow});
+
+  @override
+  State<TripJoinScreen> createState() => _TripJoinScreenState();
+}
+
+class _TripJoinScreenState extends State<TripJoinScreen> {
+  late FerrySchedule? _schedule = widget.schedule;
+
+  @override
+  void initState() {
+    super.initState();
+    // Lịch được gửi từ hôm trước: so lại với tin mới nhất của cảng.
+    if (_schedule == null) {
+      FerryService.load().then((s) {
+        if (mounted) setState(() => _schedule = s);
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    final plan = tripFromCode(code);
+    final plan = tripFromCode(widget.code);
+    final problem = plan == null ? null : tripProblem(plan, _schedule, widget.now());
     final old = TripStore.instance.plan;
     return Scaffold(
       appBar: AppBar(
@@ -195,7 +218,7 @@ class TripJoinScreen extends StatelessWidget {
                       'Places chosen: ${picked.map((x) => x.shownName).join(', ')}'), style: _body),
                 Text(say('Giờ tàu do người gửi chọn. Cần kiểm tra lại với cảng Sa Kỳ trước khi đi.',
                     'The ferry times were chosen by the sender. Please check with Sa Kỳ port before you travel.'), style: _small),
-                if (!timesFit(plan)) ...[
+                if (problem != null) ...[
                   const SizedBox(height: 14),
                   Container(
                     padding: const EdgeInsets.all(14),
@@ -205,7 +228,7 @@ class TripJoinScreen extends StatelessWidget {
                       borderRadius: BorderRadius.circular(14),
                     ),
                     child: Text(
-                      '${problemText(plan, TripProblem.tooShort)} ${say('Lưu xong, bạn cần đổi chuyến tàu.', 'After saving, please change the ferries.')}',
+                      '${problemText(plan, problem)} ${problem.suspended ? say('Lưu xong, bạn cần đổi ngày.', 'After saving, please change the dates.') : say('Lưu xong, bạn cần đổi chuyến tàu.', 'After saving, please change the ferries.')}',
                       style: const TextStyle(fontSize: 14, height: 1.5, fontWeight: FontWeight.w600, color: AppColors.redText),
                     ),
                   ),

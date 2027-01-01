@@ -15,6 +15,7 @@ const path = require('path');
 const { spawnSync, execFileSync } = require('child_process');
 const { decideAlert } = require('./push_alert');
 const { sendAlert, saveLiveSchedule } = require('./send_push');
+const outbox = require('./outbox');
 
 const ROOT = path.join(__dirname, '..');
 const FILE = path.join(ROOT, 'assets', 'data', 'ferries.json');
@@ -103,7 +104,7 @@ async function checkOnce({ useGit, usePush }) {
 
   const data = readJson();
   const today = vnTime().toISOString().slice(0, 10);
-  const { alert, notified } = decideAlert(data.notified, data, today, vnTime().getUTCHours());
+  const { alert, notified } = decideAlert(data.notified, data, today, vnTime().getUTCHours(), vnTime().getUTCMinutes());
   if (alert) {
     console.log(`Thông báo: ${alert.title} — ${alert.body}`);
     if (!usePush) return true;
@@ -154,6 +155,8 @@ async function main() {
     } catch (e) {
       console.log(`Lần kiểm tra này lỗi: ${e.message}`);
     }
+    // Tin chủ app soạn trong trang quản trị. Trang cảng hỏng thì vẫn gửi.
+    if (opts.usePush) await outbox.main().catch(e => console.log(`Gửi tin chủ app soạn bị lỗi: ${e.message}`));
     do {
       if (!watch || !inWatchWindow(vnMinutes())) {
         if (!good) process.exitCode = 1;

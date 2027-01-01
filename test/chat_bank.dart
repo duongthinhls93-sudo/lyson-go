@@ -196,8 +196,8 @@ const taught = [
 
   // --- App ---
   Ask('cách dùng app', to: '/help'),
-  Ask('mất mạng dùng được không', to: '/account', has: ['tải về máy']),
-  Ask('đổi sang tiếng anh', to: '/account'),
+  Ask('mất mạng dùng được không', to: '/settings', has: ['tải về máy']),
+  Ask('đổi sang tiếng anh'),
   Ask('làm sao để viết đánh giá', has: ['viết đánh giá']),
   Ask('app có thu phí không', has: ['miễn phí|không thu']),
   Ask('có thanh toán trong app được không', has: [_unknown]),
@@ -335,7 +335,7 @@ const exam = [
   Ask('xếp giúp mình lịch 2 ngày', to: '/trip/edit?days=2'),
   Ask('đi hai người 3 ngày 2 đêm tốn cỡ nào', to: '/trip/edit?days=3', has: ['chi phí']),
   Ask('chia tiền nhóm', to: '/trip/money'),
-  Ask('bật báo khi tàu ngừng', to: '/account'),
+  Ask('bật báo khi tàu ngừng', to: '/alerts'),
   Ask('app này của ai', has: ['lý sơn go|người dân|trợ lý']),
   Ask('mày ngu quá', has: ['xin lỗi']),
   Ask('hello em', has: ['chào bạn']),
@@ -422,7 +422,7 @@ const examEnglish = [
   Ask('is tap water ok', has: ['water']),
   Ask('hospital phone number', has: ['0255 3867 211']),
   Ask('is one day enough', to: '/itinerary', has: ['1 day']),
-  Ask('does the app work offline', to: '/account'),
+  Ask('does the app work offline', to: '/settings'),
   Ask('who won the world cup', has: ['do not have information']),
 ];
 
@@ -513,4 +513,79 @@ const exam2English = [
   Ask('i need a doctor', has: ['115|3867 211']),
   Ask('how many people live here', has: ['18|people']),
   Ask('stock market', has: ['do not have']),
+];
+
+const _boatFare = 'chưa có giá vé ca nô đi lẻ';
+const _boatFareEn = 'does not have the fare for the boat alone';
+
+/// Câu nhiều ý, và câu nối tiếp chuyện đã kể. Câu đầu là câu chủ app thử và thấy trợ lý trả lời lạc đề.
+const complex = [
+  Ask('Tôi muốn ở Đảo Bé 1 đêm, đi ca nô từ đâu và giá bao nhiêu?',
+      to: '/map?point=sight_cang', has: ['cảng Bến Đình', '30 phút', _boatFare, 'là giá tour', 'BeEcolodge', '2 ngày 1 đêm'], no: ['cù lao Bờ Bãi', 'Lặn bình hơi', 'Cô Thuần']),
+  Ask('toi muon o dao be 1 dem di ca no tu dau gia bao nhieu', to: '/map?point=sight_cang', has: ['cảng Bến Đình', _boatFare, 'BeEcolodge']),
+  Ask('ở đảo bé 1 đêm đi cano từ đâu giá bn', to: '/map?point=sight_cang', has: ['cảng Bến Đình', _boatFare, 'BeEcolodge']),
+  Ask('ca nô ra đảo bé giá bao nhiêu', has: ['^App $_boatFare', 'là giá tour'], no: ['Lặn bình hơi']),
+  Ask('vé ca nô bao nhiêu một người', has: ['^App $_boatFare'], no: ['Lặn bình hơi']),
+  Ask('tour đảo bé giá bao nhiêu', to: _tour, has: ['60.000 – 300.000đ']),
+  Ask('giá tour đảo bé với giá ca nô khác nhau thế nào', has: ['Giá tour', 'Giá vé ca nô', _boatFare, 'đã gồm ca nô khứ hồi']),
+  Ask('so sánh đi tour đảo bé và tự đi', has: ['đã gồm ca nô khứ hồi', _boatFare]),
+  Ask('giá đi lại trên đảo thế nào', to: _bike, has: ['80.000 – 150.000đ', _boatFare], no: ['Sa Kỳ – Lý Sơn']),
+  Ask('từ Sa Kỳ ra đảo bé đi thế nào, mất bao lâu, tốn bao nhiêu', to: _ferry, has: ['180.000đ', '35 phút', '30 phút', _boatFare]),
+  Ask('mai có tàu không, giá vé bao nhiêu, ra tới đảo thì thuê xe ở đâu?', to: _ferry, has: ['09:00', '180.000đ', 'khứ hồi 360.000đ', 'Thanh Châu'], no: ['07:15']),
+  Ask('chào bạn, mình muốn hỏi giá vé tàu và giá phòng', to: _ferry, has: ['180.000đ', '250.000đ / đêm']),
+  Ask('tối nay ngủ ở đâu, sáng mai mấy giờ có tàu về', to: _stay, has: ['14:30', 'Cô Thuần'], no: ['Từ Sa Kỳ']),
+  Ask('sang đảo bé rồi ngủ lại đó được không, có chỗ ăn không', to: '$_stay&island=small', has: ['BeEcolodge', 'chưa có quán ăn nào trên Đảo Bé', 'cảng Bến Đình'], no: ['Cô Thuần']),
+  Ask('Đảo Bé có gì chơi, ăn ở đâu, ngủ chỗ nào', has: ['Hòn Đụn', 'chưa có quán ăn nào trên Đảo Bé', 'BeEcolodge']),
+  Ask('Đi Đảo Bé trong ngày có kịp không, có cần mua tour không hay tự đi ca nô được', has: ['Nửa ngày là đủ', '60.000 – 300.000đ', 'cảng Bến Đình']),
+  Ask('tôi có 2 ngày, có trẻ nhỏ, nên ở đâu và đi chơi những đâu', to: _stay, has: ['2 ngày 1 đêm', 'có trẻ nhỏ', 'Cô Thuần', 'Cổng Tò Vò', 'xe điện']),
+  Ask('nhà mình 4 người đi 2 ngày 1 đêm, muốn ngủ đảo lớn, thuê xe máy và ăn hải sản, hết khoảng bao nhiêu?',
+      to: '/trip/edit?days=2&people=4', has: ['4 người', 'Vé tàu khứ hồi: 1.440.000đ', 'Chưa tính: ăn uống', 'Thuê xe', 'Quán ăn trên Đảo Lớn'], no: ['BeEcolodge']),
+  Ask('có 3 triệu đi 2 người 2 ngày 1 đêm đủ không', to: '/trip/edit?days=2&people=2&budget=3000000', has: ['Ngân sách 3.000.000đ còn']),
+  Ask('mình có 1 triệu đi 4 người 3 ngày đủ không', to: '/trip/edit?days=3&people=4&budget=1000000', has: ['còn thiếu']),
+  Ask('tôi cần đặt phòng 2 đêm và vé tàu khứ hồi cho 4 người', to: _stay, has: ['3 ngày 2 đêm', '2 phòng đôi', '07:15']),
+  Ask('tìm phòng ở đảo lớn, có bể bơi, và quán hải sản', to: '$_stay&island=main', has: ['Pearl', 'Quán ăn'], no: ['BeEcolodge']),
+  Ask('tìm homestay gần biển ở đảo lớn dưới 500k cho 2 người', to: _stay, has: ['Cô Thuần', 'trên Đảo Lớn'], no: ['BeEcolodge']),
+  Ask('xe máy bao nhiêu một ngày, có giao tận cảng không, cần bằng lái không', to: _bike, has: ['Võ Gia', 'giao xe tận cảng', 'giấy phép lái xe'], no: ['Thanh Châu']),
+  Ask('BeEcolodge giá bao nhiêu, đi từ bến ra đó bằng gì', has: ['400.000 – 600.000đ', 'cảng Bến Đình']),
+  Ask('Chùa Hang mở cửa mấy giờ, từ cảng tới đó bao xa', has: ['giờ mở cửa của Chùa Hang', '3,5 km']),
+  Ask('chỗ nào ngắm hoàng hôn đẹp và ăn tối ở đâu', has: ['17:', 'Cổng Tò Vò', 'Long Hiền']),
+  Ask('bị sốt ở đảo bé thì làm sao, có ca nô về không', has: ['115', 'cảng Bến Đình'], no: ['cù lao Bờ Bãi']),
+  Ask('ca nô có an toàn không', has: ['áo phao', 'chưa có thông tin của từng ca nô'], no: ['Lặn bình hơi']),
+  Ask('bé 3 tuổi đi ca nô có an toàn không, có áo phao không', has: ['áo phao', 'trẻ em']),
+  Ask('mua tỏi ở đâu và giá bao nhiêu', to: '/specialties', has: ['tỏi'], no: ['mục nào']),
+
+  // Nối tiếp chuyện đã kể.
+  Ask('giá phòng bao nhiêu', to: '$_stay&island=small', has: ['trên Đảo Bé', '400.000 – 600.000đ'], no: ['Cô Thuần'], before: [_first]),
+  Ask('đi 4 người', has: ['2 ngày 1 đêm, ngủ ở Đảo Bé, 4 người', '2 phòng đôi', _boatFare], before: [_first]),
+  Ask('còn 2 đêm thì sao', has: ['3 ngày 2 đêm, ngủ ở Đảo Bé', 'BeEcolodge'], before: [_first]),
+  Ask('lập lịch giúp tôi', to: '/trip/edit?days=2&people=4&stay=small', has: ['2 ngày', 'ngủ ở Đảo Bé, 4 người'], before: [_first, 'đi 4 người']),
+  Ask('cả chuyến hết bao nhiêu tiền', to: '/trip/edit?days=2&people=4', has: ['4 người', 'Chưa tính: ca nô đi Đảo Bé'], before: [_first, 'đi 4 người']),
+  Ask('còn Đảo Lớn thì sao', has: ['ngủ ở Đảo Lớn', 'Cô Thuần'], no: ['Ca nô sang', 'BeEcolodge'], before: [_first]),
+  Ask('có quán ăn ở đó không', has: ['chưa có quán ăn nào trên Đảo Bé'], before: [_first]),
+  Ask('đi sang đó bằng gì', has: ['ca nô', 'cảng Bến Đình'], before: ['có chỗ nào ngủ ở đảo bé không']),
+  Ask('Cả chuyến hết bao nhiêu tiền?', to: '/trip/edit', has: ['tính tạm 2 ngày 1 đêm, 2 người', '720.000đ']),
+  Ask('mình đi 5 người', to: '/trip/edit?people=5', has: ['5 người']),
+  Ask('có chỗ ở nào không', to: _stay, has: ['Cô Thuần'], before: ['mình đi 5 người']),
+  Ask('quán ăn nào ngon', to: _eat, has: ['Long Hiền'], before: [_first, 'Chùa Hang có gì hay']),
+  Ask('ăn gì ngon ở Lý Sơn', no: ['chưa có quán ăn nào trên Đảo Bé'], before: [_first]),
+];
+
+const _first = 'Tôi muốn ở Đảo Bé 1 đêm, đi ca nô từ đâu và giá bao nhiêu?';
+const _firstEn = 'I want to stay one night on Đảo Bé. Where does the boat leave from and how much is it?';
+
+const complexEnglish = [
+  Ask(_firstEn, to: '/map?point=sight_cang', has: ['Bến Đình port', '30 minutes', _boatFareEn, 'is a tour price', 'BeEcolodge', '2 days, 1 night'], no: ['Cô Thuần']),
+  Ask(_first, to: '/map?point=sight_cang', has: ['Bến Đình port', _boatFareEn, 'BeEcolodge']),
+  Ask('Is there a ferry tomorrow, how much is the ticket and where can I rent a motorbike?', to: _ferry, has: ['09:00', '180,000 VND', 'Thanh Châu']),
+  Ask('How do I get from Sa Ky to Dao Be, how long does it take and how much does it cost?', to: _ferry, has: ['35 min', '30 minutes', '180,000 VND', _boatFareEn]),
+  Ask('difference between tour price and boat price to Đảo Bé', has: ['Tour prices', _boatFareEn]),
+  Ask('We are a family of 4 with kids, 3 days, where should we stay and what should we see?', to: _stay, has: ['3 days, 2 nights, 4 people', 'Cô Thuần', 'Tò Vò Gate']),
+  Ask('Is 3 million enough for 2 people for 2 days?', to: '/trip/edit?days=2&people=2&budget=3000000', has: ['budget leaves']),
+  Ask('Can I sleep on the small island and is there a boat back in the morning?', has: ['BeEcolodge', 'Bến Đình port']),
+  Ask('how much is a room', to: '$_stay&island=small', has: ['on Đảo Bé', '400,000'], before: [_firstEn]),
+  Ask('we are 4 people', has: ['4 people', '2 double rooms'], before: [_firstEn]),
+  Ask('what about 2 nights', has: ['3 days, 2 nights'], before: [_firstEn]),
+  Ask('plan it for me', to: '/trip/edit?days=2&stay=small', has: ['2 days'], before: [_firstEn]),
+  Ask('any restaurants there', has: ['no places to eat on Đảo Bé'], before: ['boat to Dao Be price', 'and rooms there?']),
+  Ask('and on Đảo Bé?', has: ['sleeping on Đảo Bé', 'boats to Đảo Bé'], before: ['3 days for 2 people, how much in total?']),
 ];

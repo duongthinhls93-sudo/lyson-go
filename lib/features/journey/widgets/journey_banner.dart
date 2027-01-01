@@ -46,8 +46,8 @@ class JourneyBanner extends StatelessWidget {
     final photo = sight.photos[index];
     return Pressable(
       onTap: () => context.push('/sight/$id'),
-      label: say('$_title. Ảnh ${sight.name}, chụp bởi ${photo.author}. Xem ${sight.name}',
-          '$_title. Photo of ${sight.shownName} by ${photo.author}. See ${sight.shownName}'),
+      label: say('$_title. Ảnh ${sight.name}. Xem ${sight.name}',
+          '$_title. Photo of ${sight.shownName}. See ${sight.shownName}'),
       child: ExcludeSemantics(
         // Chữ nằm trên ảnh có chỗ giới hạn: phóng to tối đa 1,3 lần.
         child: MediaQuery.withClampedTextScaling(
@@ -67,8 +67,8 @@ class JourneyBanner extends StatelessWidget {
                 gradient: const LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  // Đủ tối sau tên và dòng nguồn ảnh để đọc được ngoài nắng.
-                  colors: [Color(0x14073D42), Color(0x9E073D42), Color(0xE6073D42)],
+                  // Đủ tối sau tên để đọc được ngoài nắng.
+                  colors: [Color(0x14073B3B), Color(0x9E073B3B), Color(0xE6073B3B)],
                   stops: [0, 0.55, 1],
                 ),
               ),
@@ -89,16 +89,6 @@ class JourneyBanner extends StatelessWidget {
                         height: 1.25,
                         color: Colors.white,
                       ),
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    '${sight.shownName.split(' (').first} · ${say('Ảnh', 'Photo')}: ${photo.author} · ${photo.shownLicense}',
-                    style: const TextStyle(
-                      fontSize: 12,
-                      height: 1.35,
-                      color: Colors.white,
-                      shadows: [Shadow(color: Color(0xCC073D42), blurRadius: 4)],
                     ),
                   ),
                 ],

@@ -29,7 +29,7 @@ const _phrases = <_Means, List<String>>{
   ],
   _Means.eat: [
     'quán ăn', 'nhà hàng', 'ăn uống', 'chỗ ăn', 'nơi ăn', 'quán', 'món ăn', 'đồ ăn', //
-    'restaurant', 'restaurants', 'eatery', 'food', 'places to eat', 'place to eat', 'where to eat',
+    'restaurant', 'restaurants', 'eatery', 'food', 'places to eat', 'place to eat', 'where to eat', 'dining',
   ],
   _Means.motorbike: ['xe máy', 'thuê xe máy', 'mướn xe máy', 'motorbike', 'motorbikes', 'scooter', 'motorbike rental'],
   _Means.bike: ['thuê xe', 'mướn xe', 'di chuyển', 'đi lại', 'rent', 'rental', 'rentals', 'transport'],
@@ -42,7 +42,7 @@ const _phrases = <_Means, List<String>>{
   ],
   _Means.fuel: [
     'cây xăng', 'trạm xăng', 'cửa hàng xăng dầu', 'xăng dầu', 'đổ xăng', 'hết xăng', 'xăng', //
-    'gas station', 'gas stations', 'petrol station', 'gas', 'petrol', 'fuel',
+    'gas station', 'gas stations', 'fuel station', 'fuel stations', 'petrol station', 'gas', 'petrol', 'fuel',
   ],
   _Means.smallIsland: ['đảo bé', 'đảo nhỏ', 'small island'],
   _Means.mainIsland: ['đảo lớn', 'main island', 'big island'],

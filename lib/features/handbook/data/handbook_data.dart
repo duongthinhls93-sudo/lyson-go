@@ -101,7 +101,7 @@ final handbookSections = <HandbookSection>[
       ),
       HandbookItem(
         title: 'Sóng điện thoại',
-        content: 'Có nơi trên đảo sóng yếu hoặc mất sóng. Trước khi ra đảo, bạn mở tab Cá nhân, bấm "Tải về máy" để dùng bản đồ và thuyết minh khi mất mạng.',
+        content: 'Có nơi trên đảo sóng yếu hoặc mất sóng. Trước khi ra đảo, bạn mở tab Cá nhân, bấm nút bánh răng rồi bấm "Tải về máy" để dùng bản đồ và thuyết minh khi mất mạng.',
       ),
       HandbookItem(
         title: 'Thời tiết thay đổi',
@@ -184,7 +184,7 @@ final handbookSections = <HandbookSection>[
       ),
       HandbookItem(
         title: 'Trạm xăng',
-        content: 'Trên Đảo Lớn có cây xăng, xem vị trí ở tab Bản đồ, nhóm Cây xăng. Đổ đầy bình trước khi đi vòng đảo.',
+        content: 'Trên Đảo Lớn có trạm xăng, xem vị trí ở tab Bản đồ, nhóm Trạm xăng. Đổ đầy bình trước khi đi vòng đảo.',
       ),
       HandbookItem(
         title: 'Y tế',

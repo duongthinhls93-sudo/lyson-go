@@ -68,7 +68,7 @@ final sampleItineraries = <ItineraryTemplate>[
       [
         ItineraryStop(
           time: '08:00',
-          name: 'Tàu Sa Kỳ → Lý Sơn',
+          name: 'Tàu Sa Kỳ – Lý Sơn',
           description: 'Chuyến sớm nhất, có mặt trước 1 tiếng',
           category: 'transport',
           tip: 'Mua vé trước qua cangsaky.com.vn',
@@ -114,7 +114,7 @@ final sampleItineraries = <ItineraryTemplate>[
         ),
         ItineraryStop(
           time: '15:00',
-          name: 'Tàu Lý Sơn → Sa Kỳ',
+          name: 'Tàu Lý Sơn – Sa Kỳ',
           description: 'Chuyến chiều, kiểm tra giờ trước',
           category: 'transport',
           tip: 'Cần kiểm tra lại với cảng Sa Kỳ',
@@ -143,7 +143,7 @@ final sampleItineraries = <ItineraryTemplate>[
       [
         ItineraryStop(
           time: '08:00',
-          name: 'Tàu Sa Kỳ → Lý Sơn',
+          name: 'Tàu Sa Kỳ – Lý Sơn',
           description: 'Tàu cao tốc 35–45 phút',
           category: 'transport',
           tip: 'Có mặt tại cảng trước 1 tiếng',
@@ -250,7 +250,7 @@ final sampleItineraries = <ItineraryTemplate>[
         ),
         ItineraryStop(
           time: '15:00',
-          name: 'Tàu Lý Sơn → Sa Kỳ',
+          name: 'Tàu Lý Sơn – Sa Kỳ',
           description: 'Chuyến chiều, kết thúc hành trình',
           category: 'transport',
           tip: 'Cần kiểm tra lại với cảng Sa Kỳ',
@@ -284,7 +284,7 @@ final sampleItineraries = <ItineraryTemplate>[
       [
         ItineraryStop(
           time: '08:00',
-          name: 'Tàu Sa Kỳ → Lý Sơn',
+          name: 'Tàu Sa Kỳ – Lý Sơn',
           description: 'Tàu cao tốc 35–45 phút',
           category: 'transport',
           durationMinutes: 45,
@@ -388,7 +388,7 @@ final sampleItineraries = <ItineraryTemplate>[
         ),
         ItineraryStop(
           time: '15:00',
-          name: 'Tàu Lý Sơn → Sa Kỳ',
+          name: 'Tàu Lý Sơn – Sa Kỳ',
           description: 'Kết thúc hành trình tâm linh',
           category: 'transport',
           tip: 'Cần kiểm tra lại với cảng Sa Kỳ',
@@ -421,7 +421,7 @@ final sampleItineraries = <ItineraryTemplate>[
       [
         ItineraryStop(
           time: '08:00',
-          name: 'Tàu Sa Kỳ → Lý Sơn',
+          name: 'Tàu Sa Kỳ – Lý Sơn',
           description: 'Tàu cao tốc, bắt đầu hành trình 3 ngày',
           category: 'transport',
           durationMinutes: 45,
@@ -436,7 +436,7 @@ final sampleItineraries = <ItineraryTemplate>[
         ItineraryStop(
           time: '10:00',
           name: 'Vòng bờ Bắc Đảo Lớn',
-          description: 'Hang Câu → Chùa Hang → Cổng Tò Vò',
+          description: 'Hang Câu, Chùa Hang, Cổng Tò Vò',
           category: 'sightseeing',
           durationMinutes: 150,
         ),
@@ -575,7 +575,7 @@ final sampleItineraries = <ItineraryTemplate>[
         ),
         ItineraryStop(
           time: '15:00',
-          name: 'Tàu Lý Sơn → Sa Kỳ',
+          name: 'Tàu Lý Sơn – Sa Kỳ',
           description: 'Kết thúc hành trình 3 ngày',
           category: 'transport',
           tip: 'Cần kiểm tra lại với cảng Sa Kỳ',
@@ -611,7 +611,7 @@ final sampleItineraries = <ItineraryTemplate>[
       [
         ItineraryStop(
           time: '08:00',
-          name: 'Tàu Sa Kỳ → Lý Sơn',
+          name: 'Tàu Sa Kỳ – Lý Sơn',
           description: 'Chọn tàu lớn, ít lắc hơn cho trẻ em',
           category: 'transport',
           tip: 'Trẻ từ 6 tuổi phải có vé riêng. Hỏi phòng vé về giá vé trẻ em',
@@ -702,7 +702,7 @@ final sampleItineraries = <ItineraryTemplate>[
         ),
         ItineraryStop(
           time: '15:00',
-          name: 'Tàu Lý Sơn → Sa Kỳ',
+          name: 'Tàu Lý Sơn – Sa Kỳ',
           description: 'Về đất liền an toàn',
           category: 'transport',
           tip: 'Mang thuốc say sóng cho trẻ nếu cần',

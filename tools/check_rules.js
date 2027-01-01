@@ -241,6 +241,26 @@ const call = async (method, path, who, data) => {
   await expect('cơ sở đã gỡ còn sửa', false, call('PATCH', 'place_info/h1', lam, info));
   await expect('cơ sở huỷ yêu cầu', true, call('DELETE', `partner_requests/${lam.localId}`, lam));
   await expect('xoá quyền khi chưa từng có', true, call('DELETE', 'partners/khach@vidu.vn', guest));
+  // Cài đặt của app và tin chủ app soạn
+  const set = { owner_name: 'Lan', owner_contact: 'Zalo 0912', switches: 'forecast:on', updated_at: 'x' };
+  const mail = { to: 'me', title: '', body: 'Mai tàu chạy lại', state: 'waiting', created_at: 'x' };
+  await expect('ai cũng đọc meta/settings', true, call('GET', 'meta/settings'));
+  await expect('chủ sửa cài đặt', true, call('PATCH', 'settings/app', owner, set));
+  await expect('chủ thêm mục lạ vào cài đặt', false, call('PATCH', 'settings/app', owner, { ...set, la: 'x' }));
+  await expect('chủ ghi tên quá dài', false, call('PATCH', 'settings/app', owner, { ...set, owner_name: 'x'.repeat(61) }));
+  await expect('ai cũng đọc cài đặt', true, call('GET', 'settings/app'));
+  await expect('chủ soạn tin', true, call('PATCH', 'outbox/m1', owner, mail));
+  await expect('chủ sửa tin đã soạn', false, call('PATCH', 'outbox/m1', owner, { ...mail, state: 'sent' }));
+  await expect('chủ soạn tin trống', false, call('PATCH', 'outbox/m2', owner, { ...mail, body: ' ' }));
+  await expect('chủ soạn tin quá dài', false, call('PATCH', 'outbox/m2', owner, { ...mail, body: 'x'.repeat(201) }));
+  await expect('chủ xem tin đã soạn', true, call('GET', 'outbox', owner));
+  for (const [n, who] of [['người phụ', helper], ['khách', guest], ['chưa đăng nhập', null]]) {
+    await expect(`${n} sửa cài đặt`, false, call('PATCH', 'settings/app', who, set));
+    await expect(`${n} soạn tin`, false, call('PATCH', 'outbox/m3', who, mail));
+    await expect(`${n} xem tin đã soạn`, false, call('GET', 'outbox', who));
+    await expect(`${n} xoá tin`, false, call('DELETE', 'outbox/m1', who));
+  }
+  await expect('chủ huỷ tin', true, call('DELETE', 'outbox/m1', owner));
   await expect('chủ gỡ người phụ', true, call('DELETE', 'admins/phu@vidu.vn', owner));
   await expect('người phụ đã bị gỡ', false, call('PATCH', 'status/sea', helper, sea));
   console.log(bad ? `${bad} chỗ SAI` : 'Tất cả đúng');

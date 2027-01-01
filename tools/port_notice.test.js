@@ -268,6 +268,19 @@ test('đổi lịch cùng lúc với ảnh chưa đọc được, hoặc hôm na
   const unread = status([null, REAL_CHANGE], [DAY(24, TWO), DAY(25, TWO)]);
   assert.match(unread.sea_status.detail, /ngày 25\/12 có 2 chuyến.*App chưa đọc được nội dung/s);
   const none = status(REAL_CHANGE, [DAY(24, []), DAY(25, TWO)]);
-  assert.match(none.sea_status.detail, /ngày 25\/12 có 2 chuyến.*cảng chưa đăng lịch/s);
+  assert.match(none.sea_status.detail, /ngày 25\/12 có 2 chuyến.*App chưa thấy thông báo ngừng tàu/s);
   assert.match(none.sea_status.detail_en, /2 ferries on 25 Dec/);
+});
+
+test('lệnh cấm ghi ngày dự kiến có tàu: từ ngày đó không đánh dấu ngừng nữa, trước đó vẫn ngừng', () => {
+  const { buildStatus } = require('./port_status');
+  const trip = { depart: '08:00', from: 'Sa Kỳ', to: 'Lý Sơn' };
+  const s = buildStatus({
+    days: ['2026-12-23', '2026-12-24', '2026-12-25'].map(date => ({ date, display: date, ferries: date === '2026-12-25' ? [trip] : [] })),
+    notices: [{ image: '1.png', text: 'THÔNG BÁO không xuất tàu từ ngày 23/12/2026. Dự kiến có tàu lại vào ngày 25/12/2026' }],
+    previous: {}, todayIso: '2026-12-23', now: 't',
+  });
+  assert.equal(s.port_ban.expectedDate, '2026-12-25');
+  assert.equal(s.sea_status.resume_estimate, 'Ngày 25/12/2026');
+  assert.deepEqual(s.days.map(d => !!d.suspended), [true, true, false]);
 });

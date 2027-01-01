@@ -66,18 +66,31 @@ String ferryAnswer(FerrySchedule? schedule, {DateTime? now, DateTime? day, Strin
   if (!sea.isOk) {
     parts.add([sea.title, sea.body].where((t) => t.isNotEmpty).join('.\n'));
   }
-  // Đang tạm dừng thì không đưa giờ tàu, tránh khách tưởng vẫn có chuyến.
-  if (!sea.isSuspended) {
+  final today = isoDate(vn);
+  FerryStop stop(String date) => schedule.stopOn(date, today: today);
+  // Đang tạm dừng thì chỉ kể ngày cảng đã ghi rõ là chạy lại, và ngày khách hỏi.
+  final running = [for (final d in posted) if (stop(d.date) == FerryStop.none) d];
+  if (!sea.isSuspended || running.isNotEmpty || day != null) {
     if (schedule.oldSince(vn) case final old?) {
       parts.add(say('Lịch này lấy lúc $old, có thể đã thay đổi.', 'These times are from $old and may have changed.'));
     }
-    final days = day == null ? posted : [for (final d in posted) if (d.date == isoDate(day)) d];
-    if (days.isEmpty) {
+    final days = day != null
+        ? [for (final d in posted) if (d.date == isoDate(day)) d]
+        : sea.isSuspended
+            ? running
+            : posted;
+    if (days.isEmpty && day != null && stop(isoDate(day)) == FerryStop.stopped) {
+      final label = dayMonth(day.day, day.month);
+      parts.add(say('$label: cảng báo không xuất tàu.', '$label: the port says no ferries are running.'));
+    } else if (days.isEmpty && posted.isNotEmpty) {
       parts.add(say('Cảng chưa đăng lịch ngày ${dayMonth(day!.day, day.month)}. App có lịch tới ngày ${posted.last.shownDate}.',
           'The port has not posted ferries for ${dayMonth(day.day, day.month)} yet. The app has times up to ${posted.last.shownDate}.'));
     }
     for (final d in days) {
-      if (d.suspended) {
+      if (stop(d.date) == FerryStop.unsure) {
+        // Không đưa giờ tàu, tránh khách tưởng chắc chắn có chuyến.
+        parts.add(say('${d.display}: chưa chắc có tàu. Gọi cảng trước khi đi.', '${d.shownDate}: ferries may not run. Call the port before you go.'));
+      } else if (stop(d.date) == FerryStop.stopped) {
         parts.add(say('${d.display}: cảng báo không xuất tàu.', '${d.shownDate}: the port says no ferries are running.'));
       } else if (d.ferries.isEmpty) {
         parts.add(say('${d.display}: cảng chưa đăng chuyến.', '${d.shownDate}: the port has not posted any ferries yet.'));
@@ -134,8 +147,8 @@ Reply ferryReply(FerryPart part, Question q, FerrySchedule? schedule, DateTime n
         ? null
         : stopped
             ? (again
-                ? schedule.seaStatus.resume ?? say('Cảng chưa báo ngày tàu chạy lại. Bật "Báo khi tàu ngừng chạy" ở tab Cá nhân, app báo ngay khi có tin mới.',
-                    'The port has not said when ferries will run again. Turn on "Tell me when ferries stop" on the Profile tab to get the news.')
+                ? schedule.seaStatus.resume ?? say('Cảng chưa báo ngày tàu chạy lại. Bật "Báo khi tàu ngừng chạy" ở tab Cá nhân, mục Thông báo lịch tàu, app báo ngay khi có tin mới.',
+                    'The port has not said when ferries will run again. Turn on "Tell me when ferries stop" on the Profile tab, under Ferry alerts, to get the news.')
                 : null)
             : rough
                 ? say('Biển động mạnh thì tàu dừng chạy. Lịch cảng đang đăng:', 'Ferries stop when the sea is rough. The port has posted:')
@@ -147,11 +160,7 @@ Reply ferryReply(FerryPart part, Question q, FerrySchedule? schedule, DateTime n
     return Reply(lead == null ? text : '$lead\n\n$text',
         route: route, calls: [callPort(), if (from == 'Lý Sơn') callIslandPort()], followUps: follow, about: about);
   }
-  final trips = [
-    if (!(schedule?.seaStatus.isSuspended ?? true))
-      for (final d in schedule!.days)
-        if (d.date.compareTo(isoDate(now)) >= 0) ...d.ferries,
-  ];
+  final trips = comingTrips(schedule, now);
   final body = switch (part) {
     FerryPart.price => _price(trips),
     FerryPart.ride => _ride(trips),
@@ -191,14 +200,30 @@ Reply ferryReply(FerryPart part, Question q, FerrySchedule? schedule, DateTime n
   );
 }
 
-String _price(List<FerryTrip> trips) {
+/// Giá vé tàu một lượt theo lịch cảng, null khi cảng không ghi.
+({int low, int high})? ferryFare(List<FerryTrip> trips) {
   final prices = [for (final t in trips) priceRangeOf(t.price)].nonNulls.toList();
-  if (prices.isEmpty) {
+  if (prices.isEmpty) return null;
+  return (
+    low: prices.map((p) => p.low).reduce((a, b) => a < b ? a : b),
+    high: prices.map((p) => p.high).reduce((a, b) => a > b ? a : b),
+  );
+}
+
+/// Các chuyến từ hôm nay trở đi trong lịch cảng.
+List<FerryTrip> comingTrips(FerrySchedule? schedule, DateTime now) => [
+      if (!(schedule?.seaStatus.isSuspended ?? true))
+        for (final d in schedule!.days)
+          if (d.date.compareTo(isoDate(now)) >= 0) ...d.ferries,
+    ];
+
+String _price(List<FerryTrip> trips) {
+  final fare = ferryFare(trips);
+  if (fare == null) {
     return say('Lịch của cảng lúc này không ghi giá vé, nên mình không đoán. Bạn xem trên cangsaky.com.vn hoặc gọi phòng vé.',
         'The port schedule has no fares right now, so I will not guess. See cangsaky.com.vn or call the ticket office.');
   }
-  final low = prices.map((p) => p.low).reduce((a, b) => a < b ? a : b);
-  final high = prices.map((p) => p.high).reduce((a, b) => a > b ? a : b);
+  final (:low, :high) = fare;
   return say(
       'Vé tàu người lớn ${vndRange(low, high)} một lượt, theo lịch của cảng. Khứ hồi là hai lượt: ${vndRange(low * 2, high * 2)}.\n\n'
           'Trẻ từ 6 tuổi phải có vé riêng, hỏi phòng vé về giá.',

@@ -98,7 +98,7 @@ void main() {
         start: DateTime(2026, 12, 22), days: 3, people: 5, budget: 2000000, foodPerDay: 200000,
         interests: Interest.values.toSet(), out: leg, back: leg, skipped: const {'toi'}, //
       ));
-      return TripScreen(schedule: _stopped(), today: '2026-12-22', now: () => DateTime(2026, 12, 22, 9));
+      return TripScreen(schedule: _stopped(), now: () => DateTime(2026, 12, 22, 9));
     },
     'Gửi lịch cho nhóm': () {
       TripStore.instance.save(TripPlan(start: DateTime(2026, 12, 22), interests: Interest.values.toSet()));
@@ -225,8 +225,9 @@ void main() {
           ],
         });
     final days = [day('a', 0, suspended: true), day('b', 2, suspended: true), day('c', 2)];
-    expect(nextDayWithTrips(days, 0), 2);
-    expect(nextDayWithTrips(days, 2), -1);
+    final s = FerrySchedule.fromJson(const {}).withDays(days);
+    expect(nextDayWithTrips(s, 0, today: 'a'), 2);
+    expect(nextDayWithTrips(s, 2, today: 'a'), -1);
   });
 
   test('chữ trên nút luôn khai báo phông Be Vietnam Pro', () {

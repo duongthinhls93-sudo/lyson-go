@@ -12,12 +12,24 @@ import '../../map/data/road_network.dart';
 import '../../passport/data/passport.dart' show formatMeters, metersBetween;
 import '../../sights/data/sight_sections.dart';
 import '../../sights/data/sights.dart';
+import '../../trip/data/trip_stay.dart' show boatFare, boatReturnFare, boatTimesText;
 import 'chat_reply.dart';
 import 'chat_text.dart';
 
 String get _askPrice => say('Giá để tham khảo, nên gọi hỏi lại trước.', 'Prices are a guide, please call to check first.');
 
-String _seg(String category) => '/booking?seg=$category';
+/// Mục Dịch vụ, lọc sẵn theo đảo.
+String listRoute(String category, bool? small) =>
+    '/booking?seg=$category${small == null || category == 'bike' || category == 'tour' ? '' : '&island=${small ? 'small' : 'main'}'}';
+
+/// Các nơi đó trên bản đồ, null khi app chưa biết vị trí nơi nào.
+String? listOnMap(String category, bool? small) {
+  final any = allPlaces.any((p) => p.category == category && (small == null || placeOnSmallIsland(p) == small) && pointOf(p.id) != null);
+  return any ? '/map?list=$category${small == null ? '' : '&island=${small ? 'small' : 'main'}'}' : null;
+}
+
+/// Nơi này trên bản đồ.
+List<String> _onMap(String id) => [if (mapPoints.any((p) => p.id == id)) '/map?point=$id'];
 
 /// Đảo khách nhắc tới: true là Đảo Bé, false là Đảo Lớn.
 bool? islandIn(Question q) => q.either('đảo bé|đảo nhỏ|an bình', 'dao be|small island|an binh')
@@ -123,35 +135,23 @@ String _line(Place p, {bool hours = false}) => '• ${p.shownName} (${p.shownAre
     '${hours && p.hasHours ? ', ${say('mở', 'open')} ${p.shownHours}' : ''}'
     '${p.availability == Availability.full ? '. ${availabilityText(p.availability!, p.category)}' : ''}';
 
-/// Danh sách cơ sở theo đúng điều khách nêu: đảo nào, có bể bơi, bán ốc, giá thấp nhất...
-Reply placesReply(String category, Question q) {
-  final all = allPlaces.where((p) => p.category == category && p.availability != Availability.closed).toList();
-  final hotel = q.either('khách sạn', 'hotel|hotels'), homestay = q.either('homestay|homestays', 'homestay|homestays');
-  final drinks = q.either('cà phê|cafe|cafê|trà sữa|sinh tố|quán nước', 'coffee|cafe|cafes|bubble tea|smoothie');
-  final (noun, about) = switch (category) {
-    'stay' => (hotel && !homestay ? say('khách sạn', 'hotels') : say('nơi ở', 'stays'), say('chỗ ở', 'places to stay')),
-    'eat' => (drinks ? say('quán', 'places') : say('quán ăn', 'places to eat'), say('quán ăn', 'places to eat')),
-    'bike' => (say('chỗ thuê xe', 'rentals'), say('thuê xe máy', 'motorbike rental')),
-    _ => ('tour', 'tour'),
-  };
-  final follow = AppLanguage.english
-      ? switch (category) {
-          'stay' => const ['Places to stay on Đảo Bé', 'Cheapest room', 'Where can I rent a motorbike?'],
-          'eat' => const ['What dishes should I try?', 'What should I buy to take home?', 'Where can I rent a motorbike?'],
-          'bike' => const ['Where can I get gas?', 'How far around the island?', 'Do I need a driving licence?'],
-          _ => const ['How do I get to Đảo Bé?', 'When is the best season?'],
-        }
-      : switch (category) {
-          'stay' => const ['Chỗ ở trên Đảo Bé', 'Phòng rẻ nhất', 'Thuê xe máy ở đâu?'],
-          'eat' => const ['Nên thử món gì?', 'Đặc sản nào nên mua?', 'Thuê xe máy ở đâu?'],
-          'bike' => const ['Đổ xăng ở đâu?', 'Đi vòng đảo bao xa?', 'Có cần bằng lái không?'],
-          _ => const ['Đi Đảo Bé bằng gì?', 'Mùa nào đẹp nhất?'],
-        };
+/// Phần câu nêu một điều kiện của mục này: bể bơi, gần biển, giao xe tận cảng.
+bool wantsOf(String category, Question q) => (_wants[category] ?? const <_Want>[]).any((w) => q.either(w.vi, w.en));
 
-  var list = all;
-  final small = islandIn(q);
-  bool onSmall(Place p) => p.area.contains('Đảo Bé');
-  if (small != null && category != 'bike') list = list.where((p) => onSmall(p) == small || (!small && p.area.contains('Đảo Lớn'))).toList();
+/// Các điều kiện khách nêu mà những nơi tìm được đều có.
+String metWants(FoundPlaces f) => [
+      for (final w in f.wanted)
+        if (!f.missing.contains(say(w.label, w.labelEn))) say(w.label, w.labelEn),
+    ].join(', ');
+
+typedef FoundPlaces = ({List<Place> list, List<_Want> wanted, List<String> missing, int? meal});
+
+/// Lọc theo mọi điều khách nêu trong câu: đảo nào, khách sạn hay homestay, gần biển, giá từ [under] trở xuống.
+/// Điều nào không nơi nào có thì ghi vào missing và không lọc theo nó.
+FoundPlaces findPlaces(String category, Question q, {bool? small, int? under}) {
+  final hotel = q.either('khách sạn', 'hotel|hotels'), homestay = q.either('homestay|homestays', 'homestay|homestays');
+  var list = allPlaces.where((p) => p.category == category && p.availability != Availability.closed).toList();
+  if (small != null && category != 'bike') list = list.where((p) => placeOnSmallIsland(p) == small).toList();
   if (category == 'stay') {
     bool isHotel(Place p) => RegExp('khách sạn|hotel', caseSensitive: false).hasMatch(p.name);
     if (hotel && !homestay && list.any(isHotel)) list = list.where(isHotel).toList();
@@ -183,6 +183,53 @@ Reply placesReply(String category, Question q) {
       list = open;
     }
   }
+  if (under != null) list = list.where((p) => !p.hasPrice || (p.minPrice ?? 0) <= under).toList();
+  return (list: list, wanted: wanted, missing: missing, meal: meal);
+}
+
+/// Một dòng ngắn, dùng khi câu trả lời có nhiều mục.
+String placeLine(Place p) {
+  final facts = [
+    p.hasPrice ? p.shownPrice : say('chưa có giá', 'no price yet'),
+    if (p.hasPhone) '${say('ĐT', 'phone')} ${p.phone}',
+    if (p.availability == Availability.full) availabilityText(p.availability!, p.category).toLowerCase(),
+  ];
+  return '• ${p.shownName}: ${facts.join(', ')}';
+}
+
+/// Danh sách cơ sở theo đúng điều khách nêu: đảo nào, có bể bơi, bán ốc, giá thấp nhất...
+/// [on] là đảo cuộc trò chuyện đang nói tới, khi câu này không nhắc lại.
+Reply placesReply(String category, Question q, {bool? on}) {
+  final small = on ?? islandIn(q);
+  final hotel = q.either('khách sạn', 'hotel|hotels'), homestay = q.either('homestay|homestays', 'homestay|homestays');
+  final drinks = q.either('cà phê|cafe|cafê|trà sữa|sinh tố|quán nước', 'coffee|cafe|cafes|bubble tea|smoothie');
+  final (noun, about) = switch (category) {
+    'stay' => (hotel && !homestay ? say('khách sạn', 'hotels') : say('nơi ở', 'stays'), say('chỗ ở', 'places to stay')),
+    'eat' => (drinks ? say('quán', 'places') : say('quán ăn', 'places to eat'), say('quán ăn', 'places to eat')),
+    'bike' => (say('chỗ thuê xe', 'rentals'), say('thuê xe máy', 'motorbike rental')),
+    _ => ('tour', 'tour'),
+  };
+  final follow = AppLanguage.english
+      ? switch (category) {
+          'stay' when small == true => const ['How do I get to Đảo Bé?', 'Cheapest room', 'Weather today'],
+          'eat' when small == true => const ['Places to eat on the main island', 'What dishes should I try?'],
+          'stay' => const ['Places to stay on Đảo Bé', 'Cheapest room', 'Where can I rent a motorbike?'],
+          'eat' => const ['What dishes should I try?', 'What should I buy to take home?', 'Where can I rent a motorbike?'],
+          'bike' => const ['Where can I get gas?', 'How far around the island?', 'Do I need a driving licence?'],
+          _ => const ['How do I get to Đảo Bé?', 'When is the best season?'],
+        }
+      : switch (category) {
+          'stay' when small == true => const ['Đi Đảo Bé bằng gì?', 'Phòng rẻ nhất', 'Thời tiết hôm nay'],
+          'eat' when small == true => const ['Quán ăn trên Đảo Lớn', 'Nên thử món gì?'],
+          'stay' => const ['Chỗ ở trên Đảo Bé', 'Phòng rẻ nhất', 'Thuê xe máy ở đâu?'],
+          'eat' => const ['Nên thử món gì?', 'Đặc sản nào nên mua?', 'Thuê xe máy ở đâu?'],
+          'bike' => const ['Đổ xăng ở đâu?', 'Đi vòng đảo bao xa?', 'Có cần bằng lái không?'],
+          _ => const ['Đi Đảo Bé bằng gì?', 'Mùa nào đẹp nhất?'],
+        };
+
+  final found = findPlaces(category, q, small: small);
+  var list = found.list;
+  final (wanted, missing, meal) = (found.wanted, found.missing, found.meal);
   final cheap = q.either('rẻ|rẻ nhất|giá rẻ|giá mềm|bình dân|tiết kiệm|giá thấp', 'cheap|cheapest|budget|affordable|inexpensive');
   final asksPrice = cheap || q.either('giá|bao nhiêu|bao nhiêu tiền|chi phí', 'price|prices|how much|cost|costs');
   final order = {for (final (i, p) in list.indexed) p.id: i};
@@ -201,7 +248,7 @@ Reply placesReply(String category, Question q) {
                 'The app has no $noun on Đảo Bé yet. Ask the place where you are staying or the people at the pier.')
             : say('App chưa có $noun nào như bạn hỏi. Bạn xem danh sách đầy đủ, hoặc hỏi nơi bạn ở để được giới thiệu.',
                 'The app has no $noun like that yet. See the full list, or ask the place where you are staying.'),
-        route: _seg(category), followUps: follow, about: about);
+        route: listRoute(category, small == true ? null : small), followUps: follow, about: about);
   }
   // Hỏi giá thì chỉ kể nơi có giá.
   final noPrice = (cheap || asksPrice) && list.any((p) => p.hasPrice) ? list.where((p) => !p.hasPrice).length : 0;
@@ -223,7 +270,7 @@ Reply placesReply(String category, Question q) {
     final low = same.map((r) => r.low).reduce((a, b) => a < b ? a : b), high = same.map((r) => r.high).reduce((a, b) => a > b ? a : b);
     String dots(int n) => '$n'.replaceAllMapped(RegExp(r'\B(?=(\d{3})+$)'), (_) => '.');
     final range = shownPrice('${low == high ? '' : '${dots(low)} – '}${dots(high)}đ / $unit');
-    lead = say('Giá ghi trong app: $range.', 'Prices in the app: $range.');
+    lead = where.isEmpty ? say('Giá ghi trong app: $range.', 'Prices in the app: $range.') : say('Giá $noun$where ghi trong app: $range.', 'Prices$where in the app: $range.');
   } else {
     lead = say('${noun[0].toUpperCase()}${noun.substring(1)}$where${what.isNotEmpty ? ' $what' : meal != null && missing.isEmpty ? ' mở cửa lúc đó' : ' có trong app'}:',
         '${noun[0].toUpperCase()}${noun.substring(1)}$where${what.isNotEmpty ? ' $what' : meal != null && missing.isEmpty ? ' open at that time' : ' in the app'}:');
@@ -234,7 +281,8 @@ Reply placesReply(String category, Question q) {
     '${rest > 0 ? '\n\n${say('Còn $rest nơi nữa trong danh sách.', '$rest more in the full list.')}' : ''}'
     '${noPrice > 0 ? '\n\n${say('Còn $noPrice nơi chưa có giá trong app, bạn gọi hỏi thêm.', '$noPrice more without a price in the app yet, please ask them.')}' : ''}',
     note: _askPrice,
-    route: _seg(category),
+    route: listRoute(category, small),
+    more: [if (listOnMap(category, category == 'bike' || category == 'tour' ? null : small) case final m?) m, if (category == 'stay') '/trip/edit'],
     calls: [if (shown.length == 1 && shown.single.hasPhone) (label: say('Gọi ${shown.single.phone}', 'Call ${shown.single.phone}'), phone: shown.single.phone)],
     followUps: follow,
     about: about,
@@ -265,12 +313,12 @@ Reply fuelReply() {
   final follow = [say('Thuê xe máy ở đâu?', 'Where can I rent a motorbike?')];
   final list = utilityPlaces('fuel');
   if (list.length > 1 || list.any((p) => p.hasPhone || p.hasHours || p.availability != null)) {
-    return utilityReply('fuel', say('Cây xăng có trong app:', 'Gas stations in the app:'),
+    return utilityReply('fuel', say('Trạm xăng có trong app:', 'Fuel stations in the app:'),
         note: say('Nên đổ đủ xăng trước khi đi vòng đảo.', 'Fill up before you ride around the island.'), followUps: follow);
   }
   return Reply(
     say('Có cây xăng trên Đảo Lớn, cạnh ngã ba phía đông bắc núi Hòn Vung. Nên đổ đủ xăng trước khi đi vòng đảo.',
-        'There is a gas station on the main island, by the junction northeast of Hòn Vung mountain. Fill up before you ride around the island.'),
+        'There is a fuel station on the main island, by the junction northeast of Hòn Vung mountain. Fill up before you ride around the island.'),
     route: '/map?point=util_fuel',
     followUps: follow,
   );
@@ -334,6 +382,7 @@ Reply placeReply(Place p, Question q) {
     '$lead$name${a == null ? '' : ' (${availabilityText(a, p.category).toLowerCase()})'}:\n\n${ordered.map((f) => '• ${f.$2}').join('\n')}',
     note: say('Nên gọi hỏi lại trước khi đến.', 'Please call to check before you go.'),
     route: '/place/${p.id}',
+    more: [if (pointOf(p.id) case final pin?) '/map?point=${pin.id}', if (p.category == 'stay') '/trip/edit'],
     calls: [if (p.hasPhone) (label: say('Gọi ${p.phone}', 'Call ${p.phone}'), phone: p.phone)],
     followUps: AppLanguage.english
         ? [switch (p.category) { 'stay' => 'Places to stay', 'eat' => 'Places to eat', 'bike' => 'Motorbike rental', 'pharmacy' => 'Emergency numbers', 'fuel' => 'Where can I rent a motorbike?', _ => 'Đảo Bé tour' }, 'Ferry times today']
@@ -503,19 +552,41 @@ Reply pointReply(Geo g) {
   );
 }
 
+/// Giá vé ca nô đi lẻ. App chưa có thì nói thẳng, không lấy giá tour thay vào.
+String boatFareText({int? people}) {
+  final fare = priceRangeOf(boatFare);
+  if (fare == null) {
+    return say('App chưa có giá vé ca nô đi lẻ. Bạn hỏi ở bến hoặc gọi cảng Bến Đình.',
+        'The app does not have the fare for the boat alone yet. Ask at the pier or call Bến Đình port.');
+  }
+  final n = people ?? 1, back = priceRangeOf(boatReturnFare) ?? (low: fare.low * 2, high: fare.high * 2);
+  return say('Vé ca nô ${vndRange(fare.low, fare.high)} một người một lượt. Khứ hồi${n > 1 ? ' $n người' : ''}: ${vndRange(back.low * n, back.high * n)}.',
+      'The boat is ${vndRange(fare.low, fare.high)} per person one way. Return${n > 1 ? ' for $n people' : ''}: ${vndRange(back.low * n, back.high * n)}.');
+}
+
+/// Giá tour nửa ngày, nói rõ là giá trọn gói. Null khi app không có tour này.
+String? dayTourText({bool overnight = false}) {
+  final tour = placeById('t1');
+  if (tour == null || !tour.hasPrice) return null;
+  return say(
+          '${tour.shownName} ${tour.shownPrice} là giá tour: gồm ca nô khứ hồi và đi chơi, về trong ngày.',
+          '${tour.shownName}, ${tour.shownPrice}, is a tour price: it includes the boat both ways and activities, and returns the same day.') +
+      (overnight ? say(' Ngủ lại thì hỏi vé ca nô riêng.', ' If you stay the night, ask for the boat ticket alone.') : '');
+}
+
+/// Bến đi, thời gian đi và giờ ca nô.
+String get boatWayText => say(
+    'Sang Đảo Bé bằng ca nô, đi từ cảng Bến Đình trên Đảo Lớn, khoảng 30 phút. ${boatTimesText == null ? '' : '$boatTimesText '}Giờ ca nô thay đổi theo mùa và thời tiết, hỏi ở bến từ hôm trước.',
+    'You get to Đảo Bé by speedboat from Bến Đình port on the main island, in about 30 minutes. ${boatTimesText == null ? '' : '$boatTimesText '}Boat times change with the season and weather, so ask at the pier the day before.');
+
 /// Sang Đảo Bé bằng gì, bao nhiêu tiền.
 Reply daoBeReply({bool price = false}) {
-  final tour = placeById('t1');
-  final cost = tour != null && tour.hasPrice
-      ? say('Tour Đảo Bé nửa ngày ghi trong app: ${tour.shownPrice}, ${tour.shownHours.toLowerCase()}. App chưa có giá vé ca nô đi lẻ, hỏi tại bến.',
-          'The half-day Đảo Bé tour in the app costs ${tour.shownPrice} (${tour.shownHours.toLowerCase()}). I do not have the price of the boat alone, so ask at the pier.')
-      : '';
+  final tour = dayTourText();
   return Reply(
-    (price && cost.isNotEmpty ? '$cost\n\n' : '') + say('Sang Đảo Bé bằng ca nô, đi từ cảng Bến Đình trên Đảo Lớn, chừng 30 phút. Giờ ca nô thay đổi theo mùa và thời tiết, hỏi ngay tại bến trước khi đi.',
-            'You get to Đảo Bé by speedboat from Bến Đình port on the main island, in about 30 minutes. Boat times change with the season and weather, so ask at the pier first.') +
-        (!price && cost.isNotEmpty ? '\n\n$cost' : ''),
+    [if (price) boatFareText(), if (price && tour != null) tour, boatWayText, if (!price) boatFareText(), if (!price && tour != null) tour].join('\n\n'),
     note: say('Biển động thì ca nô nghỉ. Nhớ hỏi giờ ca nô về và mang tiền mặt.', 'Boats stop when the sea is rough. Ask what time the boats go back, and bring cash.'),
     route: '/sight/sight_daobe',
+    more: ['/map?point=sight_cang', listRoute('stay', true)],
     calls: [callIslandPort()],
     followUps: AppLanguage.english ? const ['Đảo Bé tour', 'Places to stay on Đảo Bé', 'Weather today'] : const ['Tour Đảo Bé', 'Chỗ ở trên Đảo Bé', 'Thời tiết hôm nay'],
     about: 'Đảo Bé',
@@ -678,6 +749,7 @@ Reply sightReply(Sight s, Aspect? aspect) {
     body,
     note: showNotice ? notice : null,
     route: '/sight/${s.id}',
+    more: [..._onMap(s.id), if (s.id == 'sight_daobe') listRoute('stay', true)],
     followUps: AppLanguage.english
         ? [if (aspect != Aspect.way && geo.position != null) 'How do I get to $name?', if (near != null) near, 'What should I see on the island?']
         : [if (geo.position != null) 'Đường đến $name', if (near != null) near, 'Đi đâu trên đảo?'],

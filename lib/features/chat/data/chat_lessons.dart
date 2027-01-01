@@ -248,7 +248,7 @@ List<KnowledgeEntry> _build() => [
         reply: (q) => placesReply('stay', q),
       ),
       _lesson(
-        vi: ['đảo bé|đảo nhỏ', 'bao lâu|mấy tiếng|mấy giờ là đủ|đủ|nửa ngày|trong ngày|đi về'],
+        vi: ['đảo bé|đảo nhỏ', 'sáng đi|bao lâu|mấy tiếng|mấy giờ là đủ|đủ|nửa ngày|trong ngày|đi về'],
         en: ['dao be|small island', 'how long|how many hours|half a day|enough|day trip'],
         not: 'ca nô|tàu|qua|sang|ra', englishNot: 'boat|get to', //
         say: (
@@ -260,14 +260,30 @@ List<KnowledgeEntry> _build() => [
         englishFollowUps: const ['How do I get to Đảo Bé?', 'Places to stay on Đảo Bé'],
       ),
 
+      _lesson(
+        vi: ['ca nô|tàu|thuyền|đảo bé|áo phao', 'an toàn|nguy hiểm|áo phao|sợ'],
+        en: ['boat|boats|ferry|speedboat|life jacket|life jackets', 'safe|safety|dangerous|life jacket|life jackets|scared'],
+        not: 'lặn|bơi', englishNot: 'swim|snorkel', //
+        say: (
+          'Lên tàu, ca nô thì mặc áo phao, ngồi yên và để trẻ ngồi cạnh người lớn.\n\n'
+              'App chưa có thông tin của từng ca nô. Trước khi lên, bạn hỏi người chạy ca nô có đủ áo phao không, có cỡ cho trẻ em không.',
+          'On the ferry or boat, wear a life jacket, stay seated and keep children next to an adult.\n\n'
+              'The app has no details about each boat. Before you get on, ask the boat owner if there are enough life jackets, including child sizes.'
+        ),
+        note: ('Biển động thì tàu và ca nô nghỉ. Thấy sóng lớn thì đừng cố đi.', 'Ferries and boats stop when the sea is rough. Do not push to go if the waves are big.'),
+        route: '/booking?seg=tau', calls: () => [callIslandPort()], //
+        followUps: const ['Thời tiết hôm nay', 'Đi Đảo Bé bằng gì?'],
+        englishFollowUps: const ['Weather today', 'How do I get to Đảo Bé?'],
+      ),
+
       // --- Đặt chỗ, trả tiền ---
       _lesson(
         vi: ['đặt phòng|giữ phòng|giữ chỗ|đặt chỗ|đặt bàn|đặt tour|đặt xe|book|booking', 'app|online|trực tuyến|qua mạng|thế nào|làm sao|cách|được không|ở đây'],
         en: ['book|booking|reserve|reservation', 'app|online|how|here|in the app'],
         not: 'vé tàu|vé', englishNot: 'ferry|boat|ticket', //
         say: (
-          'App giúp bạn tìm và gọi thẳng cho cơ sở, chưa giữ chỗ hộ.\n\n• Mở mục Lưu trú, Ăn uống, Tour hoặc Di chuyển, chọn một nơi\n• Bấm Gọi hoặc Zalo để hỏi giá và giữ chỗ',
-          'The app helps you find a place and contact it directly. It does not book for you yet.\n\n• Open Stays, Food, Tours or Transport and choose a place\n• Tap Call or Zalo to ask the price and book'
+          'App giúp bạn tìm và gọi thẳng cho cơ sở, chưa giữ chỗ hộ.\n\n• Mở mục Chỗ ở, Ăn uống, Tour hoặc Di chuyển, chọn một nơi\n• Bấm Gọi điện hoặc Nhắn Zalo để hỏi giá và giữ chỗ',
+          'The app helps you find a place and contact it directly. It does not book for you yet.\n\n• Open Stays, Dining, Tours or Transport and choose a place\n• Tap Call or Chat on Zalo to ask the price and book'
         ),
         note: ('Hỏi rõ tiền cọc và cách huỷ trước khi chuyển tiền.', 'Ask about the deposit and cancellation before you pay.'),
         route: '/booking?seg=stay',
@@ -690,7 +706,7 @@ List<KnowledgeEntry> _build() => [
         vi: ['hiệu thuốc|nhà thuốc|tiệm thuốc|quầy thuốc|mua thuốc'], en: ['pharmacy|drugstore|chemist|buy medicine'],
         not: 'say sóng|say tàu', //
         reply: (_) => utilityPlaces('pharmacy').isNotEmpty
-            ? utilityReply('pharmacy', say('Tiệm thuốc tây có trong app:', 'Pharmacies in the app:'),
+            ? utilityReply('pharmacy', say('Nhà thuốc có trong app:', 'Pharmacies in the app:'),
                 note: say('Nên gọi hỏi trước. Cần khám bệnh hoặc cấp cứu, bạn tới Trung tâm Y tế Quân dân y, gần cảng Bến Đình, hoặc gọi ${IslandNumbers.medical}.',
                     'Call before you go. For a doctor or an emergency, go to the Medical Center near Bến Đình port, or call ${IslandNumbers.medical}.'),
                 followUps: AppLanguage.english ? const ['Emergency numbers', 'What should I pack?'] : const ['Số khẩn cấp', 'Cần mang theo gì?'])
@@ -810,7 +826,7 @@ List<KnowledgeEntry> _build() => [
         en: ['who are you|real person|human|robot|chatbot|are you ai|bot|your name|what can you do|chatgpt'], //
         say: (
           'Mình là trợ lý tự động của app Lý Sơn Go, không phải người thật. Mình trả lời từ dữ liệu trong app: lịch tàu của cảng, điểm đến, nơi ở, quán ăn, bản đồ, cẩm nang. Câu nào app chưa có thì mình nói là chưa có.',
-          'I am the automatic assistant of the Lý Sơn Go app, not a real person. I answer from the data in the app: the port schedule, sights, stays, food, the map and the handbook. When the app does not know something, I say so.'
+          'I am the automatic assistant of the Lý Sơn Go app, not a real person. I answer from the data in the app: the port schedule, sights, stays, food, the map and the guidebook. When the app does not know something, I say so.'
         ),
         note: ('Mình chạy ngay trên máy bạn, câu hỏi không gửi đi đâu.', 'I run on your phone. Your questions are not sent anywhere.'),
         followUps: const ['Lịch tàu hôm nay', 'Đi đâu trên đảo?', 'Cách dùng app'],
@@ -841,6 +857,7 @@ Reply itineraryReply(Question q) {
     '\n\n${list.map((t) => '• ${tr(t.name)}: ${tr(t.subtitle)}').join('\n')}',
     note: say('Giờ trong lịch trình chỉ để tham khảo. Giờ tàu thật xem ở mục Lịch tàu.', 'Times are only a guide. For the real ferry times, see Ferries.'),
     route: '/itinerary',
+    more: const ['/trip/edit'],
     followUps: AppLanguage.english ? ['Plan ${days ?? 2} ${days == 1 ? 'day' : 'days'}', 'Ferry times today'] : ['Lập lịch ${days ?? 2} ngày', 'Lịch tàu hôm nay'],
     about: say('lịch trình', 'itinerary'),
   );

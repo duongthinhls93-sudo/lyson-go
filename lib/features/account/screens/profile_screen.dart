@@ -6,6 +6,7 @@ import '../../../core/services/account.dart';
 import '../../../core/services/firebase_rest.dart';
 import '../../../core/services/google/google_login.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/utils/close_page.dart';
 import '../data/account_sync.dart';
 import '../widgets/profile_header.dart';
 import '../../../core/widgets/empty_view.dart';
@@ -173,7 +174,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   void _leave() {
-    if (mounted) context.canPop() ? context.pop() : context.go('/account');
+    if (mounted) closePage(context, home: '/account');
   }
 
   @override

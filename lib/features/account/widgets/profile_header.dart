@@ -15,7 +15,7 @@ String syncText(SyncState state) => switch (state) {
       SyncState.refused => say('Chưa sao lưu được', 'Backup did not go through'),
     };
 
-/// Thẻ đầu tab Cá nhân: mời đăng nhập, hoặc tên và tình trạng sao lưu.
+/// Thẻ đầu trang Cài đặt: mời đăng nhập, hoặc tên và tình trạng sao lưu.
 class ProfileHeader extends StatelessWidget {
   const ProfileHeader({super.key});
 
@@ -42,7 +42,7 @@ class ProfileHeader extends StatelessWidget {
                     child: signedIn
                         ? Text(account.initial,
                             style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: Colors.white))
-                        : const Icon(LucideIcons.circleUserRound, color: AppColors.teal, size: 26),
+                        : const Icon(LucideIcons.userRound, color: AppColors.teal, size: 26),
                   ),
                   const SizedBox(width: 14),
                   Expanded(

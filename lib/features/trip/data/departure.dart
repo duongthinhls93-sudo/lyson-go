@@ -111,7 +111,7 @@ String _title(Departure d) =>
 String _location(Departure d) => '${d.portName[0].toUpperCase()}${d.portName.substring(1)}, ${d._place}';
 
 String _details(Departure d) {
-  final way = d.outbound ? 'Sa Kỳ → Lý Sơn' : 'Lý Sơn → Sa Kỳ';
+  final way = d.outbound ? 'Sa Kỳ – Lý Sơn' : 'Lý Sơn – Sa Kỳ';
   return say(
     'Tàu ${d.leg.boat}, $way, chạy lúc ${d.leg.depart}. Cần kiểm tra lại với cảng Sa Kỳ trước khi đi: '
         '${PortInfo.saKyPhoneLabel}. Cảng Bến Đình: ${PortInfo.benDinhPhoneLabel}.',

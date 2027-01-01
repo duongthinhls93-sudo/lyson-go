@@ -24,7 +24,10 @@ import 'package:lyson_go/features/home/widgets/today_strip.dart';
 import 'package:lyson_go/features/home/widgets/weather_card.dart';
 import 'package:lyson_go/features/sights/screens/sight_list_screen.dart';
 import 'package:lyson_go/features/trip/data/trip_plan.dart';
+import 'package:lyson_go/features/account/widgets/sos.dart';
+import 'package:lyson_go/features/trip/screens/trip_ferries_screen.dart';
 import 'package:lyson_go/features/trip/screens/trip_screen.dart';
+import 'package:lyson_go/features/trip/widgets/trip_view.dart';
 import 'package:lyson_go/features/trip/screens/trip_share_screen.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:lyson_go/main.dart';
@@ -65,16 +68,26 @@ void main() {
   });
   tearDown(() => AppLanguage.useEnglish(false));
 
-  testWidgets('không có nút nổi che nội dung; dòng Hỏi trợ lý có ở Trang chủ, Chuyến đi, Tìm kiếm và Cá nhân', (t) async {
+  testWidgets('không có nút nổi che nội dung; dòng Hỏi trợ lý có ở Trang chủ, Chuyến đi, Tìm kiếm và Cài đặt', (t) async {
     _size(t, const Size(360, 3200));
     await t.pumpWidget(const LySonGoApp());
     await t.pump(const Duration(seconds: 1));
-    final ask = find.text('Hỏi trợ lý Lý Sơn');
+    final ask = find.text('Hỏi trợ lý');
     expect(ask, findsOneWidget);
     for (final tab in ['Chuyến đi', 'Hành trình', 'Cá nhân', 'Trang chủ']) {
       await t.tap(find.text(tab).last);
       await t.pump(const Duration(milliseconds: 700));
-      expect(ask, findsOneWidget, reason: tab);
+      if (tab == 'Cá nhân') {
+        await t.tap(find.byTooltip('Cài đặt'));
+        await t.pump();
+        await t.pump(const Duration(milliseconds: 700));
+        expect(ask, findsOneWidget, reason: 'Cài đặt');
+        await t.tap(find.byTooltip('Quay lại'));
+        await t.pump();
+        await t.pump(const Duration(milliseconds: 700));
+      } else {
+        expect(ask, findsOneWidget, reason: tab);
+      }
       expect(find.byType(FloatingActionButton), findsNothing, reason: tab);
     }
     appRouter.push('/search');
@@ -99,7 +112,7 @@ void main() {
       await t.pump();
       await t.pump(const Duration(milliseconds: 700));
       if (path == '/booking') {
-        await t.tap(find.text('Lưu trú').last);
+        await t.tap(find.text('Chỗ ở').last);
         await t.pump(const Duration(milliseconds: 700));
       }
       expect(shown().enabledBorder, framed ? const OutlineInputBorder(borderRadius: AppCard.radius, borderSide: AppCard.line) : InputBorder.none,
@@ -157,9 +170,13 @@ void main() {
       _size(t, const Size(320, 568));
       await t.pumpWidget(_app(const AccountScreen()));
       await t.pump(const Duration(seconds: 1));
-      final sos = find.text(say('Gọi số khẩn cấp', 'Emergency numbers'));
-      // Thanh dưới cao khoảng 62.
-      expect(t.getRect(sos).bottom, lessThan(568 - 62));
+      // Nút SOS nằm ngay hàng tên trang, không phải cuộn.
+      final semantics = t.ensureSemantics();
+      await t.pump();
+      expect(find.bySemanticsLabel(say('Gọi số khẩn cấp', 'Emergency numbers')), findsOneWidget);
+      semantics.dispose();
+      final sos = t.getRect(find.byType(SosButton));
+      expect((sos.bottom < 90, sos.height >= 44), (true, true));
       expect(t.takeException(), isNull);
       await t.pumpWidget(const SizedBox());
       await t.pump(const Duration(minutes: 1));
@@ -216,13 +233,15 @@ void main() {
     addTearDown(() => SearchKeyword.text.value = '');
     for (final (screen, title, button, next) in [
       (const SightListScreen(savedOnly: true), 'Bạn chưa lưu địa điểm nào', 'Xem điểm đến', 'trang điểm đến'),
-      (const TripScreen(), 'Bạn chưa lập chuyến đi nào', 'Lập chuyến đi', 'trang lập chuyến'),
+      (const TripScreen(), 'Lập chuyến đi của bạn', 'Lập chuyến đi', 'trang lập chuyến'),
+      (const TripFerriesScreen(), 'Lập chuyến đi của bạn', 'Lập chuyến đi', 'trang lập chuyến'),
       (const TripShareScreen(), 'Bạn chưa lập chuyến đi nào', 'Lập chuyến đi', 'trang lập chuyến'),
-      (const SearchScreen(), 'Không tìm thấy kết quả', 'Hỏi trợ lý Lý Sơn', 'trang trợ lý'),
+      (const SearchScreen(), 'Không tìm thấy kết quả', 'Hỏi trợ lý', 'trang trợ lý'),
     ]) {
       await t.pumpWidget(_app(screen, scale: 1.3));
       await t.pump(const Duration(milliseconds: 400));
-      expect(find.descendant(of: find.byType(EmptyView), matching: find.text(title)), findsOneWidget);
+      final place = title == 'Lập chuyến đi của bạn' ? find.byType(TripInvite) : find.byType(EmptyView);
+      expect(find.descendant(of: place, matching: find.text(title)), findsOneWidget);
       expect(t.takeException(), isNull, reason: title);
       await t.tap(find.widgetWithText(ElevatedButton, button));
       await t.pumpAndSettle();

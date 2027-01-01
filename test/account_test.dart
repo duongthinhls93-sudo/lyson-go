@@ -28,10 +28,16 @@ class FakeFirebase {
   final users = <String, Map<String, dynamic>>{}; // theo email
   final docs = <String, Map<String, dynamic>>{};
   final helpers = <String>{};
-  bool online = true, newRules = true, partnerRules = true, alertRules = true, reviewRules = true, kindRules = true, editRules = true;
+  bool online = true, newRules = true, partnerRules = true, alertRules = true, reviewRules = true, kindRules = true, editRules = true, settingRules = true;
   int writes = 0;
 
-  late final client = MockClient(_handle);
+  /// Máy chủ trả lời chậm, để thử lúc khách rời trang khi việc chưa xong.
+  Future<void>? wait;
+
+  late final client = MockClient((r) async {
+    if (wait case final w?) await w;
+    return _handle(r);
+  });
 
   http.Response _ok(Object body) =>
       http.Response.bytes(utf8.encode(jsonEncode(body)), 200, headers: {'content-type': 'application/json'});
@@ -165,6 +171,10 @@ class FakeFirebase {
           'meta/reviews' => reviewRules,
           'meta/kinds' => kindRules,
           'meta/edits' => editRules,
+          'meta/settings' => settingRules,
+          'status/sea' => read || admin,
+          'settings/app' => settingRules && (read || owner),
+          _ when group == 'outbox' => settingRules && owner,
           _ when group == 'reviews' => reviewRules &&
               (read || (verified == 'true' && id.endsWith('_$uid') && (r.method == 'DELETE' || _mayReview(r, id, uid!, runs))) ||
                   (admin && r.method == 'DELETE')),

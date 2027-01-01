@@ -174,7 +174,7 @@ class Place {
         : translated;
   }
 
-  String get shownPrice => hasPrice ? money.shownPrice(priceRange) : say('Chưa cập nhật giá', 'No price yet');
+  String get shownPrice => hasPrice ? money.shownPrice(priceRange) : say('Chưa có thông tin giá', 'Price unavailable');
 
   /// Thông tin còn thiếu được ghi dạng "[cần cập nhật]".
   bool get hasPhone => phone.isNotEmpty && !phone.startsWith('[');
@@ -461,7 +461,7 @@ const samplePlaces = [
         'Dịch vụ xe điện chở khách tham quan vòng quanh Đảo Lớn. '
         'Phù hợp gia đình có trẻ nhỏ, người lớn tuổi hoặc nhóm bạn. '
         'Tài xế kiêm hướng dẫn viên, dừng chụp ảnh tại các điểm đẹp. '
-        'Lộ trình: Cảng → Chùa Hang → Hang Câu → Đỉnh Thới Lới → Cổng Tò Vò.',
+        'Lộ trình: Cảng, Chùa Hang, Hang Câu, Đỉnh Thới Lới, Cổng Tò Vò.',
     tags: 'Có tài xế · Vòng quanh đảo · Gia đình',
     priceRange: '50.000 – 80.000đ / người',
     hours: '07:00 – 17:00',

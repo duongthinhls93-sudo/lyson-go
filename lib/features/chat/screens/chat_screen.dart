@@ -5,11 +5,15 @@ import '../../../core/services/language.dart';
 import '../../../core/theme/app_theme.dart';
 import '../data/chat_service.dart';
 import '../data/chat_knowledge.dart';
+import '../data/chat_session.dart';
+import '../../../core/widgets/language_switch.dart';
 import '../../../core/widgets/pressable.dart';
 import '../widgets/reply_bubble.dart';
 
 class ChatScreen extends StatefulWidget {
-  const ChatScreen({super.key});
+  /// Cuộc trò chuyện để hiện, mặc định là cuộc đang diễn ra trong app.
+  final ChatSession? session;
+  const ChatScreen({super.key, this.session});
 
   @override
   State<ChatScreen> createState() => _ChatScreenState();
@@ -18,19 +22,34 @@ class ChatScreen extends StatefulWidget {
 class _ChatScreenState extends State<ChatScreen> {
   final _controller = TextEditingController();
   final _scrollController = ScrollController();
-  final _chatService = ChatService();
   final _focusNode = FocusNode();
-  final List<ChatMessage> _messages = [];
+  late final ChatSession _session = widget.session ?? ChatSession.current;
+  List<ChatMessage> get _messages => _session.messages;
 
   /// Câu hỏi mới nhất, để câu trả lời dài vẫn hiện từ dòng đầu.
   final _lastAsked = GlobalKey();
-  bool _isTyping = false;
-  /// Null là chưa hỏi gì: hiện gợi ý mặc định theo thứ tiếng đang chọn.
-  List<String>? _suggestions;
-  List<String> get _currentSuggestions => _suggestions ?? defaultSuggestions;
+  bool get _isTyping => _session.typing;
+  List<String> get _currentSuggestions => _session.suggestions ?? defaultSuggestions;
+
+  @override
+  void initState() {
+    super.initState();
+    _session.addListener(_changed);
+    // Quay lại sau khi xem bản đồ: hiện ngay câu vừa hỏi, không cuộn từ đầu.
+    if (_messages.isNotEmpty) _showFromQuestion(jump: true);
+  }
+
+  void _changed() {
+    if (!mounted) return;
+    setState(() {});
+    // Đổi thứ tiếng giữa chừng: giữ nguyên chỗ khách đang đọc.
+    if (_session.translating) return;
+    _isTyping || _messages.isEmpty ? _scrollToBottom() : _showFromQuestion();
+  }
 
   @override
   void dispose() {
+    _session.removeListener(_changed);
     _controller.dispose();
     _scrollController.dispose();
     _focusNode.dispose();
@@ -38,34 +57,28 @@ class _ChatScreenState extends State<ChatScreen> {
   }
 
   void _sendMessage(String text) {
-    if (text.trim().isEmpty) return;
+    if (text.trim().isEmpty || _isTyping) return;
     _controller.clear();
-
-    setState(() {
-      _messages.add(ChatMessage.user(text.trim()));
-      _isTyping = true;
-      _suggestions = const [];
-    });
-    _scrollToBottom();
-
-    _chatService.getResponse(text.trim()).then((response) {
-      if (!mounted) return;
-      setState(() {
-        _isTyping = false;
-        _messages.add(response);
-        _suggestions = response.followUps.isNotEmpty ? response.followUps : null;
-      });
-      _showFromQuestion();
-    });
+    _session.ask(text);
   }
 
-  void _showFromQuestion() {
+  void _newChat() {
+    final undo = _session.clear();
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(
+        content: Text(say('Đã xoá cuộc trò chuyện', 'Chat cleared')),
+        action: SnackBarAction(label: say('Lấy lại', 'Undo'), onPressed: undo),
+      ));
+  }
+
+  void _showFromQuestion({bool jump = false}) {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final asked = _lastAsked.currentContext;
       if (!mounted) return;
       if (asked == null || !asked.mounted) return _scrollToBottom();
       Scrollable.ensureVisible(asked,
-          duration: (MediaQuery.maybeDisableAnimationsOf(context) ?? false) ? Duration.zero : const Duration(milliseconds: 300), curve: Curves.easeOut);
+          duration: jump || (MediaQuery.maybeDisableAnimationsOf(context) ?? false) ? Duration.zero : const Duration(milliseconds: 300), curve: Curves.easeOut);
     });
   }
 
@@ -103,19 +116,32 @@ class _ChatScreenState extends State<ChatScreen> {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
-                  Text(
-                    _isTyping
-                        ? say('Đang trả lời...', 'Typing...')
-                        : say('Trả lời từ dữ liệu trong app', 'Answers from the data in the app'),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: 12.5, color: _isTyping ? AppColors.green : AppColors.muted),
+                  // Chữ to: thu lại cho đủ câu, không cắt mất chữ "trợ lý".
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      _isTyping
+                          ? say('Đang trả lời...', 'Typing...')
+                          : say('Trợ lý tự động của Lý Sơn Go', 'Lý Sơn Go automated assistant'),
+                      style: TextStyle(fontSize: 12.5, color: _isTyping ? AppColors.green : AppColors.muted),
+                    ),
                   ),
                 ],
               ),
             ),
           ],
         ),
+        actions: [
+          const LanguageSwitch(short: true),
+          if (_messages.isNotEmpty)
+            IconButton(
+              tooltip: say('Trò chuyện mới, xoá nội dung hiện tại', 'New chat, clears this conversation'),
+              onPressed: _newChat,
+              icon: const Icon(LucideIcons.messageSquarePlus, size: 21),
+            )
+          else
+            const SizedBox(width: 8),
+        ],
       ),
       body: Column(
         children: [
@@ -135,7 +161,7 @@ class _ChatScreenState extends State<ChatScreen> {
               ),
             ),
           ),
-          if (_currentSuggestions.isNotEmpty) _buildSuggestions(),
+          if (_messages.isNotEmpty && _currentSuggestions.isNotEmpty) _buildSuggestions(),
           _buildInputBar(),
         ],
       ),
@@ -145,7 +171,7 @@ class _ChatScreenState extends State<ChatScreen> {
   Widget _buildWelcome() {
     return Column(
       children: [
-        const SizedBox(height: 40),
+        const SizedBox(height: 24),
         const AssistantBadge(size: 64),
         const SizedBox(height: 16),
         Text(
@@ -159,7 +185,15 @@ class _ChatScreenState extends State<ChatScreen> {
           style: TextStyle(fontSize: 14, color: AppColors.muted, height: 1.5),
           textAlign: TextAlign.center,
         ),
-        const SizedBox(height: 32),
+        const SizedBox(height: 20),
+        // Ba câu hỏi thử, xếp xuống hàng để thấy đủ cả ba.
+        Wrap(
+          alignment: WrapAlignment.center,
+          spacing: 8,
+          runSpacing: 8,
+          children: [for (final s in _currentSuggestions) _suggestion(s)],
+        ),
+        const SizedBox(height: 24),
         Container(
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
@@ -240,35 +274,30 @@ class _ChatScreenState extends State<ChatScreen> {
         padding: const EdgeInsets.symmetric(horizontal: 16),
         scrollDirection: Axis.horizontal,
         child: Row(
-          children: _currentSuggestions.map((s) {
-            return Padding(
-              padding: const EdgeInsets.only(right: 8),
-              child: Pressable(
-                onTap: () => _sendMessage(s),
-                child: Container(
-                  constraints: const BoxConstraints(minHeight: 44),
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    border: Border.all(color: AppColors.border),
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: Center(
-                    widthFactor: 1,
-                    heightFactor: 1,
-                    child: Text(
-                      s,
-                      style: TextStyle(fontSize: 13, color: AppColors.teal, fontWeight: FontWeight.w500),
-                    ),
-                  ),
-                ),
-              ),
-            );
-          }).toList(),
+          spacing: 8,
+          children: [for (final s in _currentSuggestions) _suggestion(s)],
         ),
       ),
     );
   }
+
+  Widget _suggestion(String s) => Pressable(
+        onTap: () => _sendMessage(s),
+        child: Container(
+          constraints: const BoxConstraints(minHeight: 48),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            border: Border.all(color: AppColors.border),
+            borderRadius: BorderRadius.circular(20),
+          ),
+          child: Center(
+            widthFactor: 1,
+            heightFactor: 1,
+            child: Text(s, style: const TextStyle(fontSize: 14, color: AppColors.teal, fontWeight: FontWeight.w600)),
+          ),
+        ),
+      );
 
   Widget _buildInputBar() {
     return Container(
@@ -300,11 +329,11 @@ class _ChatScreenState extends State<ChatScreen> {
             onTap: () => _sendMessage(_controller.text),
             label: say('Gửi câu hỏi', 'Send'),
             child: Container(
-              width: 44,
-              height: 44,
+              width: 48,
+              height: 48,
               decoration: BoxDecoration(
                 color: AppColors.teal,
-                borderRadius: BorderRadius.circular(22),
+                borderRadius: BorderRadius.circular(24),
               ),
               child: const Icon(LucideIcons.sendHorizontal, color: Colors.white, size: 20),
             ),

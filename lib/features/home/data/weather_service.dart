@@ -1,8 +1,12 @@
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
+import '../../../core/services/app_settings.dart';
 import '../../../core/services/language.dart';
 import '../../../core/services/storage_service.dart';
+
+/// Sóng cao nhất của một ngày. [date] dạng "2027-01-02".
+typedef WaveDay = ({String date, double max});
 
 class WeatherNow {
   final double temp;
@@ -16,6 +20,9 @@ class WeatherNow {
   final double? waveMax; // m, cao nhất trong ngày
   final DateTime fetchedAt;
 
+  /// Dự báo sóng 5 ngày, kể cả hôm nay. Trống khi chủ app chưa bật.
+  final List<WaveDay> waves;
+
   const WeatherNow({
     required this.temp,
     required this.tempMin,
@@ -27,6 +34,7 @@ class WeatherNow {
     required this.waveHeight,
     required this.waveMax,
     required this.fetchedAt,
+    this.waves = const [],
   });
 
   int get beaufort {
@@ -73,11 +81,11 @@ class WeatherNow {
     return say('Có mây', 'Cloudy');
   }
 
-  /// Sóng hoặc gió lớn: có thể ảnh hưởng tàu Sa Kỳ – Lý Sơn.
+  /// Sóng từ mức chủ app đặt, hoặc gió từ cấp 6. Chỉ để nhắc cẩn thận ở biển, không phải tin về tàu.
   bool get isRoughSea {
     final wave =
         [waveHeight ?? 0, waveMax ?? 0].reduce((a, b) => a > b ? a : b);
-    return wave >= 2.0 || beaufort >= 6;
+    return wave >= AppSettings.instance.roughWave || beaufort >= 6;
   }
 
   bool get isCalmSea => (waveMax ?? waveHeight ?? 9) < 1.25 && beaufort <= 4;
@@ -93,6 +101,7 @@ class WeatherNow {
         'waveHeight': waveHeight,
         'waveMax': waveMax,
         'fetchedAt': fetchedAt.toIso8601String(),
+        'waves': {for (final d in waves) d.date: d.max},
       };
 
   factory WeatherNow.fromJson(Map<String, dynamic> j) => WeatherNow(
@@ -106,6 +115,9 @@ class WeatherNow {
         waveHeight: (j['waveHeight'] as num?)?.toDouble(),
         waveMax: (j['waveMax'] as num?)?.toDouble(),
         fetchedAt: DateTime.parse(j['fetchedAt'] as String),
+        waves: [
+          for (final e in (j['waves'] as Map<String, dynamic>? ?? const {}).entries) (date: e.key, max: (e.value as num).toDouble()),
+        ],
       );
 }
 
@@ -142,6 +154,17 @@ class WeatherService {
     'timezone': 'Asia/Ho_Chi_Minh',
   });
 
+  /// Số liệu ECMWF trên đường tàu Sa Kỳ – Lý Sơn. Nguồn mặc định ở trên hay báo thấp hơn sóng thật.
+  static final _marineDaysUrl = Uri.https('marine-api.open-meteo.com', '/v1/marine', {
+    'latitude': '15.30',
+    'longitude': '108.98',
+    'current': 'wave_height',
+    'daily': 'wave_height_max',
+    'forecast_days': '5',
+    'models': 'ecmwf_wam025',
+    'timezone': 'Asia/Ho_Chi_Minh',
+  });
+
   static Future<Map<String, dynamic>?> _get(Uri url) async {
     try {
       final resp = await http.get(url).timeout(const Duration(seconds: 8));
@@ -160,7 +183,13 @@ class WeatherService {
       final daily = forecast['daily'] as Map<String, dynamic>;
       final mCur = marine?['current'] as Map<String, dynamic>?;
       final mDaily = marine?['daily'] as Map<String, dynamic>?;
+      final days = mDaily?['time'] as List? ?? const [], highs = mDaily?['wave_height_max'] as List? ?? const [];
       return WeatherNow(
+        waves: [
+          if (days.length > 1)
+            for (final (i, d) in days.indexed)
+              if (i < highs.length && highs[i] is num) (date: '$d', max: (highs[i] as num).toDouble()),
+        ],
         temp: (cur['temperature_2m'] as num).toDouble(),
         tempMin:
             ((daily['temperature_2m_min'] as List).first as num).toDouble(),
@@ -192,7 +221,12 @@ class WeatherService {
   }
 
   static Future<WeatherResult> load() async {
-    final results = await Future.wait([_get(_forecastUrl), _get(_marineUrl)]);
+    final more = featureOn(AppFeature.forecast);
+    final results = await Future.wait<Map<String, dynamic>?>([
+      _get(_forecastUrl),
+      // Nguồn mới hỏng thì dùng nguồn cũ, để vẫn có số liệu hôm nay.
+      more ? _get(_marineDaysUrl).then((m) => m ?? _get(_marineUrl)) : _get(_marineUrl),
+    ]);
     final forecast = results[0];
     final live = forecast == null ? null : parse(forecast, results[1]);
     if (live != null) {

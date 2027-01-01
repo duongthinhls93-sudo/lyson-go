@@ -1,3 +1,5 @@
+import '../../../core/services/app_settings.dart';
+import '../../../core/utils/bar_space.dart';
 import '../../../core/services/language.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -10,18 +12,22 @@ import '../../../core/widgets/empty_view.dart';
 import '../../../core/widgets/link_card.dart';
 import '../../home/widgets/link_rows.dart';
 import '../../../core/widgets/icon_tile.dart';
-import '../../../core/widgets/pill_tabs.dart';
 import '../../journey/widgets/journey_view.dart';
 import '../../../core/widgets/section_title.dart';
-import '../../passport/data/passport.dart';
-import '../../passport/screens/passport_screen.dart';
-import '../../trip/widgets/my_trip_card.dart';
+import '../../booking/data/ferry_service.dart';
+import '../../trip/data/departure.dart' show vnNow;
+import '../../trip/widgets/trip_menu.dart';
+import '../../trip/widgets/trip_view.dart';
 
 /// Tab Chuyến đi, gồm hai tab con: Chuyến đi và Hành trình.
 class ItineraryScreen extends StatefulWidget {
   /// Mở sẵn tab Hành trình.
   final bool journey;
-  const ItineraryScreen({super.key, this.journey = false});
+
+  /// Chỉ truyền vào khi kiểm thử.
+  final FerrySchedule? schedule;
+  final DateTime Function() now;
+  const ItineraryScreen({super.key, this.journey = false, this.schedule, this.now = vnNow});
 
   @override
   State<ItineraryScreen> createState() => _ItineraryScreenState();
@@ -49,13 +55,18 @@ class _ItineraryScreenState extends State<ItineraryScreen> {
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(18, 16, 18, 12),
-            child: PillTabs(
-              tabs: [
-                (LucideIcons.luggage, say('Chuyến đi', 'My trip')),
-                (LucideIcons.route, say('Hành trình', 'Journey')),
+            child: Row(
+              children: [
+                Expanded(
+                  child: _TabNames(
+                    [say('Chuyến đi', 'My trip'), say('Hành trình', 'Journey')],
+                    index: _tab,
+                    onChanged: (i) => setState(() => _tab = i),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                const TripMenu(),
               ],
-              index: _tab,
-              onChanged: (i) => setState(() => _tab = i),
             ),
           ),
           Expanded(child: _tab == 0 ? _buildTrip() : const JourneyView()),
@@ -68,24 +79,16 @@ class _ItineraryScreenState extends State<ItineraryScreen> {
     final filtered = _filtered;
     return ListView(
         key: const PageStorageKey('trip'),
-        padding: const EdgeInsets.fromLTRB(18, 0, 18, 100),
+        padding: EdgeInsets.fromLTRB(18, 0, 18, barSpace(context)),
         children: [
-          const MyTripCard(),
-          const SizedBox(height: 12),
-          ListenableBuilder(
-            listenable: Passport.instance,
-            builder: (context, _) => PassportProgress(
-              count: Passport.instance.stamps.length,
-              onTap: () => context.push('/passport'),
-            ),
-          ),
-          const SizedBox(height: 24),
-          SectionTitle(say('Lịch trình mẫu', 'Sample itineraries')),
+          TripView(schedule: widget.schedule, now: widget.now),
+          const SizedBox(height: 28),
+          SectionTitle(say('Lịch trình mẫu', 'Sample itineraries'), serif: true),
           const SizedBox(height: 12),
           _buildDurationFilter(),
           const SizedBox(height: 14),
           if (filtered.isEmpty) _buildEmptyFilter() else ...filtered.map(_buildItineraryCard),
-          LinkCard([assistantRow(context)]),
+          if (featureOn(AppFeature.assistant)) LinkCard([assistantRow(context)]),
         ],
       );
   }
@@ -168,5 +171,54 @@ class _ItineraryScreenState extends State<ItineraryScreen> {
       case 'budget': return LucideIcons.piggyBank;
       default: return LucideIcons.map;
     }
+  }
+}
+
+/// Tên hai tab con: tab đang mở chữ lớn và đậm, tab kia nhỏ và nhạt.
+class _TabNames extends StatelessWidget {
+  final List<String> names;
+  final int index;
+  final ValueChanged<int> onChanged;
+  const _TabNames(this.names, {required this.index, required this.onChanged});
+
+  static const _gap = 18.0;
+
+  @override
+  Widget build(BuildContext context) {
+    final scaler = MediaQuery.textScalerOf(context);
+    TextStyle style(int i, double k) =>
+        AppTheme.display((i == index ? 29 : 19) * k, color: i == index ? AppColors.ink : AppColors.muted);
+    return LayoutBuilder(
+      builder: (context, box) {
+        var width = 0.0;
+        for (final (i, text) in names.indexed) {
+          final p = TextPainter(
+            text: TextSpan(text: text, style: DefaultTextStyle.of(context).style.merge(style(i, 1))),
+            textScaler: scaler,
+            textDirection: TextDirection.ltr,
+          )..layout();
+          width += p.width;
+          p.dispose();
+        }
+        // Máy hẹp hoặc chữ phóng to: hai tên cùng nhỏ lại cho vừa, vùng bấm vẫn cao 48.
+        final room = box.maxWidth - _gap * names.length - 2;
+        final k = width > room ? room / width * 0.98 : 1.0;
+        return Row(
+          children: [
+            for (final (i, text) in names.indexed)
+              Pressable(
+                onTap: () => onChanged(i),
+                selected: i == index,
+                child: Container(
+                  height: 48,
+                  alignment: Alignment.centerLeft,
+                  padding: const EdgeInsets.only(right: _gap),
+                  child: Text(text, maxLines: 1, softWrap: false, style: style(i, k)),
+                ),
+              ),
+          ],
+        );
+      },
+    );
   }
 }

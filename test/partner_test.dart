@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -384,6 +385,39 @@ void main() {
           await show(t, const PlaceDetailScreen(placeId: 'h1'));
           expect(find.text('Hôm nay còn phòng'), findsOneWidget);
           expect(find.textContaining('350.000đ / đêm'), findsOneWidget);
+          expect(t.takeException(), isNull);
+        }));
+
+    testWidgets('sửa giá dở mà quay lại thì hỏi; rời trang lúc đang lưu không đóng nhầm trang trước', (t) => run(() async {
+          await signIn('coso@vidu.vn');
+          server.docs['partners/coso@vidu.vn'] = {
+            'fields': {
+              'places': {'stringValue': 'h1'}
+            }
+          };
+          await access.refresh();
+          await show(t, const PartnerScreen());
+          await t.tap(find.text('Sửa thông tin'));
+          await t.pumpAndSettle();
+          await t.enterText(find.byType(TextField).at(0), '350000');
+          await t.pump();
+          await t.binding.handlePopRoute();
+          await t.pumpAndSettle();
+          expect(find.text('Bạn chưa bấm Lưu'), findsOneWidget);
+          await t.tap(find.text('Ở lại'));
+          await t.pumpAndSettle();
+          // Rời trang khi lệnh lưu chưa xong; lưu xong đúng lúc trang còn đang trượt ra.
+          final slow = Completer<void>();
+          server.wait = slow.future;
+          await t.tap(find.text('Lưu'));
+          await t.pump();
+          t.state<NavigatorState>(find.byType(Navigator)).pop();
+          await t.pump(const Duration(milliseconds: 50));
+          server.wait = null;
+          slow.complete();
+          await t.pumpAndSettle();
+          expect(find.byType(PartnerScreen), findsOneWidget);
+          expect(placeById('h1')!.priceRange, '350.000đ / đêm');
           expect(t.takeException(), isNull);
         }));
 

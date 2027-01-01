@@ -7,6 +7,7 @@ import '../../../core/services/location_service.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/open_hours.dart';
 import '../../../core/utils/sun_times.dart';
+import '../../booking/data/ferry_service.dart';
 import '../../booking/data/places.dart';
 import '../../booking/screens/booking_screen.dart';
 import '../../map/data/map_data.dart';
@@ -21,8 +22,11 @@ import 'journey_card.dart';
 /// Các việc còn lại trong hôm nay, theo lịch app đã xếp.
 class TodayPlanCard extends StatelessWidget {
   final TripPlan? plan;
+
+  /// Lịch cảng, để báo chuyến nào hôm nay đang vướng tin ngừng tàu.
+  final FerrySchedule? schedule;
   final DateTime now;
-  const TodayPlanCard({super.key, required this.plan, required this.now});
+  const TodayPlanCard({super.key, required this.plan, this.schedule, required this.now});
 
   @override
   Widget build(BuildContext context) {
@@ -43,9 +47,9 @@ class TodayPlanCard extends StatelessWidget {
         ],
       );
     }
-    final ready = canSchedule(p);
+    final days = scheduleFor(p, schedule, now), ready = days.isNotEmpty;
     final minute = now.hour * 60 + now.minute;
-    final left = ready ? buildSchedule(p)[day].where((i) => i.end > minute).toList() : const <PlanItem>[];
+    final left = ready ? days[day].where((i) => i.end > minute).toList() : const <PlanItem>[];
     return JourneyCard(
       icon: LucideIcons.calendarDays,
       title: say('Lịch trình hôm nay', 'Today\'s plan'),
@@ -97,6 +101,8 @@ class TodayPlanCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(i.title, style: const TextStyle(fontSize: 14.5, height: 1.35, fontWeight: FontWeight.w600)),
+                if (i.alert.isNotEmpty)
+                  Text(i.alert, style: const TextStyle(fontSize: 13, height: 1.4, fontWeight: FontWeight.w600, color: AppColors.redText)),
                 if (current)
                   Text(say('Đang tới giờ này, đến ${clock(i.end)}', 'Now, until ${clock(i.end)}'),
                       style: const TextStyle(fontSize: 13, height: 1.4, color: AppColors.tealDark)),

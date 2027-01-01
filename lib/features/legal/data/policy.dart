@@ -8,7 +8,7 @@ import '../../../core/services/language.dart';
 /// Mỗi câu ở đây phải đúng với việc app thật sự làm. Thêm một nơi lưu, một thứ gửi đi
 /// hoặc một dịch vụ mới thì sửa luôn ở đây và đổi [policyUpdated].
 /// Quyền của khách theo Điều 4 Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15, hiệu lực 1/1/2026.
-final policyUpdated = DateTime(2026, 12, 28);
+final policyUpdated = DateTime(2027, 1, 1);
 
 class PolicyPart {
   final IconData icon;
@@ -172,9 +172,10 @@ List<PolicyPart> get termsParts => [
         say('Chủ app có thể sửa hoặc gỡ thông tin sai.', 'The app owner can correct or remove wrong information.'),
       ]),
       PolicyPart(LucideIcons.copyright, say('Nội dung và bản quyền', 'Content and copyright'), [
-        say('Bài về di tích, lịch sử và văn hoá dựa theo sách Địa chí huyện Lý Sơn (NXB Khoa học xã hội, 2024) và các nguồn ghi ở cuối bài.',
-            'Articles on monuments, history and culture are based on the book Địa chí huyện Lý Sơn (2024) and the sources listed under each article.'),
-        say('Ảnh lấy từ nguồn mở có ghi tác giả và giấy phép ngay dưới ảnh.', 'Photos from open sources show the author and the license under the photo.'),
+        say('Bài về di tích, lịch sử và văn hoá dựa theo sách Địa chí huyện Lý Sơn (NXB Khoa học xã hội, 2024) và các nguồn ghi ở trang Nguồn ảnh và bản quyền.',
+            'Articles on monuments, history and culture are based on the book Địa chí huyện Lý Sơn (2024) and the sources listed on the Photo and data credits page.'),
+        say('Ảnh lấy từ nguồn mở. Tác giả và giấy phép của từng ảnh ghi ở trang Nguồn ảnh và bản quyền.',
+            'Photos come from open sources. The author and license of each photo are on the Photo and data credits page.'),
         say('Bản đồ do app tự vẽ từ dữ liệu mở của những người đóng góp OpenStreetMap, Overture Maps Foundation và Google Open Buildings.',
             'The app draws its own map from open data by OpenStreetMap contributors, Overture Maps Foundation and Google Open Buildings.'),
         say('Lời thuyết minh do máy đọc.', 'The audio guides are read by a computer voice.'),

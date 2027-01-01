@@ -110,8 +110,8 @@ const englishTexts = <String, String>{
   'Giá rẻ · Gần cảng · Sửa xe miễn phí': 'Cheap · Near the port · Free repairs',
   'Xe điện tham quan đảo': 'Electric cart island tour',
   'Cảng Bến Đình, Đảo Lớn': 'Bến Đình port, main island',
-  'Dịch vụ xe điện chở khách tham quan vòng quanh Đảo Lớn. Phù hợp gia đình có trẻ nhỏ, người lớn tuổi hoặc nhóm bạn. Tài xế kiêm hướng dẫn viên, dừng chụp ảnh tại các điểm đẹp. Lộ trình: Cảng → Chùa Hang → Hang Câu → Đỉnh Thới Lới → Cổng Tò Vò.':
-      'Electric carts that take you around the main island. Good for families with small children, older people or groups of friends. The driver is also your guide and stops for photos at the best spots. Route: port → Chùa Hang → Hang Câu → Thới Lới Peak → Tò Vò Gate.',
+  'Dịch vụ xe điện chở khách tham quan vòng quanh Đảo Lớn. Phù hợp gia đình có trẻ nhỏ, người lớn tuổi hoặc nhóm bạn. Tài xế kiêm hướng dẫn viên, dừng chụp ảnh tại các điểm đẹp. Lộ trình: Cảng, Chùa Hang, Hang Câu, Đỉnh Thới Lới, Cổng Tò Vò.':
+      'Electric carts that take you around the main island. Good for families with small children, older people or groups of friends. The driver is also your guide and stops for photos at the best spots. Route: port, Chùa Hang, Hang Câu, Thới Lới Peak, Tò Vò Gate.',
   'Có tài xế · Vòng quanh đảo · Gia đình': 'With a driver · Around the island · Family',
   'Tỏi Lý Sơn': 'Lý Sơn garlic',
   'Tỏi nhiều tép và tỏi cô đơn': 'Garlic with many cloves, and single-clove garlic',
@@ -220,8 +220,8 @@ const englishTexts = <String, String>{
   'Mặc áo phao, không đi một mình. Kiểm tra kính lặn trước khi xuống nước. Không lặn khi mệt hoặc vừa uống rượu.':
       'Wear a life jacket and do not go alone. Check your mask before you get in the water. Do not dive when you are tired or have been drinking.',
   'Sóng điện thoại': 'Phone signal',
-  'Có nơi trên đảo sóng yếu hoặc mất sóng. Trước khi ra đảo, bạn mở tab Cá nhân, bấm "Tải về máy" để dùng bản đồ và thuyết minh khi mất mạng.':
-      'Some places on the island have a weak signal or none. Before you go, open the Profile tab and tap "Download" to use the map and audio guides offline.',
+  'Có nơi trên đảo sóng yếu hoặc mất sóng. Trước khi ra đảo, bạn mở tab Cá nhân, bấm nút bánh răng rồi bấm "Tải về máy" để dùng bản đồ và thuyết minh khi mất mạng.':
+      'Some places on the island have a weak signal or none. Before you go, open the Profile tab, tap the gear and then "Download" to use the map and audio guides offline.',
   'Thời tiết thay đổi': 'Changing weather',
   'Thời tiết biển thay đổi nhanh. Luôn kiểm tra dự báo trước khi đi Đảo Bé hoặc lặn. Mùa gió (tháng 9–11) sóng lớn, nhiều tour biển tạm dừng.':
       'The weather at sea changes fast. Always check the forecast before you go to Đảo Bé or go diving. In the windy season (September–November) waves are high and many sea tours stop.',
@@ -270,12 +270,11 @@ const englishTexts = <String, String>{
   'ATM & ngân hàng': 'ATMs and banks',
   'Agribank có chi nhánh và cây ATM trên Đảo Lớn. Máy có lúc hết tiền, nhất là cuối tuần và dịp lễ.':
       'Agribank has a branch and an ATM on the main island. It sometimes runs out of cash, mostly on weekends and holidays.',
-  'Trạm xăng': 'Gas stations',
-  'Cây xăng': 'Gas station',
+  'Trạm xăng': 'Fuel stations',
   'Cạnh ngã ba phía đông bắc núi Hòn Vung. Nên đổ đủ xăng trước khi đi vòng đảo.':
       'By the junction northeast of Hòn Vung mountain. Fill up before you ride around the island.',
-  'Trên Đảo Lớn có cây xăng, xem vị trí ở tab Bản đồ, nhóm Cây xăng. Đổ đầy bình trước khi đi vòng đảo.':
-      'There is gas on the main island. See where on the Map tab, under Gas stations. Fill up before you ride around the island.',
+  'Trên Đảo Lớn có trạm xăng, xem vị trí ở tab Bản đồ, nhóm Trạm xăng. Đổ đầy bình trước khi đi vòng đảo.':
+      'There is fuel on the main island. See where on the Map tab, under Fuel stations. Fill up before you ride around the island.',
   'Y tế': 'Medical care',
   'Trung tâm Y tế Quân dân y Lý Sơn nằm trên Đảo Lớn, xử lý được cấp cứu cơ bản. Ca nặng sẽ chuyển về đất liền bằng tàu hoặc trực thăng.':
       'The Lý Sơn military-civilian medical center is on the main island and can handle basic emergencies. Serious cases are taken to the mainland by boat or helicopter.',
@@ -345,7 +344,7 @@ const englishTexts = <String, String>{
   'Gọi chủ xe trước khi tự sửa. Nên lưu số chủ xe ngay lúc nhận xe.':
       "Call the owner before you repair anything. Save the owner's number when you pick up the bike.",
   'Chụp lại chỗ hỏng để hai bên dễ nói chuyện.': 'Take photos of the damage so it is easier to sort out later.',
-  'Đường tới cây xăng': 'Way to the gas station',
+  'Đường tới trạm xăng': 'Way to the fuel station',
   'Giá hoặc dịch vụ không như đã hẹn': 'Price or service not as agreed',
   'Nói chuyện với chủ cơ sở trước, đưa lại tin nhắn hoặc bảng giá đã hẹn.':
       'Talk to the owner first and show the messages or price list you agreed on.',
@@ -362,8 +361,8 @@ const englishTexts = <String, String>{
   'Mở Lịch tàu': 'Open Ferries',
   'Nhận tin khi tàu ngừng chạy': 'Get a message when ferries stop',
   'Tự báo khi đến gần điểm tham quan': 'Get told when you are near a sight',
-  'Mở tab Cá nhân, tìm ô "Báo khi gần điểm tham quan" rồi bật lên.':
-      'Open the Profile tab, find "Tell me when I am near a sight" and turn it on.',
+  'Mở tab Cá nhân, bấm "Thông báo lịch tàu", tìm ô "Báo khi gần điểm tham quan" rồi bật lên.':
+      'Open the Profile tab, tap "Ferry alerts", find "Tell me when I am near a sight" and turn it on.',
   'Điện thoại hỏi quyền thông báo và quyền vị trí thì chọn Cho phép.':
       'When your phone asks about notifications and location, choose Allow.',
   'Để app mở trên màn hình khi đi chơi. Tắt màn hình hoặc đóng app thì app không biết bạn đang ở đâu.':
@@ -372,17 +371,18 @@ const englishTexts = <String, String>{
       'When you get close to a place, the app tells you its name. Tap to read or listen. If you are riding, stop first.',
   'Mỗi nơi chỉ báo một lần trong 7 ngày. Muốn báo lại từ đầu thì tắt rồi bật lại.':
       'Each place is announced once in 7 days. To start over, turn it off and on again.',
-  'Mở tab Cá nhân, tìm ô "Báo khi tàu ngừng chạy" rồi bật lên.':
-      'Open the Profile tab, find "Tell me when ferries stop" and turn it on.',
+  'Mở tab Cá nhân, bấm "Thông báo lịch tàu", tìm ô "Báo khi tàu ngừng chạy" rồi bật lên.':
+      'Open the Profile tab, tap "Ferry alerts", find "Tell me when ferries stop" and turn it on.',
   'Điện thoại hỏi quyền thông báo thì chọn Cho phép.': 'When your phone asks about notifications, choose Allow.',
   'Trên iPhone, phải đưa app ra màn hình chính trước. Xem mục "Đưa app ra màn hình chính" trong Trợ giúp.':
       'On iPhone, add the app to your home screen first. See "Add the app to your home screen" in Help.',
   'Trên Android, nên đưa app ra màn hình chính để tin hiện dưới tên Lý Sơn Go thay cho tên trình duyệt.':
       'On Android, add the app to your home screen so alerts appear under Lý Sơn Go instead of your browser.',
-  'Mở tab Cá nhân': 'Open the Profile tab',
+  'Mở phần Thông báo': 'Open Alerts',
+  'Mở Cài đặt': 'Open Settings',
   'Dùng app khi mất mạng': 'Use the app offline',
-  'Lúc còn mạng khoẻ, mở tab Cá nhân, tìm ô "Dùng khi mất mạng".':
-      'While you have a good connection, open the Profile tab and find "Use offline".',
+  'Lúc còn mạng khoẻ, mở tab Cá nhân, bấm nút bánh răng, tìm ô "Dùng khi mất mạng".':
+      'While you have a good connection, open the Profile tab, tap the gear and find "Use offline".',
   'Chọn giọng đọc trong một bài nghe bất kỳ. App chỉ tải giọng bạn đang chọn.':
       'Choose a voice in any audio guide. The app downloads only the voice you have chosen.',
   'Bấm "Tải về máy" và giữ app mở tới khi xong.': 'Tap "Download" and keep the app open until it is done.',
@@ -420,8 +420,8 @@ const englishTexts = <String, String>{
   'Mở danh sách bài nghe': 'Open the audio guides',
   'Quét mã': 'Scan a code',
   'Đổi sang tiếng Anh (English)': 'Change the language',
-  'Bấm nút English trên ảnh đầu Trang chủ, cạnh chữ Dịch vụ, ở tab Cá nhân, hoặc ở góc trên trang điểm đến. Trên Bản đồ thì nằm trong nút bộ lọc.':
-      'Tap the language button on the photo at the top of Home, next to Services, on the Profile tab, or at the top of a sight page. On the Map it is inside the filter button.',
+  'Bấm nút English trên ảnh đầu Trang chủ, cạnh chữ Dịch vụ, trong Cài đặt (nút bánh răng ở tab Cá nhân), hoặc ở góc trên trang điểm đến. Trên Bản đồ thì nằm trong nút bộ lọc.':
+      'Tap the language button on the photo at the top of Home, next to Services, in Settings (the gear on the Profile tab), or at the top of a sight page. On the Map it is inside the filter button.',
   'Cả app đã có tiếng Anh, trừ các trang dành cho quản trị viên.':
       'The whole app is in English, except the pages for administrators.',
   'Bấm Tiếng Việt ở đúng chỗ đó để quay lại.': 'Tap Tiếng Việt in the same place to go back to Vietnamese.',
@@ -462,7 +462,7 @@ const englishTexts = <String, String>{
   'Đi về trong ngày, trải nghiệm nhanh': 'There and back in a day, a quick visit',
   'Tiết kiệm': 'Budget',
   'Khách ít thời gian, đi từ Quảng Ngãi': 'Short on time, coming from Quảng Ngãi',
-  'Tàu Sa Kỳ → Lý Sơn': 'Ferry Sa Kỳ → Lý Sơn',
+  'Tàu Sa Kỳ – Lý Sơn': 'Ferry Sa Kỳ – Lý Sơn',
   'Chuyến sớm nhất, có mặt trước 1 tiếng': 'The earliest ferry, be there 1 hour early',
   'Mua vé trước qua cangsaky.com.vn': 'Buy tickets ahead on cangsaky.com.vn',
   'Thuê xe máy tại cảng': 'Rent a motorbike at the port',
@@ -479,7 +479,7 @@ const englishTexts = <String, String>{
   'Mua tỏi và đặc sản': 'Buy garlic and specialties',
   'Tỏi cô đơn, hành Lý Sơn, rong biển': 'Single-clove garlic, Lý Sơn shallots, seaweed',
   'Hỏi rõ nguồn gốc, tránh tỏi giả': 'Ask where it was grown, beware of fake garlic',
-  'Tàu Lý Sơn → Sa Kỳ': 'Ferry Lý Sơn → Sa Kỳ',
+  'Tàu Lý Sơn – Sa Kỳ': 'Ferry Lý Sơn – Sa Kỳ',
   'Chuyến chiều, kiểm tra giờ trước': 'Afternoon ferry, check the time first',
   'Cần kiểm tra lại với cảng Sa Kỳ': 'Please check with Sa Kỳ port',
   'Vé tàu khứ hồi': 'Return ferry tickets',
@@ -587,7 +587,7 @@ const englishTexts = <String, String>{
   'Nhận phòng homestay': 'Check in at the homestay',
   'Gửi đồ, thuê xe máy': 'Drop your bags and rent a motorbike',
   'Vòng bờ Bắc Đảo Lớn': 'Along the north coast of the main island',
-  'Hang Câu → Chùa Hang → Cổng Tò Vò': 'Hang Câu → Chùa Hang → Tò Vò Gate',
+  'Hang Câu, Chùa Hang, Cổng Tò Vò': 'Hang Câu, Chùa Hang, Tò Vò Gate',
   'Thử gỏi tỏi và ốc biển': 'Try garlic salad and sea snails',
   'Tìm hiểu lịch sử oai hùng': 'Learn about a proud history',
   'Chùa Đục & Đỉnh Thới Lới': 'Chùa Đục & Thới Lới Peak',
@@ -681,6 +681,13 @@ const englishTexts = <String, String>{
   'Đảo Bé: tắm biển, ngắm san hô': 'Đảo Bé: swimming and coral',
   'Ca nô phụ thuộc thời tiết. Hỏi giờ chạy ở cảng từ hôm trước.':
       'Boats depend on the weather. Ask at the port for the times the day before.',
+  'Chỉ tắm khi biển êm. Hỏi người dân chỗ nước sâu.': 'Swim only when the sea is calm. Ask local people where it gets deep.',
+  'Hòn Đụn': 'Hòn Đụn',
+  'Đá núi lửa vụn và dễ trượt: đi giày kín, đừng đứng sát mép.': 'Loose volcanic rock. Wear closed shoes and stay back from the edge.',
+  'Làng bích họa An Bình': 'An Bình Mural Village',
+  'Tranh trên tường nhà dân: không vào sân khi chưa hỏi.': 'The paintings are on people\'s homes. Ask before you enter a yard.',
+  'Bãi Sau': 'Bãi Sau Beach',
+  'Chỉ tắm khi biển êm, không bơi một mình.': 'Swim only when the sea is calm, and never alone.',
   'Hỏi rõ giá theo kg trước khi mua.': 'Ask the price per kilo before you buy.',
   'Nơi thờ tự: mặc kín đáo, giữ yên lặng.': 'A place of worship: dress modestly and keep quiet.',
   'Hang Câu': 'Hang Câu Cave',

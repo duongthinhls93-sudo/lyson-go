@@ -64,7 +64,7 @@ class _PushOptInCardState extends State<PushOptInCard> {
       case PushState.unsupported:
         sub = say(
             'Trình duyệt này chưa nhận được thông báo. Trên iPhone: mở bằng Safari, '
-                'bấm Chia sẻ → "Thêm vào MH chính", rồi mở app từ biểu tượng đó.',
+                'bấm Chia sẻ, chọn "Thêm vào MH chính", rồi mở app từ biểu tượng đó.',
             'This browser cannot get alerts yet. On iPhone: open in Safari, tap Share, '
                 'then "Add to Home Screen", and open the app from that icon.');
       case PushState.blocked:

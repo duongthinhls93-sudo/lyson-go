@@ -274,7 +274,17 @@ enum LegState {
 
   /// Ngày đi đã qua.
   past,
+
+  /// Tàu của khách đã tới giờ chạy, không so với lịch cảng nữa.
+  left,
+
+  /// Như [left], nhưng cảng báo ngày này không xuất tàu. Có khi khách đã đi chuyến sáng rồi cảng
+  /// mới báo ngừng, nên chỉ nhắc, không kết luận là chuyến đi hỏng.
+  leftStopped,
   suspended,
+
+  /// Tàu đang ngừng, cảng chưa chắc ngày chạy lại: chuyến này có thể không chạy.
+  unsure,
 
   /// Có lịch, khách chưa chọn chuyến.
   open,
@@ -288,17 +298,25 @@ enum LegState {
 /// So chuyến khách đã chọn với lịch mới nhất của cảng.
 LegState checkLeg(FerrySchedule? schedule, String date, FerryLeg? leg, {required bool outbound, required String today}) {
   if (date.compareTo(today) < 0) return LegState.past;
-  final day = schedule?.days.where((d) => d.date == date).firstOrNull;
-  if (date == today && (schedule?.seaStatus.isSuspended ?? false)) return LegState.suspended;
+  final day = schedule?.dayOf(date), stop = schedule?.stopOn(date, today: today) ?? FerryStop.none;
+  if (stop == FerryStop.stopped) return LegState.suspended;
   if (day == null) return LegState.notPosted;
-  if (day.suspended) return LegState.suspended;
   final trips = legTrips(day, outbound: outbound);
   if (trips.isEmpty) return leg == null ? LegState.notPosted : LegState.changed;
-  if (leg == null) return LegState.open;
-  final same = trips.where(leg.matches).firstOrNull;
-  if (same == null) return LegState.changed;
+  final same = leg == null ? null : trips.where(leg.matches).firstOrNull;
+  if (leg != null && same == null) return LegState.changed;
+  if (stop == FerryStop.unsure) return LegState.unsure;
+  if (same == null) return LegState.open;
   return same.seats == 0 ? LegState.soldOut : LegState.ok;
 }
+
+/// Câu nhắc ngắn khi chuyến tàu đang vướng tin của cảng. Rỗng nếu không có gì.
+String legAlert(LegState state) => switch (state) {
+      LegState.suspended || LegState.leftStopped => say('Cảng báo không xuất tàu ngày này.', 'The port says no ferries on this day.'),
+      LegState.unsure => say('Tàu đang ngừng, chuyến này có thể không chạy.', 'Ferries have stopped, so this one may not run.'),
+      LegState.changed => say('Chuyến này không còn trong lịch cảng.', 'This ferry is no longer in the port schedule.'),
+      _ => '',
+    };
 
 List<FerryTrip> legTrips(FerryDay day, {required bool outbound}) =>
     day.ferries.where((f) => f.from == (outbound ? 'Sa Kỳ' : 'Lý Sơn')).toList()

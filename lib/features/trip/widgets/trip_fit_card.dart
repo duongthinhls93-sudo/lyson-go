@@ -8,6 +8,7 @@ import '../../booking/data/ferry_service.dart';
 import '../data/departure.dart';
 import '../data/trip_fit.dart';
 import '../data/trip_plan.dart';
+import '../data/trip_stay.dart';
 
 String _day(DateTime d) => dayMonth(d.day, d.month);
 
@@ -28,6 +29,18 @@ String problemText(TripPlan p, TripProblem problem) {
     case TripProblem.changedBack:
       return say('Tàu về ${p.back?.depart} bạn chọn không còn trong lịch cảng.',
           'Your ${p.back?.depart} ferry back is no longer in the port schedule.');
+    case TripProblem.noBoatOut:
+      return arrive != null
+          ? say('Tới đảo lúc $arrive thì khó còn ca nô sang Đảo Bé trong ngày. Chọn tàu sớm hơn, hoặc ngủ đêm đầu ở Đảo Lớn.',
+              'If you arrive at $arrive, there may be no boat left to Đảo Bé that day. Take an earlier ferry or sleep the first night on the main island.')
+          : say('Không có chuyến đi nào ngày ${_day(p.start)} tới kịp ca nô sang Đảo Bé. Ngủ đêm đầu ở Đảo Lớn thì hợp hơn.',
+              'No ferry on ${_day(p.start)} arrives in time for a boat to Đảo Bé. Sleeping the first night on the main island works better.');
+    case TripProblem.noBoatBack:
+      return leave != null
+          ? say('Tàu về lúc $leave quá sớm, sáng đó không kịp đi ca nô từ Đảo Bé về cảng. Chọn tàu trễ hơn, hoặc ngủ đêm cuối ở Đảo Lớn.',
+              'The $leave ferry is too early to get back from Đảo Bé that morning. Take a later ferry or sleep the last night on the main island.')
+          : say('Không có chuyến về nào ngày ${_day(p.end)} kịp cho người ngủ ở Đảo Bé. Ngủ đêm cuối ở Đảo Lớn thì hợp hơn.',
+              'No ferry back on ${_day(p.end)} works after a night on Đảo Bé. Sleeping the last night on the main island works better.');
     case TripProblem.tooShort:
       if (arrive != null && leave != null) {
         if (p.days == 1 && (minutesOf(leave) ?? 0) <= (minutesOf(arrive) ?? 0)) {
@@ -79,6 +92,7 @@ class TripFitCard extends StatelessWidget {
   }
 
   Widget _time() {
+    final byBoat = nightsOnSmallIsland(plan).contains(true);
     final onIsland = (minutesOf(plan.back!.depart) ?? 0) - (minutesOf(plan.out!.arrive) ?? 0);
     return _box(
       icon: LucideIcons.clock,
@@ -89,8 +103,8 @@ class TripFitCard extends StatelessWidget {
               ? say(
                   'Ở đảo ${spell(Duration(minutes: onIsland))}, đã trừ $settleMinutes phút nhận xe và $portMinutes phút có mặt sớm ở cảng.',
                   '${spell(Duration(minutes: onIsland))} on the island, minus $settleMinutes min to pick up your ride and $portMinutes min at the port.')
-              : say('Chỉ tính lúc trời sáng của cả ${plan.days} ngày, đã trừ giờ nhận phòng và giờ ra cảng.',
-                  'Daylight hours over ${plan.days} days, minus check-in and time at the port.'),
+              : say('Chỉ tính lúc trời sáng của cả ${plan.days} ngày, đã trừ lúc mới tới đảo${byBoat ? ', giờ ca nô Đảo Bé' : ''} và giờ ra cảng.',
+                  'Daylight hours over ${plan.days} days, minus settling in${byBoat ? ', the boats to Đảo Bé' : ''} and time at the port.'),
           style: const TextStyle(fontSize: 13, height: 1.5, color: AppColors.textSecondary),
         ),
       ],
@@ -98,17 +112,27 @@ class TripFitCard extends StatelessWidget {
   }
 
   Widget _problem(BuildContext context, TripProblem problem) {
-    final suspended = problem == TripProblem.suspendedOut || problem == TripProblem.suspendedBack;
-    final best = suspended ? null : bestFerries(plan, schedule, now);
+    final best = problem.suspended ? null : bestFerries(plan, schedule, now);
     final longer = problem == TripProblem.tooShort ? longerTrip(plan, schedule, now) : null;
     return _box(
       alert: true,
       icon: LucideIcons.triangleAlert,
-      title: problem == TripProblem.tooShort
+      title: problem == TripProblem.noBoatOut || problem == TripProblem.noBoatBack
+          ? say('Không kịp ca nô Đảo Bé', 'The Đảo Bé boat does not fit')
+          : problem == TripProblem.tooShort
           ? say('Không đủ thời gian trên đảo', 'Not enough time on the island')
           : say('Chuyến đi này chưa thực hiện được', 'This trip cannot go ahead yet'),
       children: [
         Text(problemText(plan, problem), style: const TextStyle(fontSize: 14, height: 1.5, color: AppColors.redText)),
+        if (problem.suspended && schedule?.seaStatus.resume != null)
+          Text(say('Dự kiến chạy lại: ${schedule!.seaStatus.resume}', 'Expected to run again: ${schedule!.seaStatus.resume}'),
+              style: const TextStyle(fontSize: 14, height: 1.5, fontWeight: FontWeight.w600, color: AppColors.redText)),
+        if (problem == TripProblem.noBoatOut || problem == TripProblem.noBoatBack)
+          Text(hasBoatTimes
+              ? '${say('Giờ ca nô.', 'Boat times.')} $boatTimesText ${say('Hỏi lại ở bến.', 'Check at the pier.')}'
+              : say('App chưa có giờ ca nô chính thức nên tính khoảng ${clock(firstBoat)} đến ${clock(lastBoat)}. Hỏi lại ở bến.',
+              'The app has no official boat times, so it assumes ${clock(firstBoat)} to ${clock(lastBoat)}. Ask at the pier.'),
+              style: const TextStyle(fontSize: 13, height: 1.5, color: AppColors.textSecondary)),
         if (best != null) _choice(best, primary: true),
         if (longer != null) _choice(longer, primary: best == null),
         if (best == null && longer == null)
@@ -116,7 +140,9 @@ class TripFitCard extends StatelessWidget {
             padding: const EdgeInsets.only(top: 12),
             child: ElevatedButton(
               onPressed: () => context.push('/trip/edit'),
-              child: Text(say('Đổi ngày đi', 'Change dates')),
+              child: Text(problem == TripProblem.suspendedBack
+                  ? say('Đổi ngày về', 'Change dates')
+                  : say('Đổi ngày đi', 'Change dates')),
             ),
           ),
       ],

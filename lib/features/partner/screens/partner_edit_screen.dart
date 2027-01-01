@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import '../../../core/services/account.dart';
 import '../../../core/services/firebase_rest.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/utils/close_page.dart';
+import '../../../core/widgets/unsaved_guard.dart';
 import '../../booking/data/places.dart';
 import '../../booking/data/sample_places.dart';
 import '../data/partner_access.dart';
@@ -18,8 +20,17 @@ class PartnerEditScreen extends StatefulWidget {
 
 class _PartnerEditScreenState extends State<PartnerEditScreen> {
   late final _input = PlaceInfoInput(widget.place);
+  late final _before = _typed;
   bool _busy = false;
   String? _error;
+
+  String get _typed => '${_input.read(widget.place.category)}';
+
+  @override
+  void initState() {
+    super.initState();
+    _before;
+  }
 
   @override
   void dispose() {
@@ -34,7 +45,7 @@ class _PartnerEditScreenState extends State<PartnerEditScreen> {
       _busy = true;
       _error = null;
     });
-    final navigator = Navigator.of(context), messenger = ScaffoldMessenger.of(context);
+    final messenger = ScaffoldMessenger.of(context);
     // Tình trạng có thể vừa đổi ở trang trước, nên lấy bản mới nhất.
     final now = infoOf(placeById(widget.place.id) ?? widget.place);
     try {
@@ -43,7 +54,7 @@ class _PartnerEditScreenState extends State<PartnerEditScreen> {
         {...placeInfo(status: now['status'] as String, statusAt: now['status_at'] as String), ..._input.read(category)},
         await Account.instance.idToken(),
       );
-      navigator.pop();
+      if (mounted) closePage(context);
       messenger.showSnackBar(
           const SnackBar(content: Text('Đã lưu. Khách mở app sẽ thấy.'), backgroundColor: AppColors.green));
     } on FirebaseRestException catch (e) {
@@ -54,7 +65,13 @@ class _PartnerEditScreenState extends State<PartnerEditScreen> {
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
+  Widget build(BuildContext context) => UnsavedGuard(
+        fields: _input.changes,
+        changed: () => !_busy && _typed != _before,
+        child: _page(),
+      );
+
+  Widget _page() => Scaffold(
         appBar: AppBar(title: const Text('Sửa thông tin')),
         body: SafeArea(
           child: ListView(

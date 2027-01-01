@@ -9,6 +9,7 @@ import '../../trip/data/departure.dart';
 import '../../trip/data/trip_fit.dart';
 import '../../trip/data/trip_plan.dart';
 import '../../trip/widgets/reminder_sheet.dart';
+import '../../trip/widgets/trip_fit_card.dart' show problemText;
 import '../data/trip_stage.dart';
 import 'journey_card.dart';
 
@@ -32,9 +33,7 @@ class CountdownCard extends StatelessWidget {
     return !d.blocked && now.isBefore(d.portAt) ? d : null;
   }
 
-  LegState _state({required bool outbound}) => checkLeg(
-      schedule, isoDate(outbound ? plan.start : plan.end), outbound ? plan.out : plan.back,
-      outbound: outbound, today: isoDate(now));
+  LegState _state({required bool outbound}) => legState(plan, schedule, now, outbound: outbound);
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +41,7 @@ class CountdownCard extends StatelessWidget {
     final range = plan.days == 1
         ? dayMonth(plan.start.day, plan.start.month)
         : '${dayMonth(plan.start.day, plan.start.month)} – ${dayMonth(plan.end.day, plan.end.month)}';
-    final wrong = tripProblem(plan, schedule, now) == TripProblem.tooShort;
+    final problem = tripProblem(plan, schedule, now);
     return JourneyCard(
       icon: LucideIcons.calendarClock,
       title: daysUntil(plan.start, now) == 0 ? say('Hôm nay ra đảo', 'Today is the day') : say('Chuyến đi của bạn', 'Your trip'),
@@ -58,10 +57,12 @@ class CountdownCard extends StatelessWidget {
           ),
         const SizedBox(height: 10),
         for (final outbound in [true, false]) _leg(outbound),
-        if (wrong)
+        if (problem != null && problem.wrongTimes)
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
-            child: Text(say('Giờ hai chuyến tàu không hợp nhau, bạn cần đổi chuyến.', 'These ferry times do not work together. Please change one.'),
+            child: Text(problem == TripProblem.tooShort
+                ? say('Giờ hai chuyến tàu không hợp nhau, bạn cần đổi chuyến.', 'These ferry times do not work together. Please change one.')
+                : problemText(plan, problem),
                 style: const TextStyle(fontSize: 14, height: 1.45, fontWeight: FontWeight.w600, color: AppColors.redText)),
           ),
         Text(say('Cần kiểm tra lại với cảng Sa Kỳ trước khi đi.', 'Please check with Sa Kỳ port before you travel.'),
@@ -94,7 +95,9 @@ class CountdownCard extends StatelessWidget {
     final state = _state(outbound: outbound);
     final (icon, color, text) = switch (state) {
       LegState.ok => (LucideIcons.circleCheck, AppColors.greenDark, say('Có trong lịch cảng', 'In the port schedule')),
-      LegState.suspended => (LucideIcons.triangleAlert, AppColors.redText, say('Cảng báo không xuất tàu', 'The port says no ferries')),
+      LegState.suspended || LegState.leftStopped => (LucideIcons.triangleAlert, AppColors.redText, say('Cảng báo không xuất tàu', 'The port says no ferries')),
+      LegState.unsure => (LucideIcons.triangleAlert, AppColors.amber, say('Tàu đang ngừng, chuyến này có thể không chạy', 'Ferries have stopped, this one may not run')),
+      LegState.left => (LucideIcons.clock, AppColors.muted, say('Đã qua giờ tàu chạy', 'The departure time has passed')),
       LegState.changed => (LucideIcons.triangleAlert, AppColors.redText, say('Không còn trong lịch cảng, cần đổi chuyến', 'No longer in the schedule, please change')),
       LegState.soldOut => (LucideIcons.triangleAlert, AppColors.redText, say('Đã hết chỗ. Có vé rồi thì không sao', 'Sold out. Fine if you have a ticket')),
       LegState.open => (LucideIcons.circleDashed, AppColors.peachText, say('Cảng đã có lịch, bạn chọn chuyến nhé', 'Times are posted, please choose a ferry')),

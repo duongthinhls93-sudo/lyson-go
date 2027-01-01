@@ -100,7 +100,7 @@ void main() {
       expect(route('dat chuong nhac gio ra cang'), '/booking?seg=tau');
       expect(route('cách dùng app'), '/help');
       expect(route('tôi bị mất ví'), '/map?point=util_police');
-      expect(route('mất mạng có dùng được không'), '/account');
+      expect(route('mất mạng có dùng được không'), '/settings');
       // Câu hỏi cũ không bị đổi câu trả lời.
       expect(route('lịch tàu hôm nay'), '/booking?seg=tau');
       expect(ChatService.findEntry('tàu ngừng chạy thì sao')?.live, LiveTopic.ferry);
@@ -180,7 +180,7 @@ void main() {
     for (final f in Directory('lib').listSync(recursive: true).whereType<File>()) {
       expect(f.readAsStringSync(), isNot(contains('//tile.openstreetmap')), reason: f.path);
     }
-    expect(File('lib/features/map/screens/map_screen.dart').readAsStringSync(), contains('© OpenStreetMap contributors, Overture Maps'));
+    expect(File('lib/features/map/widgets/map_credit.dart').readAsStringSync(), contains('© OpenStreetMap contributors, Overture Maps'));
     // Màu nền ngoài các mảnh phải trùng màu biển trong hình.
     expect(IslandMap.sea, const Color(0xFFB9DFE3));
     expect(File('tools/map/draw_map.js').readAsStringSync(), contains("sea: '#B9DFE3'"));

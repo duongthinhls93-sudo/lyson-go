@@ -4,6 +4,8 @@ import '../../features/home/screens/home_screen.dart';
 import '../../features/map/screens/map_screen.dart';
 import '../../features/booking/screens/booking_screen.dart';
 import '../../features/itinerary/screens/itinerary_screen.dart';
+import '../../features/account/screens/alerts_screen.dart';
+import '../../features/account/screens/settings_screen.dart';
 import '../../features/account/screens/account_screen.dart';
 import '../../features/booking/screens/place_detail_screen.dart';
 import '../../features/chat/screens/chat_screen.dart';
@@ -11,6 +13,11 @@ import '../../features/auth/screens/login_screen.dart';
 import '../../features/admin/screens/admin_dashboard.dart';
 import '../../features/account/screens/profile_screen.dart';
 import '../../features/admin/screens/admin_people_screen.dart';
+import '../../features/admin/screens/admin_push_screen.dart';
+import '../../features/admin/screens/admin_info_screen.dart';
+import '../../features/admin/screens/admin_features_screen.dart';
+import '../../features/admin/screens/admin_plans_screen.dart';
+import '../services/app_settings.dart';
 import '../../features/admin/screens/admin_partners_screen.dart';
 import '../../features/admin/screens/admin_place_screen.dart';
 import '../../features/admin/screens/admin_places_screen.dart';
@@ -20,9 +27,11 @@ import '../../features/partner/screens/partner_screen.dart';
 import '../../features/home/screens/search_screen.dart';
 import '../../features/itinerary/screens/itinerary_detail_screen.dart';
 import '../../features/handbook/screens/handbook_screen.dart';
+import '../../features/legal/screens/credits_screen.dart';
 import '../../features/legal/screens/policy_screen.dart';
 import '../../features/help/screens/help_screen.dart';
 import '../widgets/app_shell.dart';
+import 'browser_back.dart';
 import '../../features/sights/data/sights.dart';
 import '../../features/sights/screens/sight_detail_screen.dart';
 import '../../features/sights/screens/sight_panorama_screen.dart';
@@ -38,33 +47,44 @@ import '../../features/passport/screens/passport_screen.dart';
 import '../../features/reviews/screens/review_screen.dart';
 import '../../features/trip/screens/trip_edit_screen.dart';
 import '../../features/specialty/screens/specialty_screen.dart';
+import '../../features/trip/screens/trip_ferries_screen.dart';
 import '../../features/trip/screens/trip_money_screen.dart';
 import '../../features/trip/screens/trip_screen.dart';
 import '../../features/trip/screens/trip_share_screen.dart';
 
 final _rootNavigatorKey = GlobalKey<NavigatorState>();
+final _openRoutes = OpenRoutes();
+
+/// Bộ chia trang của app, đã nối với nút Back của trình duyệt.
+final appRouterConfig = RouterConfig<Object>(
+  routerDelegate: appRouter.routerDelegate,
+  routeInformationParser: appRouter.routeInformationParser,
+  routeInformationProvider: BrowserBack(appRouter.routeInformationProvider, root: _rootNavigatorKey, open: _openRoutes),
+  backButtonDispatcher: appRouter.backButtonDispatcher,
+);
 
 final appRouter = GoRouter(
   navigatorKey: _rootNavigatorKey,
+  observers: [_openRoutes.observer()],
   initialLocation: '/home',
   errorBuilder: (_, __) => const NotFoundView(),
   routes: [
     StatefulShellRoute.indexedStack(
       builder: (context, state, shell) => AppShell(navigationShell: shell),
       branches: [
-        StatefulShellBranch(routes: [
+        StatefulShellBranch(observers: [_openRoutes.observer()], routes: [
           GoRoute(path: '/home', builder: (_, __) => const HomeScreen()),
         ]),
-        StatefulShellBranch(routes: [
+        StatefulShellBranch(observers: [_openRoutes.observer()], routes: [
           GoRoute(path: '/map', builder: (_, __) => const MapScreen()),
         ]),
-        StatefulShellBranch(routes: [
+        StatefulShellBranch(observers: [_openRoutes.observer()], routes: [
           GoRoute(path: '/booking', builder: (_, __) => const BookingScreen()),
         ]),
-        StatefulShellBranch(routes: [
+        StatefulShellBranch(observers: [_openRoutes.observer()], routes: [
           GoRoute(path: '/itinerary', builder: (_, __) => const ItineraryScreen()),
         ]),
-        StatefulShellBranch(routes: [
+        StatefulShellBranch(observers: [_openRoutes.observer()], routes: [
           GoRoute(path: '/account', builder: (_, __) => const AccountScreen()),
         ]),
       ],
@@ -95,13 +115,23 @@ final appRouter = GoRouter(
       parentNavigatorKey: _rootNavigatorKey,
       path: '/sight/:id/360',
       // Nơi chưa có ảnh 360° thì về trang của nơi đó.
-      redirect: (_, state) => sightById(state.pathParameters['id']!)?.panorama == null ? '/sight/${state.pathParameters['id']}' : null,
+      redirect: (_, state) => sightById(state.pathParameters['id']!)?.panorama == null || !featureOn(AppFeature.panorama) ? '/sight/${state.pathParameters['id']}' : null,
       builder: (_, state) => SightPanoramaScreen(id: state.pathParameters['id']!),
     ),
     GoRoute(
       parentNavigatorKey: _rootNavigatorKey,
       path: '/sights',
       builder: (_, __) => const SightListScreen(),
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
+      path: '/settings',
+      builder: (_, __) => const SettingsScreen(),
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
+      path: '/alerts',
+      builder: (_, __) => const AlertsScreen(),
     ),
     GoRoute(
       parentNavigatorKey: _rootNavigatorKey,
@@ -151,6 +181,11 @@ final appRouter = GoRouter(
       parentNavigatorKey: _rootNavigatorKey,
       path: '/trip',
       builder: (_, __) => const TripScreen(),
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
+      path: '/trip/ferries',
+      builder: (_, __) => const TripFerriesScreen(),
     ),
     GoRoute(
       parentNavigatorKey: _rootNavigatorKey,
@@ -211,7 +246,14 @@ final appRouter = GoRouter(
     ),
     GoRoute(
       parentNavigatorKey: _rootNavigatorKey,
+      path: '/credits',
+      builder: (_, s) => CreditsScreen(of: s.uri.queryParameters['of']),
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
       path: '/chat',
+      // Chủ app đang tắt trợ lý: đường dẫn cũ về Trang chủ.
+      redirect: (_, __) => featureOn(AppFeature.assistant) ? null : '/home',
       builder: (_, __) => const ChatScreen(),
     ),
     GoRoute(
@@ -233,6 +275,26 @@ final appRouter = GoRouter(
       parentNavigatorKey: _rootNavigatorKey,
       path: '/admin/people',
       builder: (_, __) => const AdminPeopleScreen(),
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
+      path: '/admin/push',
+      builder: (_, __) => const AdminPushScreen(),
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
+      path: '/admin/info',
+      builder: (_, __) => const AdminInfoScreen(),
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
+      path: '/admin/features',
+      builder: (_, __) => const AdminFeaturesScreen(),
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
+      path: '/admin/plans',
+      builder: (_, __) => const AdminPlansScreen(),
     ),
     GoRoute(
       parentNavigatorKey: _rootNavigatorKey,

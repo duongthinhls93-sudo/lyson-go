@@ -110,7 +110,7 @@ const knowledgeBase = [
     answer: 'Nếu tàu tạm dừng và bạn chưa về được:\n\n'
         '• Hỏi nơi đang ở về việc ở thêm đêm\n'
         '• Gọi cảng để hỏi đổi hoặc trả vé\n'
-        '• Bật "Báo khi tàu ngừng chạy" ở tab Cá nhân để nhận tin mới\n'
+        '• Bật "Báo khi tàu ngừng chạy" ở tab Cá nhân, mục Thông báo lịch tàu, để nhận tin mới\n'
         '• Không thuê tàu cá hoặc ca nô nhỏ để vượt biển',
     route: '/booking?seg=tau',
     followUps: ['Lịch tàu hôm nay', 'Số khẩn cấp'],
@@ -120,7 +120,7 @@ const knowledgeBase = [
           '\n'
           '• Ask the place where you are staying about extra nights\n'
           '• Call the port to ask about changing or returning your ticket\n'
-          '• Turn on "Tell me when ferries stop" on the Profile tab to get news\n'
+          '• Turn on "Tell me when ferries stop" on the Profile tab, under Ferry alerts, to get news\n'
           '• Do not hire a fishing boat or a small speedboat to cross the sea',
       followUps: ['Ferry times today', 'Emergency numbers'],
     ),
@@ -296,7 +296,7 @@ const knowledgeBase = [
     route: '/booking?seg=stay',
     followUps: ['Thuê xe máy ở đâu?', 'Lần đầu đến Lý Sơn'],
     english: (
-      keywords: ['homestay', 'homestays', 'hotel', 'hotels', 'room', 'rooms', 'place to stay', 'places to stay', 'where to stay', 'accommodation', 'sleep', 'book a room', 'stay overnight'],
+      keywords: ['homestay', 'homestays', 'hotel', 'hotels', 'room', 'rooms', 'place to stay', 'places to stay', 'where to stay', 'stays', 'accommodation', 'sleep', 'book a room', 'stay overnight'],
       answer: '',
       followUps: ['Where can I rent a motorbike?', 'First time on Lý Sơn'],
     ),
@@ -556,23 +556,15 @@ final helpEntries = [
 List<String> get defaultSuggestions => AppLanguage.english ? englishSuggestions : vietnameseSuggestions;
 
 const englishSuggestions = [
-  'Ferry times today',
-  'First time on Lý Sơn',
-  'Places to eat',
-  'Đảo Bé tour',
-  'Where can I rent a motorbike?',
-  'What should I see on the island?',
-  'How to use the app',
+  'How do I get to Đảo Bé?',
+  'Plan a two-day trip with one overnight stay',
+  'Find stays on Đảo Lớn',
 ];
 
 const vietnameseSuggestions = [
-  'Lịch tàu hôm nay',
-  'Lần đầu đến Lý Sơn',
-  'Quán ăn trên đảo',
-  'Tour Đảo Bé',
-  'Thuê xe máy ở đâu?',
-  'Đi đâu trên đảo?',
-  'Cách dùng app',
+  'Đi Đảo Bé bằng gì?',
+  'Lên lịch 2 ngày 1 đêm',
+  'Tìm chỗ ở trên Đảo Lớn',
 ];
 
 Reply _fuel(Question _) => fuelReply();

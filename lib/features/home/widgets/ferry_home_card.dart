@@ -2,17 +2,33 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../core/services/language.dart';
 import '../../../core/services/app_refresh.dart';
+import '../../../core/data/contacts.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/utils/contact.dart';
 import '../../../core/widgets/pressable.dart';
 import '../../booking/data/ferry_service.dart';
 import '../../booking/screens/booking_screen.dart';
 import '../../ferry/widgets/suspended_day_notice.dart';
 
+/// Trang chủ có hai chỗ dành cho tàu: ngay dưới ô tìm khi cảng báo ngừng hay đổi lịch, và bên dưới khi bình thường.
+/// Mỗi lúc chỉ một chỗ hiện, để cùng một tin không lặp lại.
+enum FerrySlot { any, alert, normal }
+
+/// Cảng đang có điều phải báo cho khách: ngừng tàu hoặc đổi lịch.
+bool ferryAlert(FerrySchedule s, DateTime vnNow) {
+  final today = vnNow.toIso8601String().substring(0, 10);
+  return !s.seaStatus.isOk || s.stopOn(today, today: today) == FerryStop.stopped;
+}
+
 /// Tình hình tàu hôm nay, gọn trong một thẻ. Bấm để xem lịch tàu.
 class FerryHomeCard extends StatefulWidget {
   /// true: tàu ra đảo. false: tàu về đất liền.
   final bool outbound;
-  const FerryHomeCard({super.key, this.outbound = true});
+  final FerrySlot slot;
+
+  /// Khoảng trống bên dưới, chỉ có khi thẻ hiện.
+  final double gap;
+  const FerryHomeCard({super.key, this.outbound = true, this.slot = FerrySlot.any, this.gap = 0});
 
   @override
   State<FerryHomeCard> createState() => _FerryHomeCardState();
@@ -40,7 +56,15 @@ class _FerryHomeCardState extends State<FerryHomeCard> {
   }
 
   @override
-  Widget build(BuildContext context) => FerryHomeCardView(schedule: _schedule, outbound: widget.outbound);
+  Widget build(BuildContext context) {
+    final s = _schedule;
+    final alert = s != null && ferryAlert(s, DateTime.now().toUtc().add(const Duration(hours: 7)));
+    if (widget.slot == FerrySlot.alert && !alert || widget.slot == FerrySlot.normal && alert) return const SizedBox.shrink();
+    return Padding(
+      padding: EdgeInsets.only(bottom: widget.gap),
+      child: FerryHomeCardView(schedule: s, outbound: widget.outbound, urgent: widget.slot == FerrySlot.alert),
+    );
+  }
 }
 
 class FerryHomeCardView extends StatelessWidget {
@@ -49,7 +73,10 @@ class FerryHomeCardView extends StatelessWidget {
   /// Giờ Việt Nam hiện tại, chỉ truyền vào khi kiểm thử.
   final DateTime? now;
   final bool outbound;
-  const FerryHomeCardView({super.key, required this.schedule, this.now, this.outbound = true});
+
+  /// Đứng đầu Trang chủ: nói thêm ngày, chiều nào, nguồn tin, và có nút gọi cảng.
+  final bool urgent;
+  const FerryHomeCardView({super.key, required this.schedule, this.now, this.outbound = true, this.urgent = false});
 
   DateTime get _vnNow => now ?? DateTime.now().toUtc().add(const Duration(hours: 7));
 
@@ -60,24 +87,57 @@ class FerryHomeCardView extends StatelessWidget {
     return dayMonth(int.parse(m[1]!), int.parse(m[2]!));
   }
 
+  /// "Ngày 28/12" hoặc "Từ 28/12 đến 30/12": những ngày liền nhau cảng báo không xuất tàu, tính từ hôm nay.
+  String? _stoppedDays(FerrySchedule s) {
+    final vn = _vnNow, today = vn.toIso8601String().substring(0, 10);
+    DateTime at(int n) => DateTime.utc(vn.year, vn.month, vn.day + n);
+    bool stopped(int n) => s.stopOn(at(n).toIso8601String().substring(0, 10), today: today) == FerryStop.stopped;
+    var n = 0;
+    while (n < 14 && stopped(n)) {
+      n++;
+    }
+    if (n == 0) return null;
+    final first = at(0), last = at(n - 1), from = dayMonth(first.day, first.month), to = dayMonth(last.day, last.month);
+    return n == 1 ? say('ngày $from', 'on $from') : say('từ $from đến hết $to', 'from $from to $to');
+  }
+
+  /// Chiều tàu, ngày, và nơi lấy tin.
+  List<String> _facts(FerrySchedule s) {
+    final days = _stoppedDays(s);
+    final at = s.seaStatus.updatedTime?.toUtc().add(const Duration(hours: 7));
+    final time = at == null ? null : '${'${at.hour}'.padLeft(2, '0')}:${'${at.minute}'.padLeft(2, '0')}';
+    return [
+      days == null
+          ? say('Tuyến Sa Kỳ – Lý Sơn', 'Sa Kỳ – Lý Sơn route')
+          : say('Cả hai chiều Sa Kỳ – Lý Sơn, $days', 'Both ways between Sa Kỳ and Lý Sơn, $days'),
+      time == null
+          ? say('Nguồn: cảng Sa Kỳ', 'Source: Sa Kỳ port')
+          : say('Nguồn: cảng Sa Kỳ, tin lúc $time ngày ${dayMonth(at!.day, at.month)}',
+              'Source: Sa Kỳ port, $time on ${dayMonth(at.day, at.month)}'),
+    ];
+  }
+
   /// Tiêu đề và dòng bên phải.
   (String, String) _content(FerrySchedule s) {
-    final status = s.seaStatus;
-    if (status.isSuspended) {
-      final date = RegExp(r'\d{1,2}/\d{1,2}').firstMatch(status.resumeEstimate ?? '')?[0];
-      // "Sau ngày 24/12": hết ngày 24 vẫn chưa có tàu.
-      final after = (status.resumeEstimate ?? '').toLowerCase().contains('sau');
-      return (
-        status.title,
-        date == null
-            ? say('Chưa rõ ngày chạy lại', 'Restart date not known')
-            : after
-                ? say('Chưa có tàu đến hết $date', 'None until after ${_dayMonth(date)}')
-                : say('Dự kiến có tàu $date', 'Expected again ${_dayMonth(date)}')
-      );
+    // Máy chưa tải được lịch lần nào, khác với cảng chưa đăng lịch.
+    if (s.days.isEmpty && s.scrapedAt.isEmpty && s.seaStatus.isOk) {
+      return (say('Chưa thể cập nhật lịch tàu', 'Could not refresh the ferry timetable'), say('Kiểm tra lại mạng', 'Check your connection'));
     }
+    final status = s.seaStatus;
     final vn = _vnNow;
     final today = vn.toIso8601String().substring(0, 10);
+    if (status.isSuspended) {
+      final resume = status.resumeOn(today);
+      if (resume == null) return (status.title, say('Chưa rõ ngày chạy lại', 'Restart date not known'));
+      final d = DateTime.parse(resume.date), before = DateTime(d.year, d.month, d.day - 1);
+      return (
+        status.title,
+        // "Sau ngày 24/12": hết ngày 24 vẫn chưa có tàu, ngày sau đó chưa chắc.
+        status.resumeIsAfter
+            ? say('Chưa có tàu đến hết ${before.day}/${before.month}', 'None until after ${dayMonth(before.day, before.month)}')
+            : say('Dự kiến có tàu ${d.day}/${d.month}', 'Expected again ${dayMonth(d.day, d.month)}')
+      );
+    }
     final hm = vn.toIso8601String().substring(11, 16);
     final i = s.days.indexWhere((d) => d.date == today);
     final trips = i < 0
@@ -89,7 +149,8 @@ class FerryHomeCardView extends StatelessWidget {
     final left = trips.where((t) => t.compareTo(hm) > 0).toList()..sort();
     // Cảng có thông báo thì luôn hiện tiêu đề của thông báo, kể cả khi đã hết chuyến hôm nay.
     final notice = status.isOk ? null : status.title;
-    if (left.isNotEmpty) {
+    final stopped = s.stopOn(today, today: today) == FerryStop.stopped;
+    if (left.isNotEmpty && !stopped) {
       return (
         notice ??
             (s.oldSince(_vnNow) == null
@@ -100,19 +161,21 @@ class FerryHomeCardView extends StatelessWidget {
         say('Chuyến kế ${left.first}', 'Next at ${left.first}')
       );
     }
-    final next = nextDayWithTrips(s.days, i, to: outbound ? 'Lý Sơn' : 'Sa Kỳ');
+    final next = nextDayWithTrips(s, i, today: today, to: outbound ? 'Lý Sơn' : 'Sa Kỳ');
     final nextText = next < 0
         ? say('Chưa có lịch ngày tới', 'No later times listed')
         : say('Có lịch ngày ${_dayMonth(s.days[next].display)}', 'Next listed ${_dayMonth(s.days[next].display)}');
     return (
       notice ??
-          (trips.isEmpty
+          (stopped
+              ? say('Hôm nay không xuất tàu', 'No ferries today')
+              : trips.isEmpty
               ? outbound
-                  ? say('Hôm nay chưa có lịch tàu ra đảo', 'No ferries out listed today')
-                  : say('Hôm nay chưa có lịch tàu về', 'No ferries back listed today')
+                  ? say('Hôm nay chưa có lịch tàu ra đảo', 'Timetable to the island not yet available today')
+                  : say('Hôm nay chưa có lịch tàu về', 'Timetable to the mainland not yet available today')
               : outbound
-                  ? say('Hết chuyến ra đảo hôm nay', 'No more ferries out today')
-                  : say('Hết chuyến về hôm nay', 'No more ferries back today')),
+                  ? say('Hôm nay đã hết chuyến ra đảo', 'No more departures to the island today')
+                  : say('Hôm nay đã hết chuyến về', 'No more departures to the mainland today')),
       nextText
     );
   }
@@ -130,10 +193,12 @@ class FerryHomeCardView extends StatelessWidget {
       );
     }
     final (title, right) = _content(s);
-    final ok = s.seaStatus.isOk;
+    final today = _vnNow.toIso8601String().substring(0, 10);
+    final level = s.stopOn(today, today: today) == FerryStop.stopped ? SeaLevel.suspended : s.seaStatus.level;
+    final ok = level == SeaLevel.ok;
     final old = s.oldSince(_vnNow);
     // Đỏ khi tàu ngừng chạy, vàng khi chỉ cần lưu ý, xanh khi tàu chạy bình thường.
-    final (Color accent, Color background, Color border) = switch (s.seaStatus.level) {
+    final (Color accent, Color background, Color border) = switch (level) {
       SeaLevel.suspended => (AppColors.redText, AppColors.alertBg, AppColors.alertBorder),
       SeaLevel.warning => (AppColors.amber, AppColors.amberBg, AppColors.amber.withValues(alpha: 0.25)),
       SeaLevel.ok when old == null => (AppColors.greenDark, AppColors.greenBg, AppColors.green.withValues(alpha: 0.2)),
@@ -141,8 +206,10 @@ class FerryHomeCardView extends StatelessWidget {
     };
     const strong = TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: AppColors.text);
     const soft = TextStyle(fontSize: 13, color: AppColors.muted);
+    void open() => BookingScreen.open(context, 'tau');
+    if (urgent) return _urgent(context, s, title, right, accent, background, border, old: old, onOpen: open);
     return Pressable(
-      onTap: () => BookingScreen.open(context, 'tau'),
+      onTap: open,
       child: Container(
         padding: const EdgeInsets.fromLTRB(15, 13, 13, 13),
         decoration: BoxDecoration(
@@ -164,22 +231,102 @@ class FerryHomeCardView extends StatelessWidget {
                 Icon(LucideIcons.chevronRight, size: 19, color: accent),
               ],
             ),
-            _pair(Text(outbound ? 'Sa Kỳ → Lý Sơn' : 'Lý Sơn → Sa Kỳ', style: strong), _when(right, soft)),
+            _pair(Text(outbound ? 'Sa Kỳ – Lý Sơn' : 'Lý Sơn – Sa Kỳ', style: strong), _when(right, soft)),
             _pair(
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(say('Xem lịch tàu', 'See ferry times'),
-                      style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: AppColors.teal)),
+                  Flexible(
+                    child: Text(say('Xem lịch tàu', 'See ferry times'),
+                        style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: AppColors.teal)),
+                  ),
                   const SizedBox(width: 5),
                   const Icon(LucideIcons.arrowRight, size: 15, color: AppColors.teal),
                 ],
               ),
               Text(say('Cần kiểm tra lại với cảng', 'Please check with the port'), style: soft),
             ),
-            if (old != null) Text(say('Tin lấy lúc $old, có thể đã thay đổi', 'As of $old, may have changed'), style: soft),
+            if (old != null) Text(_oldText(old), style: soft),
           ],
         ),
+      ),
+    );
+  }
+
+  static String _oldText(String old) => say('Chưa thể cập nhật lịch tàu. Tin lấy lúc $old, có thể đã thay đổi',
+      'Could not refresh the ferry timetable. As of $old, may have changed');
+
+  /// Thẻ cảnh báo ở đầu Trang chủ.
+  Widget _urgent(BuildContext context, FerrySchedule s, String title, String right, Color accent, Color background, Color border,
+      {required String? old, required VoidCallback onOpen}) {
+    final button = OutlinedButton.styleFrom(
+      foregroundColor: accent,
+      iconColor: accent,
+      side: BorderSide(color: accent.withValues(alpha: 0.6)),
+      padding: const EdgeInsets.symmetric(horizontal: 10),
+      minimumSize: const Size(0, 48),
+    );
+    const line = TextStyle(fontSize: 14, height: 1.4, color: AppColors.text);
+    final buttons = [
+      OutlinedButton.icon(
+        onPressed: onOpen,
+        style: button,
+        icon: const Icon(LucideIcons.ship, size: 18),
+        label: Text(say('Xem lịch tàu', 'Ferry times')),
+      ),
+      OutlinedButton.icon(
+        onPressed: () => callPhone(context, s.saKyPort?.phone ?? PortInfo.saKyPhone),
+        style: button,
+        icon: const Icon(LucideIcons.phone, size: 18),
+        label: Text(say('Gọi cảng', 'Call port')),
+      ),
+    ];
+    return Container(
+      padding: const EdgeInsets.all(15),
+      decoration: BoxDecoration(
+        color: background,
+        border: Border.all(color: border),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          MergeSemantics(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 4,
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(top: 1),
+                      child: Icon(LucideIcons.triangleAlert, size: 20, color: accent),
+                    ),
+                    const SizedBox(width: 9),
+                    Expanded(
+                      child: Text(title, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: accent)),
+                    ),
+                  ],
+                ),
+                Text(_facts(s).first, style: line),
+                // Tiêu đề và dòng trên đã nói ngừng tới ngày nào thì không nhắc lại.
+                if (!s.seaStatus.resumeIsAfter || _stoppedDays(s) == null)
+                  Text(right, style: line.copyWith(fontWeight: FontWeight.w700)),
+                Text('${_facts(s).last}. ${say('Cần kiểm tra lại với cảng.', 'Please check with the port.')}',
+                    style: const TextStyle(fontSize: 13, height: 1.4, color: AppColors.muted)),
+                if (old != null)
+                  Text(_oldText(old), style: const TextStyle(fontSize: 13, height: 1.4, color: AppColors.muted)),
+              ],
+            ),
+          ),
+          const SizedBox(height: 10),
+          LayoutBuilder(
+            builder: (context, box) => box.maxWidth / (MediaQuery.textScalerOf(context).scale(14) / 14) < 270
+                ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 8, children: buttons)
+                : Row(spacing: 10, children: [for (final b in buttons) Expanded(child: b)]),
+          ),
+        ],
       ),
     );
   }

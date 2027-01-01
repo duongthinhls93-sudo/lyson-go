@@ -6,10 +6,12 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/contact.dart';
 import '../../../core/widgets/pressable.dart';
 import '../../booking/data/places.dart';
+import '../../booking/data/sample_places.dart' show Place;
 import '../../booking/widgets/place_facts.dart' show KindTile;
 import '../../booking/screens/booking_screen.dart';
 import '../data/planner.dart';
 import '../data/trip_plan.dart';
+import '../data/trip_stay.dart';
 
 /// Chỗ ở, quán ăn, tour, xe khách đã thêm vào chuyến. App chỉ ghi lại, chưa đặt giúp.
 class ChosenPlaces extends StatelessWidget {
@@ -21,6 +23,9 @@ class ChosenPlaces extends StatelessWidget {
         listenable: Places.instance,
         builder: (context, _) {
           final places = pickedPlaces(plan.places);
+          final needsBoat = places.any(placeOnSmallIsland);
+          final unreached =
+              needsBoat && canSchedule(plan) ? unreachedVisits(plan, buildSchedule(plan)) : const <Place>[];
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -84,6 +89,13 @@ class ChosenPlaces extends StatelessWidget {
                     style: const TextStyle(fontSize: 13, height: 1.5, color: AppColors.muted),
                   ),
                 ),
+              if (bothIslandsNote(plan) case final note?) _note(note),
+              if (needsBoat)
+                _note(say('Có nơi ở Đảo Bé: đi ca nô khoảng 30 phút từ cảng Bến Đình, biển động thì nghỉ. ${boatTimesText ?? 'App chưa có giờ và giá vé ca nô, hỏi ở bến.'}',
+                    'You chose a place on Đảo Bé: about 30 minutes by boat from Bến Đình port, no boats in rough sea. ${boatTimesText ?? 'The app has no boat times or fares, so ask at the pier.'}')),
+              if (unreached.isNotEmpty)
+                _note(say('Chưa xếp được buổi sáng nào để sang Đảo Bé: ${unreached.map((p) => p.shownName).join(', ')}. Thêm một ngày, hoặc bỏ nơi này.',
+                    'No free morning for Đảo Bé: ${unreached.map((p) => p.shownName).join(', ')}. Add a day or remove it.'), alert: true),
               Wrap(
                 spacing: 18,
                 children: [
@@ -101,5 +113,11 @@ class ChosenPlaces extends StatelessWidget {
             ],
           );
         },
+      );
+
+  Widget _note(String text, {bool alert = false}) => Padding(
+        padding: const EdgeInsets.only(top: 6),
+        child: Text(text,
+            style: TextStyle(fontSize: 13, height: 1.5, color: alert ? AppColors.redText : AppColors.textSecondary)),
       );
 }

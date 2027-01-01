@@ -35,8 +35,9 @@ function changeDetail(change, days) {
  * @param {object} o.previous  ferries.json lần trước
  * @param {string} o.todayIso
  * @param {string} o.now  thời điểm lấy lịch (ISO)
+ * @param {boolean} [o.unread]  lần này không đọc được lịch, days là bản cũ
  */
-function buildStatus({ days, notices: raw, previous, todayIso, now }) {
+function buildStatus({ days, notices: raw, previous, todayIso, now, unread = false }) {
   const notices = raw.map(n => {
     if (n.text == null) return { ...n, kind: 'unread' };
     let read = analyzeNotice(n.text, todayIso);
@@ -68,7 +69,8 @@ function buildStatus({ days, notices: raw, previous, todayIso, now }) {
     shownResume: notices.find(n => n.kind === 'resume') || back,
     hasUnread: !!unclear,
     prevBan,
-    hasTripsToday,
+    // Lịch cũ không đủ để tin là đã hết cấm tàu.
+    hasTripsToday: hasTripsToday && !unread,
     todayIso,
     now,
   });
@@ -80,7 +82,9 @@ function buildStatus({ days, notices: raw, previous, todayIso, now }) {
   const waiting = !!resume && !!resume.from && resume.from > todayIso && !hasTripsToday;
 
   const outDays = days.map(d => {
-    if (banCovers(ban, d.date, todayIso)) {
+    // "Dự kiến có tàu ngày 24/12": từ ngày đó chưa chắc còn cấm. Có lịch thì vẫn đưa, app tự ghi "chưa chắc có tàu".
+    const mayRun = !!ban && !ban.until && !!ban.expectedDate && d.date > todayIso && d.date >= ban.expectedDate;
+    if (!mayRun && banCovers(ban, d.date, todayIso)) {
       return { ...d, suspended: true, note: 'Không xuất tàu theo thông báo của cảng Sa Kỳ', note_en: 'Sa Kỳ port says ferries are not running' };
     }
     if (waiting && d.date < resume.from) {
@@ -181,26 +185,23 @@ function buildStatus({ days, notices: raw, previous, todayIso, now }) {
       message_en: 'Ferries are running to schedule',
       detail_en: (resume ? `${summaryEn(resume)}. ` : '') + `Times come from cangsaky.com.vn. ${checkEn}`,
     };
-  } else if (total === 0) {
-    // Trang cảng tải bình thường nhưng không có chuyến nào trong 3 ngày.
-    seaStatus = {
-      ...base,
-      level: 'suspended',
-      message: 'Trang cảng không có chuyến tàu nào',
-      detail:
-        `Trang cangsaky.com.vn không đăng chuyến tàu nào từ ${days[0].display} đến ${days[days.length - 1].display}. Tàu có thể đang tạm dừng. Cần kiểm tra lại với cảng Sa Kỳ.` +
-        noticeNote,
-      message_en: 'The port lists no ferries',
-      detail_en: `The port website lists no ferries from ${fmtEn(days[0].date)} to ${fmtEn(days[days.length - 1].date)}. Service may be suspended. ${checkEn}`,
-    };
   } else {
+    // Không thấy chuyến thì chỉ nói đúng như vậy. Tàu tạm dừng hay không là do cảng thông báo, app không đoán.
+    const from = days[0], to = days[days.length - 1];
     seaStatus = {
       ...base,
       level: 'warning',
-      message: 'Hôm nay trang cảng chưa có chuyến tàu',
-      detail: 'Có thể tàu tạm dừng hoặc cảng chưa đăng lịch. Cần kiểm tra lại với cảng Sa Kỳ.' + noticeNote,
-      message_en: 'No ferries listed for today',
-      detail_en: `Ferries may be suspended, or the port has not posted times yet. ${checkEn}`,
+      message: total === 0 ? 'Trang cảng chưa đăng chuyến tàu nào' : 'Hôm nay trang cảng chưa đăng chuyến tàu',
+      detail:
+        (total === 0 ? `Trang cangsaky.com.vn chưa đăng chuyến nào từ ${from.display} đến ${to.display}. ` : '') +
+        (unclear ? 'Cảng có thông báo mà app chưa đọc được. ' : 'App chưa thấy thông báo ngừng tàu của cảng. ') +
+        'Cần kiểm tra lại với cảng Sa Kỳ.' +
+        noticeNote,
+      message_en: total === 0 ? 'The port has not listed any ferries' : 'No ferries listed for today yet',
+      detail_en:
+        (total === 0 ? `The port website lists no ferries from ${fmtEn(from.date)} to ${fmtEn(to.date)}. ` : '') +
+        (unclear ? 'The port has posted a notice the app could not read. ' : 'The app has not seen a notice that ferries are stopping. ') +
+        checkEn,
     };
   }
 
@@ -221,4 +222,58 @@ function buildStatus({ days, notices: raw, previous, todayIso, now }) {
   };
 }
 
-module.exports = { buildStatus };
+/**
+ * Trang cảng trả lời gì khi hỏi lịch một ngày: 'trips' có chuyến, 'empty' nói rõ là chưa có chuyến,
+ * 'blocked' là trả thứ khác. Từ 1/1/2027 trang cảng hay hỏi mã xác minh (captcha) thay cho lịch;
+ * app từng tưởng đó là hết chuyến và báo nhầm. Gặp mã xác minh thì dừng, không tìm cách vượt qua.
+ */
+function readAnswer(body) {
+  let data;
+  try {
+    data = JSON.parse(body).data;
+  } catch {
+    return 'blocked';
+  }
+  if (typeof data !== 'string') return 'blocked';
+  if (data.includes('trip-card')) return 'trips';
+  return /chưa có chuyến tàu/i.test(data) ? 'empty' : 'blocked';
+}
+
+/** Lịch đã đọc trước đó, từ hôm nay trở đi, bỏ các dấu ngừng tàu để tính lại. Rỗng nếu chưa từng đọc được hôm nay. */
+function keptDays(previous, todayIso) {
+  const days = (previous.days || [])
+    .filter(d => d.date >= todayIso)
+    .map(({ suspended, note, note_en, ...d }) => d);
+  return days.some(d => d.date === todayIso) ? days : [];
+}
+
+/** Lịch vừa mất phải vắng liền chừng này mới tin. Trang cảng có lúc trả danh sách rỗng rồi lại có đủ chuyến. */
+const EMPTY_MINUTES = 60;
+const EMPTY_CHECKS = 3;
+
+/** Những ngày lần trước còn chuyến mà lần này trang cảng trả danh sách rỗng. */
+function emptiedDays(days, previous) {
+  const had = (previous.days || []).filter(d => !d.suspended && d.ferries.length);
+  return days.filter(d => !d.ferries.length && had.some(p => p.date === d.date));
+}
+
+/**
+ * Trang cảng bỗng không hiện chuyến mà không đăng thông báo ngừng tàu: giữ lịch đã thấy gần nhất
+ * tới khi vắng đủ lâu. Ngày 1/1/2027 app từng báo nhầm "Chưa thấy chuyến tàu nào" vì tin ngay lần đầu.
+ * @param {object} status  kết quả buildStatus với lịch vừa đọc
+ * @returns {{days: object[], empty: {since:string, checks:number}|null, held: boolean}}
+ */
+function holdEmptied({ days, status, previous, todayIso, now }) {
+  const gone = emptiedDays(days, previous);
+  // Cảng có nói ngừng tàu, hoặc hẹn ngày chạy lại: lịch rỗng là đúng.
+  const explained = !!status.port_ban || (!!status.port_resume && status.port_resume.from > todayIso);
+  if (!gone.length || explained) return { days, empty: null, held: false };
+  const before = previous.empty;
+  const empty = { since: (before && before.since) || now, checks: ((before && before.checks) || 0) + 1 };
+  const minutes = (Date.parse(now) - Date.parse(empty.since)) / 60e3;
+  if (empty.checks >= EMPTY_CHECKS && minutes >= EMPTY_MINUTES) return { days, empty: null, held: false };
+  const kept = days.map(d => (gone.includes(d) ? previous.days.find(p => p.date === d.date) : d));
+  return { days: kept, empty, held: true };
+}
+
+module.exports = { buildStatus, emptiedDays, holdEmptied, readAnswer, keptDays };

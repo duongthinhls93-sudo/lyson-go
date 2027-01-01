@@ -41,6 +41,14 @@ class _FakeAudio extends GuideAudio {
   void setSpeed(double speed) => calls.add('speed $speed');
 }
 
+/// Mở một trong hai nút chọn dưới trình phát rồi bấm một dòng.
+Future<void> _pick(WidgetTester t, String menu, String item) async {
+  await t.tap(find.byTooltip(menu));
+  await t.pumpAndSettle();
+  await t.tap(find.ancestor(of: find.text(item), matching: find.byWidgetPredicate((w) => w is PopupMenuItem)).last);
+  await t.pumpAndSettle();
+}
+
 Widget _app(String start, {double scale = 1, bool fromApp = true}) => MaterialApp.router(
       theme: AppTheme.light,
       builder: (context, c) => MediaQuery(
@@ -135,8 +143,8 @@ void main() {
       await tester.pump();
       await tester.tap(find.byTooltip('Lùi 10 giây'));
       await tester.pump();
-      await tester.tap(find.text('Nhanh'));
-      await tester.pump();
+      await _pick(tester, 'Đổi tốc độ đọc', '1,25× · Nhanh');
+      expect(find.text('1,25×'), findsOneWidget, reason: 'nút ghi tốc độ đang dùng');
       await tester.tap(find.byTooltip('Tạm dừng'));
       await tester.pump();
       expect(audio.calls, ['play', 'seek 10', 'seek 0', 'seek 0', 'speed 1.25', 'pause']);
@@ -156,18 +164,15 @@ void main() {
       addTearDown(tester.view.reset);
       await tester.pumpWidget(_app('/listen/sight_tovo'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Giọng nam'));
-      await tester.pumpAndSettle();
+      await _pick(tester, 'Đổi giọng đọc', 'Giọng nam');
       expect(players[1].calls, isEmpty, reason: 'chưa bấm nghe thì không tự phát');
-      await tester.tap(find.text('Nhanh'));
+      await _pick(tester, 'Đổi tốc độ đọc', '1,25× · Nhanh');
       await tester.tap(find.byTooltip('Nghe'));
       await tester.pump();
-      await tester.tap(find.text('Giọng nữ'));
-      await tester.pumpAndSettle();
+      await _pick(tester, 'Đổi giọng đọc', 'Giọng nữ');
       expect(players[1].calls, ['speed 1.25', 'play', 'pause']);
       expect(players[2].calls, ['speed 1.25', 'play']);
-      await tester.tap(find.text('Giọng nam'));
-      await tester.pumpAndSettle();
+      await _pick(tester, 'Đổi giọng đọc', 'Giọng nam');
       expect(opened, [
         for (final v in ['female', 'male', 'female', 'male']) 'assets/audio/sight_tovo_$v.mp3',
       ]);
@@ -187,20 +192,22 @@ void main() {
       addTearDown(tester.view.reset);
       await tester.pumpWidget(_app('/listen/story_nuilua'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('English'));
-      await tester.pumpAndSettle();
+      await _pick(tester, 'Đổi giọng đọc', 'English');
       expect(opened.last, ('assets/audio/story_nuilua_english.mp3', 'An Island Born of Fire'));
       expect(find.text(audioGuideFor('story_nuilua')!.english.transcript.last), findsOneWidget);
       expect(find.byTooltip('Play'), findsOneWidget);
-      expect(find.textContaining('Kokoro'), findsOneWidget);
+      expect(find.textContaining('This is a computer voice'), findsOneWidget);
+      expect(find.textContaining('Apache'), findsNothing, reason: 'giấy phép nằm ở trang /credits');
       // Không sót chữ Việt nào ngoài tên riêng, tên nguồn và nút đổi giọng.
-      const keep = ['Lý Sơn', 'Đảo Bé', 'Hoàng Sa', 'Thới Lới', 'Tò Vò', 'Giếng Tiền', 'Hòn Sỏi', 'Hòn Tai', 'Hòn Vung', 'Giọng', 'tò vò'];
+      const keep = ['Lý Sơn', 'LÝ SƠN', 'Đảo Bé', 'Hoàng Sa', 'Thới Lới', 'Tò Vò', 'Giếng Tiền', 'Hòn Sỏi', 'Hòn Tai', 'Hòn Vung', 'Giọng', 'tò vò'];
       final viet = RegExp('[àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ]', caseSensitive: false);
       Iterable<String> left() => tester
           .widgetList<Text>(find.byType(Text))
           .map((t) => t.data ?? '')
           .where((t) => viet.hasMatch(t) && !keep.any(t.contains));
       expect(left(), isEmpty);
+      await tester.ensureVisible(find.text('More guides'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('More guides'));
       await tester.pumpAndSettle();
       expect(find.text('The Sailors of Hoàng Sa'), findsOneWidget);
@@ -277,7 +284,8 @@ void main() {
       expect(find.byTooltip('Nghe'), findsOneWidget);
       expect(find.text('Lời kể'), findsOneWidget);
       expect(find.text('Xem Cổng Tò Vò'), findsOneWidget);
-      expect(find.textContaining('Địa chí huyện Lý Sơn'), findsOneWidget);
+      expect(find.textContaining('Địa chí huyện Lý Sơn'), findsNothing);
+      expect(find.text('Nguồn ảnh và thông tin'), findsOneWidget);
       expect(find.text('Xem ảnh, lưu ý và nguồn thông tin'), findsNothing);
       await tester.tap(find.byTooltip('Nghe'));
       await tester.pump();

@@ -13,7 +13,6 @@ class LegCard extends StatelessWidget {
   final TripPlan plan;
   final bool outbound;
   final FerrySchedule? schedule;
-  final String today;
   final DateTime now;
   final ValueChanged<FerryLeg?> onChoose;
 
@@ -22,7 +21,6 @@ class LegCard extends StatelessWidget {
     required this.plan,
     required this.outbound,
     required this.schedule,
-    required this.today,
     required this.now,
     required this.onChoose,
   });
@@ -31,15 +29,16 @@ class LegCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final date = outbound ? plan.start : plan.end;
     final leg = outbound ? plan.out : plan.back;
-    final state = checkLeg(schedule, isoDate(date), leg, outbound: outbound, today: today);
-    // Qua giờ chạy thì so với lịch cảng không còn ý nghĩa, trừ khi cảng báo không xuất tàu cả ngày.
-    final gone = leg != null && state != LegState.suspended && hasLeft(date, leg.depart, now);
-    final listed = schedule?.days.where((d) => d.date == isoDate(date)).firstOrNull;
+    final state = legState(plan, schedule, now, outbound: outbound);
+    final listed = schedule?.dayOf(isoDate(date));
     final choices = listed == null ? 0 : legTrips(listed, outbound: outbound).length;
-    final alert = !gone && (state == LegState.suspended || state == LegState.changed || state == LegState.soldOut);
+    final alert = state == LegState.suspended || state == LegState.changed || state == LegState.soldOut;
+    final caution = state == LegState.unsure || state == LegState.leftStopped;
     final (message, action) = switch (state) {
       LegState.past => (say('Ngày này đã qua.', 'This day has passed.'), null),
-      _ when gone => (say('Đã qua giờ tàu chạy.', 'The departure time has passed.'),
+      LegState.leftStopped => (say('Đã qua giờ tàu chạy. Cảng báo không xuất tàu ngày này, nếu chưa đi được thì bạn đổi ngày.',
+          'The departure time has passed. The port says no ferries on this day, so if you did not get on, change your dates.'), null),
+      LegState.left => (say('Đã qua giờ tàu chạy.', 'The departure time has passed.'),
           _laterToday(date) ? say('Đổi chuyến', 'Change ferry') : null),
       LegState.notPosted when leg != null => (
           schedule == null
@@ -56,6 +55,9 @@ class LegCard extends StatelessWidget {
           'The port has not posted this day yet. The app usually has times 2 days ahead.'), null),
       LegState.suspended => (say('Cảng báo không xuất tàu ngày này. Bạn có thể đổi ngày đi.',
           'The port says no ferries are running on this day. You may want to change your dates.'), null),
+      LegState.unsure => (say('Tàu đang ngừng, cảng chưa chắc ngày này có tàu. Chuyến này có thể không chạy, gọi cảng trước khi đi.',
+          'Ferries have stopped and the port is not certain about this day. This ferry may not run, so call the port before you go.'),
+          leg == null ? say('Chọn chuyến', 'Choose a ferry') : say('Đổi chuyến', 'Change ferry')),
       LegState.open => (say('Cảng đã có lịch ngày này.',
           'The port has posted times for this day.'), say('Chọn chuyến',
           'Choose a ferry')),
@@ -74,8 +76,9 @@ class LegCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: alert ? AppColors.alertBg : AppColors.surface,
-        border: Border.all(color: alert ? AppColors.alertBorder : AppColors.border),
+        color: alert ? AppColors.alertBg : caution ? AppColors.amberBg : AppColors.surface,
+        border: Border.all(
+            color: alert ? AppColors.alertBorder : caution ? AppColors.amber.withValues(alpha: 0.25) : AppColors.border),
         borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
@@ -83,12 +86,12 @@ class LegCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(alert ? LucideIcons.triangleAlert : LucideIcons.ship,
-                  size: 18, color: alert ? AppColors.redText : AppColors.teal),
+              Icon(alert || caution ? LucideIcons.triangleAlert : LucideIcons.ship,
+                  size: 18, color: alert ? AppColors.redText : caution ? AppColors.amber : AppColors.teal),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  outbound ? 'Sa Kỳ → Lý Sơn' : 'Lý Sơn → Sa Kỳ',
+                  outbound ? 'Sa Kỳ – Lý Sơn' : 'Lý Sơn – Sa Kỳ',
                   style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
                 ),
               ),
@@ -97,11 +100,11 @@ class LegCard extends StatelessWidget {
           ),
           if (leg != null) ...[
             const SizedBox(height: 8),
-            Text('${leg.depart} → ${leg.arrive}', style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
+            Text('${leg.depart} – ${leg.arrive}', style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
             Text(leg.boat, style: const TextStyle(fontSize: 13, color: AppColors.muted)),
           ],
           const SizedBox(height: 6),
-          Text(message, style: TextStyle(fontSize: 13, height: 1.45, color: alert ? AppColors.redText : AppColors.textSecondary)),
+          Text(message, style: TextStyle(fontSize: 13, height: 1.45, color: alert ? AppColors.redText : caution ? AppColors.amberBody : AppColors.textSecondary)),
           if (action != null) ...[
             const SizedBox(height: 10),
             OutlinedButton(onPressed: () => _choose(context), child: Text(action)),
@@ -123,7 +126,10 @@ class LegCard extends StatelessWidget {
     final leg = FerryLeg.of(t);
     // Đổi tàu đi thì được chọn lại tàu về, nên chỉ chặn khi không còn chuyến về nào hợp.
     final next = plan.withLegs(outbound ? leg : plan.out, outbound ? null : leg);
-    if (hasFittingTimes(next, schedule)) return null;
+    final problem = timeProblem(next, schedule);
+    if (problem == null) return null;
+    if (problem == TripProblem.noBoatOut) return say('Khó còn ca nô sang Đảo Bé', 'May be too late for the Đảo Bé boat');
+    if (problem == TripProblem.noBoatBack) return say('Không kịp ca nô từ Đảo Bé về', 'Too early to get back from Đảo Bé');
     if (outbound) {
       return plan.days == 1
           ? say('Không kịp về trong ngày', 'Too late to return the same day')
@@ -139,11 +145,11 @@ class LegCard extends StatelessWidget {
   Widget _tile(BuildContext sheet, FerryTrip t) {
     final blocked = _blocked(t);
     final next = plan.withLeg(outbound: outbound, leg: FerryLeg.of(t));
-    final both = next.out != null && next.back != null && timesFit(next);
+    final both = next.out != null && next.back != null && tripFits(next);
     return ListTile(
       enabled: t.seats != 0 && blocked == null,
       onTap: () => Navigator.pop(sheet, t),
-      title: Text('${t.depart} → ${t.arrive}', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+      title: Text('${t.depart} – ${t.arrive}', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
       subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -178,6 +184,7 @@ class LegCard extends StatelessWidget {
       backgroundColor: AppColors.surface,
       showDragHandle: true,
       isScrollControlled: true,
+      useRootNavigator: true,
       builder: (sheet) => SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.only(bottom: 16),

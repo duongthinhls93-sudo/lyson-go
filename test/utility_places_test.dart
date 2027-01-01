@@ -176,7 +176,7 @@ void main() {
     testWidgets('khách xem tiệm thuốc: có gọi, chỉ đường; không có giá, hành trình, đánh giá', (t) => run(() async {
           MapPoints.instance.debugSet({'p1': pin('Tiệm thuốc Thử', 'pharmacy', phone: '0912 345 678', hours: '24/24')});
           await show(t, const PlaceDetailScreen(placeId: 'p1'));
-          expect(find.text('Tiệm thuốc tây'), findsOneWidget);
+          expect(find.text('Nhà thuốc'), findsOneWidget);
           expect(find.text('Gọi điện'), findsOneWidget);
           expect(find.text('Chỉ đường'), findsOneWidget);
           expect(find.textContaining('giá'), findsNothing);
@@ -188,11 +188,11 @@ void main() {
     testWidgets('mẫu đăng ký có hai loại mới, chọn cây xăng thì có sẵn cây xăng', (t) => run(() async {
           await signIn('coso@vidu.vn');
           await show(t, const PartnerScreen());
-          expect(find.text('Tiệm thuốc tây'), findsOneWidget);
-          await t.tap(find.text('Cây xăng'));
+          expect(find.text('Nhà thuốc'), findsOneWidget);
+          await t.tap(find.text('Trạm xăng'));
           await t.pumpAndSettle();
-          expect(find.text('Cây xăng'), findsNWidgets(2));
-          expect(find.text('Cây xăng: Cạnh ngã ba phía đông bắc núi Hòn Vung.'), findsOneWidget);
+          expect(find.text('Trạm xăng'), findsNWidgets(2));
+          expect(find.text('Trạm xăng: Cạnh ngã ba phía đông bắc núi Hòn Vung.'), findsOneWidget);
           expect(t.takeException(), isNull);
         }));
 
@@ -200,12 +200,12 @@ void main() {
           server.kindRules = false;
           await signIn('coso@vidu.vn');
           await show(t, const PartnerScreen());
-          expect(find.text('Lưu trú'), findsOneWidget);
-          expect(find.text('Tiệm thuốc tây'), findsNothing);
+          expect(find.text('Chỗ ở'), findsOneWidget);
+          expect(find.text('Nhà thuốc'), findsNothing);
           await signIn('chu@vidu.vn');
           await show(t, const MapPointForm());
           expect(find.text('Tiện ích'), findsOneWidget);
-          expect(find.text('Cây xăng'), findsNothing);
+          expect(find.text('Trạm xăng'), findsNothing);
           await show(t, const AdminDashboard());
           expect(find.textContaining('App vừa có thêm đăng ký cho tiệm thuốc tây và cây xăng.'), findsOneWidget);
           expect(t.takeException(), isNull);

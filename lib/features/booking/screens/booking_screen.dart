@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
+import '../../../core/utils/bar_space.dart';
 import '../../../core/services/location_service.dart';
 import '../../../core/data/spots.dart';
 import '../../../core/services/here.dart';
@@ -30,10 +31,13 @@ class BookingScreen extends StatefulWidget {
 
   /// Mục cần mở khi vào tab Dịch vụ từ nơi khác: tau, stay, eat, tour, bike.
   static final requestedSegment = ValueNotifier<String?>(null);
+  static bool? _requestedIsland;
 
   /// Mở mục khác thì bỏ từ khoá cũ, trừ khi đi từ kết quả tìm kiếm sang.
-  static void open(BuildContext context, String segment, {bool keepKeyword = false}) {
+  /// [smallIsland] lọc sẵn theo đảo: true là Đảo Bé, false là Đảo Lớn.
+  static void open(BuildContext context, String segment, {bool keepKeyword = false, bool? smallIsland}) {
     if (!keepKeyword) SearchKeyword.text.value = '';
+    _requestedIsland = smallIsland;
     requestedSegment.value = segment;
     context.go('/booking');
   }
@@ -63,13 +67,15 @@ class _BookingScreenState extends State<BookingScreen> {
     final seg = BookingScreen.requestedSegment.value;
     if (seg == null) return;
     BookingScreen.requestedSegment.value = null;
-    _selectSeg(seg);
+    final small = BookingScreen._requestedIsland;
+    BookingScreen._requestedIsland = null;
+    _selectSeg(seg, area: switch (small) { true => 'dao_be', false => 'dao_lon', null => 'all' });
   }
 
-  void _selectSeg(String seg) {
+  void _selectSeg(String seg, {String area = 'all'}) {
     setState(() {
       _seg = seg;
-      _areaFilter = 'all';
+      _areaFilter = area;
       _sortBy = null;
     });
   }
@@ -92,7 +98,7 @@ class _BookingScreenState extends State<BookingScreen> {
     return SafeArea(
       bottom: false,
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(18, 16, 18, 100),
+        padding: EdgeInsets.fromLTRB(18, 16, 18, barSpace(context)),
         children: [
           TabTitle(say('Dịch vụ', 'Services'),
               actions: [const LanguageSwitch(), FerryBell(onFindStay: () => _selectSeg('stay'))]),
@@ -241,7 +247,7 @@ class _BookingScreenState extends State<BookingScreen> {
                     context.go('/map');
                   },
                   style: TextButton.styleFrom(padding: EdgeInsets.zero, minimumSize: const Size(44, 44)),
-                  icon: const Icon(LucideIcons.map, size: 18),
+                  icon: const Icon(LucideIcons.mapPinned, size: 18),
                   label: Text(say('Xem $onMap nơi trên bản đồ', 'Show $onMap on the map')),
                 ),
             ],

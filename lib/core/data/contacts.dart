@@ -1,3 +1,4 @@
+import '../services/app_settings.dart';
 import 'package:flutter/material.dart';
 import '../services/language.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -28,8 +29,8 @@ class PhoneContact {
 /// Người làm app, hiện ở trang "Quyền riêng tư và điều khoản". Cả app và kho mã đều công khai:
 /// chỉ điền tên và địa chỉ mà chủ app đã đồng ý cho mọi người thấy.
 class AppOwner {
-  static const name = '';
-  static const contact = '';
+  static String get name => AppSettings.instance.get('owner_name');
+  static String get contact => AppSettings.instance.get('owner_contact');
 }
 
 /// Số khẩn cấp toàn quốc.

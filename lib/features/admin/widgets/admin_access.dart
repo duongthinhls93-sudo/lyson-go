@@ -152,7 +152,7 @@ class _UpdateRulesCardState extends State<UpdateRulesCard> {
     if (!mounted) return;
     setState(() => _checking = false);
     final a = Account.instance;
-    if ([a.rulesReady, a.partnersReady, a.cardsReady, a.alertsReady, a.reviewsReady, a.kindsReady, a.editsReady].contains(false)) {
+    if ([a.rulesReady, a.partnersReady, a.cardsReady, a.alertsReady, a.reviewsReady, a.kindsReady, a.editsReady, a.settingsReady].contains(false)) {
       ScaffoldMessenger.of(context)
           .showSnackBar(const SnackBar(content: Text('Firebase vẫn dùng quy tắc cũ. Đợi một phút rồi thử lại.')));
     }
@@ -167,6 +167,7 @@ class _UpdateRulesCardState extends State<UpdateRulesCard> {
       if (Account.instance.reviewsReady == false) 'đánh giá của khách đã đến',
       if (Account.instance.kindsReady == false) 'đăng ký cho tiệm thuốc tây và cây xăng',
       if (Account.instance.editsReady == false) 'sửa địa chỉ, điểm nổi bật và bỏ cơ sở có sẵn',
+      if (Account.instance.settingsReady == false) 'gửi thông báo, ghi liên hệ, giờ ca nô và bật tắt tính năng',
     ].join(', ');
     return Container(
       padding: const EdgeInsets.all(16),

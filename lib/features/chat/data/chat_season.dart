@@ -1,3 +1,4 @@
+import '../../../core/services/app_settings.dart';
 import '../../../core/data/contacts.dart';
 import '../../../core/services/language.dart';
 import '../../handbook/data/handbook_data.dart';
@@ -88,13 +89,19 @@ Reply weatherReply(WeatherNow? w, Question q, DateTime now) {
   // Hỏi sóng thì sóng đứng đầu, hỏi gió thì gió đứng đầu.
   final first = q.either('sóng|biển', 'wave|waves|sea') ? lines.length - 1 : q.either('gió', 'wind|windy') ? 1 : 0;
   lines.insert(0, lines.removeAt(first));
+  final next = featureOn(AppFeature.forecast) ? w.waves.where((d) => d.date.compareTo(now.toIso8601String().substring(0, 10)) > 0) : const <WaveDay>[];
+  final waves = next.isEmpty
+      ? null
+      : '${say('Dự báo sóng cao nhất, có thể thay đổi:', 'Highest waves forecast, it can change:')}\n${[
+          for (final d in next) '• ${dayMonth(DateTime.parse(d.date).day, DateTime.parse(d.date).month)}: ${_number(d.max)} m',
+        ].join('\n')}';
   final old = DateTime.now().difference(w.fetchedAt).inHours >= 3;
   return Reply(
-    '${later ? '${say('Mình chỉ có thời tiết hôm nay, chưa có dự báo cho ngày sau.', 'I only have the weather for today, not a forecast.')}\n\n' : ''}'
+    '${later && waves == null ? '${say('Mình chỉ có thời tiết hôm nay, chưa có dự báo cho ngày sau.', 'I only have the weather for today, not a forecast.')}\n\n' : ''}'
     '${old ? say('Số liệu lưu từ trước, có thể đã khác', 'Saved earlier, it may have changed') : say('Lý Sơn lúc này', 'Lý Sơn right now')}:\n\n'
-    '${lines.join('\n')}',
+    '${lines.join('\n')}${waves == null ? '' : '\n\n$waves'}',
     note: w.isRoughSea
-        ? say('Biển đang động, tàu có thể nghỉ. Xem lịch tàu trước khi ra cảng.', 'The sea is rough and ferries may stop. Check the ferry times before you go to the port.')
+        ? say('Biển đang động. Tàu có chạy hay không do cảng quyết định, xem lịch tàu trước khi ra cảng.', 'The sea is rough. The port decides if ferries run, so check the ferry times before you go to the port.')
         : say('Tàu có chạy hay không do cảng quyết định, xem lịch tàu.', 'The port decides if ferries run, so check the ferry times.'),
     route: '/home', followUps: follow, about: about,
   );

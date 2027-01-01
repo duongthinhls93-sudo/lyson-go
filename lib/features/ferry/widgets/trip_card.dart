@@ -51,16 +51,20 @@ class TripCard extends StatelessWidget {
                 Semantics(
                   label: say('Khởi hành ${trip.depart}, đến ${trip.arrive}', 'Departs ${trip.depart}, arrives ${trip.arrive}'),
                   excludeSemantics: true,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(trip.depart, style: time),
-                      const Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 7),
-                        child: Icon(LucideIcons.moveRight, size: 26, color: Color(0xFF8FB5AF)),
-                      ),
-                      Text(trip.arrive, style: time),
-                    ],
+                  // Chữ phóng rất to thì cả dòng giờ thu vừa khung.
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(trip.depart, style: time),
+                        const Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 7),
+                          child: Icon(LucideIcons.moveRight, size: 26, color: Color(0xFF8FB5AF)),
+                        ),
+                        Text(trip.arrive, style: time),
+                      ],
+                    ),
                   ),
                 ),
                 if (badge != null)
@@ -101,11 +105,11 @@ class TripCard extends StatelessWidget {
                   : ElevatedButton.icon(
                       onPressed: onAsk,
                       icon: const Icon(LucideIcons.messageCircle, size: 17),
-                      label: Text(say('Hỏi vé qua Zalo', 'Ask on Zalo')),
+                      label: Text(say('Hỏi vé qua Zalo', 'Ask about tickets on Zalo')),
                       style: style,
                     );
               // Máy hẹp hoặc chữ phóng to: nút xuống hàng riêng.
-              if (box.maxWidth / (MediaQuery.textScalerOf(context).scale(14) / 14) < 270) {
+              if (box.maxWidth / (MediaQuery.textScalerOf(context).scale(14) / 14) < (AppLanguage.english ? 360 : 270)) {
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   spacing: 10,

@@ -6,7 +6,10 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/choice_pill.dart';
 import '../../../core/widgets/money_field.dart';
 import '../../../core/widgets/pressable.dart';
+import '../../../core/widgets/unsaved_guard.dart';
 import '../../booking/data/ferry_service.dart';
+import '../../booking/data/places.dart';
+import '../../booking/data/sample_places.dart';
 import '../../ferry/widgets/suspended_day_notice.dart';
 import '../data/departure.dart';
 import '../data/trip_fit.dart';
@@ -28,7 +31,8 @@ DateTime vnToday() {
 
 /// Nhập ngày đi, số người, sở thích để app xếp lịch.
 class TripEditScreen extends StatefulWidget {
-  /// Giá trị trợ lý điền sẵn: days, budget, interest.
+  /// Giá trị trợ lý điền sẵn: days, people, budget, interest, date (2027-01-05),
+  /// stay (mã nơi ở, hoặc 'small' khi khách muốn ngủ ở Đảo Bé mà chưa chọn nơi).
   final Map<String, String> query;
 
   /// Lịch cảng và giờ hiện tại truyền sẵn, để thử.
@@ -47,7 +51,7 @@ class _TripEditScreenState extends State<TripEditScreen> {
   late final bool _editing = _old != null && !TripStore.isOver(_old);
   late DateTime _start = _firstStart();
   late int _days = (int.tryParse(widget.query['days'] ?? '') ?? _old?.days ?? 2).clamp(1, TripPlan.maxDays);
-  late int _people = _old?.people ?? 2;
+  late int _people = (int.tryParse(widget.query['people'] ?? '') ?? _old?.people ?? 2).clamp(1, TripPlan.maxPeople);
   late final Set<Interest> _interests = {
     ...?_old?.interests,
     if (Interest.values.asNameMap()[widget.query['interest']] case final i?) i,
@@ -57,14 +61,40 @@ class _TripEditScreenState extends State<TripEditScreen> {
   late final _food = _money(_old?.foodPerDay);
   late FerrySchedule? _schedule = widget.schedule;
 
+  /// Nơi ở trên đảo khách đã nói với trợ lý. Rỗng khi mở trang này theo cách khác.
+  late final List<Place> _stays = _staysAsked();
+  late String? _stay = widget.query['stay'] == 'small' ? _stays.firstOrNull?.id : _stays.where((p) => p.id == widget.query['stay']).firstOrNull?.id;
+
+  List<Place> _staysAsked() {
+    final asked = widget.query['stay'];
+    if (asked == null) return const [];
+    final place = placeById(asked);
+    if (place == null && asked != 'small') return const [];
+    final small = place == null || placeOnSmallIsland(place);
+    // Nơi có giá và số điện thoại đứng trước, để khách liên hệ được ngay.
+    int rank(Place p) => (p.hasPrice ? 0 : 2) + (p.hasPhone ? 0 : 1);
+    return [
+      for (final p in allPlaces)
+        if (p.category == 'stay' && p.availability != Availability.closed && placeOnSmallIsland(p) == small) p,
+    ]..sort((a, b) => rank(a) != rank(b) ? rank(a) - rank(b) : a.name.compareTo(b.name));
+  }
+
   DateTime get _now => (widget.now ?? vnNow)();
   DateTime get _today => DateTime(_now.year, _now.month, _now.day);
 
   @override
   void initState() {
     super.initState();
+    _before;
     if (_schedule == null) _loadSchedule();
   }
+
+  /// Mọi điều khách chọn và gõ ở trang này, để biết có gì đổi so với lúc mở trang.
+  late final _before = _filled;
+  String get _filled => [
+        isoDate(_start), _days, _people, _vehicle.name, _stay, _budget.text, _food.text,
+        for (final i in Interest.values) _interests.contains(i), //
+      ].join('|');
 
   Future<void> _loadSchedule() async {
     final s = await FerryService.load();
@@ -75,10 +105,21 @@ class _TripEditScreenState extends State<TripEditScreen> {
   Widget? _noFerry() {
     final plan = TripPlan(start: _start, days: _days);
     final problem = tripProblem(plan, _schedule, _now);
-    if (problem == null || (problem != TripProblem.suspendedOut && problem != TripProblem.suspendedBack)) return null;
+    if (problem == null || !problem.suspended) {
+      // Tàu đang ngừng mà cảng chưa chắc ngày chạy lại: vẫn cho lập, nhưng nói trước.
+      final unsure = [true, false].any((o) => legState(plan, _schedule, _now, outbound: o) == LegState.unsure);
+      return unsure
+          ? _NoFerry(
+              text: say('Tàu đang ngừng, cảng chưa chắc những ngày này có tàu.',
+                  'Ferries have stopped and the port is not certain about these dates.'),
+              next: null,
+              onPick: (_) {},
+            )
+          : null;
+    }
     final days = _schedule?.days ?? const <FerryDay>[];
     final next = problem == TripProblem.suspendedOut
-        ? nextDayWithTrips(days, days.indexWhere((d) => d.date == plan.startIso), to: 'Lý Sơn')
+        ? nextDayWithTrips(_schedule!, days.indexWhere((d) => d.date == plan.startIso), today: isoDate(_now), to: 'Lý Sơn')
         : -1;
     return _NoFerry(
       text: problemText(plan, problem),
@@ -90,6 +131,8 @@ class _TripEditScreenState extends State<TripEditScreen> {
   /// Ngày đi cũ, kể cả khi khách đang ở giữa chuyến. Chưa có hoặc đã đi xong thì là ngày mai.
   DateTime _firstStart() {
     final today = _today;
+    final asked = DateTime.tryParse(widget.query['date'] ?? '');
+    if (asked != null && !asked.isBefore(today) && asked.difference(today).inDays < 365) return asked;
     return _editing ? _old!.start : DateTime(today.year, today.month, today.day + 1);
   }
 
@@ -118,7 +161,7 @@ class _TripEditScreenState extends State<TripEditScreen> {
 
   void _save() {
     final draft = TripPlan(start: _start, days: _days);
-    // Chuyến cũ đã đi xong thì chuyến mới không mang theo tàu, nơi đã chọn và nơi đã bỏ.
+    // Chuyến cũ đã đi xong thì chuyến mới không mang theo tàu, mã vé, nơi đã chọn và nơi đã bỏ.
     final old = _editing ? _old : null;
     // Đổi ngày thì chuyến tàu cũ không còn đúng, khách chọn lại.
     final keepOut = old != null && old.startIso == draft.startIso;
@@ -133,9 +176,9 @@ class _TripEditScreenState extends State<TripEditScreen> {
       foodPerDay: MoneyField.read(_food),
       out: keepOut ? old.out : null,
       back: keepBack ? old.back : null,
-      note: _old?.note ?? '',
+      note: old?.note ?? '',
       skipped: old?.skipped ?? const {},
-      places: old?.places ?? const {},
+      places: {...?old?.places, if (_days > 1 && _stay != null) _stay!},
     ));
     // Sửa từ trang chuyến đi thì quay lại đó, còn lại mở trang chuyến đi.
     if (_old != null && context.canPop() && widget.query.isEmpty) {
@@ -146,7 +189,13 @@ class _TripEditScreenState extends State<TripEditScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => UnsavedGuard(
+        fields: Listenable.merge([_budget, _food]),
+        changed: () => _filled != _before,
+        child: _page(context),
+      );
+
+  Widget _page(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
           leading: homeLeading(context),
@@ -193,6 +242,24 @@ class _TripEditScreenState extends State<TripEditScreen> {
             max: TripPlan.maxPeople,
             onChanged: (v) => setState(() => _people = v),
           ),
+          if (_days > 1 && _stays.isNotEmpty) ...[
+            _Label(
+              placeOnSmallIsland(_stays.first) ? say('Chỗ ngủ trên Đảo Bé', 'Where to sleep on Đảo Bé') : say('Chỗ ngủ trên Đảo Lớn', 'Where to sleep on the main island'),
+              hint: say('Để lịch tính đúng chặng đi lại. Chọn rồi vẫn đổi được, app chưa đặt phòng.', 'So the plan counts the right travel legs. You can change it later. This does not book a room.'),
+            ),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final p in _stays)
+                  ChoicePill(
+                    label: p.shownName,
+                    selected: _stay == p.id,
+                    onTap: () => setState(() => _stay = _stay == p.id ? null : p.id),
+                  ),
+              ],
+            ),
+          ],
           _Label(say('Bạn thích gì?', 'What do you like?'), hint: say('Chọn một hoặc nhiều mục', 'Choose one or more')),
           Wrap(
             spacing: 8,

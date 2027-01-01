@@ -12,7 +12,7 @@ const fs = require('fs');
 const path = require('path');
 
 const PROJECT = 'lyson-go';
-const APP_URL = 'https://duongthinhls93-sudo.github.io/lyson-go/';
+const APP_URL = 'https://lyson-go.web.app/';
 const TOPIC = 'ferry_alerts';
 
 // Tên app đứng đầu mọi tin để khách nhận ra ngay, kể cả khi điện thoại ghi tên trình duyệt ở dòng trên.
@@ -177,6 +177,21 @@ async function sendToAll(token, alert, devices) {
 }
 
 /**
+ * Chủ app có đang bật tin tàu tự động không (trang quản trị, mục Bật tắt tính năng).
+ * Không đọc được thì coi là bật, để không lỡ tin ngừng tàu.
+ */
+async function ferryPushOn(token) {
+  try {
+    const resp = await fetch(`${FS_BASE}/settings/app`, { headers: { Authorization: `Bearer ${token}` } });
+    if (!resp.ok) return true;
+    const { fields } = await resp.json();
+    return !String(fields.switches.stringValue).split(',').includes('ferry_push:off');
+  } catch {
+    return true;
+  }
+}
+
+/**
  * Gửi một tin tàu tới mọi máy đã bật thông báo.
  * @returns {Promise<boolean>} true nếu đã gửi xong; false hoặc lỗi thì lần sau gửi lại.
  */
@@ -187,6 +202,11 @@ async function sendAlert(alert) {
     return false;
   }
   const token = await accessToken(sa);
+  if (!(await ferryPushOn(token))) {
+    // Coi như đã báo, để lúc bật lại không gửi dồn tin cũ.
+    console.log('Chủ app đang tắt tin tàu tự động: không gửi.');
+    return true;
+  }
   const devices = await listTokens(token);
   // Gửi theo chủ đề (cho app Android sau này) và tới từng máy đã đăng ký trên web.
   console.log(`Gửi theo chủ đề ${TOPIC}: ${await send(token, alert, { topic: TOPIC })}`);
@@ -203,7 +223,7 @@ async function sendAlert(alert) {
 async function saveLiveSchedule(data) {
   const sa = serviceAccount();
   if (!sa) return false;
-  const { notified, port_notices, ...schedule } = data;
+  const { notified, port_notices, empty, unread_since, ...schedule } = data;
   const resp = await fetch(`${FS_BASE}/status/sea?updateMask.fieldPaths=port`, {
     method: 'PATCH',
     headers: { Authorization: `Bearer ${await accessToken(sa)}`, 'Content-Type': 'application/json' },
@@ -277,4 +297,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { FS_BASE, serviceAccount, signJwt, accessToken, listDocs, listTokens, buildMessage, sendToAll, ownMessage, deviceLine, sendAlert, saveLiveSchedule };
+module.exports = { APP_NAME, ferryPushOn, FS_BASE, serviceAccount, signJwt, accessToken, listDocs, listTokens, buildMessage, sendToAll, ownMessage, deviceLine, sendAlert, saveLiveSchedule };

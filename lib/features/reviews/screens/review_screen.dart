@@ -10,6 +10,7 @@ import '../../../core/services/language.dart';
 import '../../../core/services/location_service.dart';
 import '../../../core/services/storage_service.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/utils/close_page.dart';
 import '../../../core/widgets/home_leading.dart';
 import '../../../core/widgets/not_found_view.dart';
 import '../../auth/widgets/login_form.dart';
@@ -215,7 +216,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(done), backgroundColor: AppColors.green));
-      context.canPop() ? context.pop() : context.go('/place/$_id');
+      if (!closePage(context, home: '/place/$_id')) setState(() => _busy = false);
     } on FirebaseRestException catch (e) {
       if (mounted) {
         setState(() {

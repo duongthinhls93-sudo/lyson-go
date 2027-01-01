@@ -5,8 +5,10 @@ import 'core/router/app_router.dart';
 import 'core/services/storage_service.dart';
 import 'core/services/account.dart';
 import 'core/services/app_refresh.dart';
+import 'core/services/app_settings.dart';
 import 'core/services/language.dart';
 import 'core/services/push/push_service.dart';
+import 'core/widgets/calm_motion.dart';
 import 'features/account/data/account_sync.dart';
 import 'features/around/data/around_me.dart';
 import 'features/around/widgets/around_host.dart';
@@ -25,6 +27,7 @@ void main() async {
   AppRefresh.instance.start();
   // Sau khung hình đầu: script thông báo đẩy (tải 'defer') chắc chắn đã sẵn sàng.
   WidgetsBinding.instance.addPostFrameCallback((_) {
+    AppSettings.instance.refresh();
     PushService.instance.init();
     MapPoints.instance.refresh();
     Places.instance.refresh();
@@ -36,6 +39,7 @@ void main() async {
   });
   // Đứng đầu danh sách: các thẻ tải lại ngay sau đó phải nhận lịch tàu mới, không phải bản trong bộ nhớ.
   AppRefresh.instance.tick.addListener(FerryService.clearCache);
+  AppRefresh.instance.tick.addListener(AppSettings.instance.refresh);
   AppRefresh.instance.tick.addListener(MapPoints.instance.refresh);
   AppRefresh.instance.tick.addListener(Places.instance.refresh);
   AppRefresh.instance.tick.addListener(Reviews.instance.refresh);
@@ -56,11 +60,14 @@ class _LySonGoAppState extends State<LySonGoApp> {
   void initState() {
     super.initState();
     AppLanguage.changes.addListener(_languageChanged);
+    // Chủ app bật tắt tính năng hoặc sửa liên hệ: mọi trang đang mở vẽ lại.
+    AppSettings.instance.addListener(_languageChanged);
   }
 
   @override
   void dispose() {
     AppLanguage.changes.removeListener(_languageChanged);
+    AppSettings.instance.removeListener(_languageChanged);
     super.dispose();
   }
 
@@ -75,8 +82,8 @@ class _LySonGoAppState extends State<LySonGoApp> {
       title: 'Lý Sơn Go',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
-      routerConfig: appRouter,
-      builder: (_, child) => AroundHost(router: appRouter, child: child!),
+      routerConfig: appRouterConfig,
+      builder: (_, child) => CalmMotion(child: AroundHost(router: appRouter, child: child!)),
       // Chữ có sẵn của Flutter (lịch chọn ngày, nút quay lại) cũng theo thứ tiếng khách chọn.
       locale: Locale(say('vi', 'en')),
       supportedLocales: const [Locale('vi'), Locale('en')],

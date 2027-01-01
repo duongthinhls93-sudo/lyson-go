@@ -24,6 +24,7 @@ import '../../../core/widgets/language_switch.dart';
 import '../../../core/widgets/pressable.dart';
 import '../../../core/widgets/search_notes.dart';
 import '../../passport/data/passport.dart';
+import '../widgets/map_credit.dart';
 import '../widgets/place_marker.dart';
 import '../widgets/place_sheet.dart';
 import '../widgets/route_panel.dart';
@@ -351,6 +352,9 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
   late String _keyword = _search.text;
   final _searchFocus = FocusNode();
 
+  /// Khách đã kéo hoặc chạm vào bản đồ: dòng ghi nguồn thu lại.
+  final _touched = ValueNotifier(false);
+
   @override
   void initState() {
     super.initState();
@@ -441,6 +445,7 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
     Places.instance.removeListener(_pointsChanged);
     _search.dispose();
     _searchFocus.dispose();
+    _touched.dispose();
     super.dispose();
   }
 
@@ -475,9 +480,11 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
                   bounds: MapConfig.bounds,
                 ),
                 onPositionChanged: (_, byHand) {
+                  if (byHand) _touched.value = true;
                   if (byHand && _following) setState(() => _following = false);
                 },
                 onTap: (_, __) {
+                  _touched.value = true;
                   _searchFocus.unfocus();
                   setState(() => _selected = null);
                 },
@@ -589,27 +596,7 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
                       ],
                     ),
                   ),
-                  // Giấy phép dữ liệu bản đồ yêu cầu luôn ghi nguồn.
-                  Pressable(
-                    onTap: () => launchUrl(Uri.parse('https://www.openstreetmap.org/copyright')),
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 6, 16, 6),
-                      child: DecoratedBox(
-                        // Nền mờ để đọc được khi bản đồ hoặc tên ghim nằm ngay dưới.
-                        decoration: BoxDecoration(
-                          color: AppColors.ground.withValues(alpha: 0.85),
-                          borderRadius: BorderRadius.circular(6),
-                        ),
-                        child: const Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                          child: Text(
-                            '© OpenStreetMap contributors, Overture Maps',
-                            style: TextStyle(fontSize: 11, color: AppColors.textSecondary),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
+                  MapCredit(touched: _touched),
                   if (_navigatingTo != null)
                     Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 16), child: _buildNavigationPanel())
                   else if (_selected case final p?)
@@ -856,7 +843,7 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
         onTap: onTap,
         leading: const Icon(LucideIcons.mapPinOff, size: 20, color: AppColors.muted),
         title: Text(s.shownName, style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w600)),
-        subtitle: Text('${s.kindName} · ${say('Chưa có vị trí trên bản đồ', 'No map location yet')}${fact.isEmpty ? '' : '\n$fact'}',
+        subtitle: Text('${s.kindName} · ${say('Chưa có thông tin vị trí', 'Location unavailable')}${fact.isEmpty ? '' : '\n$fact'}',
             style: const TextStyle(fontSize: 13, color: AppColors.muted)),
       );
 

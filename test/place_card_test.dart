@@ -178,13 +178,19 @@ void main() {
     expect(find.text('Gọi điện'), findsOneWidget);
     expect(find.text('Chỉ đường'), findsOneWidget);
     // Chữ trên nút viết ngắn cho vừa một hàng, trình đọc màn hình vẫn đọc tên đầy đủ.
-    expect(find.text('Hành trình'), findsOneWidget);
-    expect(find.bySemanticsLabel('Thêm vào hành trình'), findsOneWidget);
-    expect(find.textContaining('Cơ sở chưa cập nhật'), findsOneWidget);
+    expect(find.text('Thêm'), findsOneWidget);
+    expect(find.bySemanticsLabel('Thêm vào chuyến'), findsOneWidget);
+    expect(find.text('Liên hệ để kiểm tra tình trạng phòng'), findsOneWidget);
     expect(find.textContaining('cách\u00A0bạn'), findsNothing);
-    // Bốn nút cùng một hàng, đủ lớn để bấm.
-    final buttons = [for (final b in find.byType(PlaceAction).evaluate()) t.getRect(find.byWidget(b.widget))];
-    expect((buttons.length, {for (final r in buttons) r.top}.length, buttons.every((r) => r.height >= 44 && r.width >= 44)), (4, 1, true));
+    // Bốn nút cùng một hàng; máy hẹp thì hai hàng, để chữ không bị thu quá nhỏ. Luôn đủ lớn để bấm.
+    (int, int, bool) layout() {
+      final buttons = [for (final b in find.byType(PlaceAction).evaluate()) t.getRect(find.byWidget(b.widget))];
+      return (buttons.length, {for (final r in buttons) r.top}.length, buttons.every((r) => r.height >= 48 && r.width >= 48));
+    }
+
+    expect(layout(), (4, 2, true));
+    await show(t, card(p.id), size: const Size(430, 2400));
+    expect(layout(), (4, 1, true));
     expect(t.takeException(), isNull);
     semantics.dispose();
   });
@@ -221,7 +227,7 @@ void main() {
     expect(find.text('Hôm nay còn phòng'), findsOneWidget);
     expect(find.textContaining('hôm nay'), findsWidgets);
     expect(find.textContaining('Giá tham khảo'), findsOneWidget);
-    expect(find.text('Zalo'), findsOneWidget);
+    expect(find.text('Nhắn Zalo'), findsOneWidget);
     expect(find.byType(Image), findsOneWidget);
     expect(find.byType(KindTile), findsNothing);
     expect(t.takeException(), isNull);
@@ -271,9 +277,10 @@ void main() {
 
   testWidgets('thêm vào hành trình khi chưa lập chuyến thì giữ lại, lập xong thì vào chuyến', (t) async {
     await show(t, card('h1'));
-    await t.tap(find.text('Hành trình'));
+    await t.tap(find.text('Thêm'));
     await t.pump();
     expect(find.text('Đã thêm'), findsOneWidget);
+    expect(find.bySemanticsLabel('Đã thêm vào chuyến. Chạm để bỏ khỏi chuyến'), findsOneWidget);
     expect(trips.plan, isNull);
     expect(trips.placeIds, {'h1'});
     trips.save(trip());
@@ -326,7 +333,7 @@ void main() {
       'h1': {'price': '300.000đ / đêm'},
       'h2': {'price': ''},
     });
-    CostLine stay(Set<String> ids) => estimateCost(trip(chosen: ids)).firstWhere((l) => l.label == 'Lưu trú');
+    CostLine stay(Set<String> ids) => estimateCost(trip(chosen: ids)).firstWhere((l) => l.label == 'Chỗ ở');
     expect(stay({'h1'}).amount, (low: 300000, high: 300000));
     expect(stay({'h2'}).amount, isNull);
   });
@@ -448,17 +455,17 @@ void main() {
           await show(t, const FeaturedSights(), size: const Size(390, 900));
           expect(own(bare.id), findsOneWidget);
 
-          // Điểm đã có ảnh trong app: ảnh mới đứng trước, ảnh cũ và tên tác giả vẫn còn.
+          // Điểm đã có ảnh trong app: ảnh mới đứng trước, ảnh cũ vẫn còn. Cạnh ảnh không có chữ.
           account.signOut();
           await show(t, SightDetailScreen(id: withPhoto.id), size: const Size(320, 4000));
           expect(own(withPhoto.id), findsOneWidget);
-          expect(find.text('Ảnh: Lý Sơn Go'), findsOneWidget);
-          expect(find.text('Ảnh 1: Lý Sơn Go'), findsOneWidget);
-          expect(find.textContaining('Ảnh 2: ${withPhoto.photos.first.author}'), findsOneWidget);
+          expect(find.textContaining('Ảnh: '), findsNothing);
+          expect(find.textContaining(withPhoto.photos.first.author), findsNothing);
+          expect(find.text('Nguồn ảnh và thông tin'), findsOneWidget);
           AppLanguage.useEnglish(true);
           await t.pump();
-          expect(find.text('Photo: Lý Sơn Go'), findsOneWidget);
-          expect(find.text('Photo 1: Lý Sơn Go'), findsOneWidget);
+          expect(find.textContaining('Photo: '), findsNothing);
+          expect(find.text('Photo and information sources'), findsOneWidget);
           AppLanguage.useEnglish(false);
           await t.pump();
           expect(t.takeException(), isNull);

@@ -1,8 +1,9 @@
-import '../../../core/services/language.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../core/data/app_address.dart';
+import '../../../core/services/language.dart';
 import '../../../core/services/storage_service.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/not_found_view.dart';
@@ -80,7 +81,8 @@ class _KeepsakeScreenState extends State<KeepsakeScreen> {
         name: _name.text,
         title: Passport.instance.earnedTitles.lastOrNull?.name,
         photo: photo,
-        credit: own != null || _photo == null ? null : '${_photo!.author}, ${_photo!.shownLicense}',
+        // Ảnh này khách gửi ra ngoài app, nên giấy phép đòi có lối tới tên tác giả. Ảnh phạm vi công cộng thì không.
+        credit: own != null || _photo == null || _photo!.license == publicDomain ? null : creditsAddress,
       );
       if (!mounted || turn != _turn) return;
       setState(() {
@@ -234,7 +236,7 @@ class _KeepsakeScreenState extends State<KeepsakeScreen> {
                 for (final (i, p) in _photos.indexed)
                   _PhotoChoice(
                     image: AssetImage(p.asset),
-                    label: say('Ảnh đảo số ${i + 1}, của ${p.author}', 'Island photo ${i + 1}, by ${p.author}'),
+                    label: say('Ảnh đảo số ${i + 1}', 'Island photo ${i + 1}'),
                     selected: !_useOwn && p == _photo,
                     onTap: () => _use(photo: p),
                   ),
