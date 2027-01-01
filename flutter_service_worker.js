@@ -3,7 +3,7 @@ const MANIFEST = 'flutter-app-manifest';
 const TEMP = 'flutter-temp-cache';
 const CACHE_NAME = 'flutter-app-cache';
 
-const RESOURCES = {"firebase-messaging-sw.js": "3266c2dbefbbf69425a00e3a473e8074",
+const RESOURCES = {"firebase-messaging-sw.js": "8062763c8808273553e7b051d2be8029",
 "firebase/firebase-messaging-compat.js": "199777a12402ecba9ce843f4271c484d",
 "firebase/firebase-app-compat.js": "b7dc739ccb9d4c021438151221c0fe36",
 "firebase/VERSION": "d5d2f866fb2d356c967f5e7bd821b1c7",
@@ -232,7 +232,7 @@ const RESOURCES = {"firebase-messaging-sw.js": "3266c2dbefbbf69425a00e3a473e8074
 "assets/assets/audio/sight_phamquanganh_male.mp3": "5c108b1edf1f6d2181699cdbd8db36fa",
 "assets/assets/audio/sight_dinhdun_female.mp3": "85f04bcdb066f15e9be38dbb3d1760db",
 "assets/assets/audio/sight_hontai_english.mp3": "ed679cd9433fd3451e71aa9e1ad62968",
-"assets/assets/data/ferries.json": "abc4e770cfcd63ff855bd23743df7d2a",
+"assets/assets/data/ferries.json": "0880243912949ba9eced41176758ed35",
 "assets/assets/map/17/105273_59871.webp": "554179cab243d2064cf34a95a25644b5",
 "assets/assets/map/17/105252_59880.webp": "785b7d1a8ac476f5915e6d568f2a2332",
 "assets/assets/map/17/105273_59866.webp": "91c9898137c181baaf3516d2c6abaa62",
@@ -743,7 +743,7 @@ const RESOURCES = {"firebase-messaging-sw.js": "3266c2dbefbbf69425a00e3a473e8074
 "index.html": "521a1059cf91ad833cce71a93ca8ccab",
 "/": "521a1059cf91ad833cce71a93ca8ccab",
 "flutter.js": "4b2350e14c6650ba82871f60906437ea",
-"main.dart.js": "38f25fb3aaf5b1dc469762f8f4259226",
+"main.dart.js": "2d39c4d69bca4104cca704b12f8aca77",
 "manifest.json": "7c707e1d6965174036993827c2269d17",
 "icons/Icon-512.png": "87d852c367bd1f29b9142bdd063e6b63",
 "icons/splash.webp": "b1a9820178b3f4e2ce1b95b1a5b83d67",
@@ -752,7 +752,7 @@ const RESOURCES = {"firebase-messaging-sw.js": "3266c2dbefbbf69425a00e3a473e8074
 "icons/Icon-192.png": "a55a0cca1883d93bb5e4f976f418d570",
 "icons/apple-touch-icon.png": "ecfd63aa3fd51310f8c18c8491d58b39",
 "icons/badge-96.png": "e73af5cff94419cef4bb58500742221f",
-"push_look.js": "a9be9cfa30c81244d9cdb8ad41c4feab",
+"push_look.js": "fd7d92849d49e5e501fa2d816d49c831",
 "version.json": "33320e2277c544addb596d4aad65c9a4",
 "offline.js": "696cabb7a1d61f504efbb57570099144",
 "zxing/zxing.min.js": "bc4aee4e60193999c1917a1e14715007",

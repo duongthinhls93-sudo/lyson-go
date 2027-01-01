@@ -125426,7 +125426,7 @@ $2(a,b){var s=null,r=$.c(),q=t.p,p=A.a8(s,A.a3(A.a([A.av(A.f(r.a===B.b?"Language
 o=o?"About L\xfd S\u01a1n Go":"V\u1ec1 L\xfd S\u01a1n Go"
 o=A.a([B.aLE,B.M,p,B.O0,B.M,new A.fC(A.a([new A.dN(B.hD,s,n,m,B.l,B.K,new A.aKo(a)),new A.dN(B.uB,s,l,s,B.l,B.K,new A.aKp(a)),new A.dN(s,B.C1,k,s,B.l,B.K,new A.aKq(a)),new A.dN(B.j6,s,j,s,B.l,B.K,new A.aKr(a)),new A.dN(B.uE,s,i,s,B.l,B.K,new A.aKs(a)),new A.dN(B.fy,s,o,s,B.l,B.K,new A.aKt(this.a,a))],t.eF),!0,s)],q)
 if($.aP().w==null)B.c.u(o,A.a([B.J,A.cO(A.bq(!1,A.f(r.a===B.b?"For administrators":"D\xe0nh cho qu\u1ea3n tr\u1ecb vi\xean",s,s,s,s,B.xe,s,s,s),s,s,B.v,s,s,s,s,new A.aKu(a),s,s),s,s)],q))
-o.push(A.f(r.a===B.b?"Version 11:59 01/01/2027":"B\u1ea3n 11:59 01/01/2027",s,s,s,s,B.xe,B.aW,s,s))
+o.push(A.f(r.a===B.b?"Version 18:22 01/01/2027":"B\u1ea3n 18:22 01/01/2027",s,s,s,s,B.xe,B.aW,s,s))
 return A.df(o,s,s,B.f1,s,!1)},
 $S:105}
 A.aKo.prototype={
