@@ -1,5 +1,7 @@
 import 'dart:math' as math;
+import '../../../core/services/app_settings.dart';
 import '../../../core/services/language.dart';
+import '../../../core/utils/money.dart';
 import '../../../core/utils/sun_times.dart';
 import '../../booking/data/places.dart';
 import '../../booking/data/sample_places.dart';
@@ -15,12 +17,53 @@ const checkInMinutes = 30;
 /// Ra bến, chờ và đi ca nô giữa Đảo Lớn và Đảo Bé. Riêng đoạn trên biển khoảng 30 phút.
 const boatMinutes = 45;
 
-/// App chưa có giờ chạy ca nô. Chỉ xếp chặng ca nô bắt đầu trong khoảng này, và luôn nhắc khách
-/// hỏi lại ở bến. Có giờ thật thì sửa ở đây.
-const firstBoat = 7 * 60, lastBoat = 15 * 60;
+/// Có mặt ở bến trước giờ ca nô chạy.
+const boatWait = 15;
 
-/// Giá ca nô đi lẻ, một người một lượt, ví dụ "50.000đ". Để trống khi chưa hỏi được: app ghi "Chưa tính".
-const boatFare = '';
+/// Đọc "07:30, 9h, 13g30" thành phút trong ngày, sớm trước muộn sau.
+List<int> boatTimes(String raw) => ({
+      for (final m in RegExp(r'(\d{1,2})\s*(?:giờ|[:hg])\s*(\d{2})?', caseSensitive: false).allMatches(raw))
+        if (int.parse(m[1]!) < 24 && int.parse(m[2] ?? '0') < 60) int.parse(m[1]!) * 60 + int.parse(m[2] ?? '0'),
+    }.toList()
+      ..sort());
+
+/// Giờ ca nô rời Đảo Lớn và giờ rời Đảo Bé, chủ app nhập trong trang quản trị. Trống khi chưa có.
+List<int> get boatsOut => boatTimes(AppSettings.instance.get('boat_out'));
+List<int> get boatsBack => boatTimes(AppSettings.instance.get('boat_back'));
+bool get hasBoatTimes => boatsOut.isNotEmpty && boatsBack.isNotEmpty;
+
+/// Chưa có giờ thật thì chỉ xếp chặng ca nô bắt đầu trong khoảng này, và luôn nhắc khách hỏi lại ở bến.
+int get firstBoat => hasBoatTimes ? boatsBack.first - boatWait : 7 * 60;
+int get lastBoat => hasBoatTimes ? boatsOut.last - boatWait : 15 * 60;
+
+/// Lúc ra bến cho chuyến kế tiếp kể từ [at]. Đặt [latest] khi phải kịp giờ tàu: hết chuyến sau [at]
+/// thì lấy chuyến muộn nhất còn kịp. Chưa có giờ thật thì giữ nguyên [at].
+int boatStart(int at, List<int> times, {int? latest}) {
+  if (!hasBoatTimes) return at;
+  final fits = [for (final t in times) if (latest == null || t - boatWait <= latest) t - boatWait];
+  return fits.where((t) => t >= at).firstOrNull ?? (latest == null || fits.isEmpty ? at : fits.last);
+}
+
+String _clocks(List<int> times) =>
+    times.map((t) => '${'${t ~/ 60}'.padLeft(2, '0')}:${'${t % 60}'.padLeft(2, '0')}').join(', ');
+
+/// "Từ Đảo Lớn: 07:30, 09:00. Từ Đảo Bé: 15:00." Null khi chưa có giờ.
+String? get boatTimesText => hasBoatTimes
+    ? say('Từ Đảo Lớn: ${_clocks(boatsOut)}. Từ Đảo Bé: ${_clocks(boatsBack)}.',
+        'From the main island: ${_clocks(boatsOut)}. From Đảo Bé: ${_clocks(boatsBack)}.')
+    : null;
+
+/// Giá ca nô đi lẻ một người một lượt, và giá khứ hồi, ví dụ "50.000đ". Trống khi chưa có: app ghi "Chưa tính".
+String get boatFare => AppSettings.instance.get('boat_fare');
+String get boatReturnFare => AppSettings.instance.get('boat_return');
+
+/// Tiền ca nô một người cho [trips] lượt. Có giá khứ hồi thì hai lượt tính một vé khứ hồi.
+({int low, int high})? boatCost(int trips) {
+  final one = priceRangeOf(boatFare), both = priceRangeOf(boatReturnFare);
+  final pairs = both == null ? 0 : trips ~/ 2, rest = trips - pairs * 2;
+  if (rest > 0 && one == null) return null;
+  return (low: (both?.low ?? 0) * pairs + (one?.low ?? 0) * rest, high: (both?.high ?? 0) * pairs + (one?.high ?? 0) * rest);
+}
 
 /// Giờ nhận phòng đọc từ "Nhận phòng từ 14:00", "14h", "24/24". Null nếu không đọc được.
 int? checkInMinute(String hours) {

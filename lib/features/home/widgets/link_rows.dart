@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../core/services/app_settings.dart';
 import '../../../core/services/language.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/island_chat.dart';
@@ -40,7 +41,7 @@ LinkRow assistantRow(BuildContext context) => LinkRow(
 
 /// Ảnh xoay quanh được của điểm đến đầu tiên có ảnh 360°. Null khi chưa có ảnh nào.
 LinkRow? panoramaRow(BuildContext context) {
-  final sight = sights.where((s) => s.panorama != null).firstOrNull;
+  final sight = featureOn(AppFeature.panorama) ? sights.where((s) => s.panorama != null).firstOrNull : null;
   return sight == null
       ? null
       : LinkRow(

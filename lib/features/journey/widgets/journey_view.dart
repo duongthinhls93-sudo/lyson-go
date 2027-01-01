@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import '../../../core/services/app_settings.dart';
 import '../../../core/utils/bar_space.dart';
 import '../../../core/services/app_refresh.dart';
 import '../../../core/services/language.dart';
@@ -89,7 +90,7 @@ class _JourneyViewState extends State<JourneyView> {
               card(MyTripCard(invite: over, schedule: widget.schedule)),
               const FeaturedSights(),
               const SizedBox(height: 20),
-              card(LinkCard([assistantRow(context)])),
+              if (featureOn(AppFeature.assistant)) card(LinkCard([assistantRow(context)])),
             ],
           TripStage.planned => [
               card(plan == null || over
@@ -97,29 +98,29 @@ class _JourneyViewState extends State<JourneyView> {
                   : CountdownCard(plan: plan, schedule: _schedule, now: now)),
               card(const FerryHomeCard()),
               card(ChecklistCard(title: say('Danh sách chuẩn bị', 'Packing list'), items: packingList(over ? null : plan))),
-              card(LinkCard([assistantRow(context)])),
+              if (featureOn(AppFeature.assistant)) card(LinkCard([assistantRow(context)])),
             ],
           TripStage.onIsland => [
               card(DepartureCard(soonOnly: true, schedule: _schedule, now: widget.now, gap: 12), gap: 0),
               card(TodayPlanCard(plan: plan, schedule: _schedule, now: now)),
               card(const TodayStrip()),
               card(const NearbyCard()),
-              card(const AroundCard()),
+              if (featureOn(AppFeature.around)) card(const AroundCard()),
               card(EatCard(now: now)),
               card(const FerryHomeCard(outbound: false)),
-              card(LinkCard([storiesRow(context), assistantRow(context)])),
+              card(LinkCard([storiesRow(context), if (featureOn(AppFeature.assistant)) assistantRow(context)])),
             ],
           TripStage.leaving => [
               card(DepartureCard(schedule: _schedule, now: widget.now, gap: 12), gap: 0),
               card(const FerryHomeCard(outbound: false)),
               card(ChecklistCard(title: say('Trước khi rời đảo', 'Before you leave'), items: leavingList(plan))),
-              card(LinkCard([specialtyRow(context), assistantRow(context)])),
+              card(LinkCard([specialtyRow(context), if (featureOn(AppFeature.assistant)) assistantRow(context)])),
             ],
           TripStage.done => [
               card(DiaryCard(plan: plan)),
               card(const KeepsakeCard()),
               card(const MyTripCard(invite: true)),
-              card(LinkCard([specialtyRow(context), assistantRow(context)])),
+              card(LinkCard([specialtyRow(context), if (featureOn(AppFeature.assistant)) assistantRow(context)])),
             ],
         },
       ],

@@ -91,8 +91,8 @@ class ChosenPlaces extends StatelessWidget {
                 ),
               if (bothIslandsNote(plan) case final note?) _note(note),
               if (needsBoat)
-                _note(say('Có nơi ở Đảo Bé: đi ca nô khoảng 30 phút từ cảng Bến Đình, biển động thì nghỉ. App chưa có giờ và giá vé ca nô, hỏi ở bến.',
-                    'You chose a place on Đảo Bé: about 30 minutes by boat from Bến Đình port, no boats in rough sea. The app has no boat times or fares, so ask at the pier.')),
+                _note(say('Có nơi ở Đảo Bé: đi ca nô khoảng 30 phút từ cảng Bến Đình, biển động thì nghỉ. ${boatTimesText ?? 'App chưa có giờ và giá vé ca nô, hỏi ở bến.'}',
+                    'You chose a place on Đảo Bé: about 30 minutes by boat from Bến Đình port, no boats in rough sea. ${boatTimesText ?? 'The app has no boat times or fares, so ask at the pier.'}')),
               if (unreached.isNotEmpty)
                 _note(say('Chưa xếp được buổi sáng nào để sang Đảo Bé: ${unreached.map((p) => p.shownName).join(', ')}. Thêm một ngày, hoặc bỏ nơi này.',
                     'No free morning for Đảo Bé: ${unreached.map((p) => p.shownName).join(', ')}. Add a day or remove it.'), alert: true),

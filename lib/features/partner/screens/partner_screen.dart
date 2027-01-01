@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../core/services/app_settings.dart';
 import '../../../core/services/account.dart';
 import '../../../core/services/firebase_rest.dart';
 import '../../../core/theme/app_theme.dart';
@@ -127,8 +128,12 @@ class _PartnerScreenState extends State<PartnerScreen> {
       for (final p in mine) ...[_placeCard(p), const SizedBox(height: 16)],
       if (_access.request case final r?)
         ..._waiting(r)
-      else if (mine.isEmpty)
-        const PartnerRequestForm()
+      else if (!featureOn(AppFeature.signup))
+        const Text('Hiện chưa nhận thêm cơ sở mới. Bạn quay lại sau nhé.', style: _muted)
+      else if (mine.isEmpty) ...[
+        const PartnerRequestForm(),
+        ..._fee(),
+      ]
       else
         TextButton(
           onPressed: () => Navigator.push(
@@ -150,17 +155,26 @@ class _PartnerScreenState extends State<PartnerScreen> {
     ];
   }
 
-  List<Widget> _signIn() => const [
-        Text('Tự cập nhật cơ sở của bạn', style: _title),
-        SizedBox(height: 8),
-        Text(
+  /// Phí do chủ app ghi trong trang quản trị. Chưa ghi thì không nói gì.
+  static List<Widget> _fee() => [
+        if (AppSettings.instance.get('partner_fee') case final fee when fee.isNotEmpty) ...[
+          const SizedBox(height: 8),
+          Text(fee, style: _muted),
+        ],
+      ];
+
+  List<Widget> _signIn() => [
+        const Text('Tự cập nhật cơ sở của bạn', style: _title),
+        const SizedBox(height: 8),
+        const Text(
           'Nhà nghỉ, quán ăn, tour, cho thuê xe, nhà thuốc, trạm xăng: tự sửa giá, số điện thoại, giờ mở cửa, báo còn chỗ hay tạm nghỉ. Khách thấy ngay trong app.',
           style: _muted,
         ),
-        SizedBox(height: 8),
-        Text('Đăng nhập, rồi gửi yêu cầu nhận cơ sở. Chủ app duyệt xong là dùng được.', style: _muted),
-        SizedBox(height: 20),
-        LoginForm(back: '/partner'),
+        const SizedBox(height: 8),
+        const Text('Đăng nhập, rồi gửi yêu cầu nhận cơ sở. Chủ app duyệt xong là dùng được.', style: _muted),
+        ..._fee(),
+        const SizedBox(height: 20),
+        const LoginForm(back: '/partner'),
       ];
 
   List<Widget> _waiting(PartnerRequest r) => [

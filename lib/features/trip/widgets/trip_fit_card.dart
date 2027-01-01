@@ -128,7 +128,9 @@ class TripFitCard extends StatelessWidget {
           Text(say('Dự kiến chạy lại: ${schedule!.seaStatus.resume}', 'Expected to run again: ${schedule!.seaStatus.resume}'),
               style: const TextStyle(fontSize: 14, height: 1.5, fontWeight: FontWeight.w600, color: AppColors.redText)),
         if (problem == TripProblem.noBoatOut || problem == TripProblem.noBoatBack)
-          Text(say('App chưa có giờ ca nô chính thức nên tính khoảng ${clock(firstBoat)} đến ${clock(lastBoat)}. Hỏi lại ở bến.',
+          Text(hasBoatTimes
+              ? '${say('Giờ ca nô.', 'Boat times.')} $boatTimesText ${say('Hỏi lại ở bến.', 'Check at the pier.')}'
+              : say('App chưa có giờ ca nô chính thức nên tính khoảng ${clock(firstBoat)} đến ${clock(lastBoat)}. Hỏi lại ở bến.',
               'The app has no official boat times, so it assumes ${clock(firstBoat)} to ${clock(lastBoat)}. Ask at the pier.'),
               style: const TextStyle(fontSize: 13, height: 1.5, color: AppColors.textSecondary)),
         if (best != null) _choice(best, primary: true),

@@ -1,3 +1,4 @@
+import '../../../core/services/app_settings.dart';
 import '../../../core/services/language.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -52,6 +53,7 @@ class HelpScreen extends StatelessWidget {
           SectionTitle(say('Cách dùng app', 'How to use the app')),
           const SizedBox(height: 10),
           const _TopicList(howToTopics),
+          if (featureOn(AppFeature.assistant)) ...[
           const SizedBox(height: 24),
           Text(
             say('Chưa thấy điều bạn cần?', 'Did not find what you need?'),
@@ -63,6 +65,7 @@ class HelpScreen extends StatelessWidget {
             icon: const Icon(LucideIcons.circleQuestionMark, size: 18),
             label: Text(say('Hỏi trợ lý', 'Ask Lý Sơn Go')),
           ),
+          ],
         ],
       ),
     );

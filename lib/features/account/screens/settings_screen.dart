@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../core/services/app_settings.dart';
 import '../../../core/services/account.dart';
 import '../../../core/services/language.dart';
 import '../../../core/services/offline/offline_card.dart';
@@ -49,7 +50,8 @@ class SettingsScreen extends StatelessWidget {
                 LinkRow(LucideIcons.bell, say('Thông báo', 'Alerts'), () => context.push('/alerts'),
                     sub: say('Lịch tàu, điểm tham quan gần bạn', 'Ferries, sights near you')),
                 LinkRow(LucideIcons.heart, say('Địa điểm đã lưu', 'Saved places'), () => context.push('/saved')),
-                LinkRow(null, art: const IslandChat(), say('Hỏi trợ lý', 'Ask Lý Sơn Go'), () => context.push('/chat')),
+                if (featureOn(AppFeature.assistant))
+                  LinkRow(null, art: const IslandChat(), say('Hỏi trợ lý', 'Ask Lý Sơn Go'), () => context.push('/chat')),
                 LinkRow(LucideIcons.bookOpen, say('Cẩm nang an toàn biển đảo', 'Guidebook and sea safety'),
                     () => Navigator.push(context, MaterialPageRoute(builder: (_) => const HandbookScreen()))),
                 LinkRow(LucideIcons.copyright, say('Nguồn ảnh và bản quyền', 'Photo and data credits'),

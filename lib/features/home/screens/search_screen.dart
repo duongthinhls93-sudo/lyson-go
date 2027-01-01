@@ -1,3 +1,4 @@
+import '../../../core/services/app_settings.dart';
 import '../../../core/data/spots.dart';
 import '../../../core/services/language.dart';
 import '../../../core/services/search_keyword.dart';
@@ -111,8 +112,10 @@ class _SearchScreenState extends State<SearchScreen> {
                 child: EmptyView(
                   icon: LucideIcons.searchX,
                   title: say('Không tìm thấy kết quả', 'Nothing found'),
-                  text: say('Thử gõ ngắn hơn, hoặc hỏi trợ lý Lý Sơn.', 'Try a shorter search, or ask the Lý Sơn assistant.'),
-                  action: say('Hỏi trợ lý', 'Ask Lý Sơn Go'),
+                  text: featureOn(AppFeature.assistant)
+                      ? say('Thử gõ ngắn hơn, hoặc hỏi trợ lý Lý Sơn.', 'Try a shorter search, or ask the Lý Sơn assistant.')
+                      : say('Thử gõ ngắn hơn.', 'Try a shorter search.'),
+                  action: featureOn(AppFeature.assistant) ? say('Hỏi trợ lý', 'Ask Lý Sơn Go') : null,
                   onAction: () => context.push('/chat'),
                 ),
               ),
@@ -219,7 +222,7 @@ class _SearchScreenState extends State<SearchScreen> {
               if (mapPoints.any((p) => p.category == kind.name)) _onMap(kind),
           ]),
           const SizedBox(height: 12),
-          LinkCard([assistantRow(context)]),
+          if (featureOn(AppFeature.assistant)) LinkCard([assistantRow(context)]),
         ],
       ),
     );

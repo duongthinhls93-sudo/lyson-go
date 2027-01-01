@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lyson_go/core/services/app_settings.dart';
 import 'package:lyson_go/core/services/language.dart';
 import 'package:lyson_go/core/services/storage_service.dart';
 import 'package:lyson_go/core/theme/app_theme.dart';
@@ -115,7 +116,14 @@ void main() {
     });
   });
 
-  test('Mọi cách chọn: đủ chặng ca nô, không nhận phòng sớm, không chơi ở đảo mình không có mặt', () {
+  for (final (name, boats) in const [
+    ('chưa có giờ ca nô', <String, String>{}),
+    ('nhiều chuyến ca nô', {'boat_out': '07:30, 09:00, 13:30, 16:00', 'boat_back': '07:00, 10:00, 15:00'}),
+    ('ít chuyến ca nô', {'boat_out': '08:00, 14:00', 'boat_back': '08:30, 15:30'}),
+  ]) {
+  test('Mọi cách chọn, $name: đủ chặng ca nô, không nhận phòng sớm, không chơi ở đảo mình không có mặt', () {
+    AppSettings.instance.debugSet(boats);
+    addTearDown(() => AppSettings.instance.debugSet({}));
     bool? island(PlanItem i) {
       final id = i.activity?.sightId;
       return id == null ? null : sights.firstWhere((s) => s.id == id).group == SightGroup.smallIsland;
@@ -143,7 +151,11 @@ void main() {
                   if (i.kind == PlanKind.boat && i.minutes == boatMinutes) {
                     small = !small;
                     legs++;
-                    expect(i.start, inInclusiveRange(firstBoat, lastBoat), reason: '$why: ${i.title}');
+                    if (hasBoatTimes) {
+                      expect(small ? boatsOut : boatsBack, contains(i.start + boatWait), reason: '$why ngày ${d + 1}: ${i.title}');
+                    } else {
+                      expect(i.start, inInclusiveRange(firstBoat, lastBoat), reason: '$why: ${i.title}');
+                    }
                   }
                   if (island(i) case final there? when i.activity!.id != 'daobe' || small) {
                     expect(there, small, reason: '$why ngày ${d + 1}: ${i.title}');
@@ -177,6 +189,7 @@ void main() {
     }
     expect(checked, greaterThan(800));
   });
+  }
 
   group('Ngủ ở Đảo Bé', () {
     test('có ca nô sang lúc tới và ca nô về trước giờ tàu', () {

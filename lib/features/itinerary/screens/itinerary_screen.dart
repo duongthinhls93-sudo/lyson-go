@@ -1,3 +1,4 @@
+import '../../../core/services/app_settings.dart';
 import '../../../core/utils/bar_space.dart';
 import '../../../core/services/language.dart';
 import 'package:flutter/material.dart';
@@ -87,7 +88,7 @@ class _ItineraryScreenState extends State<ItineraryScreen> {
           _buildDurationFilter(),
           const SizedBox(height: 14),
           if (filtered.isEmpty) _buildEmptyFilter() else ...filtered.map(_buildItineraryCard),
-          LinkCard([assistantRow(context)]),
+          if (featureOn(AppFeature.assistant)) LinkCard([assistantRow(context)]),
         ],
       );
   }

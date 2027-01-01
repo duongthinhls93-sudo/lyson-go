@@ -456,6 +456,12 @@ class FerryService {
     return schedule.withSeaStatus(admin);
   }
 
+  /// Quản trị đang đăng bản tin Cảnh báo hoặc Tạm dừng, nên app chưa hiện tin của cảng.
+  static bool get hasBulletin => _adminSea != null && !_adminSea!.isOk;
+
+  /// Bản tin để trống với ngày rất cũ: app quay lại theo tin của cảng.
+  static const followPort = SeaStatus(level: SeaLevel.ok, message: '', detail: '', updatedAt: '2020-01-01T00:00:00Z');
+
   /// Gọi sau khi admin vừa đăng bản tin, để app hiện ngay không phải chờ.
   static void setAdminSea(SeaStatus sea) {
     _adminSea = sea;

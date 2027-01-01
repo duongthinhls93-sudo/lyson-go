@@ -12,7 +12,7 @@ import '../../map/data/road_network.dart';
 import '../../passport/data/passport.dart' show formatMeters, metersBetween;
 import '../../sights/data/sight_sections.dart';
 import '../../sights/data/sights.dart';
-import '../../trip/data/trip_stay.dart' show boatFare;
+import '../../trip/data/trip_stay.dart' show boatFare, boatReturnFare, boatTimesText;
 import 'chat_reply.dart';
 import 'chat_text.dart';
 
@@ -559,9 +559,9 @@ String boatFareText({int? people}) {
     return say('App chưa có giá vé ca nô đi lẻ. Bạn hỏi ở bến hoặc gọi cảng Bến Đình.',
         'The app does not have the fare for the boat alone yet. Ask at the pier or call Bến Đình port.');
   }
-  final n = people ?? 1;
-  return say('Vé ca nô ${vndRange(fare.low, fare.high)} một người một lượt. Khứ hồi${n > 1 ? ' $n người' : ''}: ${vndRange(fare.low * 2 * n, fare.high * 2 * n)}.',
-      'The boat is ${vndRange(fare.low, fare.high)} per person one way. Return${n > 1 ? ' for $n people' : ''}: ${vndRange(fare.low * 2 * n, fare.high * 2 * n)}.');
+  final n = people ?? 1, back = priceRangeOf(boatReturnFare) ?? (low: fare.low * 2, high: fare.high * 2);
+  return say('Vé ca nô ${vndRange(fare.low, fare.high)} một người một lượt. Khứ hồi${n > 1 ? ' $n người' : ''}: ${vndRange(back.low * n, back.high * n)}.',
+      'The boat is ${vndRange(fare.low, fare.high)} per person one way. Return${n > 1 ? ' for $n people' : ''}: ${vndRange(back.low * n, back.high * n)}.');
 }
 
 /// Giá tour nửa ngày, nói rõ là giá trọn gói. Null khi app không có tour này.
@@ -576,8 +576,8 @@ String? dayTourText({bool overnight = false}) {
 
 /// Bến đi, thời gian đi và giờ ca nô.
 String get boatWayText => say(
-    'Sang Đảo Bé bằng ca nô, đi từ cảng Bến Đình trên Đảo Lớn, khoảng 30 phút. Giờ ca nô thay đổi theo mùa và thời tiết, hỏi ở bến từ hôm trước.',
-    'You get to Đảo Bé by speedboat from Bến Đình port on the main island, in about 30 minutes. Boat times change with the season and weather, so ask at the pier the day before.');
+    'Sang Đảo Bé bằng ca nô, đi từ cảng Bến Đình trên Đảo Lớn, khoảng 30 phút. ${boatTimesText == null ? '' : '$boatTimesText '}Giờ ca nô thay đổi theo mùa và thời tiết, hỏi ở bến từ hôm trước.',
+    'You get to Đảo Bé by speedboat from Bến Đình port on the main island, in about 30 minutes. ${boatTimesText == null ? '' : '$boatTimesText '}Boat times change with the season and weather, so ask at the pier the day before.');
 
 /// Sang Đảo Bé bằng gì, bao nhiêu tiền.
 Reply daoBeReply({bool price = false}) {

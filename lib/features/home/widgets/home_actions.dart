@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../core/services/app_settings.dart';
 import '../../../core/services/app_refresh.dart';
 import '../../../core/services/language.dart';
 import '../../../core/theme/app_theme.dart';
@@ -87,6 +88,7 @@ class _HomeActionsState extends State<HomeActions> {
             background: AppColors.sand,
             onTap: () => context.push('/chat'),
           );
+          if (!featureOn(AppFeature.assistant)) return plan;
           return LayoutBuilder(builder: (context, box) {
             // Chữ phóng to thì xếp dọc, để mỗi thẻ không bị ngắt giữa từng chữ.
             if (box.maxWidth / 2 / (MediaQuery.textScalerOf(context).scale(16) / 16) < 125) {

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
+import '../../../core/services/app_settings.dart';
 import '../../../core/services/language.dart';
 import '../../../core/services/search_keyword.dart';
 import '../../../core/theme/app_theme.dart';
@@ -150,7 +151,7 @@ class _SightDetailScreenState extends State<SightDetailScreen> {
                       style: ElevatedButton.styleFrom(minimumSize: const Size(double.infinity, 48)),
                     ),
                   ],
-                  if (sight.panorama != null) ...[
+                  if (sight.panorama != null && featureOn(AppFeature.panorama)) ...[
                     SizedBox(height: audioGuideFor(sight.id) == null ? 20 : 10),
                     OutlinedButton.icon(
                       onPressed: () => context.push('/sight/${sight.id}/360'),

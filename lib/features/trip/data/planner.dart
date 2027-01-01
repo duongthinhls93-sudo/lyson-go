@@ -301,7 +301,8 @@ _Schedule _build(TripPlan p) {
     }
 
     if (wokeSmall != onSmall) {
-      final at = last ? math.min(start, end - boatMinutes) : start;
+      final planned = last ? math.min(start, end - boatMinutes) : start;
+      final at = boatStart(planned, onSmall ? boatsOut : boatsBack, latest: last ? end - boatMinutes : null);
       final early = newStay && at + boatMinutes + 15 < opens;
       final bags = early
           ? say(' Chưa tới giờ nhận phòng, gọi nơi ở hỏi gửi đồ trước.', ' It will be too early to check in. Call to ask about leaving your bags.')
@@ -316,13 +317,19 @@ _Schedule _build(TripPlan p) {
                 : bike
                     ? say('Trả phòng, trả xe, ca nô sang Đảo Bé', 'Check out, return the motorbike, boat to Đảo Bé')
                     : say('Trả phòng, ca nô sang Đảo Bé', 'Check out, boat to Đảo Bé'),
-            say('Đi khoảng 30 phút. Giờ app tạm tính, hỏi lại ở cảng Bến Đình. Biển động thì ca nô nghỉ.',
-                'About 30 minutes. The time is a guess, so ask at Bến Đình port. Boats stop when the sea is rough.') +
+            (boatTimesText == null
+                    ? say('Đi khoảng 30 phút. Giờ app tạm tính, hỏi lại ở cảng Bến Đình. Biển động thì ca nô nghỉ.',
+                        'About 30 minutes. The time is a guess, so ask at Bến Đình port. Boats stop when the sea is rough.')
+                    : say('Đi khoảng 30 phút. $boatTimesText Hỏi lại ở cảng Bến Đình. Biển động thì ca nô nghỉ.',
+                        'About 30 minutes. $boatTimesText Check at Bến Đình port. Boats stop when the sea is rough.')) +
                 bags));
       } else {
         items.add(PlanItem(at, boatMinutes, PlanKind.boat, say('Trả phòng, ca nô về Đảo Lớn', 'Check out, boat to the main island'),
-            say('Giờ app tạm tính, hỏi chủ nhà giờ ca nô từ hôm trước. Biển động thì ca nô nghỉ.',
-                'The time is a guess, so ask your host the day before. Boats stop when the sea is rough.')));
+            boatTimesText == null
+                ? say('Giờ app tạm tính, hỏi chủ nhà giờ ca nô từ hôm trước. Biển động thì ca nô nghỉ.',
+                    'The time is a guess, so ask your host the day before. Boats stop when the sea is rough.')
+                : say('$boatTimesText Hỏi lại chủ nhà từ hôm trước. Biển động thì ca nô nghỉ.',
+                    '$boatTimesText Check with your host the day before. Boats stop when the sea is rough.')));
       }
       start = at + boatMinutes;
       // Về Đảo Lớn mà còn đủ giờ đi chơi thì mới cần xe.
@@ -524,7 +531,7 @@ List<CostLine> estimateCost(TripPlan p, {String? ferryPrice}) {
     if (boats > 0)
       CostLine(say('Ca nô đi Đảo Bé', 'Boats to Đảo Bé'),
           say('$n khách, $boats lượt. Hỏi giá tại bến', '$n ${n == 1 ? 'person' : 'people'}, $boats trips. Ask the fare at the pier'),
-          _times(priceRangeOf(boatFare), n * boats)),
+          _times(boatCost(boats), n)),
     // Tour khách tự chọn thêm. Tour Đảo Bé đã tính ở trên.
     for (final t in pickedPlaces(p.places, 'tour'))
       if (!(t.id == 't1' && goesDaoBe))

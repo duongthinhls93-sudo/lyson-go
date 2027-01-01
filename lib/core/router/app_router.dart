@@ -13,6 +13,11 @@ import '../../features/auth/screens/login_screen.dart';
 import '../../features/admin/screens/admin_dashboard.dart';
 import '../../features/account/screens/profile_screen.dart';
 import '../../features/admin/screens/admin_people_screen.dart';
+import '../../features/admin/screens/admin_push_screen.dart';
+import '../../features/admin/screens/admin_info_screen.dart';
+import '../../features/admin/screens/admin_features_screen.dart';
+import '../../features/admin/screens/admin_plans_screen.dart';
+import '../services/app_settings.dart';
 import '../../features/admin/screens/admin_partners_screen.dart';
 import '../../features/admin/screens/admin_place_screen.dart';
 import '../../features/admin/screens/admin_places_screen.dart';
@@ -110,7 +115,7 @@ final appRouter = GoRouter(
       parentNavigatorKey: _rootNavigatorKey,
       path: '/sight/:id/360',
       // Nơi chưa có ảnh 360° thì về trang của nơi đó.
-      redirect: (_, state) => sightById(state.pathParameters['id']!)?.panorama == null ? '/sight/${state.pathParameters['id']}' : null,
+      redirect: (_, state) => sightById(state.pathParameters['id']!)?.panorama == null || !featureOn(AppFeature.panorama) ? '/sight/${state.pathParameters['id']}' : null,
       builder: (_, state) => SightPanoramaScreen(id: state.pathParameters['id']!),
     ),
     GoRoute(
@@ -247,6 +252,8 @@ final appRouter = GoRouter(
     GoRoute(
       parentNavigatorKey: _rootNavigatorKey,
       path: '/chat',
+      // Chủ app đang tắt trợ lý: đường dẫn cũ về Trang chủ.
+      redirect: (_, __) => featureOn(AppFeature.assistant) ? null : '/home',
       builder: (_, __) => const ChatScreen(),
     ),
     GoRoute(
@@ -268,6 +275,26 @@ final appRouter = GoRouter(
       parentNavigatorKey: _rootNavigatorKey,
       path: '/admin/people',
       builder: (_, __) => const AdminPeopleScreen(),
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
+      path: '/admin/push',
+      builder: (_, __) => const AdminPushScreen(),
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
+      path: '/admin/info',
+      builder: (_, __) => const AdminInfoScreen(),
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
+      path: '/admin/features',
+      builder: (_, __) => const AdminFeaturesScreen(),
+    ),
+    GoRoute(
+      parentNavigatorKey: _rootNavigatorKey,
+      path: '/admin/plans',
+      builder: (_, __) => const AdminPlansScreen(),
     ),
     GoRoute(
       parentNavigatorKey: _rootNavigatorKey,

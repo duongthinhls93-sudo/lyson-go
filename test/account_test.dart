@@ -28,7 +28,7 @@ class FakeFirebase {
   final users = <String, Map<String, dynamic>>{}; // theo email
   final docs = <String, Map<String, dynamic>>{};
   final helpers = <String>{};
-  bool online = true, newRules = true, partnerRules = true, alertRules = true, reviewRules = true, kindRules = true, editRules = true;
+  bool online = true, newRules = true, partnerRules = true, alertRules = true, reviewRules = true, kindRules = true, editRules = true, settingRules = true;
   int writes = 0;
 
   /// Máy chủ trả lời chậm, để thử lúc khách rời trang khi việc chưa xong.
@@ -171,6 +171,10 @@ class FakeFirebase {
           'meta/reviews' => reviewRules,
           'meta/kinds' => kindRules,
           'meta/edits' => editRules,
+          'meta/settings' => settingRules,
+          'status/sea' => read || admin,
+          'settings/app' => settingRules && (read || owner),
+          _ when group == 'outbox' => settingRules && owner,
           _ when group == 'reviews' => reviewRules &&
               (read || (verified == 'true' && id.endsWith('_$uid') && (r.method == 'DELETE' || _mayReview(r, id, uid!, runs))) ||
                   (admin && r.method == 'DELETE')),

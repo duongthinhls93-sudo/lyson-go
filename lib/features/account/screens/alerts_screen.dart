@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../core/services/app_settings.dart';
 import '../../../core/services/language.dart';
 import '../../../core/services/push/push_opt_in_card.dart';
 import '../../../core/theme/app_theme.dart';
@@ -18,8 +19,15 @@ class AlertsScreen extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(18, 0, 18, 32),
           children: [
             const PushOptInCard(),
-            const SizedBox(height: 12),
-            const AroundCard(),
+            if (!featureOn(AppFeature.ferryPush)) ...[
+              const SizedBox(height: 8),
+              Text(
+                say('Tin tàu tự động đang tạm tắt. Xem tình hình ở trang lịch tàu.',
+                    'Automatic ferry alerts are paused. See the ferry page for news.'),
+                style: const TextStyle(fontSize: 14, height: 1.45, color: AppColors.amber),
+              ),
+            ],
+            if (featureOn(AppFeature.around)) ...[const SizedBox(height: 12), const AroundCard()],
             const SizedBox(height: 18),
             OutlinedButton.icon(
               onPressed: () => BookingScreen.open(context, 'tau'),
