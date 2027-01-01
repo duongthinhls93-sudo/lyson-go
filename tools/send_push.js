@@ -12,7 +12,7 @@ const fs = require('fs');
 const path = require('path');
 
 const PROJECT = 'lyson-go';
-const APP_URL = 'https://duongthinhls93-sudo.github.io/lyson-go/';
+const APP_URL = 'https://lyson-go.web.app/';
 const TOPIC = 'ferry_alerts';
 
 // Tên app đứng đầu mọi tin để khách nhận ra ngay, kể cả khi điện thoại ghi tên trình duyệt ở dòng trên.

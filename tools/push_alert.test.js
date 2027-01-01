@@ -275,7 +275,7 @@ test('nội dung gửi tới FCM', () => {
   // Câu chính luôn là tiếng Việt: máy chưa cập nhật app vẫn hiện đúng.
   assert.deepEqual([en.notification.title, en.data.title_en, en.data.body_en], ['Lý Sơn Go · T', 'Lý Sơn Go · E', 'F']);
   assert.equal(m.webpush.headers.Urgency, 'high');
-  assert.equal(m.webpush.fcm_options.link, 'https://duongthinhls93-sudo.github.io/lyson-go/#/ferry');
+  assert.equal(m.webpush.fcm_options.link, 'https://lyson-go.web.app/#/ferry');
 });
 
 test('tin chủ app tự viết: giữ nguyên chữ, không đè lên tin tàu', () => {

@@ -52,6 +52,8 @@ const ferry = {
   data: { title_en: 'Ferry times changed', body_en: '2 ferries' },
   fcmOptions: { link: 'https://vidu.vn/lyson-go/#/ferry' },
 };
+// Tin lúc app đóng: máy chủ Firebase để đường dẫn ở click_action, không có fcmOptions.
+const closed = ({ fcmOptions, notification, ...m }) => ({ ...m, notification: { ...notification, click_action: fcmOptions.link } });
 const own = {
   notification: { title: 'Lý Sơn Go', body: 'Chào bạn' },
   data: { type: 'app_message' },
@@ -152,11 +154,11 @@ test('app đang đóng: tin nào cũng có logo app, và mở đúng địa ch�
     vm.runInContext(read('firebase-messaging-sw.js'), vm.createContext(sw));
     const show = (message) =>
       sw.registration.showNotification('Lý Sơn Go · Không xuất tàu', { body: 'B', tag: 'ferry-status', data: { FCM_MSG: message } });
-    await show(ferry);
+    await show(closed(ferry));
     english = true;
     await show(ferry);
     english = false;
-    await show(own);
+    await show(closed(own));
     assert.deepEqual(shown.map((n) => [n.title, n.body]), [
       ['Lý Sơn Go · Không xuất tàu', 'B'], ['Ferry times changed', '2 ferries'], ['Lý Sơn Go · Không xuất tàu', 'B'],
     ]);
@@ -170,4 +172,71 @@ test('app đang đóng: tin nào cũng có logo app, và mở đúng địa ch�
       }
     }
   }
+});
+
+/** Service worker giả để thử việc bấm vào thông báo. [windows]: các cửa sổ đang mở trên máy. */
+async function tap(home, message, windows = []) {
+  const done = { opened: [], focused: [], told: [], closed: 0, stopped: 0 };
+  const handlers = [];
+  let firebaseStarted = false;
+  const sw = {
+    URL,
+    location: { href: `${home}firebase-messaging-sw.js` },
+    importScripts: (...files) => files.includes('push_look.js') && vm.runInContext(read('push_look.js'), sw),
+    registration: { showNotification: async () => {} },
+    firebase: { initializeApp() {}, messaging: () => (firebaseStarted = true) },
+    addEventListener: (type, f) => type === 'notificationclick' && handlers.push([f, firebaseStarted]),
+    clients: {
+      matchAll: async () => windows.map((w) => ({
+        visibilityState: 'hidden',
+        ...w,
+        focus: async function () {
+          if (w.stuck) throw new Error('không đưa ra trước được');
+          done.focused.push(w.url);
+          return this;
+        },
+        postMessage: (m) => done.told.push(m),
+      })),
+      openWindow: async (url) => done.opened.push(url),
+    },
+  };
+  sw.self = sw;
+  vm.runInContext(read('firebase-messaging-sw.js'), vm.createContext(sw));
+  // Phải chạy trước phần của Firebase thì mới chặn được phần đó.
+  assert.deepEqual(handlers.map(([, late]) => late), [false]);
+  let work;
+  handlers[0][0]({
+    notification: { data: { FCM_MSG: message }, close: () => done.closed++ },
+    stopImmediatePropagation: () => done.stopped++,
+    waitUntil: (p) => (work = p),
+  });
+  await work;
+  assert.deepEqual([done.closed, done.stopped], [1, 1]);
+  return done;
+}
+
+test('bấm vào tin: luôn mở app trên máy này, dù tin ghi địa chỉ khác', async () => {
+  for (const home of ['https://vidu.vn/lyson-go/', 'https://moi.vn/']) {
+    for (const message of [ferry, closed(ferry)]) {
+      assert.deepEqual((await tap(home, message)).opened, [`${home}#/ferry`]);
+    }
+    assert.deepEqual((await tap(home, closed(request))).opened, [`${home}#/admin/partners`]);
+    // Tin không có đường dẫn vẫn mở app.
+    assert.deepEqual((await tap(home, { notification: { title: 'A' } })).opened, [home]);
+  }
+});
+
+test('bấm vào tin khi app còn mở: đưa app ra trước và mở đúng trang; không được thì mở cửa sổ mới', async () => {
+  const home = 'https://moi.vn/';
+  const two = [{ url: `${home}#/map` }, { url: `${home}#/home`, visibilityState: 'visible' }];
+  const r = await tap(home, closed(ferry), two);
+  assert.deepEqual([r.focused, r.opened], [[`${home}#/home`], []]);
+  const p = openPage();
+  p.fromWorker(r.told[0]);
+  assert.deepEqual([p.go.location.hash, p.reloads], ['#/ferry', 1]);
+
+  assert.deepEqual((await tap(home, closed(ferry), [{ url: home, stuck: true }])).opened, [`${home}#/ferry`]);
+  // Trang khác cùng máy chủ thì không phải app.
+  const other = await tap('https://vidu.vn/lyson-go/', closed(ferry), [{ url: 'https://vidu.vn/khac/' }]);
+  assert.deepEqual([other.focused, other.opened], [[], ['https://vidu.vn/lyson-go/#/ferry']]);
 });
