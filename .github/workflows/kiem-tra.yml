@@ -1,0 +1,11 @@
+name: Kiem tra trang cang
+on: { push: { branches: [kiem-tra-trang-cang] } }
+permissions: { contents: read }
+jobs:
+  hoi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    strategy: { fail-fast: false, matrix: { n: [1,2,3,4,5,6,7,8,9,10,11,12] } }
+    steps:
+      - uses: actions/checkout@v5
+      - run: node hoi.js
