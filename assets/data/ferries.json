@@ -16,7 +16,10 @@
   "port_resume": null,
   "port_change": null,
   "port_notices": [],
-  "empty": null,
+  "empty": {
+    "since": "2027-01-01T10:46:10.492Z",
+    "checks": 1
+  },
   "notified": {
     "group": "run",
     "key": "ok",
