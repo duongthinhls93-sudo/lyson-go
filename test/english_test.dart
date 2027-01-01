@@ -148,7 +148,7 @@ void main() {
         if (sea.isSuspended) {
           expect(find.text('Ferries are not running'), findsWidgets);
           expect(find.text('Expected again 24 Dec'), findsOneWidget);
-          expect(find.text('No ferries on 22 Dec'), findsOneWidget);
+          expect(find.text('Ferries suspended on Sa Kỳ – Lý Sơn on 22 Dec'), findsOneWidget);
           expect(find.text('Expected to run again: 24 Dec 2026'), findsOneWidget);
         } else {
           expect(find.text('3 ferries to the island'), findsOneWidget);
@@ -268,13 +268,13 @@ void main() {
       'x1': {...fuel.toJson(), 'name': 'ATM Agribank', 'description': ''},
     });
     final edited = mapPoints.firstWhere((p) => p.id == 'util_fuel');
-    expect(edited.shownName, 'Gas station');
+    expect(edited.shownName, 'Fuel station');
     expect(edited.shownDescription, 'In Vietnamese: Mở tới 21 giờ.');
     expect(edited.shownHours, '24 hours');
     final added = mapPoints.firstWhere((p) => p.id == 'x1');
     expect([added.shownName, added.shownDescription], ['ATM Agribank', '']);
     AppLanguage.useEnglish(false);
-    expect([edited.shownName, edited.shownDescription, edited.shownHours], ['Cây xăng', 'Mở tới 21 giờ.', '24/24']);
+    expect([edited.shownName, edited.shownDescription, edited.shownHours], ['Trạm xăng', 'Mở tới 21 giờ.', '24/24']);
   });
 
   for (final scale in [1.0, 1.5]) {
@@ -359,7 +359,7 @@ void main() {
     expect(find.text('Chùa Hang'), findsOneWidget);
     expect(_leftover(tester), isEmpty);
 
-    for (final (typed, name) in [('gas', 'Gas station'), ('cây xăng', 'Gas station'), ('cave pagoda', 'Chùa Hang (Cave Pagoda)')]) {
+    for (final (typed, name) in [('gas', 'Fuel station'), ('cây xăng', 'Fuel station'), ('cave pagoda', 'Chùa Hang (Cave Pagoda)')]) {
       await tester.enterText(find.byType(TextField), typed);
       await tester.pump();
       expect(find.widgetWithText(ListTile, name), findsOneWidget, reason: typed);

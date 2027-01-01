@@ -117,13 +117,13 @@ void main() {
     final p = TripPlan(start: DateTime(2026, 12, 23), people: 3, out: _leg('09:00', '09:35'), back: _leg('15:00', '15:35'));
     CostLine line(TripPlan p, String label) => estimateCost(p).firstWhere((l) => l.label == label);
     expect(line(p, 'Vé tàu khứ hồi').amount, (low: 1080000, high: 1080000));
-    expect(line(p, 'Lưu trú').amount, (low: 500000, high: 1200000), reason: '3 người là 2 phòng, 1 đêm');
+    expect(line(p, 'Chỗ ở').amount, (low: 500000, high: 1200000), reason: '3 người là 2 phòng, 1 đêm');
     expect(line(p, 'Thuê xe máy').amount, (low: 320000, high: 600000), reason: '2 xe, 2 ngày');
     expect(line(p, 'Ăn uống').amount, isNull);
     expect(line(TripPlan(start: p.start), 'Vé tàu khứ hồi').amount, isNull);
     expect(estimateCost(TripPlan(start: p.start), ferryPrice: '180.000đ').first.amount, (low: 720000, high: 720000));
     final day = TripPlan(start: p.start, days: 1, foodPerDay: 200000, vehicle: Vehicle.electric);
-    expect(estimateCost(day).map((l) => l.label), isNot(contains('Lưu trú')));
+    expect(estimateCost(day).map((l) => l.label), isNot(contains('Chỗ ở')));
     expect(line(day, 'Ăn uống').amount, (low: 400000, high: 400000));
     expect(line(day, 'Xe điện').amount, (low: 100000, high: 160000));
   });

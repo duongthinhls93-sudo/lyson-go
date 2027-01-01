@@ -192,7 +192,7 @@ const _topics = <(Need, String, String)>[
   (
     Need.stay,
     'homestay|khách sạn|nhà nghỉ|phòng|chỗ ở|nơi ở|chỗ ngủ|chỗ nghỉ|nơi ngủ|lưu trú|resort|nhà trọ|bungalow|ngủ|ngủ lại|qua đêm|ở lại|nghỉ lại|nghỉ đêm|nên ở đâu|ở đâu tốt|ở khu nào|ở chỗ nào',
-    'homestay|homestays|hotel|hotels|hostel|room|rooms|accommodation|place to stay|places to stay|sleep|overnight|stay|spend the night|where to stay'
+    'homestay|homestays|hotel|hotels|hostel|room|rooms|accommodation|place to stay|places to stay|sleep|overnight|stay|stays|spend the night|where to stay'
   ),
   (Need.bike, 'thuê xe|xe máy|xe điện|thuê xe máy', 'motorbike|motorbikes|scooter|scooters|rent a bike|electric cart|rental'),
   (

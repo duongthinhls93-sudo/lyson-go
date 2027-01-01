@@ -18,15 +18,17 @@ class FeaturedSights extends StatelessWidget {
     'sight_mucu', 'sight_amlinhtu', 'sight_chuaduc', 'sight_giengtien', 'sight_xola', 'sight_cangca', 'sight_toi',
   ];
 
+  /// Máy điện thoại thấy hai thẻ, màn rộng thấy ba.
+  static double _width(double all) => all >= 720 ? (all - 36 - 24) / 3 : (all - 36 - 12) / 2;
+
   static final _featured = [for (final id in ids) sightById(id)!];
 
   @override
   Widget build(BuildContext context) {
-    const side = EdgeInsets.symmetric(horizontal: 18);
     return Column(
       children: [
         Padding(
-          padding: side,
+          padding: const EdgeInsets.symmetric(horizontal: 18),
           child: Row(
             children: [
               Expanded(child: SectionTitle(say('Điểm đến nổi bật', 'Places to see'))),
@@ -42,13 +44,13 @@ class FeaturedSights extends StatelessWidget {
           listenable: Places.instance,
           builder: (_, __) => LayoutBuilder(builder: (_, box) => SingleChildScrollView(
             scrollDirection: Axis.horizontal,
-            padding: side,
+            padding: const EdgeInsets.symmetric(horizontal: 18),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               spacing: 12,
               children: [
                 for (final s in _featured)
-                  if (showsPhoto(s)) SightCard(sight: s, width: (box.maxWidth - 36 - 12) / 2),
+                  if (showsPhoto(s)) SightCard(sight: s, width: _width(box.maxWidth)),
               ],
             ),
           )),

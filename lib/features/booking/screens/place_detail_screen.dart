@@ -129,12 +129,12 @@ class _PlaceDetailScreenState extends State<PlaceDetailScreen> {
                                   context.go('/map');
                                 },
                                 style: TextButton.styleFrom(padding: EdgeInsets.zero, minimumSize: const Size(44, 44)),
-                                icon: const Icon(LucideIcons.map, size: 18),
+                                icon: const Icon(LucideIcons.mapPinned, size: 18),
                                 label: Text(say('Xem trên bản đồ', 'See on the map')),
                               )
                             // Tour không có một chỗ cố định để đánh dấu.
                             else if (place.category != 'tour')
-                              Text(say('Chưa có vị trí trên bản đồ', 'No map location yet'), style: _small),
+                              Text(say('Chưa có thông tin vị trí', 'Location unavailable'), style: _small),
                           ],
                         ),
                       ),

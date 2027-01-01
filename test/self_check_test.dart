@@ -146,7 +146,7 @@ void main() {
       await t.pumpWidget(_app(_card(FerryHomeCardView(schedule: _changed(), now: _night)), scale: 2));
       expect(find.text('Cảng đổi lịch tàu ngày 25/12/2026'), findsOneWidget);
       expect(find.text('Có lịch ngày 25/12'), findsOneWidget);
-      expect(find.textContaining('Hết chuyến'), findsNothing);
+      expect(find.textContaining('hết chuyến'), findsNothing);
       expect(_colorOf(t, 'Cảng đổi lịch tàu ngày 25/12/2026'), AppColors.amber);
 
       AppLanguage.useEnglish(true);
@@ -187,8 +187,8 @@ void main() {
     testWidgets('thẻ tàu về không nói có lịch khi cảng chỉ đăng chiều ra đảo', (t) async {
       _narrow(t);
       for (final (outbound, title, right) in [
-        (false, 'Hết chuyến về hôm nay', 'Chưa có lịch ngày tới'),
-        (true, 'Hết chuyến ra đảo hôm nay', 'Có lịch ngày 26/12'),
+        (false, 'Hôm nay đã hết chuyến về', 'Chưa có lịch ngày tới'),
+        (true, 'Hôm nay đã hết chuyến ra đảo', 'Có lịch ngày 26/12'),
       ]) {
         await t.pumpWidget(_app(_card(
             FerryHomeCardView(key: UniqueKey(), schedule: oneWay, outbound: outbound, now: morning))));
@@ -212,7 +212,7 @@ void main() {
       expect(find.text('25/12/2026'), findsOneWidget);
       await t.tap(find.text('26/12'));
       await t.pump();
-      expect(find.text('Cảng chưa có lịch chuyến về đất liền ngày 26/12'), findsOneWidget);
+      expect(find.text('Chưa có lịch chuyến về đất liền cho ngày 26/12'), findsOneWidget);
     });
 
     testWidgets('thẻ tàu trong chuyến đi: nói đúng chiều, không mở danh sách trống', (t) async {
@@ -432,6 +432,8 @@ void main() {
       ]),
     ));
     Future<void> tap(Finder f) async {
+      await t.ensureVisible(f);
+      await t.pumpAndSettle();
       await t.tap(f);
       await t.pumpAndSettle();
     }

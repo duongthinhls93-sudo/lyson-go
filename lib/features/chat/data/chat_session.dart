@@ -33,6 +33,9 @@ class ChatSession extends ChangeNotifier {
   /// Null là chưa hỏi gì: hiện gợi ý mặc định theo thứ tiếng đang chọn.
   List<String>? suggestions;
 
+  /// Đang đổi cả cuộc trò chuyện sang thứ tiếng khác. Khách đang đọc ở đâu thì để yên ở đó.
+  bool translating = false;
+
   /// Tăng lên mỗi lần bắt đầu lại, để câu trả lời của cuộc trò chuyện cũ không chen vào.
   int _round = 0;
 
@@ -66,13 +69,25 @@ class ChatSession extends ChangeNotifier {
   }
 
   /// Bắt đầu cuộc trò chuyện mới, quên những điều khách đã kể.
-  void clear() {
+  /// Trả về cách lấy lại cuộc vừa xoá, chừng nào khách chưa hỏi câu mới hay đổi thứ tiếng.
+  VoidCallback clear() {
+    final kept = [...messages], service = _service, next = suggestions, english = _english;
     _round++;
     _service = _newService();
     messages.clear();
-    typing = false;
+    typing = translating = false;
     suggestions = null;
     notifyListeners();
+    final round = _round;
+    return () {
+      // Câu cuối chưa kịp trả lời thì bỏ, để không còn câu hỏi nằm chờ mãi.
+      if (kept.isNotEmpty && kept.last.isUser) kept.removeLast();
+      if (round != _round || messages.isNotEmpty || english != _english) return;
+      _service = service;
+      messages.addAll(kept);
+      suggestions = next == null || next.isEmpty ? null : next;
+      notifyListeners();
+    };
   }
 
   /// Đổi thứ tiếng: trả lời lại từng câu bằng thứ tiếng mới, theo đúng thứ tự để vẫn nhớ chuyện trước.
@@ -83,7 +98,7 @@ class ChatSession extends ChangeNotifier {
     final round = ++_round;
     _service = _newService();
     suggestions = asked.isEmpty ? null : const [];
-    typing = asked.isNotEmpty;
+    typing = translating = asked.isNotEmpty;
     notifyListeners();
     if (asked.isEmpty) return;
     final again = <ChatMessage>[];
@@ -98,6 +113,7 @@ class ChatSession extends ChangeNotifier {
     typing = false;
     suggestions = _suggestionsAfter(asked.last, again.last);
     notifyListeners();
+    translating = false;
   }
 
   static List<String>? _suggestionsAfter(String asked, ChatMessage reply) {

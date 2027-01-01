@@ -12,7 +12,7 @@ class CheckItem {
   final String hint;
   final bool? done;
 
-  /// Nơi làm việc này trong app: đường dẫn, hoặc "stay" để mở mục Lưu trú.
+  /// Nơi làm việc này trong app: đường dẫn, hoặc "stay" để mở mục Chỗ ở.
   final String? route;
   const CheckItem(this.id, this.title, this.hint, {this.done, this.route});
 }

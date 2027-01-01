@@ -85,7 +85,7 @@ void main() {
 
         final night = DateTime.utc(2026, 12, 22, 20);
         await tester.pumpWidget(_app(FerryHomeCardView(schedule: _schedule(stopped: false), now: night), scale: scale));
-        expect(find.text('Hết chuyến ra đảo hôm nay'), findsOneWidget);
+        expect(find.text('Hôm nay đã hết chuyến ra đảo'), findsOneWidget);
         expect(find.text('Có lịch ngày 23/12'), findsOneWidget);
         expect(tester.takeException(), isNull);
       });
@@ -167,7 +167,7 @@ void main() {
         await tester.tap(find.text('22/12'));
         await tester.pump();
         expect(find.text('Hỏi vé qua Zalo'), findsNothing);
-        expect(find.textContaining('không xuất tàu'), findsOneWidget);
+        expect(find.textContaining('Tạm ngừng tàu chiều Lý Sơn – Sa Kỳ ngày'), findsOneWidget);
         await tester.tap(find.textContaining('Xem ngày mai'));
         await tester.pump();
         expect(find.text('1 chuyến về đất liền'), findsOneWidget);

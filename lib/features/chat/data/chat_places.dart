@@ -313,12 +313,12 @@ Reply fuelReply() {
   final follow = [say('Thuê xe máy ở đâu?', 'Where can I rent a motorbike?')];
   final list = utilityPlaces('fuel');
   if (list.length > 1 || list.any((p) => p.hasPhone || p.hasHours || p.availability != null)) {
-    return utilityReply('fuel', say('Cây xăng có trong app:', 'Gas stations in the app:'),
+    return utilityReply('fuel', say('Trạm xăng có trong app:', 'Fuel stations in the app:'),
         note: say('Nên đổ đủ xăng trước khi đi vòng đảo.', 'Fill up before you ride around the island.'), followUps: follow);
   }
   return Reply(
     say('Có cây xăng trên Đảo Lớn, cạnh ngã ba phía đông bắc núi Hòn Vung. Nên đổ đủ xăng trước khi đi vòng đảo.',
-        'There is a gas station on the main island, by the junction northeast of Hòn Vung mountain. Fill up before you ride around the island.'),
+        'There is a fuel station on the main island, by the junction northeast of Hòn Vung mountain. Fill up before you ride around the island.'),
     route: '/map?point=util_fuel',
     followUps: follow,
   );

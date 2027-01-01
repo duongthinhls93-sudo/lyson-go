@@ -98,7 +98,7 @@ const troubleTopics = <HelpTopic>[
       'Gọi chủ xe trước khi tự sửa. Nên lưu số chủ xe ngay lúc nhận xe.',
       'Chụp lại chỗ hỏng để hai bên dễ nói chuyện.',
     ],
-    actions: [HelpAction.open('Đường tới cây xăng', '/map?point=util_fuel')],
+    actions: [HelpAction.open('Đường tới trạm xăng', '/map?point=util_fuel')],
     keywords: ['xe hỏng', 'hỏng xe', 'hư xe', 'xe hư', 'hết xăng', 'thủng lốp', 'xẹp lốp'],
     englishKeywords: ['broke down', 'breakdown', 'broken bike', 'bike broke', 'flat tire', 'flat tyre', 'puncture', 'out of gas', 'ran out of gas', 'bike problem'],
   ),

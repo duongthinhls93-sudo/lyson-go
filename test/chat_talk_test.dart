@@ -177,7 +177,7 @@ void main() {
       await t.pumpWidget(_app(router));
       openAppRoute(context, '/map?list=stay&island=small');
       final picked = MapFocus.picked.value!;
-      expect(picked.label, 'Lưu trú · Đảo Bé');
+      expect(picked.label, 'Chỗ ở · Đảo Bé');
       expect(picked.placeIds, containsAll(['h2', 'h5']));
       expect(picked.placeIds.every((id) => placeOnSmallIsland(placeById(id)!)), isTrue);
       openAppRoute(context, '/booking?seg=stay&island=small');
@@ -248,9 +248,9 @@ void main() {
     testWidgets('nút trò chuyện mới xoá hết và quên chuyện cũ', (t) async {
       final session = _session();
       await t.pumpWidget(_app(_router(ChatScreen(session: session))));
-      expect(find.byTooltip('Trò chuyện mới, xoá các câu đã hỏi'), findsNothing);
+      expect(find.byTooltip('Trò chuyện mới, xoá nội dung hiện tại'), findsNothing);
       await _say(t, _first);
-      await t.tap(find.byTooltip('Trò chuyện mới, xoá các câu đã hỏi'));
+      await t.tap(find.byTooltip('Trò chuyện mới, xoá nội dung hiện tại'));
       await _settle(t);
       expect(find.text(_first), findsNothing);
       expect(session.isEmpty, isTrue);

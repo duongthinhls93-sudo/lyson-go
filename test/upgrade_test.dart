@@ -72,7 +72,7 @@ void main() {
     _size(t, const Size(360, 3200));
     await t.pumpWidget(const LySonGoApp());
     await t.pump(const Duration(seconds: 1));
-    final ask = find.text('Hỏi trợ lý Lý Sơn');
+    final ask = find.text('Hỏi trợ lý');
     expect(ask, findsOneWidget);
     for (final tab in ['Chuyến đi', 'Hành trình', 'Cá nhân', 'Trang chủ']) {
       await t.tap(find.text(tab).last);
@@ -112,7 +112,7 @@ void main() {
       await t.pump();
       await t.pump(const Duration(milliseconds: 700));
       if (path == '/booking') {
-        await t.tap(find.text('Lưu trú').last);
+        await t.tap(find.text('Chỗ ở').last);
         await t.pump(const Duration(milliseconds: 700));
       }
       expect(shown().enabledBorder, framed ? const OutlineInputBorder(borderRadius: AppCard.radius, borderSide: AppCard.line) : InputBorder.none,
@@ -236,7 +236,7 @@ void main() {
       (const TripScreen(), 'Lập chuyến đi của bạn', 'Lập chuyến đi', 'trang lập chuyến'),
       (const TripFerriesScreen(), 'Lập chuyến đi của bạn', 'Lập chuyến đi', 'trang lập chuyến'),
       (const TripShareScreen(), 'Bạn chưa lập chuyến đi nào', 'Lập chuyến đi', 'trang lập chuyến'),
-      (const SearchScreen(), 'Không tìm thấy kết quả', 'Hỏi trợ lý Lý Sơn', 'trang trợ lý'),
+      (const SearchScreen(), 'Không tìm thấy kết quả', 'Hỏi trợ lý', 'trang trợ lý'),
     ]) {
       await t.pumpWidget(_app(screen, scale: 1.3));
       await t.pump(const Duration(milliseconds: 400));

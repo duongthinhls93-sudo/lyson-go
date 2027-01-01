@@ -68,7 +68,7 @@ class JourneyBanner extends StatelessWidget {
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   // Đủ tối sau tên và dòng nguồn ảnh để đọc được ngoài nắng.
-                  colors: [Color(0x14073D42), Color(0x9E073D42), Color(0xE6073D42)],
+                  colors: [Color(0x14073B3B), Color(0x9E073B3B), Color(0xE6073B3B)],
                   stops: [0, 0.55, 1],
                 ),
               ),
@@ -98,7 +98,7 @@ class JourneyBanner extends StatelessWidget {
                       fontSize: 12,
                       height: 1.35,
                       color: Colors.white,
-                      shadows: [Shadow(color: Color(0xCC073D42), blurRadius: 4)],
+                      shadows: [Shadow(color: Color(0xCC073B3B), blurRadius: 4)],
                     ),
                   ),
                 ],

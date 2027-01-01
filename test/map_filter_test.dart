@@ -73,7 +73,7 @@ void main() {
     }
   }
 
-  testWidgets('Lưu trú → Đảo Bé: bản đồ chỉ có nơi ở Đảo Bé, nói rõ nơi chưa có vị trí', (t) async {
+  testWidgets('Chỗ ở → Đảo Bé: bản đồ chỉ có nơi ở Đảo Bé, nói rõ nơi chưa có vị trí', (t) async {
     await open(t, 'stay');
     await t.tap(find.text('Đảo Bé').first);
     await t.pump();
@@ -84,7 +84,7 @@ void main() {
     await toMap(t, find.text('Xem ${pinned.length} nơi trên bản đồ'));
     expect({for (final p in pins(t)) p.id}, pinned);
     expect(pins(t).every((p) => MapConfig.onSmallIsland(p.position)), isTrue);
-    expect(chip('Lưu trú · Đảo Bé'), findsOneWidget);
+    expect(chip('Chỗ ở · Đảo Bé'), findsOneWidget);
     expect(MapFocus.picked.value, isNull);
 
     // Danh sách trên bản đồ có đủ các nơi vừa thấy ở Dịch vụ.
@@ -98,10 +98,10 @@ void main() {
     await t.pump(const Duration(milliseconds: 500));
 
     // Bỏ lọc thì thấy lại mọi nơi.
-    await t.tap(chip('Lưu trú · Đảo Bé'));
+    await t.tap(chip('Chỗ ở · Đảo Bé'));
     await t.pump(const Duration(milliseconds: 300));
     expect(pins(t).length, mapPoints.length);
-    expect(chip('Lưu trú · Đảo Bé'), findsNothing);
+    expect(chip('Chỗ ở · Đảo Bé'), findsNothing);
     expect(t.takeException(), isNull);
   });
 
@@ -183,7 +183,7 @@ void main() {
   testWidgets('gõ câu mới hoặc xoá ô tìm thì thôi lọc; chỉ chạm ô thì vẫn giữ', (t) async {
     await open(t, 'stay', keyword: 'đảo bé');
     await toMap(t, find.textContaining('nơi trên bản đồ').first);
-    expect(find.textContaining('Lưu trú · "đảo bé"'), findsOneWidget);
+    expect(find.textContaining('Chỗ ở · "đảo bé"'), findsOneWidget);
     final before = {for (final p in pins(t)) p.id};
     await t.showKeyboard(find.byType(TextField));
     await t.pump();
@@ -209,7 +209,7 @@ void main() {
       final button = find.textContaining(english ? 'on the map' : 'nơi trên bản đồ').first;
       await t.ensureVisible(button);
       await toMap(t, button);
-      expect(chip(english ? 'Stays · Đảo Bé' : 'Lưu trú · Đảo Bé'), findsOneWidget);
+      expect(chip(english ? 'Stays · Đảo Bé' : 'Chỗ ở · Đảo Bé'), findsOneWidget);
       expect(t.takeException(), isNull);
     });
   }

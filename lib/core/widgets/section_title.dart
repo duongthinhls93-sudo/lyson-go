@@ -15,7 +15,7 @@ class SectionTitle extends StatelessWidget {
       child: Text(text,
           style: serif
               ? AppTheme.display(21)
-              : const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, letterSpacing: -0.3)),
+              : const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, letterSpacing: -0.3)),
     );
   }
 }
