@@ -17,11 +17,10 @@
   "port_change": null,
   "port_notices": [],
   "notified": {
-    "group": "run",
-    "key": "ok",
+    "group": "stop",
+    "key": "no_trips",
     "change": "2026-12-25|",
-    "unconfirmed": "2027-01-01",
-    "at": "2027-01-01T08:16:11.663Z"
+    "at": "2027-01-01T08:45:59.791Z"
   },
   "port_contacts": {
     "sa_ky": {
