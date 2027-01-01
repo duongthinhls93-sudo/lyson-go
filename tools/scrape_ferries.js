@@ -8,7 +8,7 @@
 const fs = require('fs');
 const path = require('path');
 const { ocrImage, OCR_VERSION } = require('./port_notice');
-const { buildStatus } = require('./port_status');
+const { buildStatus, emptiedDays, holdEmptied } = require('./port_status');
 
 const outPath = path.join(__dirname, '..', 'assets', 'data', 'ferries.json');
 
@@ -162,7 +162,7 @@ async function scrape() {
     days: [],
   };
 
-  for (const dateStr of dates) {
+  const readDay = async dateStr => {
     await openDay(page, dateStr);
 
     const ferries = await page.evaluate(() => {
@@ -193,13 +193,18 @@ async function scrape() {
     const parts = dateStr.split('/');
     const isoDate = `${parts[2]}-${parts[1]}-${parts[0]}`;
 
-    result.days.push({
-      date: isoDate,
-      display: dateStr,
-      ferries,
-    });
-
     console.log(`  ${dateStr}: ${ferries.length} trips`);
+    return { date: isoDate, display: dateStr, ferries };
+  };
+  for (const dateStr of dates) result.days.push(await readDay(dateStr));
+
+  // Lịch bỗng mất: trang cảng hay trả rỗng trong chốc lát, nên hỏi lại trước khi tin.
+  for (const wait of [15000, 30000]) {
+    const gone = emptiedDays(result.days, previous);
+    if (!gone.length) break;
+    console.log(`  Trang cảng bỗng không hiện chuyến ngày ${gone.map(d => d.display).join(', ')}: hỏi lại.`);
+    await page.waitForTimeout(wait);
+    for (const d of gone) result.days[result.days.indexOf(d)] = await readDay(d.display);
   }
 
   const hasTripList = await page.$('#tlm-list-video-49') !== null;
@@ -217,9 +222,18 @@ async function scrape() {
   }
 
   const todayIso = dates[0] ? dates[0].split('/').reverse().join('-') : '';
-  const status = buildStatus({
-    days: result.days, notices: noticeTexts, previous, todayIso, now: result.scraped_at,
+  const build = (days, now) => buildStatus({ days, notices: noticeTexts, previous, todayIso, now });
+  let status = build(result.days, result.scraped_at);
+  const { days, empty, held } = holdEmptied({
+    days: result.days, status, previous, todayIso, now: result.scraped_at,
   });
+  if (held) {
+    console.log(`Chưa chắc là hết chuyến (lần ${empty.checks}, từ ${empty.since}): giữ lịch đã thấy trước đó.`);
+    // Ảnh thông báo không đổi thì cả bản lịch vẫn là của lần đọc trước: giữ đúng giờ đó cho khách biết.
+    const same = JSON.stringify(noticeImages) === JSON.stringify((previous.port_notices || []).map(n => n.image));
+    if (same) result.scraped_at = previous.scraped_at;
+    status = build(days, result.scraped_at);
+  }
   if (status.port_ban) {
     console.log(`Lệnh cấm tàu (${status.banSource === 'shown' ? 'đang đăng' : 'đã nhớ'}): ${status.port_ban.summary}`);
   } else if (status.port_resume) {
@@ -237,6 +251,7 @@ async function scrape() {
     port_resume: status.port_resume,
     port_change: status.port_change,
     port_notices: status.port_notices,
+    empty, // trang cảng đang trả danh sách rỗng mà chưa chắc, xem holdEmptied
     notified: previous.notified || null, // tin đã báo gần nhất, xem push_alert.js
     port_contacts: previous.port_contacts || {},
     days: status.days,

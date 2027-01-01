@@ -223,4 +223,33 @@ function buildStatus({ days, notices: raw, previous, todayIso, now }) {
   };
 }
 
-module.exports = { buildStatus };
+/** Lịch vừa mất phải vắng liền chừng này mới tin. Trang cảng có lúc trả danh sách rỗng rồi lại có đủ chuyến. */
+const EMPTY_MINUTES = 60;
+const EMPTY_CHECKS = 3;
+
+/** Những ngày lần trước còn chuyến mà lần này trang cảng trả danh sách rỗng. */
+function emptiedDays(days, previous) {
+  const had = (previous.days || []).filter(d => !d.suspended && d.ferries.length);
+  return days.filter(d => !d.ferries.length && had.some(p => p.date === d.date));
+}
+
+/**
+ * Trang cảng bỗng không hiện chuyến mà không đăng thông báo ngừng tàu: giữ lịch đã thấy gần nhất
+ * tới khi vắng đủ lâu. Ngày 1/1/2027 app từng báo nhầm "Chưa thấy chuyến tàu nào" vì tin ngay lần đầu.
+ * @param {object} status  kết quả buildStatus với lịch vừa đọc
+ * @returns {{days: object[], empty: {since:string, checks:number}|null, held: boolean}}
+ */
+function holdEmptied({ days, status, previous, todayIso, now }) {
+  const gone = emptiedDays(days, previous);
+  // Cảng có nói ngừng tàu, hoặc hẹn ngày chạy lại: lịch rỗng là đúng.
+  const explained = !!status.port_ban || (!!status.port_resume && status.port_resume.from > todayIso);
+  if (!gone.length || explained) return { days, empty: null, held: false };
+  const before = previous.empty;
+  const empty = { since: (before && before.since) || now, checks: ((before && before.checks) || 0) + 1 };
+  const minutes = (Date.parse(now) - Date.parse(empty.since)) / 60e3;
+  if (empty.checks >= EMPTY_CHECKS && minutes >= EMPTY_MINUTES) return { days, empty: null, held: false };
+  const kept = days.map(d => (gone.includes(d) ? previous.days.find(p => p.date === d.date) : d));
+  return { days: kept, empty, held: true };
+}
+
+module.exports = { buildStatus, emptiedDays, holdEmptied };

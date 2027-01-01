@@ -103,7 +103,7 @@ async function checkOnce({ useGit, usePush }) {
 
   const data = readJson();
   const today = vnTime().toISOString().slice(0, 10);
-  const { alert, notified } = decideAlert(data.notified, data, today, vnTime().getUTCHours());
+  const { alert, notified } = decideAlert(data.notified, data, today, vnTime().getUTCHours(), vnTime().getUTCMinutes());
   if (alert) {
     console.log(`Thông báo: ${alert.title} — ${alert.body}`);
     if (!usePush) return true;
