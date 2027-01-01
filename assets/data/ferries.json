@@ -18,7 +18,7 @@
   "port_notices": [],
   "empty": {
     "since": "2027-01-01T12:16:01.291Z",
-    "checks": 1
+    "checks": 2
   },
   "notified": {
     "group": "run",
