@@ -61,7 +61,7 @@ class HelpScreen extends StatelessWidget {
           OutlinedButton.icon(
             onPressed: () => context.push('/chat'),
             icon: const Icon(LucideIcons.circleQuestionMark, size: 18),
-            label: Text(say('Hỏi trợ lý Lý Sơn', 'Ask the Lý Sơn assistant')),
+            label: Text(say('Hỏi trợ lý', 'Ask Lý Sơn Go')),
           ),
         ],
       ),

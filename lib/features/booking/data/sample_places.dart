@@ -174,7 +174,7 @@ class Place {
         : translated;
   }
 
-  String get shownPrice => hasPrice ? money.shownPrice(priceRange) : say('Chưa cập nhật giá', 'No price yet');
+  String get shownPrice => hasPrice ? money.shownPrice(priceRange) : say('Chưa có thông tin giá', 'Price unavailable');
 
   /// Thông tin còn thiếu được ghi dạng "[cần cập nhật]".
   bool get hasPhone => phone.isNotEmpty && !phone.startsWith('[');

@@ -43,7 +43,7 @@ class HandbookScreen extends StatelessWidget {
   }
 
   Widget _buildAppBar(BuildContext context) {
-    return SliverAppBar(leading: homeLeading(context), pinned: true, title: Text(say('Cẩm nang Lý Sơn', 'Lý Sơn handbook')));
+    return SliverAppBar(leading: homeLeading(context), pinned: true, title: Text(say('Cẩm nang Lý Sơn', 'Lý Sơn guidebook')));
   }
 
   Widget _buildIntro() {

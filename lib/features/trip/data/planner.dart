@@ -244,8 +244,8 @@ _Schedule _build(TripPlan p) {
           sub: stays.isNotEmpty
               ? stays.map((s) => s.shownName).join(', ')
               : onSmall
-                  ? say('Lưu trú trên Đảo Bé', 'Your stay on Đảo Bé')
-                  : say('Lưu trú trên Đảo Lớn', 'Your stay on the main island'),
+                  ? say('Chỗ ở trên Đảo Bé', 'Your stay on Đảo Bé')
+                  : say('Chỗ ở trên Đảo Lớn', 'Your stay on the main island'),
         ));
   }
 
@@ -504,7 +504,7 @@ List<CostLine> estimateCost(TripPlan p, {String? ferryPrice}) {
         ? null
         : (low: (out.low + back.low) * n, high: (out.high + back.high) * n)),
     if (p.nights > 0)
-      CostLine(say('Lưu trú',
+      CostLine(say('Chỗ ở',
           'Stay'), say('${p.nights} đêm, $pairs phòng (2 người một phòng)',
           '${p.nights} ${p.nights == 1 ? 'night' : 'nights'}, $pairs ${pairs == 1 ? 'room' : 'rooms'} (2 people per room)'),
           _times(_span(of('stay', '/ đêm')), p.nights * pairs)),

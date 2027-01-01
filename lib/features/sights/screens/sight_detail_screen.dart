@@ -169,7 +169,7 @@ class _SightDetailScreenState extends State<SightDetailScreen> {
                           MapFocus.pointId.value = sight.id;
                           context.go('/map');
                         },
-                        icon: const Icon(LucideIcons.map, size: 18),
+                        icon: const Icon(LucideIcons.mapPinned, size: 18),
                         label: Text(say('Xem trên bản đồ', 'Show on map')),
                         style: OutlinedButton.styleFrom(minimumSize: const Size(0, 48)),
                       ),

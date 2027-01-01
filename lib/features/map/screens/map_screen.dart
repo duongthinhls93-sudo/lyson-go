@@ -856,7 +856,7 @@ class _MapScreenState extends State<MapScreen> with AutomaticKeepAliveClientMixi
         onTap: onTap,
         leading: const Icon(LucideIcons.mapPinOff, size: 20, color: AppColors.muted),
         title: Text(s.shownName, style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w600)),
-        subtitle: Text('${s.kindName} · ${say('Chưa có vị trí trên bản đồ', 'No map location yet')}${fact.isEmpty ? '' : '\n$fact'}',
+        subtitle: Text('${s.kindName} · ${say('Chưa có thông tin vị trí', 'Location unavailable')}${fact.isEmpty ? '' : '\n$fact'}',
             style: const TextStyle(fontSize: 13, color: AppColors.muted)),
       );
 

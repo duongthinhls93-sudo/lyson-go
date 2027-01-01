@@ -7,6 +7,9 @@ import '../../booking/data/ferry_service.dart';
 class SuspendedDayNotice extends StatelessWidget {
   final FerryDay day;
 
+  /// Chiều khách đang xem, ví dụ "Sa Kỳ – Lý Sơn".
+  final String route;
+
   /// Lý do khi chính ngày này không có ghi chú của cảng: tiêu đề bản tin đang hiện.
   final String? reason;
 
@@ -17,12 +20,12 @@ class SuspendedDayNotice extends StatelessWidget {
   final String? nextLabel;
   final VoidCallback? onNext;
 
-  const SuspendedDayNotice({super.key, required this.day, this.reason, this.brief = false, this.nextLabel, this.onNext});
+  const SuspendedDayNotice({super.key, required this.day, required this.route, this.reason, this.brief = false, this.nextLabel, this.onNext});
 
   String get _title {
     final d = DateTime.tryParse(day.date);
-    return say('Ngày ${day.display}: không xuất tàu',
-        d == null ? 'No ferries on this day' : 'No ferries on ${dayMonth(d.day, d.month)}');
+    return say('Tạm ngừng tàu chiều $route ngày ${day.display}',
+        'Ferries suspended on $route${d == null ? '' : ' on ${dayMonth(d.day, d.month)}'}');
   }
 
   @override

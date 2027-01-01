@@ -105,11 +105,11 @@ class TripCard extends StatelessWidget {
                   : ElevatedButton.icon(
                       onPressed: onAsk,
                       icon: const Icon(LucideIcons.messageCircle, size: 17),
-                      label: Text(say('Hỏi vé qua Zalo', 'Ask on Zalo')),
+                      label: Text(say('Hỏi vé qua Zalo', 'Ask about tickets on Zalo')),
                       style: style,
                     );
               // Máy hẹp hoặc chữ phóng to: nút xuống hàng riêng.
-              if (box.maxWidth / (MediaQuery.textScalerOf(context).scale(14) / 14) < 270) {
+              if (box.maxWidth / (MediaQuery.textScalerOf(context).scale(14) / 14) < (AppLanguage.english ? 360 : 270)) {
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   spacing: 10,

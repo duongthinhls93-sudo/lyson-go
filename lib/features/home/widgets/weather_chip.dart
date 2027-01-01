@@ -57,7 +57,7 @@ class _WeatherChipState extends State<WeatherChip> {
       onTap: () => showWeatherSheet(context),
       label: w == null ? say('Xem thời tiết', 'See weather') : '${say('Xem thời tiết', 'See weather')}, ${w.description}',
       child: Container(
-        constraints: const BoxConstraints(minHeight: 44),
+        constraints: const BoxConstraints(minHeight: 48),
         alignment: Alignment.center,
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),

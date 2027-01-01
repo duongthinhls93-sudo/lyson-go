@@ -4,11 +4,12 @@ import '../../../core/data/service_kinds.dart';
 import '../../../core/router/open_route.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/contact.dart';
+import '../../../core/widgets/island_chat.dart';
 import '../../../core/widgets/pressable.dart';
 import '../data/chat_reply.dart';
 import '../data/chat_service.dart';
 
-/// Huy hiệu tròn "LS" của trợ lý.
+/// Hình tròn của trợ lý.
 class AssistantBadge extends StatelessWidget {
   final double size;
   const AssistantBadge({super.key, this.size = 28});
@@ -20,9 +21,7 @@ class AssistantBadge extends StatelessWidget {
           height: size,
           alignment: Alignment.center,
           decoration: const BoxDecoration(color: AppColors.teal, shape: BoxShape.circle),
-          child: Text('LS',
-              textScaler: TextScaler.noScaling,
-              style: TextStyle(color: Colors.white, fontSize: size * 0.38, fontWeight: FontWeight.w700)),
+          child: IslandChat(size: size * 0.6, color: Colors.white),
         ),
       );
 }
@@ -31,8 +30,8 @@ class AssistantBadge extends StatelessWidget {
 IconData _iconOf(String route) {
   final uri = Uri.parse(route);
   return switch (uri.path) {
-    '/map' => LucideIcons.map,
-    '/trip/edit' => LucideIcons.calendarPlus,
+    '/map' => LucideIcons.mapPinned,
+    '/trip/edit' => LucideIcons.calendarDays,
     '/booking' => ServiceKind.of(uri.queryParameters['seg'] == 'tau' ? 'ferry' : uri.queryParameters['seg'] ?? '')?.icon ?? LucideIcons.arrowUpRight,
     _ => LucideIcons.arrowUpRight,
   };

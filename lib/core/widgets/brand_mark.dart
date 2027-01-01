@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 
 /// Hình mặt trời trên hai con sóng, đứng cạnh chữ "Lý Sơn Go".
 class BrandMark extends StatelessWidget {
@@ -18,7 +19,7 @@ class _MarkPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final w = size.width, h = size.height;
-    canvas.drawCircle(Offset(w * 0.64, h * 0.26), h * 0.25, Paint()..color = const Color(0xFFF28A4B));
+    canvas.drawCircle(Offset(w * 0.64, h * 0.26), h * 0.25, Paint()..color = AppColors.sunDot);
     final line = Paint()
       ..color = wave
       ..style = PaintingStyle.stroke

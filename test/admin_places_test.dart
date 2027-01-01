@@ -204,7 +204,7 @@ void main() {
           await signIn('chu@vidu.vn');
           await show(t, const AdminDashboard(), height: 3000, text: 1.3);
           expect(find.text('Cơ sở dịch vụ (${allPlaces.length})'), findsOneWidget);
-          for (final label in ['Lưu trú', 'Ăn uống', 'Tour', 'Di chuyển', 'Tiệm thuốc tây', 'Cây xăng']) {
+          for (final label in ['Chỗ ở', 'Ăn uống', 'Tour', 'Di chuyển', 'Nhà thuốc', 'Trạm xăng']) {
             expect(find.text(label), findsOneWidget);
           }
           expect(find.text('Cần cập nhật quy tắc bảo mật'), findsNothing);

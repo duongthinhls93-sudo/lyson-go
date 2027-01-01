@@ -330,7 +330,7 @@ class _FerryScheduleViewState extends State<FerryScheduleView> {
   }
 
   List<Widget> _trips(List<FerryDay> days, int index) {
-    if (days.isEmpty) return [_empty(say('Chưa có dữ liệu lịch tàu', 'No ferry times yet'))];
+    if (days.isEmpty) return [_empty(say('Chưa thể cập nhật lịch tàu', 'Could not refresh the ferry timetable'))];
     final day = days[index];
     if (_stop(day) == FerryStop.stopped) {
       final next = nextDayWithTrips(widget.schedule, index, today: _iso(_now), to: _to);
@@ -338,6 +338,7 @@ class _FerryScheduleViewState extends State<FerryScheduleView> {
       return [
         SuspendedDayNotice(
           day: day,
+          route: _toIsland ? 'Sa Kỳ – Lý Sơn' : 'Lý Sơn – Sa Kỳ',
           reason: widget.schedule.seaStatus.isSuspended ? widget.schedule.seaStatus.title : null,
           brief: widget.schedule.seaStatus.isSuspended && day.date == _iso(_now),
           nextLabel: next < 0 ? null : say('Xem ${_dayLabel(days[next]).toLowerCase()} ($count chuyến)',
@@ -350,7 +351,7 @@ class _FerryScheduleViewState extends State<FerryScheduleView> {
     final way = _toIsland ? say('ra đảo', 'to the island') : say('về đất liền', 'to the mainland');
     if (trips.isEmpty) {
       final date = _dayMonth(day.display);
-      return [_empty(say('Cảng chưa có lịch chuyến $way ngày $date', 'No ferries $way listed for $date yet'))];
+      return [_empty(say('Chưa có lịch chuyến $way cho ngày $date', 'Timetable $way not yet available for $date'))];
     }
     final other = _otherTrip(days, index, trips);
     return [

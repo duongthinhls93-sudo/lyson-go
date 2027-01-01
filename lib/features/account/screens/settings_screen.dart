@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import '../../../core/data/service_kinds.dart';
 import '../../../core/services/account.dart';
 import '../../../core/services/language.dart';
 import '../../../core/services/offline/offline_card.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/home_leading.dart';
+import '../../../core/widgets/island_chat.dart';
 import '../../../core/widgets/language_switch.dart';
 import '../../../core/widgets/link_card.dart';
 import '../../handbook/screens/handbook_screen.dart';
@@ -49,9 +49,8 @@ class SettingsScreen extends StatelessWidget {
                 LinkRow(LucideIcons.bell, say('Thông báo', 'Alerts'), () => context.push('/alerts'),
                     sub: say('Lịch tàu, điểm tham quan gần bạn', 'Ferries, sights near you')),
                 LinkRow(LucideIcons.heart, say('Địa điểm đã lưu', 'Saved places'), () => context.push('/saved')),
-                LinkRow(ServiceKind.assistant.icon, say('Hỏi trợ lý Lý Sơn', 'Ask the Lý Sơn assistant'),
-                    () => context.push('/chat')),
-                LinkRow(LucideIcons.bookOpen, say('Cẩm nang an toàn biển đảo', 'Handbook and sea safety'),
+                LinkRow(null, art: const IslandChat(), say('Hỏi trợ lý', 'Ask Lý Sơn Go'), () => context.push('/chat')),
+                LinkRow(LucideIcons.bookOpen, say('Cẩm nang an toàn biển đảo', 'Guidebook and sea safety'),
                     () => Navigator.push(context, MaterialPageRoute(builder: (_) => const HandbookScreen()))),
                 LinkRow(LucideIcons.info, say('Về Lý Sơn Go', 'About Lý Sơn Go'), () => _showAbout(context)),
               ]),

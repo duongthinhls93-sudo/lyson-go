@@ -296,7 +296,7 @@ const knowledgeBase = [
     route: '/booking?seg=stay',
     followUps: ['Thuê xe máy ở đâu?', 'Lần đầu đến Lý Sơn'],
     english: (
-      keywords: ['homestay', 'homestays', 'hotel', 'hotels', 'room', 'rooms', 'place to stay', 'places to stay', 'where to stay', 'accommodation', 'sleep', 'book a room', 'stay overnight'],
+      keywords: ['homestay', 'homestays', 'hotel', 'hotels', 'room', 'rooms', 'place to stay', 'places to stay', 'where to stay', 'stays', 'accommodation', 'sleep', 'book a room', 'stay overnight'],
       answer: '',
       followUps: ['Where can I rent a motorbike?', 'First time on Lý Sơn'],
     ),
@@ -556,23 +556,15 @@ final helpEntries = [
 List<String> get defaultSuggestions => AppLanguage.english ? englishSuggestions : vietnameseSuggestions;
 
 const englishSuggestions = [
-  'Ferry times today',
-  'First time on Lý Sơn',
-  'Places to eat',
-  'Đảo Bé tour',
-  'Where can I rent a motorbike?',
-  'What should I see on the island?',
-  'How to use the app',
+  'How do I get to Đảo Bé?',
+  'Plan a two-day trip with one overnight stay',
+  'Find stays on Đảo Lớn',
 ];
 
 const vietnameseSuggestions = [
-  'Lịch tàu hôm nay',
-  'Lần đầu đến Lý Sơn',
-  'Quán ăn trên đảo',
-  'Tour Đảo Bé',
-  'Thuê xe máy ở đâu?',
-  'Đi đâu trên đảo?',
-  'Cách dùng app',
+  'Đi Đảo Bé bằng gì?',
+  'Lên lịch 2 ngày 1 đêm',
+  'Tìm chỗ ở trên Đảo Lớn',
 ];
 
 Reply _fuel(Question _) => fuelReply();

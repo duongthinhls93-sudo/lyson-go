@@ -486,7 +486,7 @@ class _ItineraryDetailScreenState extends State<ItineraryDetailScreen> {
       case 'sightseeing': return say('Tham quan', 'Sight');
       case 'food': return say('Ăn uống', 'Food');
       case 'activity': return say('Trải nghiệm', 'Activity');
-      case 'stay': return say('Lưu trú', 'Stay');
+      case 'stay': return say('Chỗ ở', 'Stay');
       default: return say('Khác', 'Other');
     }
   }

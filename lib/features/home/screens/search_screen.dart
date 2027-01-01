@@ -112,7 +112,7 @@ class _SearchScreenState extends State<SearchScreen> {
                   icon: LucideIcons.searchX,
                   title: say('Không tìm thấy kết quả', 'Nothing found'),
                   text: say('Thử gõ ngắn hơn, hoặc hỏi trợ lý Lý Sơn.', 'Try a shorter search, or ask the Lý Sơn assistant.'),
-                  action: say('Hỏi trợ lý Lý Sơn', 'Ask the Lý Sơn assistant'),
+                  action: say('Hỏi trợ lý', 'Ask Lý Sơn Go'),
                   onAction: () => context.push('/chat'),
                 ),
               ),

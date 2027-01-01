@@ -282,8 +282,8 @@ List<KnowledgeEntry> _build() => [
         en: ['book|booking|reserve|reservation', 'app|online|how|here|in the app'],
         not: 'vé tàu|vé', englishNot: 'ferry|boat|ticket', //
         say: (
-          'App giúp bạn tìm và gọi thẳng cho cơ sở, chưa giữ chỗ hộ.\n\n• Mở mục Lưu trú, Ăn uống, Tour hoặc Di chuyển, chọn một nơi\n• Bấm Gọi hoặc Zalo để hỏi giá và giữ chỗ',
-          'The app helps you find a place and contact it directly. It does not book for you yet.\n\n• Open Stays, Food, Tours or Transport and choose a place\n• Tap Call or Zalo to ask the price and book'
+          'App giúp bạn tìm và gọi thẳng cho cơ sở, chưa giữ chỗ hộ.\n\n• Mở mục Chỗ ở, Ăn uống, Tour hoặc Di chuyển, chọn một nơi\n• Bấm Gọi điện hoặc Nhắn Zalo để hỏi giá và giữ chỗ',
+          'The app helps you find a place and contact it directly. It does not book for you yet.\n\n• Open Stays, Dining, Tours or Transport and choose a place\n• Tap Call or Chat on Zalo to ask the price and book'
         ),
         note: ('Hỏi rõ tiền cọc và cách huỷ trước khi chuyển tiền.', 'Ask about the deposit and cancellation before you pay.'),
         route: '/booking?seg=stay',
@@ -706,7 +706,7 @@ List<KnowledgeEntry> _build() => [
         vi: ['hiệu thuốc|nhà thuốc|tiệm thuốc|quầy thuốc|mua thuốc'], en: ['pharmacy|drugstore|chemist|buy medicine'],
         not: 'say sóng|say tàu', //
         reply: (_) => utilityPlaces('pharmacy').isNotEmpty
-            ? utilityReply('pharmacy', say('Tiệm thuốc tây có trong app:', 'Pharmacies in the app:'),
+            ? utilityReply('pharmacy', say('Nhà thuốc có trong app:', 'Pharmacies in the app:'),
                 note: say('Nên gọi hỏi trước. Cần khám bệnh hoặc cấp cứu, bạn tới Trung tâm Y tế Quân dân y, gần cảng Bến Đình, hoặc gọi ${IslandNumbers.medical}.',
                     'Call before you go. For a doctor or an emergency, go to the Medical Center near Bến Đình port, or call ${IslandNumbers.medical}.'),
                 followUps: AppLanguage.english ? const ['Emergency numbers', 'What should I pack?'] : const ['Số khẩn cấp', 'Cần mang theo gì?'])
@@ -826,7 +826,7 @@ List<KnowledgeEntry> _build() => [
         en: ['who are you|real person|human|robot|chatbot|are you ai|bot|your name|what can you do|chatgpt'], //
         say: (
           'Mình là trợ lý tự động của app Lý Sơn Go, không phải người thật. Mình trả lời từ dữ liệu trong app: lịch tàu của cảng, điểm đến, nơi ở, quán ăn, bản đồ, cẩm nang. Câu nào app chưa có thì mình nói là chưa có.',
-          'I am the automatic assistant of the Lý Sơn Go app, not a real person. I answer from the data in the app: the port schedule, sights, stays, food, the map and the handbook. When the app does not know something, I say so.'
+          'I am the automatic assistant of the Lý Sơn Go app, not a real person. I answer from the data in the app: the port schedule, sights, stays, food, the map and the guidebook. When the app does not know something, I say so.'
         ),
         note: ('Mình chạy ngay trên máy bạn, câu hỏi không gửi đi đâu.', 'I run on your phone. Your questions are not sent anywhere.'),
         followUps: const ['Lịch tàu hôm nay', 'Đi đâu trên đảo?', 'Cách dùng app'],

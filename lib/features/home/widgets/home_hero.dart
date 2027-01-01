@@ -1,7 +1,9 @@
+import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../core/services/language.dart';
+import '../../../core/widgets/fit_text.dart';
 import '../../../core/widgets/language_switch.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/brand_mark.dart';
@@ -15,14 +17,19 @@ class HomeHero extends StatelessWidget {
 
   static const _searchHalf = 26.0;
 
+  /// Màn rộng: ảnh bìa trải hết, còn chữ và nội dung cả trang không rộng quá 1160.
+  /// Trả về khoảng trống mỗi bên.
+  static double sideRoom(BuildContext context) => max(0, (MediaQuery.sizeOf(context).width - 1160) / 2);
+
   /// Viền tối mờ quanh chữ nhỏ, để đọc được trên cả chỗ ảnh sáng.
-  static const _glow = [Shadow(color: Color(0xCC073D42), blurRadius: 4)];
+  static const _glow = [Shadow(color: Color(0xCC073B3B), blurRadius: 4)];
 
   @override
   Widget build(BuildContext context) => HeroSlides(builder: _page);
 
   Widget _page(BuildContext context, HeroPhoto shown, Widget background, Widget control) {
     final sight = shown.sight, photo = shown.photo;
+    final extra = sideRoom(context);
     final top = MediaQuery.paddingOf(context).top;
     // Chữ nằm trên ảnh có chỗ giới hạn: phóng to tối đa 1,3 lần.
     return MediaQuery.withClampedTextScaling(
@@ -38,7 +45,7 @@ class HomeHero extends StatelessWidget {
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  colors: [Color(0xBF073D42), Color(0x33073D42), Color(0x33073D42), Color(0xD9073D42)],
+                  colors: [Color(0xBF073B3B), Color(0x33073B3B), Color(0x33073B3B), Color(0xD9073B3B)],
                   stops: [0, 0.3, 0.36, 0.82],
                 ),
               ),
@@ -46,9 +53,9 @@ class HomeHero extends StatelessWidget {
                 // Tối thêm bên trái, sau dòng chữ nhỏ; bên phải ảnh vẫn sáng.
                 decoration: const BoxDecoration(
                   gradient: LinearGradient(
-                      colors: [Color(0xA6073D42), Color(0xA6073D42), Color(0x00073D42)], stops: [0, 0.2, 0.8]),
+                      colors: [Color(0xA6073B3B), Color(0xA6073B3B), Color(0x00073B3B)], stops: [0, 0.2, 0.8]),
                 ),
-                padding: EdgeInsets.fromLTRB(20, top + 10, 20, _searchHalf + 12),
+                padding: EdgeInsets.fromLTRB(extra + 20, top + 10, extra + 20, _searchHalf + 12),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -73,7 +80,7 @@ class HomeHero extends StatelessWidget {
                         WeatherChip(),
                       ],
                     ),
-                    const SizedBox(height: 50),
+                    const SizedBox(height: 44),
                     Pressable(
                       onTap: () => context.push('/sight/${sight.id}'),
                       label: say(
@@ -103,7 +110,7 @@ class HomeHero extends StatelessWidget {
                                 say('Khám phá Lý Sơn', 'Explore Lý Sơn'),
                                 style: const TextStyle(
                                   fontFamily: AppTheme.displayFamily,
-                                  fontSize: 36,
+                                  fontSize: 33,
                                   fontWeight: FontWeight.w700,
                                   height: 1.25,
                                   color: Colors.white,
@@ -134,8 +141,8 @@ class HomeHero extends StatelessWidget {
               ),
             ),
           ),
-          Positioned(right: 20, bottom: _searchHalf * 2, child: control),
-          const Positioned(left: 18, right: 18, bottom: 0, child: _SearchBar()),
+          Positioned(right: extra + 20, bottom: _searchHalf * 2, child: control),
+          Positioned(left: extra + 18, right: extra + 18, bottom: 0, child: const _SearchBar()),
         ],
       ),
     );
@@ -163,14 +170,14 @@ class _SearchBar extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(16, 14, 8, 14),
                 child: Row(
                   children: [
-                    const Icon(LucideIcons.search, size: 20, color: AppColors.teal),
+                    const Icon(LucideIcons.search, size: 22, color: AppColors.teal),
                     const SizedBox(width: 12),
                     Expanded(
-                      child: Text(
-                        say('Tìm điểm đến, quán ăn, chỗ ở', 'Search places, food, stays'),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(fontSize: 14, color: AppColors.muted),
+                      // Thiếu chỗ thì đổi sang câu ngắn, hai nút hai bên giữ nguyên cỡ.
+                      child: FitText(
+                        say('Tìm điểm đến, quán ăn, chỗ ở', 'Find places, food and stays'),
+                        say('Bạn muốn đi đâu?', 'Where to?'),
+                        style: const TextStyle(fontSize: 15, color: AppColors.muted),
                       ),
                     ),
                   ],
@@ -181,11 +188,11 @@ class _SearchBar extends StatelessWidget {
           const SizedBox(height: 24, child: VerticalDivider(width: 1, color: AppColors.border)),
           Pressable(
             onTap: () => context.push('/scan'),
-            label: say('Quét mã QR để nghe thuyết minh', 'Scan a QR code to listen'),
+            label: say('Quét mã QR để nghe thuyết minh', 'Scan a QR code for the audio guide'),
             child: const SizedBox(
               width: 52,
               height: 52,
-              child: Icon(LucideIcons.scanQrCode, size: 21, color: AppColors.teal),
+              child: Icon(LucideIcons.scanQrCode, size: 23, color: AppColors.teal),
             ),
           ),
         ],

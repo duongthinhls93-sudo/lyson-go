@@ -42,6 +42,8 @@ class _ChatScreenState extends State<ChatScreen> {
   void _changed() {
     if (!mounted) return;
     setState(() {});
+    // Đổi thứ tiếng giữa chừng: giữ nguyên chỗ khách đang đọc.
+    if (_session.translating) return;
     _isTyping || _messages.isEmpty ? _scrollToBottom() : _showFromQuestion();
   }
 
@@ -58,6 +60,16 @@ class _ChatScreenState extends State<ChatScreen> {
     if (text.trim().isEmpty || _isTyping) return;
     _controller.clear();
     _session.ask(text);
+  }
+
+  void _newChat() {
+    final undo = _session.clear();
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(
+        content: Text(say('Đã xoá cuộc trò chuyện', 'Chat cleared')),
+        action: SnackBarAction(label: say('Lấy lại', 'Undo'), onPressed: undo),
+      ));
   }
 
   void _showFromQuestion({bool jump = false}) {
@@ -104,13 +116,15 @@ class _ChatScreenState extends State<ChatScreen> {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
-                  Text(
-                    _isTyping
-                        ? say('Đang trả lời...', 'Typing...')
-                        : say('Trả lời từ dữ liệu trong app', 'Answers from the data in the app'),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: 12.5, color: _isTyping ? AppColors.green : AppColors.muted),
+                  // Chữ to: thu lại cho đủ câu, không cắt mất chữ "trợ lý".
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      _isTyping
+                          ? say('Đang trả lời...', 'Typing...')
+                          : say('Trợ lý tự động của Lý Sơn Go', 'Lý Sơn Go automated assistant'),
+                      style: TextStyle(fontSize: 12.5, color: _isTyping ? AppColors.green : AppColors.muted),
+                    ),
                   ),
                 ],
               ),
@@ -121,8 +135,8 @@ class _ChatScreenState extends State<ChatScreen> {
           const LanguageSwitch(short: true),
           if (_messages.isNotEmpty)
             IconButton(
-              tooltip: say('Trò chuyện mới, xoá các câu đã hỏi', 'New chat, clear the questions'),
-              onPressed: _session.clear,
+              tooltip: say('Trò chuyện mới, xoá nội dung hiện tại', 'New chat, clears this conversation'),
+              onPressed: _newChat,
               icon: const Icon(LucideIcons.messageSquarePlus, size: 21),
             )
           else
@@ -147,7 +161,7 @@ class _ChatScreenState extends State<ChatScreen> {
               ),
             ),
           ),
-          if (_currentSuggestions.isNotEmpty) _buildSuggestions(),
+          if (_messages.isNotEmpty && _currentSuggestions.isNotEmpty) _buildSuggestions(),
           _buildInputBar(),
         ],
       ),
@@ -157,7 +171,7 @@ class _ChatScreenState extends State<ChatScreen> {
   Widget _buildWelcome() {
     return Column(
       children: [
-        const SizedBox(height: 40),
+        const SizedBox(height: 24),
         const AssistantBadge(size: 64),
         const SizedBox(height: 16),
         Text(
@@ -171,7 +185,15 @@ class _ChatScreenState extends State<ChatScreen> {
           style: TextStyle(fontSize: 14, color: AppColors.muted, height: 1.5),
           textAlign: TextAlign.center,
         ),
-        const SizedBox(height: 32),
+        const SizedBox(height: 20),
+        // Ba câu hỏi thử, xếp xuống hàng để thấy đủ cả ba.
+        Wrap(
+          alignment: WrapAlignment.center,
+          spacing: 8,
+          runSpacing: 8,
+          children: [for (final s in _currentSuggestions) _suggestion(s)],
+        ),
+        const SizedBox(height: 24),
         Container(
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
@@ -252,35 +274,30 @@ class _ChatScreenState extends State<ChatScreen> {
         padding: const EdgeInsets.symmetric(horizontal: 16),
         scrollDirection: Axis.horizontal,
         child: Row(
-          children: _currentSuggestions.map((s) {
-            return Padding(
-              padding: const EdgeInsets.only(right: 8),
-              child: Pressable(
-                onTap: () => _sendMessage(s),
-                child: Container(
-                  constraints: const BoxConstraints(minHeight: 44),
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    border: Border.all(color: AppColors.border),
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: Center(
-                    widthFactor: 1,
-                    heightFactor: 1,
-                    child: Text(
-                      s,
-                      style: TextStyle(fontSize: 13, color: AppColors.teal, fontWeight: FontWeight.w500),
-                    ),
-                  ),
-                ),
-              ),
-            );
-          }).toList(),
+          spacing: 8,
+          children: [for (final s in _currentSuggestions) _suggestion(s)],
         ),
       ),
     );
   }
+
+  Widget _suggestion(String s) => Pressable(
+        onTap: () => _sendMessage(s),
+        child: Container(
+          constraints: const BoxConstraints(minHeight: 48),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            border: Border.all(color: AppColors.border),
+            borderRadius: BorderRadius.circular(20),
+          ),
+          child: Center(
+            widthFactor: 1,
+            heightFactor: 1,
+            child: Text(s, style: const TextStyle(fontSize: 14, color: AppColors.teal, fontWeight: FontWeight.w600)),
+          ),
+        ),
+      );
 
   Widget _buildInputBar() {
     return Container(
@@ -312,11 +329,11 @@ class _ChatScreenState extends State<ChatScreen> {
             onTap: () => _sendMessage(_controller.text),
             label: say('Gửi câu hỏi', 'Send'),
             child: Container(
-              width: 44,
-              height: 44,
+              width: 48,
+              height: 48,
               decoration: BoxDecoration(
                 color: AppColors.teal,
-                borderRadius: BorderRadius.circular(22),
+                borderRadius: BorderRadius.circular(24),
               ),
               child: const Icon(LucideIcons.sendHorizontal, color: Colors.white, size: 20),
             ),

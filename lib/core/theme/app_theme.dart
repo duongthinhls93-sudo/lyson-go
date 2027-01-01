@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class AppColors {
-  static const teal = Color(0xFF006E6F);
-  static const tealDark = Color(0xFF073D42);
-  static const tealLight = Color(0xFFDDF1EC);
+  static const teal = Color(0xFF00635D);
+  static const tealDark = Color(0xFF073B3B);
+  static const tealLight = Color(0xFFE3F2EC);
   static const ground = Color(0xFFFAF9F5);
   static const surface = Colors.white;
   static const text = Color(0xFF1A1F1E);
@@ -43,7 +43,7 @@ class AppColors {
   static const peachText = Color(0xFFA9481A);
   static const sky = Color(0xFFE0ECF8);
   static const skyText = Color(0xFF285C9E);
-  static const sand = Color(0xFFF4EFD5);
+  static const sand = Color(0xFFF8E6C9);
   static const sandText = Color(0xFF7A5700);
 
   /// Thẻ báo tàu ngừng chạy và nhãn "Hết chỗ".
@@ -53,10 +53,10 @@ class AppColors {
   /// Điểm đang chọn trên bản đồ, chấm báo trên chuông.
   static const coral = Color(0xFFD0592F);
   static const mapBg = Color(0xFFCFE6EA);
-  static const placeholder = Color(0xFFDDF1EC);
+  static const placeholder = tealLight;
 
   /// Nền các nút nhỏ nằm trên ảnh.
-  static const onPhoto = Color(0xB3073D42);
+  static const onPhoto = Color(0xB3073B3B);
 
   /// Chữ phụ trên nền xanh đậm.
   static const onDark = Color(0xFFC9DEDB);
@@ -67,8 +67,11 @@ class AppColors {
   static const passport = Color(0xFF033F3F);
   static const sun = Color(0xFFFFCA7A);
   static const sunText = Color(0xFFF5D198);
-  static const cream = Color(0xFFF8E4C1);
+  static const cream = sand;
   static const creamChip = Color(0xFFFEF3DA);
+
+  /// Mặt trời trong logo và biểu tượng trợ lý.
+  static const sunDot = Color(0xFFEC9846);
 
   /// Phần sóng âm chưa nghe tới.
   static const waveIdle = Color(0xFF7FA8A3);
@@ -122,7 +125,7 @@ class AppShadows {
   ];
   static final elevated = [
     BoxShadow(
-      color: const Color(0xFF006E6F).withValues(alpha: 0.12),
+      color: AppColors.teal.withValues(alpha: 0.12),
       blurRadius: 16,
       offset: const Offset(0, 4),
     ),

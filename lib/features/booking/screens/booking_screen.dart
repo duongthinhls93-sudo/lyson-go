@@ -247,7 +247,7 @@ class _BookingScreenState extends State<BookingScreen> {
                     context.go('/map');
                   },
                   style: TextButton.styleFrom(padding: EdgeInsets.zero, minimumSize: const Size(44, 44)),
-                  icon: const Icon(LucideIcons.map, size: 18),
+                  icon: const Icon(LucideIcons.mapPinned, size: 18),
                   label: Text(say('Xem $onMap nơi trên bản đồ', 'Show $onMap on the map')),
                 ),
             ],

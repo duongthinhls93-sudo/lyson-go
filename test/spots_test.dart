@@ -262,7 +262,7 @@ void main() {
       // Bản đồ → Dịch vụ.
       await tester.tap(find.text('Dịch vụ'));
       await settle();
-      await tester.tap(find.text('Lưu trú').last);
+      await tester.tap(find.text('Chỗ ở').last);
       await settle();
       expect(box('khách sạn'), findsOneWidget);
       expect(find.text('Homestay Cô Thuần'), findsNothing);
@@ -296,7 +296,7 @@ void main() {
       // Nơi chỉ có trên bản đồ: mở thẳng bản đồ.
       await tester.enterText(find.byType(TextField).last, 'cây xăng');
       await settle();
-      await tester.tap(find.widgetWithText(ListTile, 'Cây xăng'));
+      await tester.tap(find.widgetWithText(ListTile, 'Trạm xăng'));
       await settle();
       expect(at(), '/map');
       expect(find.byType(PlaceSheet), findsOneWidget);

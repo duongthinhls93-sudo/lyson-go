@@ -334,7 +334,7 @@ void main() {
         await show(t, FerryScheduleView(schedule: s, onFindStay: () {}, now: _now));
         await t.tap(find.text('24/12'));
         await t.pump();
-        expect(find.text('Ngày 24/12/2026: không xuất tàu'), findsOneWidget);
+        expect(find.text('Tạm ngừng tàu chiều Sa Kỳ – Lý Sơn ngày 24/12/2026'), findsOneWidget);
         expect(find.textContaining('chuyến ra đảo'), findsNothing);
         expect(ferryAnswer(s, now: _now, day: DateTime(2026, 12, 24)), contains('24/12/2026: cảng báo không xuất tàu.'));
       });

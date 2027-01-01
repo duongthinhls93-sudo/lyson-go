@@ -79,7 +79,7 @@ String routeLabel(String route) {
     case '/sights':
       return say('Xem mọi điểm đến', 'See all sights');
     case '/handbook':
-      return say('Mở Cẩm nang', 'Open the handbook');
+      return say('Mở Cẩm nang', 'Open the guidebook');
     case '/specialties':
       return say('Xem đặc sản', 'See local products');
     case '/itinerary':

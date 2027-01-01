@@ -154,7 +154,7 @@ class _PartnerScreenState extends State<PartnerScreen> {
         Text('Tự cập nhật cơ sở của bạn', style: _title),
         SizedBox(height: 8),
         Text(
-          'Nhà nghỉ, quán ăn, tour, cho thuê xe, tiệm thuốc tây, cây xăng: tự sửa giá, số điện thoại, giờ mở cửa, báo còn chỗ hay tạm nghỉ. Khách thấy ngay trong app.',
+          'Nhà nghỉ, quán ăn, tour, cho thuê xe, nhà thuốc, trạm xăng: tự sửa giá, số điện thoại, giờ mở cửa, báo còn chỗ hay tạm nghỉ. Khách thấy ngay trong app.',
           style: _muted,
         ),
         SizedBox(height: 8),
@@ -237,7 +237,7 @@ class _PartnerScreenState extends State<PartnerScreen> {
           const Divider(height: 28),
           PlacePhotoEditor(id: p.id, name: p.name),
           const Divider(height: 28),
-          if (!p.isUtility) _line(LucideIcons.banknote, p.hasPrice ? p.priceRange : 'Chưa có giá'),
+          if (!p.isUtility) _line(LucideIcons.banknote, p.hasPrice ? p.priceRange : 'Chưa có thông tin giá'),
           _line(LucideIcons.phone, p.hasPhone ? p.phone : 'Chưa có số điện thoại'),
           _line(LucideIcons.clock, p.hasHours ? p.hours : 'Chưa có giờ mở cửa'),
           const SizedBox(height: 8),
@@ -285,8 +285,8 @@ class PartnerRequestForm extends StatefulWidget {
 
 class _PartnerRequestFormState extends State<PartnerRequestForm> {
   static const _kinds = {
-    'stay': 'Lưu trú', 'eat': 'Ăn uống', 'tour': 'Tour', 'bike': 'Thuê xe', //
-    'pharmacy': 'Tiệm thuốc tây', 'fuel': 'Cây xăng',
+    'stay': 'Chỗ ở', 'eat': 'Ăn uống', 'tour': 'Tour', 'bike': 'Thuê xe', //
+    'pharmacy': 'Nhà thuốc', 'fuel': 'Trạm xăng',
   };
 
   final _name = TextEditingController(), _phone = TextEditingController();

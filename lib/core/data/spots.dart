@@ -23,7 +23,7 @@ class Spot {
   String get shownName => place?.shownName ?? sight?.shownName ?? point!.shownName;
   String get shownArea => place?.shownArea ?? sight?.shownArea ?? kindName;
 
-  /// "Lưu trú", "Tham quan", "Y tế"...
+  /// "Chỗ ở", "Điểm tham quan", "Y tế"...
   String get kindName => ServiceKind.of(category)?.title ?? layerTitle(category);
 
   /// Trang chi tiết. Null thì mở thẳng bản đồ: người tìm cây xăng, tiệm thuốc cần đường đi trước.
@@ -35,7 +35,7 @@ class Spot {
 
   /// Tên, loại và đặc điểm: khớp ở đây thì xếp trước.
   String get _main {
-    final kind = '${ServiceKind.of(category)?.label ?? ''} | ${mapLayers[category]?.label ?? ''}';
+    final kind = '${ServiceKind.of(category)?.label ?? ''} | ${ServiceKind.of(category)?.formerNames ?? ''} | ${mapLayers[category]?.label ?? ''}';
     final vi = '${place?.name ?? ''} | ${point?.name ?? ''} | ${place?.tags ?? ''} | ${sight?.name ?? ''} | ${sight?.aliases.join(' | ') ?? ''} | ${sight?.sub ?? ''} | $kind';
     return say(vi,
         '$vi | $shownName | ${place?.shownTags ?? ''} | ${sight?.shownSub ?? ''} | ${point?.shownName ?? ''} | $kindName | ${layerTitle(category)}');

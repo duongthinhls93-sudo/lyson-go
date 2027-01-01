@@ -65,7 +65,8 @@ class MapPoint {
 
   String get shownName {
     final o = _original;
-    if (o?.name == name) return say(name, o?.english?.name ?? name);
+    // Tên cũ của trạm xăng có thể còn nằm trong bản quản trị đã lưu: hiện theo tên mới.
+    if (o?.name == name || (o != null && o.id == 'util_fuel' && name == 'Cây xăng')) return say(o!.name, o.english?.name ?? name);
     // Điểm đến có sẵn bài viết mà admin mới ghim: mượn tên tiếng Anh của bài viết.
     final sight = sightById(id);
     return say(name, sight?.name == name ? sight!.english.name : name);
@@ -81,7 +82,7 @@ class MapPoint {
   String get shownHours => say(hours, hours.replaceFirst(RegExp(r'^\s*24\s*/\s*24'), '24 hours'));
 
   /// Tên ngắn ghi cạnh chấm trên bản đồ, bỏ phần giải thích trong ngoặc của bản tiếng Anh.
-  String get mapLabel => say(name, shownName.split(' (').first);
+  String get mapLabel => say(shownName, shownName.split(' (').first);
 
   String get layerName => layerTitle(category);
 
@@ -152,16 +153,16 @@ class MapConfig {
 
 /// Các lớp trên bản đồ, xếp theo thứ tự hiện trong bộ lọc.
 const mapLayers = <String, ({String label, String english, IconData icon, Color color})>{
-  'sight': (label: 'Tham quan', english: 'Sights', icon: LucideIcons.camera, color: AppColors.teal),
-  'service': (label: 'Bến cảng', english: 'Ports', icon: LucideIcons.anchor, color: AppColors.teal),
-  'health': (label: 'Y tế', english: 'Medical', icon: LucideIcons.briefcaseMedical, color: AppColors.red),
-  'pharmacy': (label: 'Tiệm thuốc tây', english: 'Pharmacies', icon: LucideIcons.pill, color: AppColors.red),
-  'fuel': (label: 'Cây xăng', english: 'Gas stations', icon: LucideIcons.fuel, color: AppColors.sandText),
+  'sight': (label: 'Điểm tham quan', english: 'Sights', icon: LucideIcons.camera, color: AppColors.teal),
+  'service': (label: 'Bến tàu', english: 'Piers', icon: LucideIcons.anchor, color: AppColors.teal),
+  'health': (label: 'Y tế', english: 'Medical care', icon: LucideIcons.briefcaseMedical, color: AppColors.red),
+  'pharmacy': (label: 'Nhà thuốc', english: 'Pharmacies', icon: LucideIcons.pill, color: AppColors.red),
+  'fuel': (label: 'Trạm xăng', english: 'Fuel stations', icon: LucideIcons.fuel, color: AppColors.sandText),
   'util': (label: 'Tiện ích', english: 'Useful places', icon: LucideIcons.mapPin, color: AppColors.skyText),
   'shop': (label: 'Mua sắm', english: 'Shopping', icon: LucideIcons.shoppingBasket, color: AppColors.sandText),
-  'eat': (label: 'Ăn uống', english: 'Food', icon: LucideIcons.utensils, color: AppColors.peachText),
-  'stay': (label: 'Lưu trú', english: 'Stays', icon: LucideIcons.bedDouble, color: AppColors.green),
-  'bike': (label: 'Thuê xe', english: 'Rentals', icon: LucideIcons.carFront, color: AppColors.skyText),
+  'eat': (label: 'Ăn uống', english: 'Dining', icon: LucideIcons.utensils, color: AppColors.peachText),
+  'stay': (label: 'Chỗ ở', english: 'Stays', icon: LucideIcons.bedDouble, color: AppColors.green),
+  'bike': (label: 'Di chuyển', english: 'Transport', icon: LucideIcons.carFront, color: AppColors.skyText),
 };
 
 /// Tên lớp theo thứ tiếng khách chọn.
@@ -391,12 +392,12 @@ const builtInPoints = <MapPoint>[
   ),
   MapPoint(
     id: 'util_fuel',
-    name: 'Cây xăng',
+    name: 'Trạm xăng',
     category: 'fuel',
     position: LatLng(15.3754, 109.1196),
     description: 'Cạnh ngã ba phía đông bắc núi Hòn Vung. Nên đổ đủ xăng trước khi đi vòng đảo.',
     english: (
-      name: 'Gas station',
+      name: 'Fuel station',
       description: 'By the junction northeast of Hòn Vung mountain. Fill up before you ride around the island.',
     ),
   ),

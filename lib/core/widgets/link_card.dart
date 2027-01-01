@@ -6,7 +6,10 @@ import 'pressable.dart';
 
 /// Một dòng trong [LinkCard].
 class LinkRow {
-  final IconData icon;
+  final IconData? icon;
+
+  /// Hình vẽ riêng của app, thay cho [icon].
+  final Widget? art;
   final String title;
   final String? sub;
   final Color color;
@@ -16,6 +19,7 @@ class LinkRow {
     this.icon,
     this.title,
     this.onTap, {
+    this.art,
     this.sub,
     this.color = AppColors.teal,
     this.background = AppColors.tealLight,
@@ -44,13 +48,13 @@ class LinkCard extends StatelessWidget {
               Pressable(
                 onTap: r.onTap,
                 child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: _side, vertical: plain ? 17 : 9),
+                  padding: EdgeInsets.symmetric(horizontal: _side, vertical: plain ? 17 : 10),
                   child: Row(
                     children: [
                       if (plain)
-                        Icon(r.icon, size: _tile, color: r.color)
+                        r.art ?? Icon(r.icon, size: _tile, color: r.color)
                       else
-                        IconTile(r.icon, size: _tile, color: r.color, background: r.background),
+                        IconTile(r.icon, art: r.art, size: _tile, color: r.color, background: r.background),
                       const SizedBox(width: _gap),
                       Expanded(
                         child: Column(
