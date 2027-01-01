@@ -3,7 +3,7 @@
 Cách dùng: python make_audio.py [female|male] [mã điểm ...]
            Bỏ trống là làm mọi điểm tham quan. Bài nào lời và giọng không đổi thì bỏ qua.
            Ba câu chuyện (story_...) chỉ làm khi ghi rõ mã.
-           python make_audio.py --only-dart       (làm sau cùng: cập nhật audio_guides.g.dart)
+           python make_audio.py --only-dart       (làm sau cùng: cập nhật audio_guides.g.dart, guide_texts.g.dart)
 Cần: pip install vieneu faster-whisper jiwer librosa, và ffmpeg. Mô hình tự tải từ Hugging Face.
 Giọng: VieNeu-TTS v3 Turbo của Phạm Nguyễn Ngọc Bảo, giấy phép Apache 2.0.
 
@@ -169,21 +169,22 @@ def write_dart():
         return "'" + t.replace("'", "\\'") + "'"
 
     english = json.load(open(os.path.join(HERE, 'scripts_en.json'), encoding='utf-8'))
-    lines = ["// File tạo tự động bởi tools/audio/make_audio.py. Sửa lời đọc trong tools/audio/scripts.json, scripts_en.json.",
-             "import 'audio_guides.dart';", '', 'const generatedGuides = <AudioGuide>[']
+    note = '// File tạo tự động bởi tools/audio/make_audio.py. Sửa lời đọc trong tools/audio/scripts.json, scripts_en.json.'
+    guides = [note, "import 'audio_guides.dart';", '', 'const generatedGuides = <AudioGuide>[']
+    # Lời đọc để file riêng: dài, và chỉ trang nghe với trợ lý cần, nên app tải sau.
+    texts = [note, '', 'const guideTexts = <String, (List<String> vi, List<String> en)>{']
     for sight, paragraphs in load().items():
         en = english[sight]
-        lines += ['  AudioGuide(', f"    sightId: '{sight}',", '    seconds: {']
-        lines += [f"      GuideVoice.{v}: {seconds(os.path.join(OUT, f'{sight}_{v}.mp3'))}," for v in [*VOICES, 'english']]
-        lines += ['    },', '    transcript: [']
-        lines += [f'      {text(p)},' for p in paragraphs]
-        lines += ['    ],', '    english: EnglishGuide(', f"      title: {text(en['title'])},", f"      sub: {text(en['sub'])},",
-                  '      transcript: [']
-        lines += [f'        {text(p)},' for p in en['text']]
-        lines += ['      ],', '    ),', '  ),']
-    lines += ['];', '']
-    target = os.path.join(ROOT, 'lib', 'features', 'listen', 'data', 'audio_guides.g.dart')
-    open(target, 'w', encoding='utf-8').write('\n'.join(lines))
+        guides += ['  AudioGuide(', f"    sightId: '{sight}',", '    seconds: {']
+        guides += [f"      GuideVoice.{v}: {seconds(os.path.join(OUT, f'{sight}_{v}.mp3'))}," for v in [*VOICES, 'english']]
+        guides += ['    },', f"    english: EnglishGuide(title: {text(en['title'])}, sub: {text(en['sub'])}),", '  ),']
+        texts += [f"  '{sight}': ("]
+        for group in (paragraphs, en['text']):
+            texts += ['    ['] + [f'      {text(p)},' for p in group] + ['    ],']
+        texts += ['  ),']
+    for name, lines in (('audio_guides', [*guides, '];', '']), ('guide_texts', [*texts, '};', ''])):
+        target = os.path.join(ROOT, 'lib', 'features', 'listen', 'data', f'{name}.g.dart')
+        open(target, 'w', encoding='utf-8').write('\n'.join(lines))
 
 
 def main():

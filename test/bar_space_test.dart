@@ -18,6 +18,7 @@ Future<void> _settle(WidgetTester t) async {
 }
 
 void main() {
+  setUpAll(() => Future.wait(laterPages.map((g) => g.load())));
   setUpAll(() async {
     final loader = FontLoader(AppTheme.fontFamily);
     for (final w in ['Regular', 'Medium', 'SemiBold', 'Bold']) {

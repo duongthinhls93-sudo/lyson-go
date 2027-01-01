@@ -25,6 +25,7 @@ Map<String, dynamic> _pin(String name, String category, {String place = '', Stri
     };
 
 void main() {
+  setUpAll(() => Future.wait(laterPages.map((g) => g.load())));
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUp(() async {

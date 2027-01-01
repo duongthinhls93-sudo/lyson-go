@@ -21,7 +21,9 @@ void openAppRoute(BuildContext context, String route) {
     if (uri.queryParameters['list'] case final category?) {
       MapFocus.picked.value = PickedPlaces(category: category, smallIsland: small, placeIds: [
         for (final p in allPlaces)
-          if (p.category == category && (small == null || Spot(place: p, point: pointOf(p.id)).isOn(smallIsland: small))) p.id,
+          if (p.category == category &&
+              (small == null || Spot(place: p, point: pointOf(p.id)).isOn(smallIsland: small)))
+            p.id,
       ]);
     }
     if (uri.queryParameters['point'] case final point?) MapFocus.pointId.value = point;

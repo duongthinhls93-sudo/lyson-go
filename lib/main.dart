@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'core/l10n/flutter_texts.dart';
 import 'core/theme/app_theme.dart';
 import 'core/router/app_router.dart';
+import 'core/router/later_pages.dart';
 import 'core/services/storage_service.dart';
 import 'core/services/account.dart';
 import 'core/services/app_refresh.dart';
@@ -36,6 +37,7 @@ void main() async {
     AccountSync.instance.start();
     Account.instance.refresh();
     AroundMe.instance.start();
+    LaterPages.loadSoon([mapPages, morePages, listenPages, chatPages]);
   });
   // Đứng đầu danh sách: các thẻ tải lại ngay sau đó phải nhận lịch tàu mới, không phải bản trong bộ nhớ.
   AppRefresh.instance.tick.addListener(FerryService.clearCache);
@@ -87,7 +89,7 @@ class _LySonGoAppState extends State<LySonGoApp> {
       // Chữ có sẵn của Flutter (lịch chọn ngày, nút quay lại) cũng theo thứ tiếng khách chọn.
       locale: Locale(say('vi', 'en')),
       supportedLocales: const [Locale('vi'), Locale('en')],
-      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      localizationsDelegates: flutterTexts,
     );
   }
 }

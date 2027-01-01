@@ -13,7 +13,7 @@ import '../data/trip_fit.dart';
 import '../data/trip_plan.dart';
 import '../data/trip_share.dart';
 import '../widgets/trip_fit_card.dart' show problemText;
-import 'trip_edit_screen.dart' show dayLabel;
+import '../data/day_label.dart';
 import '../../../core/widgets/home_leading.dart';
 
 const _body = TextStyle(fontSize: 15, height: 1.5);

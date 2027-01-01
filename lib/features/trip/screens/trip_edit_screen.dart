@@ -1,3 +1,4 @@
+import '../data/day_label.dart';
 import '../../../core/services/language.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -16,13 +17,6 @@ import '../data/trip_fit.dart';
 import '../data/trip_plan.dart';
 import '../widgets/trip_fit_card.dart';
 import '../../../core/widgets/home_leading.dart';
-
-const _weekdays = ['Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy', 'Chủ nhật'];
-
-const _englishDays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-
-String dayLabel(DateTime d) => say('${_weekdays[d.weekday - 1]}, ${d.day}/${d.month}/${d.year}',
-    '${_englishDays[d.weekday - 1]}, ${dayMonth(d.day, d.month)} ${d.year}');
 
 DateTime vnToday() {
   final t = DateTime.now().toUtc().add(const Duration(hours: 7));

@@ -33,15 +33,14 @@ enum GuideVoice {
 /// Chữ trên màn hình, theo thứ tiếng khách đang chọn.
 String say(String vi, String en) => GuideVoice.inEnglish ? en : vi;
 
-/// Tên và lời đọc tiếng Anh của một bài.
+/// Tên tiếng Anh của một bài.
 class EnglishGuide {
   final String title;
   final String sub;
-  final List<String> transcript;
-  const EnglishGuide({required this.title, required this.sub, required this.transcript});
+  const EnglishGuide({required this.title, required this.sub});
 }
 
-/// Bài thuyết minh âm thanh của một điểm tham quan.
+/// Bài thuyết minh âm thanh của một điểm tham quan. Lời đọc dài, nằm riêng ở guide_texts.dart.
 class AudioGuide {
   /// Trùng với id trong sights.dart.
   final String sightId;
@@ -49,14 +48,11 @@ class AudioGuide {
   /// Thời lượng theo từng giọng đọc.
   final Map<GuideVoice, int> seconds;
 
-  /// Lời đọc, hiện dưới dạng chữ cho người không tiện nghe.
-  final List<String> transcript;
   final EnglishGuide english;
 
   const AudioGuide({
     required this.sightId,
     required this.seconds,
-    required this.transcript,
     required this.english,
   });
 

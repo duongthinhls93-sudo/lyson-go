@@ -16,6 +16,7 @@ import 'package:lyson_go/features/sights/data/sights.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
+  setUpAll(() => Future.wait(laterPages.map((g) => g.load())));
   late List<String> opened;
   setUp(() async {
     SharedPreferences.setMockInitialValues({});

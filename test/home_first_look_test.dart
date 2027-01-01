@@ -29,6 +29,7 @@ import 'chat_bank_test.dart' show newChat;
 
 /// Trang chủ mới: khách mở app là thấy ô tìm, Lập lịch trình và Hỏi trợ lý; tin ngừng tàu đứng trước.
 void main() {
+  setUpAll(() => Future.wait(laterPages.map((g) => g.load())));
   setUpAll(() async {
     SharedPreferences.setMockInitialValues({'onboarded': 'true'});
     await StorageService.init();

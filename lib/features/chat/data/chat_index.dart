@@ -6,6 +6,7 @@ import '../../booking/data/places.dart';
 import '../../ferry/data/port_tips.dart';
 import '../../handbook/data/handbook_data.dart';
 import '../../listen/data/audio_guides.dart' show audioGuideFor;
+import '../../listen/data/guide_texts.dart';
 import '../../listen/data/stories.dart';
 import '../../map/data/map_data.dart';
 import '../../sights/data/sight_sections.dart';
@@ -44,7 +45,7 @@ Iterable<Passage> _collect() sync* {
   for (final s in stories) {
     final guide = audioGuideFor(s.id);
     if (guide == null) continue;
-    for (final p in (AppLanguage.english ? guide.english.transcript : guide.transcript).skip(1)) {
+    for (final p in (AppLanguage.english ? guide.englishTranscript : guide.transcript).skip(1)) {
       yield Passage(tr(s.title), p, '/listen/${s.id}');
     }
   }

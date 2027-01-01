@@ -5,12 +5,27 @@ import '../../../core/theme/app_theme.dart';
 import '../../partner/widgets/place_photo_editor.dart';
 import '../../sights/data/nearby_sights.dart';
 import '../../sights/data/sights.dart';
-import '../screens/map_points_screen.dart';
+// Khách không cần trang ghim vị trí, nên chỉ tải khi quản trị bấm.
+import '../screens/map_points_screen.dart' deferred as points;
 
 /// Khung trên trang điểm đến, chỉ quản trị thấy: đứng tại chỗ thì thêm ảnh và ghim vị trí luôn.
 class SightAdminBox extends StatelessWidget {
   final Sight sight;
   const SightAdminBox(this.sight, {super.key});
+
+  Future<void> _pin(BuildContext context) async {
+    try {
+      await points.loadLibrary();
+    } catch (_) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Chưa mở được. Kiểm tra mạng rồi mở lại app.')));
+      return;
+    }
+    if (!context.mounted) return;
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(fullscreenDialog: true, builder: (_) => points.MapPointForm(sight: sight)),
+    );
+  }
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
@@ -37,9 +52,7 @@ class SightAdminBox extends StatelessWidget {
                     const SizedBox(height: 12),
                     if (needsPosition(sight)) ...[
                       OutlinedButton.icon(
-                        onPressed: () => Navigator.of(context).push(
-                          MaterialPageRoute<void>(fullscreenDialog: true, builder: (_) => MapPointForm(sight: sight)),
-                        ),
+                        onPressed: () => _pin(context),
                         icon: const Icon(LucideIcons.mapPinPlus, size: 18),
                         label: const Text('Ghim vị trí'),
                       ),

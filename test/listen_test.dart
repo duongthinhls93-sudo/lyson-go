@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lyson_go/core/theme/app_theme.dart';
+import 'package:lyson_go/features/listen/data/guide_texts.dart';
 import 'package:lyson_go/features/listen/data/audio_guides.dart';
 import 'package:lyson_go/features/listen/data/stories.dart';
 import 'package:lyson_go/features/listen/screens/listen_list_screen.dart';
@@ -79,8 +80,8 @@ void main() {
       }
       expect(g.transcript, scripts[g.sightId]);
       final en = english[g.sightId] as Map<String, dynamic>;
-      expect([g.english.title, g.english.sub, g.english.transcript], [en['title'], en['sub'], en['text']]);
-      expect(g.english.transcript.length, g.transcript.length, reason: 'bản dịch phải đủ đoạn: ${g.sightId}');
+      expect([g.english.title, g.english.sub, g.englishTranscript], [en['title'], en['sub'], en['text']]);
+      expect(g.englishTranscript.length, g.transcript.length, reason: 'bản dịch phải đủ đoạn: ${g.sightId}');
     }
   });
 
@@ -194,7 +195,7 @@ void main() {
       await tester.pumpAndSettle();
       await _pick(tester, 'Đổi giọng đọc', 'English');
       expect(opened.last, ('assets/audio/story_nuilua_english.mp3', 'An Island Born of Fire'));
-      expect(find.text(audioGuideFor('story_nuilua')!.english.transcript.last), findsOneWidget);
+      expect(find.text(audioGuideFor('story_nuilua')!.englishTranscript.last), findsOneWidget);
       expect(find.byTooltip('Play'), findsOneWidget);
       expect(find.textContaining('This is a computer voice'), findsOneWidget);
       expect(find.textContaining('Apache'), findsNothing, reason: 'giấy phép nằm ở trang /credits');

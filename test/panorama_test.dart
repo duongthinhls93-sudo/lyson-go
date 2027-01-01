@@ -9,6 +9,7 @@ import 'package:lyson_go/features/sights/screens/sight_panorama_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
+  setUpAll(() => Future.wait(laterPages.map((g) => g.load())));
   test('ảnh 360° ghi rõ chụp từ đâu, và khung xem mở được', () {
     final page = File('web/pano/index.html').readAsStringSync();
     final allowed = RegExp(RegExp(r'if \(/(.+)/\.test\(src\)\)').firstMatch(page)![1]!.replaceAll(r'\/', '/'));

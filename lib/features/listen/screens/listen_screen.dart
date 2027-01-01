@@ -16,6 +16,7 @@ import '../../sights/data/sights.dart';
 import '../../sights/widgets/sight_notice.dart';
 import '../../sights/widgets/sight_thumb.dart';
 import '../data/audio_guides.dart';
+import '../data/guide_texts.dart';
 import '../data/stories.dart';
 import '../services/guide_audio.dart';
 import '../widgets/wave_seek.dart';
@@ -200,7 +201,7 @@ class ListenScreen extends StatelessWidget {
               Text(say(sight?.area ?? story!.sub, guide.english.sub),
                   style: const TextStyle(fontSize: 14, color: AppColors.textSecondary)),
               const SizedBox(height: 4),
-              for (final p in GuideVoice.inEnglish ? guide.english.transcript : guide.transcript)
+              for (final p in GuideVoice.inEnglish ? guide.englishTranscript : guide.transcript)
                 Padding(
                   padding: const EdgeInsets.only(top: 10),
                   child: Text(p, style: const TextStyle(fontSize: 15, height: 1.6)),

@@ -156,13 +156,7 @@ class AppTheme {
   static ThemeData get light {
     final base = ThemeData(useMaterial3: true, brightness: Brightness.light, fontFamily: fontFamily);
     return base.copyWith(
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: AppColors.teal,
-        primary: AppColors.teal,
-        error: AppColors.red,
-        brightness: Brightness.light,
-        surface: AppColors.ground,
-      ),
+      colorScheme: appColorScheme,
       scaffoldBackgroundColor: AppColors.ground,
       textTheme: base.textTheme.apply(
         fontFamily: fontFamily,
@@ -261,3 +255,61 @@ class AppTheme {
     );
   }
 }
+
+/// Bảng màu đầy đủ cho các thành phần có sẵn của Flutter.
+/// Là kết quả của ColorScheme.fromSeed(seedColor và primary: AppColors.teal, error: AppColors.red, surface: AppColors.ground),
+/// ghi sẵn để app khỏi mang theo phần tính màu. Đổi màu chính thì bài thử later_pages_test.dart báo phải ghi lại.
+const appColorScheme = ColorScheme(
+  brightness: Brightness.light,
+  primary: Color(0xFF00635D),
+  onPrimary: Color(0xFFFFFFFF),
+  primaryContainer: Color(0xFF9DF2E9),
+  onPrimaryContainer: Color(0xFF00201E),
+  primaryFixed: Color(0xFF9DF2E9),
+  primaryFixedDim: Color(0xFF81D5CD),
+  onPrimaryFixed: Color(0xFF00201E),
+  onPrimaryFixedVariant: Color(0xFF00504B),
+  secondary: Color(0xFF4A6360),
+  onSecondary: Color(0xFFFFFFFF),
+  secondaryContainer: Color(0xFFCCE8E4),
+  onSecondaryContainer: Color(0xFF051F1D),
+  secondaryFixed: Color(0xFFCCE8E4),
+  secondaryFixedDim: Color(0xFFB0CCC8),
+  onSecondaryFixed: Color(0xFF051F1D),
+  onSecondaryFixedVariant: Color(0xFF324B49),
+  tertiary: Color(0xFF47617A),
+  onTertiary: Color(0xFFFFFFFF),
+  tertiaryContainer: Color(0xFFCFE5FF),
+  onTertiaryContainer: Color(0xFF001D33),
+  tertiaryFixed: Color(0xFFCFE5FF),
+  tertiaryFixedDim: Color(0xFFAFC9E7),
+  onTertiaryFixed: Color(0xFF001D33),
+  onTertiaryFixedVariant: Color(0xFF2F4962),
+  error: Color(0xFFB23A0C),
+  onError: Color(0xFFFFFFFF),
+  errorContainer: Color(0xFFFFDAD6),
+  onErrorContainer: Color(0xFF410002),
+  surface: Color(0xFFFAF9F5),
+  onSurface: Color(0xFF161D1C),
+  surfaceDim: Color(0xFFD5DBD9),
+  surfaceBright: Color(0xFFF4FBF9),
+  surfaceContainerLowest: Color(0xFFFFFFFF),
+  surfaceContainerLow: Color(0xFFEFF5F3),
+  surfaceContainer: Color(0xFFE9EFED),
+  surfaceContainerHigh: Color(0xFFE3E9E8),
+  surfaceContainerHighest: Color(0xFFDDE4E2),
+  onSurfaceVariant: Color(0xFF3F4947),
+  outline: Color(0xFF6F7977),
+  outlineVariant: Color(0xFFBEC9C6),
+  shadow: Color(0xFF000000),
+  scrim: Color(0xFF000000),
+  inverseSurface: Color(0xFF2B3231),
+  onInverseSurface: Color(0xFFECF2F0),
+  inversePrimary: Color(0xFF81D5CD),
+  surfaceTint: Color(0xFF006A64),
+  // Hai màu Flutter sắp bỏ, ghi để giống hệt bản tính sẵn.
+  // ignore: deprecated_member_use
+  surfaceVariant: Color(0xFFDAE5E2),
+  // ignore: deprecated_member_use
+  background: Color(0xFFF4FBF9),
+);

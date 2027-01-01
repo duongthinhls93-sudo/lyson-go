@@ -14,7 +14,7 @@ import '../data/planner.dart';
 import '../data/trip_fit.dart';
 import '../data/trip_plan.dart';
 import '../data/trip_status.dart';
-import '../screens/trip_edit_screen.dart' show dayLabel;
+import '../data/day_label.dart';
 import 'chosen_places.dart';
 import 'cost_card.dart';
 import 'day_timeline.dart';

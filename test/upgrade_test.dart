@@ -53,6 +53,7 @@ Widget _app(Widget screen, {double scale = 1}) => MaterialApp.router(
     );
 
 void main() {
+  setUpAll(() => Future.wait(laterPages.map((g) => g.load())));
   setUpAll(() async {
     SharedPreferences.setMockInitialValues({});
     final loader = FontLoader(AppTheme.fontFamily);

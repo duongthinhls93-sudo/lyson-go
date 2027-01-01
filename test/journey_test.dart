@@ -39,6 +39,7 @@ FerryTrip _trip(String from, FerryLeg l, {int seats = 20}) => FerryTrip(
     );
 
 void main() {
+  setUpAll(() => Future.wait(laterPages.map((g) => g.load())));
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUpAll(() async {

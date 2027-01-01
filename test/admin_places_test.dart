@@ -78,7 +78,8 @@ void main() {
       GoRoute(
           path: '/admin/places',
           builder: (_, s) => AdminPlacesScreen(category: s.uri.queryParameters['loai'])),
-      ...AdminPlaceScreen.routes(null),
+      GoRoute(path: '/admin/place', builder: (_, s) => AdminPlaceScreen.of(s), onExit: (_, __) => AdminPlaceScreen.mayLeave()),
+      GoRoute(path: '/admin/place/pin', builder: (_, s) => AdminPlaceScreen.pinOf(s)),
     ]);
     await t.pumpWidget(MaterialApp.router(
       key: UniqueKey(),

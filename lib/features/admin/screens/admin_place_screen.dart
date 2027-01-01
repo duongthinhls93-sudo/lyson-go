@@ -38,28 +38,22 @@ class AdminPlaceScreen extends StatefulWidget {
   static void open(BuildContext context, {String? id, String category = 'stay'}) =>
       context.push(Uri(path: _path, queryParameters: {if (id != null) 'id': id, 'loai': category}).toString());
 
-  /// Trang sửa có đường dẫn riêng, để nút Back của điện thoại chỉ lùi đúng một trang.
-  static List<GoRoute> routes(GlobalKey<NavigatorState>? navigator) => [
-        GoRoute(
-          parentNavigatorKey: navigator,
-          path: _path,
-          builder: (_, s) => AdminPlaceScreen(
-            id: s.uri.queryParameters['id'],
-            category: placeCategories.contains(s.uri.queryParameters['loai']) ? s.uri.queryParameters['loai']! : 'stay',
-          ),
-          onExit: (_, __) => _AdminPlaceScreenState.opened?._mayExit() ?? true,
-        ),
-        GoRoute(
-          parentNavigatorKey: navigator,
-          path: '$_path/pin',
-          builder: (_, s) {
-            final id = s.uri.queryParameters['id'] ?? '', pin = pointOf(id), p = placeById(id);
-            // Mở thẳng mà chưa đăng nhập, hoặc mã sai, thì về danh sách.
-            if (p == null || !Account.instance.isAdmin) return const AdminPlacesScreen();
-            return MapPointForm(point: pin, place: pin == null ? p : null, positionOnly: true);
-          },
-        ),
-      ];
+  /// Trang sửa có đường dẫn riêng ($_path), để nút Back của điện thoại chỉ lùi đúng một trang.
+  static Widget of(GoRouterState s) => AdminPlaceScreen(
+        id: s.uri.queryParameters['id'],
+        category: placeCategories.contains(s.uri.queryParameters['loai']) ? s.uri.queryParameters['loai']! : 'stay',
+      );
+
+  /// Trang chỉnh vị trí ($_path/pin).
+  static Widget pinOf(GoRouterState s) {
+    final id = s.uri.queryParameters['id'] ?? '', pin = pointOf(id), p = placeById(id);
+    // Mở thẳng mà chưa đăng nhập, hoặc mã sai, thì về danh sách.
+    if (p == null || !Account.instance.isAdmin) return const AdminPlacesScreen();
+    return MapPointForm(point: pin, place: pin == null ? p : null, positionOnly: true);
+  }
+
+  /// Hỏi lại khi rời trang mà còn chữ chưa lưu.
+  static FutureOr<bool> mayLeave() => _AdminPlaceScreenState.opened?._mayExit() ?? true;
 
   @override
   State<AdminPlaceScreen> createState() => _AdminPlaceScreenState();

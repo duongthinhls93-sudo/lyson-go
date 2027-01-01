@@ -19,6 +19,7 @@ import 'package:lyson_go/features/passport/data/passport.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
+  setUpAll(() => Future.wait(laterPages.map((g) => g.load())));
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUp(() async {

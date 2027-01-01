@@ -31,6 +31,7 @@ import 'package:lyson_go/features/listen/services/guide_audio.dart';
 import 'package:lyson_go/features/passport/data/passport.dart';
 import 'package:lyson_go/features/passport/screens/passport_screen.dart';
 import 'package:lyson_go/features/specialty/screens/specialty_screen.dart';
+import 'package:lyson_go/features/trip/data/day_label.dart';
 import 'package:lyson_go/features/trip/data/trip_plan.dart';
 import 'package:lyson_go/features/trip/data/trip_share.dart';
 import 'package:lyson_go/features/trip/screens/trip_edit_screen.dart';

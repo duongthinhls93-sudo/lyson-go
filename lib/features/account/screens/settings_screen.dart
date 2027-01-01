@@ -10,7 +10,6 @@ import '../../../core/widgets/home_leading.dart';
 import '../../../core/widgets/island_chat.dart';
 import '../../../core/widgets/language_switch.dart';
 import '../../../core/widgets/link_card.dart';
-import '../../handbook/screens/handbook_screen.dart';
 import '../widgets/profile_header.dart';
 
 /// Cài đặt: tài khoản, thứ tiếng, thông báo, tải về máy và thông tin app.
@@ -53,7 +52,7 @@ class SettingsScreen extends StatelessWidget {
                 if (featureOn(AppFeature.assistant))
                   LinkRow(null, art: const IslandChat(), say('Hỏi trợ lý', 'Ask Lý Sơn Go'), () => context.push('/chat')),
                 LinkRow(LucideIcons.bookOpen, say('Cẩm nang an toàn biển đảo', 'Guidebook and sea safety'),
-                    () => Navigator.push(context, MaterialPageRoute(builder: (_) => const HandbookScreen()))),
+                    () => context.push('/handbook')),
                 LinkRow(LucideIcons.copyright, say('Nguồn ảnh và bản quyền', 'Photo and data credits'),
                     () => context.push('/credits')),
                 LinkRow(LucideIcons.info, say('Về Lý Sơn Go', 'About Lý Sơn Go'), () => _showAbout(context)),
