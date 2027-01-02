@@ -38,7 +38,7 @@ const _session = {
 const _public = {
   'guide_voice', 'guide_voice_vi', 'push_token', 'push_owner_token', 'ferry_schedule_cache', 'admin_sea_status', //
   'app_settings_v1', 'weather_cache_v1', 'sea_forecast_v1', 'map_points_v1', 'map_points_at', 'places_added_v1', 'places_info_v1', 'places_at',
-  'places_checks_v1', 'places_photos_v1', 'place_photo_ids', 'reviews_v1', 'reviews_at', 'reviews_ready',
+  'places_checks_v1', 'places_photos_v1', 'place_photo_ids', 'reviews_v1', 'reviews_at', 'reviews_ready', 'island_news_cache',
 };
 
 Widget _app(Widget child, {double scale = 1}) => MaterialApp.router(

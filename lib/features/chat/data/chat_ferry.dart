@@ -241,11 +241,18 @@ String _ride(List<FerryTrip> trips) {
 }
 
 String _access(Question q) {
-  final far = q.either('sân bay|chu lai|đà nẵng|hội an|sài gòn|hà nội|xe khách|xe buýt|ga quảng ngãi|ga tàu|tàu hỏa',
-      'airport|chu lai|da nang|danang|hoi an|train station|bus');
-  return say(
-      'Cảng Sa Kỳ ở ${PortInfo.saKyAddress}. $saKyAccess.'
-          '${far ? '\n\nMình chưa có giờ xe và giá xe từ nơi khác tới cảng. Bạn hỏi nhà xe, hoặc nhờ nơi ở trên đảo giới thiệu.' : '\n\nCần gửi xe hoặc hỏi giờ phòng vé thì gọi cảng trước.'}',
-      'Sa Kỳ port is at ${PortInfo.saKyAddress}. $saKyAccess.'
-          '${far ? '\n\nI do not have bus times or fares from other places to the port. Ask the bus company, or the place where you will stay.' : '\n\nCall the port first about parking and ticket office hours.'}');
+  final far = q.either(
+      'sân bay|chu lai|đà nẵng|hội an|huế|nha trang|đà lạt|quy nhơn|sài gòn|hồ chí minh|hcm|tphcm|tp hcm|hà nội|xe khách|xe buýt|xe bus|ga quảng ngãi|ga tàu|tàu hỏa|xe lửa|taxi',
+      'airport|chu lai|da nang|danang|hoi an|hue|nha trang|hanoi|saigon|ho chi minh|train|train station|bus|taxi');
+  final port = say('Cảng Sa Kỳ ở ${PortInfo.saKyAddress}. $saKyAccess.', 'Sa Kỳ port is at ${PortInfo.saKyAddress}. $saKyAccess.');
+  if (!far) return '$port\n\n${say('Cần gửi xe hoặc hỏi giờ phòng vé thì gọi cảng trước.', 'Call the port first about parking and ticket office hours.')}';
+  final nearBy = q.either('đà nẵng|hội an|huế|quy nhơn|tàu hỏa|xe lửa|ga tàu|ga quảng ngãi|xe khách|xe buýt|xe bus', 'da nang|danang|hoi an|hue|train|train station|bus');
+  final ways = [
+    '• ${say('Máy bay: bay tới sân bay Chu Lai, cách cảng khoảng 42 km. Taxi khoảng 350.000đ một chiều, hoặc xe buýt về TP Quảng Ngãi.', 'By plane: fly to Chu Lai airport, about 42 km from the port. A taxi is about 350,000 VND one way, or take a bus to Quảng Ngãi city.')}',
+    '• ${say('Từ Đà Nẵng, Hội An, Huế: đi tàu hỏa, xe khách hoặc taxi tới TP Quảng Ngãi.', 'From Đà Nẵng, Hội An or Huế: take a train, bus or taxi to Quảng Ngãi city.')}',
+    '• ${say('Từ TP Quảng Ngãi: đi taxi hoặc xe buýt ra cảng, khoảng 20 km.', 'From Quảng Ngãi city: take a taxi or bus to the port, about 20 km.')}',
+  ];
+  if (nearBy) ways.insert(0, ways.removeAt(1));
+  return '${say('Mọi đường đều tới cảng Sa Kỳ, rồi đi tàu cao tốc ra đảo:', 'Every route goes to Sa Kỳ port, then the speedboat to the island:')}\n\n${ways.join('\n')}\n\n$port\n\n'
+      '${say('Giá theo VnExpress, tháng 7/2026. Mình chưa có giờ xe, bạn hỏi nhà xe trước.', 'Prices from VnExpress, July 2026. I do not have bus times, so ask the bus company first.')}';
 }

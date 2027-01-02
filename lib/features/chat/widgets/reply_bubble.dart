@@ -29,6 +29,7 @@ class AssistantBadge extends StatelessWidget {
 /// Hình của nút theo trang sẽ mở: bản đồ, chỗ ngủ, lịch trình.
 IconData _iconOf(String route) {
   final uri = Uri.parse(route);
+  if (uri.scheme == 'https') return LucideIcons.externalLink;
   return switch (uri.path) {
     '/map' => LucideIcons.mapPinned,
     '/trip/edit' => LucideIcons.calendarDays,

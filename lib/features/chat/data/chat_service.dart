@@ -1,5 +1,6 @@
 import 'dart:math' show min;
 
+import '../../../core/services/island_news.dart';
 import '../../../core/services/language.dart';
 import '../../../core/utils/money.dart' show moneyIn;
 import '../../../core/utils/vi_text.dart';
@@ -9,11 +10,13 @@ import '../../home/data/weather_service.dart';
 import '../../trip/data/departure.dart' show vnNow;
 import '../../sights/data/sights.dart';
 import '../../trip/data/trip_plan.dart' show isoDate;
+import 'chat_calendar.dart';
 import 'chat_compose.dart';
 import 'chat_ferry.dart';
 import 'chat_index.dart';
 import 'chat_knowledge.dart';
 import 'chat_lessons.dart';
+import 'chat_news.dart';
 import 'chat_places.dart';
 import 'chat_reply.dart';
 import 'chat_season.dart';
@@ -67,13 +70,15 @@ class ChatMessage {
 /// mọi nội dung trong app ([ChatIndex]). Không có gì đủ khớp thì nói là chưa biết.
 class ChatService {
   /// [now] là giờ Việt Nam, chỉ truyền vào khi kiểm thử.
-  ChatService({Future<FerrySchedule> Function()? loadFerry, Future<WeatherNow?> Function()? loadWeather, DateTime Function() now = vnNow})
+  ChatService({Future<FerrySchedule> Function()? loadFerry, Future<WeatherNow?> Function()? loadWeather, Future<List<NewsItem>> Function()? loadNews, DateTime Function() now = vnNow})
       : _loadFerry = loadFerry ?? FerryService.load,
         _loadWeather = loadWeather ?? (() async => (await WeatherService.load()).data),
+        _loadNews = loadNews ?? IslandNews.load,
         _now = now;
 
   final Future<FerrySchedule> Function() _loadFerry;
   final Future<WeatherNow?> Function() _loadWeather;
+  final Future<List<NewsItem>> Function() _loadNews;
   final DateTime Function() _now;
 
   /// Câu trả lời trước nói về cái gì và khách hỏi gì về nó, để hiểu câu nối tiếp.
@@ -156,10 +161,16 @@ class ChatService {
       return weatherReply(await _weather(), q, _now());
     }
     q = _thereIsSmall(q);
+    // "Sóng cấp mấy thì cấm tàu": hỏi quy định, không phải hỏi sóng và giờ tàu hôm nay.
+    if (q.either('cấm tàu|ngưng tàu|ngừng tàu', 'ferries stop') && q.either('cấp mấy|cấp bao nhiêu|mấy mét|bao nhiêu mét|ai quyết', 'who decides')) {
+      if (await _understand(q) case final r?) return r;
+    }
     final split = splitAsks(q, focus: _focus);
     final told = _remember(q, split.asks);
     if (await _manyNeeds(q, split, told) case final r?) return r;
     if (split.asks.isEmpty) _last = const [];
+    // "1 triệu đi được không": tính chi phí cả chuyến với số tiền khách nêu.
+    if (split.asks.isEmpty && told.budget != null && q.either('đi được không|được không|đủ không|có đủ|đủ', 'enough|can i visit|can i go')) return _compose(q, [Ask(Need.total, q)]);
     // Nối với câu trước khi câu này thiếu chủ ngữ: "còn Đảo Bé?", "giá bao nhiêu?".
     if (_followUp(q, _about, _asked) case final full?) {
       if (await _understand(Question(full)) case final r?) return r;
@@ -173,7 +184,7 @@ class ChatService {
       if (await _understand(again) case final r?) return r;
       if (_smallTalk(again) case final r?) return r;
     }
-    return _lookUp(q) ?? _dontKnow;
+    return _lookUp(q) ?? newsInstead(q, await _news(), _now()) ?? _dontKnow;
   }
 
   // --- Hiểu một câu ---
@@ -184,6 +195,8 @@ class ChatService {
       final rest = q.text.replaceAll(RegExp(r'(?:ở |trên |on |in )?(?:đảo bé|dao be|đảo nhỏ|small island|an bình)'), ' ').trim();
       if (await _understand(Question(rest)) case final r?) return r;
     }
+    if (asksNews(q)) return newsReply(q, await _news(), _now());
+    if (calendarReply(q, _now(), news: q.either('sự kiện|sắp tới|hoạt động', 'event|events|upcoming') ? await _news() : const []) case final r?) return r;
     if (seasonReply(q, _now()) case final r?) return r;
     if (smartAnswer(q.text, now: _now(), talk: _talk) case final r?) {
       // "Em bé bị sốt", "trẻ em mặc áo phao không": bài đã dạy đứng trước lời khuyên chung khi đi với trẻ.
@@ -196,7 +209,7 @@ class ChatService {
     final geos = [
       for (final g in geosIn(q))
         // "Cảng Sa Kỳ" ở đất liền, không phải cảng trên đảo.
-        if (!(g.id == 'sight_cang' && q.either('sa kỳ', 'sa ky'))) g,
+        if (!(g.id == 'sight_cang' && q.either('sa kỳ|chu lai|đà nẵng|hội an|sân bay|quảng ngãi', 'sa ky|chu lai|da nang|hoi an|airport|quang ngai'))) g,
     ];
     if (geos.length > 1 && (aspect?.aspect == Aspect.far || q.either('từ|cách|gần hơn', 'from|between'))) {
       return distanceReply(geos[0], geos[1]);
@@ -288,6 +301,8 @@ class ChatService {
 
   /// Các từ báo chuyện khẩn cấp, null khi câu không nói tới.
   static List<String>? _emergency(Question q) {
+    // Khai báo tạm trú với công an không phải chuyện khẩn cấp.
+    if (q.either('tạm trú|khai báo lưu trú', 'register|registration')) return null;
     final e = _bestEntry(q)?.entry;
     return e?.live == LiveTopic.emergency ? [...e!.keywords, ...e.english.keywords] : null;
   }
@@ -307,6 +322,15 @@ class ChatService {
       return await _loadWeather();
     } catch (_) {
       return null;
+    }
+  }
+
+  /// Rỗng khi không tải được.
+  Future<List<NewsItem>> _news() async {
+    try {
+      return await _loadNews();
+    } catch (_) {
+      return const [];
     }
   }
 

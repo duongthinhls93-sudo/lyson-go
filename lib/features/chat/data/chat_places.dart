@@ -582,8 +582,13 @@ String get boatWayText => say(
 /// Sang Đảo Bé bằng gì, bao nhiêu tiền.
 Reply daoBeReply({bool price = false}) {
   final tour = dayTourText();
+  // Quản trị chưa nhập giá, giờ thì kể con số báo ghi, nói rõ nguồn.
+  final heard = priceRangeOf(boatFare) != null || boatTimesText != null
+      ? null
+      : say('VnExpress (7/2026) ghi vé khoảng 80.000–100.000đ khứ hồi. Ca nô ra từ 7 giờ đến khoảng 11 giờ 20, về từ 10 giờ đến 14 giờ 20. Bạn hỏi lại ở bến.',
+          'VnExpress (July 2026) says about 80,000–100,000 VND return. Boats go out from 7:00 to about 11:20 and come back from 10:00 to 14:20. Please check at the pier.');
   return Reply(
-    [if (price) boatFareText(), if (price && tour != null) tour, boatWayText, if (!price) boatFareText(), if (!price && tour != null) tour].join('\n\n'),
+    [if (price) boatFareText(), if (price && heard != null) heard, if (price && tour != null) tour, boatWayText, if (!price && heard != null) heard, if (!price) boatFareText(), if (!price && tour != null) tour].join('\n\n'),
     note: say('Biển động thì ca nô nghỉ. Nhớ hỏi giờ ca nô về và mang tiền mặt.', 'Boats stop when the sea is rough. Ask what time the boats go back, and bring cash.'),
     route: '/sight/sight_daobe',
     more: ['/map?point=sight_cang', listRoute('stay', true)],

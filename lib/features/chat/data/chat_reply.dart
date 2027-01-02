@@ -54,6 +54,16 @@ CallTo callBorderGuard() => (label: say('Gọi Đồn Biên phòng', 'Call the b
 /// Chữ trên nút, nói rõ bấm vào thì tới đâu.
 String routeLabel(String route) {
   final uri = Uri.parse(route);
+  if (uri.scheme == 'https') {
+    // "#2" ở cuối đường dẫn là số thứ tự bài trong câu trả lời.
+    if (uri.fragment.isNotEmpty) return say('Đọc bài ${uri.fragment}', 'Read article ${uri.fragment}');
+    return switch (uri.host) {
+      'vnexpress.net' => say('Đọc trên VnExpress', 'Read on VnExpress'),
+      'baovanhoa.vn' => say('Đọc trên Báo Văn Hóa', 'Read on Báo Văn Hóa'),
+      'lyson.quangngai.gov.vn' => say('Trang của đặc khu Lý Sơn', 'Official Lý Sơn website'),
+      _ => say('Đọc bài gốc', 'Read the article'),
+    };
+  }
   final id = uri.pathSegments.length > 1 ? uri.pathSegments[1] : '';
   final small = uri.queryParameters['island'] == 'small';
   switch (uri.path) {
@@ -97,6 +107,8 @@ String routeLabel(String route) {
       return say('Mở danh sách bài nghe', 'Open the audio list');
     case '/help':
       return say('Mở trang Trợ giúp', 'Open Help');
+    case '/credits':
+      return say('Xem nguồn tư liệu', 'See the sources');
     case '/privacy':
       return say('Xem Quyền riêng tư', 'See Privacy');
     case '/account':

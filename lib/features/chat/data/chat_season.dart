@@ -19,7 +19,7 @@ LySonEvent _season(int month) => lySonEvents.firstWhere((e) =>
 
 /// "Tháng 10 đi được không", "Tết ra đảo có gì". Null khi câu không nói tới tháng nào hay dịp nào.
 Reply? seasonReply(Question q, DateTime now) {
-  if (q.either('tỏi|hành|âm lịch|âm|lễ|lễ gì|lễ hội|hội|khao lề', 'garlic|festival|festivals|harvest')) return null;
+  if (q.either('tỏi|hành|âm lịch|âm|lễ|lễ gì|lễ hội|hội|khao lề|áo khoác|áo ấm|lạnh|rêu|bão', 'garlic|festival|festivals|harvest|jacket|cold|coat|moss|typhoon|typhoons')) return null;
   final m = RegExp(r'(?:tháng|thang) (\d{1,2})').firstMatch(q.text);
   if (m != null && RegExp(r'(?:ngày|ngay) \d{1,2} (?:tháng|thang)').hasMatch(q.text)) return null;
   var month = m == null ? null : int.parse(m[1]!);
@@ -29,6 +29,9 @@ Reply? seasonReply(Question q, DateTime now) {
     if (q.hasEn('in may')) month = 5;
     if (q.hasEn('in march')) month = 3;
   }
+  // "Dịp 30/4", "lễ 2/9".
+  final holiday = RegExp(r'(?:30 4|1 5|2 9)(?= |$)').firstMatch(q.text);
+  if (month == null && holiday != null && !q.either('tàu|vé|lịch tàu|phòng', 'ferry|ticket|room')) month = holiday[0] == '2 9' ? 9 : 4;
   // "Mùa này", "hè này", "cuối năm".
   if (month == null && !q.either('mấy|nào|gì', 'best|which')) {
     if (q.either('mùa này|tháng này|dạo này|thời điểm này', 'this month|this season|this time of year')) month = now.month;

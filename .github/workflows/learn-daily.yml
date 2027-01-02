@@ -1,0 +1,41 @@
+# Mỗi sáng đọc tin mới về Lý Sơn từ các nguồn tin cậy để trợ lý trong app trả lời được.
+# Chỉ lưu tên bài, ngày, đường dẫn và tên nguồn. Xem tools/learn_daily.js.
+name: Learn daily news
+
+on:
+  schedule:
+    - cron: '17 22 * * *' # 5:17 sáng giờ Việt Nam
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: learn-daily
+  cancel-in-progress: false
+
+jobs:
+  learn:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 20
+      - name: Read trusted sources
+        run: node tools/learn_daily.js
+      - name: Save
+        run: |
+          if git diff --quiet -- assets/data/news.json; then echo "Không có gì để lưu."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add assets/data/news.json
+          git commit -q -m "Tin Lý Sơn mới trong ngày"
+          for i in 1 2 3 4; do
+            git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0
+            sleep $((i * 5))
+          done
+          exit 1

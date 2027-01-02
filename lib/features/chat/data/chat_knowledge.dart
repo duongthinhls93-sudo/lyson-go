@@ -363,7 +363,7 @@ const knowledgeBase = [
     ),
   ),
   KnowledgeEntry(
-    keywords: ['trời mưa', 'chiều mưa', 'mưa đi đâu', 'trời mưa đi đâu', 'chiều mưa đi đâu'],
+    keywords: ['trời mưa', 'ngày mưa chơi gì', 'mưa chơi gì', 'mưa làm gì', 'mưa thì làm gì', 'mưa thì đi đâu', 'gặp mưa', 'ngày mưa', 'chiều mưa', 'mưa đi đâu', 'trời mưa đi đâu', 'chiều mưa đi đâu'],
     answer: 'Khi trời mưa, bạn có thể:\n\n'
         '• Ghé Chùa Hang, phần thờ nằm trong hang đá\n'
         '• Ngồi quán ăn hoặc quán nước\n\n'

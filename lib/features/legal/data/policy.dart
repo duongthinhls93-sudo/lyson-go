@@ -85,8 +85,8 @@ List<PolicyPart> get privacyParts => [
       PolicyPart(LucideIcons.globe, say('Các bên khác', 'Other services'), [
         say('Firebase của Google là nơi đặt app, giữ tài khoản, bản sao lưu, đánh giá và gửi thông báo. Máy chủ có thể nằm ngoài Việt Nam.',
             'Google Firebase hosts the app, holds accounts, backups and reviews, and delivers alerts. Its servers may be outside Vietnam.'),
-        say('GitHub giữ lịch tàu, giọng đọc để tải về máy và chạy phần tự gửi tin tàu.',
-            'GitHub holds the ferry times and the audio downloads, and runs the automatic ferry alerts.'),
+        say('GitHub giữ lịch tàu, danh sách bài báo về Lý Sơn, giọng đọc để tải về máy và chạy phần tự gửi tin tàu.',
+            'GitHub holds the ferry times, the list of news articles about Lý Sơn and the audio downloads, and runs the automatic ferry alerts.'),
         say('Open-Meteo gửi dự báo thời tiết. App chỉ hỏi cho đảo Lý Sơn, không gửi vị trí của bạn.',
             'Open-Meteo sends the weather forecast. The app only asks about Lý Sơn island and does not send your location.'),
         say('Google Maps và Zalo chỉ mở khi bạn bấm, và theo quy định riêng của họ.',

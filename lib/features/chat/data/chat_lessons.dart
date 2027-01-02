@@ -1,5 +1,7 @@
 import '../../../core/data/contacts.dart';
 import '../../../core/services/language.dart';
+import '../../booking/data/places.dart';
+import '../../booking/data/sample_places.dart';
 import '../../handbook/data/handbook_data.dart';
 import '../../itinerary/data/itinerary_data.dart';
 import '../../sights/data/sights.dart';
@@ -9,6 +11,10 @@ import 'chat_places.dart';
 import 'chat_reply.dart';
 import 'chat_text.dart';
 import '../../map/data/map_data.dart';
+import '../../help/data/help_topics.dart';
+import '../../specialty/data/specialties.dart';
+
+part 'chat_web_lessons.dart';
 
 /// Bài dạy cho trợ lý. Mỗi bài ghi các nhóm từ phải có trong câu hỏi và câu trả lời.
 ///
@@ -74,11 +80,12 @@ const _moneyEn = 'price|how much|cost|costs|fare|fares|expensive';
 const _where = 'ở đâu|chỗ nào|đâu|nơi nào|mua';
 
 List<KnowledgeEntry> _build() => [
+      ..._webLessons(),
       // --- Tàu Sa Kỳ – Lý Sơn ---
       _ferry(FerryPart.price,
           vi: [_boat, _money], en: [_boatEn, _moneyEn], //
-          not: 'đảo bé|hành lý|hành lí|kg|ký|trẻ em|em bé|gửi xe|bao nhiêu phút|bao nhiêu tiếng|bao nhiêu km|mấy tuổi',
-          englishNot: 'dao be|small island|luggage|child|children|kids|parking|how much time|how much luggage'),
+          not: 'taxi|xe khách|xe buýt|chu lai|đà nẵng|sân bay|đảo bé|hành lý|hành lí|kg|ký|trẻ em|em bé|gửi xe|bao nhiêu phút|bao nhiêu tiếng|bao nhiêu km|mấy tuổi',
+          englishNot: 'taxi|bus|chu lai|da nang|airport|dao be|small island|luggage|child|children|kids|parking|how much time|how much luggage'),
       _ferry(FerryPart.price, vi: ['giá vé|tiền vé|vé bao nhiêu'], en: ['ticket price|fare|fares'], not: 'vào cửa|vào cổng|tham quan|đảo bé'),
       _unknown(('vé tàu giảm giá', 'discounted ferry tickets'),
           ('Bạn hỏi phòng vé về giá cho người lớn tuổi, trẻ em, học sinh hoặc đoàn đông: ${PortInfo.saKyPhoneLabel}.',
@@ -163,7 +170,7 @@ List<KnowledgeEntry> _build() => [
           vi: ['sân bay|chu lai|đà nẵng|quảng ngãi|hội an|sài gòn|hà nội', 'ra đảo|ra lý sơn|tới lý sơn|đến lý sơn|đi lý sơn|tới cảng|đến cảng|ra cảng|đi thế nào'],
           en: ['airport|chu lai|da nang|quang ngai city|hoi an|hanoi|saigon', 'get to|to the port|to ly son|to the island|how|coming from|come from|from da nang|arrive at']),
       _ferry(FerryPart.parking,
-          vi: ['gửi xe|giữ xe|đậu xe|đỗ xe|bãi giữ xe|bãi gửi xe'], en: ['park my car|park the car|car park|parking|leave my car'], not: 'thới lới', englishNot: 'thoi loi'),
+          vi: ['gửi xe|để ô tô|ô tô gửi|gửi ô tô|để xe ở cảng|giữ xe|đậu xe|đỗ xe|bãi giữ xe|bãi gửi xe'], en: ['park my car|park the car|car park|parking|leave my car'], not: 'thới lới', englishNot: 'thoi loi'),
       _ferry(FerryPart.missed, vi: ['lỡ|trễ|nhỡ|muộn|không kịp', 'tàu|chuyến|chuyến tàu'], en: ['miss|missed|late for', 'ferry|boat']),
       _lesson(
         vi: ['cảng|bến|cảng sa kỳ|bến đình|phòng vé|nhà tàu|hãng tàu', 'số điện thoại|điện thoại|liên hệ|hotline|gọi|số|zalo'],
@@ -189,7 +196,7 @@ List<KnowledgeEntry> _build() => [
         route: '/map?point=sight_cang',
       ),
       _lesson(
-        vi: ['say sóng|say tàu|say tàu xe|say xe|chống say|buồn nôn|ói|thuốc say|bị say|say không|có say|hay say'],
+        vi: ['cho đỡ say|đỡ say|bớt say|khỏi say|ngồi chỗ nào|đỡ lắc|say sóng|say tàu|say tàu xe|say xe|chống say|buồn nôn|ói|thuốc say|bị say|say không|có say|hay say'],
         en: ['seasick|sea sick|seasickness|motion sickness|sick on the boat'], //
         say: (
           'Uống thuốc chống say 30 phút trước khi lên tàu và ngồi giữa tàu, chỗ đó ít lắc nhất. Nhìn ra đường chân trời, đừng nhìn điện thoại.',
@@ -339,7 +346,8 @@ List<KnowledgeEntry> _build() => [
           ('Trên đảo khách thường đi xe máy, hoặc xe điện có tài xế nếu đi đông người.', 'Most visitors ride motorbikes, or take the electric cart with a driver if they are a group.'),
           vi: ['ô tô|xe hơi|xe 4 chỗ|xe 7 chỗ|xe 16 chỗ', 'thuê|có|đi'], en: ['car|cars|van', 'rent|hire|rental'], not: 'lên tàu|gửi|đậu|đỗ|mang|phà', englishNot: 'park|ferry|electric', route: '/booking?seg=bike'),
       _lesson(
-        vi: ['đi một mình|du lịch một mình|solo|đi 1 mình'], en: ['alone|solo|by myself'], //
+        vi: ['đi một mình|du lịch một mình|solo|đi 1 mình|1 mình|một mình|phượt một mình|con gái đi'], en: ['alone|solo|by myself'],
+        not: 'phòng|ngủ', englishNot: 'room|single', //
         say: (
           'Đi một mình được, chỉ cần thêm vài thói quen:\n\n• Báo nơi ở biết bạn định đi đâu, mấy giờ về\n• Không tắm biển, không leo núi một mình\n• Chạy xe chậm, về trước khi trời tối\n• Lưu số nơi ở và số khẩn cấp trong điện thoại',
           'You can travel alone. A few habits help:\n\n• Tell the place where you stay where you are going and when you will be back\n• Do not swim or climb alone\n• Ride slowly and be back before dark\n• Keep the number of your stay and the emergency numbers in your phone'
@@ -362,7 +370,7 @@ List<KnowledgeEntry> _build() => [
       ),
       _lesson(
         vi: ['vòng đảo|vòng quanh đảo|quanh đảo|hết đảo|một vòng đảo|chạy quanh', 'bao lâu|mấy tiếng|mấy km|bao nhiêu km|bao xa|mất|hết|dài'],
-        en: ['around the island|round the island|whole island|loop', 'how long|how far|how many km|drive|ride|hours'],
+        en: ['around the island|round the island|whole island|loop|coast road', 'how long|how far|how many km|drive|ride|hours'],
         not: 'tour|giá|tiền', englishNot: 'tour|cost|price', //
         reply: (_) => aroundIslandReply(),
       ),
@@ -400,7 +408,7 @@ List<KnowledgeEntry> _build() => [
       _lesson(
         vi: ['tắm|bơi|tắm biển|bãi tắm|bãi biển', 'ở đâu|chỗ nào|đâu|bãi nào|được|biển|bãi|đẹp|an toàn'],
         en: ['swim|swimming|beach|beaches', 'where|best|good|safe|can i|which|nice'],
-        not: 'nước ngọt|nhà tắm|tắm nắng', //
+        not: 'nước ngọt|nhà tắm|tắm nắng|đồ bơi|mua', //
         say: (
           'Chỗ tắm được nhiều người chọn là Bãi Hang và Bãi Sau trên Đảo Bé, vào ngày biển êm.\n\n• Chỉ tắm ở bãi có người, hỏi người dân chỗ nào tắm được hôm đó\n• Tránh đá ngầm và dòng chảy xiết\n• Mang giày đi biển, đá ở đây sắc',
           'Most people swim at Bãi Hang and Bãi Sau beaches on Đảo Bé, on calm days.\n\n• Only swim where other people are, and ask local people where it is safe that day\n• Keep away from rocks under the water and strong currents\n• Wear water shoes, the rocks are sharp'
@@ -413,7 +421,7 @@ List<KnowledgeEntry> _build() => [
       KnowledgeEntry(
         keywords: const [
           'thời tiết hôm nay', 'thời tiết', 'trời hôm nay', 'dự báo', 'dự báo thời tiết', 'nhiệt độ', 'bao nhiêu độ', 'mấy độ', 'trời thế nào', 'trời sao', 'trời có mưa', 'có mưa không', //
-          'có nắng không', 'sóng cao', 'sóng lớn không', 'gió cấp mấy', 'gió mạnh không', 'biển êm không', 'biển có êm', 'êm không', 'sóng to không', 'trời có lạnh', 'có lạnh không', 'có nóng không', 'nắng không', 'trời thế',
+          'có nắng không', 'sóng cao', 'sóng lớn không', 'gió cấp mấy', 'gió mạnh không', 'biển êm không', 'biển có êm', 'êm không', 'sóng to không', 'biển hôm nay', 'hôm nay biển', 'biển thế nào', 'biển sao rồi', 'trời có lạnh', 'có lạnh không', 'có nóng không', 'nắng không', 'trời thế',
         ],
         live: LiveTopic.weather,
         route: '/home',
@@ -430,7 +438,7 @@ List<KnowledgeEntry> _build() => [
 
       // --- Lịch sử, con số ---
       _lesson(
-        vi: ['người dân|dân đảo|dân ở đây|bà con|dân lý sơn|người lý sơn|dân', 'làm nghề|nghề gì|sống bằng|làm gì|nghề'],
+        vi: ['người dân|dân đảo|dân ở đây|đàn ông|phụ nữ|người ở đây|bà con|dân lý sơn|người lý sơn|dân', 'làm nghề|nghề gì|sống bằng|làm gì|nghề'],
         en: ['people|locals|islanders|residents', 'do for a living|jobs|job|work|live on'], //
         say: (
           'Bà con sống chủ yếu bằng nghề biển và trồng hành, tỏi. Ở Lăng Chánh, ngư dân vẫn làm lễ xuống nghề đầu mùa và lễ tạ ơn cuối mùa.',
@@ -483,10 +491,10 @@ List<KnowledgeEntry> _build() => [
         en: ['population|how many people|people live'],
         not: 'đảo bé|đội|hoàng sa|tàu|phòng', englishNot: 'dao be|small island|room|boat', //
         say: (
-          'Năm 2020, Lý Sơn có khoảng 18.900 người. Mình chưa có số mới hơn. Đảo Bé có khoảng 500 người.',
-          'In 2020 about 18,900 people lived on Lý Sơn. I do not have a newer number. About 500 people live on Đảo Bé.'
+          'Năm 2020, Lý Sơn có khoảng 18.900 người. Hồ sơ đô thị năm 2025 ghi hơn 25.800, tính cả người đến ở tạm. Đảo Bé có khoảng 500 người.',
+          'In 2020 about 18,900 people lived on Lý Sơn. A 2025 urban report counts over 25,800, including people who stay for a while. About 500 people live on Đảo Bé.'
         ),
-        note: ('Theo sách Địa chí huyện Lý Sơn, 2024.', 'From the book Địa chí huyện Lý Sơn, 2024.'),
+        note: ('Theo sách Địa chí huyện Lý Sơn, 2024, và đề án đô thị loại III.', 'From the book Địa chí huyện Lý Sơn, 2024, and the class III urban plan.'),
         route: '/home',
         followUps: const ['Đảo rộng bao nhiêu?', 'Lý Sơn ở đâu?'],
         englishFollowUps: const ['How big is the island?', 'Where is Lý Sơn?'],
@@ -618,7 +626,7 @@ List<KnowledgeEntry> _build() => [
       ),
 
       _lesson(
-        vi: ['mộ gió|mộ gió lính'], en: ['wind tomb|wind tombs'],
+        vi: ['mộ gió|mộ gió lính'], en: ['wind tomb|wind tombs|windy tomb|windy tombs|empty tomb|empty tombs'],
         not: 'ở đâu|đường|bao xa', englishNot: 'where|how far|directions', //
         say: (
           'Mộ gió là ngôi mộ không có thi hài. Khi người lính đi Hoàng Sa mất ngoài biển, gia đình nặn hình nhân bằng đất sét để gọi hồn về, rồi chôn thay cho người đã khuất. Ở Âm Linh Tự có mộ lính Hoàng Sa.',
@@ -729,7 +737,7 @@ List<KnowledgeEntry> _build() => [
           vi: ['flycam|drone|máy bay không người lái|fly cam'], en: ['drone|drones|flycam'], calls: () => [callBorderGuard()]),
       _unknown(('chỗ cắm trại', 'camping places'), ('Bạn hỏi nơi đang ở hoặc Công an Lý Sơn ${IslandNumbers.police} trước, vì ven biển có gió mạnh và có chỗ không cho ở lại đêm.',
               'Ask the place where you are staying or Lý Sơn police at ${IslandNumbers.police} first. The coast is windy and some places do not allow overnight stays.'),
-          vi: ['cắm trại|dựng lều|lều trại|camping|ngủ lều'], en: ['camping|camp|tent']),
+          vi: ['cắm trại|dựng lều|lều trại|camping|ngủ lều|thuê lều|lều'], en: ['camping|camp|camp on the beach|tent']),
       _unknown(
           ('giấy phép cho khách nước ngoài', 'permits for foreign visitors'),
           ('Hãy mang hộ chiếu và thị thực còn hạn, rồi gọi hỏi trước Đồn Biên phòng ${IslandNumbers.borderGuard} hoặc nơi bạn sẽ ở.',
@@ -822,15 +830,15 @@ List<KnowledgeEntry> _build() => [
         ),
       ),
       _lesson(
-        vi: ['bạn là ai|em là ai|mày là ai|bạn tên gì|tên bạn|người thật|robot|chatbot|máy trả lời|ai trả lời|bạn là người|trí tuệ nhân tạo|chatgpt|trợ lý là gì|bạn biết gì|bạn làm được gì|hỏi được gì'],
+        vi: ['bạn là ai|em là ai|mày là ai|bạn tên gì|tên bạn|người thật|robot|chatbot|máy trả lời|ai trả lời|bạn là người|trí tuệ nhân tạo|chatgpt|trợ lý là gì|bạn biết gì|biết những gì|bạn giúp được gì|bạn làm được gì|hỏi được gì'],
         en: ['who are you|real person|human|robot|chatbot|are you ai|bot|your name|what can you do|chatgpt'], //
         say: (
-          'Mình là trợ lý tự động của app Lý Sơn Go, không phải người thật. Mình trả lời từ dữ liệu trong app: lịch tàu của cảng, điểm đến, nơi ở, quán ăn, bản đồ, cẩm nang. Câu nào app chưa có thì mình nói là chưa có.',
-          'I am the automatic assistant of the Lý Sơn Go app, not a real person. I answer from the data in the app: the port schedule, sights, stays, food, the map and the guidebook. When the app does not know something, I say so.'
+          'Mình là trợ lý tự động của app Lý Sơn Go, không phải người thật. Mình trả lời từ dữ liệu trong app: lịch tàu của cảng, điểm đến, nơi ở, quán ăn, bản đồ, cẩm nang, ngày âm lịch, lễ hội và tin mới mỗi ngày. Câu nào app chưa có thì mình nói là chưa có.',
+          'I am the automatic assistant of the Lý Sơn Go app, not a real person. I answer from the data in the app: the port schedule, sights, stays, food, the map, the guidebook, festivals and daily news. When the app does not know something, I say so.'
         ),
         note: ('Mình chạy ngay trên máy bạn, câu hỏi không gửi đi đâu.', 'I run on your phone. Your questions are not sent anywhere.'),
-        followUps: const ['Lịch tàu hôm nay', 'Đi đâu trên đảo?', 'Cách dùng app'],
-        englishFollowUps: const ['Ferry times today', 'What should I see on the island?', 'How to use the app'],
+        followUps: const ['Lịch tàu hôm nay', 'Có tin gì mới?', 'Cách dùng app'],
+        englishFollowUps: const ['Ferry times today', 'Any news?', 'How to use the app'],
       ),
       _lesson(
         vi: ['góp ý|báo lỗi|liên hệ app|liên hệ admin|gặp admin|gặp nhân viên|gặp người|chủ app|tổng đài'], en: ['feedback|report a bug|contact the app|talk to a person|human help|admin'], //

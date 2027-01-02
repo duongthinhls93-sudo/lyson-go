@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../../features/booking/data/places.dart';
 import '../../features/booking/screens/booking_screen.dart';
 import '../../features/listen/data/audio_guides.dart';
@@ -8,9 +9,13 @@ import '../data/spots.dart';
 
 /// Mở một địa chỉ trong app ghi dạng chữ, dùng cho trợ lý và trang Trợ giúp.
 /// Hiểu thêm: /booking?seg=stay&island=small, /map?layer=util, /map?point=sight_cang,
-/// /map?list=stay&island=small (đúng những nơi tab Dịch vụ đang có trong mục đó).
+/// /map?list=stay&island=small (đúng những nơi tab Dịch vụ đang có trong mục đó), và trang web ngoài (https).
 void openAppRoute(BuildContext context, String route) {
   final uri = Uri.parse(route);
+  if (uri.scheme == 'https') {
+    launchUrl(uri.removeFragment(), mode: LaunchMode.externalApplication);
+    return;
+  }
   final seg = uri.queryParameters['seg'];
   final small = switch (uri.queryParameters['island']) { 'small' => true, 'main' => false, _ => null };
   const tabs = ['/home', '/map', '/booking', '/itinerary', '/account'];

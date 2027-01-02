@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lyson_go/core/services/island_news.dart';
 import 'package:lyson_go/core/services/language.dart';
 import 'package:lyson_go/features/booking/data/ferry_service.dart';
 import 'package:lyson_go/features/chat/data/chat_service.dart';
@@ -42,8 +43,18 @@ final _weather = WeatherNow(
   waveHeight: 1.2, waveMax: 1.5, fetchedAt: DateTime.now(),
 );
 
+final news = [
+  for (final (title, date, topic, url) in [
+    ('Công bố quyết định công nhận đặc khu Lý Sơn đạt đô thị loại III', '2026-12-20', 'visit', 'https://lyson.quangngai.gov.vn/a.html'),
+    ('Viettel Quảng Ngãi đề xuất giải pháp ứng dụng Internet vệ tinh Starlink tại Lý Sơn', '2026-12-10', 'visit', 'https://lyson.quangngai.gov.vn/b.html'),
+    ('Lý Sơn tổ chức giải chạy quanh đảo', '2026-12-09', 'event', 'https://baovanhoa.vn/c.html'),
+    ('Nông dân Lý Sơn tất bật khôi phục vụ tỏi sau mưa lũ', '2026-12-04', 'alert', 'https://baovanhoa.vn/d.html'),
+  ])
+    NewsItem(title: title, url: url, source: url.contains('baovanhoa') ? 'Báo Văn Hóa' : 'Trang thông tin đặc khu Lý Sơn', date: DateTime.parse(date), topic: topic),
+];
+
 ChatService newChat({FerrySchedule? ferry}) =>
-    ChatService(loadFerry: () async => ferry ?? _schedule, loadWeather: () async => _weather, now: () => DateTime(2026, 12, 22, 5));
+    ChatService(loadFerry: () async => ferry ?? _schedule, loadWeather: () async => _weather, loadNews: () async => news, now: () => DateTime(2026, 12, 22, 5));
 
 /// Null khi trả lời đúng, ngược lại là lý do sai.
 Future<String?> check(Ask a) async {
@@ -83,6 +94,8 @@ void main() {
     ('thi 2, tiếng Anh', true, exam2English),
     ('nhiều ý', false, complex),
     ('nhiều ý, tiếng Anh', true, complexEnglish),
+    ('bài mới', false, webTaught),
+    ('bài mới, tiếng Anh', true, webTaughtEnglish),
   ]) {
     test('Bộ câu $name', () async {
       AppLanguage.useEnglish(english);
