@@ -4,9 +4,7 @@ import 'package:http/http.dart' as http;
 import '../../../core/services/app_settings.dart';
 import '../../../core/services/language.dart';
 import '../../../core/services/storage_service.dart';
-
-/// Sóng cao nhất của một ngày. [date] dạng "2027-01-02".
-typedef WaveDay = ({String date, double max});
+import 'sea_forecast.dart';
 
 class WeatherNow {
   final double temp;
@@ -20,8 +18,8 @@ class WeatherNow {
   final double? waveMax; // m, cao nhất trong ngày
   final DateTime fetchedAt;
 
-  /// Dự báo sóng 5 ngày, kể cả hôm nay. Trống khi chủ app chưa bật.
-  final List<WaveDay> waves;
+  /// Biển hôm nay và ba ngày tới. Trống khi chủ app tắt phần dự báo hoặc chưa tải được.
+  final SeaOutlook? sea;
 
   const WeatherNow({
     required this.temp,
@@ -34,7 +32,7 @@ class WeatherNow {
     required this.waveHeight,
     required this.waveMax,
     required this.fetchedAt,
-    this.waves = const [],
+    this.sea,
   });
 
   int get beaufort {
@@ -101,7 +99,6 @@ class WeatherNow {
         'waveHeight': waveHeight,
         'waveMax': waveMax,
         'fetchedAt': fetchedAt.toIso8601String(),
-        'waves': {for (final d in waves) d.date: d.max},
       };
 
   factory WeatherNow.fromJson(Map<String, dynamic> j) => WeatherNow(
@@ -115,10 +112,24 @@ class WeatherNow {
         waveHeight: (j['waveHeight'] as num?)?.toDouble(),
         waveMax: (j['waveMax'] as num?)?.toDouble(),
         fetchedAt: DateTime.parse(j['fetchedAt'] as String),
-        waves: [
-          for (final e in (j['waves'] as Map<String, dynamic>? ?? const {}).entries) (date: e.key, max: (e.value as num).toDouble()),
-        ],
       );
+
+  /// Thêm dự báo biển. Sóng hôm nay lấy theo dự báo này, vì sát đường tàu và đúng thực tế hơn.
+  WeatherNow withSea(SeaOutlook? s) => s == null
+      ? this
+      : WeatherNow(
+          temp: temp,
+          tempMin: tempMin,
+          tempMax: tempMax,
+          windSpeed: windSpeed,
+          windDirection: windDirection,
+          weatherCode: weatherCode,
+          isDay: isDay,
+          waveHeight: s.now ?? waveHeight,
+          waveMax: s.current?.wave ?? waveMax,
+          fetchedAt: fetchedAt,
+          sea: s,
+        );
 }
 
 class WeatherResult {
@@ -154,17 +165,6 @@ class WeatherService {
     'timezone': 'Asia/Ho_Chi_Minh',
   });
 
-  /// Số liệu ECMWF trên đường tàu Sa Kỳ – Lý Sơn. Nguồn mặc định ở trên hay báo thấp hơn sóng thật.
-  static final _marineDaysUrl = Uri.https('marine-api.open-meteo.com', '/v1/marine', {
-    'latitude': '15.30',
-    'longitude': '108.98',
-    'current': 'wave_height',
-    'daily': 'wave_height_max',
-    'forecast_days': '5',
-    'models': 'ecmwf_wam025',
-    'timezone': 'Asia/Ho_Chi_Minh',
-  });
-
   static Future<Map<String, dynamic>?> _get(Uri url) async {
     try {
       final resp = await http.get(url).timeout(const Duration(seconds: 8));
@@ -183,13 +183,7 @@ class WeatherService {
       final daily = forecast['daily'] as Map<String, dynamic>;
       final mCur = marine?['current'] as Map<String, dynamic>?;
       final mDaily = marine?['daily'] as Map<String, dynamic>?;
-      final days = mDaily?['time'] as List? ?? const [], highs = mDaily?['wave_height_max'] as List? ?? const [];
       return WeatherNow(
-        waves: [
-          if (days.length > 1)
-            for (final (i, d) in days.indexed)
-              if (i < highs.length && highs[i] is num) (date: '$d', max: (highs[i] as num).toDouble()),
-        ],
         temp: (cur['temperature_2m'] as num).toDouble(),
         tempMin:
             ((daily['temperature_2m_min'] as List).first as num).toDouble(),
@@ -221,19 +215,19 @@ class WeatherService {
   }
 
   static Future<WeatherResult> load() async {
-    final more = featureOn(AppFeature.forecast);
+    final seaing = featureOn(AppFeature.forecast) ? SeaForecast.load() : Future<SeaOutlook?>.value();
     final results = await Future.wait<Map<String, dynamic>?>([
       _get(_forecastUrl),
-      // Nguồn mới hỏng thì dùng nguồn cũ, để vẫn có số liệu hôm nay.
-      more ? _get(_marineDaysUrl).then((m) => m ?? _get(_marineUrl)) : _get(_marineUrl),
+      // Không có dự báo biển thì dùng nguồn cũ, để vẫn có số liệu hôm nay.
+      seaing.then((s) => s?.current != null && s?.now != null ? null : _get(_marineUrl)),
     ]);
-    final forecast = results[0];
-    final live = forecast == null ? null : parse(forecast, results[1]);
+    final forecast = results[0], sea = await seaing;
+    final live = forecast == null ? null : parse(forecast, results[1])?.withSea(sea);
     if (live != null) {
       StorageService.setString(_cacheKey, json.encode(live.toJson()));
       return WeatherResult(live);
     }
-    final cached = _cached();
+    final cached = _cached()?.withSea(sea);
     return WeatherResult(cached, fromCache: cached != null);
   }
 }

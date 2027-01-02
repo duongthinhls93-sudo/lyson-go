@@ -21,21 +21,6 @@ void main() {
     expect(w.isRoughSea, false);
   });
 
-  test('dự báo sóng 5 ngày: đọc đúng từng ngày; nguồn một ngày thì không coi là dự báo', () {
-    // Phản hồi thật từ Open-Meteo, số liệu ECMWF, tối 1/1/2027.
-    const days = '{"current":{"time":"2027-01-01T21:00","interval":900,"wave_height":1.42},"daily":{"time":["2027-01-01",'
-        '"2027-01-02","2027-01-03","2027-01-04","2027-01-05"],"wave_height_max":[1.50,2.44,3.12,2.52,null]}}';
-    final w = WeatherService.parse(jsonDecode(_forecast), jsonDecode(days))!;
-    expect(w.waveHeight, 1.42);
-    expect(w.waves, [
-      (date: '2027-01-01', max: 1.5),
-      (date: '2027-01-02', max: 2.44),
-      (date: '2027-01-03', max: 3.12),
-      (date: '2027-01-04', max: 2.52),
-    ]);
-    expect(WeatherService.parse(jsonDecode(_forecast), jsonDecode(_marine))!.waves, isEmpty);
-  });
-
   test('thiếu dữ liệu sóng vẫn hiện thời tiết', () {
     final w = WeatherService.parse(jsonDecode(_forecast), null)!;
     expect(w.waveHeight, isNull);

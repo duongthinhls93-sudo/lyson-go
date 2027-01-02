@@ -86,8 +86,8 @@ class CreditsScreen extends StatelessWidget {
                   ),
                   _Credit(
                     'Open-Meteo',
-                    text: say('Dự báo thời tiết và sóng. Giấy phép CC BY 4.0.',
-                        'Weather and wave forecast. CC BY 4.0 license.'),
+                    text: say('Dự báo thời tiết và sóng, số liệu của ECMWF, DWD và NOAA. Giấy phép CC BY 4.0.',
+                        'Weather and wave forecast, with data from ECMWF, DWD and NOAA. CC BY 4.0 license.'),
                     links: [(_openSource, 'https://open-meteo.com/')],
                   ),
                 ]),

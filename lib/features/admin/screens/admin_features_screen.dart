@@ -26,8 +26,8 @@ class _AdminFeaturesScreenState extends State<AdminFeaturesScreen> {
     ),
     AppFeature.forecast: (
       LucideIcons.waves,
-      'Dự báo sóng 5 ngày',
-      'Mới. Hiện ở thẻ thời tiết. Dùng số liệu của trung tâm dự báo châu Âu (ECMWF), sát thực tế hơn số liệu cũ.'
+      'Dự báo biển động 3 ngày',
+      'Mới. Hiện ở Trang chủ, Lịch tàu, Chuyến đi và thẻ thời tiết. So ba nguồn dự báo sóng. Chỉ nói về biển, không đoán tàu ngừng chạy.'
     ),
     AppFeature.assistant: (LucideIcons.messageCircle, 'Trợ lý hỏi đáp', 'Tắt thì mọi nút Hỏi trợ lý ẩn đi.'),
     AppFeature.around: (

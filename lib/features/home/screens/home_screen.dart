@@ -10,6 +10,7 @@ import '../widgets/home_hero.dart';
 import '../widgets/link_rows.dart';
 import '../widgets/new_address_card.dart';
 import '../widgets/shortcut_row.dart';
+import '../widgets/sea_outlook_card.dart';
 import '../widgets/today_strip.dart';
 import '../../trip/widgets/departure_card.dart';
 
@@ -45,6 +46,7 @@ class HomeScreen extends StatelessWidget {
               const SizedBox(height: 20),
               const Padding(padding: side, child: DepartureCard(soonOnly: true, loadSchedule: true, gap: 12)),
               const Padding(padding: side, child: FerryHomeCard(slot: FerrySlot.normal, gap: 12)),
+              const Padding(padding: side, child: SeaOutlookCard(gap: EdgeInsets.only(bottom: 12))),
               const Padding(padding: side, child: TodayStrip()),
               if (AppLanguage.english)
                 const Padding(padding: EdgeInsets.fromLTRB(18, 12, 18, 0), child: EnglishNote()),

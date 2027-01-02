@@ -151,6 +151,10 @@ class ChatService {
     if (q.isEmpty) return _dontKnow;
     if (_emergency(q) case final words?) return emergencyReply(q, words: words);
     if (_language(q) case final r?) return r;
+    if (asksSeaAhead(q)) {
+      _last = const [];
+      return weatherReply(await _weather(), q, _now());
+    }
     q = _thereIsSmall(q);
     final split = splitAsks(q, focus: _focus);
     final told = _remember(q, split.asks);
@@ -297,6 +301,15 @@ class ChatService {
     }
   }
 
+  /// Null khi không tải được, câu trả lời tự nói là chưa có.
+  Future<WeatherNow?> _weather() async {
+    try {
+      return await _loadWeather();
+    } catch (_) {
+      return null;
+    }
+  }
+
   Future<Reply> _answer(KnowledgeEntry e, Question q, {bool? on}) async {
     if (e.reply case final f?) return f(q);
     switch (e.live) {
@@ -305,13 +318,7 @@ class ChatService {
       case LiveTopic.ferry:
         return ferryReply(e.part, q, await _ferry(), _now());
       case LiveTopic.weather:
-        WeatherNow? weather;
-        try {
-          weather = await _loadWeather();
-        } catch (_) {
-          // Như trên.
-        }
-        return weatherReply(weather, q, _now());
+        return weatherReply(await _weather(), q, _now());
       case LiveTopic.stay || LiveTopic.eat || LiveTopic.bike || LiveTopic.tour:
         return placesReply(e.live!.name, q, on: on);
       case LiveTopic.emergency:
@@ -399,14 +406,7 @@ class ChatService {
 
   Future<Reply> _compose(Question q, List<Ask> asks, {List<({int after, Section section})> others = const [], bool keep = false}) async {
     final needs = {for (final a in asks) a.need};
-    WeatherNow? weather;
-    if (needs.contains(Need.weather)) {
-      try {
-        weather = await _loadWeather();
-      } catch (_) {
-        // Câu trả lời tự nói là chưa tải được.
-      }
-    }
+    final weather = needs.contains(Need.weather) ? await _weather() : null;
     final ferry = needs.contains(Need.ferry) || needs.contains(Need.total) || needs.contains(Need.boat) ? await _ferry() : null;
     final r = composeReply(asks, _talk, (ferry: ferry, weather: weather, now: _now()), others: others);
     if (!keep) _last = asks;

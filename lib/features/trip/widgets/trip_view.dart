@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../home/widgets/sea_outlook_card.dart';
 import '../../../core/services/app_refresh.dart';
 import '../../../core/services/language.dart';
 import '../../../core/theme/app_theme.dart';
@@ -151,6 +152,7 @@ class _TripViewState extends State<TripView> {
             FerryStatusCard(plan: plan, schedule: _schedule, now: now),
           const SizedBox(height: 10),
           DepartureCard(schedule: _schedule, now: widget.now, soonOnly: true, gap: 10),
+          SeaOutlookCard(trip: (from: plan.startIso, to: plan.endIso), gap: const EdgeInsets.only(bottom: 10)),
         ],
         if (ready) ...[
           LineTabs(

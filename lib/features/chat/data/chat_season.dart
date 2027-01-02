@@ -65,7 +65,14 @@ Reply? seasonReply(Question q, DateTime now) {
 
 String _number(double n) => AppLanguage.english ? n.toStringAsFixed(1) : n.toStringAsFixed(1).replaceFirst('.', ',');
 
-/// Thời tiết và sóng lúc này. App chỉ có số liệu của hôm nay.
+/// "3 ngày tới biển có động không": hỏi biển những ngày tới, không phải chuyến đi ba ngày. Có nhắc tới tàu, tháng, lịch trình thì là chuyện khác.
+bool asksSeaAhead(Question q) =>
+    q.either('biển động|biển có động|biển sẽ động|biển còn động|biển hết động|biển êm|biển có êm|biển lặng|sóng to|sóng có to|sóng lớn|sóng có lớn|sóng cao|dự báo biển|dự báo sóng',
+        'sea forecast|wave forecast|waves forecast|rough sea|sea be rough|sea be calm|sea get rough|sea calm|calm sea|big waves|waves be') &&
+    q.either('ngày tới|ngày mai|mai|ngày kia|mốt|hôm nữa|ngày nữa|sắp tới|tới đây|dự báo|khi nào|bao giờ', 'next|tomorrow|coming|forecast|when|days') &&
+    !q.either('tàu|ca nô|vé|tháng|mùa|lịch trình|tour|đi được', 'ferry|ferries|boat|month|season|itinerary|tour|ticket');
+
+/// Thời tiết và sóng lúc này, kèm biển ba ngày tới khi có dự báo.
 Reply weatherReply(WeatherNow? w, Question q, DateTime now) {
   final asked = dayIn(q, now);
   final later = (asked != null && asked.isAfter(DateTime(now.year, now.month, now.day))) || q.either('cuối tuần|tuần sau|tuần tới', 'weekend|next week');
@@ -89,17 +96,19 @@ Reply weatherReply(WeatherNow? w, Question q, DateTime now) {
   // Hỏi sóng thì sóng đứng đầu, hỏi gió thì gió đứng đầu.
   final first = q.either('sóng|biển', 'wave|waves|sea') ? lines.length - 1 : q.either('gió', 'wind|windy') ? 1 : 0;
   lines.insert(0, lines.removeAt(first));
-  final next = featureOn(AppFeature.forecast) ? w.waves.where((d) => d.date.compareTo(now.toIso8601String().substring(0, 10)) > 0) : const <WaveDay>[];
-  final waves = next.isEmpty
+  final ahead = asksSeaAhead(q);
+  final sea = featureOn(AppFeature.forecast) ? w.sea : null;
+  final waves = sea == null || sea.next.isEmpty
       ? null
-      : '${say('Dự báo sóng cao nhất, có thể thay đổi:', 'Highest waves forecast, it can change:')}\n${[
-          for (final d in next) '• ${dayMonth(DateTime.parse(d.date).day, DateTime.parse(d.date).month)}: ${_number(d.max)} m',
-        ].join('\n')}';
+      : '${sea.title}. ${sea.trend}\n${[
+          for (final d in sea.next) '• ${dayMonth(d.day.day, d.day.month)}: ${_number(d.wave)} m, ${d.word.toLowerCase()}',
+        ].join('\n')}\n${say('Đây là dự báo, có thể thay đổi.', 'This is a forecast, it can change.')}';
   final old = DateTime.now().difference(w.fetchedAt).inHours >= 3;
   return Reply(
     '${later && waves == null ? '${say('Mình chỉ có thời tiết hôm nay, chưa có dự báo cho ngày sau.', 'I only have the weather for today, not a forecast.')}\n\n' : ''}'
+    '${ahead && waves != null ? '$waves\n\n' : ''}'
     '${old ? say('Số liệu lưu từ trước, có thể đã khác', 'Saved earlier, it may have changed') : say('Lý Sơn lúc này', 'Lý Sơn right now')}:\n\n'
-    '${lines.join('\n')}${waves == null ? '' : '\n\n$waves'}',
+    '${lines.join('\n')}${ahead || waves == null ? '' : '\n\n$waves'}',
     note: w.isRoughSea
         ? say('Biển đang động. Tàu có chạy hay không do cảng quyết định, xem lịch tàu trước khi ra cảng.', 'The sea is rough. The port decides if ferries run, so check the ferry times before you go to the port.')
         : say('Tàu có chạy hay không do cảng quyết định, xem lịch tàu.', 'The port decides if ferries run, so check the ferry times.'),

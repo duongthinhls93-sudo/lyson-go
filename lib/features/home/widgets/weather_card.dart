@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../data/sea_forecast.dart';
 import '../data/weather_service.dart';
 import '../../../core/services/app_settings.dart';
 import '../../../core/services/language.dart';
 import '../../../core/services/app_refresh.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/pressable.dart';
+import 'sea_outlook_card.dart';
 
 /// Biểu tượng cho mã thời tiết WMO; chưa có mã thì theo ngày hay đêm.
 IconData weatherIcon(int? code, bool isDay) {
@@ -53,8 +55,6 @@ class _WeatherCardState extends State<WeatherCard> {
       });
     }
   }
-
-  static String _num(double v) => say(v.toStringAsFixed(1).replaceAll('.', ','), v.toStringAsFixed(1));
 
   static DateTime _vn(DateTime t) => t.toUtc().add(const Duration(hours: 7));
 
@@ -150,13 +150,13 @@ class _WeatherCardState extends State<WeatherCard> {
                     _cell(
                       LucideIcons.waves,
                       say('Sóng', 'Waves'),
-                      w.waveHeight == null ? say('Chưa có số liệu', 'No data yet') : '${_num(w.waveHeight!)} m',
+                      w.waveHeight == null ? say('Chưa có số liệu', 'No data yet') : '${meters(w.waveHeight!)} m',
                     ),
                   ],
                 ),
               ),
             ],
-            if (w != null && featureOn(AppFeature.forecast)) ..._waves(w, vn),
+            if (w?.sea case final sea? when featureOn(AppFeature.forecast)) ...[const SizedBox(height: 16), SeaBars(sea)],
             const SizedBox(height: 12),
             Container(
               padding: const EdgeInsets.all(12),
@@ -191,37 +191,6 @@ class _WeatherCardState extends State<WeatherCard> {
         ),
       ),
     );
-  }
-
-  /// Sóng cao nhất từng ngày, từ ngày mai.
-  List<Widget> _waves(WeatherNow w, DateTime vn) {
-    final today = vn.toIso8601String().substring(0, 10);
-    final days = w.waves.where((d) => d.date.compareTo(today) > 0).toList();
-    if (days.isEmpty) return const [];
-    const text = TextStyle(fontSize: 14, height: 1.7, color: Colors.white);
-    return [
-      const SizedBox(height: 14),
-      Text(say('Sóng cao nhất những ngày tới', 'Highest waves in the coming days'),
-          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: Colors.white)),
-      for (final d in days)
-        Row(
-          children: [
-            Expanded(child: Text(_waveDay(DateTime.parse(d.date)), style: text)),
-            Text(
-              '${_num(d.max)} m${d.max >= AppSettings.instance.roughWave ? say(', biển động', ', rough') : ''}',
-              style: text.copyWith(fontWeight: d.max >= AppSettings.instance.roughWave ? FontWeight.w700 : FontWeight.w400),
-            ),
-          ],
-        ),
-      Text(say('Dự báo, có thể thay đổi. Tàu có chạy hay không do cảng Sa Kỳ quyết định.', 'A forecast, it can change. Sa Kỳ port decides if ferries run.'),
-          style: const TextStyle(fontSize: 12.5, height: 1.45, color: Colors.white)),
-    ];
-  }
-
-  static String _waveDay(DateTime d) {
-    const vi = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'Chủ nhật'];
-    const en = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-    return '${say(vi[d.weekday - 1], en[d.weekday - 1])}, ${dayMonth(d.day, d.month)}';
   }
 
   Widget _cell(IconData icon, String label, String value) => Expanded(

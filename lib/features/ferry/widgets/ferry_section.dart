@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../../home/widgets/sea_outlook_card.dart';
 import '../../../core/services/language.dart';
 import '../../../core/data/contacts.dart';
 import '../../../core/services/app_refresh.dart';
@@ -195,6 +196,7 @@ class _FerryScheduleViewState extends State<FerryScheduleView> {
           const SizedBox(height: 14),
         ],
         ..._trips(days, index),
+        const SeaOutlookCard(gap: EdgeInsets.only(top: 14)),
         const SizedBox(height: 14),
         _source(s),
         const SizedBox(height: 24),

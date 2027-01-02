@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -22,7 +21,6 @@ import 'package:lyson_go/features/booking/data/ferry_service.dart';
 import 'package:lyson_go/features/chat/data/chat_places.dart';
 import 'package:lyson_go/features/home/data/weather_service.dart';
 import 'package:lyson_go/features/home/widgets/home_actions.dart';
-import 'package:lyson_go/features/home/widgets/weather_card.dart';
 import 'package:lyson_go/features/legal/data/policy.dart';
 import 'package:lyson_go/features/partner/screens/partner_screen.dart';
 import 'package:lyson_go/features/trip/data/trip_stay.dart';
@@ -107,7 +105,7 @@ void main() {
             // Máy khác, chưa có gì.
             settings.debugSet({});
             expect([featureOn(AppFeature.forecast), featureOn(AppFeature.around), featureOn(AppFeature.ferryPush)],
-                [false, true, true]);
+                [true, true, true]);
             await settings.refresh();
             expect([featureOn(AppFeature.forecast), featureOn(AppFeature.around), featureOn(AppFeature.ferryPush)],
                 [true, false, true]);
@@ -157,7 +155,7 @@ void main() {
     expect(all(), allOf(contains('do Lan làm'), contains('Zalo 0900 000 000'), isNot(contains('đang được bổ sung'))));
   });
 
-  test('mức sóng báo biển động theo chủ app; có dự báo thì nhớ lại được', () {
+  test('mức sóng báo biển động theo chủ app', () {
     final w = WeatherNow(
         temp: 25,
         tempMin: 22,
@@ -168,12 +166,11 @@ void main() {
         isDay: true,
         waveHeight: 1.6,
         waveMax: 1.8,
-        fetchedAt: DateTime(2027),
-        waves: const [(date: '2027-01-02', max: 2.4)]);
+        fetchedAt: DateTime(2027));
     expect(w.isRoughSea, isFalse);
     settings.debugSet({'rough_wave': '1.5'});
     expect(w.isRoughSea, isTrue);
-    expect(WeatherNow.fromJson(w.toJson()).waves, w.waves);
+    expect(WeatherNow.fromJson(w.toJson()).waveMax, 1.8);
   });
 
   test('giờ máy chủ gửi tin kế tiếp', () {
@@ -297,10 +294,10 @@ void main() {
             await tap(t, find.text('Thôi'));
             expect(saved('switches'), isNull);
             await tap(t, find.byType(Switch).at(1));
-            expect(saved('switches'), 'forecast:on');
+            expect(saved('switches'), 'forecast:off');
             await tap(t, find.text('2,5 m'));
             expect(settings.roughWave, 2.5);
-            expect(featureOn(AppFeature.forecast), isTrue);
+            expect(featureOn(AppFeature.forecast), isFalse);
             expect(t.takeException(), isNull);
             await show(t, const AdminPlansScreen(), text: 1.3);
             await tap(t, find.text('Làm').first);
@@ -326,37 +323,6 @@ void main() {
             expect(find.textContaining('điểm tham quan'), findsNothing);
             await show(t, const PartnerScreen());
             expect(find.text('Hiện không thu phí.'), findsOneWidget);
-            expect(t.takeException(), isNull);
-          }));
-
-  testWidgets(
-      'thẻ thời tiết: bật thì có sóng bốn ngày tới, tắt thì không',
-      (t) => run(() async {
-            final today = DateTime.now().toUtc().add(const Duration(hours: 7));
-            String day(int n) => today.add(Duration(days: n)).toIso8601String().substring(0, 10);
-            StorageService.setString(
-                'weather_cache_v1',
-                jsonEncode(WeatherNow(
-                    temp: 25,
-                    tempMin: 22,
-                    tempMax: 27,
-                    windSpeed: 3,
-                    windDirection: 0,
-                    weatherCode: 0,
-                    isDay: true,
-                    waveHeight: 1.4,
-                    waveMax: 1.5,
-                    fetchedAt: DateTime.now(),
-                    waves: [
-                      for (final (i, m) in const [1.5, 2.44, 3.12, 2.52, 1.84].indexed) (date: day(i), max: m)
-                    ]).toJson()));
-            await show(t, const Scaffold(body: SingleChildScrollView(child: WeatherCard())), text: 1.3);
-            expect(find.textContaining('m, biển động'), findsNothing);
-            settings.debugSet({'switches': 'forecast:on'});
-            await show(t, const Scaffold(body: SingleChildScrollView(child: WeatherCard())), text: 1.3);
-            expect(find.text('2,4 m, biển động'), findsOneWidget);
-            expect(find.text('1,8 m'), findsOneWidget);
-            expect(find.text('1,5 m'), findsNothing); // hôm nay đã có ở ô Sóng
             expect(t.takeException(), isNull);
           }));
 }

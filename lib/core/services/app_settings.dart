@@ -3,18 +3,17 @@ import 'package:flutter/foundation.dart';
 import 'firebase_rest.dart';
 import 'storage_service.dart';
 
-/// Tính năng chủ app bật tắt được trong trang quản trị. [usual] là khi chủ app chưa chọn gì.
+/// Tính năng chủ app bật tắt được trong trang quản trị. Chủ app chưa chọn gì thì bật.
 enum AppFeature {
   assistant,
   signup,
   around,
   panorama,
-  forecast(usual: false),
+  forecast,
   ferryPush(key: 'ferry_push');
 
-  final bool usual;
   final String? _key;
-  const AppFeature({this.usual = true, String? key}) : _key = key;
+  const AppFeature({String? key}) : _key = key;
   String get key => _key ?? name;
 }
 
@@ -50,7 +49,7 @@ class AppSettings extends ChangeNotifier {
 
   static String _join(Map<String, String> pairs) => [for (final e in pairs.entries) '${e.key}:${e.value}'].join(',');
 
-  bool isOn(AppFeature f) => switch (_pairs('switches')[f.key]) { 'on' => true, 'off' => false, _ => f.usual };
+  bool isOn(AppFeature f) => _pairs('switches')[f.key] != 'off';
 
   /// Lựa chọn của chủ app cho một hướng phát triển: 'yes', 'later', 'no'. Null là chưa chọn.
   String? planOf(String id) => _pairs('plans')[id];
