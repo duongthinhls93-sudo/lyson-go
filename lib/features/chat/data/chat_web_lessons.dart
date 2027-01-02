@@ -612,7 +612,7 @@ List<KnowledgeEntry> _webLessons() => [
       ),
       _web(
         vi: ['giấy phép|xin phép|thủ tục', 'ra đảo|ra lý sơn|đi lý sơn|lên đảo|vào đảo'],
-        en: ['permit|permission', 'visit|island|ly son'],
+        en: ['permit|permission', 'visit|island|ly son|do i need|need a|need any'],
         not: 'nước ngoài|khách tây|flycam|lái xe|việt kiều', englishNot: 'foreign|foreigner|drone|driving', //
         say: (
           'Người Việt đi du lịch Lý Sơn không phải xin giấy phép. Bạn mang căn cước để mua vé và lên tàu.\n\nKhách nước ngoài nên gọi hỏi Đồn Biên phòng trước khi đi.',
@@ -645,9 +645,9 @@ List<KnowledgeEntry> _webLessons() => [
       ),
       _web(
         vi: [
-          'ong đốt|ong chích|bị ong|côn trùng cắn|côn trùng đốt|sứa|bị sứa|nhum đâm|cầu gai|đạp cầu gai|dị ứng hải sản'
+          'ong đốt|ong chích|bị ong|côn trùng cắn|côn trùng đốt|sứa|bị sứa|nhum đâm|cầu gai|đạp cầu gai'
         ],
-        en: ['bee sting|wasp sting|insect bite|jellyfish|stung|sea urchin spine|seafood allergy'],
+        en: ['bee sting|wasp sting|insect bite|jellyfish|stung|sea urchin spine'],
         not: 'món|ăn nhum|cháo|gỏi', englishNot: 'eat|salad|porridge', //
         say: (
           'Rời khỏi chỗ đó, giữ yên vết đau và tới Trung tâm Y tế gần cảng Bến Đình để được xử lý. Đừng tự rạch hay chà mạnh lên vết thương.\n\nKhó thở, sưng mặt, choáng hoặc nổi mề đay khắp người: gọi 115 ngay.',

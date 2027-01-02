@@ -24,6 +24,7 @@ import 'chat_sights.dart';
 import 'chat_smart.dart';
 import 'chat_talk.dart';
 import 'chat_text.dart';
+import 'chat_urgent.dart';
 
 export 'chat_ferry.dart' show ferryAnswer;
 
@@ -154,12 +155,14 @@ class ChatService {
 
   Future<Reply> _reply(Question q) async {
     if (q.isEmpty) return _dontKnow;
+    if (urgentReply(q) case final r?) return r;
     if (_emergency(q) case final words?) return emergencyReply(q, words: words);
     if (_language(q) case final r?) return r;
     if (asksSeaAhead(q)) {
       _last = const [];
       return weatherReply(await _weather(), q, _now());
     }
+    if (await _plainAsk(q) case final r?) return r;
     q = _thereIsSmall(q);
     // "Sóng cấp mấy thì cấm tàu": hỏi quy định, không phải hỏi sóng và giờ tàu hôm nay.
     if (q.either('cấm tàu|ngưng tàu|ngừng tàu', 'ferries stop') && q.either('cấp mấy|cấp bao nhiêu|mấy mét|bao nhiêu mét|ai quyết', 'who decides')) {
@@ -185,6 +188,27 @@ class ChatService {
       if (_smallTalk(again) case final r?) return r;
     }
     return _lookUp(q) ?? newsInstead(q, await _news(), _now()) ?? _dontKnow;
+  }
+
+  /// Vài câu ngắn rất hay gặp mà chữ trong câu dễ kéo sang chuyện khác.
+  Future<Reply?> _plainAsk(Question q) async {
+    // "May gio mat troi lan": không dấu thì "lặn" của mặt trời giống lặn biển.
+    if (q.length <= 8 && q.either('mặt trời lặn|mặt trời mọc', 'sunset|sunrise') && q.either('mấy giờ|lúc nào|khi nào|bao giờ', 'what time|when')) {
+      return smartAnswer(q.text, now: _now(), talk: _talk);
+    }
+    final day = dayIn(q, _now());
+    // "Mai mưa không", "mai sóng mấy mét".
+    if (q.length <= 8 &&
+        day != null &&
+        q.either('mưa|nắng|thời tiết|sóng|gió', 'rain|raining|sunny|weather|waves|windy') &&
+        !q.either('tàu|ca nô|vé|cảng|đi đâu|làm gì|chơi gì|mặc gì|mang gì|ăn|tour|lặn|tắm|câu|đi được|có nên', 'ferry|ferries|boat|ticket|wear|do|go|swim|eat|tour')) {
+      return weatherReply(await _weather(), q, _now());
+    }
+    // "Có vé cho 5 người ngày mai không": không có chữ tàu nhưng hỏi vé tàu.
+    if (day != null && q.either('còn vé|có vé|còn bao nhiêu vé|hết vé|còn ghế|còn bao nhiêu ghế|còn bao nhiêu chỗ chuyến|còn chỗ chuyến', 'seats left|tickets left|seats available|tickets available|any seats|any tickets|sold out')) {
+      return ferryReply(FerryPart.times, q, await _ferry(), _now());
+    }
+    return null;
   }
 
   // --- Hiểu một câu ---
@@ -471,6 +495,8 @@ class ChatService {
     if (q.length > 8 || q.either('thuyết minh|giọng|bài nghe|hướng dẫn viên', 'audio|guide|voice')) return null;
     final english = q.either('tiếng anh', 'english'), vietnamese = q.either('tiếng việt', 'vietnamese|tieng viet');
     if (english == vietnamese) return null;
+    // "Do they speak English?": hỏi về người trên đảo.
+    if (q.either('người dân|người đảo|dân đảo|ở đảo|trên đảo|ở đó|họ|nhân viên|chủ nhà', 'they|people|locals|local|staff|anyone|islanders|island|there')) return null;
     final asks = q.either('đổi|chuyển|nói|trả lời|dùng|sang|bằng', 'please|switch|change|speak|answer|in|use|can you|do you') || q.length <= 2;
     if (!asks) return null;
     return Reply(

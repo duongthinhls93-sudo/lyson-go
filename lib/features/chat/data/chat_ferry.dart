@@ -141,7 +141,7 @@ Reply ferryReply(FerryPart part, Question q, FerrySchedule? schedule, DateTime n
     final rough = q.either('biển động|sóng lớn|sóng to|bão|gió lớn|gió mạnh|áp thấp', 'rough|storm|typhoon|big waves|bad weather');
     final text = ferryAnswer(schedule, now: now, day: dayIn(q, now), from: from);
     final stopped = schedule?.seaStatus.isSuspended ?? false;
-    final seats = q.either('còn vé|hết vé|còn chỗ|hết chỗ|còn ghế', 'seats|sold out|tickets left|available');
+    final seats = q.either('còn vé|có vé|hết vé|còn chỗ|hết chỗ|còn ghế|còn bao nhiêu chỗ|còn bao nhiêu vé|còn bao nhiêu ghế', 'seats|sold out|tickets left|available');
     final again = q.either('chạy lại|có tàu lại|hoạt động lại|khi nào có tàu|bao giờ có tàu|bao giờ chạy', 'run again|start again|resume|back to normal');
     final lead = schedule == null
         ? null

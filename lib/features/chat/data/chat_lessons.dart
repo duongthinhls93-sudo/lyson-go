@@ -742,8 +742,8 @@ List<KnowledgeEntry> _build() => [
           ('giấy phép cho khách nước ngoài', 'permits for foreign visitors'),
           ('Hãy mang hộ chiếu và thị thực còn hạn, rồi gọi hỏi trước Đồn Biên phòng ${IslandNumbers.borderGuard} hoặc nơi bạn sẽ ở.',
               'Bring your passport and a valid visa, and ask the border guard at ${IslandNumbers.borderGuard} or the place where you will stay before you come.'),
-          vi: ['người nước ngoài|khách nước ngoài|khách tây|người ngoại quốc|việt kiều', 'giấy phép|được không|xin phép|thủ tục|cần gì|vào được|đi được'],
-          en: ['foreigner|foreigners|foreign|tourists|visa', 'permit|permission|allowed|visa|need|special'],
+          vi: ['người nước ngoài|khách nước ngoài|khách tây|người ngoại quốc|việt kiều', 'giấy phép|được không|xin phép|thủ tục|cần gì|vào được|đi được|có được|được ra|được đi'],
+          en: ['foreigner|foreigners|foreign|tourists|visa', 'permit|permission|allowed|visa|need|special|visit|go|come|travel'],
           calls: () => [callBorderGuard()]),
 
       // --- Lịch trình ---
@@ -766,7 +766,7 @@ List<KnowledgeEntry> _build() => [
         reply: itineraryReply,
         route: '/itinerary',
         english: (
-          keywords: const ['how many days', 'what to do in one day', 'what to do in 1 day', 'what to do in 2 days', 'what to do in two days', 'day trip', 'itinerary', 'itineraries', 'sample plan', '1 day', '2 days', '3 days', 'one day', 'two days', 'three days', 'days do i need'],
+          keywords: const ['how many days', 'what to do in one day', 'what to do in 1 day', 'what to do in 2 days', 'what to do in two days', 'day trip', 'itinerary', 'itineraries', 'sample plan', '1 day', '2 days', '3 days', 'one day', 'two days', 'three days', 'days do i need', 'how long should i stay', 'how long should we stay', 'how long to stay', 'how long do i need'],
           answer: '',
           followUps: const [],
         ),

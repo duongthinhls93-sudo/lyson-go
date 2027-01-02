@@ -593,6 +593,22 @@ const complexEnglish = [
 // --- Bài dạy từ sách, báo, trang của đặc khu (1/2027) ---
 
 const webTaught = [
+  Ask('có người rơi xuống biển', has: ['115 và 112']),
+  Ask('con tôi té xuống nước', has: ['115 và 112']),
+  Ask('con tôi bị lạc', has: ['0255 3867 231']),
+  Ask('không tìm thấy con đâu hết', has: ['0255 3867 231']),
+  Ask('toi bi lac duong', has: ['112']),
+  Ask('tôi bị lạc trên núi', has: ['112']),
+  Ask('con tôi bị dị ứng hải sản nổi mẩn', has: ['ngừng ăn']),
+  Ask('dị ứng hải sản ăn gì được', has: ['Trước khi gọi món']),
+  Ask('tôi dị ứng tôm', has: ['115']),
+  Ask('may gio mat troi lan', has: ['Hôm nay mặt trời lặn']),
+  Ask('mai mưa không', has: ['Lý Sơn lúc này']),
+  Ask('mai sóng mấy mét', has: ['Sóng:']),
+  Ask('có vé cho 5 người ngày mai không', has: ['Từ Sa Kỳ']),
+  Ask('còn bao nhiêu chỗ chuyến sáng mai', has: ['gọi phòng vé']),
+  Ask('khách nước ngoài có được ra đảo không', has: ['hộ chiếu']),
+  Ask('người dân đảo biết tiếng anh không', has: ['ít nơi nói tiếng Anh']),
   Ask('tết âm lịch 2027 là ngày nào', has: ['6/2/2027', 'Đinh Mùi']),
   Ask('mùng 4 tết có gì', has: ['9/2/2027', 'Đua thuyền']),
   Ask('hôm nay âm lịch ngày bao nhiêu', has: ['14 tháng 11']),
@@ -664,6 +680,18 @@ const webTaught = [
 ];
 
 const webTaughtEnglish = [
+  Ask('someone fell into the sea', has: ['115 and 112']),
+  Ask('i broke my leg', has: ['Call 115']),
+  Ask('my child is lost', has: ['0255 3867 231']),
+  Ask('i can\'t find my son', has: ['0255 3867 231']),
+  Ask('i am lost', has: ['Map']),
+  Ask('i have a seafood allergy what can i eat', has: ['Before you order']),
+  Ask('my child has an allergic reaction', has: ['stop eating']),
+  Ask('can foreigners visit ly son', has: ['passport']),
+  Ask('do i need a permit', has: ['passport']),
+  Ask('do they speak english', has: ['Not many people speak English']),
+  Ask('how long should i stay', has: ['2 days and 1 night']),
+  Ask('are there seats left tomorrow', has: ['From Sa Kỳ']),
   Ask('when is tet 2027', has: ['6 February 2027']),
   Ask('any news from ly son', has: ['Article 1']),
   Ask('upcoming events on the island', has: ['Boat race']),
