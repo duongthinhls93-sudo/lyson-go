@@ -7,7 +7,7 @@ const fs = require('fs');
 const path = require('path');
 const { signJwt, buildMessage, ownMessage, deviceLine, saveLiveSchedule } = require('./send_push');
 const { buildStatus } = require('./port_status');
-const { inWatchWindow, noticeMark, needsFull, WATCH_FROM, WATCH_END, FULL_EVERY, PROBE_EVERY, portPaused } = require('./watch_port');
+const { inWatchWindow, noticeMark, noticeChanged, portEvery, portDue, nextTick, WATCH_FROM, WATCH_END } = require('./watch_port');
 
 const trips = [
   { depart: '15:00', from: 'Sa Kỳ', to: 'Lý Sơn' },
@@ -202,20 +202,42 @@ test('hôm nay còn chờ: app hiện "chưa xuất tàu" và ngày dự kiến'
   assert.equal(s.days[1].suspended, undefined);
 });
 
-test('canh sáng sớm: cảng đăng lúc nào từ 3 tới 8 giờ cũng thấy trong 2 phút, chạy không quá giờ cho phép', () => {
+const vn = hm => Date.parse(`2027-01-05T${hm}:00+07:00`);
+
+test('nhịp đọc trang cảng: 4–8 giờ 10 phút, 8–16 giờ 30 phút, sau 16 giờ 2 tiếng', () => {
+  const at = h => portEvery(h * 60);
+  assert.deepEqual([3.9, 4, 7.9, 8, 15.9, 16, 23, 0].map(at), [120, 10, 10, 30, 30, 120, 120, 120]);
+  // Cả ngày máy chủ được gọi 30 phút một lần, từ 7:15 tới 23:45; chỉ những giờ này mới vào trang cảng.
+  let last = vn('07:50');
+  const read = [];
+  for (let t = vn('08:15'); t <= vn('23:45'); t += 30 * 60e3) {
+    if (!portDue({ checked_at: new Date(last).toISOString() }, t)) continue;
+    read.push(new Date(t + 7 * 3600e3).toISOString().slice(11, 16));
+    last = t;
+  }
+  assert.equal(read.filter(t => t < '16:00').length, 16);
+  assert.deepEqual(read.filter(t => t >= '16:00'), ['17:45', '19:45', '21:45', '23:45']);
+  assert.equal(portDue({}, vn('20:00')), true);
+});
+
+test('canh sáng: từ 4:00 cứ 10 phút một lượt, hết 8:00 thì nghỉ', () => {
+  const ticks = [];
+  for (let m = 3 * 60 + 46, n; (n = nextTick(m)) != null; ) ticks.push((m += n));
+  assert.equal(ticks[0], 4 * 60);
+  assert.equal(ticks.length, 24);
+  assert.equal(ticks.at(-1), 7 * 60 + 50);
+  assert.equal(nextTick(9 * 60), null);
+  // Trang cảng đòi mã: 30 phút mới hỏi lại lịch, nhưng cảng đổi ảnh thông báo thì đọc ngay.
+  const blocked = { checked_at: new Date(vn('05:00')).toISOString(), unread_since: 'x', port_notices: [{ image: 'https://cangsaky.com.vn/a.png' }] };
+  assert.equal(portDue(blocked, vn('05:10')), false);
+  assert.equal(portDue(blocked, vn('05:30')), true);
+  assert.equal(portDue({ ...blocked, unread_since: null }, vn('05:10')), true);
+  assert.deepEqual(['/a.png', '/b.png', '', '/a.png /b.png', null].map(m => noticeChanged(m, blocked)), [false, true, true, true, false]);
+  assert.equal(noticeChanged('', { port_notices: [] }), false);
+});
+
+test('canh sáng sớm: không quá giờ cho phép, luôn lấy bản main mới nhất', () => {
   assert.deepEqual([179, 180, 285, 405, 479, 480].map(inWatchWindow), [false, true, true, true, true, false]);
-  assert.equal(PROBE_EVERY, 2);
-  // Ảnh như cũ thì chưa đọc lại cả trang; đổi ảnh, gỡ ảnh, hoặc đủ 10 phút thì đọc.
-  assert.equal(needsFull('a.png', 'a.png', 2), false);
-  assert.equal(needsFull('b.png', 'a.png', 2), true);
-  assert.equal(needsFull('', 'a.png', 2), true);
-  assert.equal(needsFull('a.png', 'a.png', FULL_EVERY), true);
-  // Trang lỗi thì chờ tới lượt đọc đủ, không coi là cảng gỡ thông báo.
-  assert.equal(needsFull(null, 'a.png', 2), false);
-  // Trang cảng đang đòi mã: hỏi lịch thưa ra, nhưng cảng đổi ảnh thông báo thì vẫn đọc ngay.
-  assert.equal(needsFull('a.png', 'a.png', FULL_EVERY, true), false);
-  assert.equal(needsFull('a.png', 'a.png', 30, true), true);
-  assert.equal(needsFull('b.png', 'a.png', 2, true), true);
   const yml = fs.readFileSync(path.join(__dirname, '../.github/workflows/update-ferries.yml'), 'utf8');
   assert.ok(WATCH_END - WATCH_FROM + 25 <= Number(yml.match(/timeout-minutes: (\d+)/)[1]));
   // Thiếu dòng này thì lượt xếp hàng chờ dùng dữ liệu cũ và gửi lặp tin đã gửi (sáng 28 và 29/12/2026).
@@ -343,10 +365,4 @@ test('kết quả gửi từng máy: chỉ nói đăng ký bao lâu, không lộ
   assert.equal(line('2026-12-20T04:00:00Z', 'gone'), '- Máy đăng ký 8 ngày trước: mã hết hạn (đã gỡ app hoặc tắt thông báo)');
   assert.equal(line('', 'UNAVAILABLE'), '- Máy đăng ký không rõ lúc nào: lỗi UNAVAILABLE');
   assert.ok(!line('2026-12-28T00:00:00Z', 'ok').includes('ma-bi-mat'));
-});
-
-test('nghỉ đọc trang cảng 2 ngày rồi tự đọc lại', () => {
-  assert.equal(portPaused(Date.parse('2027-01-02T08:45:00Z')), true);
-  assert.equal(portPaused(Date.parse('2027-01-04T08:39:00Z')), true);
-  assert.equal(portPaused(Date.parse('2027-01-04T08:45:00Z')), false);
 });
