@@ -1,8 +1,8 @@
 {
   "source": "cangsaky.com.vn",
-  "scraped_at": "2027-01-02T04:46:24.949Z",
+  "scraped_at": "2027-01-02T06:16:33.061Z",
   "sea_status": {
-    "updated_at": "2027-01-02T04:46:24.949Z",
+    "updated_at": "2027-01-02T06:16:33.061Z",
     "suspended_until": null,
     "resume_estimate": null,
     "notice_image": null,
@@ -17,7 +17,7 @@
   "port_change": null,
   "port_notices": [],
   "empty": null,
-  "unread_since": "2027-01-02T05:16:03.719Z",
+  "unread_since": null,
   "notified": {
     "group": "run",
     "key": "ok",
@@ -75,7 +75,7 @@
           "boat": "Super Biển Đông",
           "duration": "45 phút",
           "price": "185.000đ",
-          "seats": 81
+          "seats": 73
         },
         {
           "depart": "15:00",
@@ -85,7 +85,7 @@
           "boat": "An Vĩnh Express 01",
           "duration": "35 phút",
           "price": "185.000đ",
-          "seats": 174
+          "seats": 173
         }
       ]
     },
