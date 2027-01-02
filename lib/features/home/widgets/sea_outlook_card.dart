@@ -6,6 +6,7 @@ import '../../../core/services/language.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/pressable.dart';
 import '../data/sea_forecast.dart';
+import 'card_icon.dart';
 import 'weather_chip.dart';
 
 /// Báo trước biển động trong ba ngày tới. Không có ngày nào động thì không chiếm chỗ. Bấm để xem từng ngày.
@@ -15,7 +16,10 @@ class SeaOutlookCard extends StatefulWidget {
 
   /// Chỉ xét những ngày của chuyến đi, dạng "2027-01-03". Để trống thì xét mọi ngày.
   final ({String from, String to})? trip;
-  const SeaOutlookCard({super.key, this.gap = EdgeInsets.zero, this.trip});
+
+  /// Nhắc thêm là tàu chạy theo tin cảng. Trang chủ bỏ, vì thẻ tàu ngay bên trên đã nói.
+  final bool note;
+  const SeaOutlookCard({super.key, this.gap = EdgeInsets.zero, this.trip, this.note = true});
 
   @override
   State<SeaOutlookCard> createState() => _SeaOutlookCardState();
@@ -54,37 +58,53 @@ class _SeaOutlookCardState extends State<SeaOutlookCard> {
     if (sea == null || rough.isEmpty) return const SizedBox.shrink();
     final dates = [for (final d in rough) dayMonth(d.day.day, d.day.month)].join(', ');
     final title = trip == null
-        ? sea.title
-        : say('Chuyến đi có ngày dự báo biển động: $dates', 'Rough sea expected during your trip: $dates');
+        ? sea.title.replaceFirst('Dự báo b', 'B')
+        : say('Chuyến đi gặp biển động: $dates', 'Rough sea during your trip: $dates');
     return Padding(
       padding: widget.gap,
       child: Pressable(
         onTap: () => showWeatherSheet(context),
         child: Container(
-          padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(color: AppColors.amberBg, borderRadius: BorderRadius.circular(16)),
-          child: Row(
+          padding: const EdgeInsets.fromLTRB(14, 13, 12, 12),
+          decoration: BoxDecoration(
+            color: AppColors.amberBg,
+            border: Border.all(color: AppColors.amber.withValues(alpha: 0.18)),
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Icon(LucideIcons.waves, size: 20, color: AppColors.amber),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(title,
-                        style: const TextStyle(
-                            fontSize: 15, height: 1.35, fontWeight: FontWeight.w700, color: AppColors.amber)),
-                    const SizedBox(height: 3),
-                    Text(
-                      '${sea.trend} ${say('Tàu có chạy hay không, xem tin của cảng Sa Kỳ.', 'For ferries, see the notices from Sa Kỳ port.')}',
-                      style: const TextStyle(fontSize: 13.5, height: 1.45, color: AppColors.amberBody),
+              Row(
+                children: [
+                  CardIcon(LucideIcons.waves, color: AppColors.amber, background: Colors.white.withValues(alpha: 0.75)),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      spacing: 2,
+                      children: [
+                        Text(title,
+                            style: const TextStyle(
+                                fontSize: 15, height: 1.3, fontWeight: FontWeight.w700, color: AppColors.amber)),
+                        Text(say('Dự báo sóng cao nhất ban ngày', 'Forecast, highest daytime waves'),
+                            style: const TextStyle(fontSize: 13, height: 1.35, color: AppColors.amberBody)),
+                      ],
                     ),
-                  ],
-                ),
+                  ),
+                  const SizedBox(width: 4),
+                  const Icon(LucideIcons.chevronRight, size: 19, color: AppColors.amber),
+                ],
               ),
-              const SizedBox(width: 6),
-              const Icon(LucideIcons.chevronRight, size: 18, color: AppColors.amber),
+              const SizedBox(height: 10),
+              SeaColumns(sea, [if (sea.current != null) sea.current!, ...sea.next], onDark: false),
+              if (widget.note) ...[
+                const SizedBox(height: 8),
+                Text(
+                  say('Tàu có chạy hay không, xem tin của cảng Sa Kỳ.',
+                      'For ferries, see the notices from Sa Kỳ port.'),
+                  style: const TextStyle(fontSize: 12.5, height: 1.4, color: AppColors.amberBody),
+                ),
+              ],
             ],
           ),
         ),
@@ -98,17 +118,10 @@ class SeaBars extends StatelessWidget {
   final SeaOutlook sea;
   const SeaBars(this.sea, {super.key});
 
-  static Color _color(SeaState s) => switch (s) {
-        SeaState.rough => const Color(0xFFFFB300),
-        SeaState.maybe => const Color(0xFFFFE7A3),
-        _ => Colors.white.withValues(alpha: 0.5),
-      };
-
   @override
   Widget build(BuildContext context) {
     final before = sea.days.where((d) => d.date.compareTo(sea.today) < 0).lastOrNull;
     final days = [if (before != null) before, if (sea.current != null) sea.current!, ...sea.next];
-    final top = days.fold(AppSettings.instance.roughWave, (a, d) => d.wave > a ? d.wave : a);
     const white = TextStyle(fontSize: 12.5, height: 1.35, color: Colors.white);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -120,47 +133,7 @@ class SeaBars extends StatelessWidget {
           Text(sea.trend, style: white.copyWith(fontSize: 13.5)),
         ],
         const SizedBox(height: 12),
-        IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: 6,
-            children: [
-              for (final d in days)
-                Expanded(
-                  child: Opacity(
-                    opacity: d == before ? 0.8 : 1,
-                    child: MergeSemantics(
-                      child: Column(
-                        children: [
-                          const Spacer(),
-                          Text('${meters(d.wave)} m',
-                              style: white.copyWith(fontSize: 13.5, fontWeight: FontWeight.w700)),
-                          const SizedBox(height: 4),
-                          Container(
-                            height: 8 + 40 * d.wave / top,
-                            decoration: BoxDecoration(
-                              color: _color(d.state),
-                              borderRadius: BorderRadius.circular(6),
-                            ),
-                          ),
-                          const SizedBox(height: 6),
-                          Text(_day(d), textAlign: TextAlign.center, style: white),
-                          SizedBox(
-                            height: MediaQuery.textScalerOf(context).scale(12.5) * 1.35 * 2,
-                            child: Text(d.word,
-                                textAlign: TextAlign.center,
-                                maxLines: 2,
-                                style: white.copyWith(
-                                    fontWeight: d.state == SeaState.rough ? FontWeight.w700 : FontWeight.w400)),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-            ],
-          ),
-        ),
+        SeaColumns(sea, days, onDark: true),
         const SizedBox(height: 6),
         Text(
           say('Sóng cao nhất ban ngày trên đường tàu Sa Kỳ – Lý Sơn, theo ba nguồn dự báo. Có thể thay đổi. Tàu có chạy hay không do cảng Sa Kỳ quyết định.',
@@ -168,6 +141,65 @@ class SeaBars extends StatelessWidget {
           style: white.copyWith(height: 1.45),
         ),
       ],
+    );
+  }
+}
+
+/// Mỗi ngày một cột: số mét, cột cao theo sóng, tên ngày. Nền tối thì có thêm chữ nói mức của biển.
+class SeaColumns extends StatelessWidget {
+  final SeaOutlook sea;
+  final List<SeaDay> days;
+  final bool onDark;
+  const SeaColumns(this.sea, this.days, {super.key, required this.onDark});
+
+  Color _color(SeaState s) => switch (s) {
+        SeaState.rough => onDark ? const Color(0xFFFFB300) : const Color(0xFFD96C0B),
+        SeaState.maybe => onDark ? const Color(0xFFFFE7A3) : const Color(0xFFF3BC74),
+        _ => onDark ? Colors.white.withValues(alpha: 0.5) : const Color(0xFF9CC5BE),
+      };
+
+  @override
+  Widget build(BuildContext context) {
+    final top = days.fold(AppSettings.instance.roughWave, (a, d) => d.wave > a ? d.wave : a);
+    final text = TextStyle(fontSize: 12.5, height: 1.35, color: onDark ? Colors.white : AppColors.amberBody);
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: onDark ? 6 : 8,
+        children: [
+          for (final d in days) Expanded(child: _column(context, d, top, text)),
+        ],
+      ),
+    );
+  }
+
+  Widget _column(BuildContext context, SeaDay d, double top, TextStyle text) {
+    final rough = d.state == SeaState.rough, bold = text.copyWith(fontWeight: FontWeight.w700);
+    return Opacity(
+      opacity: d.date.compareTo(sea.today) < 0 ? 0.8 : 1,
+      child: Semantics(
+        label: '${_day(d)}: ${meters(d.wave)} m, ${d.word}',
+        excludeSemantics: true,
+        child: Column(
+          children: [
+            const Spacer(),
+            Text('${meters(d.wave)} m',
+                style: bold.copyWith(fontSize: 13.5, color: rough && !onDark ? AppColors.amber : null)),
+            const SizedBox(height: 3),
+            Container(
+              height: onDark ? 8 + 40 * d.wave / top : 4 + 20 * d.wave / top,
+              decoration: BoxDecoration(color: _color(d.state), borderRadius: BorderRadius.circular(onDark ? 6 : 5)),
+            ),
+            SizedBox(height: onDark ? 6 : 4),
+            Text(_day(d), textAlign: TextAlign.center, style: rough && !onDark ? bold : text),
+            if (onDark)
+              SizedBox(
+                height: MediaQuery.textScalerOf(context).scale(12.5) * 1.35 * 2,
+                child: Text(d.word, textAlign: TextAlign.center, maxLines: 2, style: rough ? bold : text),
+              ),
+          ],
+        ),
+      ),
     );
   }
 

@@ -107,18 +107,18 @@ void main() {
       (t) async {
     SeaForecast.debugSet(live([(1, 1), (1, 1), (1, 1), (3, 3), (1, 1)]));
     await show(t, const SeaOutlookCard());
-    expect(find.textContaining('Dự báo biển động ngày kia'), findsOneWidget);
+    expect(find.textContaining('Biển động ngày kia'), findsOneWidget);
     expect(find.textContaining('xem tin của cảng Sa Kỳ'), findsOneWidget);
     AppSettings.instance.debugSet({'switches': 'forecast:off'});
     await t.pump();
     await t.pump();
-    expect(find.textContaining('biển động'), findsNothing);
+    expect(find.textContaining('Biển động'), findsNothing);
     AppSettings.instance.debugSet({});
     String day(int n) => DateTime.now().toUtc().add(Duration(hours: 7 + 24 * n)).toIso8601String().substring(0, 10);
     await show(t, SeaOutlookCard(key: const Key('a'), trip: (from: day(0), to: day(1))));
     expect(find.textContaining('Chuyến đi'), findsNothing);
     await show(t, SeaOutlookCard(key: const Key('b'), trip: (from: day(1), to: day(4))));
-    expect(find.textContaining('Chuyến đi có ngày dự báo biển động'), findsOneWidget);
+    expect(find.textContaining('Chuyến đi gặp biển động'), findsOneWidget);
     SeaForecast.debugSet(live([(1, 1), (1, 1), (1, 1), (2.1, 1.5), (1, 1)]));
     await show(t, const SeaOutlookCard(key: Key('c')));
     expect(find.byType(Text), findsNothing);

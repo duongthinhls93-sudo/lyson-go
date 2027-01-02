@@ -9,6 +9,7 @@ import '../../../core/widgets/pressable.dart';
 import '../../booking/data/ferry_service.dart';
 import '../../booking/screens/booking_screen.dart';
 import '../../ferry/widgets/suspended_day_notice.dart';
+import 'card_icon.dart';
 
 /// Trang chủ có hai chỗ dành cho tàu: ngay dưới ô tìm khi cảng báo ngừng hay đổi lịch, và bên dưới khi bình thường.
 /// Mỗi lúc chỉ một chỗ hiện, để cùng một tin không lặp lại.
@@ -185,7 +186,7 @@ class FerryHomeCardView extends StatelessWidget {
     final s = schedule;
     if (s == null) {
       return Container(
-        height: 98,
+        height: 94,
         alignment: Alignment.center,
         decoration: AppCard.box,
         child: Text(say('Đang tải tình hình tàu…', 'Loading ferry status…'),
@@ -197,58 +198,94 @@ class FerryHomeCardView extends StatelessWidget {
     final level = s.stopOn(today, today: today) == FerryStop.stopped ? SeaLevel.suspended : s.seaStatus.level;
     final ok = level == SeaLevel.ok;
     final old = s.oldSince(_vnNow);
-    // Đỏ khi tàu ngừng chạy, vàng khi chỉ cần lưu ý, xanh khi tàu chạy bình thường.
+    // Đỏ khi tàu ngừng chạy, vàng khi chỉ cần lưu ý. Bình thường thì thẻ trắng, chỉ ô hình tàu màu xanh.
     final (Color accent, Color background, Color border) = switch (level) {
       SeaLevel.suspended => (AppColors.redText, AppColors.alertBg, AppColors.alertBorder),
       SeaLevel.warning => (AppColors.amber, AppColors.amberBg, AppColors.amber.withValues(alpha: 0.25)),
-      SeaLevel.ok when old == null => (AppColors.greenDark, AppColors.greenBg, AppColors.green.withValues(alpha: 0.2)),
       SeaLevel.ok => (AppColors.text, AppColors.surface, AppColors.border),
     };
-    const strong = TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: AppColors.text);
-    const soft = TextStyle(fontSize: 13, color: AppColors.muted);
     void open() => BookingScreen.open(context, 'tau');
     if (urgent) return _urgent(context, s, title, right, accent, background, border, old: old, onOpen: open);
+    // "Chuyến kế 15:00": giờ hoặc ngày đứng riêng, cỡ lớn. Câu dài hoặc không có số thì nằm dưới tiêu đề.
+    final at = right.indexOf(RegExp(r'\d')), big = at > 0 && at <= 15;
+    final route = outbound ? 'Sa Kỳ – Lý Sơn' : 'Lý Sơn – Sa Kỳ';
+    final words = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 2,
+      children: [
+        Text(title, style: TextStyle(fontSize: 15, height: 1.3, fontWeight: FontWeight.w700, color: accent)),
+        Text(big ? route : right, style: const TextStyle(fontSize: 13, height: 1.35, color: AppColors.textSecondary)),
+      ],
+    );
+    Widget value({required bool end}) => Text.rich(
+          TextSpan(
+            text: '${right.substring(0, at).trim()}${end ? '\n' : ' '}',
+            children: [
+              TextSpan(
+                text: right.substring(at),
+                style: TextStyle(fontSize: 22, height: 1.2, fontWeight: FontWeight.w700, color: accent),
+              ),
+            ],
+          ),
+          textAlign: end ? TextAlign.end : TextAlign.start,
+          style: const TextStyle(fontSize: 12.5, height: 1.3, color: AppColors.muted),
+        );
     return Pressable(
       onTap: open,
       child: Container(
-        padding: const EdgeInsets.fromLTRB(15, 13, 13, 13),
+        padding: const EdgeInsets.fromLTRB(14, 13, 12, 11),
         decoration: BoxDecoration(
           color: background,
           border: Border.all(color: border),
           borderRadius: BorderRadius.circular(16),
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 5,
-          children: [
-            Row(
-              children: [
-                Icon(ok ? LucideIcons.ship : LucideIcons.triangleAlert, size: 19, color: accent),
-                const SizedBox(width: 9),
-                Expanded(
-                  child: Text(title, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: accent)),
-                ),
-                Icon(LucideIcons.chevronRight, size: 19, color: accent),
-              ],
-            ),
-            _pair(Text(outbound ? 'Sa Kỳ – Lý Sơn' : 'Lý Sơn – Sa Kỳ', style: strong), _when(right, soft)),
-            _pair(
+        child: LayoutBuilder(builder: (context, box) {
+          // Máy hẹp hoặc chữ to: giờ tàu xuống dưới tiêu đề.
+          final wide = box.maxWidth / (MediaQuery.textScalerOf(context).scale(14) / 14) >= 270;
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
               Row(
-                mainAxisSize: MainAxisSize.min,
                 children: [
-                  Flexible(
-                    child: Text(say('Xem lịch tàu', 'See ferry times'),
-                        style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: AppColors.teal)),
+                  CardIcon(
+                    ok ? LucideIcons.ship : LucideIcons.triangleAlert,
+                    color: ok ? AppColors.teal : accent,
+                    background: ok ? AppColors.tealLight : Colors.white.withValues(alpha: 0.75),
                   ),
-                  const SizedBox(width: 5),
-                  const Icon(LucideIcons.arrowRight, size: 15, color: AppColors.teal),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: wide || !big
+                        ? words
+                        : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [words, value(end: false)]),
+                  ),
+                  if (wide && big) ...[const SizedBox(width: 8), value(end: true)],
+                  const SizedBox(width: 4),
+                  Icon(LucideIcons.chevronRight, size: 19, color: ok ? AppColors.muted : accent),
                 ],
               ),
-              Text(say('Cần kiểm tra lại với cảng', 'Please check with the port'), style: soft),
-            ),
-            if (old != null) Text(_oldText(old), style: soft),
-          ],
-        ),
+              const SizedBox(height: 10),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(top: 2),
+                    child: Icon(old == null ? LucideIcons.info : LucideIcons.clock,
+                        size: 14, color: old == null ? AppColors.muted : AppColors.amber),
+                  ),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: Text(
+                      old == null
+                          ? say('Cần kiểm tra lại với cảng', 'Please check with the port')
+                          : say('Tin lúc $old. Cần kiểm tra lại với cảng', 'As of $old. Please check with the port'),
+                      style: TextStyle(fontSize: 12.5, height: 1.4, color: old == null ? AppColors.muted : AppColors.amber),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          );
+        }),
       ),
     );
   }
@@ -330,34 +367,4 @@ class FerryHomeCardView extends StatelessWidget {
       ),
     );
   }
-
-  /// "Chuyến kế 09:00": giờ hoặc ngày đậm lên để liếc là thấy.
-  static Widget _when(String text, TextStyle style) {
-    final at = text.indexOf(RegExp(r'\d'));
-    return Text.rich(
-      TextSpan(
-        text: at < 0 ? text : text.substring(0, at),
-        children: [
-          if (at >= 0)
-            TextSpan(
-              text: text.substring(at),
-              style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.text),
-            ),
-        ],
-      ),
-      style: style,
-    );
-  }
-
-  /// Hai đầu một hàng; máy hẹp hoặc chữ lớn thì tự xuống dòng.
-  static Widget _pair(Widget a, Widget b) => SizedBox(
-        width: double.infinity,
-        child: Wrap(
-          alignment: WrapAlignment.spaceBetween,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          spacing: 10,
-          runSpacing: 2,
-          children: [a, b],
-        ),
-      );
 }

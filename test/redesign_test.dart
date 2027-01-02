@@ -77,16 +77,16 @@ void main() {
         _narrow(tester);
         await tester.pumpWidget(_app(FerryHomeCardView(schedule: _schedule(), now: _noon), scale: scale));
         expect(find.text('Hôm nay chưa xuất tàu'), findsOneWidget);
-        expect(find.text('Dự kiến có tàu 23/12'), findsOneWidget);
+        expect(find.textContaining(RegExp(r'Dự kiến có tàu\s23/12')), findsOneWidget);
 
         await tester.pumpWidget(_app(FerryHomeCardView(schedule: _schedule(stopped: false), now: _noon), scale: scale));
         expect(find.text('Hôm nay có tàu ra đảo'), findsOneWidget);
-        expect(find.text('Chuyến kế 15:00'), findsOneWidget);
+        expect(find.textContaining(RegExp(r'Chuyến kế\s15:00')), findsOneWidget);
 
         final night = DateTime.utc(2026, 12, 22, 20);
         await tester.pumpWidget(_app(FerryHomeCardView(schedule: _schedule(stopped: false), now: night), scale: scale));
         expect(find.text('Hôm nay đã hết chuyến ra đảo'), findsOneWidget);
-        expect(find.text('Có lịch ngày 23/12'), findsOneWidget);
+        expect(find.textContaining(RegExp(r'Có lịch ngày\s23/12')), findsOneWidget);
         expect(tester.takeException(), isNull);
       });
     }
@@ -113,8 +113,7 @@ void main() {
     await tester.pumpWidget(_app(FerryHomeCardView(schedule: at(before(20)), now: _noon), scale: 2));
     expect(find.text('Hôm nay có tàu ra đảo'), findsNothing);
     expect(find.text('Hôm nay có lịch tàu'), findsOneWidget);
-    expect(find.textContaining('ngày 21/12, có thể đã thay đổi'), findsOneWidget);
-    expect(find.text('Cần kiểm tra lại với cảng'), findsOneWidget);
+    expect(find.textContaining('ngày 21/12. Cần kiểm tra lại với cảng'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
