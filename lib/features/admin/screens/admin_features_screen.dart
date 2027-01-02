@@ -32,7 +32,7 @@ class _AdminFeaturesScreenState extends State<AdminFeaturesScreen> {
     AppFeature.forecast: (
       LucideIcons.waves,
       'Dự báo biển động 3 ngày',
-      'Hiện ở cuối Trang chủ, Lịch tàu, Chuyến đi và thẻ thời tiết. So ba nguồn dự báo sóng.'
+      'Hiện ở Lịch tàu, Chuyến đi và thẻ thời tiết. So ba nguồn dự báo sóng.'
     ),
     AppFeature.assistant: (LucideIcons.messageCircle, 'Trợ lý hỏi đáp', 'Tắt thì mọi nút Hỏi trợ lý ẩn đi.'),
     AppFeature.around: (

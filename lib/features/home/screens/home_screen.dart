@@ -10,7 +10,6 @@ import '../widgets/home_hero.dart';
 import '../widgets/link_rows.dart';
 import '../widgets/new_address_card.dart';
 import '../widgets/shortcut_row.dart';
-import '../widgets/sea_outlook_card.dart';
 import '../widgets/today_strip.dart';
 import '../../trip/widgets/departure_card.dart';
 
@@ -56,7 +55,6 @@ class HomeScreen extends StatelessWidget {
                 padding: side,
                 child: LinkCard([storiesRow(context), if (panoramaRow(context) case final row?) row, specialtyRow(context)]),
               ),
-              const Padding(padding: side, child: SeaOutlookCard(gap: EdgeInsets.only(top: 20))),
             ],
           ),
         ),
