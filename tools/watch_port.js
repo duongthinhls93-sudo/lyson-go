@@ -37,6 +37,9 @@ const PROBE_EVERY = 2;
  * để người bấm thông báo không thấy dữ liệu cũ.
  */
 const CACHE_WAIT = 5 * MIN;
+/** Chủ app cho nghỉ đọc trang cảng tới giờ này (15:40 ngày 4/1 giờ Việt Nam), rồi tự đọc lại. */
+const PORT_PAUSED_UNTIL = '2027-01-04T08:40:00Z';
+const portPaused = (now = Date.now()) => now < Date.parse(PORT_PAUSED_UNTIL);
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const vnTime = (t = Date.now()) => new Date(t + 7 * 3600e3);
@@ -144,11 +147,22 @@ async function checkSea({ useGit, usePush }) {
   if (useGit) await publish('chore: record sea forecast alert');
 }
 
+/** Tin chủ app soạn trong trang quản trị. Trang cảng hỏng thì vẫn gửi. */
+async function sendOwnerMessages({ usePush }) {
+  if (usePush) await outbox.main().catch(e => console.log(`Gửi tin chủ app soạn bị lỗi: ${e.message}`));
+}
+
 async function main() {
   const has = f => process.argv.includes(f);
   const opts = { useGit: !has('--no-git'), usePush: !has('--no-push') };
   if (opts.useGit && !process.env.GITHUB_ACTIONS) {
     throw new Error('Ngoài GitHub Actions phải thêm --no-git');
+  }
+  if (portPaused()) {
+    console.log(`Đang nghỉ đọc trang cảng tới ${PORT_PAUSED_UNTIL}: giữ lịch đã có.`);
+    await checkSea(opts).catch(e => console.log(`Dự báo sóng lỗi: ${e.message}`));
+    await sendOwnerMessages(opts);
+    return;
   }
   const watch = has('--watch');
   let good = 0;
@@ -167,8 +181,7 @@ async function main() {
       console.log(`Lần kiểm tra này lỗi: ${e.message}`);
     }
     await checkSea(opts).catch(e => console.log(`Dự báo sóng lỗi: ${e.message}`));
-    // Tin chủ app soạn trong trang quản trị. Trang cảng hỏng thì vẫn gửi.
-    if (opts.usePush) await outbox.main().catch(e => console.log(`Gửi tin chủ app soạn bị lỗi: ${e.message}`));
+    await sendOwnerMessages(opts);
     do {
       if (!watch || !inWatchWindow(vnMinutes())) {
         if (!good) process.exitCode = 1;
@@ -187,4 +200,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { inWatchWindow, noticeMark, needsFull, WATCH_FROM, WATCH_END, FULL_EVERY, PROBE_EVERY };
+module.exports = { inWatchWindow, noticeMark, needsFull, portPaused, WATCH_FROM, WATCH_END, FULL_EVERY, PROBE_EVERY };

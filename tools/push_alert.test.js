@@ -7,7 +7,7 @@ const fs = require('fs');
 const path = require('path');
 const { signJwt, buildMessage, ownMessage, deviceLine, saveLiveSchedule } = require('./send_push');
 const { buildStatus } = require('./port_status');
-const { inWatchWindow, noticeMark, needsFull, WATCH_FROM, WATCH_END, FULL_EVERY, PROBE_EVERY } = require('./watch_port');
+const { inWatchWindow, noticeMark, needsFull, WATCH_FROM, WATCH_END, FULL_EVERY, PROBE_EVERY, portPaused } = require('./watch_port');
 
 const trips = [
   { depart: '15:00', from: 'Sa Kỳ', to: 'Lý Sơn' },
@@ -343,4 +343,10 @@ test('kết quả gửi từng máy: chỉ nói đăng ký bao lâu, không lộ
   assert.equal(line('2026-12-20T04:00:00Z', 'gone'), '- Máy đăng ký 8 ngày trước: mã hết hạn (đã gỡ app hoặc tắt thông báo)');
   assert.equal(line('', 'UNAVAILABLE'), '- Máy đăng ký không rõ lúc nào: lỗi UNAVAILABLE');
   assert.ok(!line('2026-12-28T00:00:00Z', 'ok').includes('ma-bi-mat'));
+});
+
+test('nghỉ đọc trang cảng 2 ngày rồi tự đọc lại', () => {
+  assert.equal(portPaused(Date.parse('2027-01-02T08:45:00Z')), true);
+  assert.equal(portPaused(Date.parse('2027-01-04T08:39:00Z')), true);
+  assert.equal(portPaused(Date.parse('2027-01-04T08:45:00Z')), false);
 });
