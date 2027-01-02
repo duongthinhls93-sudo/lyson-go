@@ -8,7 +8,7 @@ import '../../../core/services/language.dart';
 /// Mỗi câu ở đây phải đúng với việc app thật sự làm. Thêm một nơi lưu, một thứ gửi đi
 /// hoặc một dịch vụ mới thì sửa luôn ở đây và đổi [policyUpdated].
 /// Quyền của khách theo Điều 4 Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15, hiệu lực 1/1/2026.
-final policyUpdated = DateTime(2027, 1, 1);
+final policyUpdated = DateTime(2027, 1, 2);
 
 class PolicyPart {
   final IconData icon;
@@ -146,6 +146,8 @@ List<PolicyPart> get termsParts => [
             'Ferry times come from cangsaky.com.vn and may be updated late. Please check with Sa Kỳ port.'),
         say('Thời tiết và sóng là số dự báo của Open-Meteo, không thay cho bản tin chính thức.',
             'Weather and waves are forecasts from Open-Meteo. They do not replace the official bulletin.'),
+        say('Tin "Có thể cấm tàu" là dự báo theo sóng, không phải thông báo của cảng. Tàu có chạy hay không do cảng Sa Kỳ quyết định.',
+            'The alert "Ferries may stop" is a wave forecast, not a notice from the port. Sa Kỳ port decides if ferries run.'),
         say('Thông báo có thể tới muộn, hoặc không tới khi máy mất mạng.', 'Alerts can arrive late, or not at all when your phone is offline.'),
       ]),
       PolicyPart(LucideIcons.handshake, say('Đặt chỗ và giá', 'Booking and prices'), [

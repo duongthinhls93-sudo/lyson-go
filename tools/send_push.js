@@ -23,6 +23,8 @@ const named = title => (title === APP_NAME ? title : `${APP_NAME} · ${title}`);
 // Mỗi loại tin có nhãn riêng để không đè lên nhau trên máy, và mở đúng trang khi bấm.
 const FERRY = { type: 'ferry_status', tag: 'ferry-status', page: '#/ferry' };
 const KINDS = {
+  // Dự báo có thể cấm tàu. Nhãn riêng, để không đè lên tin thật của cảng.
+  sea: { type: 'sea_forecast', tag: 'sea-forecast', page: '#/ferry' },
   message: { type: 'app_message', tag: 'app-message', page: '' },
   partner: { type: 'partner_request', tag: 'partner-request', page: '#/admin/partners' },
 };
@@ -177,15 +179,16 @@ async function sendToAll(token, alert, devices) {
 }
 
 /**
- * Chủ app có đang bật tin tàu tự động không (trang quản trị, mục Bật tắt tính năng).
+ * Chủ app có đang bật loại tin này không (trang quản trị, mục Bật tắt tính năng).
  * Không đọc được thì coi là bật, để không lỡ tin ngừng tàu.
  */
-async function ferryPushOn(token) {
+async function ferryPushOn(token, kind) {
   try {
     const resp = await fetch(`${FS_BASE}/settings/app`, { headers: { Authorization: `Bearer ${token}` } });
     if (!resp.ok) return true;
     const { fields } = await resp.json();
-    return !String(fields.switches.stringValue).split(',').includes('ferry_push:off');
+    const off = String(fields.switches.stringValue).split(',');
+    return !(kind === 'sea' ? ['sea_push:off', 'forecast:off'] : ['ferry_push:off']).some(s => off.includes(s));
   } catch {
     return true;
   }
@@ -202,9 +205,9 @@ async function sendAlert(alert) {
     return false;
   }
   const token = await accessToken(sa);
-  if (!(await ferryPushOn(token))) {
+  if (!(await ferryPushOn(token, alert.kind))) {
     // Coi như đã báo, để lúc bật lại không gửi dồn tin cũ.
-    console.log('Chủ app đang tắt tin tàu tự động: không gửi.');
+    console.log('Chủ app đang tắt loại tin này: không gửi.');
     return true;
   }
   const devices = await listTokens(token);
@@ -223,7 +226,7 @@ async function sendAlert(alert) {
 async function saveLiveSchedule(data) {
   const sa = serviceAccount();
   if (!sa) return false;
-  const { notified, port_notices, empty, unread_since, ...schedule } = data;
+  const { notified, sea_told, port_notices, empty, unread_since, ...schedule } = data;
   const resp = await fetch(`${FS_BASE}/status/sea?updateMask.fieldPaths=port`, {
     method: 'PATCH',
     headers: { Authorization: `Bearer ${await accessToken(sa)}`, 'Content-Type': 'application/json' },

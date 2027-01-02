@@ -16,6 +16,7 @@ const { spawnSync, execFileSync } = require('child_process');
 const { decideAlert } = require('./push_alert');
 const { sendAlert, saveLiveSchedule } = require('./send_push');
 const outbox = require('./outbox');
+const seaAlert = require('./sea_alert');
 
 const ROOT = path.join(__dirname, '..');
 const FILE = path.join(ROOT, 'assets', 'data', 'ferries.json');
@@ -133,6 +134,14 @@ async function checkOnce({ useGit, usePush }) {
   return true;
 }
 
+/** Dự báo có thể cấm tàu. Chạy riêng, nên trang cảng hỏng hay đòi mã xác minh thì vẫn báo. */
+async function checkSea({ useGit, usePush }) {
+  const told = await seaAlert.main(readJson(), { usePush });
+  if (!told) return;
+  writeJson({ ...readJson(), sea_told: told });
+  if (useGit) await publish('chore: record sea forecast alert');
+}
+
 async function main() {
   const has = f => process.argv.includes(f);
   const opts = { useGit: !has('--no-git'), usePush: !has('--no-push') };
@@ -155,6 +164,7 @@ async function main() {
     } catch (e) {
       console.log(`Lần kiểm tra này lỗi: ${e.message}`);
     }
+    await checkSea(opts).catch(e => console.log(`Dự báo sóng lỗi: ${e.message}`));
     // Tin chủ app soạn trong trang quản trị. Trang cảng hỏng thì vẫn gửi.
     if (opts.usePush) await outbox.main().catch(e => console.log(`Gửi tin chủ app soạn bị lỗi: ${e.message}`));
     do {

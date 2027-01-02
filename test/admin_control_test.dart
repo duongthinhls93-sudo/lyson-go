@@ -294,7 +294,9 @@ void main() {
             await tap(t, find.text('Thôi'));
             expect(saved('switches'), isNull);
             await tap(t, find.byType(Switch).at(1));
-            expect(saved('switches'), 'forecast:off');
+            expect(saved('switches'), 'sea_push:off');
+            await tap(t, find.byType(Switch).at(2));
+            expect(saved('switches'), 'sea_push:off,forecast:off');
             await tap(t, find.text('2,5 m'));
             expect(settings.roughWave, 2.5);
             expect(featureOn(AppFeature.forecast), isFalse);

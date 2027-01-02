@@ -46,8 +46,7 @@ class HomeScreen extends StatelessWidget {
               const SizedBox(height: 20),
               const Padding(padding: side, child: DepartureCard(soonOnly: true, loadSchedule: true, gap: 12)),
               const Padding(padding: side, child: FerryHomeCard(slot: FerrySlot.normal, gap: 12)),
-              const Padding(padding: side, child: SeaOutlookCard(gap: EdgeInsets.only(bottom: 12), note: false)),
-              const Padding(padding: side, child: TodayStrip(underSea: true)),
+              const Padding(padding: side, child: TodayStrip()),
               if (AppLanguage.english)
                 const Padding(padding: EdgeInsets.fromLTRB(18, 12, 18, 0), child: EnglishNote()),
               const SizedBox(height: 16),
@@ -57,6 +56,7 @@ class HomeScreen extends StatelessWidget {
                 padding: side,
                 child: LinkCard([storiesRow(context), if (panoramaRow(context) case final row?) row, specialtyRow(context)]),
               ),
+              const Padding(padding: side, child: SeaOutlookCard(gap: EdgeInsets.only(top: 20))),
             ],
           ),
         ),

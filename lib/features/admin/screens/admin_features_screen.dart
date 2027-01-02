@@ -24,10 +24,15 @@ class _AdminFeaturesScreenState extends State<AdminFeaturesScreen> {
       'Tin tàu tự động',
       'Tự gửi vào điện thoại khi cảng Sa Kỳ báo không xuất tàu, đổi lịch hoặc chạy lại.'
     ),
+    AppFeature.seaPush: (
+      LucideIcons.triangleAlert,
+      'Tin dự báo có thể cấm tàu',
+      'Mới. Tự gửi trước tối đa 3 ngày khi cả ba nguồn cùng thấy sóng lớn. Tin ghi rõ chưa phải thông báo của cảng. Mỗi ngày nhiều nhất một tin, từ 7 giờ sáng. Cần bật cả Dự báo biển động 3 ngày.'
+    ),
     AppFeature.forecast: (
       LucideIcons.waves,
       'Dự báo biển động 3 ngày',
-      'Mới. Hiện ở Trang chủ, Lịch tàu, Chuyến đi và thẻ thời tiết. So ba nguồn dự báo sóng. Chỉ nói về biển, không đoán tàu ngừng chạy.'
+      'Hiện ở cuối Trang chủ, Lịch tàu, Chuyến đi và thẻ thời tiết. So ba nguồn dự báo sóng.'
     ),
     AppFeature.assistant: (LucideIcons.messageCircle, 'Trợ lý hỏi đáp', 'Tắt thì mọi nút Hỏi trợ lý ẩn đi.'),
     AppFeature.around: (

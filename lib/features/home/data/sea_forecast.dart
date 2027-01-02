@@ -38,7 +38,7 @@ class SeaDay {
 
 String meters(double v) => say(v.toStringAsFixed(1).replaceAll('.', ','), v.toStringAsFixed(1));
 
-/// Biển hôm qua, hôm nay và ba ngày tới. Chỉ nói về sóng, không bao giờ đoán thay cảng là tàu có chạy hay không.
+/// Biển hôm qua, hôm nay và ba ngày tới. Ngày biển động là ngày có thể cấm tàu, nhưng chỉ cảng Sa Kỳ quyết định.
 class SeaOutlook {
   /// Hôm qua nếu có, rồi hôm nay và các ngày tới.
   final List<SeaDay> days;

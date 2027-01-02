@@ -44,8 +44,8 @@ class _PushOptInCardState extends State<PushOptInCard> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(_ferry
-                ? say('Đã bật. App sẽ báo khi cảng thông báo tàu ngừng chạy, đổi lịch hoặc chạy lại.',
-                    'On. You will be told when ferries stop, change times or start again.')
+                ? say('Đã bật. App sẽ báo khi cảng báo tàu ngừng chạy, đổi lịch, chạy lại, và báo trước khi sóng lớn có thể cấm tàu.',
+                    'On. You will be told when ferries stop, change times or start again, and when rough sea may stop them.')
                 : 'Đã bật. Có cơ sở gửi yêu cầu thì điện thoại này sẽ báo.'),
           ),
         );
@@ -72,13 +72,13 @@ class _PushOptInCardState extends State<PushOptInCard> {
             'Alerts are blocked. Allow notifications for this page in your browser settings.');
       case PushState.on:
         sub = _ferry
-            ? say('Đang bật. App sẽ báo khi cảng Sa Kỳ thông báo không xuất tàu, đổi lịch hoặc tàu chạy lại.',
-                'On. You will be told when Sa Kỳ port stops ferries, changes the times or starts them again.')
+            ? say('Đang bật. App sẽ báo khi cảng Sa Kỳ thông báo không xuất tàu, đổi lịch hoặc tàu chạy lại, và báo trước tới 3 ngày khi dự báo sóng lớn có thể cấm tàu.',
+                'On. You will be told when Sa Kỳ port stops ferries, changes the times or starts them again, and up to 3 days ahead when rough sea may stop them.')
             : 'Đang bật trên máy này. Bạn nhận tin trong khoảng 30 phút sau khi có yêu cầu. Yêu cầu gửi ban đêm thì 7 giờ sáng báo.';
       case PushState.off:
         sub = _ferry
-            ? say('Nhận thông báo trên điện thoại khi cảng Sa Kỳ thông báo không xuất tàu, đổi lịch hoặc tàu chạy lại.',
-                'Get an alert on your phone, in English, when Sa Kỳ port stops ferries, changes the times or starts them again.')
+            ? say('Nhận thông báo trên điện thoại khi cảng Sa Kỳ thông báo không xuất tàu, đổi lịch hoặc tàu chạy lại, và khi dự báo sóng lớn có thể cấm tàu.',
+                'Get an alert on your phone, in English, when Sa Kỳ port stops ferries, changes the times or starts them again, and when rough sea may stop them.')
             : 'Nhận tin trên điện thoại này khi có nhà nghỉ, quán ăn, tour hoặc nơi cho thuê xe gửi yêu cầu.';
     }
     final canToggle = !_push.busy && (state == PushState.on || state == PushState.off);

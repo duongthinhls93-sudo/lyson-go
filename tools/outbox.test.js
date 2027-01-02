@@ -104,5 +104,9 @@ test('công tắc tin tàu tự động: chỉ tắt khi chủ app tắt, không
   assert.equal(await on({}), true);
   assert.equal(await on({ 'settings/app': { switches: 'forecast:on' } }), true);
   assert.equal(await on({ 'settings/app': { switches: 'forecast:on,ferry_push:off' } }), false);
+  const sea = switches => run(server({ 'settings/app': { switches } }), () => ferryPushOn('ve', 'sea'));
+  assert.equal(await sea('ferry_push:off'), true);
+  assert.equal(await sea('sea_push:off'), false);
+  assert.equal(await sea('forecast:off,sea_push:on'), false, 'tắt dự báo thì thôi cả tin dự báo');
   assert.equal(await run({ fetch: async () => { throw new Error('mất mạng'); }, log: [] }, () => ferryPushOn('ve')), true);
 });

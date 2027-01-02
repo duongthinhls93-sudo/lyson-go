@@ -23,7 +23,7 @@
   }
 
   // Mỗi loại tin một nhãn, để tin này không đè lên tin kia. Giống KINDS trong tools/send_push.js.
-  const tags = { app_message: 'app-message', partner_request: 'partner-request' };
+  const tags = { app_message: 'app-message', partner_request: 'partner-request', sea_forecast: 'sea-forecast' };
 
   const NAME = 'Lý Sơn Go';
 

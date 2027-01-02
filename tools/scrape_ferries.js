@@ -284,6 +284,7 @@ async function scrape() {
     empty, // trang cảng đang trả danh sách rỗng mà chưa chắc, xem holdEmptied
     unread_since: blocked ? previous.unread_since || readAt : null, // trang cảng đang hỏi mã xác minh
     notified: previous.notified || null, // tin đã báo gần nhất, xem push_alert.js
+    sea_told: previous.sea_told || null, // những ngày đã báo có thể cấm tàu, xem sea_alert.js
     port_contacts: previous.port_contacts || {},
     days: status.days,
   };

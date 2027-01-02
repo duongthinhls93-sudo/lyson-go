@@ -195,8 +195,10 @@ class _FerryScheduleViewState extends State<FerryScheduleView> {
             _alertStrip(s, unsure: _stop(day) == FerryStop.unsure),
           const SizedBox(height: 14),
         ],
+        // Bấm tin đẩy "Có thể cấm tàu" là tới đây, nên thẻ phải thấy ngay. Cảng đã có thông báo thì nhường chỗ.
+        if (!alert) const SeaOutlookCard(gap: EdgeInsets.only(bottom: 14)),
         ..._trips(days, index),
-        const SeaOutlookCard(gap: EdgeInsets.only(top: 14)),
+        if (alert) const SeaOutlookCard(gap: EdgeInsets.only(top: 14)),
         const SizedBox(height: 14),
         _source(s),
         const SizedBox(height: 24),

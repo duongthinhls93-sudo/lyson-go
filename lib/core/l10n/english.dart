@@ -373,6 +373,8 @@ const englishTexts = <String, String>{
       'Each place is announced once in 7 days. To start over, turn it off and on again.',
   'Mở tab Cá nhân, bấm "Thông báo lịch tàu", tìm ô "Báo khi tàu ngừng chạy" rồi bật lên.':
       'Open the Profile tab, tap "Ferry alerts", find "Tell me when ferries stop" and turn it on.',
+  'Tin "Có thể cấm tàu" là dự báo theo sóng, báo trước tối đa 3 ngày. Các tin tàu khác là theo cảng Sa Kỳ.':
+      'The alert "Ferries may stop" is a wave forecast, up to 3 days ahead. All other ferry alerts follow Sa Kỳ port.',
   'Điện thoại hỏi quyền thông báo thì chọn Cho phép.': 'When your phone asks about notifications, choose Allow.',
   'Trên iPhone, phải đưa app ra màn hình chính trước. Xem mục "Đưa app ra màn hình chính" trong Trợ giúp.':
       'On iPhone, add the app to your home screen first. See "Add the app to your home screen" in Help.',

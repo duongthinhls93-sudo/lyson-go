@@ -108,7 +108,8 @@ void main() {
     SeaForecast.debugSet(live([(1, 1), (1, 1), (1, 1), (3, 3), (1, 1)]));
     await show(t, const SeaOutlookCard());
     expect(find.textContaining('Biển động ngày kia'), findsOneWidget);
-    expect(find.textContaining('xem tin của cảng Sa Kỳ'), findsOneWidget);
+    expect(find.textContaining('Có thể cấm tàu ngày'), findsOneWidget);
+    expect(find.textContaining('Đây là dự báo. Tàu có chạy hay không, xem tin của cảng Sa Kỳ'), findsOneWidget);
     AppSettings.instance.debugSet({'switches': 'forecast:off'});
     await t.pump();
     await t.pump();

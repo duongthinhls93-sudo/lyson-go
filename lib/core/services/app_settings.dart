@@ -10,7 +10,8 @@ enum AppFeature {
   around,
   panorama,
   forecast,
-  ferryPush(key: 'ferry_push');
+  ferryPush(key: 'ferry_push'),
+  seaPush(key: 'sea_push');
 
   final String? _key;
   const AppFeature({String? key}) : _key = key;

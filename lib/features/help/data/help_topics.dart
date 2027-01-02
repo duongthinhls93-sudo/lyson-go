@@ -136,6 +136,7 @@ const howToTopics = <HelpTopic>[
     title: 'Nhận tin khi tàu ngừng chạy',
     steps: [
       'Mở tab Cá nhân, bấm "Thông báo lịch tàu", tìm ô "Báo khi tàu ngừng chạy" rồi bật lên.',
+      'Tin "Có thể cấm tàu" là dự báo theo sóng, báo trước tối đa 3 ngày. Các tin tàu khác là theo cảng Sa Kỳ.',
       'Điện thoại hỏi quyền thông báo thì chọn Cho phép.',
       'Trên iPhone, phải đưa app ra màn hình chính trước. Xem mục "Đưa app ra màn hình chính" trong Trợ giúp.',
       'Trên Android, nên đưa app ra màn hình chính để tin hiện dưới tên Lý Sơn Go thay cho tên trình duyệt.',

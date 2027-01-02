@@ -16,10 +16,7 @@ class SeaOutlookCard extends StatefulWidget {
 
   /// Chỉ xét những ngày của chuyến đi, dạng "2027-01-03". Để trống thì xét mọi ngày.
   final ({String from, String to})? trip;
-
-  /// Nhắc thêm là tàu chạy theo tin cảng. Trang chủ bỏ, vì thẻ tàu ngay bên trên đã nói.
-  final bool note;
-  const SeaOutlookCard({super.key, this.gap = EdgeInsets.zero, this.trip, this.note = true});
+  const SeaOutlookCard({super.key, this.gap = EdgeInsets.zero, this.trip});
 
   @override
   State<SeaOutlookCard> createState() => _SeaOutlookCardState();
@@ -60,6 +57,11 @@ class _SeaOutlookCardState extends State<SeaOutlookCard> {
     final title = trip == null
         ? sea.title.replaceFirst('Dự báo b', 'B')
         : say('Chuyến đi gặp biển động: $dates', 'Rough sea during your trip: $dates');
+    // Cùng những ngày với tin đẩy "Có thể cấm tàu" của máy chủ, xem tools/sea_alert.js.
+    final ahead = [
+      for (final d in rough)
+        if (d.date.compareTo(sea.today) > 0) dayMonth(d.day.day, d.day.month)
+    ].join(', ');
     return Padding(
       padding: widget.gap,
       child: Pressable(
@@ -97,14 +99,18 @@ class _SeaOutlookCardState extends State<SeaOutlookCard> {
               ),
               const SizedBox(height: 10),
               SeaColumns(sea, [if (sea.current != null) sea.current!, ...sea.next], onDark: false),
-              if (widget.note) ...[
-                const SizedBox(height: 8),
+              const SizedBox(height: 8),
+              if (ahead.isNotEmpty)
                 Text(
-                  say('Tàu có chạy hay không, xem tin của cảng Sa Kỳ.',
-                      'For ferries, see the notices from Sa Kỳ port.'),
-                  style: const TextStyle(fontSize: 12.5, height: 1.4, color: AppColors.amberBody),
+                  say('Có thể cấm tàu ngày $ahead.', 'Ferries may stop on $ahead.'),
+                  style: const TextStyle(
+                      fontSize: 14, height: 1.4, fontWeight: FontWeight.w700, color: AppColors.amberBody),
                 ),
-              ],
+              Text(
+                say('Đây là dự báo. Tàu có chạy hay không, xem tin của cảng Sa Kỳ.',
+                    'This is a forecast. For ferries, see the notices from Sa Kỳ port.'),
+                style: const TextStyle(fontSize: 12.5, height: 1.4, color: AppColors.amberBody),
+              ),
             ],
           ),
         ),
