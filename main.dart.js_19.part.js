@@ -1,150 +1,591 @@
 ((a,b,c)=>{a[b]=a[b]||{}
 a[b][c]=a[b][c]||[]
 a[b][c].push({p:"main.dart.js_19",e:"beginPart"})})(self,"$__dart_deferred_initializers__","eventLog")
-$__dart_deferred_initializers__.current=function(a,b,c,$){var J,A,D,G,F,B={bel:function bel(){},
-bT2(d){return A.j3(A.j3(d.toLowerCase(),A.a7("([a-z\xe0-\u1ef9])([\u0300-\u0323]+)",!0,!1,!1),new B.bgE(),null),A.a7("(?<!q)(o[\xe0\xe1\u1ea3\xe3\u1ea1\xe8\xe9\u1ebb\u1ebd\u1eb9]|u[\u1ef3\xfd\u1ef7\u1ef9\u1ef5])(?![a-z\xe0-\u1ef9\u0111])",!0,!1,!1),new B.bgF(),null)},
-bxu(d){var w=A.a7("[^0-9a-z\xe0-\u1ef9\u0111]+",!0,!1,!1)
-return" "+D.d.ah(A.bt(d.toLowerCase(),w," "))+" "},
-bgE:function bgE(){},
-bgC:function bgC(d){this.a=d},
-bgD:function bgD(d){this.a=d},
-bgF:function bgF(){},
-bgA:function bgA(d){this.a=d},
-bgB:function bgB(d){this.a=d},
-bPE(a1,a2,a3,a4){var w,v,u,t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,a0=A.aA(x.Q)
+$__dart_deferred_initializers__.current=function(a,b,c,$){var J,A,D,G,F,C={bfb:function bfb(){},
+bHw(d){var w,v,u,t,s,r,q,p=null,o="source",n=p,m=!1,l=p,k=p,j=p,i=!1
+if(x.cc.b(d)){w=d.h(0,"title")
+if(w==null)v=d.aj("title")
+else v=!0
+if(v)if(typeof w=="string"){u=d.h(0,"url")
+if(u==null)v=d.aj("url")
+else v=!0
+if(v)if(typeof u=="string"){t=d.h(0,"date")
+if(t==null)v=d.aj("date")
+else v=!0
+if(v){m=typeof t=="string"
+if(m){n=d.h(0,o)
+if(n==null)v=d.aj(o)
+else v=!0
+if(v)i=typeof n=="string"
+j=t}}k=u}l=w}}if(i){s=A.bp(m?n:J.aK(d,o))
+r=A.btu(k)
+q=A.dQ(j)
+if(r==null||q==null||r.geM()!=="https"||!B.aTU.n(0,r.gje())||l.length===0)return p
+i=A.ap(J.aK(d,"topic"))
+return new C.jM(l,k,s,i==null?"visit":i,q)}return p},
+bGn(){var w,v=$.bqE
+if($.bjF!=null&&v!=null&&new A.ak(Date.now(),0,!1).f4(v))return A.dS($.bjF,x.z)
+w=$.bjE
+return w==null?$.bjE=C.a__().h1(new C.asQ()):w},
+a__(){var w=0,v=A.w(x.z),u,t=2,s,r,q,p,o,n,m,l,k,j
+var $async$a__=A.x(function(d,e){if(d===1){s=e
+w=t}while(true)switch(w){case 0:l=null
+t=4
+w=7
+return A.l(A.AM(A.cJ("https://raw.githubusercontent.com/duongthinhls93-sudo/lyson-go/main/assets/data/news.json",0,null),null).hy(H.z9),$async$a__)
+case 7:r=e
+if(r.b===200)l=D.af.ea(r.w)
+t=2
+w=6
+break
+case 4:t=3
+k=s
+w=6
+break
+case 3:w=2
+break
+case 6:o=l!=null&&C.bqF(l)!=null
+if(o)A.cm("island_news_cache",l)
+n=Date.now()
+m=o?D.Yd:D.Yr
+$.bqE=new A.ak(n,0,!1).bC(m.a)
+q=null
+t=9
+w=12
+return A.l($.pR().Vu("assets/data/news.json"),$async$a__)
+case 12:q=e
+t=2
+w=11
+break
+case 9:t=8
+j=s
+w=11
+break
+case 8:w=2
+break
+case 11:n=l
+m=$.cg
+m=m==null?null:A.ap(m.a.h(0,"island_news_cache"))
+u=$.bjF=C.bGo(A.a([n,m,q],x.cm))
+w=1
+break
+case 1:return A.u(u,v)
+case 2:return A.t(s,v)}})
+return A.v($async$a__,v)},
+bGo(d){var w,v,u,t,s,r
+for(w=null,v=0;v<3;++v){u=d[v]
+t=u==null?null:C.bqF(u)
+if(t!=null)if(w!=null){s=t.a
+r=w.a
+if(s===r)s=0
+else s=s<r?-1:1
+s=s>0}else s=!0
+else s=!1
+if(s)w=t}s=w==null?null:w.b
+return s==null?B.oi:s},
+bqF(d){var w,v,u,t,s,r,q,p,o,n,m,l,k,j,i,h,g,f="checked_at",e="items"
+try{w=D.K.eb(d,null)
+v=w
+u=null
+t=!1
+s=null
+r=!1
+q=null
+p=null
+k=!1
+if(x.f.b(v)){if(t)j=u
+else{t=!0
+i=J.aK(v,f)
+u=i
+j=i}if(j==null)j=v.aj(f)
+else j=!0
+if(j){if(t)j=u
+else{t=!0
+i=J.aK(v,f)
+u=i
+j=i}if(typeof j=="string"){if(t)j=u
+else{t=!0
+i=J.aK(v,f)
+u=i
+j=i}q=A.bp(j)
+if(r)j=s
+else{r=!0
+h=J.aK(v,e)
+s=h
+j=h}if(j==null)j=v.aj(e)
+else j=!0
+if(j){if(r)k=s
+else{r=!0
+h=J.aK(v,e)
+s=h
+k=h}k=x.W.b(k)}}}}if(k){if(r)k=s
+else{r=!0
+h=J.aK(v,e)
+s=h
+k=h}p=x.W.a(k)
+k=q
+o=A.a([],x.a)
+for(j=J.ai(p);j.q();){n=j.gE()
+m=C.bHw(n)
+l=null
+if(m!=null){l=m
+J.f0(o,l)}}return new A.abA(k,o)}}catch(g){}return null},
+jM:function jM(d,e,f,g,h){var _=this
+_.a=d
+_.b=e
+_.c=f
+_.d=g
+_.e=h},
+asQ:function asQ(){},
+bUh(d){return A.j7(A.j7(d.toLowerCase(),A.a7("([a-z\xe0-\u1ef9])([\u0300-\u0323]+)",!0,!1,!1),new C.bht(),null),A.a7("(?<!q)(o[\xe0\xe1\u1ea3\xe3\u1ea1\xe8\xe9\u1ebb\u1ebd\u1eb9]|u[\u1ef3\xfd\u1ef7\u1ef9\u1ef5])(?![a-z\xe0-\u1ef9\u0111])",!0,!1,!1),new C.bhu(),null)},
+byu(d){var w=A.a7("[^0-9a-z\xe0-\u1ef9\u0111]+",!0,!1,!1)
+return" "+D.d.ak(A.bv(d.toLowerCase(),w," "))+" "},
+bht:function bht(){},
+bhr:function bhr(d){this.a=d},
+bhs:function bhs(d){this.a=d},
+bhu:function bhu(){},
+bhp:function bhp(d){this.a=d},
+bhq:function bhq(d){this.a=d},
+te(d){var w=B.a9v[A.kL(d)-1]+", "+A.ab(d)+"/"+A.a1(d)+"/"+A.ao(d),v=D.Bz[A.kL(d)-1]+", "+A.ab(d)+" "+D.fp[A.a1(d)-1]+" "+A.ao(d)
+return $.d().a===D.b?v:w},
+bbo(d){var w=""+A.ab(d)+"/"+A.a1(d),v=""+A.ab(d)+" "+D.fp[A.a1(d)-1]
+return $.d().a===D.b?v:w},
+bbp(d,e){var w,v=d.a,u=C.pG(v[1],v[4],e)
+u.toString
+w=C.pG(v[5],v[4],e)
+if(w==null)w=u
+if(u.j(0,w))v=C.te(u)
+else{v=C.bbo(u)+" \u0111\u1ebfn "+C.bbo(w)+"/"+A.ao(w)
+u=C.bbo(u)+" to "+C.bbo(w)+" "+A.ao(w)
+if($.d().a===D.b)v=u}return v},
+bvK(d){var w,v,u=" of lunar month ",t=d.a,s=t[1],r=t[5]
+if(s===r){t=t[4]
+r=t===1
+w=r&&s<=10
+v=""+s
+if(w)w="m\xf9ng "+v+" T\u1ebft"
+else{if(r)w="Gi\xeang"
+else w=t===12?"Ch\u1ea1p":""+t
+w="ng\xe0y "+v+" th\xe1ng "+w+" \xe2m l\u1ecbch"}s=r&&s<=10
+v="day "+v
+t=s?v+" of T\u1ebft":v+u+t
+t=$.d().a===D.b?t:w}else{t=t[4]
+s=""+s
+r=""+r
+w="days "+s
+if(t===1){t="m\xf9ng "+s+" \u0111\u1ebfn m\xf9ng "+r+" T\u1ebft"
+r=w+" to "+r+" of T\u1ebft"
+if($.d().a===D.b)t=r}else{t=""+t
+s=s+" v\xe0 "+r+" th\xe1ng "+t+" \xe2m l\u1ecbch"
+t=w+" and "+r+u+t
+t=$.d().a===D.b?t:s}}return t},
+byn(d){var w,v,u,t,s,r,q,p,o,n,m=A.bA(A.ao(d),A.a1(d),A.ab(d),0,0,0,0,0),l=C.bhx(m).a[3],k=A.a([],x.aN)
+for(w=[l,l+1],v=m.a,u=m.b,t=0;t<2;++t){s=w[t]
+for(r=0;r<6;++r){q=B.u5[r]
+p=q.a
+o=C.pG(p[5],p[4],s)
+n=!1
+if(o!=null){n=o.a
+if(n>=v)n=n===v&&o.b<u
+else n=!0
+n=!n}if(n){p=C.pG(p[1],p[4],s)
+p.toString
+k.push(new A.abS(p,q,s))}}}D.c.c0(k,new C.bhH())
+return k},
+VE(d,e){var w,v=A.a7("(?<!\\d)(20\\d\\d)(?!\\d)",!0,!1,!1).dd(D.c.L(d.b," "))
+if(v!=null){w=v.b[1]
+w.toString
+return A.cw(w,null)}return d.a6("n\u0103m sau|sang n\u0103m|n\u0103m t\u1edbi",!0)!=null||d.a3("next year",!0)!=null?A.ao(e)+1:null},
+bQE(d,e,f){var w
+if(d.a6("t\xe0u|v\xe9|ca n\xf4|ph\xf2ng|gi\xe1",!0)!=null||d.a3("ferry|ferries|ticket|tickets|room|price",!0)!=null)return null
+w=C.bOI(d,e)
+if(w==null)w=C.bNe(d,e)
+if(w==null)w=C.bPL(d,e)
+if(w==null)w=C.bNQ(d,e)
+if(w==null)w=C.bOl(d,e)
+return w==null?C.bPY(d,e,f):w},
+bOI(d,e){var w,v,u,t,s,r,q,p,o,n,m,l,k,j,i,h,g=null
+for(w=0;w<5;++w){v=B.apz[w].a
+u=v[0]
+t=v[1]
+s=v[2]
+r=v[3]
+q=v[4]
+p=v[5]
+if(!(d.a6(s,!0)!=null||d.a3(r,!0)!=null))continue
+if(d.b.length>7)v=!(d.a6("khi n\xe0o|ng\xe0y n\xe0o|ng\xe0y m\u1ea5y|ng\xe0y bao nhi\xeau|bao gi\u1edd|m\u1ea5y h\xf4m n\u1eefa|m\u1ea5y ng\xe0y n\u1eefa|bao nhi\xeau ng\xe0y n\u1eefa|c\xf2n bao nhi\xeau ng\xe0y|c\xf2n m\u1ea5y ng\xe0y|bao l\xe2u n\u1eefa|r\u01a1i v\xe0o|th\xe1ng m\u1ea5y|th\xe1ng n\xe0o|h\xf4m n\xe0o|ng\xe0y d\u01b0\u01a1ng|d\u01b0\u01a1ng l\u1ecbch|l\xe0 ng\xe0y|m\xf9ng m\u1ea5y|l\xfac n\xe0o|th\u1ee9 m\u1ea5y|m\u1ea5y d\u01b0\u01a1ng|m\u1ea5y|ng\xe0y",!0)!=null||d.a3(y.c,!0)!=null)
+else v=!1
+if(v)return g
+o=A.bA(A.ao(e),A.a1(e),A.ab(e),0,0,0,0,0)
+n=C.VE(d,e)
+v=n==null
+m=C.pG(q,p,v?A.ao(e)-1:n)
+l=A.ao(e)
+k=o.a
+j=o.b
+while(!0){if(v){i=!0
+if(m!=null){h=m.a
+if(h>=k)i=h===k&&m.b<j}}else i=!1
+if(!i)break
+m=C.pG(q,p,l);++l}if(m==null)return g
+v=""+q
+k=p===12?"Ch\u1ea1p":""+p
+k=u+", ng\xe0y "+v+" th\xe1ng "+k+" \xe2m l\u1ecbch, l\xe0 "+C.te(m)+"."
+v=t+", day "+v+" of lunar month "+p+", is "+C.te(m)+"."
+j=$.d().a===D.b
+v=j?v:k
+return new C.bH(v,g,"/handbook",D.p,B.a1,j?B.fq:B.fr,g,g,g)}return g},
+bNe(d,a0){var w,v,u,t,s,r,q,p,o,n,m,l=null,k=" of lunar month ",j="/handbook",i=D.c.L(d.b," "),h=d.a6("\xe2m l\u1ecbch|\xe2m|ng\xe0y \xe2m|l\u1ecbch \xe2m",!0)!=null||d.a3("lunar|lunar calendar",!0)!=null,g=A.a7("r\u1eb1m|ram ",!0,!1,!1),f=g.b.test(i),e=A.a7("(?:ng\xe0y |m\xf9ng |m\u1ed3ng |ngay |mung )?(\\d{1,2}|r\u1eb1m|ram)(?: th\xe1ng| thang|) (\\d{1,2}|gi\xeang|ch\u1ea1p|gieng|chap|t\u01b0)(?= |$)",!0,!1,!1).dd(i)
+if(e!=null)g=(h||f||B.Hz.aj(e.b[2]))&&d.a6("d\u01b0\u01a1ng l\u1ecbch l\xe0|d\u01b0\u01a1ng l\xe0",!1)==null
+else g=!1
+if(g){g=e.b
+w=g[1]
+w.toString
+v=A.h3(w,l)
+if(v==null)v=15
+w=g[2]
+w.toString
+u=A.h3(w,l)
+if(u==null){g=B.Hz.h(0,g[2])
+g.toString
+u=g}g=!1
+if(v>=1)if(v<=30)if(u>=1)if(u<=12)g=d.a6("khi n\xe0o|ng\xe0y n\xe0o|ng\xe0y m\u1ea5y|ng\xe0y bao nhi\xeau|bao gi\u1edd|m\u1ea5y h\xf4m n\u1eefa|m\u1ea5y ng\xe0y n\u1eefa|bao nhi\xeau ng\xe0y n\u1eefa|c\xf2n bao nhi\xeau ng\xe0y|c\xf2n m\u1ea5y ng\xe0y|bao l\xe2u n\u1eefa|r\u01a1i v\xe0o|th\xe1ng m\u1ea5y|th\xe1ng n\xe0o|h\xf4m n\xe0o|ng\xe0y d\u01b0\u01a1ng|d\u01b0\u01a1ng l\u1ecbch|l\xe0 ng\xe0y|m\xf9ng m\u1ea5y|l\xfac n\xe0o|th\u1ee9 m\u1ea5y|m\u1ea5y d\u01b0\u01a1ng|d\u01b0\u01a1ng",!0)!=null||d.a3(y.c,!0)!=null
+if(g){t=A.bA(A.ao(a0),A.a1(a0),A.ab(a0),0,0,0,0,0)
+s=C.bhx(t).a[3]
+r=C.VE(d,a0)
+g=r==null
+q=C.pG(v,u,g?s:r)
+if(g)g=q==null||q.f4(t)
+else g=!1
+if(g)q=C.pG(v,u,s+1)
+if(q==null)return l
+g=v===15?"R\u1eb1m":"Ng\xe0y "+v
+if(u===1)w="Gi\xeang"
+else w=u===12?"Ch\u1ea1p":""+u
+w=g+" th\xe1ng "+w+" \xe2m l\u1ecbch l\xe0 "+C.te(q)+"."
+g="Day "+v+k+u+" is "+C.te(q)+"."
+p=$.d().a===D.b
+g=p?g:w
+return new C.bH(g,l,j,D.p,B.a1,p?B.fq:B.fr,l,l,l)}}if(h)g=!(d.a6("h\xf4m nay|mai|ng\xe0y mai|m\u1ea5y|ng\xe0y m\u1ea5y|bao nhi\xeau|l\xe0 ng\xe0y",!0)!=null||d.a3("today|tomorrow|what|date",!0)!=null)
+else g=!0
+if(g)return l
+if(d.a6("l\u1ec5|h\u1ed9i|l\u1ec5 h\u1ed9i|khao l\u1ec1|\u0111ua thuy\u1ec1n|t\u1ecfi|t\u1ebft",!0)!=null||d.a3("festival|festivals|garlic|ceremony|race|new year|tet",!0)!=null)return l
+q=C.VK(d,a0)
+if(q==null)q=A.bA(A.ao(a0),A.a1(a0),A.ab(a0),0,0,0,0,0)
+g=C.te(q)[0]
+w=D.d.bT(C.te(q),1)
+p=C.bhx(q).a
+o=p[0]
+n=p[2]
+if(n===1)n="Gi\xeang"
+else n=n===12?"Ch\u1ea1p":""+n
+m=p[1]?" nhu\u1eadn":""
+m=g.toUpperCase()+w+" l\xe0 ng\xe0y "+o+" th\xe1ng "+n+m+" n\u0103m "+C.beO(p[3])+"."
+n=C.te(q)
+o=p[0]
+w=p[2]
+g=p[1]?" (leap)":""
+p=n+" is day "+o+k+w+g+", year "+C.beO(p[3])+"."
+g=$.d().a===D.b
+w=g?p:m
+return new C.bH(w,l,j,D.p,B.a1,g?B.fq:B.fr,l,l,l)},
+bPL(d,a0){var w,v,u,t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e=null
+if(!(d.a6("t\u1ebft|t\u1ebft nguy\xean \u0111\xe1n|t\u1ebft \xe2m|m\xf9ng|m\u1ed3ng",!0)!=null||d.a3("tet|lunar new year",!0)!=null)||d.a6("t\u1ebft d\u01b0\u01a1ng|t\u1ebft t\xe2y|trung thu|\u0111oan ng\u1ecd|\u0111ua thuy\u1ec1n|d\u1ed3i b\xf2ng|khao l\u1ec1",!0)!=null||d.a3("mid autumn|boat race",!0)!=null)return e
+w=A.bA(A.ao(a0),A.a1(a0),A.ab(a0),0,0,0,0,0)
+v=A.a7("(?:m\xf9ng|m\u1ed3ng|mung|mong|day) (\\d{1,2})",!0,!1,!1).dd(D.c.L(d.b," "))
+u=v==null
+if(!u)t=d.a6("c\xf3 g\xec|ch\u01a1i g\xec|l\u1ec5 g\xec|l\xe0m g\xec",!0)!=null||d.a3("what is on|what to do|what happens",!0)!=null
+else t=!1
+s=!t
+if(s)r=!(d.a6(y.l,!0)!=null||d.a3(y.c,!0)!=null)
+else r=!1
+if(r)return e
+if(u)q=1
+else{u=v.b[1]
+u.toString
+q=A.cw(u,e)}if(q<1||q>15)return e
+p=C.VE(d,a0)
+if(p==null)p=A.ao(w)
+u=C.pG(q,1,p)
+u.toString
+if(C.VE(d,a0)==null&&u.f4(w)){++p
+u=C.pG(q,1,p)
+u.toString
+o=u}else o=u
+n=D.h.aM(o.cS(w).a,864e8)
+u=A.a([],x.P)
+for(m=0;m<6;++m){l=B.u5[m]
+if(l.a[4]===1)u.push(l)}r=""+q
+k="M\xf9ng "+r+" T\u1ebft "+C.beO(p)+" l\xe0 "+C.te(o)+"."
+r="Day "+r+" of T\u1ebft "+C.beO(p)+" is "+C.te(o)+"."
+j=$.d()
+i=j.a===D.b
+r=i?r:k
+if(n>0&&n<400){k=""+n
+h=" C\xf2n "+k+" ng\xe0y n\u1eefa."
+k=" That is "+k+" days from now."
+k=i?k:h}else k=""
+if(q!==1&&s)u=""
+else{s=i?"On the island at T\u1ebft":"D\u1ecbp n\xe0y \u0111\u1ea3o c\xf3"
+i=A.a([],x.s)
+for(h=u.length,m=0;m<u.length;u.length===h||(0,A.z)(u),++m){l=u[m]
+g=l.a
+f=g[6]
+g=g[0]
+g=j.a===D.b?g:f
+i.push("\u2022 "+g+": "+C.bbp(l,p))}u="\n\n"+s+":\n\n"+D.c.L(i,"\n")}s=j.a===D.b
+j=s?"T\u1ebft falls in the rough sea season and ferries may stop for days. Leave spare days for the trip back.":"T\u1ebft r\u01a1i v\xe0o m\xf9a bi\u1ec3n \u0111\u1ed9ng, t\xe0u c\xf3 th\u1ec3 d\u1eebng nhi\u1ec1u ng\xe0y. N\xean \u0111\u1ec3 d\u01b0 ng\xe0y v\u1ec1."
+i=s?"Tet":"d\u1ecbp T\u1ebft"
+s=s?B.fq:B.fr
+return new C.bH(r+k+u,j,"/handbook",D.p,B.a1,s,i,e,e)},
+bNQ(d,e){var w,v,u,t,s,r,q,p,o,n,m,l,k,j=null
+if(!(d.a6(y.l,!0)!=null||d.a3(y.c,!0)!=null))return j
+w=A.a([],x.P)
+for(v=0;v<6;++v){u=B.u5[v]
+t=u.a
+s=t[2]
+t=t[3]
+if(d.a6(s,!0)!=null||d.a3(t,!0)!=null)w.push(u)}if(w.length===0)return j
+r=A.bA(A.ao(e),A.a1(e),A.ab(e),0,0,0,0,0)
+q=D.c.gX(w)
+p=C.VE(d,e)
+if(p==null)p=C.bhx(r).a[3]
+if(C.VE(d,e)==null){t=q.a
+t=C.pG(t[5],t[4],p).f4(r)}else t=!1
+if(t)++p
+t=""+p
+s="Ng\xe0y l\u1ec5 n\u0103m "+t+", t\xednh theo \xe2m l\u1ecbch:\n\n"
+t="Dates in "+t+", set by the lunar calendar:\n\n"
+o=$.d()
+t=o.a===D.b?t:s
+s=A.a([],x.s)
+for(n=w.length,v=0;v<w.length;w.length===n||(0,A.z)(w),++v){u=w[v]
+m=u.a
+l=m[6]
+m=m[0]
+m=o.a===D.b?m:l
+l=C.bbp(u,p)
+k=o.a===D.b?"which is":"t\u1ee9c"
+s.push("\u2022 "+m+": "+l+", "+k+" "+C.bvK(u))}w=D.c.L(s,"\n")
+s=o.a===D.b
+o=s?y.Q:y.f
+n=s?"festivals":"l\u1ec5 h\u1ed9i"
+s=s?B.fq:B.fr
+return new C.bH(t+w,o,"/handbook",D.p,B.a1,s,n,j,j)},
+bOl(a1,a2){var w,v,u,t,s,r,q,p,o,n,m,l,k,j,i,h=null,g=y.f,f=y.Q,e="festivals",d="/handbook",a0={}
+if(!(a1.a6("l\u1ec5|l\u1ec5 h\u1ed9i|l\u1ec5 g\xec|ng\xe0y l\u1ec5|h\u1ed9i|s\u1ef1 ki\u1ec7n|l\u1ec5 n\xe0o",!0)!=null||a1.a3(y.G,!0)!=null))return h
+w=A.a7("(?:th\xe1ng|thang) (\\d{1,2})(?! ?\\d)",!0,!1,!1).dd(D.c.L(a1.b," "))
+if(w==null)if(a1.a6("th\xe1ng n\xe0y",!0)!=null||a1.a3("this month",!0)!=null){v=A.a1(a2)
+u=v}else{v=a1.a6("th\xe1ng sau|th\xe1ng t\u1edbi",!0)!=null||a1.a3("next month",!0)!=null?D.h.Y(A.a1(a2),12)+1:0
+u=v}else{v=w.b[1]
+v.toString
+u=A.cw(v,h)}a0.a=u
+v=u===0?a0.a=D.c.nc(D.fp,new C.ba9(a1))+1:u
+if(v<1||v>12)return h
+t=a1.a6("\xe2m l\u1ecbch|\xe2m",!0)!=null||a1.a3("lunar",!0)!=null
+v=C.byn(a2)
+s=A.J(v).i("C<1>")
+r=A.W(new A.C(v,new C.baa(a0,t),s),!0,s.i("E.E"))
+q=A.aA(x.N)
+s=A.a([],x.s)
+for(v=r.length,p=0;p<v;++p){o=r[p]
+n=o.b
+m=n.a
+if(q.H(0,m[6])){l=m[6]
+m=m[0]
+m=$.d().a===D.b?m:l
+s.push("\u2022 "+m+": "+C.bbp(n,o.c)+" ("+C.bvK(n)+")")}}v=a0.a
+n=""+v
+m=t?" \xe2m l\u1ecbch":""
+k="Th\xe1ng "+n+m
+j=t?"Lunar month "+n:D.fp[v-1]
+v=$.d()
+n=v.a===D.b
+if(n)k=j
+if(s.length!==0){n=n?"has":"c\xf3"
+s=D.c.L(s,"\n")
+v=v.a===D.b
+m=v?f:g
+l=v?e:"l\u1ec5 h\u1ed9i"
+v=v?B.fq:B.fr
+return new C.bH(k+" "+n+":\n\n"+s,m,d,D.p,B.a1,v,l,h,h)}s=k+" m\xecnh ch\u01b0a th\u1ea5y l\u1ec5 h\u1ed9i l\u1edbn n\xe0o c\u1ee7a \u0111\u1ea3o."
+m="I know of no big island festival in "+k+"."
+if(n)s=m
+n=n?"Coming up":"S\u1eafp t\u1edbi c\xf3"
+m=C.bvQ(a2)
+v=v.a===D.b
+l=v?f:g
+i=v?e:"l\u1ec5 h\u1ed9i"
+v=v?B.fq:B.fr
+return new C.bH(s+"\n\n"+n+":\n\n"+m,l,d,D.p,B.a1,v,i,h,h)},
+bvQ(d){var w=C.byn(d)
+w=A.ca(w,0,A.cP(4,"count",x.S),A.J(w).c)
+return new A.a0(w,new C.bb_(),w.$ti.i("a0<az.E,h>")).L(0,"\n")},
+bPY(d,e,f){var w,v,u,t,s,r,q,p,o,n,m
+if(d.a6("l\u1ec5|l\u1ec5 h\u1ed9i|l\u1ec5 g\xec|ng\xe0y l\u1ec5|h\u1ed9i|s\u1ef1 ki\u1ec7n|l\u1ec5 n\xe0o|ho\u1ea1t \u0111\u1ed9ng g\xec",!0)!=null||d.a3(y.G,!0)!=null)w=!(d.a6("s\u1eafp t\u1edbi|s\u1eafp|t\u1edbi \u0111\xe2y|s\u1eafp di\u1ec5n ra|g\u1ea7n nh\u1ea5t|d\u1ecbp t\u1edbi|s\u1ef1 ki\u1ec7n|th\u1eddi gian t\u1edbi|\u0111ang c\xf3|h\xf4m nay|tu\u1ea7n n\xe0y|cu\u1ed1i tu\u1ea7n",!0)!=null||d.a3("upcoming|next|coming|soon|event|events|today|this week",!0)!=null)
+else w=!0
+if(w)return null
+w=A.a([],x.a)
+for(v=J.ai(f),u=e.a,t=e.b;v.q();){s=v.gE()
+if(s.d==="event"){r=s.e
+q=r.a
+if(q<=u)p=q===u&&r.b>t
+else p=!0
+r=!p&&D.h.aM(t-r.b+1000*(u-q),864e8)<=45}else r=!1
+if(r)w.push(s)}o=A.ca(w,0,A.cP(2,"count",x.S),x.F).cq(0)
+w=$.d()
+v=w.a===D.b?"Coming up on the island":"L\u1ec5 h\u1ed9i s\u1eafp t\u1edbi tr\xean \u0111\u1ea3o"
+u=C.bvQ(e)
+if(o.length===0)w=""
+else{w=w.a===D.b?"In the news":"B\xe1o v\u1eeba \u0111\u01b0a"
+t=A.a([],x.s)
+for(s=o.length,n=0;n<o.length;o.length===s||(0,A.z)(o),++n){m=o[n]
+t.push("\u2022 "+m.a+" ("+m.c+")")}w="\n\n"+w+":\n\n"+D.c.L(t,"\n")}t=$.d().a===D.b?y.Q:y.f
+s=A.a([],x.s)
+for(r=o.length,n=0;n<o.length;o.length===r||(0,A.z)(o),++n)s.push(o[n].b)
+r=$.d().a===D.b
+q=r?B.fq:B.fr
+r=r?"festivals":"l\u1ec5 h\u1ed9i"
+return new C.bH(v+":\n\n"+u+w,t,"/handbook",s,B.a1,q,r,null,null)},
+bhH:function bhH(){},
+ba9:function ba9(d){this.a=d},
+baa:function baa(d,e){this.a=d
+this.b=e},
+bb_:function bb_(){},
+bQQ(a1,a2,a3,a4){var w,v,u,t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,a0=A.aA(x.Q)
 for(w=a1.length,v=0;u=a1.length,v<u;a1.length===w||(0,A.z)(a1),++v)a0.H(0,a1[v].a)
 t=u+a4.length>2?2:3
 w=x.E
 u=A.a([],w)
-for(s=A.cY(a1,0,x.Y),r=J.aj(s.a),s=s.b,q=new A.cJ(r,s);q.q();){p=q.c
-p=p>=0?new A.d(s+p,r.gE()):A.a1(A.b7())
+for(s=A.cU(a1,0,x.Y),r=J.ai(s.a),s=s.b,q=new A.cC(r,s);q.q();){p=q.c
+p=p>=0?new A.c(s+p,r.gE()):A.a2(A.b5())
 o=p.a
 n=A.a([],w)
 for(m=a4.length,v=0;v<a4.length;a4.length===m||(0,A.z)(a4),++v){l=a4[v]
-if(l.a===o)n.push(l.b)}D.c.u(n,B.bOq(p.b,a2,a3,a0,t))
+if(l.a===o)n.push(l.b)}D.c.u(n,C.bPy(p.b,a2,a3,a0,t))
 D.c.u(u,n)}for(w=a4.length,v=0;v<a4.length;a4.length===w||(0,A.z)(a4),++v){l=a4[v]
 if(l.a>=a1.length)u.push(l.b)}w=x.d4
-s=A.W(new A.D(u,new B.bbZ(),w),!0,x.c9)
-D.c.u(s,new A.D(u,new B.bc_(),w))
+s=A.W(new A.C(u,new C.bcN(),w),!0,x.c9)
+D.c.u(s,new A.C(u,new C.bcO(),w))
 w=x.S
-k=A.cz(s,0,A.da(5,"count",w),A.K(s).c).cV(0)
-j=a2.gJl()
+k=A.ca(s,0,A.cP(5,"count",w),A.J(s).c).cq(0)
+j=a2.gJm()
 s=x.N
 u=A.aA(s)
 for(r=k.length,v=0;v<k.length;k.length===r||(0,A.z)(k),++v){q=k[v].f
 if(q!=null)u.H(0,q)}r=x.s
 i=A.a([],r)
 for(o=0;o<3;++o)for(q=k.length,v=0;v<k.length;k.length===q||(0,A.z)(k),++v){p=k[v].d
-if(o<p.length&&!D.c.n(i,p[o]))i.push(p[o])}h=a2.gxN()
-q=a0.jN(C.aOt)
+if(o<p.length&&!D.c.n(i,p[o]))i.push(p[o])}h=a2.gxP()
+q=a0.jQ(B.aTe)
 g=q.gc8(q)
 q=x.U
 p=g?3:4
-q=A.v5(new A.D(i,new B.bc0(),q),p,q.i("C.E"))
-f=A.W(q,!0,A.y(q).i("C.E"))
-if(g)if(a0.n(0,C.eX)||a0.n(0,C.fq))D.c.jb(f,0,h)
+q=A.vc(new A.C(i,new C.bcP(),q),p,q.i("E.E"))
+f=A.W(q,!0,A.y(q).i("E.E"))
+if(g)if(a0.n(0,B.eX)||a0.n(0,B.eY))D.c.iP(f,0,h)
 else D.c.H(f,h)
 e=D.c.gN(k)
 r=A.a([],r)
-if(j.length!==0){q="Chuy\u1ebfn c\u1ee7a b\u1ea1n: "+D.c.P(j,", ")+"."
-p="Your trip: "+D.c.P(j,", ")+"."
-r.push($.c().a===D.b?p:q)}for(q=k.length,v=0;v<k.length;k.length===q||(0,A.z)(k),++v){d=k[v]
-r.push("# "+d.b+"\n"+d.c)}r=D.c.P(r,"\n\n")
-u=u.a===0?null:u.P(0," ")
-q=A.cu(f)
-p=A.cz(f,1,null,A.K(f).c).cV(0)
+if(j.length!==0){q="Chuy\u1ebfn c\u1ee7a b\u1ea1n: "+D.c.L(j,", ")+"."
+p="Your trip: "+D.c.L(j,", ")+"."
+r.push($.d().a===D.b?p:q)}for(q=k.length,v=0;v<k.length;k.length===q||(0,A.z)(k),++v){d=k[v]
+r.push("# "+d.b+"\n"+d.c)}r=D.c.L(r,"\n\n")
+u=u.a===0?null:u.L(0," ")
+q=A.cy(f)
+p=A.ca(f,1,null,A.J(f).c).cq(0)
 n=A.a([],x.n)
 for(m=k.length,v=0;v<k.length;k.length===m||(0,A.z)(k),++v)D.c.u(n,k[v].e)
-n=B.bO3(n)
-n=A.cz(n,0,A.da(2,"count",w),A.K(n).c).cV(0)
+n=C.bPb(n)
+n=A.ca(n,0,A.cP(2,"count",w),A.J(n).c).cq(0)
 s=A.aA(s)
 for(o=0;o<2;++o)for(w=k.length,v=0;v<k.length;k.length===w||(0,A.z)(k),++v){m=k[v].x
-if(o<m.length&&!a0.n(0,C.arN.h(0,m[o])))s.H(0,m[o])}a0=A.v5(s,4,s.$ti.c)
-return new B.c8(r,u,q,p,n,A.W(a0,!0,A.y(a0).i("C.E")),e.r,e.w,null)},
-bO3(d){var w,v,u,t=A.F(x.N,x.bb)
+if(o<m.length&&!a0.n(0,B.au4.h(0,m[o])))s.H(0,m[o])}a0=A.vc(s,4,s.$ti.c)
+return new C.bH(r,u,q,p,n,A.W(a0,!0,A.y(a0).i("E.E")),e.r,e.w,null)},
+bPb(d){var w,v,u,t=A.F(x.N,x.bb)
 for(w=d.length,v=0;v<d.length;d.length===w||(0,A.z)(d),++v){u=d[v]
 t.p(0,u.b,u)}t=t.gb1()
-return A.W(t,!0,A.y(t).i("C.E"))},
-bOq(a1,a2,a3,a4,a5){var w,v,u,t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,a0=null
-switch(a1.a.a){case 1:w=B.bLC(a1,a2,a4)
+return A.W(t,!0,A.y(t).i("E.E"))},
+bPy(a1,a2,a3,a4,a5){var w,v,u,t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,a0=null
+switch(a1.a.a){case 1:w=C.bMG(a1,a2,a4)
 break
 case 0:v=a3.b
 u=a3.a
-t=B.blc(u,v)
-s=B.bll(t)
+t=C.bm2(u,v)
+s=C.bmb(t)
 w=a1.b
-r=B.agY(w,v)
+r=C.VK(w,v)
 q=r==null?a2.f:r
 if(q==null)if(t.length===0)q=a0
 else{u.toString
-r=B.bNY(u,v)
-q=r}p=A.a(B.bw2(u,q,B.blg(w),v).split("\n\n"),x.s)
-w=$.c()
+r=C.bP5(u,v)
+q=r}p=A.a(C.bx0(u,q,C.bm6(w),v).split("\n\n"),x.s)
+w=$.d()
 r=w.a===D.b?"Ferry between Sa K\u1ef3 and L\xfd S\u01a1n":"T\xe0u Sa K\u1ef3 \u2013 L\xfd S\u01a1n"
 o=x.N
-o=A.W(A.cz(p,0,A.da(p.length-1,"count",x.S),o),!0,o)
-if(a1.e){n=A.cu(t)
+o=A.W(A.ca(p,0,A.cP(p.length-1,"count",x.S),o),!0,o)
+if(a1.e){n=A.cy(t)
 m=n==null?a0:n.f
 if(m!=null){n=m.length!==0
 l=m}else{l=a0
 n=!1}if(n){n="\u0110i kho\u1ea3ng "+A.j(l)+"."
-k="It takes about "+D.c.gN(t).gabr()+"."
+k="It takes about "+D.c.gN(t).gabt()+"."
 o.push(w.a===D.b?k:n)}}if(a1.c){if(s==null)n=w.a===D.b?"The port schedule has no fares right now.":"L\u1ecbch c\u1ea3ng l\xfac n\xe0y kh\xf4ng ghi gi\xe1 v\xe9."
 else{n=s.b
 k=s.a
 j=n===k
-i=j?A.aX(n):A.aX(n)+" \u2013 "+A.aX(k)
+i=j?A.aY(n):A.aY(n)+" \u2013 "+A.aY(k)
 h=n*2
 g=k*2
 f=h===g
-e=f?A.aX(h):A.aX(h)+" \u2013 "+A.aX(g)
+e=f?A.aY(h):A.aY(h)+" \u2013 "+A.aY(g)
 e="V\xe9 ng\u01b0\u1eddi l\u1edbn "+i+" m\u1ed9t l\u01b0\u1ee3t, kh\u1ee9 h\u1ed3i "+e+"."
-n=j?A.aX(n):A.aX(n)+" \u2013 "+A.aX(k)
-k=f?A.aX(h):A.aX(h)+" \u2013 "+A.aX(g)
+n=j?A.aY(n):A.aY(n)+" \u2013 "+A.aY(k)
+k=f?A.aY(h):A.aY(h)+" \u2013 "+A.aY(g)
 k="An adult ticket is "+n+" one way, "+k+" return."
-n=w.a===D.b?k:e}o.push(n)}o=D.c.P(o,"\n")
-n=A.a([B.vO()],x.n)
+n=w.a===D.b?k:e}o.push(n)}o=D.c.L(o,"\n")
+n=A.a([C.j6()],x.n)
 w=w.a===D.b
 k=w?y.n:y.J
 j=w?"ferry":"l\u1ecbch t\xe0u"
-w=w?C.a8a:C.aj5
-w=A.a([new B.hT(a1.d,r,o,C.ald,n,k,j,a0,w)],x.E)
+w=w?B.a8N:B.akD
+w=A.a([new C.hX(a1.d,r,o,B.an_,n,k,j,a0,w)],x.E)
 break
-case 2:w=A.a([B.bOy(a1,a2,a5)],x.E)
+case 2:w=A.a([C.bPG(a1,a2,a5)],x.E)
 break
-case 3:w=A.a([B.buK("eat",a1,a5)],x.E)
+case 3:w=A.a([C.bvF("eat",a1,a5)],x.E)
 break
-case 4:w=A.a([B.bOL(a1,a4,a5)],x.E)
+case 4:w=A.a([C.bPU(a1,a4,a5)],x.E)
 break
-case 5:w=A.a([B.buK("bike",a1,a5)],x.E)
+case 5:w=A.a([C.bvF("bike",a1,a5)],x.E)
 break
-case 6:w=A.a([B.bOr(a1,a2)],x.E)
+case 6:w=A.a([C.bPz(a1,a2)],x.E)
 break
-case 7:d=B.bm1(a3.c,a1.b,a3.b)
-w=$.c().a===D.b?"Weather":"Th\u1eddi ti\u1ebft"
+case 7:d=C.bmS(a3.c,a1.b,a3.b)
+w=$.d().a===D.b?"Weather":"Th\u1eddi ti\u1ebft"
 r=d.f
-r=A.a([new B.hT(a1.d,w,A.bt(d.a,"\n\n","\n"),C.ala,C.ak,d.b,d.r,a0,A.cz(r,0,A.da(1,"count",x.S),A.K(r).c).cV(0))],x.E)
+r=A.a([new C.hX(a1.d,w,A.bv(d.a,"\n\n","\n"),B.amW,B.a1,d.b,d.r,a0,A.ca(r,0,A.cP(1,"count",x.S),A.J(r).c).cq(0))],x.E)
 w=r
 break
-case 8:w=$.c()
+case 8:w=$.d()
 r=w.a===D.b?"Trip plan":"L\u1ecbch tr\xecnh"
 o="App x\u1ebfp \u0111\u01b0\u1ee3c l\u1ecbch"+(a2.gF(0)==null?"":" "+A.j(a2.gF(0)))+" theo gi\u1edd t\xe0u v\xe0 s\u1edf th\xedch c\u1ee7a b\u1ea1n. B\u1ea5m n\xfat b\xean d\u01b0\u1edbi, ch\u1ecdn ng\xe0y \u0111i l\xe0 xong."
 n=a2.gF(0)
 n="The app can plan "+(n==null?"your trip":n)+" around the ferry times and what you like. Tap the button below and choose your dates."
 if(w.a===D.b)o=n
-n=A.a([a2.gxN()],x.s)
+n=A.a([a2.gxP()],x.s)
 w=w.a===D.b
 k=w?"itinerary":"l\u1ecbch tr\xecnh"
-r=A.a([new B.hT(!0,r,o,n,C.ak,a0,k,a0,w?C.ab8:C.anp)],x.E)
+r=A.a([new C.hX(!0,r,o,n,B.a1,a0,k,a0,w?B.ac0:B.app)],x.E)
 w=r
 break
-case 9:w=A.a([B.bT9(a2,a3,a4.n(0,C.bV)||a1.f===!0)],x.E)
+case 9:w=A.a([C.bUo(a2,a3,a4.n(0,B.bV)||a1.f===!0)],x.E)
 break
 default:w=a0}return w},
-bLC(d,e,f){var w,v,u,t,s,r,q,p,o="Bi\u1ec3n \u0111\u1ed9ng th\xec ca n\xf4 ngh\u1ec9.",n="Boats stop when the sea is rough.",m=e.r===!0,l=f.n(0,C.iZ)?null:B.bvV(m),k=$.c(),j=k.a===D.b,i=j?"Boat to \u0110\u1ea3o B\xe9":"Ca n\xf4 sang \u0110\u1ea3o B\xe9"
+bMG(d,e,f){var w,v,u,t,s,r,q,p,o="Bi\u1ec3n \u0111\u1ed9ng th\xec ca n\xf4 ngh\u1ec9.",n="Boats stop when the sea is rough.",m=e.r===!0,l=f.n(0,B.j2)?null:C.bwT(m),k=$.d(),j=k.a===D.b,i=j?"Boat to \u0110\u1ea3o B\xe9":"Ca n\xf4 sang \u0110\u1ea3o B\xe9"
 j=j?"It leaves from B\u1ebfn \u0110\xecnh port on the main island and takes about 30 minutes. The app has no fixed times, so ask at the pier the day before.":"\u0110i t\u1eeb c\u1ea3ng B\u1ebfn \u0110\xecnh tr\xean \u0110\u1ea3o L\u1edbn, kho\u1ea3ng 30 ph\xfat. App ch\u01b0a c\xf3 gi\u1edd ch\u1ea1y c\u1ed1 \u0111\u1ecbnh, b\u1ea1n h\u1ecfi \u1edf b\u1ebfn t\u1eeb h\xf4m tr\u01b0\u1edbc."
 w=x.n
-v=A.a([B.GM()],w)
+v=A.a([C.GV()],w)
 if(m){k=k.a
 u=k===D.b
 t=u?n:o
@@ -158,43 +599,43 @@ s=u
 u=k
 k=s}u=u===D.b
 t=u?"how do I get to":"\u0111\u01b0\u1eddng \u0111i th\u1ebf n\xe0o"
-r=u?C.alC:C.aeP
-q=new B.hT(d.d,i,j,C.B_,v,k,"\u0110\u1ea3o B\xe9",t,r)
+r=u?B.anq:B.ag7
+q=new C.hX(d.d,i,j,B.Bm,v,k,"\u0110\u1ea3o B\xe9",t,r)
 if(!d.c)return A.a([q],x.E)
 k=l==null
 if(k)j=u?"Boat fare":"Gi\xe1 v\xe9 ca n\xf4"
 else j=u?"Boat fare, not the tour price":"Gi\xe1 v\xe9 ca n\xf4, kh\xe1c gi\xe1 tour"
-i=A.a([B.bl2(e.b)],x.s)
+i=A.a([C.blW(e.b)],x.s)
 if(!k)i.push(l)
-p=new B.hT(!0,j,D.c.P(i,"\n"),C.B_,A.a([B.GM()],w),null,"\u0110\u1ea3o B\xe9",null,D.p)
+p=new C.hX(!0,j,D.c.L(i,"\n"),B.Bm,A.a([C.GV()],w),null,"\u0110\u1ea3o B\xe9",null,D.p)
 k=d.b
-k=k.an(y.Q,!0)!=null||k.am(y.y,!0)!=null||d.e
+k=k.a6(y.g,!0)!=null||k.a3(y.y,!0)!=null||d.e
 j=x.E
 return k?A.a([q,p],j):A.a([p,q],j)},
-bNY(d,e){var w,v,u,t,s,r,q,p=A.cN(e)
+bP5(d,e){var w,v,u,t,s,r,q,p=A.cQ(e)
 for(w=d.f,v=w.length,u=0;u<w.length;w.length===v||(0,A.z)(w),++u){t=w[u]
 s=t.a
 r=s===p
 if(r)q=0
 else q=s<p?-1:1
-if(q<0||d.jt(s,p)!==D.eK||t.c.length===0)continue
-if(r&&A.d7(e)>=15)continue
-return A.dT(s)}return null},
-bOy(d,e,a0){var w,v,u,t,s,r,q,p,o,n,m,l,k,j,i,h,g="stay",f=d.f
+if(q<0||d.jx(s,p)!==D.eL||t.c.length===0)continue
+if(r&&A.d9(e)>=15)continue
+return A.dQ(s)}return null},
+bPG(d,e,a0){var w,v,u,t,s,r,q,p,o,n,m,l,k,j,i,h,g="stay",f=d.f
 if(f==null)f=e.r
 w=d.b
-v=w.an("d\u01b0\u1edbi|t\u1ea7m|kho\u1ea3ng|kh\xf4ng qu\xe1|t\u1ed1i \u0111a",!0)!=null||w.am("under|below|less than|around|about",!0)!=null?B.ahb(w.a):null
-u=B.ah0(g,w,f,v)
+v=w.a6("d\u01b0\u1edbi|t\u1ea7m|kho\u1ea3ng|kh\xf4ng qu\xe1|t\u1ed1i \u0111a",!0)!=null||w.a3("under|below|less than|around|about",!0)!=null?C.aht(w.a):null
+u=C.ahi(g,w,f,v)
 w=x.S
 t=A.F(x.N,w)
-for(s=u.a,r=x.J,q=A.cY(s[0],0,r),p=J.aj(q.a),q=q.b,o=new A.cJ(p,q);o.q();){n=o.c
-n=n>=0?new A.d(q+n,p.gE()):A.a1(A.b7())
+for(s=u.a,r=x.J,q=A.cU(s[0],0,r),p=J.ai(q.a),q=q.b,o=new A.cC(p,q);o.q();){n=o.c
+n=n>=0?new A.c(q+n,p.gE()):A.a2(A.b5())
 t.p(0,n.b.a,n.a)}r=A.W(s[0],!0,r)
-D.c.c5(r,new B.bb4(d,v,t))
+D.c.c0(r,new C.bbv(d,v,t))
 m=r.length-a0
 l=e.b
 if(l==null)l=0
-t=$.c()
+t=$.d()
 q=t.a===D.b
 p=q?"Places to sleep":"Ch\u1ed7 ng\u1ee7"
 if(f==null)q=""
@@ -203,41 +644,41 @@ n=f?" on \u0110\u1ea3o B\xe9":" on the main island"
 q=q?n:o}o=x.s
 n=A.a([],o)
 k=s[2]
-if(k.length!==0){k="App ch\u01b0a ghi n\u01a1i n\xe0o "+D.c.P(k,", ")+"."
-s="The app has no stay listed "+D.c.P(s[2],", ")+"."
+if(k.length!==0){k="App ch\u01b0a ghi n\u01a1i n\xe0o "+D.c.L(k,", ")+"."
+s="The app has no stay listed "+D.c.L(s[2],", ")+"."
 n.push(t.a===D.b?s:k)}if(r.length===0)n.push(t.a===D.b?"The app has no place like that yet. See the full list.":"App ch\u01b0a c\xf3 n\u01a1i n\xe0o nh\u01b0 b\u1ea1n c\u1ea7n. B\u1ea1n xem danh s\xe1ch \u0111\u1ea7y \u0111\u1ee7.")
 else{s=A.a([],o)
-j=B.bwy(u)
+j=C.bxw(u)
 if(j.length!==0){k="N\u01a1i ghi l\xe0 "+j+":"
 i="Listed "+j+":"
-s.push(t.a===D.b?i:k)}w=A.cz(r,0,A.da(a0,"count",w),A.K(r).c)
-D.c.u(s,new A.a0(w,B.bl6(),w.$ti.i("a0<az.E,h>")))
+s.push(t.a===D.b?i:k)}w=A.ca(r,0,A.cP(a0,"count",w),A.J(r).c)
+D.c.u(s,new A.a0(w,C.blX(),w.$ti.i("a0<az.E,h>")))
 D.c.u(n,s)}if(m>0){w=""+m
 s="C\xf2n "+w+" n\u01a1i n\u1eefa trong danh s\xe1ch."
 w+=" more in the full list."
 n.push(t.a===D.b?w:s)}if(l>2){w=""+l
-s=""+D.h.aZ(l+1,2)
+s=""+D.h.aM(l+1,2)
 r=w+" ng\u01b0\u1eddi th\xec c\u1ea7n kho\u1ea3ng "+s+" ph\xf2ng \u0111\xf4i."
 s=w+" people need about "+s+" double rooms."
-n.push(t.a===D.b?s:r)}w=D.c.P(n,"\n")
-o=A.a([B.GV(g,f)],o)
-h=B.bly(g,f)
+n.push(t.a===D.b?s:r)}w=D.c.L(n,"\n")
+o=A.a([C.H2(g,f)],o)
+h=C.bmo(g,f)
 if(h!=null)o.push(h)
 t=t.a===D.b
 s=t?y.V:"Gi\xe1 \u0111\u1ec3 tham kh\u1ea3o, n\xean g\u1ecdi h\u1ecfi l\u1ea1i tr\u01b0\u1edbc."
 r=t?"places to stay":"ch\u1ed7 \u1edf"
-t=t?C.a87:C.aaz
-return new B.hT(d.d,p+q,w,o,C.ak,s,r,null,t)},
-buK(d,e,f){var w,v,u,t,s,r,q,p,o,n,m,l=null,k=d==="bike",j=k?l:e.f,i=e.b,h=B.VN(d,i,j),g=B.ah0(d,i,j,l)
+t=t?B.a8K:B.abk
+return new C.hX(d.d,p+q,w,o,B.a1,s,r,null,t)},
+bvF(d,e,f){var w,v,u,t,s,r,q,p,o,n,m,l=null,k=d==="bike",j=k?l:e.f,i=e.b,h=C.VY(d,i,j),g=C.ahi(d,i,j,l)
 i=g.a
 w=A.W(i[0],!0,x.J)
-D.c.c5(w,new B.ba5(e))
+D.c.c0(w,new C.bat(e))
 v=w.length-f
-if(k){u=$.c()
+if(k){u=$.d()
 t=u.a===D.b?"Rentals":"Thu\xea xe"
 s=t
 t=u
-u=s}else{u=$.c()
+u=s}else{u=$.d()
 t=u.a===D.b
 r=t?"Places to eat":"Qu\xe1n \u0103n"
 if(j==null)t=""
@@ -250,146 +691,146 @@ u=s}r=x.s
 q=A.a([],r)
 if(k&&e.f===!0)q.push(t.a===D.b?"The rentals in the app are all on the main island.":"Ch\u1ed7 thu\xea xe trong app \u0111\u1ec1u \u1edf \u0110\u1ea3o L\u1edbn.")
 p=i[2]
-if(p.length!==0){p="App ch\u01b0a ghi n\u01a1i n\xe0o "+D.c.P(p,", ")+"."
-i="The app has no place listed "+D.c.P(i[2],", ")+"."
+if(p.length!==0){p="App ch\u01b0a ghi n\u01a1i n\xe0o "+D.c.L(p,", ")+"."
+i="The app has no place listed "+D.c.L(i[2],", ")+"."
 q.push(t.a===D.b?i:p)}if(w.length===0)q.push(h.a)
 else{i=A.a([],r)
-o=B.bwy(g)
+o=C.bxw(g)
 if(o.length!==0){p="N\u01a1i ghi l\xe0 "+o+":"
 n="Listed "+o+":"
-i.push(t.a===D.b?n:p)}p=A.cz(w,0,A.da(f,"count",x.S),A.K(w).c)
-D.c.u(i,new A.a0(p,B.bl6(),p.$ti.i("a0<az.E,h>")))
+i.push(t.a===D.b?n:p)}p=A.ca(w,0,A.cP(f,"count",x.S),A.J(w).c)
+D.c.u(i,new A.a0(p,C.blX(),p.$ti.i("a0<az.E,h>")))
 D.c.u(q,i)}if(w.length!==0&&v>0){i=""+v
 p="C\xf2n "+i+" n\u01a1i n\u1eefa trong danh s\xe1ch."
 i+=" more in the full list."
-q.push(t.a===D.b?i:p)}i=D.c.P(q,"\n")
-r=A.a([B.GV(d,w.length===0?l:j)],r)
-m=B.bly(d,j)
+q.push(t.a===D.b?i:p)}i=D.c.L(q,"\n")
+r=A.a([C.H2(d,w.length===0?l:j)],r)
+m=C.bmo(d,j)
 if(m!=null)r.push(m)
-if(D.c.b7(w,new B.ba6()))w=t.a===D.b?y.V:"Gi\xe1 \u0111\u1ec3 tham kh\u1ea3o, n\xean g\u1ecdi h\u1ecfi l\u1ea1i tr\u01b0\u1edbc."
+if(D.c.b7(w,new C.bau()))w=t.a===D.b?y.V:"Gi\xe1 \u0111\u1ec3 tham kh\u1ea3o, n\xean g\u1ecdi h\u1ecfi l\u1ea1i tr\u01b0\u1edbc."
 else w=l
 t=h.f
-return new B.hT(e.d,u,i,r,C.ak,w,h.r,l,A.cz(t,0,A.da(1,"count",x.S),A.K(t).c).cV(0))},
-bOL(d,e,f){var w,v,u,t,s="tour",r=null,q=d.b,p=d.f,o=p==null
-if(o)w=e.n(0,C.bV)?!0:r
+return new C.hX(e.d,u,i,r,B.a1,w,h.r,l,A.ca(t,0,A.cP(1,"count",x.S),A.J(t).c).cq(0))},
+bPU(d,e,f){var w,v,u,t,s="tour",r=null,q=d.b,p=d.f,o=p==null
+if(o)w=e.n(0,B.bV)?!0:r
 else w=p
-v=B.VN(s,q,w)
-if(o)p=e.n(0,C.bV)?!0:r
-u=B.ah0(s,q,p,r).a[0]
-if(d.c)q=$.c().a===D.b?"Tour prices":"Gi\xe1 tour"
+v=C.VY(s,q,w)
+if(o)p=e.n(0,B.bV)?!0:r
+u=C.ahi(s,q,p,r).a[0]
+if(d.c)q=$.d().a===D.b?"Tour prices":"Gi\xe1 tour"
 else q="Tour"
 p=x.s
 o=A.a([],p)
 if(u.length===0)o.push(v.a)
-else{w=A.cz(u,0,A.da(f,"count",x.S),A.K(u).c)
-D.c.u(o,new A.a0(w,B.bl6(),w.$ti.i("a0<az.E,h>")))}if(D.c.b7(u,new B.bbg()))o.push($.c().a===D.b?"The half-day \u0110\u1ea3o B\xe9 tour includes the boat both ways and activities, and returns the same day.":"Tour \u0110\u1ea3o B\xe9 n\u1eeda ng\xe0y \u0111\xe3 g\u1ed3m ca n\xf4 kh\u1ee9 h\u1ed3i v\xe0 \u0111i ch\u01a1i, v\u1ec1 trong ng\xe0y.")
-o=D.c.P(o,"\n")
+else{w=A.ca(u,0,A.cP(f,"count",x.S),A.J(u).c)
+D.c.u(o,new A.a0(w,C.blX(),w.$ti.i("a0<az.E,h>")))}if(D.c.b7(u,new C.bbH()))o.push($.d().a===D.b?"The half-day \u0110\u1ea3o B\xe9 tour includes the boat both ways and activities, and returns the same day.":"Tour \u0110\u1ea3o B\xe9 n\u1eeda ng\xe0y \u0111\xe3 g\u1ed3m ca n\xf4 kh\u1ee9 h\u1ed3i v\xe0 \u0111i ch\u01a1i, v\u1ec1 trong ng\xe0y.")
+o=D.c.L(o,"\n")
 p=A.a(["/booking?seg=tour"],p)
-w=$.c().a===D.b
+w=$.d().a===D.b
 t=w?y.V:"Gi\xe1 \u0111\u1ec3 tham kh\u1ea3o, n\xean g\u1ecdi h\u1ecfi l\u1ea1i tr\u01b0\u1edbc."
-w=w?C.a9g:C.apa
-return new B.hT(d.d,q,o,p,C.ak,t,s,r,w)},
-bOr(d,e){var w,v,u,t,s,r,q,p,o,n,m="Ch\xf9a Hang",l=d.f===!0
+w=w?B.a9X:B.arp
+return new C.hX(d.d,q,o,p,B.a1,t,s,r,w)},
+bPz(d,e){var w,v,u,t,s,r,q,p,o,n,m="Ch\xf9a Hang",l=d.f===!0
 if(l){w=x.L
-v=A.W(new A.D(D.bD,new B.baY(),w),!0,w.i("C.E"))}else{w=A.a([],x.r)
-for(u=0;u<5;++u){t=A.dz(C.aen[u])
-if(t!=null)w.push(t)}v=w}w=$.c()
+v=A.W(new A.C(D.bF,new C.bbm(),w),!0,w.i("E.E"))}else{w=A.a([],x.r)
+for(u=0;u<5;++u){t=A.dA(B.afA[u])
+if(t!=null)w.push(t)}v=w}w=$.d()
 s=w.a===D.b
 r=s?"Things to see":"\u0110i ch\u01a1i"
 q=l?" tr\xean \u0110\u1ea3o B\xe9":" tr\xean \u0110\u1ea3o L\u1edbn"
 p=l?" on \u0110\u1ea3o B\xe9":" on the main island"
 s=s?p:q
-q=A.cz(v,0,A.da(5,"count",x.S),A.K(v).c)
+q=A.ca(v,0,A.cP(5,"count",x.S),A.J(v).c)
 p=x.s
-q=A.a([new A.a0(q,new B.baZ(),q.$ti.i("a0<az.E,h>")).P(0,", ")+"."],p)
+q=A.a([new A.a0(q,new C.bbn(),q.$ti.i("a0<az.E,h>")).L(0,", ")+"."],p)
 o=e.e
 if(o&&!l)q.push(w.a===D.b?"With small children: take an electric cart with a driver. At T\xf2 V\xf2 Gate and Hang C\xe2u the rocks are slippery and close to the waves, so keep children next to you.":"\u0110i v\u1edbi tr\u1ebb nh\u1ecf: xe \u0111i\u1ec7n c\xf3 t\xe0i x\u1ebf \u0111\u1ec3 \u0111i v\xf2ng \u0111\u1ea3o. \u1ede C\u1ed5ng T\xf2 V\xf2 v\xe0 Hang C\xe2u \u0111\xe1 tr\u01a1n, s\xe1t s\xf3ng, gi\u1eef tr\u1ebb b\xean c\u1ea1nh.")
 else if(o)q.push(w.a===D.b?"The rocks are sharp and slippery, so keep children next to you.":"Gh\u1ec1nh \u0111\xe1 s\u1eafc v\xe0 tr\u01a1n, gi\u1eef tr\u1ebb b\xean c\u1ea1nh.")
-q=D.c.P(q,"\n")
+q=D.c.L(q,"\n")
 o=A.a([l?"/sight/sight_daobe":"/sights"],p)
 n=l?"\u0110\u1ea3o B\xe9":null
 if(w.a===D.b)w=A.a([l?"How do I get to \u0110\u1ea3o B\xe9?":m],p)
 else w=A.a([l?"\u0110i \u0110\u1ea3o B\xe9 b\u1eb1ng g\xec?":m],p)
-return new B.hT(d.d,r+s,q,o,C.ak,null,n,null,w)},
-bT9(a5,a6,a7){var w,v,u,t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,a0=null,a1=", ",a2=a5.a,a3=a2==null,a4=D.h.cd(a3?2:a2,1,5)
+return new C.hX(d.d,r+s,q,o,B.a1,null,n,null,w)},
+bUo(a5,a6,a7){var w,v,u,t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,a0=null,a1=", ",a2=a5.a,a3=a2==null,a4=D.h.cd(a3?2:a2,1,5)
 a2=a5.b
 w=a2==null
 v=D.h.cd(w?2:a2,1,20)
 a2=A.a([],x.x)
-for(u=$.bB().gbM(),t=u.length,s=a5.r,r=s!=null,q=0;q<t;++q){p=u[q]
-if(p.c==="stay"&&p.ho(new A.an(Date.now(),0,!1))!==D.ea&&r&&A.mT(p)===s)a2.push(p)}u=x.as
-o=A.W(new A.D(a2,new B.bgK(),u),!0,u.i("C.E"))
+for(u=$.by().gbI(),t=u.length,s=a5.r,r=s!=null,q=0;q<t;++q){p=u[q]
+if(p.c==="stay"&&p.h9(new A.ak(Date.now(),0,!1))!==D.dK&&r&&A.n0(p)===s)a2.push(p)}u=x.cn
+o=A.W(new A.C(a2,new C.bhA(),u),!0,u.i("E.E"))
 u=a6.b
-n=B.bll(B.blc(a6.a,u))
+n=C.bmb(C.bm2(a6.a,u))
 t=a5.f
-u=t==null?A.bG(A.av(u),A.a4(u),A.ae(u)+1,0,0,0,0,0):t
+u=t==null?A.bA(A.ao(u),A.a1(u),A.ab(u)+1,0,0,0,0,0):t
 t=x.N
 r=A.aA(t)
 m=a5.w
 if(m!=null)r.H(0,m)
-else{a2=o.length===0?A.cz(a2,0,A.da(1,"count",x.S),x.J):o
-r.u(0,J.mX(a2,new B.bgL(),t))}a2=A.aA(t)
+else{a2=o.length===0?A.ca(a2,0,A.cP(1,"count",x.S),x.J):o
+r.u(0,J.n3(a2,new C.bhB(),t))}a2=A.aA(t)
 if(!a7&&s!==!0)a2.H(0,"daobe")
-t=n==null?a0:B.bxq(n.b)+" \u2013 "+B.bxq(n.a)+"\u0111"
-l=A.bw0(new A.hk(u,a4,v,D.ph,D.e5,a0,a0,a0,a0,"",a2,r),t)
-k=A.bxk(l)
+t=n==null?a0:C.byq(n.b)+" \u2013 "+C.byq(n.a)+"\u0111"
+l=A.bwZ(new A.hn(u,a4,v,D.po,D.e6,a0,a0,a0,a0,"",a2,r),t)
+k=A.byj(l)
 t=x.s
 r=A.a([],t)
 for(a2=l.length,q=0;q<l.length;l.length===a2||(0,A.z)(l),++q){j=l[q]
 if(j.c==null){u=j.a
-r.push(u[0].toLowerCase()+D.d.bV(u,1))}}a2=A.a([],t)
-if(a3)a2.push($.c().a===D.b?"2 days, 1 night":"2 ng\xe0y 1 \u0111\xeam")
-if(w)a2.push($.c().a===D.b?"2 people":"2 ng\u01b0\u1eddi")
+r.push(u[0].toLowerCase()+D.d.bT(u,1))}}a2=A.a([],t)
+if(a3)a2.push($.d().a===D.b?"2 days, 1 night":"2 ng\xe0y 1 \u0111\xeam")
+if(w)a2.push($.d().a===D.b?"2 people":"2 ng\u01b0\u1eddi")
 a3=A.j(v)
 w=A.j(a4)
 u="\u01af\u1edbc t\xednh chi ph\xed cho "+a3+" ng\u01b0\u1eddi, "+w+" ng\xe0y"
 s=v===1?"person":"people"
 i=a4===1?"day":"days"
 i="Estimated cost for "+a3+" "+s+", "+w+" "+i
-a3=$.c()
+a3=$.d()
 w=a3.a===D.b?i:u
 u=A.a([],t)
-if(a2.length!==0){s="B\u1ea1n ch\u01b0a n\xf3i r\xf5 n\xean m\xecnh t\xednh t\u1ea1m "+D.c.P(a2,a1)+"."
-a2="You did not say, so I assumed "+D.c.P(a2,a1)+"."
+if(a2.length!==0){s="B\u1ea1n ch\u01b0a n\xf3i r\xf5 n\xean m\xecnh t\xednh t\u1ea1m "+D.c.L(a2,a1)+"."
+a2="You did not say, so I assumed "+D.c.L(a2,a1)+"."
 u.push(a3.a===D.b?a2:s)}for(a2=l.length,q=0;q<l.length;l.length===a2||(0,A.z)(l),++q){j=l[q]
 h=j.c
 if(h!=null){a3=h.b
 s=h.a
-a3=a3===s?A.aX(a3):A.aX(a3)+" \u2013 "+A.aX(s)
+a3=a3===s?A.aY(a3):A.aY(a3)+" \u2013 "+A.aY(s)
 u.push("\u2022 "+j.a+": "+a3)}}a2=k.b
 a3=k.a
 s=a2===a3
-i="C\u1ed9ng c\xe1c kho\u1ea3n tr\xean: "+(s?A.aX(a2):A.aX(a2)+" \u2013 "+A.aX(a3))+"."
-g="These add up to "+(s?A.aX(a2):A.aX(a2)+" \u2013 "+A.aX(a3))+"."
-s=$.c()
+i="C\u1ed9ng c\xe1c kho\u1ea3n tr\xean: "+(s?A.aY(a2):A.aY(a2)+" \u2013 "+A.aY(a3))+"."
+g="These add up to "+(s?A.aY(a2):A.aY(a2)+" \u2013 "+A.aY(a3))+"."
+s=$.d()
 if(s.a===D.b)i=g
 if(r.length===0)r=""
-else{g=" Ch\u01b0a t\xednh: "+D.c.P(r,a1)+"."
-r=" Not included: "+D.c.P(r,a1)+"."
+else{g=" Ch\u01b0a t\xednh: "+D.c.L(r,a1)+"."
+r=" Not included: "+D.c.L(r,a1)+"."
 r=s.a===D.b?r:g}u.push(i+r)
 f=a5.c
 if(f!=null){if(a2>f){a2-=f
-a3="Ng\xe2n s\xe1ch "+A.aX(f)+" c\xf2n thi\u1ebfu \xedt nh\u1ea5t "+A.aX(a2)+"."
-a2="Your "+A.aX(f)+" budget is short by at least "+A.aX(a2)+"."
-a2=s.a===D.b?a2:a3}else{r=A.aX(f)
+a3="Ng\xe2n s\xe1ch "+A.aY(f)+" c\xf2n thi\u1ebfu \xedt nh\u1ea5t "+A.aY(a2)+"."
+a2="Your "+A.aY(f)+" budget is short by at least "+A.aY(a2)+"."
+a2=s.a===D.b?a2:a3}else{r=A.aY(f)
 i=f-a3
 g=i<0
-e=A.aX(g?f-a2:i)
+e=A.aY(g?f-a2:i)
 a3=f<a3
 d=a3?", n\u1ebfu ch\u1ecdn n\u01a1i gi\xe1 th\u1ea5p":""
 d="Ng\xe2n s\xe1ch "+r+" c\xf2n kho\u1ea3ng "+e+" cho c\xe1c kho\u1ea3n ch\u01b0a t\xednh"+d+"."
-e=A.aX(f)
-a2=A.aX(g?f-a2:i)
+e=A.aY(f)
+a2=A.aY(g?f-a2:i)
 a3=a3?", if you choose the cheaper options":""
 a3="Your "+e+" budget leaves about "+a2+" for the rest"+a3+"."
-a2=s.a===D.b?a3:d}u.push(a2)}a2=D.c.P(u,"\n")
-t=A.a([a5.gxN()],t)
+a2=s.a===D.b?a3:d}u.push(a2)}a2=D.c.L(u,"\n")
+t=A.a([a5.gxP()],t)
 a3=s.a===D.b
 u=a3?y.V:"Gi\xe1 \u0111\u1ec3 tham kh\u1ea3o, n\xean g\u1ecdi h\u1ecfi l\u1ea1i tr\u01b0\u1edbc."
 s=a3?"trip cost":"chi ph\xed chuy\u1ebfn \u0111i"
-return new B.hT(!0,w,a2,t,C.ak,u,s,a0,a3?C.aa3:C.acj)},
-bxq(d){return A.j3(""+d,A.a7("\\B(?=(\\d{3})+$)",!0,!1,!1),new B.bgY(),null)},
-hT:function hT(d,e,f,g,h,i,j,k,l){var _=this
+return new C.hX(!0,w,a2,t,B.a1,u,s,a0,a3?B.aaN:B.adg)},
+byq(d){return A.j7(""+d,A.a7("\\B(?=(\\d{3})+$)",!0,!1,!1),new C.bhP(),null)},
+hX:function hX(d,e,f,g,h,i,j,k,l){var _=this
 _.a=d
 _.b=e
 _.c=f
@@ -399,136 +840,136 @@ _.f=i
 _.r=j
 _.w=k
 _.x=l},
-bbZ:function bbZ(){},
-bc_:function bc_(){},
-bc0:function bc0(){},
-bb4:function bb4(d,e,f){this.a=d
+bcN:function bcN(){},
+bcO:function bcO(){},
+bcP:function bcP(){},
+bbv:function bbv(d,e,f){this.a=d
 this.b=e
 this.c=f},
-ba5:function ba5(d){this.a=d},
-ba6:function ba6(){},
-bbg:function bbg(){},
-baY:function baY(){},
-baZ:function baZ(){},
-bgK:function bgK(){},
-bgL:function bgL(){},
-bgY:function bgY(){},
-agY(d,e){var w,v,u,t,s,r,q,p,o,n=null,m=A.bG(A.av(e),A.a4(e),A.ae(e),0,0,0,0,0)
-if(d.an("ng\xe0y m\u1ed1t|ng\xe0y kia|m\u1ed1t",!0)!=null||d.am("day after tomorrow",!0)!=null)return m.bH(1728e8)
-if(d.an("ng\xe0y mai|mai|s\xe1ng mai|chi\u1ec1u mai|b\u1eefa mai",!1)!=null||d.am("tomorrow",!0)!=null)return m.bH(864e8)
-if(d.an("h\xf4m nay|s\xe1ng nay|chi\u1ec1u nay|t\u1ed1i nay|tr\u01b0a nay",!0)!=null||d.am("today|tonight|this morning|this afternoon",!0)!=null)return m
-w=A.a7("(?<!\\d)(\\d{1,2})[/-](\\d{1,2})(?!\\d)",!0,!1,!1).dR(d.a)
-if(w==null)w=A.a7("ng\xe0y (\\d{1,2}) th\xe1ng (\\d{1,2})",!0,!1,!1).dR(D.c.P(d.b," "))
-if(w==null){v=A.a7("ng\xe0y (\\d{1,2})(?! ?(?:th\xe1ng|\xe2m|\u0111\xeam|\\d))",!0,!1,!1).dR(D.c.P(d.b," "))
+bat:function bat(d){this.a=d},
+bau:function bau(){},
+bbH:function bbH(){},
+bbm:function bbm(){},
+bbn:function bbn(){},
+bhA:function bhA(){},
+bhB:function bhB(){},
+bhP:function bhP(){},
+VK(d,e){var w,v,u,t,s,r,q,p,o,n=null,m=A.bA(A.ao(e),A.a1(e),A.ab(e),0,0,0,0,0)
+if(d.a6("ng\xe0y m\u1ed1t|ng\xe0y kia|m\u1ed1t",!0)!=null||d.a3("day after tomorrow",!0)!=null)return m.bC(1728e8)
+if(d.a6("ng\xe0y mai|mai|s\xe1ng mai|chi\u1ec1u mai|b\u1eefa mai",!1)!=null||d.a3("tomorrow",!0)!=null)return m.bC(864e8)
+if(d.a6("h\xf4m nay|s\xe1ng nay|chi\u1ec1u nay|t\u1ed1i nay|tr\u01b0a nay",!0)!=null||d.a3("today|tonight|this morning|this afternoon",!0)!=null)return m
+w=A.a7("(?<!\\d)(\\d{1,2})[/-](\\d{1,2})(?!\\d)",!0,!1,!1).dd(d.a)
+if(w==null)w=A.a7("ng\xe0y (\\d{1,2}) th\xe1ng (\\d{1,2})",!0,!1,!1).dd(D.c.L(d.b," "))
+if(w==null){v=A.a7("ng\xe0y (\\d{1,2})(?! ?(?:th\xe1ng|\xe2m|\u0111\xeam|\\d))",!0,!1,!1).dd(D.c.L(d.b," "))
 if(v==null)u=0
 else{t=v.b[1]
 t.toString
-u=A.cH(t,n)}if(u<1||u>31)return n
-s=A.bG(A.av(e),A.a4(e),u,0,0,0,0,0)
-r=s.fY(m)?A.bG(A.av(e),A.a4(e)+1,u,0,0,0,0,0):s
-return A.ae(r)===u?r:n}t=w.b
+u=A.cw(t,n)}if(u<1||u>31)return n
+s=A.bA(A.ao(e),A.a1(e),u,0,0,0,0,0)
+r=s.f4(m)?A.bA(A.ao(e),A.a1(e)+1,u,0,0,0,0,0):s
+return A.ab(r)===u?r:n}t=w.b
 q=t[1]
 q.toString
-u=A.cH(q,n)
+u=A.cw(q,n)
 t=t[2]
 t.toString
-p=A.cH(t,n)
+p=A.cw(t,n)
 if(u<1||u>31||p<1||p>12)return n
-o=A.bG(A.av(e),p,u,0,0,0,0,0)
-return o.fY(m)?A.bG(A.av(e)+1,p,u,0,0,0,0,0):o},
-blg(d){if(d.an("t\u1eeb l\xfd s\u01a1n|v\u1ec1 \u0111\u1ea5t li\u1ec1n|v\u1ec1 l\u1ea1i \u0111\u1ea5t li\u1ec1n|v\xf4 b\u1edd|v\u1ec1 nh\xe0|v\u1ec1 qu\xea|v\xf4 \u0111\u1ea5t li\u1ec1n|v\xe0o \u0111\u1ea5t li\u1ec1n|v\u1ec1 sa k\u1ef3|v\u1ec1 qu\u1ea3ng ng\xe3i|r\u1eddi \u0111\u1ea3o|t\xe0u v\u1ec1|chi\u1ec1u v\u1ec1|chuy\u1ebfn v\u1ec1|l\u01b0\u1ee3t v\u1ec1|v\xe0o b\u1edd|v\u1ec1 b\u1edd",!0)!=null||d.am("from ly son|to the mainland|leave the island|return ferry|return boat|ferry back|boat back|back to sa ky|way back",!0)!=null)return"L\xfd S\u01a1n"
-if(d.an("t\u1eeb sa k\u1ef3|ra \u0111\u1ea3o|ra l\xfd s\u01a1n|t\u1edbi l\xfd s\u01a1n|\u0111\u1ebfn l\xfd s\u01a1n|chi\u1ec1u \u0111i|l\u01b0\u1ee3t \u0111i|chuy\u1ebfn \u0111i ra",!0)!=null||d.am("from sa ky|to ly son|to the island|leave sa ky",!0)!=null)return"Sa K\u1ef3"
+o=A.bA(A.ao(e),p,u,0,0,0,0,0)
+return o.f4(m)?A.bA(A.ao(e)+1,p,u,0,0,0,0,0):o},
+bm6(d){if(d.a6("t\u1eeb l\xfd s\u01a1n|v\u1ec1 \u0111\u1ea5t li\u1ec1n|v\u1ec1 l\u1ea1i \u0111\u1ea5t li\u1ec1n|v\xf4 b\u1edd|v\u1ec1 nh\xe0|v\u1ec1 qu\xea|v\xf4 \u0111\u1ea5t li\u1ec1n|v\xe0o \u0111\u1ea5t li\u1ec1n|v\u1ec1 sa k\u1ef3|v\u1ec1 qu\u1ea3ng ng\xe3i|r\u1eddi \u0111\u1ea3o|t\xe0u v\u1ec1|chi\u1ec1u v\u1ec1|chuy\u1ebfn v\u1ec1|l\u01b0\u1ee3t v\u1ec1|v\xe0o b\u1edd|v\u1ec1 b\u1edd",!0)!=null||d.a3("from ly son|to the mainland|leave the island|return ferry|return boat|ferry back|boat back|back to sa ky|way back",!0)!=null)return"L\xfd S\u01a1n"
+if(d.a6("t\u1eeb sa k\u1ef3|ra \u0111\u1ea3o|ra l\xfd s\u01a1n|t\u1edbi l\xfd s\u01a1n|\u0111\u1ebfn l\xfd s\u01a1n|chi\u1ec1u \u0111i|l\u01b0\u1ee3t \u0111i|chuy\u1ebfn \u0111i ra",!0)!=null||d.a3("from sa ky|to ly son|to the island|leave sa ky",!0)!=null)return"Sa K\u1ef3"
 return null},
-bw2(a1,a2,a3,a4){var w,v,u,t,s,r,q,p,o,n,m,l,k,j=y.J,i=y.n,h=": c\u1ea3ng b\xe1o kh\xf4ng xu\u1ea5t t\xe0u.",g=": the port says no ferries are running.",f=x.G,e=A.a([],f),d=a1==null,a0=d?null:a1.f
-if(a0==null)a0=D.od
+bx0(a1,a2,a3,a4){var w,v,u,t,s,r,q,p,o,n,m,l,k,j=y.J,i=y.n,h=": c\u1ea3ng b\xe1o kh\xf4ng xu\u1ea5t t\xe0u.",g=": the port says no ferries are running.",f=x.G,e=A.a([],f),d=a1==null,a0=d?null:a1.f
+if(a0==null)a0=D.oj
 w=a0.length
 v=0
 for(;v<a0.length;a0.length===w||(0,A.z)(a0),++v){u=a0[v]
 t=u.a
-s=""+A.av(a4)+"-"+D.d.bd(D.h.k(A.a4(a4)),2,"0")+"-"+D.d.bd(D.h.k(A.ae(a4)),2,"0")
+s=""+A.ao(a4)+"-"+D.d.bd(D.h.k(A.a1(a4)),2,"0")+"-"+D.d.bd(D.h.k(A.ab(a4)),2,"0")
 if(t===s)t=0
 else t=t<s?-1:1
 if(t>=0)e.push(u)}if(!d)d=e.length===0&&a1.c.a!==D.cm
 else d=!0
-if(d){f=$.c().a===D.b
+if(d){f=$.d().a===D.b
 e=f?"I could not load the latest ferry times, so I will not guess.":"M\xecnh ch\u01b0a t\u1ea3i \u0111\u01b0\u1ee3c l\u1ecbch t\xe0u m\u1edbi nh\u1ea5t, n\xean kh\xf4ng d\xe1m tr\u1ea3 l\u1eddi gi\u1edd t\xe0u."
 f=f?i:j
 return e+"\n\n"+f}d=x.s
 r=A.a([],d)
 q=a1.c
 a0=q.a
-if(a0!==D.cw)r.push(new A.D(A.a([q.gjk(),q.glO()],d),new B.bcv(),x.U).P(0,".\n"))
-p=new B.bcw(a1,A.cN(a4))
+if(a0!==D.cw)r.push(new A.C(A.a([q.gjo(),q.glP()],d),new C.bdi(),x.U).L(0,".\n"))
+p=new C.bdj(a1,A.cQ(a4))
 d=A.a([],f)
 for(w=e.length,v=0;v<e.length;e.length===w||(0,A.z)(e),++v){u=e[v]
-if(p.$1(u.a)===D.eK)d.push(u)}a0=a0===D.cm
-if(!a0||d.length!==0||a2!=null){o=a1.Kt(a4)
+if(p.$1(u.a)===D.eL)d.push(u)}a0=a0===D.cm
+if(!a0||d.length!==0||a2!=null){o=a1.Ku(a4)
 if(o!=null){w="L\u1ecbch n\xe0y l\u1ea5y l\xfac "+o+", c\xf3 th\u1ec3 \u0111\xe3 thay \u0111\u1ed5i."
 t="These times are from "+o+" and may have changed."
-r.push($.c().a===D.b?t:w)}w=a2!=null
+r.push($.d().a===D.b?t:w)}w=a2!=null
 if(w){f=A.a([],f)
 for(d=e.length,v=0;v<e.length;e.length===d||(0,A.z)(e),++v){u=e[v]
-if(u.a===""+A.av(a2)+"-"+D.d.bd(D.h.k(A.a4(a2)),2,"0")+"-"+D.d.bd(D.h.k(A.ae(a2)),2,"0"))f.push(u)}n=f}else n=a0?d:e
-if(n.length===0&&w&&p.$1(A.cN(a2))===D.cs){m=A.bY(A.ae(a2),A.a4(a2))
+if(u.a===""+A.ao(a2)+"-"+D.d.bd(D.h.k(A.a1(a2)),2,"0")+"-"+D.d.bd(D.h.k(A.ab(a2)),2,"0"))f.push(u)}n=f}else n=a0?d:e
+if(n.length===0&&w&&p.$1(A.cQ(a2))===D.cs){m=A.c_(A.ab(a2),A.a1(a2))
 f=m+h
 e=m+g
-r.push($.c().a===D.b?e:f)}else if(n.length===0&&e.length!==0){a2.toString
-f="C\u1ea3ng ch\u01b0a \u0111\u0103ng l\u1ecbch ng\xe0y "+A.bY(A.ae(a2),A.a4(a2))+". App c\xf3 l\u1ecbch t\u1edbi ng\xe0y "+D.c.gX(e).gES()+"."
-e="The port has not posted ferries for "+A.bY(A.ae(a2),A.a4(a2))+" yet. The app has times up to "+D.c.gX(e).gES()+"."
-r.push($.c().a===D.b?e:f)}for(f=n.length,e=a3==="Sa K\u1ef3",d=a3==="L\xfd S\u01a1n",v=0;v<n.length;n.length===f||(0,A.z)(n),++v){u=n[v]
+r.push($.d().a===D.b?e:f)}else if(n.length===0&&e.length!==0){a2.toString
+f="C\u1ea3ng ch\u01b0a \u0111\u0103ng l\u1ecbch ng\xe0y "+A.c_(A.ab(a2),A.a1(a2))+". App c\xf3 l\u1ecbch t\u1edbi ng\xe0y "+D.c.gX(e).gET()+"."
+e="The port has not posted ferries for "+A.c_(A.ab(a2),A.a1(a2))+" yet. The app has times up to "+D.c.gX(e).gET()+"."
+r.push($.d().a===D.b?e:f)}for(f=n.length,e=a3==="Sa K\u1ef3",d=a3==="L\xfd S\u01a1n",v=0;v<n.length;n.length===f||(0,A.z)(n),++v){u=n[v]
 a0=u.a
-if(p.$1(a0)===D.kh){w=u.b
+if(p.$1(a0)===D.kl){w=u.b
 t=w+": ch\u01b0a ch\u1eafc c\xf3 t\xe0u. G\u1ecdi c\u1ea3ng tr\u01b0\u1edbc khi \u0111i."
-u=A.dT(a0)
+u=A.dQ(a0)
 if(u==null)a0=w
-else{a0=A.a4(u)
-s=""+A.ae(u)
+else{a0=A.a1(u)
+s=""+A.ab(u)
 l=s+"/"+a0
 a0=s+" "+D.dD[a0-1]
-s=$.c().a===D.b
+s=$.d().a===D.b
 a0=s?a0:l
 a0=s?a0:w}a0+=": ferries may not run. Call the port before you go."
-r.push($.c().a===D.b?a0:t)}else if(p.$1(a0)===D.cs){w=u.b
+r.push($.d().a===D.b?a0:t)}else if(p.$1(a0)===D.cs){w=u.b
 t=w+h
-u=A.dT(a0)
+u=A.dQ(a0)
 if(u==null)a0=w
-else{a0=A.a4(u)
-s=""+A.ae(u)
+else{a0=A.a1(u)
+s=""+A.ab(u)
 l=s+"/"+a0
 a0=s+" "+D.dD[a0-1]
-s=$.c().a===D.b
+s=$.d().a===D.b
 a0=s?a0:l
 a0=s?a0:w}a0+=g
-r.push($.c().a===D.b?a0:t)}else if(u.c.length===0){w=u.b
+r.push($.d().a===D.b?a0:t)}else if(u.c.length===0){w=u.b
 t=w+": c\u1ea3ng ch\u01b0a \u0111\u0103ng chuy\u1ebfn."
-u=A.dT(a0)
+u=A.dQ(a0)
 if(u==null)a0=w
-else{a0=A.a4(u)
-s=""+A.ae(u)
+else{a0=A.a1(u)
+s=""+A.ab(u)
 l=s+"/"+a0
 a0=s+" "+D.dD[a0-1]
-s=$.c().a===D.b
+s=$.d().a===D.b
 a0=s?a0:l
 a0=s?a0:w}a0+=": the port has not posted any ferries yet."
-r.push($.c().a===D.b?a0:t)}else{k=A.dT(a0)
+r.push($.d().a===D.b?a0:t)}else{k=A.dQ(a0)
 a0=u.b
-if(!(k==null)){w=A.a4(k)
-t=""+A.ae(k)
+if(!(k==null)){w=A.a1(k)
+t=""+A.ab(k)
 s=t+"/"+w
 w=t+" "+D.dD[w-1]
-t=$.c().a===D.b
+t=$.d().a===D.b
 w=t?w:s
-if(t)a0=w}w=d?"":B.bvl(u,"Sa K\u1ef3",a4)
-t=e?"":B.bvl(u,"L\xfd S\u01a1n",a4)
-r.push(D.d.E7(a0+":\n"+w+t))}}}f=D.c.nc(r)
-e=$.c().a===D.b
+if(t)a0=w}w=d?"":C.bwi(u,"Sa K\u1ef3",a4)
+t=e?"":C.bwi(u,"L\xfd S\u01a1n",a4)
+r.push(D.d.E9(a0+":\n"+w+t))}}}f=D.c.ne(r)
+e=$.d().a===D.b
 if(D.d.n(f,e?"check with Sa K\u1ef3 port":"ki\u1ec3m tra l\u1ea1i v\u1edbi c\u1ea3ng"))f=e?"Sa K\u1ef3 port: 0255 3626 431.":"S\u1ed1 c\u1ea3ng Sa K\u1ef3: 0255 3626 431."
 else f=e?i:j
 r.push(f)
-return D.c.P(r,"\n\n")},
-bvl(d,e,f){var w,v,u,t,s,r,q=d.c,p=A.K(q).i("D<1>"),o=A.W(new A.D(q,new B.bbc(e),p),!0,p.i("C.E"))
-D.c.c5(o,new B.bbd())
-if(o.length===0){q=$.c().a===D.b
+return D.c.L(r,"\n\n")},
+bwi(d,e,f){var w,v,u,t,s,r,q=d.c,p=A.J(q).i("C<1>"),o=A.W(new A.C(q,new C.bbD(e),p),!0,p.i("E.E"))
+D.c.c0(o,new C.bbE())
+if(o.length===0){q=$.d().a===D.b
 p=q?"From":"T\u1eeb"
 q=q?"not posted yet":"c\u1ea3ng ch\u01b0a \u0111\u0103ng chuy\u1ebfn"
 return"\u2022 "+p+" "+e+": "+q+"\n"}q=A.a([],x.s)
@@ -538,150 +979,156 @@ s=w+D.d.bd(t,5,"0")
 r=D.d.S(f.bR(),0,10)+" "+D.d.S(f.bR(),11,16)
 if(s===r)s=0
 else s=s<r?-1:1
-if(s>0){if(u.w===0){s=$.c().a===D.b?"sold out":"h\u1ebft ch\u1ed7"
+if(s>0){if(u.w===0){s=$.d().a===D.b?"sold out":"h\u1ebft ch\u1ed7"
 s=t+" ("+s+")"
-t=s}q.push(t)}}p=$.c().a===D.b
+t=s}q.push(t)}}p=$.d().a===D.b
 w=p?"From":"T\u1eeb"
 if(q.length===0)q=p?"no more ferries":"\u0111\xe3 h\u1ebft chuy\u1ebfn"
-else q=D.c.P(q,", ")
+else q=D.c.L(q,", ")
 return"\u2022 "+w+" "+e+": "+q+"\n"},
-bQr(d,a0,a1,a2){var w,v,u,t,s,r,q,p,o,n,m,l,k,j=null,i="/booking?seg=tau",h="C\xe1ch TP Qu\u1ea3ng Ng\xe3i kho\u1ea3ng 20 km, \u0111i xe kho\u1ea3ng 30 ph\xfat",g="About 20 km from Qu\u1ea3ng Ng\xe3i city, around 30 minutes by car",f=$.c(),e=f.a===D.b
-if(e){$label0$0:{if(C.aB===d){w=C.aoC
-break $label0$0}w=C.a9x
-break $label0$0}v=w}else{$label1$1:{if(C.aB===d){w=C.a9Y
-break $label1$1}w=C.aoN
-break $label1$1}v=w}u=e?"ferry":"l\u1ecbch t\xe0u"
-if(d===C.aB){t=B.blg(a0)
-s=a0.an("bi\u1ec3n \u0111\u1ed9ng|s\xf3ng l\u1edbn|s\xf3ng to|b\xe3o|gi\xf3 l\u1edbn|gi\xf3 m\u1ea1nh|\xe1p th\u1ea5p",!0)!=null||a0.am("rough|storm|typhoon|big waves|bad weather",!0)!=null
-r=B.bw2(a1,B.agY(a0,a2),t,a2)
-e=a1==null
-w=e?j:a1.c.a===D.cm
-q=a0.an("c\xf2n v\xe9|h\u1ebft v\xe9|c\xf2n ch\u1ed7|h\u1ebft ch\u1ed7|c\xf2n gh\u1ebf",!0)!=null||a0.am("seats|sold out|tickets left|available",!0)!=null
-p=a0.an("ch\u1ea1y l\u1ea1i|c\xf3 t\xe0u l\u1ea1i|ho\u1ea1t \u0111\u1ed9ng l\u1ea1i|khi n\xe0o c\xf3 t\xe0u|bao gi\u1edd c\xf3 t\xe0u|bao gi\u1edd ch\u1ea1y",!0)!=null||a0.am("run again|start again|resume|back to normal",!0)!=null
-o=j
-if(!e)if(w===!0){if(p){e=a1.c.gDR()
-if(e==null)f=f.a===D.b?'The port has not said when ferries will run again. Turn on "Tell me when ferries stop" on the Profile tab, under Ferry alerts, to get the news.':'C\u1ea3ng ch\u01b0a b\xe1o ng\xe0y t\xe0u ch\u1ea1y l\u1ea1i. B\u1eadt "B\xe1o khi t\xe0u ng\u1eebng ch\u1ea1y" \u1edf tab C\xe1 nh\xe2n, m\u1ee5c Th\xf4ng b\xe1o l\u1ecbch t\xe0u, app b\xe1o ngay khi c\xf3 tin m\u1edbi.'
-else f=e}else f=o
-o=f}else{if(s)f=f.a===D.b?"Ferries stop when the sea is rough. The port has posted:":"Bi\u1ec3n \u0111\u1ed9ng m\u1ea1nh th\xec t\xe0u d\u1eebng ch\u1ea1y. L\u1ecbch c\u1ea3ng \u0111ang \u0111\u0103ng:"
-else if(q)f=f.a===D.b?'If the port says a ferry is full, it is marked "sold out" below. To know how many tickets are left, call the ticket office.':'Chuy\u1ebfn n\xe0o c\u1ea3ng ghi h\u1ebft v\xe9 th\xec c\xf3 ch\u1eef "h\u1ebft ch\u1ed7" b\xean d\u01b0\u1edbi. Mu\u1ed1n bi\u1ebft c\xf2n bao nhi\xeau v\xe9, b\u1ea1n g\u1ecdi ph\xf2ng v\xe9.'
-else if(p)f=f.a===D.b?"The port has posted ferries:":"C\u1ea3ng \u0111ang c\xf3 l\u1ecbch t\xe0u:"
-else f=o
-o=f}f=o==null?r:o+"\n\n"+r
-e=A.a([B.vO()],x.n)
-if(t==="L\xfd S\u01a1n")e.push(B.GM())
-return new B.c8(f,j,i,D.p,e,v,u,j,j)}n=B.blc(a1,a2)
-switch(d.a){case 1:e=B.bOd(n)
+bRD(d,e,f,g){var w,v,u,t,s,r,q,p,o,n,m=null,l="/booking?seg=tau",k=$.d(),j=k.a===D.b
+if(j){$label0$0:{if(B.aB===d){w=B.aqN
+break $label0$0}w=B.aaf
+break $label0$0}v=w}else{$label1$1:{if(B.aB===d){w=B.aaF
+break $label1$1}w=B.ar0
+break $label1$1}v=w}u=j?"ferry":"l\u1ecbch t\xe0u"
+if(d===B.aB){t=C.bm6(e)
+s=e.a6("bi\u1ec3n \u0111\u1ed9ng|s\xf3ng l\u1edbn|s\xf3ng to|b\xe3o|gi\xf3 l\u1edbn|gi\xf3 m\u1ea1nh|\xe1p th\u1ea5p",!0)!=null||e.a3("rough|storm|typhoon|big waves|bad weather",!0)!=null
+r=C.bx0(f,C.VK(e,g),t,g)
+j=f==null
+w=j?m:f.c.a===D.cm
+q=e.a6("c\xf2n v\xe9|h\u1ebft v\xe9|c\xf2n ch\u1ed7|h\u1ebft ch\u1ed7|c\xf2n gh\u1ebf",!0)!=null||e.a3("seats|sold out|tickets left|available",!0)!=null
+p=e.a6("ch\u1ea1y l\u1ea1i|c\xf3 t\xe0u l\u1ea1i|ho\u1ea1t \u0111\u1ed9ng l\u1ea1i|khi n\xe0o c\xf3 t\xe0u|bao gi\u1edd c\xf3 t\xe0u|bao gi\u1edd ch\u1ea1y",!0)!=null||e.a3("run again|start again|resume|back to normal",!0)!=null
+o=m
+if(!j)if(w===!0){if(p){j=f.c.gDT()
+if(j==null)k=k.a===D.b?'The port has not said when ferries will run again. Turn on "Tell me when ferries stop" on the Profile tab, under Ferry alerts, to get the news.':'C\u1ea3ng ch\u01b0a b\xe1o ng\xe0y t\xe0u ch\u1ea1y l\u1ea1i. B\u1eadt "B\xe1o khi t\xe0u ng\u1eebng ch\u1ea1y" \u1edf tab C\xe1 nh\xe2n, m\u1ee5c Th\xf4ng b\xe1o l\u1ecbch t\xe0u, app b\xe1o ngay khi c\xf3 tin m\u1edbi.'
+else k=j}else k=o
+o=k}else{if(s)k=k.a===D.b?"Ferries stop when the sea is rough. The port has posted:":"Bi\u1ec3n \u0111\u1ed9ng m\u1ea1nh th\xec t\xe0u d\u1eebng ch\u1ea1y. L\u1ecbch c\u1ea3ng \u0111ang \u0111\u0103ng:"
+else if(q)k=k.a===D.b?'If the port says a ferry is full, it is marked "sold out" below. To know how many tickets are left, call the ticket office.':'Chuy\u1ebfn n\xe0o c\u1ea3ng ghi h\u1ebft v\xe9 th\xec c\xf3 ch\u1eef "h\u1ebft ch\u1ed7" b\xean d\u01b0\u1edbi. Mu\u1ed1n bi\u1ebft c\xf2n bao nhi\xeau v\xe9, b\u1ea1n g\u1ecdi ph\xf2ng v\xe9.'
+else if(p)k=k.a===D.b?"The port has posted ferries:":"C\u1ea3ng \u0111ang c\xf3 l\u1ecbch t\xe0u:"
+else k=o
+o=k}k=o==null?r:o+"\n\n"+r
+j=A.a([C.j6()],x.n)
+if(t==="L\xfd S\u01a1n")j.push(C.GV())
+return new C.bH(k,m,l,D.p,j,v,u,m,m)}n=C.bm2(f,g)
+switch(d.a){case 1:j=C.bPl(n)
 break
-case 2:e=B.bOh(n)
+case 2:j=C.bPp(n)
 break
-case 3:e=f.a===D.b?"Buy ferry tickets at the port ticket office or on cangsaky.com.vn. The app does not sell tickets.\n\n\u2022 Bring your passport or ID, you need it to buy a ticket and to board\n\u2022 Buy ahead in summer and on holidays":"V\xe9 t\xe0u mua t\u1ea1i ph\xf2ng v\xe9 \u1edf c\u1ea3ng, ho\u1eb7c tr\xean trang cangsaky.com.vn. App ch\u01b0a b\xe1n v\xe9.\n\n\u2022 Mang gi\u1ea5y t\u1edd t\xf9y th\xe2n, c\u1ea7n khi mua v\xe9 v\xe0 khi l\xean t\xe0u\n\u2022 M\xf9a cao \u0111i\u1ec3m (h\xe8, l\u1ec5) n\xean mua tr\u01b0\u1edbc"
+case 3:j=k.a===D.b?"Buy ferry tickets at the port ticket office or on cangsaky.com.vn. The app does not sell tickets.\n\n\u2022 Bring your passport or ID, you need it to buy a ticket and to board\n\u2022 Buy ahead in summer and on holidays":"V\xe9 t\xe0u mua t\u1ea1i ph\xf2ng v\xe9 \u1edf c\u1ea3ng, ho\u1eb7c tr\xean trang cangsaky.com.vn. App ch\u01b0a b\xe1n v\xe9.\n\n\u2022 Mang gi\u1ea5y t\u1edd t\xf9y th\xe2n, c\u1ea7n khi mua v\xe9 v\xe0 khi l\xean t\xe0u\n\u2022 M\xf9a cao \u0111i\u1ec3m (h\xe8, l\u1ec5) n\xean mua tr\u01b0\u1edbc"
 break
-case 4:e=f.a===D.b?"Change or return a ticket at least 1 hour before the ferry leaves, at the ticket office or by calling the port.":"\u0110\u1ed5i ho\u1eb7c tr\u1ea3 v\xe9 ph\u1ea3i l\xe0m tr\u01b0\u1edbc gi\u1edd t\xe0u ch\u1ea1y \xedt nh\u1ea5t 1 ti\u1ebfng, t\u1ea1i ph\xf2ng v\xe9 ho\u1eb7c g\u1ecdi c\u1ea3ng."
+case 4:j=k.a===D.b?"Change or return a ticket at least 1 hour before the ferry leaves, at the ticket office or by calling the port.":"\u0110\u1ed5i ho\u1eb7c tr\u1ea3 v\xe9 ph\u1ea3i l\xe0m tr\u01b0\u1edbc gi\u1edd t\xe0u ch\u1ea1y \xedt nh\u1ea5t 1 ti\u1ebfng, t\u1ea1i ph\xf2ng v\xe9 ho\u1eb7c g\u1ecdi c\u1ea3ng."
 break
-case 5:e=D.Lp.gca()
+case 5:j=D.M_.gca()
 break
-case 6:e=f.a===D.b?"No pets on board, according to the rules on the port website.":"Kh\xf4ng \u0111\u01b0\u1ee3c mang v\u1eadt nu\xf4i l\xean t\xe0u, theo quy \u0111\u1ecbnh tr\xean trang c\u1ee7a c\u1ea3ng."
+case 6:j=k.a===D.b?"No pets on board, according to the rules on the port website.":"Kh\xf4ng \u0111\u01b0\u1ee3c mang v\u1eadt nu\xf4i l\xean t\xe0u, theo quy \u0111\u1ecbnh tr\xean trang c\u1ee7a c\u1ea3ng."
 break
-case 7:e=D.Lo.gca()
+case 7:j=D.LZ.gca()
 break
-case 8:e=f.a===D.b?"Be at the port 60 minutes before the ferry leaves.":"N\xean c\xf3 m\u1eb7t \u1edf c\u1ea3ng tr\u01b0\u1edbc gi\u1edd t\xe0u ch\u1ea1y 60 ph\xfat."
-e=e+" "+D.Lm.gca()
+case 8:j=k.a===D.b?"Be at the port 60 minutes before the ferry leaves.":"N\xean c\xf3 m\u1eb7t \u1edf c\u1ea3ng tr\u01b0\u1edbc gi\u1edd t\xe0u ch\u1ea1y 60 ph\xfat."
+j=j+" "+D.LX.gca()
 break
-case 9:m=a0.an("s\xe2n bay|chu lai|\u0111\xe0 n\u1eb5ng|h\u1ed9i an|s\xe0i g\xf2n|h\xe0 n\u1ed9i|xe kh\xe1ch|xe bu\xfdt|ga qu\u1ea3ng ng\xe3i|ga t\xe0u|t\xe0u h\u1ecfa",!0)!=null||a0.am("airport|chu lai|da nang|danang|hoi an|train station|bus",!0)!=null
-e=f.a===D.b
-w=e?g:h
-l=m?"\n\nM\xecnh ch\u01b0a c\xf3 gi\u1edd xe v\xe0 gi\xe1 xe t\u1eeb n\u01a1i kh\xe1c t\u1edbi c\u1ea3ng. B\u1ea1n h\u1ecfi nh\xe0 xe, ho\u1eb7c nh\u1edd n\u01a1i \u1edf tr\xean \u0111\u1ea3o gi\u1edbi thi\u1ec7u.":"\n\nC\u1ea7n g\u1eedi xe ho\u1eb7c h\u1ecfi gi\u1edd ph\xf2ng v\xe9 th\xec g\u1ecdi c\u1ea3ng tr\u01b0\u1edbc."
-l="C\u1ea3ng Sa K\u1ef3 \u1edf Th\xf4n \u0110\u1ecbnh T\xe2n, x\xe3 \u0110\xf4ng S\u01a1n, t\u1ec9nh Qu\u1ea3ng Ng\xe3i. "+w+"."+l
-w=e?g:h
-k=m?"\n\nI do not have bus times or fares from other places to the port. Ask the bus company, or the place where you will stay.":"\n\nCall the port first about parking and ticket office hours."
-k="Sa K\u1ef3 port is at Th\xf4n \u0110\u1ecbnh T\xe2n, x\xe3 \u0110\xf4ng S\u01a1n, t\u1ec9nh Qu\u1ea3ng Ng\xe3i. "+w+"."+k
-e=e?k:l
+case 9:j=C.bMt(e)
 break
-case 10:e=f.a===D.b?"You can park at the port. The app does not have the price.":"\u1ede c\u1ea3ng c\xf3 ch\u1ed7 g\u1eedi xe, app ch\u01b0a c\xf3 gi\xe1."
-e=e+" "+D.Ln.gca()
+case 10:j=k.a===D.b?"You can park at the port. The app does not have the price.":"\u1ede c\u1ea3ng c\xf3 ch\u1ed7 g\u1eedi xe, app ch\u01b0a c\xf3 gi\xe1."
+j=j+" "+D.LY.gca()
 break
-case 11:e=f.a===D.b?"If you miss the ferry, call or go to the ticket office at once and ask about the next one. Tickets can only be changed at least 1 hour before departure.\n\n\u2022 Sa K\u1ef3 port: 0255 3626 431\n\u2022 B\u1ebfn \u0110\xecnh port: 0255 3879 999\n\nIf there are no more ferries that day, ask the place where you are staying about an extra night.":"L\u1ee1 t\xe0u th\xec g\u1ecdi ho\u1eb7c t\u1edbi ph\xf2ng v\xe9 \u1edf c\u1ea3ng ngay \u0111\u1ec3 h\u1ecfi chuy\u1ebfn sau. V\xe9 ch\u1ec9 \u0111\u1ed5i, tr\u1ea3 \u0111\u01b0\u1ee3c tr\u01b0\u1edbc gi\u1edd t\xe0u ch\u1ea1y \xedt nh\u1ea5t 1 ti\u1ebfng.\n\n\u2022 C\u1ea3ng Sa K\u1ef3: 0255 3626 431\n\u2022 C\u1ea3ng B\u1ebfn \u0110\xecnh: 0255 3879 999\n\nN\u1ebfu h\u1ebft chuy\u1ebfn trong ng\xe0y, h\u1ecfi n\u01a1i \u0111ang \u1edf v\u1ec1 vi\u1ec7c \u1edf th\xeam \u0111\xeam."
+case 11:j=k.a===D.b?"If you miss the ferry, call or go to the ticket office at once and ask about the next one. Tickets can only be changed at least 1 hour before departure.\n\n\u2022 Sa K\u1ef3 port: 0255 3626 431\n\u2022 B\u1ebfn \u0110\xecnh port: 0255 3879 999\n\nIf there are no more ferries that day, ask the place where you are staying about an extra night.":"L\u1ee1 t\xe0u th\xec g\u1ecdi ho\u1eb7c t\u1edbi ph\xf2ng v\xe9 \u1edf c\u1ea3ng ngay \u0111\u1ec3 h\u1ecfi chuy\u1ebfn sau. V\xe9 ch\u1ec9 \u0111\u1ed5i, tr\u1ea3 \u0111\u01b0\u1ee3c tr\u01b0\u1edbc gi\u1edd t\xe0u ch\u1ea1y \xedt nh\u1ea5t 1 ti\u1ebfng.\n\n\u2022 C\u1ea3ng Sa K\u1ef3: 0255 3626 431\n\u2022 C\u1ea3ng B\u1ebfn \u0110\xecnh: 0255 3879 999\n\nN\u1ebfu h\u1ebft chuy\u1ebfn trong ng\xe0y, h\u1ecfi n\u01a1i \u0111ang \u1edf v\u1ec1 vi\u1ec7c \u1edf th\xeam \u0111\xeam."
 break
-case 0:e=""
+case 0:j=""
 break
-default:e=j}w=a1==null?j:a1.c.a===D.cm
-if(w===!0)e=(f.a===D.b?"The port says ferries are not running now.":"C\u1ea3ng \u0111ang b\xe1o kh\xf4ng xu\u1ea5t t\xe0u.")+"\n\n"+e
-f=f.a===D.b?y.n:y.J
-w=A.a([B.vO()],x.n)
-if(d===C.zB)w.push(B.GM())
-return new B.c8(e,f,i,D.p,w,v,u,j,j)},
-bll(d){var w,v,u,t=A.a([],x.T)
-for(w=d.length,v=0;v<d.length;d.length===w||(0,A.z)(d),++v)t.push(A.mU(d[v].r))
+default:j=m}w=f==null?m:f.c.a===D.cm
+if(w===!0)j=(k.a===D.b?"The port says ferries are not running now.":"C\u1ea3ng \u0111ang b\xe1o kh\xf4ng xu\u1ea5t t\xe0u.")+"\n\n"+j
+k=k.a===D.b?y.n:y.J
+w=A.a([C.j6()],x.n)
+if(d===B.zX)w.push(C.GV())
+return new C.bH(j,k,l,D.p,w,v,u,m,m)},
+bmb(d){var w,v,u,t=A.a([],x.T)
+for(w=d.length,v=0;v<d.length;d.length===w||(0,A.z)(d),++v)t.push(A.lN(d[v].r))
 w=x.g
-u=A.W(new A.iQ(t,w),!0,w.i("C.E"))
+u=A.W(new A.iU(t,w),!0,w.i("E.E"))
 if(u.length===0)return null
-t=A.K(u).i("a0<1,l>")
-w=new A.a0(u,new B.bcx(),t).dk(0,new B.bcy())
-return new A.mF(new A.a0(u,new B.bcz(),t).dk(0,new B.bcA()),w)},
-blc(d,e){var w,v,u,t,s,r=A.a([],x.o),q=d==null?null:d.c.a===D.cm
+t=A.J(u).i("a0<1,k>")
+w=new A.a0(u,new C.bdk(),t).dl(0,new C.bdl())
+return new A.mM(new A.a0(u,new C.bdm(),t).dl(0,new C.bdn()),w)},
+bm2(d,e){var w,v,u,t,s,r=A.a([],x.o),q=d==null?null:d.c.a===D.cm
 if(q===!1)for(q=d.f,w=q.length,v=0;v<q.length;q.length===w||(0,A.z)(q),++v){u=q[v]
 t=u.a
-s=""+A.av(e)+"-"+D.d.bd(D.h.k(A.a4(e)),2,"0")+"-"+D.d.bd(D.h.k(A.ae(e)),2,"0")
+s=""+A.ao(e)+"-"+D.d.bd(D.h.k(A.a1(e)),2,"0")+"-"+D.d.bd(D.h.k(A.ab(e)),2,"0")
 if(t===s)t=0
 else t=t<s?-1:1
 if(t>=0)D.c.u(r,u.c)}return r},
-bOd(d){var w,v,u,t,s,r,q,p,o=B.bll(d)
-if(o==null)return $.c().a===D.b?"The port schedule has no fares right now, so I will not guess. See cangsaky.com.vn or call the ticket office.":"L\u1ecbch c\u1ee7a c\u1ea3ng l\xfac n\xe0y kh\xf4ng ghi gi\xe1 v\xe9, n\xean m\xecnh kh\xf4ng \u0111o\xe1n. B\u1ea1n xem tr\xean cangsaky.com.vn ho\u1eb7c g\u1ecdi ph\xf2ng v\xe9."
+bPl(d){var w,v,u,t,s,r,q,p,o=C.bmb(d)
+if(o==null)return $.d().a===D.b?"The port schedule has no fares right now, so I will not guess. See cangsaky.com.vn or call the ticket office.":"L\u1ecbch c\u1ee7a c\u1ea3ng l\xfac n\xe0y kh\xf4ng ghi gi\xe1 v\xe9, n\xean m\xecnh kh\xf4ng \u0111o\xe1n. B\u1ea1n xem tr\xean cangsaky.com.vn ho\u1eb7c g\u1ecdi ph\xf2ng v\xe9."
 w=o.b
 v=o.a
 u=w===v
-t=u?A.aX(w):A.aX(w)+" \u2013 "+A.aX(v)
+t=u?A.aY(w):A.aY(w)+" \u2013 "+A.aY(v)
 s=w*2
 r=v*2
 q=s===r
-p=q?A.aX(s):A.aX(s)+" \u2013 "+A.aX(r)
+p=q?A.aY(s):A.aY(s)+" \u2013 "+A.aY(r)
 p="V\xe9 t\xe0u ng\u01b0\u1eddi l\u1edbn "+t+" m\u1ed9t l\u01b0\u1ee3t, theo l\u1ecbch c\u1ee7a c\u1ea3ng. Kh\u1ee9 h\u1ed3i l\xe0 hai l\u01b0\u1ee3t: "+p+".\n\nTr\u1ebb t\u1eeb 6 tu\u1ed5i ph\u1ea3i c\xf3 v\xe9 ri\xeang, h\u1ecfi ph\xf2ng v\xe9 v\u1ec1 gi\xe1."
-u=u?A.aX(w):A.aX(w)+" \u2013 "+A.aX(v)
-t=q?A.aX(s):A.aX(s)+" \u2013 "+A.aX(r)
+u=u?A.aY(w):A.aY(w)+" \u2013 "+A.aY(v)
+t=q?A.aY(s):A.aY(s)+" \u2013 "+A.aY(r)
 t="An adult ferry ticket is "+u+" one way, from the port schedule. A return trip is two tickets: "+t+".\n\nChildren from age 6 need their own ticket. Ask about the fare."
-return $.c().a===D.b?t:p},
-bOh(d){var w,v,u,t,s,r=A.aA(x.N)
+return $.d().a===D.b?t:p},
+bPp(d){var w,v,u,t,s,r=A.aA(x.N)
 for(w=d.length,v=0;v<d.length;d.length===w||(0,A.z)(d),++v){u=d[v].f
-t=A.bt(u,"ph\xfat","min")
-t=A.bt(t,"gi\u1edd","h")
-s=$.c()
-if((s.a===D.b?t:u).length!==0){t=A.bt(u,"ph\xfat","min")
-t=A.bt(t,"gi\u1edd","h")
-r.H(0,s.a===D.b?t:u)}}if(r.a===0)r=$.c().a===D.b?"The island is almost 28 km from Sa K\u1ef3 port. The travel time is shown next to each ferry once the port posts them.":"\u0110\u1ea3o c\xe1ch c\u1ea3ng Sa K\u1ef3 g\u1ea7n 28 km. Th\u1eddi gian \u0111i ghi c\u1ea1nh t\u1eebng chuy\u1ebfn trong L\u1ecbch t\xe0u khi c\u1ea3ng \u0111\u0103ng l\u1ecbch."
-else{w="T\xe0u cao t\u1ed1c t\u1eeb Sa K\u1ef3 ra L\xfd S\u01a1n m\u1ea5t kho\u1ea3ng "+r.P(0," ho\u1eb7c ")+", theo l\u1ecbch c\u1ee7a c\u1ea3ng. Bi\u1ec3n \u0111\u1ed9ng th\xec l\xe2u h\u01a1n."
-r="The speedboat from Sa K\u1ef3 to L\xfd S\u01a1n takes about "+r.P(0," or ")+", from the port schedule. It takes longer in rough sea."
-r=$.c().a===D.b?r:w}return r},
-bcv:function bcv(){},
-bcw:function bcw(d,e){this.a=d
+t=A.bv(u,"ph\xfat","min")
+t=A.bv(t,"gi\u1edd","h")
+s=$.d()
+if((s.a===D.b?t:u).length!==0){t=A.bv(u,"ph\xfat","min")
+t=A.bv(t,"gi\u1edd","h")
+r.H(0,s.a===D.b?t:u)}}if(r.a===0)r=$.d().a===D.b?"The island is almost 28 km from Sa K\u1ef3 port. The travel time is shown next to each ferry once the port posts them.":"\u0110\u1ea3o c\xe1ch c\u1ea3ng Sa K\u1ef3 g\u1ea7n 28 km. Th\u1eddi gian \u0111i ghi c\u1ea1nh t\u1eebng chuy\u1ebfn trong L\u1ecbch t\xe0u khi c\u1ea3ng \u0111\u0103ng l\u1ecbch."
+else{w="T\xe0u cao t\u1ed1c t\u1eeb Sa K\u1ef3 ra L\xfd S\u01a1n m\u1ea5t kho\u1ea3ng "+r.L(0," ho\u1eb7c ")+", theo l\u1ecbch c\u1ee7a c\u1ea3ng. Bi\u1ec3n \u0111\u1ed9ng th\xec l\xe2u h\u01a1n."
+r="The speedboat from Sa K\u1ef3 to L\xfd S\u01a1n takes about "+r.L(0," or ")+", from the port schedule. It takes longer in rough sea."
+r=$.d().a===D.b?r:w}return r},
+bMt(d){var w,v,u,t,s="C\xe1ch TP Qu\u1ea3ng Ng\xe3i kho\u1ea3ng 20 km, \u0111i xe kho\u1ea3ng 30 ph\xfat",r="About 20 km from Qu\u1ea3ng Ng\xe3i city, around 30 minutes by car",q=d.a6("s\xe2n bay|chu lai|\u0111\xe0 n\u1eb5ng|h\u1ed9i an|hu\u1ebf|nha trang|\u0111\xe0 l\u1ea1t|quy nh\u01a1n|s\xe0i g\xf2n|h\u1ed3 ch\xed minh|hcm|tphcm|tp hcm|h\xe0 n\u1ed9i|xe kh\xe1ch|xe bu\xfdt|xe bus|ga qu\u1ea3ng ng\xe3i|ga t\xe0u|t\xe0u h\u1ecfa|xe l\u1eeda|taxi",!0)!=null||d.a3("airport|chu lai|da nang|danang|hoi an|hue|nha trang|hanoi|saigon|ho chi minh|train|train station|bus|taxi",!0)!=null,p=$.d(),o=p.a===D.b,n="C\u1ea3ng Sa K\u1ef3 \u1edf Th\xf4n \u0110\u1ecbnh T\xe2n, x\xe3 \u0110\xf4ng S\u01a1n, t\u1ec9nh Qu\u1ea3ng Ng\xe3i. "+(o?r:s)+".",m="Sa K\u1ef3 port is at Th\xf4n \u0110\u1ecbnh T\xe2n, x\xe3 \u0110\xf4ng S\u01a1n, t\u1ec9nh Qu\u1ea3ng Ng\xe3i. "+(o?r:s)+"."
+if(o)n=m
+if(!q){p=o?"Call the port first about parking and ticket office hours.":"C\u1ea7n g\u1eedi xe ho\u1eb7c h\u1ecfi gi\u1edd ph\xf2ng v\xe9 th\xec g\u1ecdi c\u1ea3ng tr\u01b0\u1edbc."
+return n+"\n\n"+p}w=d.a6("\u0111\xe0 n\u1eb5ng|h\u1ed9i an|hu\u1ebf|quy nh\u01a1n|t\xe0u h\u1ecfa|xe l\u1eeda|ga t\xe0u|ga qu\u1ea3ng ng\xe3i|xe kh\xe1ch|xe bu\xfdt|xe bus",!0)!=null||d.a3("da nang|danang|hoi an|hue|train|train station|bus",!0)!=null
+o=p.a===D.b
+v=o?"By plane: fly to Chu Lai airport, about 42 km from the port. A taxi is about 350,000 VND one way, or take a bus to Qu\u1ea3ng Ng\xe3i city.":"M\xe1y bay: bay t\u1edbi s\xe2n bay Chu Lai, c\xe1ch c\u1ea3ng kho\u1ea3ng 42 km. Taxi kho\u1ea3ng 350.000\u0111 m\u1ed9t chi\u1ec1u, ho\u1eb7c xe bu\xfdt v\u1ec1 TP Qu\u1ea3ng Ng\xe3i."
+u=o?"From \u0110\xe0 N\u1eb5ng, H\u1ed9i An or Hu\u1ebf: take a train, bus or taxi to Qu\u1ea3ng Ng\xe3i city.":"T\u1eeb \u0110\xe0 N\u1eb5ng, H\u1ed9i An, Hu\u1ebf: \u0111i t\xe0u h\u1ecfa, xe kh\xe1ch ho\u1eb7c taxi t\u1edbi TP Qu\u1ea3ng Ng\xe3i."
+o=o?"From Qu\u1ea3ng Ng\xe3i city: take a taxi or bus to the port, about 20 km.":"T\u1eeb TP Qu\u1ea3ng Ng\xe3i: \u0111i taxi ho\u1eb7c xe bu\xfdt ra c\u1ea3ng, kho\u1ea3ng 20 km."
+t=A.a(["\u2022 "+v,"\u2022 "+u,"\u2022 "+o],x.s)
+if(w)D.c.iP(t,0,D.c.hw(t,1))
+o=p.a===D.b?"Every route goes to Sa K\u1ef3 port, then the speedboat to the island:":"M\u1ecdi \u0111\u01b0\u1eddng \u0111\u1ec1u t\u1edbi c\u1ea3ng Sa K\u1ef3, r\u1ed3i \u0111i t\xe0u cao t\u1ed1c ra \u0111\u1ea3o:"
+v=D.c.L(t,"\n")
+p=p.a===D.b?"Prices from VnExpress, July 2026. I do not have bus times, so ask the bus company first.":"Gi\xe1 theo VnExpress, th\xe1ng 7/2026. M\xecnh ch\u01b0a c\xf3 gi\u1edd xe, b\u1ea1n h\u1ecfi nh\xe0 xe tr\u01b0\u1edbc."
+return o+"\n\n"+v+"\n\n"+n+"\n\n"+p},
+bdi:function bdi(){},
+bdj:function bdj(d,e){this.a=d
 this.b=e},
-bbc:function bbc(d){this.a=d},
-bbd:function bbd(){},
-kl:function kl(d,e){this.a=d
+bbD:function bbD(d){this.a=d},
+bbE:function bbE(){},
+kq:function kq(d,e){this.a=d
 this.b=e},
-bcx:function bcx(){},
-bcy:function bcy(){},
-bcz:function bcz(){},
-bcA:function bcA(){},
-bkE(){return new A.fr(B.bLZ(),x.az)},
-bLZ(){return function(){var w=0,v=1,u,t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,a0,a1,a2,a3,a4,a5,a6
-return function $async$bkE(a7,a8,a9){if(a8===1){u=a9
+bdk:function bdk(){},
+bdl:function bdl(){},
+bdm:function bdm(){},
+bdn:function bdn(){},
+blw(){return new A.ft(C.bN2(),x.az)},
+bN2(){return function(){var w=0,v=1,u,t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,a0,a1,a2,a3,a4,a5,a6
+return function $async$blw(a7,a8,a9){if(a8===1){u=a9
 w=v}while(true)switch(w){case 0:t=x.N,s=0
 case 2:if(!(s<49)){w=4
-break}r=D.bD[s]
+break}r=D.bF[s]
 q=r.a
 p="/sight/"+q
 o=r.b
 n=r.CW
 m=n.a
-l=$.c()
+l=$.d()
 k=D.c.gN((l.a===D.b?m:o).split(" ("))
 o=r.e
 m=n.d
 if(l.a===D.b)o=m
 m=k+" "
-j=B.e7(m+o)
+j=C.dY(m+o)
 w=5
-return a7.b=new B.kD(k,o,p,j.b,j.c),1
+return a7.b=new C.kI(k,o,p,j.b,j.c),1
 case 5:o=A.W(l.a===D.b?n.e:r.f,!0,t)
 D.c.u(o,l.a===D.b?n.f:r.r)
 i=l.a===D.b?n.w:r.ay
@@ -690,28 +1137,28 @@ n=o.length
 h=0
 case 6:if(!(h<o.length)){w=8
 break}g=o[h]
-l=B.e7(m+g)
+l=C.dY(m+g)
 w=9
-return a7.b=new B.kD(k,g,p,l.b,l.c),1
+return a7.b=new C.kI(k,g,p,l.b,l.c),1
 case 9:case 7:o.length===n||(0,A.z)(o),++h
 w=6
 break
-case 8:q=D.H0.h(0,q)
-if(q==null)q=D.BB
+case 8:q=D.HB.h(0,q)
+if(q==null)q=D.C5
 o=q.length
 h=0
 case 10:if(!(h<o)){w=12
 break}f=q[h]
 n=f.b
 l=f.c
-n=($.c().a===D.b?l:n).split("\n")
+n=($.d().a===D.b?l:n).split("\n")
 l=n.length
 e=0
 case 13:if(!(e<l)){w=15
 break}d=n[e]
-j=B.e7(m+d)
+j=C.dY(m+d)
 w=16
-return a7.b=new B.kD(k,d,p,j.b,j.c),1
+return a7.b=new C.kI(k,d,p,j.b,j.c),1
 case 16:case 14:++e
 w=13
 break
@@ -723,188 +1170,188 @@ w=2
 break
 case 4:s=0
 case 17:if(!(s<3)){w=19
-break}r=D.kM[s]
+break}r=D.kQ[s]
 t=r.a
-a0=A.k4(t)
+a0=A.k9(t)
 if(a0==null){w=18
-break}q=$.c()
+break}q=$.d()
 o=q.a
 n=a0.a
-o=o===D.b?F.oG.h(0,n).b:F.oG.h(0,n).a
-n=A.K(o)
-m=n.i("eD<1>")
-l=new A.eD(o,1,null,m)
-l.k7(o,1,null,n.c)
-l=new A.bF(l,l.gF(0),m.i("bF<az.E>"))
+o=o===D.b?F.oM.h(0,n).b:F.oM.h(0,n).a
+n=A.J(o)
+m=n.i("eF<1>")
+l=new A.eF(o,1,null,m)
+l.ka(o,1,null,n.c)
+l=new A.bI(l,l.gF(0),m.i("bI<az.E>"))
 t="/listen/"+t
 n=r.b
 m=m.i("az.E")
 case 20:if(!l.q()){w=21
 break}o=l.d
 if(o==null)o=m.a(o)
-if(q.a===D.b){j=D.ai.h(0,n)
+if(q.a===D.b){j=D.ah.h(0,n)
 if(j==null)j=n}else j=n
-a1=B.e7(j+" "+o)
+a1=C.dY(j+" "+o)
 w=22
-return a7.b=new B.kD(j,o,t,a1.b,a1.c),1
+return a7.b=new C.kI(j,o,t,a1.b,a1.c),1
 case 22:w=20
 break
 case 21:case 18:++s
 w=17
 break
-case 19:t=$.bhk(),q=x.s,s=0
+case 19:t=$.bib(),q=x.s,s=0
 case 23:if(!(s<5)){w=25
 break}o=t[s].e,n=o.length,h=0
 case 26:if(!(h<o.length)){w=28
 break}a2=o[h]
 m=a2.a
-l=$.c()
-if(l.a===D.b){j=D.ai.h(0,m)
+l=$.d()
+if(l.a===D.b){j=D.ah.h(0,m)
 m=j==null?m:j}j=a2.b
-if(l.a===D.b){a1=D.ai.h(0,j)
+if(l.a===D.b){a1=D.ah.h(0,j)
 j=a1==null?j:a1}j=A.a([j],q)
 a3=a2.c
-if(a3!=null){if(l.a===D.b){l=D.ai.h(0,a3)
+if(a3!=null){if(l.a===D.b){l=D.ah.h(0,a3)
 if(l==null)l=a3}else l=a3
-j.push(l)}l=D.c.P(j,"\n\n")
-j=B.e7(m+" "+l)
+j.push(l)}l=D.c.L(j,"\n\n")
+j=C.dY(m+" "+l)
 w=29
-return a7.b=new B.kD(m,l,"/handbook",j.b,j.c),1
+return a7.b=new C.kI(m,l,"/handbook",j.b,j.c),1
 case 29:case 27:o.length===n||(0,A.z)(o),++h
 w=26
 break
 case 28:case 24:++s
 w=23
 break
-case 25:t=$.ahJ(),s=0
+case 25:t=$.ai0(),s=0
 case 30:if(!(s<7)){w=32
 break}a4=t[s]
 o=a4.a
-n=$.c()
-if(n.a===D.b){m=D.ai.h(0,o)
+n=$.d()
+if(n.a===D.b){m=D.ah.h(0,o)
 o=m==null?o:m}m=a4.b
-if(n.a===D.b){l=D.ai.h(0,m)
+if(n.a===D.b){l=D.ah.h(0,m)
 m=l==null?m:l}l=a4.c
-if(n.a===D.b){n=D.ai.h(0,l)
+if(n.a===D.b){n=D.ah.h(0,l)
 if(n==null)n=l}else n=l
 n=m+". "+n
-m=B.e7(o+" "+n)
+m=C.dY(o+" "+n)
 w=33
-return a7.b=new B.kD(o,n,"/handbook",m.b,m.c),1
+return a7.b=new C.kI(o,n,"/handbook",m.b,m.c),1
 case 33:case 31:++s
 w=30
 break
 case 32:s=0
 case 34:if(!(s<6)){w=36
-break}r=D.tQ[s]
+break}r=D.oe[s]
 t=r.b
-o=$.c()
-if(o.a===D.b){n=D.ai.h(0,t)
+o=$.d()
+if(o.a===D.b){n=D.ah.h(0,t)
 if(n==null)n=t}else n=t
 m=A.a([],q)
 l=r.e
-if(l.length!==0){if(o.a===D.b){j=D.ai.h(0,l)
+if(l.length!==0){if(o.a===D.b){j=D.ah.h(0,l)
 l=j==null?l:j}m.push(l)}l=r.f
-D.c.u(m,new A.a0(l,A.bcm(),A.K(l).i("a0<1,h>")))
-m=D.c.P(m," ")
-l=B.e7(n+" "+m)
+D.c.u(m,new A.a0(l,A.ahg(),A.J(l).i("a0<1,h>")))
+m=D.c.L(m," ")
+l=C.dY(n+" "+m)
 w=37
-return a7.b=new B.kD(n,m,"/specialties",l.b,l.c),1
-case 37:if(o.a===D.b){o=D.ai.h(0,t)
+return a7.b=new C.kI(n,m,"/specialties",l.b,l.c),1
+case 37:if(o.a===D.b){o=D.ah.h(0,t)
 t=o==null?t:o}o=r.r
-o=new A.a0(o,A.bcm(),A.K(o).i("a0<1,h>")).P(0," ")
-n=B.e7(t+" "+o)
+o=new A.a0(o,A.ahg(),A.J(o).i("a0<1,h>")).L(0," ")
+n=C.dY(t+" "+o)
 w=38
-return a7.b=new B.kD(t,o,"/specialties",n.b,n.c),1
+return a7.b=new C.kI(t,o,"/specialties",n.b,n.c),1
 case 38:case 35:++s
 w=34
 break
-case 36:t=$.bB().gbM(),q=t.length,s=0
+case 36:t=$.by().gbI(),q=t.length,s=0
 case 39:if(!(s<q)){w=41
 break}d=t[s]
 a5=d.r
 w=a5.length!==0?42:43
 break
 case 42:o=d.b
-n=$.c()
-if(n.a===D.b){m=D.ai.h(0,o)
-o=m==null?o:m}if(n.a===D.b){m=D.ai.h(0,a5)
+n=$.d()
+if(n.a===D.b){m=D.ah.h(0,o)
+o=m==null?o:m}if(n.a===D.b){m=D.ah.h(0,a5)
 a6=m==null?a5:m}else a6=a5
 m=!1
 if(n.a===D.b)if(a6===a5){m=A.a7("[\xe0-\u1ef9\u0111]",!1,!1,!1)
 m=m.b.test(a5)}m=m?"In Vietnamese: "+a5:a6
 l=d.w
-if(n.a===D.b){n=D.ai.h(0,l)
+if(n.a===D.b){n=D.ah.h(0,l)
 if(n==null)n=l}else n=l
 n=m+" "+n
-m=B.e7(o+" "+n)
+m=C.dY(o+" "+n)
 w=44
-return a7.b=new B.kD(o,n,"/place/"+d.a,m.b,m.c),1
+return a7.b=new C.kI(o,n,"/place/"+d.a,m.b,m.c),1
 case 44:case 43:case 40:++s
 w=39
 break
-case 41:t=$.cm().gbM(),q=t.length,s=0
+case 41:t=$.cq().gbI(),q=t.length,s=0
 case 45:if(!(s<q)){w=47
 break}d=t[s]
 o=d.a
-w=A.dz(o)==null&&A.VM(d)==null?48:49
+w=A.dA(o)==null&&A.VX(d)==null?48:49
 break
-case 48:n=d.gdl()
+case 48:n=d.gdm()
 m=d.grg()
-l=B.e7(n+" "+m)
+l=C.dY(n+" "+m)
 w=50
-return a7.b=new B.kD(n,m,"/map?point="+o,l.b,l.c),1
+return a7.b=new C.kI(n,m,"/map?point="+o,l.b,l.c),1
 case 50:case 49:case 46:++s
 w=45
 break
 case 47:s=0
 case 51:if(!(s<8)){w=53
-break}g=D.AV[s]
-t=g.gjk()
+break}g=D.Bf[s]
+t=g.gjo()
 q=g.gca()
-o=B.e7(t+" "+q)
+o=C.dY(t+" "+q)
 w=54
-return a7.b=new B.kD(t,q,"/booking?seg=tau",o.b,o.c),1
+return a7.b=new C.kI(t,q,"/booking?seg=tau",o.b,o.c),1
 case 54:case 52:++s
 w=51
 break
 case 53:return 0
 case 1:return a7.c=u,3}}}},
-bnF(d){var w=x.N,v=x.S
-v=new B.akc(A.W(d,!0,d.$ti.i("C.E")),A.F(w,v),A.F(w,v))
-v.anV(d)
+bov(d){var w=x.N,v=x.S
+v=new C.akv(A.W(d,!0,d.$ti.i("E.E")),A.F(w,v),A.F(w,v))
+v.anX(d)
 return v},
-bBX(d,e){var w,v,u,t,s,r,q,p,o,n,m=x.N,l=A.aA(m)
-for(w=e.length,v=0;u=e.length,v<u;e.length===w||(0,A.z)(e),++v)for(u=B.e7(e[v]).b,t=u.length,s=0;s<u.length;u.length===t||(0,A.z)(u),++s)l.H(0,u[s])
-for(v=0;v<e.length;e.length===u||(0,A.z)(e),++v)for(w=B.e7(e[v]).c,t=w.length,s=0;s<w.length;w.length===t||(0,A.z)(w),++s)l.H(0,w[s])
+bCY(d,e){var w,v,u,t,s,r,q,p,o,n,m=x.N,l=A.aA(m)
+for(w=e.length,v=0;u=e.length,v<u;e.length===w||(0,A.z)(e),++v)for(u=C.dY(e[v]).b,t=u.length,s=0;s<u.length;u.length===t||(0,A.z)(u),++s)l.H(0,u[s])
+for(v=0;v<e.length;e.length===u||(0,A.z)(e),++v)for(w=C.dY(e[v]).c,t=w.length,s=0;s<w.length;w.length===t||(0,A.z)(w),++s)l.H(0,w[s])
 r=A.aA(m)
 w=A.a([],x.s)
-for(m=A.cY(d.b,0,m),u=J.aj(m.a),m=m.b,t=new A.cJ(u,m),q=d.c;t.q();){p=t.c
-p=p>=0?new A.d(m+p,u.gE()):A.a1(A.b7())
+for(m=A.cU(d.b,0,m),u=J.ai(m.a),m=m.b,t=new A.cC(u,m),q=d.c;t.q();){p=t.c
+p=p>=0?new A.c(m+p,u.gE()):A.a2(A.b5())
 o=p.b
 n=!1
-if(!$.bhe().n(0,o))if(!$.bmw().n(0,o))if(!C.Mz.n(0,o))if(!l.n(0,o))if(!l.n(0,q[p.a])){p=A.a7("^\\d+[a-z]?$",!0,!1,!1)
+if(!$.bi5().n(0,o))if(!$.bnm().n(0,o))if(!B.Nb.n(0,o))if(!l.n(0,o))if(!l.n(0,q[p.a])){p=A.a7("^\\d+[a-z]?$",!0,!1,!1)
 p=!p.b.test(o)&&r.H(0,o)}else p=n
 else p=n
 else p=n
 else p=n
 else p=n
 if(p)w.push(o)}return w},
-kD:function kD(d,e,f,g,h){var _=this
+kI:function kI(d,e,f,g,h){var _=this
 _.a=d
 _.b=e
 _.c=f
 _.d=g
 _.e=h},
-akc:function akc(d,e,f){this.a=d
+akv:function akv(d,e,f){this.a=d
 this.b=e
 this.c=f},
-akd:function akd(){},
-K0(d,e,f,g,h,i,j,k,l,m,n,o,p,q,r){return new B.dJ(j,d,k,r,q,i,f,l,g,m,h,p,o,n,e,!1)},
-bMQ(d){return B.bQH()},
-ni:function ni(d,e){this.a=d
+akw:function akw(){},
+K9(d,e,f,g,h,i,j,k,l,m,n,o,p,q,r){return new C.dK(j,d,k,r,q,i,f,l,g,m,h,p,o,n,e,!1)},
+bNW(d){return C.bRT()},
+no:function no(d,e){this.a=d
 this.b=e},
-dJ:function dJ(d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s){var _=this
+dK:function dK(d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s){var _=this
 _.a=d
 _.b=e
 _.c=f
@@ -921,241 +1368,241 @@ _.as=p
 _.at=q
 _.ax=r
 _.ay=s},
-bdr:function bdr(){},
-bds:function bds(){},
-cC(d,e,f,g,h,i,j,k,l,m,n){var w,v=null,u=m==null,t=u?v:m.a
+bee:function bee(){},
+bef:function bef(){},
+co(d,e,f,g,h,i,j,k,l,m,n){var w,v=null,u=m==null,t=u?v:m.a
 if(t==null)t=""
 if(j==null)w=v
-else w=$.c().a===D.b?j.b:j.a
+else w=$.d().a===D.b?j.b:j.a
 u=u?v:m.b
-return B.K0(t,d,new A.dN(u==null?"":u,f,D.p),e,g,h,D.p,v,n,i,w,C.aB,k,l,v)},
-l1(d,e,f,g,h){var w=null
-return B.K0("",w,new A.dN("",D.p,D.p),e,f,D.p,D.p,C.om,h,g,w,d,w,"/booking?seg=tau",w)},
-pw(d,e,f,g,h){var w=null
-return B.cC(w,e,C.bJ,f,C.bK,g,w,new B.b9M(d),w,w,h)},
-pz(d,e,f,g,h,i,j,k){return B.cC(f,g,C.bJ,h,C.bK,i,null,null,j,new A.d("M\xecnh ch\u01b0a c\xf3 th\xf4ng tin v\u1ec1 "+d.a+". "+e.a,"I do not have information about "+d.b+" yet. "+e.b),k)},
-bu3(){var w,v,u,t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,a0,a1,a2,a3,a4,a5,a6,a7,a8,a9,b0,b1,b2,b3,b4,b5,b6,b7,b8,b9,c0,c1,c2,c3,c4,c5,c6,c7,c8,c9,d0,d1,d2="/booking?seg=tau",d3=null,d4="\u0111\u1ea3o b\xe9",d5="dao be|small island",d6="/handbook",d7="/booking?seg=stay",d8="/booking?seg=eat",d9="/booking?seg=bike",e0="/specialties",e1="/itinerary",e2=x.s,e3=A.a(["t\xe0u|v\xe9 t\xe0u|cao t\u1ed1c|t\xe0u cao t\u1ed1c|kh\u1ee9 h\u1ed3i|sa k\u1ef3","gi\xe1|bao nhi\xeau|bao nhi\xeau ti\u1ec1n|nhi\xeau ti\u1ec1n|m\u1ea5y ti\u1ec1n|t\u1ed1n|h\u1ebft bao nhi\xeau|chi ph\xed|ti\u1ec1n"],e2)
-e3=B.l1(C.zA,A.a(["ferry|ferries|boat|boats|speedboat|ferry ticket|ferry tickets|sa ky","price|how much|cost|costs|fare|fares|expensive"],e2),"dao be|small island|luggage|child|children|kids|parking|how much time|how much luggage","\u0111\u1ea3o b\xe9|h\xe0nh l\xfd|h\xe0nh l\xed|kg|k\xfd|tr\u1ebb em|em b\xe9|g\u1eedi xe|bao nhi\xeau ph\xfat|bao nhi\xeau ti\u1ebfng|bao nhi\xeau km|m\u1ea5y tu\u1ed5i",e3)
-w=A.a(["gi\xe1 v\xe9|ti\u1ec1n v\xe9|v\xe9 bao nhi\xeau"],e2)
-w=B.l1(C.zA,A.a(["ticket price|fare|fares"],e2),"","v\xe0o c\u1eeda|v\xe0o c\u1ed5ng|tham quan|\u0111\u1ea3o b\xe9",w)
-v=A.a(["gi\u1ea3m gi\xe1|\u01b0u \u0111\xe3i|mi\u1ec5n v\xe9|khuy\u1ebfn m\xe3i|gi\u1ea3m v\xe9|gi\u1ea3m kh\xf4ng","v\xe9|t\xe0u|v\xe9 t\xe0u"],e2)
-v=B.pz(C.ayg,C.aAo,new B.b8O(),A.a(["discount|discounts|reduced fare|cheaper ticket","ticket|tickets|ferry|boat|fare"],e2),"","",d2,v)
-u=A.a(["\u0111\u1ea3o|l\xfd s\u01a1n|ra \u0111\u1ea3o","\u0111\u1ea5t li\u1ec1n|sa k\u1ef3|qu\u1ea3ng ng\xe3i|b\u1edd","bao xa|c\xe1ch|m\u1ea5y km|bao nhi\xeau km|h\u1ea3i l\xfd|xa kh\xf4ng|xa l\u1eafm kh\xf4ng"],e2)
-u=B.cC(d3,A.a(["island|ly son","mainland|sa ky|coast|shore","how far|distance|km"],e2),C.amN,"dao be|small island|airport|city",C.aku,"\u0111\u1ea3o b\xe9|s\xe2n bay|th\xe0nh ph\u1ed1|tp|ra c\u1ea3ng|t\u1edbi c\u1ea3ng",d3,d3,d2,C.aH3,u)
-t=A.a(["m\xe1y bay|tr\u1ef1c th\u0103ng|th\u1ee7y phi c\u01a1|s\xe2n bay|chuy\u1ebfn bay","l\xfd s\u01a1n|\u0111\u1ea3o|ra"],e2)
-t=B.cC(d3,A.a(["plane|flight|flights|helicopter|fly|airport","ly son|island"],e2),C.bJ,"garlic|carry|from|drone|port|chu lai|da nang|get to",C.bK,"t\u1ecfi|n\u01b0\u1edbc m\u1eafm|mang|g\u1eedi|kh\xf4ng ng\u01b0\u1eddi l\xe1i|chu lai|\u0111\xe0 n\u1eb5ng|t\u1eeb|c\u1ea3ng",d3,d3,d2,C.aBG,t)
-s=A.a(["t\xe0u|v\xe9 t\xe0u|cao t\u1ed1c|t\xe0u cao t\u1ed1c|kh\u1ee9 h\u1ed3i|sa k\u1ef3|ra \u0111\u1ea3o|ra l\xfd s\u01a1n|\u0111i t\xe0u","bao l\xe2u|m\u1ea5t bao l\xe2u|m\u1ea5y ti\u1ebfng|m\u1ea5y ph\xfat|bao nhi\xeau ph\xfat|bao nhi\xeau ti\u1ebfng|l\xe2u kh\xf4ng|c\xf3 l\xe2u|nhanh kh\xf4ng"],e2)
-s=B.l1(C.a0j,A.a(["ferry|ferries|boat|boats|speedboat|ferry ticket|ferry tickets|sa ky|crossing","how long|how much time|travel time|duration|take"],e2),"before|early|dao be|small island","tr\u01b0\u1edbc|s\u1edbm|\u0111\u1ea3o b\xe9|v\xf2ng \u0111\u1ea3o|c\xf2n",s)
-r=A.a(["v\xe9|v\xe9 t\xe0u","mua|\u0111\u1eb7t|\u0111\u1eb7t tr\u01b0\u1edbc|online|tr\xean m\u1ea1ng|qua m\u1ea1ng|tr\u1ef1c tuy\u1ebfn|\u1edf \u0111\xe2u|b\xe1n v\xe9|ph\xf2ng v\xe9|c\xf2n v\xe9|\u0111\u1ea1i l\xfd"],e2)
-r=B.l1(C.a0k,A.a(["ticket|tickets|ferry ticket|ferry tickets","buy|book|online|where|get|ticket office|available"],e2),"child|children|kids|change|refund|entrance","tr\u1ebb em|em b\xe9|b\xe9|tu\u1ed5i|\u0111\u1ed5i v\xe9|tr\u1ea3 v\xe9|ho\xe0n v\xe9|ch\xf9a|\u0111\u1ea3o b\xe9|mua v\xe9 kh\xf4ng",r)
-q=A.a(["v\xe9|v\xe9 t\xe0u|chuy\u1ebfn","\u0111\u1ed5i|\u0111\u1ed5i v\xe9|tr\u1ea3|tr\u1ea3 v\xe9|ho\xe0n|ho\xe0n v\xe9|h\u1ee7y v\xe9|h\u1ee7y|d\u1eddi|d\u1eddi ng\xe0y"],e2)
-q=B.l1(C.a0l,A.a(["ticket|tickets|ferry|booking","change|refund|cancel|return my|return a ticket|reschedule"],e2),"change language|return ferry|cancelled","h\u1ee7y chuy\u1ebfn|b\u1ecb h\u1ee7y",q)
-p=A.a(["h\xe0nh l\xfd|h\xe0nh l\xed|vali|qu\xe1 c\xe2n|bao nhi\xeau kg|m\u1ea5y kg|bao nhi\xeau k\xfd|m\u1ea5y k\xfd|th\xf9ng h\xe0ng"],e2)
-p=B.l1(C.a0m,A.a(["luggage|baggage|suitcase|bags|heavy bag"],e2),"plane|flight|garlic","m\xe1y bay|chu\u1ea9n b\u1ecb|t\u1ecfi|h\u1ea3i s\u1ea3n|t\xf4m|m\u1ef1c|cua",p)
-o=A.a(["chuy\u1ebfn|chuy\u1ebfn t\xe0u","c\xf2n kh\xf4ng|c\xf2n ch\u1ed7|m\u1ea5y gi\u1edd|ch\u1ea1y|chuy\u1ebfn n\xe0o|s\u1edbm|s\u1edbm nh\u1ea5t|cu\u1ed1i|\u0111\u1ea7u|ti\u1ebfp theo|k\u1ebf ti\u1ebfp|v\u1ec1|ra \u0111\u1ea3o|h\xf4m nay|ng\xe0y mai|mai|s\xe1ng|chi\u1ec1u|10h30|7h15"],e2)
-o=B.l1(C.aB,A.a(["boat|ferry|sailing","next|first|last|leave|leaving|depart|schedule"],e2),"price|cost|miss|missed","chuy\u1ebfn \u0111i|gi\xe1|bao nhi\xeau ti\u1ec1n|chuy\u1ebfn bay|l\u1ee1|tr\u1ec5",o)
-n=A.a(["v\u1ec1 \u0111\u1ea5t li\u1ec1n|v\u1ec1 l\u1ea1i \u0111\u1ea5t li\u1ec1n|v\xe0o \u0111\u1ea5t li\u1ec1n|v\xf4 \u0111\u1ea5t li\u1ec1n|v\xe0o b\u1edd|v\u1ec1 b\u1edd|v\xf4 b\u1edd|r\u1eddi \u0111\u1ea3o|ra \u0111\u1ea3o","m\u1ea5y gi\u1edd|chuy\u1ebfn|gi\u1edd n\xe0o|l\xfac n\xe0o|h\xf4m nay|mai|ng\xe0y mai|s\xe1ng|chi\u1ec1u|\u0111\u01b0\u1ee3c ch\u01b0a|khi n\xe0o"],e2)
-n=B.l1(C.aB,A.a(["to the mainland|leave the island","when|time|today|tomorrow"],e2),"","gi\xe1|bao xa|m\u1ea5t bao l\xe2u|c\xe1ch",n)
-m=A.a(["b\u1ea7u|c\xf3 b\u1ea7u|mang b\u1ea7u|mang thai|c\xf3 thai|b\xe0 b\u1ea7u|thai|b\u1ec7nh tim|huy\u1ebft \xe1p|m\u1edbi m\u1ed5","t\xe0u|\u0111i|ra \u0111\u1ea3o|\u0111\u01b0\u1ee3c kh\xf4ng|thu\u1ed1c"],e2)
-m=B.cC(new B.b8P(),A.a(["pregnant|heart condition|high blood pressure","ferry|boat|travel|go|can"],e2),C.Bf,"",C.BV,"",d3,d3,d2,C.aHE,m)
-l=A.a(["ch\xf3|m\xe8o|ch\xf3 m\xe8o|th\xfa c\u01b0ng|v\u1eadt nu\xf4i|th\xfa nu\xf4i","t\xe0u|mang|\u0111em|d\u1eaft|\u0111i c\xf9ng|theo"],e2)
-l=B.l1(C.a0n,A.a(["dog|cat|pet|pets"],e2),"","",l)
-k=A.a(["tr\u1ebb em|em b\xe9|b\xe9|tr\u1ebb nh\u1ecf|con n\xedt|con|tu\u1ed5i|tr\u1ebb","v\xe9|v\xe9 t\xe0u|mua v\xe9|t\xe0u"],e2)
-k=B.l1(C.a0o,A.a(["child|children|kids|kid|baby|toddler|infant","ticket|tickets|fare|ferry|boat"],e2),d5,d4,k)
-j=A.a(["c\u1ea3ng|b\u1ebfn|t\xe0u|b\u1ebfn t\xe0u|ga","tr\u01b0\u1edbc bao l\xe2u|s\u1edbm bao l\xe2u|tr\u01b0\u1edbc m\u1ea5y|tr\u01b0\u1edbc bao nhi\xeau|\u0111\u1ebfn s\u1edbm|c\xf3 m\u1eb7t|ra s\u1edbm|t\u1edbi s\u1edbm|\u0111\u1ebfn tr\u01b0\u1edbc|t\u1edbi tr\u01b0\u1edbc"],e2)
-j=B.l1(C.a0p,A.a(["port|ferry|boat|pier|check in","how early|early|before the ferry|in advance|arrive"],e2),"","",j)
-i=A.a(["sa k\u1ef3|c\u1ea3ng sa k\u1ef3|c\u1ea3ng|b\u1ebfn c\u1ea3ng","\u1edf \u0111\xe2u|bao xa|c\xe1ch|\u0111i t\u1eeb|t\u1eeb|\u0111\u01b0\u1eddng \u0111i|xe kh\xe1ch|xe bu\xfdt|\u0111i th\u1ebf n\xe0o|\u0111\u1ecba ch\u1ec9|m\u1ea5y km|xa kh\xf4ng|\u0111i ki\u1ec3u g\xec"],e2)
-i=B.l1(C.zC,A.a(["sa ky|sa ky port|port","where|how far|how do i get|get to|address|from the airport|airport|bus|train station"],e2),"ben dinh|chua|time|first boat|ferry time|parking|phone number|leave","b\u1ebfn \u0111\xecnh|ch\xf9a|hang|t\xf2 v\xf2|l\u1ecbch t\xe0u|gi\u1edd t\xe0u|m\u1ea5y gi\u1edd|t\u1eeb sa k\u1ef3 ra|chuy\u1ebfn|c\xf3 t\xe0u|g\u1eedi xe|s\u1ed1 \u0111i\u1ec7n tho\u1ea1i",i)
-h=A.a(["s\xe2n bay|chu lai|\u0111\xe0 n\u1eb5ng|qu\u1ea3ng ng\xe3i|h\u1ed9i an|s\xe0i g\xf2n|h\xe0 n\u1ed9i","ra \u0111\u1ea3o|ra l\xfd s\u01a1n|t\u1edbi l\xfd s\u01a1n|\u0111\u1ebfn l\xfd s\u01a1n|\u0111i l\xfd s\u01a1n|t\u1edbi c\u1ea3ng|\u0111\u1ebfn c\u1ea3ng|ra c\u1ea3ng|\u0111i th\u1ebf n\xe0o"],e2)
-h=B.l1(C.zC,A.a(["airport|chu lai|da nang|quang ngai city|hoi an|hanoi|saigon","get to|to the port|to ly son|to the island|how|coming from|come from|from da nang|arrive at"],e2),"","",h)
-g=A.a(["g\u1eedi xe|gi\u1eef xe|\u0111\u1eadu xe|\u0111\u1ed7 xe|b\xe3i gi\u1eef xe|b\xe3i g\u1eedi xe"],e2)
-g=B.l1(C.a0i,A.a(["park my car|park the car|car park|parking|leave my car"],e2),"thoi loi","th\u1edbi l\u1edbi",g)
-f=A.a(["l\u1ee1|tr\u1ec5|nh\u1ee1|mu\u1ed9n|kh\xf4ng k\u1ecbp","t\xe0u|chuy\u1ebfn|chuy\u1ebfn t\xe0u"],e2)
-f=B.l1(C.zB,A.a(["miss|missed|late for","ferry|boat"],e2),"","",f)
-e=A.a(["c\u1ea3ng|b\u1ebfn|c\u1ea3ng sa k\u1ef3|b\u1ebfn \u0111\xecnh|ph\xf2ng v\xe9|nh\xe0 t\xe0u|h\xe3ng t\xe0u","s\u1ed1 \u0111i\u1ec7n tho\u1ea1i|\u0111i\u1ec7n tho\u1ea1i|li\xean h\u1ec7|hotline|g\u1ecdi|s\u1ed1|zalo"],e2)
-e=B.cC(d3,A.a(["port|ticket office|ferry office","phone|phone number|number|contact|call"],e2),C.bJ,"",C.bK,"b\u01b0u \u0111i\u1ec7n",d3,new B.b8Q(),d3,d3,e)
-d=A.a(["b\u1ebfn t\xe0u|b\u1ebfn c\u1ea3ng|c\u1ea3ng|c\u1ea3ng b\u1ebfn \u0111\xecnh","t\xean g\xec|t\xean l\xe0 g\xec|c\u1eadp b\u1ebfn|c\u1eadp c\u1ea3ng|\u1edf l\xfd s\u01a1n|tr\xean \u0111\u1ea3o|b\u1ebfn n\xe0o|c\u1ea3ng n\xe0o"],e2)
-d=B.cC(d3,A.a(["port|pier|harbor","which|name|on ly son|arrive at"],e2),C.bJ,"",C.bK,"c\u1ea3ng c\xe1|s\u1ed1 \u0111i\u1ec7n tho\u1ea1i|bao xa|c\xe1ch",d3,d3,"/map?point=sight_cang",C.aDP,d)
-a0=A.a(["say s\xf3ng|say t\xe0u|say t\xe0u xe|say xe|ch\u1ed1ng say|bu\u1ed3n n\xf4n|\xf3i|thu\u1ed1c say|b\u1ecb say|say kh\xf4ng|c\xf3 say|hay say"],e2)
-a0=B.cC(d3,A.a(["seasick|sea sick|seasickness|motion sickness|sick on the boat"],e2),C.bJ,"",C.bK,"",C.az6,d3,d6,C.aDq,a0)
-a1=A.a(["xe|xe m\xe1y|xe h\u01a1i|\xf4 t\xf4|xe \u0111\u1ea1p|ph\xe0","l\xean t\xe0u|theo t\xe0u|qua \u0111\u1ea3o|ra \u0111\u1ea3o|b\u1eb1ng ph\xe0|ph\xe0|\u0111i ph\xe0"],e2)
-a1=B.pz(C.aB0,C.aJY,new B.b90(),A.a(["motorbike|car|bike|bicycle","on the ferry|on the boat|onto the ferry|bring my|take my"],e2),"rent|park","thu\xea|g\u1eedi xe",d2,a1)
-a2=A.a(["t\xe0u c\xe1|ghe|ghe c\xe1|ca n\xf4 nh\u1ecf|thu\xea t\xe0u|thu\xea ca n\xf4|thu\xea ghe|bao t\xe0u","ra \u0111\u1ea3o|v\u01b0\u1ee3t bi\u1ec3n|v\u1ec1 \u0111\u1ea5t li\u1ec1n|v\xe0o b\u1edd|qua \u0111\u1ea3o|\u0111i|v\u1ec1|thu\xea"],e2)
-a2=B.cC(new B.b97(),A.a(["fishing boat|private boat|hire a boat|small boat|rent a boat"],e2),C.and,"dao be|small island|sinking",C.adC,"\u0111\u1ea3o b\xe9|\u0111\u1ea3o nh\u1ecf|g\u1eb7p n\u1ea1n|c\xe2u c\xe1|c\xe2u m\u1ef1c",d3,d3,d2,C.aBI,a2)
-a3=A.a(["gi\u1ea5y t\u1edd|c\u0103n c\u01b0\u1edbc|cccd|cmnd|ch\u1ee9ng minh|h\u1ed9 chi\u1ebfu|gi\u1ea5y khai sinh","t\xe0u|v\xe9|c\u1ea7n|mang|ra \u0111\u1ea3o|gi\u1ea5y t\u1edd g\xec"],e2)
-a3=B.cC(d3,A.a(["id|id card|passport|papers|documents","ferry|boat|ticket|need|bring|board"],e2),C.bJ,"lost|stolen|stamp|permit",C.bK,"m\u1ea5t|qu\xean|con d\u1ea5u|\u0111\xf3ng d\u1ea5u|bi\xean ph\xf2ng|gi\u1ea5y ph\xe9p",C.aAM,d3,d6,C.aA0,a3)
-a4=A.a(["\u0111\u1ea3o b\xe9|\u0111\u1ea3o nh\u1ecf|an b\xecnh","b\u1eb1ng g\xec|c\xe1ch n\xe0o|ki\u1ec3u g\xec|ca n\xf4|t\xe0u|thuy\u1ec1n|qua|sang|ra|\u0111i ki\u1ec3u g\xec|\u0111i th\u1ebf n\xe0o|\u0111i nh\u01b0 th\u1ebf n\xe0o|\u0111i sao|l\xe0m sao|m\u1ea5y gi\u1edd|gi\u1edd|\u0111\u01b0\u1eddng \u0111i|bao xa|c\xe1ch"],e2)
-a4=B.cC(d3,A.a([d5,"how do i get|how to get|get to|boat|boats|speedboat|ferry|go to|how far|way to|reach"],e2),C.bJ,"tour|hotel|homestay|room|eat|restaurant|snorkel|stay|sleep",C.bK,"tour|ph\xf2ng|homestay|kh\xe1ch s\u1ea1n|qu\xe1n|\u0103n|ng\u1ee7|l\u1eb7n|n\xfai l\u1eeda|h\xecnh th\xe0nh|ch\u1ed7 \u1edf",d3,new B.b98(),d3,d3,a4)
-a5=A.a(["\u0111\u1ea3o b\xe9|\u0111\u1ea3o nh\u1ecf","ng\u1ee7 l\u1ea1i|qua \u0111\xeam|\u1edf l\u1ea1i"],e2)
-a5=B.cC(d3,A.a([d5,"overnight|sleep|stay the night"],e2),C.bJ,"",C.bK,"",d3,new B.b99(),d3,d3,a5)
-a6=A.a(["\u0111\u1ea3o b\xe9|\u0111\u1ea3o nh\u1ecf","s\xe1ng \u0111i|bao l\xe2u|m\u1ea5y ti\u1ebfng|m\u1ea5y gi\u1edd l\xe0 \u0111\u1ee7|\u0111\u1ee7|n\u1eeda ng\xe0y|trong ng\xe0y|\u0111i v\u1ec1"],e2)
-a6=B.cC(d3,A.a([d5,"how long|how many hours|half a day|enough|day trip"],e2),C.abj,"boat|get to",C.ahN,"ca n\xf4|t\xe0u|qua|sang|ra",d3,d3,"/sight/sight_daobe",C.aIM,a6)
-a7=A.a(["ca n\xf4|t\xe0u|thuy\u1ec1n|\u0111\u1ea3o b\xe9|\xe1o phao","an to\xe0n|nguy hi\u1ec3m|\xe1o phao|s\u1ee3"],e2)
-a7=B.cC(new B.b9a(),A.a(["boat|boats|ferry|speedboat|life jacket|life jackets","safe|safety|dangerous|life jacket|life jackets|scared"],e2),C.am8,"swim|snorkel",C.ad3,"l\u1eb7n|b\u01a1i",C.aIj,d3,d2,C.aDb,a7)
-a8=A.a(["\u0111\u1eb7t ph\xf2ng|gi\u1eef ph\xf2ng|gi\u1eef ch\u1ed7|\u0111\u1eb7t ch\u1ed7|\u0111\u1eb7t b\xe0n|\u0111\u1eb7t tour|\u0111\u1eb7t xe|book|booking","app|online|tr\u1ef1c tuy\u1ebfn|qua m\u1ea1ng|th\u1ebf n\xe0o|l\xe0m sao|c\xe1ch|\u0111\u01b0\u1ee3c kh\xf4ng|\u1edf \u0111\xe2y"],e2)
-a8=B.cC(d3,A.a(["book|booking|reserve|reservation","app|online|how|here|in the app"],e2),C.aaG,"ferry|boat|ticket",C.alX,"v\xe9 t\xe0u|v\xe9",C.ayl,d3,d7,C.aIG,a8)
-a9=A.a(["thanh to\xe1n|tr\u1ea3 ti\u1ec1n|chuy\u1ec3n ti\u1ec1n|momo|v\xed \u0111i\u1ec7n t\u1eed","app|trong app|qua app|\u1edf \u0111\xe2y|online"],e2)
-a9=B.cC(d3,A.a(["pay|payment|payments","app|in the app|online|here"],e2),C.bJ,"who pays",C.bK,"ai tr\u1ea3 ti\u1ec1n|chia ti\u1ec1n",C.aFL,d3,d7,C.aHr,a9)
-b0=A.a(["\u0111\u1ed3 chay|\u0103n chay|qu\xe1n chay|c\u01a1m chay|m\xf3n chay|ng\u01b0\u1eddi \u0103n chay"],e2)
-b0=B.pz(C.aH8,C.aEz,d3,A.a(["vegetarian|vegan|halal|gluten free"],e2),"","",d8,b0)
-b1=A.a(["h\u1ea3i s\u1ea3n|t\xf4m h\xf9m|t\xf4m|cua|m\u1ef1c|\u1ed1c|c\xe1|nhum","kg|k\xfd|1kg|1 k\xfd|c\xe2n|m\u1ed9t k\xfd|m\u1ed9t kg"],e2)
-b1=B.pz(C.aJ9,C.aJe,d3,A.a(["seafood|lobster|crab|squid|fish|snails","kilo|kg|per kilo|weight"],e2),"","l\xean t\xe0u|kh\xf4|h\xe0nh l\xfd",d8,b1)
-b2=A.a(["m\xf3n ngon|m\xf3n \u0111\u1eb7c s\u1ea3n|m\xf3n g\xec|m\xf3n n\xe0o|n\xean th\u1eed|th\u1eed m\xf3n|\u0111\u1eb7c s\u1ea3n n\xean th\u1eed|\u0111\u1eb7c s\u1ea3n \u0103n|\u0103n m\xf3n"],e2)
-b2=B.cC(d3,A.a(["dish|dishes|local food|what food|must try|should i try|specialty food|try"],e2),C.apf,"buy|take home",C.alZ,"mua|qu\xe0|mang v\u1ec1",C.aHt,d3,d8,C.aAV,b2)
-b3=A.a(["h\u1ea3i s\u1ea3n|c\xe1|t\xf4m|m\u1ef1c|cua|gh\u1eb9|\u1ed1c|nhum|rau","mua","\u1edf \u0111\xe2u|ch\u1ed7 n\xe0o|t\u01b0\u01a1i|s\u1ed1ng|ch\u1ee3"],e2)
-b3=B.cC(d3,A.a(["seafood|fish|squid|shrimp|crab","buy","where|fresh|market"],e2),C.bJ,"dried",C.bK,"kh\xf4|v\u1ecf \u1ed1c|l\xe0m qu\xe0",d3,new B.b9b(),d3,d3,b3)
-b4=A.a(["\xf4 t\xf4|xe h\u01a1i|xe 4 ch\u1ed7|xe 7 ch\u1ed7|xe 16 ch\u1ed7","thu\xea|c\xf3|\u0111i"],e2)
-b4=B.pz(C.aEm,C.ayu,d3,A.a(["car|cars|van","rent|hire|rental"],e2),"park|ferry|electric","l\xean t\xe0u|g\u1eedi|\u0111\u1eadu|\u0111\u1ed7|mang|ph\xe0",d9,b4)
-b5=A.a(["\u0111i m\u1ed9t m\xecnh|du l\u1ecbch m\u1ed9t m\xecnh|solo|\u0111i 1 m\xecnh"],e2)
-b5=B.cC(d3,A.a(["alone|solo|by myself"],e2),C.ajH,"",C.ab7,"",d3,d3,d6,C.aCs,b5)
-b6=A.a(["taxi|grab|xe \xf4m|xe c\xf4ng ngh\u1ec7|xe \u0111\u01b0a \u0111\xf3n"],e2)
-b6=B.cC(d3,A.a(["taxi|taxis|grab|uber|cab"],e2),C.Ba,"",C.BU,"s\xe2n bay|chu lai|qu\u1ea3ng ng\xe3i",C.ayb,d3,d9,C.aDf,b6)
-b7=A.a(["v\xf2ng \u0111\u1ea3o|v\xf2ng quanh \u0111\u1ea3o|quanh \u0111\u1ea3o|h\u1ebft \u0111\u1ea3o|m\u1ed9t v\xf2ng \u0111\u1ea3o|ch\u1ea1y quanh","bao l\xe2u|m\u1ea5y ti\u1ebfng|m\u1ea5y km|bao nhi\xeau km|bao xa|m\u1ea5t|h\u1ebft|d\xe0i"],e2)
-b7=B.cC(d3,A.a(["around the island|round the island|whole island|loop","how long|how far|how many km|drive|ride|hours"],e2),C.bJ,"tour|cost|price",C.bK,"tour|gi\xe1|ti\u1ec1n",d3,new B.b9c(),d3,d3,b7)
-b8=A.a(["b\u1eb1ng l\xe1i|gi\u1ea5y ph\xe9p l\xe1i xe|gi\u1ea5y ph\xe9p l\xe1i|gplx|b\u1eb1ng l\xe1i xe|kh\xf4ng c\xf3 b\u1eb1ng|c\u1ea7n b\u1eb1ng|c\xf3 b\u1eb1ng"],e2)
-b8=B.cC(d3,A.a(["license|licence|driving license|driving licence|driver s license"],e2),C.Ba,"",C.BU,"",d3,d3,d9,C.aAL,b8)
-b9=A.a(["xe \u0111\u1ea1p"],e2)
-b9=B.pz(C.aGe,C.aDj,d3,A.a(["bicycle|bicycles|cycling|push bike"],e2),"on the ferry","l\xean t\xe0u",d9,b9)
-c0=A.a(["ng\u01b0\u1eddi l\u1edbn tu\u1ed5i|l\u1edbn tu\u1ed5i|ng\u01b0\u1eddi gi\xe0|\xf4ng b\xe0|\xf4ng n\u1ed9i|\xf4ng ngo\u1ea1i|b\xe0 n\u1ed9i|b\xe0 ngo\u1ea1i|70 tu\u1ed5i|60 tu\u1ed5i|65 tu\u1ed5i|75 tu\u1ed5i|80 tu\u1ed5i|b\u1ed1 m\u1eb9|ba m\u1eb9|cha m\u1eb9|cao tu\u1ed5i|cha m\u1eb9 gi\xe0|xe l\u0103n|kh\xf3 \u0111i l\u1ea1i|\u0111i l\u1ea1i kh\xf3|ch\xe2n y\u1ebfu"],e2)
-c0=B.cC(d3,A.a(["elderly|older people|grandparents|wheelchair|seniors|cannot walk far"],e2),C.ac6,"",C.abX,"",C.aD4,d3,d9,C.aCY,c0)
-c1=A.a(["t\u1eafm|b\u01a1i|t\u1eafm bi\u1ec3n|b\xe3i t\u1eafm|b\xe3i bi\u1ec3n","\u1edf \u0111\xe2u|ch\u1ed7 n\xe0o|\u0111\xe2u|b\xe3i n\xe0o|\u0111\u01b0\u1ee3c|bi\u1ec3n|b\xe3i|\u0111\u1eb9p|an to\xe0n"],e2)
-c1=B.cC(d3,A.a(["swim|swimming|beach|beaches","where|best|good|safe|can i|which|nice"],e2),C.aiL,"",C.amu,"n\u01b0\u1edbc ng\u1ecdt|nh\xe0 t\u1eafm|t\u1eafm n\u1eafng",C.axN,d3,"/sight/sight_baihang",C.azC,c1)
-c2=B.K0("",d3,new A.dN("",C.BW,C.ae9),D.p,"",C.BQ,C.abf,C.BY,D.p,"",d3,C.aB,d3,"/home",d3)
-c3=A.a(["ng\u01b0\u1eddi d\xe2n|d\xe2n \u0111\u1ea3o|d\xe2n \u1edf \u0111\xe2y|b\xe0 con|d\xe2n l\xfd s\u01a1n|ng\u01b0\u1eddi l\xfd s\u01a1n|d\xe2n","l\xe0m ngh\u1ec1|ngh\u1ec1 g\xec|s\u1ed1ng b\u1eb1ng|l\xe0m g\xec|ngh\u1ec1"],e2)
-c3=B.cC(d3,A.a(["people|locals|islanders|residents","do for a living|jobs|job|work|live on"],e2),C.aj_,"",C.adN,"",d3,d3,"/listen/story_hanhtoi",C.aJ7,c3)
-c4=A.a(["bu\u1ed5i t\u1ed1i|t\u1ed1i|ban \u0111\xeam|\u0111\xeam|v\u1ec1 \u0111\xeam","ch\u01a1i|ch\u01a1i g\xec|vui|l\xe0m g\xec|\u0111i \u0111\xe2u|c\xf3 g\xec|bar|karaoke"],e2)
-c4=B.cC(d3,A.a(["at night|evening|nightlife|bar|bars|karaoke|tonight","do|fun|go|what|any|where"],e2),C.bJ,"eat|stay|sleep|room|ferry|dinner",C.bK,"ph\xf2ng|ng\u1ee7|t\xe0u|ng\xe0y 1 \u0111\xeam|ng\xe0y 2 \u0111\xeam|\u0103n",d3,new B.b9d(),d3,d3,c4)
-c5=A.a(["c\xf9 lao r\xe9|t\xean c\u0169|t\xean g\u1ed1c|t\xean x\u01b0a|t\xean kh\xe1c|t\xean g\u1ecdi","\u0111\u1ea3o|l\xfd s\u01a1n|v\xec sao|t\u1ea1i sao|l\xe0 g\xec|g\u1ecdi|c\xf9 lao r\xe9|c\u0169"],e2)
-c5=B.cC(d3,A.a(["cu lao re|old name|original name|other name"],e2),C.amD,"",C.an_,d4,C.LD,d3,"/listen",C.aGh,c5)
-c6=A.a(["\u0111\u1ea3o|l\xfd s\u01a1n|\u0111\u1ea3o l\u1edbn","r\u1ed9ng bao nhi\xeau|di\u1ec7n t\xedch|r\u1ed9ng|to bao nhi\xeau|l\u1edbn bao nhi\xeau|l\u1edbn c\u1ee1 n\xe0o|bao l\u1edbn|m\u1ea5y km2|to c\u1ee1 n\xe0o"],e2)
-c6=B.cC(d3,A.a(["island|ly son","how big|how large|area|size"],e2),C.aaD,"dao be|small island|cave|gate",C.a8T,"\u0111\u1ea3o b\xe9|ch\xf9a|hang|c\u1ed5ng|n\xfai",d3,d3,"/map",C.az4,c6)
-c7=A.a(["d\xe2n s\u1ed1|bao nhi\xeau d\xe2n|bao nhi\xeau ng\u01b0\u1eddi|m\u1ea5y ng\u01b0\u1eddi|\u0111\xf4ng d\xe2n","\u0111\u1ea3o|l\xfd s\u01a1n|s\u1ed1ng|\u1edf|d\xe2n|d\xe2n s\u1ed1"],e2)
-c7=B.cC(d3,A.a(["population|how many people|people live"],e2),C.aer,"dao be|small island|room|boat",C.a7_,"\u0111\u1ea3o b\xe9|\u0111\u1ed9i|ho\xe0ng sa|t\xe0u|ph\xf2ng",C.LD,d3,"/home",C.aJT,c7)
-c8=A.a(["\u0111\u1ea3o|l\xfd s\u01a1n|n\xfai l\u1eeda","h\xecnh th\xe0nh|t\u1eeb \u0111\xe2u m\xe0 c\xf3|sinh ra|bao nhi\xeau n\xfai l\u1eeda|m\u1ea5y n\xfai l\u1eeda|m\u1ea5y ng\u1ecdn|m\u1ea5y ng\u1ecdn n\xfai|bao nhi\xeau ng\u1ecdn|nh\u1eefng n\xfai l\u1eeda|c\xe1c n\xfai l\u1eeda|ng\u0169 h\xe0nh s\u01a1n"],e2)
-c8=A.a([e3,w,v,u,t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,a0,a1,a2,a3,a4,a5,a6,a7,a8,a9,b0,b1,b2,b3,b4,b5,b6,b7,b8,b9,c0,c1,c2,c3,c4,c5,c6,c7,B.cC(d3,A.a(["island|volcano|volcanoes|ly son","formed|how many volcanoes|how did|created|born"],e2),C.aoF,"thoi loi|gieng tien|hon|to vo|dao be",C.akR,"th\u1edbi l\u1edbi|gi\u1ebfng ti\u1ec1n|h\xf2n|t\xf2 v\xf2|\u0111\u1ea3o b\xe9|ch\xf9a",d3,d3,"/listen/story_nuilua",C.aJ5,c8)],x.b)
-for(e3=[C.aMk,C.aMi],c9=0;c9<2;++c9){w={}
-v=e3[c9]
-w.a=w.b=null
-v=v.a
-d0=v[0]
-d1=v[1]
-w.b=v[2]
-w.a=v[3]
-v=A.a([d0,"n\xe0o|nh\u1eefng|c\xe1c|m\u1ea5y|bao nhi\xeau|danh s\xe1ch|c\xf3 g\xec|\u1edf \u0111\xe2u"],e2)
-c8.push(B.cC(d3,A.a([d1+"|","which|list|what|any|where|how many|are there"],e2),C.bJ,"",C.bK,"b\u1eadc|b\u1eadc thang|tu\u1ed5i|c\u1ed9t|gian|th\u1edd ai",d3,new B.b8R(w),d3,d3,v))}e3=A.a(["m\u1eb7c|m\u1eb7c g\xec|trang ph\u1ee5c|qu\u1ea7n \xe1o|\u0103n m\u1eb7c","ch\xf9a|\u0111\xecnh|\u0111\u1ec1n|l\u0103ng|g\xec|th\u1ebf n\xe0o|mang"],e2)
-c8.push(B.cC(d3,A.a(["wear|dress|clothes|dress code"],e2),C.a71,"",C.ab0,"",d3,d3,d6,C.aAw,e3))
-e3=A.a(["t\u1ecfi|h\xe0nh|h\xe0nh t\xedm|\u0111\u1eb7c s\u1ea3n|rong bi\u1ec3n|n\u01b0\u1edbc m\u1eafm|h\u1ea3i s\u1ea3n kh\xf4|b\xe1nh \xedt","\u1edf \u0111\xe2u|ch\u1ed7 n\xe0o|\u0111\xe2u|n\u01a1i n\xe0o|mua"],e2)
-c8.push(B.cC(d3,A.a(["garlic|shallots|souvenirs|gifts|seaweed|fish sauce","where|buy|shop"],e2),C.aal,"what|real|fake|salad|plane",C.aoI,"n\xe0o|g\xec|g\u1ecfi|\u0103n \u1edf|\u0103n t\u1ed1i|m\xf3n|san h\xf4|th\u1eadt|gi\u1ea3|m\xe1y bay|tr\u1ed3ng \u1edf",d3,d3,e0,C.aJv,e3))
-e3=A.a(["t\u1ecfi|h\xe0nh|h\xe0nh t\xedm|rong bi\u1ec3n|n\u01b0\u1edbc m\u1eafm|\u0111\u1eb7c s\u1ea3n|h\u1ea3i s\u1ea3n kh\xf4|m\u1ef1c kh\xf4|b\xe1nh \xedt","gi\xe1|bao nhi\xeau|bao nhi\xeau ti\u1ec1n|m\u1ea5y ti\u1ec1n|\u0111\u1eaft|r\u1ebb"],e2)
-c8.push(B.pz(C.aGS,C.aEB,d3,A.a(["garlic|shallots|seaweed","price|how much|cost|expensive"],e2),"salad","g\u1ecfi",e0,e3))
-e3=A.a(["t\u1ecfi|h\xe0nh","th\u1eadt|gi\u1ea3|ph\xe2n bi\u1ec7t|ch\xednh g\u1ed1c|ch\xednh hi\u1ec7u|nh\u1eadn bi\u1ebft|ngu\u1ed3n g\u1ed1c|x\u1ecbn|chu\u1ea9n"],e2)
-c8.push(B.cC(d3,A.a(["garlic|shallots","real|fake|genuine|authentic|tell"],e2),C.ap2,"",C.anV,"",d3,d3,e0,C.aHk,e3))
-e3=A.a(["t\u1ecfi c\xf4 \u0111\u01a1n|t\u1ecfi m\u1ed9t|t\u1ecfi m\u1ed3 c\xf4i"],e2)
-c8.push(B.cC(d3,A.a(["lonely garlic|single clove|single clove garlic|solo garlic"],e2),C.ank,"price|how much|buy",C.adQ,"gi\xe1|bao nhi\xeau|mua \u1edf",d3,d3,e0,C.azJ,e3))
-e3=A.a(["t\u1ecfi|r\u01b0\u1ee3u t\u1ecfi|t\u1ecfi \u0111en","ch\u1eefa|tr\u1ecb|b\u1ec7nh|ch\u1eefa b\u1ec7nh|s\u1ee9c kh\u1ecfe|c\xf4ng d\u1ee5ng|t\xe1c d\u1ee5ng|thu\u1ed1c"],e2)
-c8.push(B.cC(d3,A.a(["garlic|black garlic","cure|health|medicine|heal|benefits"],e2),C.bJ,"",C.bK,"",d3,d3,e0,C.aKL,e3))
-e3=A.a(["t\u1ecfi|h\xe0nh|\u0111\u1eb7c s\u1ea3n|n\u01b0\u1edbc m\u1eafm|h\u1ea3i s\u1ea3n|r\u01b0\u1ee3u|m\u1eafm|qu\xe0|rong bi\u1ec3n","m\xe1y bay|x\xe1ch tay|k\xfd g\u1eedi|l\xean t\xe0u|h\xe3ng bay|g\u1eedi v\u1ec1"],e2)
-c8.push(B.cC(d3,A.a(["garlic|fish sauce|seafood|food|souvenirs","plane|flight|airline|cabin|hand luggage|ferry"],e2),C.bJ,"",C.bK,"",d3,d3,e0,C.ayx,e3))
-e3=A.a(["t\u1ecfi|h\xe0nh|m\xf9a t\u1ecfi|m\xf9a h\xe0nh","m\xf9a|th\xe1ng m\u1ea5y|khi n\xe0o|thu ho\u1ea1ch|tr\u1ed3ng|v\u1ee5"],e2)
-c8.push(B.cC(d3,A.a(["garlic|shallots","season|harvest|when|planted|grown"],e2),C.acs,"",C.aiO,"gi\xe1|mua|ai tr\u1ed3ng",d3,d3,"/sight/sight_toi",C.aDh,e3))
-e3=A.a(["san h\xf4|v\u1ecf \u1ed1c|sao bi\u1ec3n|\u1ed1c bi\u1ec3n","mua|l\u1ea5y|mang v\u1ec1|nh\u1eb7t|h\xe1i|\u0111em v\u1ec1|qu\xe0|b\u1ebb|ch\u1ea1m|\u0111\u1ea1p|\u0111\u1ee9ng|s\u1edd"],e2)
-c8.push(B.cC(d3,A.a(["coral|shells|starfish","buy|take|bring home|touch|stand|pick|souvenir"],e2),C.adA,"",C.anK,"",d3,d3,d6,C.aKE,e3))
-e3=A.a(["m\u1ed9 gi\xf3|m\u1ed9 gi\xf3 l\xednh"],e2)
-c8.push(B.cC(d3,A.a(["wind tomb|wind tombs"],e2),C.aeS,"where|how far|directions",C.aeF,"\u1edf \u0111\xe2u|\u0111\u01b0\u1eddng|bao xa",d3,d3,"/listen/story_hoangsa",C.aJj,e3))
-for(e3=[C.aLF,C.aLT,C.aLm],c9=0;c9<3;++c9){w={}
-v=e3[c9]
-w.a=null
-w.a=v.a
-u=A.a([v.b,"khi n\xe0o|ng\xe0y n\xe0o|th\xe1ng m\u1ea5y|th\xe1ng n\xe0o|bao gi\u1edd|h\xf4m n\xe0o|l\xfac n\xe0o|m\xf9ng m\u1ea5y|ng\xe0y m\u1ea5y"],e2)
-c8.push(B.cC(d3,A.a([v.c,"when|what day|what date|which day|which month|date"],e2),C.bJ,"",C.bK,"",d3,new B.b8S(w),d3,d3,u))}e3=A.a(["qu\u1eb9t th\u1ebb|th\u1ebb t\xedn d\u1ee5ng|visa|chuy\u1ec3n kho\u1ea3n|momo|zalopay|thanh to\xe1n|tr\u1ea3 th\u1ebb|v\xed \u0111i\u1ec7n t\u1eed","\u0111\u01b0\u1ee3c kh\xf4ng|c\xf3|kh\xf4ng|b\u1eb1ng|nh\u1eadn|ki\u1ec3u g\xec|th\u1ebf n\xe0o"],e2)
-c8.push(B.cC(d3,A.a(["credit card|credit cards|pay by card|debit card|visa card|apple pay|card payment","accept|can i|do they|take|pay|use"],e2),C.Bx,"",C.BI,"app",d3,d3,d6,C.azF,e3))
-e3=A.a(["mang g\xec|mang theo|mang theo g\xec|\u0111em g\xec|\u0111em theo|\u0111\u1ed3 g\xec|nh\u1eefng g\xec|chu\u1ea9n b\u1ecb g\xec|chu\u1ea9n b\u1ecb nh\u1eefng g\xec|\u0111\u1ed3 \u0111\u1ea1c","mang|\u0111em|chu\u1ea9n b\u1ecb|\u0111\u1ed3|h\xe0nh trang"],e2)
-c8.push(B.cC(d3,A.a(["pack|bring|packing","what|list|should|need"],e2),C.aeD,"garlic|coral|dog|cat|motorbike|take home|on the ferry|on the boat",C.aet,"t\u1ecfi|san h\xf4|ch\xf3|m\xe8o|xe m\xe1y|ch\xf9a|t\xe0u|m\xe1y bay|v\u1ec1 nh\xe0|l\xe0m qu\xe0|mang v\u1ec1",d3,d3,d6,C.ayG,e3))
-e3=A.a(["wifi|wi fi|internet|m\u1ea1ng internet"],e2)
-c8.push(B.pw("Wi-Fi",A.a(["wifi|wi fi|internet"],e2),"no internet|without internet|offline","m\u1ea5t m\u1ea1ng|kh\xf4ng c\xf3 m\u1ea1ng",e3))
-e3=A.a(["s\xf3ng \u0111i\u1ec7n tho\u1ea1i|s\xf3ng di \u0111\u1ed9ng|s\xf3ng viettel|viettel|vinaphone|mobifone|c\xf3 s\xf3ng|b\u1eaft s\xf3ng|s\xf3ng y\u1ebfu|4g|5g"],e2)
-c8.push(B.pw("S\xf3ng \u0111i\u1ec7n tho\u1ea1i",A.a(["phone signal|mobile signal|signal|coverage|cell service|reception"],e2),"no signal|sim","m\u1ea5t s\xf3ng|sim|mua",e3))
-e3=A.a(["c\xf3 \u0111i\u1ec7n|m\u1ea5t \u0111i\u1ec7n|c\xfap \u0111i\u1ec7n|\u0111i\u1ec7n l\u01b0\u1edbi|\u0111i\u1ec7n \u0111\xf3m|\u0111i\u1ec7n kh\xf4ng|s\u1ea1c pin|\u0111i\u1ec7n 24"],e2)
-c8.push(B.pw("\u0110i\u1ec7n",A.a(["electricity|power cut|power cuts|power outage"],e2),"","xe \u0111i\u1ec7n|\u0111i\u1ec7n tho\u1ea1i",e3))
-e3=A.a(["n\u01b0\u1edbc ng\u1ecdt|n\u01b0\u1edbc sinh ho\u1ea1t|n\u01b0\u1edbc m\xe1y|thi\u1ebfu n\u01b0\u1edbc|n\u01b0\u1edbc u\u1ed1ng|n\u01b0\u1edbc s\u1ea1ch|c\xf3 n\u01b0\u1edbc"],e2)
-c8.push(B.pw("Ti\u1ebft ki\u1ec7m n\u01b0\u1edbc ng\u1ecdt",A.a(["fresh water|tap water|drinking water|water shortage|enough water"],e2),"","gi\u1ebfng|su\u1ed1i",e3))
-e3=A.a(["r\xe1c|b\u1ecf r\xe1c|v\u1ee9t r\xe1c|\u0111\u1ed5 r\xe1c"],e2)
-c8.push(B.pw("R\xe1c th\u1ea3i",A.a(["trash|garbage|rubbish|litter|waste"],e2),"","",e3))
-e3=A.a(["nh\xe0 v\u1ec7 sinh|v\u1ec7 sinh c\xf4ng c\u1ed9ng|toilet|wc|\u0111i v\u1ec7 sinh"],e2)
-c8.push(B.pw("Nh\xe0 v\u1ec7 sinh c\xf4ng c\u1ed9ng",A.a(["toilet|toilets|restroom|bathroom|wc"],e2),"","",e3))
-e3=A.a(["n\u01b0\u1edbc cu\u1ed1n|d\xf2ng ch\u1ea3y|cu\u1ed1n ra xa|cu\u1ed1n ra|s\xf3ng cu\u1ed1n|d\xf2ng xa b\u1edd|rip current"],e2)
-c8.push(B.pw("D\xf2ng ch\u1ea3y xa b\u1edd (rip current)",A.a(["rip current|rip currents|pulled out|swept out|strong current"],e2),"","",e3))
-e3=A.a(["kem ch\u1ed1ng n\u1eafng|ch\u1ed1ng n\u1eafng|ch\xe1y n\u1eafng"],e2)
-c8.push(B.pw("Ch\u1ed1ng n\u1eafng",A.a(["sunscreen|sun cream|sunburn|sun protection"],e2),"","",e3))
-e3=A.a(["gi\xe0y|d\xe9p|gi\xe0y d\xe9p"],e2)
-c8.push(B.pw("Gi\xe0y d\xe9p",A.a(["shoes|footwear|sandals|boots"],e2),"","",e3))
-e3=A.a(["ch\u1ee5p \u1ea3nh ng\u01b0\u1eddi|v\u0103n h\xf3a \u0111\u1ecba ph\u01b0\u01a1ng|phong t\u1ee5c|ki\xeang|ki\xeang k\u1ef5|c\u1ea5m k\u1ef5"],e2)
-c8.push(B.pw("T\xf4n tr\u1ecdng v\u0103n h\xf3a \u0111\u1ecba ph\u01b0\u01a1ng",A.a(["customs|local culture|etiquette|taboo"],e2),"","",e3))
-e3=A.a(["l\u1eb7n","an to\xe0n|nguy hi\u1ec3m|l\u01b0u \xfd|kh\xf4ng bi\u1ebft b\u01a1i|bi\u1ebft b\u01a1i"],e2)
-c8.push(B.pw("L\u1eb7n ng\u1eafm san h\xf4",A.a(["snorkel|snorkeling|dive|diving","safe|dangerous|safety|cannot swim|can t swim"],e2),"","",e3))
-e3=A.a(["\u0111\xf4ng kh\xf4ng|\u0111\xf4ng kh\xe1ch|\u0111\xf4ng ng\u01b0\u1eddi|v\u1eafng|cao \u0111i\u1ec3m|v\u1eafng kh\xe1ch|k\xedn ph\xf2ng"],e2)
-c8.push(B.cC(d3,A.a(["crowded|busy|peak season|quiet season|high season|low season"],e2),C.abD,"",C.aaJ,"th\xe1ng",d3,d3,d6,C.aEi,e3))
-e3=A.a(["hi\u1ec7u thu\u1ed1c|nh\xe0 thu\u1ed1c|ti\u1ec7m thu\u1ed1c|qu\u1ea7y thu\u1ed1c|mua thu\u1ed1c"],e2)
-c8.push(B.cC(d3,A.a(["pharmacy|drugstore|chemist|buy medicine"],e2),C.bJ,"",C.bK,"say s\xf3ng|say t\xe0u",d3,new B.b8T(),d3,d3,e3))
-e3=A.a(["sim|esim|th\u1ebb c\xe0o|n\u1ea1p th\u1ebb"],e2)
-c8.push(B.pz(C.aB5,C.aBS,d3,A.a(["sim|sim card|esim"],e2),"","","/map?point=util_post",e3))
-e3=A.a(["flycam|drone|m\xe1y bay kh\xf4ng ng\u01b0\u1eddi l\xe1i|fly cam"],e2)
-c8.push(B.pz(C.aB6,C.aIe,new B.b8U(),A.a(["drone|drones|flycam"],e2),"","",d3,e3))
-e3=A.a(["c\u1eafm tr\u1ea1i|d\u1ef1ng l\u1ec1u|l\u1ec1u tr\u1ea1i|camping|ng\u1ee7 l\u1ec1u"],e2)
-c8.push(B.pz(C.aEa,C.aBg,d3,A.a(["camping|camp|tent"],e2),"","",d3,e3))
-e3=A.a(["ng\u01b0\u1eddi n\u01b0\u1edbc ngo\xe0i|kh\xe1ch n\u01b0\u1edbc ngo\xe0i|kh\xe1ch t\xe2y|ng\u01b0\u1eddi ngo\u1ea1i qu\u1ed1c|vi\u1ec7t ki\u1ec1u","gi\u1ea5y ph\xe9p|\u0111\u01b0\u1ee3c kh\xf4ng|xin ph\xe9p|th\u1ee7 t\u1ee5c|c\u1ea7n g\xec|v\xe0o \u0111\u01b0\u1ee3c|\u0111i \u0111\u01b0\u1ee3c"],e2)
-c8.push(B.pz(C.axO,C.aKU,new B.b8V(),A.a(["foreigner|foreigners|foreign|tourists|visa","permit|permission|allowed|visa|need|special"],e2),"","",d3,e3))
-e3=A.a(["1 ng\xe0y|m\u1ed9t ng\xe0y|trong ng\xe0y|\u0111i v\u1ec1 trong ng\xe0y","k\u1ecbp|\u0111\u1ee7|\u0111\u01b0\u1ee3c kh\xf4ng|\u0111i \u0111\u01b0\u1ee3c|c\xf3 n\xean|v\u1ec1 k\u1ecbp"],e2)
-c8.push(B.cC(d3,A.a(["1 day|one day|day trip|same day","enough|possible|can i|worth|is"],e2),C.amk,d5,C.an2,d4,C.aBO,d3,e1,C.azo,e3))
-c8.push(B.K0("",d3,new A.dN("",D.p,C.a7G),D.p,"",D.p,C.ajo,d3,D.p,"",d3,C.aB,B.bPw(),e1,d3))
-e3=A.a(["homestay|kh\xe1ch s\u1ea1n|qu\xe1n|nh\xe0 h\xe0ng|c\u01a1 s\u1edf|tour|cho thu\xea xe|d\u1ecbch v\u1ee5|nh\xe0 ngh\u1ec9","\u0111\u0103ng|\u0111\u0103ng k\xfd|\u0111\u0103ng k\xed|h\u1ee3p t\xe1c|\u0111\u01b0a l\xean|\u0111\u01b0a v\xe0o|qu\u1ea3ng c\xe1o|\u0111\u1ed1i t\xe1c|c\u1ee7a t\xf4i|c\u1ee7a m\xecnh|c\u1ee7a em|nh\xe0 t\xf4i|nh\xe0 m\xecnh"],e2)
-c8.push(B.cC(d3,A.a(["my homestay|my hotel|my restaurant|my business|my shop|list my|partner|advertise"],e2),C.aks,"",C.ajb,"\u0111\u1eb7t|g\u1ea7n|t\u1ea1o t\xe0i kho\u1ea3n",d3,d3,"/partner",C.aBr,e3))
-e3=A.a(["app|\u1ee9ng d\u1ee5ng|web|trang n\xe0y","iphone|ios|android|samsung|m\xe1y t\xednh|laptop|app store|ch play|google play|chplay|c\xe0i|c\xe0i \u0111\u1eb7t|t\u1ea3i \u1edf \u0111\xe2u"],e2)
-c8.push(B.cC(d3,A.a(["app","iphone|android|ios|app store|google play|install|download|computer"],e2),C.Bn,"",C.Bh,"m\u1ea5t m\u1ea1ng|b\u1ea3n \u0111\u1ed3",d3,d3,"/help",C.aF9,e3))
-e3=A.a(["v\u1ecb tr\xed c\u1ee7a t\xf4i|v\u1ecb tr\xed c\u1ee7a m\xecnh|\u0111\u1ecbnh v\u1ecb|gps|v\u1ecb tr\xed hi\u1ec7n t\u1ea1i","kh\xf4ng|sao|b\u1eadt|sai|l\u1ed7i|ch\u01b0a|c\xe1ch|l\xe0m sao"],e2)
-c8.push(B.cC(d3,A.a(["my location|gps|location","not|wrong|turn on|enable|cannot|allow|find"],e2),C.Bn,"save|send|share|data",C.Bh,"l\u01b0u|g\u1eedi \u0111i|d\u1eef li\u1ec7u",C.aDm,d3,"/map",C.aGd,e3))
-e3=A.a(["app|\u1ee9ng d\u1ee5ng|l\xfd s\u01a1n go","thu ph\xed|m\u1ea5t ph\xed|mi\u1ec5n ph\xed|t\u1ed1n ti\u1ec1n|tr\u1ea3 ph\xed|m\u1ea5t ti\u1ec1n|ph\xed"],e2)
-c8.push(B.cC(d3,A.a(["app","free|cost|pay for|charge|price"],e2),C.ad1,"",C.ami,"thanh to\xe1n",d3,d3,"/privacy",C.aFB,e3))
-e3=A.a(["app n\xe0y|app c\u1ee7a|\u1ee9ng d\u1ee5ng n\xe0y|l\xfd s\u01a1n go|ai l\xe0m app|ai t\u1ea1o","ai|c\u1ee7a ai|ai l\xe0m|ai t\u1ea1o|l\xe0 g\xec|c\xf4ng ty n\xe0o|\u1edf \u0111\xe2u"],e2)
-c8.push(B.cC(d3,A.a(["app|lyson go|ly son go","who made|who owns|who runs|what is this"],e2),C.bJ,"",C.bK,"",d3,new B.b8W(),d3,d3,e3))
-e3=A.a(["b\u1ea1n l\xe0 ai|em l\xe0 ai|m\xe0y l\xe0 ai|b\u1ea1n t\xean g\xec|t\xean b\u1ea1n|ng\u01b0\u1eddi th\u1eadt|robot|chatbot|m\xe1y tr\u1ea3 l\u1eddi|ai tr\u1ea3 l\u1eddi|b\u1ea1n l\xe0 ng\u01b0\u1eddi|tr\xed tu\u1ec7 nh\xe2n t\u1ea1o|chatgpt|tr\u1ee3 l\xfd l\xe0 g\xec|b\u1ea1n bi\u1ebft g\xec|b\u1ea1n l\xe0m \u0111\u01b0\u1ee3c g\xec|h\u1ecfi \u0111\u01b0\u1ee3c g\xec"],e2)
-c8.push(B.cC(d3,A.a(["who are you|real person|human|robot|chatbot|are you ai|bot|your name|what can you do|chatgpt"],e2),C.ahv,"",C.aom,"",C.aH4,d3,d3,C.aEf,e3))
-e3=A.a(["g\xf3p \xfd|b\xe1o l\u1ed7i|li\xean h\u1ec7 app|li\xean h\u1ec7 admin|g\u1eb7p admin|g\u1eb7p nh\xe2n vi\xean|g\u1eb7p ng\u01b0\u1eddi|ch\u1ee7 app|t\u1ed5ng \u0111\xe0i"],e2)
-c8.push(B.cC(d3,A.a(["feedback|report a bug|contact the app|talk to a person|human help|admin"],e2),C.bJ,"",C.bK,"",d3,new B.b8X(),d3,d3,e3))
-return c8},
-bRe(d){var w,v,u,t,s,r,q,p,o,n,m,l,k=null,j=D.c.P(d.b," ")
-j=A.bt(j,"one day","1 day")
-j=A.bt(j,"two days","2 days")
-j=A.bt(j,"three days","3 days")
-j=A.bt(j,"m\u1ed9t ng\xe0y","1 ng\xe0y")
-j=A.bt(j,"hai ng\xe0y","2 ng\xe0y")
-w=A.bt(j,"ba ng\xe0y","3 ng\xe0y")
-v=A.a7("(\\d+) ?(?:ng\xe0y|ngay|days?|n\\d)",!0,!1,!1).dR(w)
+return C.K9(t,d,new A.dO(u==null?"":u,f,D.p),e,g,h,D.p,v,n,i,w,B.aB,k,l,v)},
+jw(d,e,f,g,h){var w=null
+return C.K9("",w,new A.dO("",D.p,D.p),e,f,D.p,D.p,B.os,h,g,w,d,w,"/booking?seg=tau",w)},
+pC(d,e,f,g,h){var w=null
+return C.co(w,e,B.aO,f,B.aU,g,w,new C.ba6(d),w,w,h)},
+hK(d,e,f,g,h,i,j,k){return C.co(f,g,B.aO,h,B.aU,i,null,null,j,new A.c("M\xecnh ch\u01b0a c\xf3 th\xf4ng tin v\u1ec1 "+d.a+". "+e.a,"I do not have information about "+d.b+" yet. "+e.b),k)},
+buW(){var w,v,u,t,s,r,q="/booking?seg=tau",p=null,o="\u0111\u1ea3o b\xe9",n="dao be|small island",m="/handbook",l="/booking?seg=stay",k="/booking?seg=eat",j="/booking?seg=bike",i="/specialties",h="/itinerary",g=A.W(C.bQ_(),!0,x.l),f=x.s,e=A.a(["t\xe0u|v\xe9 t\xe0u|cao t\u1ed1c|t\xe0u cao t\u1ed1c|kh\u1ee9 h\u1ed3i|sa k\u1ef3","gi\xe1|bao nhi\xeau|bao nhi\xeau ti\u1ec1n|nhi\xeau ti\u1ec1n|m\u1ea5y ti\u1ec1n|t\u1ed1n|h\u1ebft bao nhi\xeau|chi ph\xed|ti\u1ec1n"],f)
+g.push(C.jw(B.zW,A.a(["ferry|ferries|boat|boats|speedboat|ferry ticket|ferry tickets|sa ky","price|how much|cost|costs|fare|fares|expensive"],f),"taxi|bus|chu lai|da nang|airport|dao be|small island|luggage|child|children|kids|parking|how much time|how much luggage","taxi|xe kh\xe1ch|xe bu\xfdt|chu lai|\u0111\xe0 n\u1eb5ng|s\xe2n bay|\u0111\u1ea3o b\xe9|h\xe0nh l\xfd|h\xe0nh l\xed|kg|k\xfd|tr\u1ebb em|em b\xe9|g\u1eedi xe|bao nhi\xeau ph\xfat|bao nhi\xeau ti\u1ebfng|bao nhi\xeau km|m\u1ea5y tu\u1ed5i",e))
+e=A.a(["gi\xe1 v\xe9|ti\u1ec1n v\xe9|v\xe9 bao nhi\xeau"],f)
+g.push(C.jw(B.zW,A.a(["ticket price|fare|fares"],f),"","v\xe0o c\u1eeda|v\xe0o c\u1ed5ng|tham quan|\u0111\u1ea3o b\xe9",e))
+e=A.a(["gi\u1ea3m gi\xe1|\u01b0u \u0111\xe3i|mi\u1ec5n v\xe9|khuy\u1ebfn m\xe3i|gi\u1ea3m v\xe9|gi\u1ea3m kh\xf4ng","v\xe9|t\xe0u|v\xe9 t\xe0u"],f)
+g.push(C.hK(B.aAE,B.aD5,new C.b98(),A.a(["discount|discounts|reduced fare|cheaper ticket","ticket|tickets|ferry|boat|fare"],f),"","",q,e))
+e=A.a(["\u0111\u1ea3o|l\xfd s\u01a1n|ra \u0111\u1ea3o","\u0111\u1ea5t li\u1ec1n|sa k\u1ef3|qu\u1ea3ng ng\xe3i|b\u1edd","bao xa|c\xe1ch|m\u1ea5y km|bao nhi\xeau km|h\u1ea3i l\xfd|xa kh\xf4ng|xa l\u1eafm kh\xf4ng"],f)
+g.push(C.co(p,A.a(["island|ly son","mainland|sa ky|coast|shore","how far|distance|km"],f),B.aoL,"dao be|small island|airport|city",B.am8,"\u0111\u1ea3o b\xe9|s\xe2n bay|th\xe0nh ph\u1ed1|tp|ra c\u1ea3ng|t\u1edbi c\u1ea3ng",p,p,q,B.aKO,e))
+e=A.a(["m\xe1y bay|tr\u1ef1c th\u0103ng|th\u1ee7y phi c\u01a1|s\xe2n bay|chuy\u1ebfn bay","l\xfd s\u01a1n|\u0111\u1ea3o|ra"],f)
+g.push(C.co(p,A.a(["plane|flight|flights|helicopter|fly|airport","ly son|island"],f),B.aO,"garlic|carry|from|drone|port|chu lai|da nang|get to",B.aU,"t\u1ecfi|n\u01b0\u1edbc m\u1eafm|mang|g\u1eedi|kh\xf4ng ng\u01b0\u1eddi l\xe1i|chu lai|\u0111\xe0 n\u1eb5ng|t\u1eeb|c\u1ea3ng",p,p,q,B.aEy,e))
+e=A.a(["t\xe0u|v\xe9 t\xe0u|cao t\u1ed1c|t\xe0u cao t\u1ed1c|kh\u1ee9 h\u1ed3i|sa k\u1ef3|ra \u0111\u1ea3o|ra l\xfd s\u01a1n|\u0111i t\xe0u","bao l\xe2u|m\u1ea5t bao l\xe2u|m\u1ea5y ti\u1ebfng|m\u1ea5y ph\xfat|bao nhi\xeau ph\xfat|bao nhi\xeau ti\u1ebfng|l\xe2u kh\xf4ng|c\xf3 l\xe2u|nhanh kh\xf4ng"],f)
+g.push(C.jw(B.zY,A.a(["ferry|ferries|boat|boats|speedboat|ferry ticket|ferry tickets|sa ky|crossing","how long|how much time|travel time|duration|take"],f),"before|early|dao be|small island","tr\u01b0\u1edbc|s\u1edbm|\u0111\u1ea3o b\xe9|v\xf2ng \u0111\u1ea3o|c\xf2n",e))
+e=A.a(["v\xe9|v\xe9 t\xe0u","mua|\u0111\u1eb7t|\u0111\u1eb7t tr\u01b0\u1edbc|online|tr\xean m\u1ea1ng|qua m\u1ea1ng|tr\u1ef1c tuy\u1ebfn|\u1edf \u0111\xe2u|b\xe1n v\xe9|ph\xf2ng v\xe9|c\xf2n v\xe9|\u0111\u1ea1i l\xfd"],f)
+g.push(C.jw(B.a0X,A.a(["ticket|tickets|ferry ticket|ferry tickets","buy|book|online|where|get|ticket office|available"],f),"child|children|kids|change|refund|entrance","tr\u1ebb em|em b\xe9|b\xe9|tu\u1ed5i|\u0111\u1ed5i v\xe9|tr\u1ea3 v\xe9|ho\xe0n v\xe9|ch\xf9a|\u0111\u1ea3o b\xe9|mua v\xe9 kh\xf4ng",e))
+e=A.a(["v\xe9|v\xe9 t\xe0u|chuy\u1ebfn","\u0111\u1ed5i|\u0111\u1ed5i v\xe9|tr\u1ea3|tr\u1ea3 v\xe9|ho\xe0n|ho\xe0n v\xe9|h\u1ee7y v\xe9|h\u1ee7y|d\u1eddi|d\u1eddi ng\xe0y"],f)
+g.push(C.jw(B.a0Y,A.a(["ticket|tickets|ferry|booking","change|refund|cancel|return my|return a ticket|reschedule"],f),"change language|return ferry|cancelled","h\u1ee7y chuy\u1ebfn|b\u1ecb h\u1ee7y",e))
+e=A.a(["h\xe0nh l\xfd|h\xe0nh l\xed|vali|qu\xe1 c\xe2n|bao nhi\xeau kg|m\u1ea5y kg|bao nhi\xeau k\xfd|m\u1ea5y k\xfd|th\xf9ng h\xe0ng"],f)
+g.push(C.jw(B.a0Z,A.a(["luggage|baggage|suitcase|bags|heavy bag"],f),"plane|flight|garlic","m\xe1y bay|chu\u1ea9n b\u1ecb|t\u1ecfi|h\u1ea3i s\u1ea3n|t\xf4m|m\u1ef1c|cua",e))
+e=A.a(["chuy\u1ebfn|chuy\u1ebfn t\xe0u","c\xf2n kh\xf4ng|c\xf2n ch\u1ed7|m\u1ea5y gi\u1edd|ch\u1ea1y|chuy\u1ebfn n\xe0o|s\u1edbm|s\u1edbm nh\u1ea5t|cu\u1ed1i|\u0111\u1ea7u|ti\u1ebfp theo|k\u1ebf ti\u1ebfp|v\u1ec1|ra \u0111\u1ea3o|h\xf4m nay|ng\xe0y mai|mai|s\xe1ng|chi\u1ec1u|10h30|7h15"],f)
+g.push(C.jw(B.aB,A.a(["boat|ferry|sailing","next|first|last|leave|leaving|depart|schedule"],f),"price|cost|miss|missed","chuy\u1ebfn \u0111i|gi\xe1|bao nhi\xeau ti\u1ec1n|chuy\u1ebfn bay|l\u1ee1|tr\u1ec5",e))
+e=A.a(["v\u1ec1 \u0111\u1ea5t li\u1ec1n|v\u1ec1 l\u1ea1i \u0111\u1ea5t li\u1ec1n|v\xe0o \u0111\u1ea5t li\u1ec1n|v\xf4 \u0111\u1ea5t li\u1ec1n|v\xe0o b\u1edd|v\u1ec1 b\u1edd|v\xf4 b\u1edd|r\u1eddi \u0111\u1ea3o|ra \u0111\u1ea3o","m\u1ea5y gi\u1edd|chuy\u1ebfn|gi\u1edd n\xe0o|l\xfac n\xe0o|h\xf4m nay|mai|ng\xe0y mai|s\xe1ng|chi\u1ec1u|\u0111\u01b0\u1ee3c ch\u01b0a|khi n\xe0o"],f)
+g.push(C.jw(B.aB,A.a(["to the mainland|leave the island","when|time|today|tomorrow"],f),"","gi\xe1|bao xa|m\u1ea5t bao l\xe2u|c\xe1ch",e))
+e=A.a(["b\u1ea7u|c\xf3 b\u1ea7u|mang b\u1ea7u|mang thai|c\xf3 thai|b\xe0 b\u1ea7u|thai|b\u1ec7nh tim|huy\u1ebft \xe1p|m\u1edbi m\u1ed5","t\xe0u|\u0111i|ra \u0111\u1ea3o|\u0111\u01b0\u1ee3c kh\xf4ng|thu\u1ed1c"],f)
+g.push(C.co(new C.b99(),A.a(["pregnant|heart condition|high blood pressure","ferry|boat|travel|go|can"],f),B.BI,"",B.Ct,"",p,p,q,B.aLu,e))
+e=A.a(["ch\xf3|m\xe8o|ch\xf3 m\xe8o|th\xfa c\u01b0ng|v\u1eadt nu\xf4i|th\xfa nu\xf4i","t\xe0u|mang|\u0111em|d\u1eaft|\u0111i c\xf9ng|theo"],f)
+g.push(C.jw(B.a1_,A.a(["dog|cat|pet|pets"],f),"","",e))
+e=A.a(["tr\u1ebb em|em b\xe9|b\xe9|tr\u1ebb nh\u1ecf|con n\xedt|con|tu\u1ed5i|tr\u1ebb","v\xe9|v\xe9 t\xe0u|mua v\xe9|t\xe0u"],f)
+g.push(C.jw(B.a10,A.a(["child|children|kids|kid|baby|toddler|infant","ticket|tickets|fare|ferry|boat"],f),n,o,e))
+e=A.a(["c\u1ea3ng|b\u1ebfn|t\xe0u|b\u1ebfn t\xe0u|ga","tr\u01b0\u1edbc bao l\xe2u|s\u1edbm bao l\xe2u|tr\u01b0\u1edbc m\u1ea5y|tr\u01b0\u1edbc bao nhi\xeau|\u0111\u1ebfn s\u1edbm|c\xf3 m\u1eb7t|ra s\u1edbm|t\u1edbi s\u1edbm|\u0111\u1ebfn tr\u01b0\u1edbc|t\u1edbi tr\u01b0\u1edbc"],f)
+g.push(C.jw(B.a11,A.a(["port|ferry|boat|pier|check in","how early|early|before the ferry|in advance|arrive"],f),"","",e))
+e=A.a(["sa k\u1ef3|c\u1ea3ng sa k\u1ef3|c\u1ea3ng|b\u1ebfn c\u1ea3ng","\u1edf \u0111\xe2u|bao xa|c\xe1ch|\u0111i t\u1eeb|t\u1eeb|\u0111\u01b0\u1eddng \u0111i|xe kh\xe1ch|xe bu\xfdt|\u0111i th\u1ebf n\xe0o|\u0111\u1ecba ch\u1ec9|m\u1ea5y km|xa kh\xf4ng|\u0111i ki\u1ec3u g\xec"],f)
+g.push(C.jw(B.t_,A.a(["sa ky|sa ky port|port","where|how far|how do i get|get to|address|from the airport|airport|bus|train station"],f),"ben dinh|chua|time|first boat|ferry time|parking|phone number|leave","b\u1ebfn \u0111\xecnh|ch\xf9a|hang|t\xf2 v\xf2|l\u1ecbch t\xe0u|gi\u1edd t\xe0u|m\u1ea5y gi\u1edd|t\u1eeb sa k\u1ef3 ra|chuy\u1ebfn|c\xf3 t\xe0u|g\u1eedi xe|s\u1ed1 \u0111i\u1ec7n tho\u1ea1i",e))
+e=A.a(["s\xe2n bay|chu lai|\u0111\xe0 n\u1eb5ng|qu\u1ea3ng ng\xe3i|h\u1ed9i an|s\xe0i g\xf2n|h\xe0 n\u1ed9i","ra \u0111\u1ea3o|ra l\xfd s\u01a1n|t\u1edbi l\xfd s\u01a1n|\u0111\u1ebfn l\xfd s\u01a1n|\u0111i l\xfd s\u01a1n|t\u1edbi c\u1ea3ng|\u0111\u1ebfn c\u1ea3ng|ra c\u1ea3ng|\u0111i th\u1ebf n\xe0o"],f)
+g.push(C.jw(B.t_,A.a(["airport|chu lai|da nang|quang ngai city|hoi an|hanoi|saigon","get to|to the port|to ly son|to the island|how|coming from|come from|from da nang|arrive at"],f),"","",e))
+e=A.a(["g\u1eedi xe|\u0111\u1ec3 \xf4 t\xf4|\xf4 t\xf4 g\u1eedi|g\u1eedi \xf4 t\xf4|\u0111\u1ec3 xe \u1edf c\u1ea3ng|gi\u1eef xe|\u0111\u1eadu xe|\u0111\u1ed7 xe|b\xe3i gi\u1eef xe|b\xe3i g\u1eedi xe"],f)
+g.push(C.jw(B.a0W,A.a(["park my car|park the car|car park|parking|leave my car"],f),"thoi loi","th\u1edbi l\u1edbi",e))
+e=A.a(["l\u1ee1|tr\u1ec5|nh\u1ee1|mu\u1ed9n|kh\xf4ng k\u1ecbp","t\xe0u|chuy\u1ebfn|chuy\u1ebfn t\xe0u"],f)
+g.push(C.jw(B.zX,A.a(["miss|missed|late for","ferry|boat"],f),"","",e))
+e=A.a(["c\u1ea3ng|b\u1ebfn|c\u1ea3ng sa k\u1ef3|b\u1ebfn \u0111\xecnh|ph\xf2ng v\xe9|nh\xe0 t\xe0u|h\xe3ng t\xe0u","s\u1ed1 \u0111i\u1ec7n tho\u1ea1i|\u0111i\u1ec7n tho\u1ea1i|li\xean h\u1ec7|hotline|g\u1ecdi|s\u1ed1|zalo"],f)
+g.push(C.co(p,A.a(["port|ticket office|ferry office","phone|phone number|number|contact|call"],f),B.aO,"",B.aU,"b\u01b0u \u0111i\u1ec7n",p,new C.b9a(),p,p,e))
+e=A.a(["b\u1ebfn t\xe0u|b\u1ebfn c\u1ea3ng|c\u1ea3ng|c\u1ea3ng b\u1ebfn \u0111\xecnh","t\xean g\xec|t\xean l\xe0 g\xec|c\u1eadp b\u1ebfn|c\u1eadp c\u1ea3ng|\u1edf l\xfd s\u01a1n|tr\xean \u0111\u1ea3o|b\u1ebfn n\xe0o|c\u1ea3ng n\xe0o"],f)
+g.push(C.co(p,A.a(["port|pier|harbor","which|name|on ly son|arrive at"],f),B.aO,"",B.aU,"c\u1ea3ng c\xe1|s\u1ed1 \u0111i\u1ec7n tho\u1ea1i|bao xa|c\xe1ch",p,p,"/map?point=sight_cang",B.aH6,e))
+e=A.a(["cho \u0111\u1ee1 say|\u0111\u1ee1 say|b\u1edbt say|kh\u1ecfi say|ng\u1ed3i ch\u1ed7 n\xe0o|\u0111\u1ee1 l\u1eafc|say s\xf3ng|say t\xe0u|say t\xe0u xe|say xe|ch\u1ed1ng say|bu\u1ed3n n\xf4n|\xf3i|thu\u1ed1c say|b\u1ecb say|say kh\xf4ng|c\xf3 say|hay say"],f)
+g.push(C.co(p,A.a(["seasick|sea sick|seasickness|motion sickness|sick on the boat"],f),B.aO,"",B.aU,"",B.aBI,p,m,B.aGE,e))
+e=A.a(["xe|xe m\xe1y|xe h\u01a1i|\xf4 t\xf4|xe \u0111\u1ea1p|ph\xe0","l\xean t\xe0u|theo t\xe0u|qua \u0111\u1ea3o|ra \u0111\u1ea3o|b\u1eb1ng ph\xe0|ph\xe0|\u0111i ph\xe0"],f)
+g.push(C.hK(B.aDN,B.aOa,new C.b9l(),A.a(["motorbike|car|bike|bicycle","on the ferry|on the boat|onto the ferry|bring my|take my"],f),"rent|park","thu\xea|g\u1eedi xe",q,e))
+e=A.a(["t\xe0u c\xe1|ghe|ghe c\xe1|ca n\xf4 nh\u1ecf|thu\xea t\xe0u|thu\xea ca n\xf4|thu\xea ghe|bao t\xe0u","ra \u0111\u1ea3o|v\u01b0\u1ee3t bi\u1ec3n|v\u1ec1 \u0111\u1ea5t li\u1ec1n|v\xe0o b\u1edd|qua \u0111\u1ea3o|\u0111i|v\u1ec1|thu\xea"],f)
+g.push(C.co(new C.b9s(),A.a(["fishing boat|private boat|hire a boat|small boat|rent a boat"],f),B.Cs,"dao be|small island|sinking",B.BE,"\u0111\u1ea3o b\xe9|\u0111\u1ea3o nh\u1ecf|g\u1eb7p n\u1ea1n|c\xe2u c\xe1|c\xe2u m\u1ef1c",p,p,q,B.aEB,e))
+e=A.a(["gi\u1ea5y t\u1edd|c\u0103n c\u01b0\u1edbc|cccd|cmnd|ch\u1ee9ng minh|h\u1ed9 chi\u1ebfu|gi\u1ea5y khai sinh","t\xe0u|v\xe9|c\u1ea7n|mang|ra \u0111\u1ea3o|gi\u1ea5y t\u1edd g\xec"],f)
+g.push(C.co(p,A.a(["id|id card|passport|papers|documents","ferry|boat|ticket|need|bring|board"],f),B.aO,"lost|stolen|stamp|permit",B.aU,"m\u1ea5t|qu\xean|con d\u1ea5u|\u0111\xf3ng d\u1ea5u|bi\xean ph\xf2ng|gi\u1ea5y ph\xe9p",B.aDx,p,m,B.aCH,e))
+e=A.a(["\u0111\u1ea3o b\xe9|\u0111\u1ea3o nh\u1ecf|an b\xecnh","b\u1eb1ng g\xec|c\xe1ch n\xe0o|ki\u1ec3u g\xec|ca n\xf4|t\xe0u|thuy\u1ec1n|qua|sang|ra|\u0111i ki\u1ec3u g\xec|\u0111i th\u1ebf n\xe0o|\u0111i nh\u01b0 th\u1ebf n\xe0o|\u0111i sao|l\xe0m sao|m\u1ea5y gi\u1edd|gi\u1edd|\u0111\u01b0\u1eddng \u0111i|bao xa|c\xe1ch"],f)
+g.push(C.co(p,A.a([n,"how do i get|how to get|get to|boat|boats|speedboat|ferry|go to|how far|way to|reach"],f),B.aO,"tour|hotel|homestay|room|eat|restaurant|snorkel|stay|sleep",B.aU,"tour|ph\xf2ng|homestay|kh\xe1ch s\u1ea1n|qu\xe1n|\u0103n|ng\u1ee7|l\u1eb7n|n\xfai l\u1eeda|h\xecnh th\xe0nh|ch\u1ed7 \u1edf",p,new C.b9t(),p,p,e))
+e=A.a(["\u0111\u1ea3o b\xe9|\u0111\u1ea3o nh\u1ecf","ng\u1ee7 l\u1ea1i|qua \u0111\xeam|\u1edf l\u1ea1i"],f)
+g.push(C.co(p,A.a([n,"overnight|sleep|stay the night"],f),B.aO,"",B.aU,"",p,new C.b9u(),p,p,e))
+e=A.a(["\u0111\u1ea3o b\xe9|\u0111\u1ea3o nh\u1ecf","s\xe1ng \u0111i|bao l\xe2u|m\u1ea5y ti\u1ebfng|m\u1ea5y gi\u1edd l\xe0 \u0111\u1ee7|\u0111\u1ee7|n\u1eeda ng\xe0y|trong ng\xe0y|\u0111i v\u1ec1"],f)
+g.push(C.co(p,A.a([n,"how long|how many hours|half a day|enough|day trip"],f),B.aca,"boat|get to",B.ajc,"ca n\xf4|t\xe0u|qua|sang|ra",p,p,"/sight/sight_daobe",B.aMS,e))
+e=A.a(["ca n\xf4|t\xe0u|thuy\u1ec1n|\u0111\u1ea3o b\xe9|\xe1o phao","an to\xe0n|nguy hi\u1ec3m|\xe1o phao|s\u1ee3"],f)
+g.push(C.co(new C.b9v(),A.a(["boat|boats|ferry|speedboat|life jacket|life jackets","safe|safety|dangerous|life jacket|life jackets|scared"],f),B.ao1,"swim|snorkel",B.aea,"l\u1eb7n|b\u01a1i",B.aMl,p,q,B.aGk,e))
+e=A.a(["\u0111\u1eb7t ph\xf2ng|gi\u1eef ph\xf2ng|gi\u1eef ch\u1ed7|\u0111\u1eb7t ch\u1ed7|\u0111\u1eb7t b\xe0n|\u0111\u1eb7t tour|\u0111\u1eb7t xe|book|booking","app|online|tr\u1ef1c tuy\u1ebfn|qua m\u1ea1ng|th\u1ebf n\xe0o|l\xe0m sao|c\xe1ch|\u0111\u01b0\u1ee3c kh\xf4ng|\u1edf \u0111\xe2y"],f)
+g.push(C.co(p,A.a(["book|booking|reserve|reservation","app|online|how|here|in the app"],f),B.Bs,"ferry|boat|ticket",B.Ck,"v\xe9 t\xe0u|v\xe9",B.aAJ,p,l,B.aMM,e))
+e=A.a(["thanh to\xe1n|tr\u1ea3 ti\u1ec1n|chuy\u1ec3n ti\u1ec1n|momo|v\xed \u0111i\u1ec7n t\u1eed","app|trong app|qua app|\u1edf \u0111\xe2y|online"],f)
+g.push(C.co(p,A.a(["pay|payment|payments","app|in the app|online|here"],f),B.aO,"who pays",B.aU,"ai tr\u1ea3 ti\u1ec1n|chia ti\u1ec1n",B.aJh,p,l,B.aLd,e))
+e=A.a(["\u0111\u1ed3 chay|\u0103n chay|qu\xe1n chay|c\u01a1m chay|m\xf3n chay|ng\u01b0\u1eddi \u0103n chay"],f)
+g.push(C.hK(B.aKT,B.aHZ,p,A.a(["vegetarian|vegan|halal|gluten free"],f),"","",k,e))
+e=A.a(["h\u1ea3i s\u1ea3n|t\xf4m h\xf9m|t\xf4m|cua|m\u1ef1c|\u1ed1c|c\xe1|nhum","kg|k\xfd|1kg|1 k\xfd|c\xe2n|m\u1ed9t k\xfd|m\u1ed9t kg"],f)
+g.push(C.hK(B.aNh,B.aNn,p,A.a(["seafood|lobster|crab|squid|fish|snails","kilo|kg|per kilo|weight"],f),"","l\xean t\xe0u|kh\xf4|h\xe0nh l\xfd",k,e))
+e=A.a(["m\xf3n ngon|m\xf3n \u0111\u1eb7c s\u1ea3n|m\xf3n g\xec|m\xf3n n\xe0o|n\xean th\u1eed|th\u1eed m\xf3n|\u0111\u1eb7c s\u1ea3n n\xean th\u1eed|\u0111\u1eb7c s\u1ea3n \u0103n|\u0103n m\xf3n"],f)
+g.push(C.co(p,A.a(["dish|dishes|local food|what food|must try|should i try|specialty food|try"],f),B.arv,"buy|take home",B.anO,"mua|qu\xe0|mang v\u1ec1",B.aLf,p,k,B.aDG,e))
+e=A.a(["h\u1ea3i s\u1ea3n|c\xe1|t\xf4m|m\u1ef1c|cua|gh\u1eb9|\u1ed1c|nhum|rau","mua","\u1edf \u0111\xe2u|ch\u1ed7 n\xe0o|t\u01b0\u01a1i|s\u1ed1ng|ch\u1ee3"],f)
+g.push(C.co(p,A.a(["seafood|fish|squid|shrimp|crab","buy","where|fresh|market"],f),B.aO,"dried",B.aU,"kh\xf4|v\u1ecf \u1ed1c|l\xe0m qu\xe0",p,new C.b9w(),p,p,e))
+e=A.a(["\xf4 t\xf4|xe h\u01a1i|xe 4 ch\u1ed7|xe 7 ch\u1ed7|xe 16 ch\u1ed7","thu\xea|c\xf3|\u0111i"],f)
+g.push(C.hK(B.aHG,B.aAV,p,A.a(["car|cars|van","rent|hire|rental"],f),"park|ferry|electric","l\xean t\xe0u|g\u1eedi|\u0111\u1eadu|\u0111\u1ed7|mang|ph\xe0",j,e))
+e=A.a(["\u0111i m\u1ed9t m\xecnh|du l\u1ecbch m\u1ed9t m\xecnh|solo|\u0111i 1 m\xecnh|1 m\xecnh|m\u1ed9t m\xecnh|ph\u01b0\u1ee3t m\u1ed9t m\xecnh|con g\xe1i \u0111i"],f)
+g.push(C.co(p,A.a(["alone|solo|by myself"],f),B.ali,"room|single",B.ac_,"ph\xf2ng|ng\u1ee7",p,p,m,B.aFr,e))
+e=A.a(["taxi|grab|xe \xf4m|xe c\xf4ng ngh\u1ec7|xe \u0111\u01b0a \u0111\xf3n"],f)
+g.push(C.co(p,A.a(["taxi|taxis|grab|uber|cab"],f),B.BB,"",B.uf,"s\xe2n bay|chu lai|qu\u1ea3ng ng\xe3i",B.aAx,p,j,B.aGq,e))
+e=A.a(["v\xf2ng \u0111\u1ea3o|v\xf2ng quanh \u0111\u1ea3o|quanh \u0111\u1ea3o|h\u1ebft \u0111\u1ea3o|m\u1ed9t v\xf2ng \u0111\u1ea3o|ch\u1ea1y quanh","bao l\xe2u|m\u1ea5y ti\u1ebfng|m\u1ea5y km|bao nhi\xeau km|bao xa|m\u1ea5t|h\u1ebft|d\xe0i"],f)
+g.push(C.co(p,A.a(["around the island|round the island|whole island|loop|coast road","how long|how far|how many km|drive|ride|hours"],f),B.aO,"tour|cost|price",B.aU,"tour|gi\xe1|ti\u1ec1n",p,new C.b9x(),p,p,e))
+e=A.a(["b\u1eb1ng l\xe1i|gi\u1ea5y ph\xe9p l\xe1i xe|gi\u1ea5y ph\xe9p l\xe1i|gplx|b\u1eb1ng l\xe1i xe|kh\xf4ng c\xf3 b\u1eb1ng|c\u1ea7n b\u1eb1ng|c\xf3 b\u1eb1ng"],f)
+g.push(C.co(p,A.a(["license|licence|driving license|driving licence|driver s license"],f),B.BB,"",B.uf,"",p,p,j,B.aDw,e))
+e=A.a(["xe \u0111\u1ea1p"],f)
+g.push(C.hK(B.aJP,B.aGv,p,A.a(["bicycle|bicycles|cycling|push bike"],f),"on the ferry","l\xean t\xe0u",j,e))
+e=A.a(["ng\u01b0\u1eddi l\u1edbn tu\u1ed5i|l\u1edbn tu\u1ed5i|ng\u01b0\u1eddi gi\xe0|\xf4ng b\xe0|\xf4ng n\u1ed9i|\xf4ng ngo\u1ea1i|b\xe0 n\u1ed9i|b\xe0 ngo\u1ea1i|70 tu\u1ed5i|60 tu\u1ed5i|65 tu\u1ed5i|75 tu\u1ed5i|80 tu\u1ed5i|b\u1ed1 m\u1eb9|ba m\u1eb9|cha m\u1eb9|cao tu\u1ed5i|cha m\u1eb9 gi\xe0|xe l\u0103n|kh\xf3 \u0111i l\u1ea1i|\u0111i l\u1ea1i kh\xf3|ch\xe2n y\u1ebfu"],f)
+g.push(C.co(p,A.a(["elderly|older people|grandparents|wheelchair|seniors|cannot walk far"],f),B.ad2,"",B.acS,"",B.aGc,p,j,B.aG4,e))
+e=A.a(["t\u1eafm|b\u01a1i|t\u1eafm bi\u1ec3n|b\xe3i t\u1eafm|b\xe3i bi\u1ec3n","\u1edf \u0111\xe2u|ch\u1ed7 n\xe0o|\u0111\xe2u|b\xe3i n\xe0o|\u0111\u01b0\u1ee3c|bi\u1ec3n|b\xe3i|\u0111\u1eb9p|an to\xe0n"],f)
+g.push(C.co(p,A.a(["swim|swimming|beach|beaches","where|best|good|safe|can i|which|nice"],f),B.akg,"",B.aop,"n\u01b0\u1edbc ng\u1ecdt|nh\xe0 t\u1eafm|t\u1eafm n\u1eafng|\u0111\u1ed3 b\u01a1i|mua",B.aA6,p,"/sight/sight_baihang",B.aCi,e))
+g.push(C.K9("",p,new A.dO("",B.Cu,B.afm),D.p,"",B.Cn,B.akE,B.Cx,D.p,"",p,B.aB,p,"/home",p))
+e=A.a(["ng\u01b0\u1eddi d\xe2n|d\xe2n \u0111\u1ea3o|d\xe2n \u1edf \u0111\xe2y|\u0111\xe0n \xf4ng|ph\u1ee5 n\u1eef|ng\u01b0\u1eddi \u1edf \u0111\xe2y|b\xe0 con|d\xe2n l\xfd s\u01a1n|ng\u01b0\u1eddi l\xfd s\u01a1n|d\xe2n","l\xe0m ngh\u1ec1|ngh\u1ec1 g\xec|s\u1ed1ng b\u1eb1ng|l\xe0m g\xec|ngh\u1ec1"],f)
+g.push(C.co(p,A.a(["people|locals|islanders|residents","do for a living|jobs|job|work|live on"],f),B.akx,"",B.af0,"",p,p,"/listen/story_hanhtoi",B.aNf,e))
+e=A.a(["bu\u1ed5i t\u1ed1i|t\u1ed1i|ban \u0111\xeam|\u0111\xeam|v\u1ec1 \u0111\xeam","ch\u01a1i|ch\u01a1i g\xec|vui|l\xe0m g\xec|\u0111i \u0111\xe2u|c\xf3 g\xec|bar|karaoke"],f)
+g.push(C.co(p,A.a(["at night|evening|nightlife|bar|bars|karaoke|tonight","do|fun|go|what|any|where"],f),B.aO,"eat|stay|sleep|room|ferry|dinner",B.aU,"ph\xf2ng|ng\u1ee7|t\xe0u|ng\xe0y 1 \u0111\xeam|ng\xe0y 2 \u0111\xeam|\u0103n",p,new C.b9y(),p,p,e))
+e=A.a(["c\xf9 lao r\xe9|t\xean c\u0169|t\xean g\u1ed1c|t\xean x\u01b0a|t\xean kh\xe1c|t\xean g\u1ecdi","\u0111\u1ea3o|l\xfd s\u01a1n|v\xec sao|t\u1ea1i sao|l\xe0 g\xec|g\u1ecdi|c\xf9 lao r\xe9|c\u0169"],f)
+g.push(C.co(p,A.a(["cu lao re|old name|original name|other name"],f),B.aoz,"",B.aoZ,o,B.f0,p,"/listen",B.aJS,e))
+e=A.a(["\u0111\u1ea3o|l\xfd s\u01a1n|\u0111\u1ea3o l\u1edbn","r\u1ed9ng bao nhi\xeau|di\u1ec7n t\xedch|r\u1ed9ng|to bao nhi\xeau|l\u1edbn bao nhi\xeau|l\u1edbn c\u1ee1 n\xe0o|bao l\u1edbn|m\u1ea5y km2|to c\u1ee1 n\xe0o"],f)
+g.push(C.co(p,A.a(["island|ly son","how big|how large|area|size"],f),B.abo,"dao be|small island|cave|gate",B.a9x,"\u0111\u1ea3o b\xe9|ch\xf9a|hang|c\u1ed5ng|n\xfai",p,p,"/map",B.aBG,e))
+e=A.a(["d\xe2n s\u1ed1|bao nhi\xeau d\xe2n|bao nhi\xeau ng\u01b0\u1eddi|m\u1ea5y ng\u01b0\u1eddi|\u0111\xf4ng d\xe2n","\u0111\u1ea3o|l\xfd s\u01a1n|s\u1ed1ng|\u1edf|d\xe2n|d\xe2n s\u1ed1"],f)
+g.push(C.co(p,A.a(["population|how many people|people live"],f),B.afF,"dao be|small island|room|boat",B.a7D,"\u0111\u1ea3o b\xe9|\u0111\u1ed9i|ho\xe0ng sa|t\xe0u|ph\xf2ng",B.aBu,p,"/home",B.aAf,e))
+e=A.a(["\u0111\u1ea3o|l\xfd s\u01a1n|n\xfai l\u1eeda","h\xecnh th\xe0nh|t\u1eeb \u0111\xe2u m\xe0 c\xf3|sinh ra|bao nhi\xeau n\xfai l\u1eeda|m\u1ea5y n\xfai l\u1eeda|m\u1ea5y ng\u1ecdn|m\u1ea5y ng\u1ecdn n\xfai|bao nhi\xeau ng\u1ecdn|nh\u1eefng n\xfai l\u1eeda|c\xe1c n\xfai l\u1eeda|ng\u0169 h\xe0nh s\u01a1n"],f)
+g.push(C.co(p,A.a(["island|volcano|volcanoes|ly son","formed|how many volcanoes|how did|created|born"],f),B.aqQ,"thoi loi|gieng tien|hon|to vo|dao be",B.amx,"th\u1edbi l\u1edbi|gi\u1ebfng ti\u1ec1n|h\xf2n|t\xf2 v\xf2|\u0111\u1ea3o b\xe9|ch\xf9a",p,p,"/listen/story_nuilua",B.aNd,e))
+for(e=[B.aQV,B.aQT],w=0;w<2;++w){v={}
+u=e[w]
+v.a=v.b=null
+u=u.a
+t=u[0]
+s=u[1]
+v.b=u[2]
+v.a=u[3]
+u=A.a([t,"n\xe0o|nh\u1eefng|c\xe1c|m\u1ea5y|bao nhi\xeau|danh s\xe1ch|c\xf3 g\xec|\u1edf \u0111\xe2u"],f)
+g.push(C.co(p,A.a([s+"|","which|list|what|any|where|how many|are there"],f),B.aO,"",B.aU,"b\u1eadc|b\u1eadc thang|tu\u1ed5i|c\u1ed9t|gian|th\u1edd ai",p,new C.b9b(v),p,p,u))}e=A.a(["m\u1eb7c|m\u1eb7c g\xec|trang ph\u1ee5c|qu\u1ea7n \xe1o|\u0103n m\u1eb7c","ch\xf9a|\u0111\xecnh|\u0111\u1ec1n|l\u0103ng|g\xec|th\u1ebf n\xe0o|mang"],f)
+g.push(C.co(p,A.a(["wear|dress|clothes|dress code"],f),B.a7F,"",B.abR,"",p,p,m,B.aDf,e))
+e=A.a(["t\u1ecfi|h\xe0nh|h\xe0nh t\xedm|\u0111\u1eb7c s\u1ea3n|rong bi\u1ec3n|n\u01b0\u1edbc m\u1eafm|h\u1ea3i s\u1ea3n kh\xf4|b\xe1nh \xedt","\u1edf \u0111\xe2u|ch\u1ed7 n\xe0o|\u0111\xe2u|n\u01a1i n\xe0o|mua"],f)
+g.push(C.co(p,A.a(["garlic|shallots|souvenirs|gifts|seaweed|fish sauce","where|buy|shop"],f),B.ab5,"what|real|fake|salad|plane",B.aqT,"n\xe0o|g\xec|g\u1ecfi|\u0103n \u1edf|\u0103n t\u1ed1i|m\xf3n|san h\xf4|th\u1eadt|gi\u1ea3|m\xe1y bay|tr\u1ed3ng \u1edf",p,p,i,B.aNF,e))
+e=A.a(["t\u1ecfi|h\xe0nh|h\xe0nh t\xedm|rong bi\u1ec3n|n\u01b0\u1edbc m\u1eafm|\u0111\u1eb7c s\u1ea3n|h\u1ea3i s\u1ea3n kh\xf4|m\u1ef1c kh\xf4|b\xe1nh \xedt","gi\xe1|bao nhi\xeau|bao nhi\xeau ti\u1ec1n|m\u1ea5y ti\u1ec1n|\u0111\u1eaft|r\u1ebb"],f)
+g.push(C.hK(B.aKA,B.aI0,p,A.a(["garlic|shallots|seaweed","price|how much|cost|expensive"],f),"salad","g\u1ecfi",i,e))
+e=A.a(["t\u1ecfi|h\xe0nh","th\u1eadt|gi\u1ea3|ph\xe2n bi\u1ec7t|ch\xednh g\u1ed1c|ch\xednh hi\u1ec7u|nh\u1eadn bi\u1ebft|ngu\u1ed3n g\u1ed1c|x\u1ecbn|chu\u1ea9n"],f)
+g.push(C.co(p,A.a(["garlic|shallots","real|fake|genuine|authentic|tell"],f),B.arh,"",B.aq1,"",p,p,i,B.aL5,e))
+e=A.a(["t\u1ecfi c\xf4 \u0111\u01a1n|t\u1ecfi m\u1ed9t|t\u1ecfi m\u1ed3 c\xf4i"],f)
+g.push(C.co(p,A.a(["lonely garlic|single clove|single clove garlic|solo garlic"],f),B.ue,"price|how much|buy",B.u2,"gi\xe1|bao nhi\xeau|mua \u1edf",p,p,i,B.aCp,e))
+e=A.a(["t\u1ecfi|r\u01b0\u1ee3u t\u1ecfi|t\u1ecfi \u0111en","ch\u1eefa|tr\u1ecb|b\u1ec7nh|ch\u1eefa b\u1ec7nh|s\u1ee9c kh\u1ecfe|c\xf4ng d\u1ee5ng|t\xe1c d\u1ee5ng|thu\u1ed1c"],f)
+g.push(C.co(p,A.a(["garlic|black garlic","cure|health|medicine|heal|benefits"],f),B.aO,"",B.aU,"",p,p,i,B.aP4,e))
+e=A.a(["t\u1ecfi|h\xe0nh|\u0111\u1eb7c s\u1ea3n|n\u01b0\u1edbc m\u1eafm|h\u1ea3i s\u1ea3n|r\u01b0\u1ee3u|m\u1eafm|qu\xe0|rong bi\u1ec3n","m\xe1y bay|x\xe1ch tay|k\xfd g\u1eedi|l\xean t\xe0u|h\xe3ng bay|g\u1eedi v\u1ec1"],f)
+g.push(C.co(p,A.a(["garlic|fish sauce|seafood|food|souvenirs","plane|flight|airline|cabin|hand luggage|ferry"],f),B.aO,"",B.aU,"",p,p,i,B.aAZ,e))
+e=A.a(["t\u1ecfi|h\xe0nh|m\xf9a t\u1ecfi|m\xf9a h\xe0nh","m\xf9a|th\xe1ng m\u1ea5y|khi n\xe0o|thu ho\u1ea1ch|tr\u1ed3ng|v\u1ee5"],f)
+g.push(C.co(p,A.a(["garlic|shallots","season|harvest|when|planted|grown"],f),B.adr,"",B.akk,"gi\xe1|mua|ai tr\u1ed3ng",p,p,"/sight/sight_toi",B.aGt,e))
+e=A.a(["san h\xf4|v\u1ecf \u1ed1c|sao bi\u1ec3n|\u1ed1c bi\u1ec3n","mua|l\u1ea5y|mang v\u1ec1|nh\u1eb7t|h\xe1i|\u0111em v\u1ec1|qu\xe0|b\u1ebb|ch\u1ea1m|\u0111\u1ea1p|\u0111\u1ee9ng|s\u1edd"],f)
+g.push(C.co(p,A.a(["coral|shells|starfish","buy|take|bring home|touch|stand|pick|souvenir"],f),B.aeM,"",B.apR,"",p,p,m,B.aOX,e))
+e=A.a(["m\u1ed9 gi\xf3|m\u1ed9 gi\xf3 l\xednh"],f)
+g.push(C.co(p,A.a(["wind tomb|wind tombs|windy tomb|windy tombs|empty tomb|empty tombs"],f),B.agb,"where|how far|directions",B.afW,"\u1edf \u0111\xe2u|\u0111\u01b0\u1eddng|bao xa",p,p,"/listen/story_hoangsa",B.aNs,e))
+for(e=[B.aQ9,B.aQo,B.aPM],w=0;w<3;++w){v={}
+u=e[w]
+v.a=null
+v.a=u.a
+r=A.a([u.b,"khi n\xe0o|ng\xe0y n\xe0o|th\xe1ng m\u1ea5y|th\xe1ng n\xe0o|bao gi\u1edd|h\xf4m n\xe0o|l\xfac n\xe0o|m\xf9ng m\u1ea5y|ng\xe0y m\u1ea5y"],f)
+g.push(C.co(p,A.a([u.c,"when|what day|what date|which day|which month|date"],f),B.aO,"",B.aU,"",p,new C.b9c(v),p,p,r))}e=A.a(["qu\u1eb9t th\u1ebb|th\u1ebb t\xedn d\u1ee5ng|visa|chuy\u1ec3n kho\u1ea3n|momo|zalopay|thanh to\xe1n|tr\u1ea3 th\u1ebb|v\xed \u0111i\u1ec7n t\u1eed","\u0111\u01b0\u1ee3c kh\xf4ng|c\xf3|kh\xf4ng|b\u1eb1ng|nh\u1eadn|ki\u1ec3u g\xec|th\u1ebf n\xe0o"],f)
+g.push(C.co(p,A.a(["credit card|credit cards|pay by card|debit card|visa card|apple pay|card payment","accept|can i|do they|take|pay|use"],f),B.C1,"",B.Cc,"app",p,p,m,B.aCl,e))
+e=A.a(["mang g\xec|mang theo|mang theo g\xec|\u0111em g\xec|\u0111em theo|\u0111\u1ed3 g\xec|nh\u1eefng g\xec|chu\u1ea9n b\u1ecb g\xec|chu\u1ea9n b\u1ecb nh\u1eefng g\xec|\u0111\u1ed3 \u0111\u1ea1c","mang|\u0111em|chu\u1ea9n b\u1ecb|\u0111\u1ed3|h\xe0nh trang"],f)
+g.push(C.co(p,A.a(["pack|bring|packing","what|list|should|need"],f),B.afU,"garlic|coral|dog|cat|motorbike|take home|on the ferry|on the boat",B.afH,"t\u1ecfi|san h\xf4|ch\xf3|m\xe8o|xe m\xe1y|ch\xf9a|t\xe0u|m\xe1y bay|v\u1ec1 nh\xe0|l\xe0m qu\xe0|mang v\u1ec1",p,p,m,B.aB9,e))
+e=A.a(["wifi|wi fi|internet|m\u1ea1ng internet"],f)
+g.push(C.pC("Wi-Fi",A.a(["wifi|wi fi|internet"],f),"no internet|without internet|offline","m\u1ea5t m\u1ea1ng|kh\xf4ng c\xf3 m\u1ea1ng",e))
+e=A.a(["s\xf3ng \u0111i\u1ec7n tho\u1ea1i|s\xf3ng di \u0111\u1ed9ng|s\xf3ng viettel|viettel|vinaphone|mobifone|c\xf3 s\xf3ng|b\u1eaft s\xf3ng|s\xf3ng y\u1ebfu|4g|5g"],f)
+g.push(C.pC("S\xf3ng \u0111i\u1ec7n tho\u1ea1i",A.a(["phone signal|mobile signal|signal|coverage|cell service|reception"],f),"no signal|sim","m\u1ea5t s\xf3ng|sim|mua",e))
+e=A.a(["c\xf3 \u0111i\u1ec7n|m\u1ea5t \u0111i\u1ec7n|c\xfap \u0111i\u1ec7n|\u0111i\u1ec7n l\u01b0\u1edbi|\u0111i\u1ec7n \u0111\xf3m|\u0111i\u1ec7n kh\xf4ng|s\u1ea1c pin|\u0111i\u1ec7n 24"],f)
+g.push(C.pC("\u0110i\u1ec7n",A.a(["electricity|power cut|power cuts|power outage"],f),"","xe \u0111i\u1ec7n|\u0111i\u1ec7n tho\u1ea1i",e))
+e=A.a(["n\u01b0\u1edbc ng\u1ecdt|n\u01b0\u1edbc sinh ho\u1ea1t|n\u01b0\u1edbc m\xe1y|thi\u1ebfu n\u01b0\u1edbc|n\u01b0\u1edbc u\u1ed1ng|n\u01b0\u1edbc s\u1ea1ch|c\xf3 n\u01b0\u1edbc"],f)
+g.push(C.pC("Ti\u1ebft ki\u1ec7m n\u01b0\u1edbc ng\u1ecdt",A.a(["fresh water|tap water|drinking water|water shortage|enough water"],f),"","gi\u1ebfng|su\u1ed1i",e))
+e=A.a(["r\xe1c|b\u1ecf r\xe1c|v\u1ee9t r\xe1c|\u0111\u1ed5 r\xe1c"],f)
+g.push(C.pC("R\xe1c th\u1ea3i",A.a(["trash|garbage|rubbish|litter|waste"],f),"","",e))
+e=A.a(["nh\xe0 v\u1ec7 sinh|v\u1ec7 sinh c\xf4ng c\u1ed9ng|toilet|wc|\u0111i v\u1ec7 sinh"],f)
+g.push(C.pC("Nh\xe0 v\u1ec7 sinh c\xf4ng c\u1ed9ng",A.a(["toilet|toilets|restroom|bathroom|wc"],f),"","",e))
+e=A.a(["n\u01b0\u1edbc cu\u1ed1n|d\xf2ng ch\u1ea3y|cu\u1ed1n ra xa|cu\u1ed1n ra|s\xf3ng cu\u1ed1n|d\xf2ng xa b\u1edd|rip current"],f)
+g.push(C.pC("D\xf2ng ch\u1ea3y xa b\u1edd (rip current)",A.a(["rip current|rip currents|pulled out|swept out|strong current"],f),"","",e))
+e=A.a(["kem ch\u1ed1ng n\u1eafng|ch\u1ed1ng n\u1eafng|ch\xe1y n\u1eafng"],f)
+g.push(C.pC("Ch\u1ed1ng n\u1eafng",A.a(["sunscreen|sun cream|sunburn|sun protection"],f),"","",e))
+e=A.a(["gi\xe0y|d\xe9p|gi\xe0y d\xe9p"],f)
+g.push(C.pC("Gi\xe0y d\xe9p",A.a(["shoes|footwear|sandals|boots"],f),"","",e))
+e=A.a(["ch\u1ee5p \u1ea3nh ng\u01b0\u1eddi|v\u0103n h\xf3a \u0111\u1ecba ph\u01b0\u01a1ng|phong t\u1ee5c|ki\xeang|ki\xeang k\u1ef5|c\u1ea5m k\u1ef5"],f)
+g.push(C.pC("T\xf4n tr\u1ecdng v\u0103n h\xf3a \u0111\u1ecba ph\u01b0\u01a1ng",A.a(["customs|local culture|etiquette|taboo"],f),"","",e))
+e=A.a(["l\u1eb7n","an to\xe0n|nguy hi\u1ec3m|l\u01b0u \xfd|kh\xf4ng bi\u1ebft b\u01a1i|bi\u1ebft b\u01a1i"],f)
+g.push(C.pC("L\u1eb7n ng\u1eafm san h\xf4",A.a(["snorkel|snorkeling|dive|diving","safe|dangerous|safety|cannot swim|can t swim"],f),"","",e))
+e=A.a(["\u0111\xf4ng kh\xf4ng|\u0111\xf4ng kh\xe1ch|\u0111\xf4ng ng\u01b0\u1eddi|v\u1eafng|cao \u0111i\u1ec3m|v\u1eafng kh\xe1ch|k\xedn ph\xf2ng"],f)
+g.push(C.co(p,A.a(["crowded|busy|peak season|quiet season|high season|low season"],f),B.acv,"",B.abw,"th\xe1ng",p,p,m,B.aHC,e))
+e=A.a(["hi\u1ec7u thu\u1ed1c|nh\xe0 thu\u1ed1c|ti\u1ec7m thu\u1ed1c|qu\u1ea7y thu\u1ed1c|mua thu\u1ed1c"],f)
+g.push(C.co(p,A.a(["pharmacy|drugstore|chemist|buy medicine"],f),B.aO,"",B.aU,"say s\xf3ng|say t\xe0u",p,new C.b9d(),p,p,e))
+e=A.a(["sim|esim|th\u1ebb c\xe0o|n\u1ea1p th\u1ebb"],f)
+g.push(C.hK(B.aDS,B.aEL,p,A.a(["sim|sim card|esim"],f),"","","/map?point=util_post",e))
+e=A.a(["flycam|drone|m\xe1y bay kh\xf4ng ng\u01b0\u1eddi l\xe1i|fly cam"],f)
+g.push(C.hK(B.aDT,B.aMf,new C.b9e(),A.a(["drone|drones|flycam"],f),"","",p,e))
+e=A.a(["c\u1eafm tr\u1ea1i|d\u1ef1ng l\u1ec1u|l\u1ec1u tr\u1ea1i|camping|ng\u1ee7 l\u1ec1u|thu\xea l\u1ec1u|l\u1ec1u"],f)
+g.push(C.hK(B.aHt,B.aE2,p,A.a(["camping|camp|camp on the beach|tent"],f),"","",p,e))
+e=A.a(["ng\u01b0\u1eddi n\u01b0\u1edbc ngo\xe0i|kh\xe1ch n\u01b0\u1edbc ngo\xe0i|kh\xe1ch t\xe2y|ng\u01b0\u1eddi ngo\u1ea1i qu\u1ed1c|vi\u1ec7t ki\u1ec1u","gi\u1ea5y ph\xe9p|\u0111\u01b0\u1ee3c kh\xf4ng|xin ph\xe9p|th\u1ee7 t\u1ee5c|c\u1ea7n g\xec|v\xe0o \u0111\u01b0\u1ee3c|\u0111i \u0111\u01b0\u1ee3c"],f)
+g.push(C.hK(B.aA7,B.aPe,new C.b9f(),A.a(["foreigner|foreigners|foreign|tourists|visa","permit|permission|allowed|visa|need|special"],f),"","",p,e))
+e=A.a(["1 ng\xe0y|m\u1ed9t ng\xe0y|trong ng\xe0y|\u0111i v\u1ec1 trong ng\xe0y","k\u1ecbp|\u0111\u1ee7|\u0111\u01b0\u1ee3c kh\xf4ng|\u0111i \u0111\u01b0\u1ee3c|c\xf3 n\xean|v\u1ec1 k\u1ecbp"],f)
+g.push(C.co(p,A.a(["1 day|one day|day trip|same day","enough|possible|can i|worth|is"],f),B.aoe,n,B.ap1,o,B.aEH,p,h,B.aC3,e))
+g.push(C.K9("",p,new A.dO("",D.p,B.a8i),D.p,"",D.p,B.akY,p,D.p,"",p,B.aB,C.bQI(),h,p))
+e=A.a(["homestay|kh\xe1ch s\u1ea1n|qu\xe1n|nh\xe0 h\xe0ng|c\u01a1 s\u1edf|tour|cho thu\xea xe|d\u1ecbch v\u1ee5|nh\xe0 ngh\u1ec9","\u0111\u0103ng|\u0111\u0103ng k\xfd|\u0111\u0103ng k\xed|h\u1ee3p t\xe1c|\u0111\u01b0a l\xean|\u0111\u01b0a v\xe0o|qu\u1ea3ng c\xe1o|\u0111\u1ed1i t\xe1c|c\u1ee7a t\xf4i|c\u1ee7a m\xecnh|c\u1ee7a em|nh\xe0 t\xf4i|nh\xe0 m\xecnh"],f)
+g.push(C.co(p,A.a(["my homestay|my hotel|my restaurant|my business|my shop|list my|partner|advertise"],f),B.am6,"",B.akL,"\u0111\u1eb7t|g\u1ea7n|t\u1ea1o t\xe0i kho\u1ea3n",p,p,"/partner",B.aEg,e))
+e=A.a(["app|\u1ee9ng d\u1ee5ng|web|trang n\xe0y","iphone|ios|android|samsung|m\xe1y t\xednh|laptop|app store|ch play|google play|chplay|c\xe0i|c\xe0i \u0111\u1eb7t|t\u1ea3i \u1edf \u0111\xe2u"],f)
+g.push(C.co(p,A.a(["app","iphone|android|ios|app store|google play|install|download|computer"],f),B.BP,"",B.BK,"m\u1ea5t m\u1ea1ng|b\u1ea3n \u0111\u1ed3",p,p,"/help",B.aIC,e))
+e=A.a(["v\u1ecb tr\xed c\u1ee7a t\xf4i|v\u1ecb tr\xed c\u1ee7a m\xecnh|\u0111\u1ecbnh v\u1ecb|gps|v\u1ecb tr\xed hi\u1ec7n t\u1ea1i","kh\xf4ng|sao|b\u1eadt|sai|l\u1ed7i|ch\u01b0a|c\xe1ch|l\xe0m sao"],f)
+g.push(C.co(p,A.a(["my location|gps|location","not|wrong|turn on|enable|cannot|allow|find"],f),B.BP,"save|send|share|data",B.BK,"l\u01b0u|g\u1eedi \u0111i|d\u1eef li\u1ec7u",B.aGy,p,"/map",B.aJO,e))
+e=A.a(["app|\u1ee9ng d\u1ee5ng|l\xfd s\u01a1n go","thu ph\xed|m\u1ea5t ph\xed|mi\u1ec5n ph\xed|t\u1ed1n ti\u1ec1n|tr\u1ea3 ph\xed|m\u1ea5t ti\u1ec1n|ph\xed"],f)
+g.push(C.co(p,A.a(["app","free|cost|pay for|charge|price"],f),B.ae7,"",B.aoc,"thanh to\xe1n",p,p,"/privacy",B.aJ6,e))
+e=A.a(["app n\xe0y|app c\u1ee7a|\u1ee9ng d\u1ee5ng n\xe0y|l\xfd s\u01a1n go|ai l\xe0m app|ai t\u1ea1o","ai|c\u1ee7a ai|ai l\xe0m|ai t\u1ea1o|l\xe0 g\xec|c\xf4ng ty n\xe0o|\u1edf \u0111\xe2u"],f)
+g.push(C.co(p,A.a(["app|lyson go|ly son go","who made|who owns|who runs|what is this"],f),B.aO,"",B.aU,"",p,new C.b9g(),p,p,e))
+e=A.a(["b\u1ea1n l\xe0 ai|em l\xe0 ai|m\xe0y l\xe0 ai|b\u1ea1n t\xean g\xec|t\xean b\u1ea1n|ng\u01b0\u1eddi th\u1eadt|robot|chatbot|m\xe1y tr\u1ea3 l\u1eddi|ai tr\u1ea3 l\u1eddi|b\u1ea1n l\xe0 ng\u01b0\u1eddi|tr\xed tu\u1ec7 nh\xe2n t\u1ea1o|chatgpt|tr\u1ee3 l\xfd l\xe0 g\xec|b\u1ea1n bi\u1ebft g\xec|bi\u1ebft nh\u1eefng g\xec|b\u1ea1n gi\xfap \u0111\u01b0\u1ee3c g\xec|b\u1ea1n l\xe0m \u0111\u01b0\u1ee3c g\xec|h\u1ecfi \u0111\u01b0\u1ee3c g\xec"],f)
+g.push(C.co(p,A.a(["who are you|real person|human|robot|chatbot|are you ai|bot|your name|what can you do|chatgpt"],f),B.aoA,"",B.aa7,"",B.aKP,p,p,B.aJB,e))
+e=A.a(["g\xf3p \xfd|b\xe1o l\u1ed7i|li\xean h\u1ec7 app|li\xean h\u1ec7 admin|g\u1eb7p admin|g\u1eb7p nh\xe2n vi\xean|g\u1eb7p ng\u01b0\u1eddi|ch\u1ee7 app|t\u1ed5ng \u0111\xe0i"],f)
+g.push(C.co(p,A.a(["feedback|report a bug|contact the app|talk to a person|human help|admin"],f),B.aO,"",B.aU,"",p,new C.b9h(),p,p,e))
+return g},
+bSr(d){var w,v,u,t,s,r,q,p,o,n,m,l,k=null,j=D.c.L(d.b," ")
+j=A.bv(j,"one day","1 day")
+j=A.bv(j,"two days","2 days")
+j=A.bv(j,"three days","3 days")
+j=A.bv(j,"m\u1ed9t ng\xe0y","1 ng\xe0y")
+j=A.bv(j,"hai ng\xe0y","2 ng\xe0y")
+w=A.bv(j,"ba ng\xe0y","3 ng\xe0y")
+v=A.a7("(\\d+) ?(?:ng\xe0y|ngay|days?|n\\d)",!0,!1,!1).dd(w)
 if(v==null)u=k
 else{j=v.b[1]
 j.toString
-u=A.cH(j,k)}j=A.a([],x.V)
-for(t=$.ahK(),s=u==null,r=!s,q=0;q<5;++q){p=t[q]
+u=A.cw(j,k)}j=A.a([],x.V)
+for(t=$.ai1(),s=u==null,r=!s,q=0;q<5;++q){p=t[q]
 if(!r||p.f===u)j.push(p)}t=j.length===0
-if(t)j=$.ahK()
-o=A.cz(j,0,A.da(4,"count",x.S),A.K(j).c)
-if(s){j=$.c()
+if(t)j=$.ai1()
+o=A.ca(j,0,A.cP(4,"count",x.S),A.J(j).c)
+if(s){j=$.d()
 t=j.a===D.b?"2 days and 1 night is about right for the main island and \u0110\u1ea3o B\xe9. With 1 day, do a loop of the main island.":"2 ng\xe0y 1 \u0111\xeam l\xe0 v\u1eeba \u0111\u1ec3 \u0111i c\u1ea3 \u0110\u1ea3o L\u1edbn v\xe0 \u0110\u1ea3o B\xe9. C\xf3 1 ng\xe0y th\xec \u0111i m\u1ed9t v\xf2ng \u0110\u1ea3o L\u1edbn."
 n=t
 t=j
 j=n}else{j=A.j(u)
 if(t){t="App ch\u01b0a c\xf3 l\u1ecbch tr\xecnh m\u1eabu "+j+" ng\xe0y. B\u1ea1n c\xf3 th\u1ec3 t\u1ef1 x\u1ebfp \u1edf tab Chuy\u1ebfn \u0111i, ho\u1eb7c xem c\xe1c m\u1eabu n\xe0y:"
 j="The app has no sample itinerary for "+j+" days. Plan your own on the Trip tab, or see these:"
-r=$.c()
+r=$.d()
 j=r.a===D.b?j:t
 t=r}else{t="L\u1ecbch tr\xecnh m\u1eabu "+j+" ng\xe0y trong app:"
 r=u===1?"day":"days"
 r="Sample itineraries for "+j+" "+r+":"
-j=$.c()
+j=$.d()
 if(j.a===D.b)t=r
 n=t
 t=j
-j=n}}r=new A.a0(o,new B.bdH(),o.$ti.i("a0<az.E,h>")).P(0,"\n")
+j=n}}r=new A.a0(o,new C.beu(),o.$ti.i("a0<az.E,h>")).L(0,"\n")
 m=t.a===D.b
 l=m?"Times are only a guide. For the real ferry times, see Ferries.":"Gi\u1edd trong l\u1ecbch tr\xecnh ch\u1ec9 \u0111\u1ec3 tham kh\u1ea3o. Gi\u1edd t\xe0u th\u1eadt xem \u1edf m\u1ee5c L\u1ecbch t\xe0u."
 if(m){s=s?2:u
@@ -1163,250 +1610,589 @@ m=u===1?"day":"days"
 m=A.a(["Plan "+s+" "+m,"Ferry times today"],x.s)
 s=m}else{m=A.a(["L\u1eadp l\u1ecbch "+(s?2:u)+" ng\xe0y","L\u1ecbch t\xe0u h\xf4m nay"],x.s)
 s=m}t=t.a===D.b?"itinerary":"l\u1ecbch tr\xecnh"
-return new B.c8(j+"\n\n"+r,l,"/itinerary",C.ai0,C.ak,s,t,k,k)},
-b9M:function b9M(d){this.a=d},
-b9L:function b9L(d){this.a=d},
-b8O:function b8O(){},
-b8P:function b8P(){},
-b8Q:function b8Q(){},
-b90:function b90(){},
-b97:function b97(){},
+return new C.bH(j+"\n\n"+r,l,"/itinerary",B.ajx,B.a1,s,t,k,k)},
+bi(d,e,f,g,h,i,j,k,l,m,n,o){var w=l==null?n:l
+return C.co(null,f,B.aO,h,B.aU,j,null,new C.bc7(m,k,l,n,e,g,i,d),w,null,o)},
+bQ_(){var w,v,u,t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d="/listen",a0=null,a1="/sights",a2="/map",a3="/booking?seg=stay",a4="/specialties",a5="/sight/sight_toi",a6="/home",a7="/booking?seg=eat",a8="gi\xe1|bao nhi\xeau",a9="https://vnexpress.net/cam-nang-du-lich-ly-son-4114764.html",b0="\u0111\u1ea3o b\xe9|\u0111\u1ea3o nh\u1ecf|an b\xecnh",b1="dao be|small island",b2="/sight/sight_daobe",b3="/sight/sight_hangcau",b4="/booking?seg=tour",b5="/map?point=shop_market",b6="/handbook",b7="/booking?seg=bike",b8="/booking?seg=tau",b9="/map?point=health_center",c0="/sight/sight_chuahang",c1="/account",c2=x.s,c3=A.a(["khai ph\xe1|khai hoang|l\u1eadp l\xe0ng|l\u1eadp \u0111\u1ea3o|ti\u1ec1n hi\u1ec1n|\xf4ng ti\u1ec1n hi\u1ec1n|b\xe1t hi\u1ec1n|th\u1ea5t t\u1ed9c|\u0111\u1ea7u ti\xean ra \u0111\u1ea3o|ng\u01b0\u1eddi \u0111\u1ea7u ti\xean|d\xf2ng h\u1ecd|13 h\u1ecd|bao nhi\xeau h\u1ecd|m\u1ea5y h\u1ecd"],c2)
+c3=C.bi(B.aKi,a0,A.a(["first settled|first settlers|settlers|first people|founded the island|founders|who settled"],c2),B.aqr,"",B.adT,"",B.f0,d,B.aC5,a0,c3)
+w=A.a(["nh\xe0 c\u1ed5|nh\xe0 x\u01b0a|nh\xe0 r\u01b0\u1eddng|ng\xf4i nh\xe0 c\u1ed5"],c2)
+w=C.bi(B.aHU,a0,A.a(["old house|old houses|ancient house|ancient houses|traditional house|traditional houses"],c2),B.aO,"",B.a9L,"",B.f0,a1,B.aLA,a0,w)
+v=A.a(["hang c\xf2"],c2)
+v=C.bi(B.aMs,a0,A.a(["hang co"],c2),B.abu,"",B.aof,"",B.f0,a2,B.aKE,a0,v)
+u=A.a(["\u0111\u1eb7c khu|l\xe0 huy\u1ec7n|c\xf2n huy\u1ec7n|c\xf2n l\xe0 huy\u1ec7n|l\xean huy\u1ec7n|x\xe3 an v\u0129nh|x\xe3 an h\u1ea3i|x\xe3 an b\xecnh|thu\u1ed9c t\u1ec9nh n\xe0o|thu\u1ed9c x\xe3|thu\u1ed9c huy\u1ec7n|s\xe1p nh\u1eadp"],c2)
+u=C.bi(B.aKs,a0,A.a(["special zone|administrative|district|commune|province"],c2),B.aO,"",B.aU,"\u1edf \u0111\xe2u|\u0111\u01b0\u1eddng|c\xf4ng vi\xean|l\u1ecbch s\u1eed",a0,a2,B.aNk,a0,u)
+t=A.a(["\u0111\xf4 th\u1ecb lo\u1ea1i|\u0111\xf4 th\u1ecb lo\u1ea1i 3|\u0111\xf4 th\u1ecb lo\u1ea1i iii|l\xean th\xe0nh ph\u1ed1|th\xe0nh ph\u1ed1 ch\u01b0a|l\xe0 th\xe0nh ph\u1ed1|th\u1ecb x\xe3|\u0111\xf4 th\u1ecb"],c2)
+t=C.bi(a0,a0,A.a(["is ly son a city|a city|a town|urban"],c2),B.aO,"from|hotel|quang ngai",B.aU,"t\u1eeb th\xe0nh ph\u1ed1|ng\u1ee7|ph\xf2ng|c\xe1ch th\xe0nh ph\u1ed1",a0,a0,B.aEO,"https://lyson.quangngai.gov.vn/tin-da-phuong-tien/cong-bo-quyet-dinh-cong-nhan-dac-khu-ly-son-dat-do-thi-loai-iii.html",t)
+s=A.a(["unesco|c\xf4ng vi\xean \u0111\u1ecba ch\u1ea5t|di s\u1ea3n th\u1ebf gi\u1edbi|geopark|c\xf4ng vi\xean \u0111\u1ecba ch\u1ea5t to\xe0n c\u1ea7u"],c2)
+s=C.bi(a0,a0,A.a(["unesco|geopark|world heritage"],c2),B.aji,"",B.akH,"",B.aF8,a1,B.aBf,a0,s)
+r=A.a(["bao nhi\xeau kh\xe1ch|l\u01b0\u1ee3ng kh\xe1ch|l\u01b0\u1ee3t kh\xe1ch|kh\xe1ch du l\u1ecbch|du kh\xe1ch|bao nhi\xeau ng\u01b0\u1eddi du l\u1ecbch","n\u0103m|m\u1ed7i n\u0103m|\u0111\u1ea3o|l\xfd s\u01a1n|bao nhi\xeau|l\u01b0\u1ee3ng|l\u01b0\u1ee3t"],c2)
+r=C.bi(a0,a0,A.a(["how many tourists|how many visitors|tourists a year|visitors a year|visitors per year|number of tourists"],c2),B.amM,"",B.aj1,"n\u01b0\u1edbc ngo\xe0i|tr\xean t\xe0u|m\u1ed9t t\xe0u|m\u1ed7i t\xe0u",B.pb,a1,B.aM6,a0,r)
+q=A.a(["bao nhi\xeau|m\u1ea5y","kh\xe1ch s\u1ea1n|c\u01a1 s\u1edf l\u01b0u tr\xfa|homestay|nh\xe0 ngh\u1ec9|nh\xe0 h\xe0ng|qu\xe1n \u0103n|t\xe0u cao t\u1ed1c|ca n\xf4|chi\u1ebfc t\xe0u","\u0111\u1ea3o|l\xfd s\u01a1n|c\xf3 bao nhi\xeau|c\xf3 m\u1ea5y|t\u1ea5t c\u1ea3"],c2)
+q=C.bi(a0,a0,A.a(["how many hotels|how many restaurants|how many ferries|how many boats|how many homestays"],c2),B.aqb,"",B.arD,"ti\u1ec1n|gi\xe1|v\xe9|ph\xfat|ti\u1ebfng|gi\u1edd|\u0111\xeam|ng\u01b0\u1eddi|chuy\u1ebfn",B.pb,a3,B.aNR,a0,q)
+p=A.a(["ocop|s\u1ea3n ph\u1ea9m ocop"],c2)
+p=C.bi(a0,a0,A.a(["ocop"],c2),B.tV,"",B.ui,"",B.pb,a4,B.aFs,a0,p)
+o=A.a(["b\u1edd \u0111\xe1|ru\u1ed9ng b\u1eadc thang|b\u1eadc thang|t\u01b0\u1eddng \u0111\xe1|h\xe0ng r\xe0o \u0111\xe1|b\u1edd r\xe0o \u0111\xe1","ru\u1ed9ng|\u0111\xe1|\u0111\u1ea3o|l\xfd s\u01a1n|l\xe0 g\xec|\u1edf \u0111\xe2u"],c2)
+o=C.bi(a0,a0,A.a(["stone wall|stone walls|terraced|terraces"],c2),B.aO,"",B.aU,"ch\xf9a hang|c\u1ed5ng|bao nhi\xeau b\u1eadc|th\u1edbi l\u1edbi",a0,a5,B.aLq,"https://baovanhoa.vn/bo-da-nui-lua-tao-nen-nhung-thua-ruong-bac-thang-doc-dao-o-ly-son-269958.html",o)
+n=A.a(["ng\u1eadp|l\u1ee5t|l\u0169|m\u01b0a l\u0169|tr\u1eadn ng\u1eadp","\u0111\u1ea3o|l\xfd s\u01a1n|c\xf3|kh\xf4ng|b\u1ecb|l\u1ecbch s\u1eed|khi n\xe0o|\u0111\u01b0\u1eddng"],c2)
+n=C.bi(a0,a0,A.a(["flood|floods|flooding|flooded"],c2),B.ajk,"",B.arq,"",a0,a0,B.aLz,"https://baovanhoa.vn/ly-son-khan-truong-khac-phuc-hau-qua-tran-ngap-lich-su.html",n)
+m=A.a(["b\xe3o|\xe1p th\u1ea5p|si\xeau b\xe3o","\u0111\u1ea3o|l\xfd s\u01a1n|c\xf3|kh\xf4ng|v\xe0o|m\xf9a|th\xe1ng|khi n\xe0o|th\xec sao|l\xe0m g\xec"],c2)
+m=C.bi(a0,new C.bbN(),A.a(["typhoon|typhoons|storm|storms|hurricane","ly son|island|season|when|are there|what if|do i|do they"],c2),B.ag8,"",B.adL,"bi\u1ec3n \u0111\u1ed9ng",a0,a6,B.aLJ,a0,m)
+l=A.a(["c\u1ea7u ng\u01b0|l\u1ec5 c\u1ea7u ng\u01b0|xu\u1ed1ng ngh\u1ec1|l\u1ec5 xu\u1ed1ng ngh\u1ec1|c\xfang c\xe1 \xf4ng|l\u1ec5 c\xe1 \xf4ng|l\u1ec5 t\u1ea1 \u01a1n"],c2)
+l=C.bi(a0,a0,A.a(["whale festival|fishing ceremony|fishermen ceremony|cau ngu"],c2),B.afE,"",B.amT,"",B.f0,a1,B.aM7,a0,l)
+k=A.a(["t\u1ecfi","v\xec sao|t\u1ea1i sao|ngon|n\u1ed5i ti\u1ebfng|kh\xe1c g\xec|\u0111\u1eb7c bi\u1ec7t|c\xf3 g\xec \u0111\u1eb7c bi\u1ec7t"],c2)
+k=C.bi(B.Mf,a0,A.a(["garlic","why|famous|special|different|so good"],c2),B.ue,"buy|where|price|black|wine|lonely|salad",B.u2,"mua|\u1edf \u0111\xe2u|gi\xe1|c\xf4 \u0111\u01a1n|\u0111en|r\u01b0\u1ee3u|g\u1ecfi|c\xe1ch tr\u1ed3ng|tr\u1ed3ng",B.f0,a4,B.aOF,a0,k)
+j=A.a(["tr\u1ed3ng t\u1ecfi|c\xe1ch tr\u1ed3ng|t\u1ecfi tr\u1ed3ng th\u1ebf n\xe0o|tr\u1ed3ng t\u1ecfi th\u1ebf n\xe0o","t\u1ecfi|sao|th\u1ebf n\xe0o|c\xe1ch|nh\u01b0 th\u1ebf n\xe0o|ra sao"],c2)
+j=A.a([c3,w,v,u,t,s,r,q,p,o,n,m,l,k,C.bi(a0,a0,A.a(["grow garlic|how is garlic grown|garlic grown|plant garlic","how|sand|soil|garlic"],c2),B.ae8,"when",B.apm,"th\xe1ng m\u1ea5y|khi n\xe0o|m\xf9a n\xe0o",a0,a5,B.aEf,a0,j)],x.b)
+for(c3=[B.aPx,B.aPy,B.aPP,B.aPU],i=0;i<4;++i){w={}
+v=c3[i]
+w.a=null
+w.a=v.a
+u=A.a([v.b],c2)
+j.push(C.co(a0,A.a([v.c],c2),B.aO,"salad|restaurant|buy|where|price|how much|cure|health|plane|when|real",B.aU,"g\u1ecfi|ch\u1ea3|qu\xe1n|mua|\u1edf \u0111\xe2u|gi\xe1|bao nhi\xeau|ch\u1eefa|tr\u1ecb|b\u1ec7nh|m\xe1y bay|th\xe1ng m\u1ea5y|khi n\xe0o|m\xf9a|th\u1eadt|gi\u1ea3|c\xf4ng d\u1ee5ng|t\xe1c d\u1ee5ng",a0,new C.bbO(w),a0,a0,u))}c3=A.a(["h\u1ea3i s\u1ea3n kh\xf4|c\xe1 kh\xf4|m\u1ef1c kh\xf4|t\xf4m kh\xf4","c\xf3|b\xe1n|kh\xf4ng|lo\u1ea1i|g\xec"],c2)
+j.push(C.bi(a0,a0,A.a(["dried seafood|dried squid|dried fish","have|sell|any|is there|what"],c2),B.ajl,"",B.apo,"gi\xe1|bao nhi\xeau|m\xe1y bay",a0,a4,B.aHB,a0,c3))
+c3=A.a(["cua hu\u1ef3nh \u0111\u1ebf","l\xe0 g\xec|l\xe0 con g\xec|con g\xec|m\xf9a|th\xe1ng m\u1ea5y|khi n\xe0o|c\xf3 g\xec|ngon|th\u1ebf n\xe0o|cua hu\u1ef3nh \u0111\u1ebf"],c2)
+j.push(C.bi(a0,a0,A.a(["huynh de crab|king crab|emperor crab|spanner crab|red frog crab"],c2),B.oc,"where|restaurant|price|how much",B.u0,"\u1edf \u0111\xe2u|qu\xe1n|gi\xe1|bao nhi\xeau|kg|nh\xe0 h\xe0ng",B.aLw,a7,B.aAT,a0,c3))
+c3=A.a(["cua hu\u1ef3nh \u0111\u1ebf|t\xf4m h\xf9m","gi\xe1|bao nhi\xeau|bao nhi\xeau ti\u1ec1n|m\u1ea5y ti\u1ec1n|\u0111\u1eaft"],c2)
+j.push(C.hK(B.aHl,B.aO5,a0,A.a(["lobster|huynh de crab|king crab","price|how much|cost"],c2),"","",a7,c3))
+c3=A.a(["g\u1ecfi t\u1ecfi|g\u1ecfi t\u1ecfi non|g\u1ecfi rong bi\u1ec3n","l\xe0 g\xec|l\xe0 m\xf3n g\xec|l\xe0m t\u1eeb|l\xe0m b\u1eb1ng|th\u1ebf n\xe0o|c\xf3 g\xec"],c2)
+j.push(C.bi(a0,a0,A.a(["garlic salad|garlic shoot salad|seaweed salad","what|made"],c2),B.oc,"",B.acA,"",B.aAB,a7,B.aGp,a0,c3))
+c3=A.a(["\u1ed1c c\u1eeb|\u1ed1c t\u01b0\u1ee3ng|c\xe1 t\xe0 ma|ch\u1ea3 c\xe1|d\u01b0a h\u1ea5u|d\u01b0a h\u1ea5u h\u1eafc m\u1ef9 nh\xe2n|h\u1eafc m\u1ef9 nh\xe2n|m\xf3n l\u1ea1"],c2)
+j.push(C.bi(a0,a0,A.a(["watermelon|fish cake|fish cakes|sea snails to try"],c2),B.oc,"",B.u0,a8,a0,a7,B.aGj,a9,c3))
+c3=A.a([b0,"\u0103n|\u0103n g\xec|g\xec \u0103n|c\xf3 g\xec \u0103n|\u0103n u\u1ed1ng|qu\xe1n \u0103n|\u0103n tr\u01b0a|\u0111\u1ed3 \u0103n|m\xf3n g\xec|nh\xe0 h\xe0ng"],c2)
+j.push(C.bi(B.v3,a0,A.a([b1,"eat|food|lunch|restaurant|restaurants"],c2),B.aeP,"hotel|stay|room|tour",B.anZ,"ng\u1ee7|ph\xf2ng|homestay|tour",a0,b2,B.aHL,a0,c3))
+c3=A.a([b0,"thu\xea xe|xe \u0111i\u1ec7n|tuk tuk|xe \xf4m|xe m\xe1y|\u0111i l\u1ea1i|\u0111i b\u1eb1ng xe g\xec|c\xf3 xe"],c2)
+j.push(C.bi(B.v3,a0,A.a([b1,"motorbike|electric cart|tuk tuk|scooter|get around|rent a bike"],c2),B.anY,"",B.anP,"",B.v2,b2,B.aHI,a9,c3))
+c3=A.a(["t\u1eafm n\u01b0\u1edbc ng\u1ecdt \u1edf \u0111\u1ea3o b\xe9|t\u1eafm n\u01b0\u1edbc ng\u1ecdt \u0111\u1ea3o b\xe9|n\u01b0\u1edbc ng\u1ecdt \u1edf \u0111\u1ea3o b\xe9|t\u1eafm n\u01b0\u1edbc ng\u1ecdt|t\u1eafm tr\xe1ng|tr\xe1ng n\u01b0\u1edbc ng\u1ecdt|ch\u1ed7 thay \u0111\u1ed3|ph\xf2ng thay \u0111\u1ed3|thay \u0111\u1ed3|nh\xe0 t\u1eafm|thu\xea \u0111\u1ed3 l\u1eb7n|\u0111\u1ed3 l\u1eb7n|k\xednh l\u1eb7n|thu\xea k\xednh l\u1eb7n"],c2)
+j.push(C.bi(a0,a0,A.a(["shower|showers|changing room|change clothes|snorkel gear|rent a mask|snorkeling gear"],c2),B.apJ,"hotel|homestay|room with",B.ary,"homestay|kh\xe1ch s\u1ea1n|ph\xf2ng ng\u1ee7",B.v2,b2,B.aAA,a9,c3))
+c3=A.a(["c\u1ea7u t\xecnh y\xeau|c\u1ea7u g\u1ed7 t\xecnh y\xeau"],c2)
+j.push(C.bi(B.v3,a0,A.a(["love bridge|bridge of love"],c2),B.ap9,"",B.aad,"",B.v2,b2,B.aFT,a9,c3))
+c3=A.a(["kayak|ch\xe8o kayak|sup|ch\xe8o sup|v\xe1n ch\xe8o|ch\xe8o thuy\u1ec1n"],c2)
+j.push(C.bi(a0,a0,A.a(["kayak|kayaking|sup|paddle board|paddleboard|paddling|stand up paddle"],c2),B.aqW,"",B.ajm,"ng\u1ee7",a0,b3,B.aEv,a9,c3))
+c3=A.a(["c\xe2u c\xe1 t\u1eeb b\u1edd|c\xe2u m\u1ef1c \u0111\xeam|c\xe2u m\u1ef1c|c\xe2u c\xe1 \u0111\xeam|c\xe2u \u0111\xeam|\u0111\xe1nh l\u01b0\u1edbi|k\xe9o l\u01b0\u1edbi|g\u1ee1 l\u01b0\u1edbi|b\u1eaft cua|soi cua|b\u1eaft \u1ed1c|l\xe0m ng\u01b0 d\xe2n|tr\u1ea3i nghi\u1ec7m ng\u01b0 d\xe2n|tr\u1ea3i nghi\u1ec7m ngh\u1ec1 bi\u1ec3n","\u0111\xeam|ban \u0111\xeam|kh\xf4ng|\u0111i|tour|tr\u1ea3i nghi\u1ec7m|\u1edf \u0111\xe2u|c\xf3|v\u1edbi|ng\u01b0 d\xe2n|\u0111\u01b0\u1ee3c"],c2)
+j.push(C.bi(a0,a0,A.a(["squid fishing|night fishing|fishing trip|crab hunting|with fishermen|go fishing|can i fish|fish from|fishing with locals"],c2),B.abx,"",B.adD,a8,a0,b4,B.aD9,"https://baovanhoa.vn/ngu-dan-ly-son-lam-du-lich-tu-chinh-nghe-bien-271588.html",c3))
+c3=A.a(["ng\u1eafm sao|xem sao|d\u1ea3i ng\xe2n h\xe0|ng\xe2n h\xe0|ch\u1ee5p sao|s\u0103n sao"],c2)
+j.push(C.bi(a0,a0,A.a(["stars|stargazing|milky way|see stars"],c2),B.afT,"hotel|rating|review",B.aiS,"kh\xe1ch s\u1ea1n|m\u1ea5y sao|\u0111\xe1nh gi\xe1",a0,a6,B.aPm,a0,c3))
+c3=A.a(["c\xe1 heo|xem c\xe1 heo","xem|th\u1ea5y|c\xf3|kh\xf4ng|\u1edf \u0111\xe2u|ng\u1eafm|bi\u1ec3n"],c2)
+j.push(C.bi(a0,a0,A.a(["dolphin|dolphins"],c2),B.aoB,"skeleton|temple",B.acy,"l\u0103ng|x\u01b0\u01a1ng|b\u1ed9 x\u01b0\u01a1ng|th\u1edd",a0,"/sight/sight_langtan",B.aM9,"https://baovanhoa.vn/dan-ca-heo-hon-10-con-bat-ngo-ghe-tham-gan-cang-ben-dinh-ly-son-256751.html",c3))
+c3=A.a(["c\xe1 m\u1eadp"],c2)
+j.push(C.bi(a0,a0,A.a(["shark|sharks"],c2),B.BF,"",B.BA,"",a0,"/sight/sight_baihang",B.aGA,a0,c3))
+c3=A.a(["r\xeau|r\xeau xanh|m\xf9a r\xeau|b\xe3i r\xeau|th\u1ea3m r\xeau"],c2)
+j.push(C.bi(B.aGm,a0,A.a(["moss|green moss|algae"],c2),B.al4,"",B.al8,"",a0,b3,B.aKH,a9,c3))
+c3=A.a(["\u0111i b\u1ed9|cu\u1ed1c b\u1ed9|ch\u1ea1y b\u1ed9|trekking|d\u1ea1o b\u1ed9","quanh \u0111\u1ea3o|v\xf2ng \u0111\u1ea3o|h\u1ebft \u0111\u1ea3o|\u0111\u01b0\u1ee3c kh\xf4ng|\u0111\u1ea3o|xa kh\xf4ng|\u1edf \u0111\xe2u"],c2)
+j.push(C.bi(a0,a0,A.a(["walk|walking|hike|hiking|jogging|run","around the island|island|possible|can i|where"],c2),B.aqf,"dao be|small island|walking street|cave|from",B.aos,"ph\u1ed1 \u0111i b\u1ed9|\u0111\u1ea3o b\xe9|ch\xf9a|hang|c\u1ea3ng|l\u1eb7n",a0,a2,B.aHJ,a0,c3))
+c3=A.a(["ch\u1ee3 \u0111\xeam|ph\u1ed1 \u0111i b\u1ed9|ph\u1ed1 \u1ea9m th\u1ef1c"],c2)
+j.push(C.bi(a0,a0,A.a(["night market|walking street|food street"],c2),B.ajb,"",B.aeE,"",B.aBZ,b5,B.aB4,a0,c3))
+c3=A.a(["si\xeau th\u1ecb|c\u1eeda h\xe0ng ti\u1ec7n l\u1ee3i|ti\u1ec7n l\u1ee3i|t\u1ea1p h\xf3a|b\xe1ch h\xf3a|mua n\u01b0\u1edbc su\u1ed1i|n\u01b0\u1edbc su\u1ed1i|n\u01b0\u1edbc \u0111\xf3ng chai|mua \u0111\u1ed3 \u0103n v\u1eb7t|\u0111\u1ed3 \u0103n v\u1eb7t|b\xe1nh m\xec|\xe1o m\u01b0a|\u0111\u1ed3 b\u01a1i|mua kem|mua d\xe9p|mua n\xf3n|mua m\u0169|t\xe3|b\u1ec9m|mua s\u1eefa"],c2)
+j.push(C.bi(a0,a0,A.a(["supermarket|convenience store|minimart|grocery|groceries|bottled water|bakery|raincoat|swimsuit|diapers|snacks"],c2),B.aeT,"",B.ajv,"gi\xe1",a0,b5,B.aEm,a0,c3))
+c3=A.a(["\u1ed5 c\u1eafm|\u1ed5 \u0111i\u1ec7n|ph\xedch c\u1eafm|220v|\u0111i\u1ec7n \xe1p|m\xe1y s\u1ea5y|s\u1ea5y t\xf3c|bao nhi\xeau v\xf4n|bao nhi\xeau volt"],c2)
+j.push(C.bi(a0,a0,A.a(["plug|plugs|socket|sockets|outlet|adapter|voltage|volts|hair dryer"],c2),B.apO,"",B.acE,"",a0,b6,B.aH5,a0,c3))
+c3=A.a(["s\u1ea1c xe \u0111i\u1ec7n|tr\u1ea1m s\u1ea1c|s\u1ea1c \xf4 t\xf4|s\u1ea1c vinfast|s\u1ea1c xe"],c2)
+j.push(C.bi(a0,a0,A.a(["charging station|charge my electric|ev charger"],c2),B.BV,"",B.BR,"",a0,b7,B.aOi,a0,c3))
+c3=A.a(["u\u1ed1ng n\u01b0\u1edbc m\xe1y|n\u01b0\u1edbc m\xe1y u\u1ed1ng|n\u01b0\u1edbc u\u1ed1ng \u0111\u01b0\u1ee3c|u\u1ed1ng \u0111\u01b0\u1ee3c kh\xf4ng|n\u01b0\u1edbc gi\u1ebfng u\u1ed1ng|n\u01b0\u1edbc c\xf3 u\u1ed1ng"],c2)
+j.push(C.bi(a0,a0,A.a(["water safe to drink|drink the water|drink tap water|safe to drink|tap water safe"],c2),B.apv,"",B.anw,"r\u01b0\u1ee3u|bia|thu\u1ed1c",a0,b6,B.aMk,a0,c3))
+c3=A.a(["gi\u1eb7t \u1ee7i|gi\u1eb7t \u0111\u1ed3|gi\u1eb7t l\xe0|ti\u1ec7m gi\u1eb7t|gi\u1eb7t qu\u1ea7n \xe1o|gi\u1eb7t s\u1ea5y"],c2)
+j.push(C.hK(B.aFp,B.aJ7,a0,A.a(["laundry|wash my clothes|washing clothes"],c2),"","",a3,c3))
+for(c3=[B.aPW,B.aPL,B.aPX,B.aPB,B.aQ6,B.aQf],i=0;i<6;++i){w=c3[i]
+v=A.a([w.b],c2)
+j.push(C.hK(w.a,B.Md,a0,A.a([w.c],c2),"hotel|hotels|homestay|homestays|stay","homestay|kh\xe1ch s\u1ea1n|ph\xf2ng n\xe0o|resort|ch\u1ed7 \u1edf",a0,v))}c3=A.a(["nh\u1eadn ph\xf2ng|tr\u1ea3 ph\xf2ng|check in|checkin|check out|checkout|tr\u1ea3 ph\xf2ng mu\u1ed9n|nh\u1eadn ph\xf2ng s\u1edbm","m\u1ea5y gi\u1edd|s\u1edbm|mu\u1ed9n|tr\u1ec5|gi\u1edd n\xe0o|l\xfac n\xe0o|\u0111\u01b0\u1ee3c kh\xf4ng|gi\u1edd|g\u1eedi \u0111\u1ed3|g\u1eedi h\xe0nh l\xfd"],c2)
+j.push(C.bi(a0,a0,A.a(["check in|check out|checkin|checkout","room|hotel|homestay|late|early|what time|when"],c2),B.Bu,"ferry|boat|ticket|port",B.BU,"t\xe0u|v\xe9|\u0111\xe1nh gi\xe1",a0,a3,B.aLO,a0,c3))
+c3=A.a(["\u0111\u0103ng k\xfd t\u1ea1m tr\xfa|khai b\xe1o t\u1ea1m tr\xfa|t\u1ea1m tr\xfa|khai b\xe1o l\u01b0u tr\xfa|tr\xecnh b\xe1o|\u0111\u0103ng k\xfd l\u01b0u tr\xfa|khai b\xe1o"],c2)
+j.push(C.bi(a0,new C.bbP(),A.a(["register with the police|temporary residence|police registration|register my stay"],c2),B.a9a,"",B.abX,"",a0,b6,B.aOd,a0,c3))
+c3=A.a(["gi\u1ea5y ph\xe9p|xin ph\xe9p|th\u1ee7 t\u1ee5c","ra \u0111\u1ea3o|ra l\xfd s\u01a1n|\u0111i l\xfd s\u01a1n|l\xean \u0111\u1ea3o|v\xe0o \u0111\u1ea3o"],c2)
+j.push(C.bi(a0,new C.bc_(),A.a(["permit|permission","visit|island|ly son"],c2),B.aO,"foreign|foreigner|drone|driving",B.aU,"n\u01b0\u1edbc ngo\xe0i|kh\xe1ch t\xe2y|flycam|l\xe1i xe|vi\u1ec7t ki\u1ec1u",a0,b8,B.aIv,a0,c3))
+c3=A.a(["ph\xed tham quan|v\xe9 tham quan|ph\xed v\xe0o \u0111\u1ea3o|ph\xed ra \u0111\u1ea3o|ph\xed m\xf4i tr\u01b0\u1eddng|thu ph\xed tham quan|m\u1ea5t ph\xed tham quan|v\xe9 v\xe0o c\u1ed5ng|ph\xed v\xe0o c\u1eeda|tham quan c\xf3 m\u1ea5t ti\u1ec1n"],c2)
+j.push(C.bi(a0,a0,A.a(["entrance fee|entrance fees|entry fee|entry fees|admission|tourist fee|island fee"],c2),B.aO,"chua|museum|gate|app",B.aU,"ch\xf9a|hang|c\u1ed5ng t\xf2 v\xf2|nh\xe0 tr\u01b0ng b\xe0y|b\u1ea3o t\xe0ng|app",B.aNI,a1,B.aGV,a0,c3))
+c3=A.a(["\xe1o kho\xe1c|\xe1o \u1ea5m|\xe1o l\u1ea1nh|c\xf3 l\u1ea1nh kh\xf4ng|l\u1ea1nh kh\xf4ng|\xe1o gi\xf3"],c2)
+j.push(C.bi(a0,a0,A.a(["jacket|warm clothes|sweater|coat"],c2),B.aaI,"",B.abL,"m\xe1y l\u1ea1nh|ph\xf2ng|homestay|kh\xe1ch s\u1ea1n|nh\xe0 ngh\u1ec9|n\u01b0\u1edbc l\u1ea1nh|h\xf4m nay|ng\xe0y mai",a0,a6,B.aFG,a0,c3))
+c3=A.a(["ong \u0111\u1ed1t|ong ch\xedch|b\u1ecb ong|c\xf4n tr\xf9ng c\u1eafn|c\xf4n tr\xf9ng \u0111\u1ed1t|s\u1ee9a|b\u1ecb s\u1ee9a|nhum \u0111\xe2m|c\u1ea7u gai|\u0111\u1ea1p c\u1ea7u gai|d\u1ecb \u1ee9ng h\u1ea3i s\u1ea3n"],c2)
+j.push(C.bi(a0,new C.bc0(),A.a(["bee sting|wasp sting|insect bite|jellyfish|stung|sea urchin spine|seafood allergy"],c2),B.tY,"eat|salad|porridge",B.tZ,"m\xf3n|\u0103n nhum|ch\xe1o|g\u1ecfi",a0,b9,B.aH2,a0,c3))
+c3=A.a(["t\xfai ni l\xf4ng|t\xfai nilon|nilon|nh\u1ef1a|\u0111\u1ed3 nh\u1ef1a"],c2)
+j.push(C.bi(a0,a0,A.a(["plastic|plastic bag|plastic bags"],c2),B.aO,"",B.aU,"",B.pb,b2,B.aJV,a0,c3))
+c3=A.a(["chu lai|\u0111\xe0 n\u1eb5ng|h\u1ed9i an|s\xe0i g\xf2n|h\u1ed3 ch\xed minh|hcm|tphcm|tp hcm|h\xe0 n\u1ed9i|s\xe2n bay|t\xe0u h\u1ecfa|xe l\u1eeda|ga qu\u1ea3ng ng\xe3i|xe kh\xe1ch|xe bu\xfdt|xe bus|qu\u1ea3ng ng\xe3i|hu\u1ebf|nha trang|\u0111\xe0 l\u1ea1t|quy nh\u01a1n","taxi|xe kh\xe1ch|xe bu\xfdt|xe bus|t\xe0u h\u1ecfa|xe l\u1eeda|bay|\u0111i sao|\u0111i th\u1ebf n\xe0o|\u0111i ti\u1ebfp|r\u1ed3i sao|t\u1edbi|\u0111\u1ebfn|ra|v\u1ec1|bao nhi\xeau|bao xa|t\u1eeb|c\xe1ch|xe"],c2)
+j.push(C.jw(B.t_,A.a(["chu lai|da nang|danang|hoi an|hanoi|saigon|ho chi minh|hue|nha trang|quang ngai|airport","taxi|bus|train|fly|flight|how|from|to the port|far|get"],c2),"garlic|ferry times|province|park|special zone|catch my flight|make my flight|plane to ly son","t\u1ecfi|n\u01b0\u1edbc m\u1eafm|gi\u1edd t\xe0u|l\u1ecbch t\xe0u|m\u1ea5y gi\u1edd t\xe0u|\u1edf qu\u1ea3ng ng\xe3i|thu\u1ed9c|t\u1ec9nh n\xe0o|g\u1eedi xe|k\u1ecbp|c\xf4ng vi\xean|qu\xea|m\xf3n|h\xe0nh l\xfd",c3))
+c3=A.a(["chuy\u1ebfn bay|s\xe2n bay|bay|m\xe1y bay","k\u1ecbp|tr\u1ec5|l\u1ee1|s\xe1t gi\u1edd|c\xe1ch m\u1ea5y ti\u1ebfng|tr\u01b0\u1edbc m\u1ea5y ti\u1ebfng"],c2)
+j.push(C.bi(a0,new C.bc1(),A.a(["flight|plane|airport","catch|make my|miss|in time|same day|connect"],c2),B.Cs,"",B.BE,"",B.aJp,b8,B.aGs,a9,c3))
+c3=A.a(["t\xe0u|tr\xean t\xe0u","wifi|wi fi|v\u1ec7 sinh|toilet|nh\xe0 v\u1ec7 sinh|wc|\u0111\u1ed3 \u0103n|\u0103n u\u1ed1ng|n\u01b0\u1edbc u\u1ed1ng|c\u0103ng tin|m\xe1y l\u1ea1nh|\u0111i\u1ec1u h\xf2a|\u1ed5 c\u1eafm|gi\u01b0\u1eddng n\u1eb1m|gh\u1ebf n\u1eb1m"],c2)
+j.push(C.hK(B.aMq,B.aDm,new C.bc2(),A.a(["ferry|boat|ferries","wifi|toilet|toilets|restroom|bathroom|snacks|food on|air conditioning|power outlet"],c2),"restaurant|dao be","qu\xe1n|\u1edf \u0111\xe2u ngon|say",b8,c3))
+c3=A.a(["c\u1ea5m t\xe0u|ng\u01b0ng t\xe0u|ng\u1eebng t\xe0u|t\xe0u ngh\u1ec9|t\xe0u d\u1eebng|kh\xf4ng xu\u1ea5t b\u1ebfn|t\xe0u kh\xf4ng ch\u1ea1y|c\u1ea5m bi\u1ec3n","s\xf3ng|gi\xf3|c\u1ea5p m\u1ea5y|c\u1ea5p bao nhi\xeau|m\u1ea5y m\xe9t|khi n\xe0o|v\xec sao|t\u1ea1i sao|ai quy\u1ebft|l\xfac n\xe0o"],c2)
+j.push(C.bi(a0,new C.bc3(),A.a(["ferry stop|ferries stop|ferry cancelled|ferries cancelled|cancel the ferry","wave|waves|wind|when|why|who decides"],c2),B.ag2,"today|tomorrow",B.adZ,"h\xf4m nay|ng\xe0y mai|mai",B.aNc,b8,B.aD1,a0,c3))
+c3=A.a(["c\xe1 t\u01b0\u01a1i|h\u1ea3i s\u1ea3n t\u01b0\u01a1i|c\xe1 s\u1ed1ng|\u0111\u1ed3 \u0111\xf4ng l\u1ea1nh|th\xf9ng x\u1ed1p|h\u1ea3i s\u1ea3n v\u1ec1|mang h\u1ea3i s\u1ea3n|mang c\xe1|\u0111em c\xe1|\u0111em h\u1ea3i s\u1ea3n|g\u1eedi h\u1ea3i s\u1ea3n"],c2)
+j.push(C.bi(a0,new C.bc4(),A.a(["fresh fish|fresh seafood|frozen seafood|carry seafood|bring seafood"],c2),B.agp,"restaurant|eat|plane",B.aeQ,"qu\xe1n|\u0103n \u1edf|nh\xe0 h\xe0ng|m\xe1y bay",a0,b8,B.aAW,a0,c3))
+c3=A.a(["c\u1ea7n b\u1eb1ng l\xe1i|c\xf3 c\u1ea7n b\u1eb1ng l\xe1i|c\u1ea7n b\u1eb1ng l\xe1i kh\xf4ng|thu\xea xe m\xe1y c\xf3 c\u1ea7n b\u1eb1ng","xe|thu\xea|l\xe1i|ch\u1ea1y"],c2)
+j.push(C.bi(a0,a0,A.a(["rent without a licence"],c2),B.aO,"",B.uf,"",a0,b7,B.aLK,a0,c3))
+c3=A.a(["\u0111\xf3n \u1edf c\u1ea3ng|\u0111\xf3n t\u1ea1i c\u1ea3ng|\u0111\xf3n kh\xe1ch|\u0111\u01b0a \u0111\xf3n|ra c\u1ea3ng \u0111\xf3n|\u0111\xf3n m\xecnh|\u0111\xf3n t\u1eadn c\u1ea3ng|\u0111\xf3n em|xe \u0111\xf3n|\u0111\xf3n c\u1ea3ng|\u0111\xf3n ra c\u1ea3ng"],c2)
+j.push(C.co(a0,A.a(["pick me up|pick us up|pickup|pick up|transfer from the port|port transfer"],c2),B.aO,"airport|da nang|chu lai",B.aU,"xe bu\xfdt|\u0111\xe0 n\u1eb5ng|chu lai|s\xe2n bay",a0,new C.bc5(),a0,a0,c3))
+c3=A.a(["ch\u1eb7t ch\xe9m|b\u1ecb ch\xe9m|h\xe9t gi\xe1|n\xf3i th\xe1ch|m\u1eb7c c\u1ea3|tr\u1ea3 gi\xe1|b\u1ecb l\u1eeba|l\u1eeba \u0111\u1ea3o|\u0111\u1eaft kh\xf4ng|c\xf3 \u0111\u1eaft|m\u1eafc kh\xf4ng|gi\xe1 tr\xean tr\u1eddi"],c2)
+j.push(C.bi(a0,new C.bc6(),A.a(["rip off|ripped off|overcharge|overcharged|scam|scams|bargain|haggle|expensive"],c2),B.oc,"ticket|room|hotel",B.u0,"v\xe9|ph\xf2ng",a0,a7,B.aE3,a0,c3))
+c3=A.a(["tr\u01b0\u1eddng h\u1ecdc|\u0111i h\u1ecdc|h\u1ecdc sinh|tr\u01b0\u1eddng c\u1ea5p 3|tr\u01b0\u1eddng ti\u1ec3u h\u1ecdc|tr\u01b0\u1eddng m\u1ea7m non|nh\xe0 tr\u1ebb|tr\u01b0\u1eddng n\xe0o|c\xf3 tr\u01b0\u1eddng"],c2)
+j.push(C.bi(a0,a0,A.a(["school|schools|kindergarten|students"],c2),B.aO,"ticket|discount|ferry",B.aU,"v\xe9|gi\u1ea3m gi\xe1|t\xe0u",B.f0,a2,B.aFu,a0,c3))
+c3=A.a(["c\xf3 t\u1eeb bao gi\u1edd|c\xf3 t\u1eeb khi n\xe0o|bao nhi\xeau tu\u1ed5i|h\xecnh th\xe0nh khi n\xe0o|ng\u01b0\u1eddi x\u01b0a|ng\u01b0\u1eddi c\u1ed5|sa hu\u1ef3nh|ng\u01b0\u1eddi ch\u0103m|ai s\u1ed1ng \u0111\u1ea7u ti\xean|c\xf3 ng\u01b0\u1eddi \u1edf t\u1eeb","\u0111\u1ea3o|l\xfd s\u01a1n|c\xf3|s\u1ed1ng|\u1edf|ng\u01b0\u1eddi"],c2)
+j.push(C.bi(a0,a0,A.a(["how old is|ancient people|sa huynh culture|cham people|first lived|oldest"],c2),B.ajo,"geopark|temple|pagoda|house",B.ad6,"c\xf4ng vi\xean \u0111\u1ecba ch\u1ea5t|nh\xe0 c\u1ed5|ch\xf9a|\u0111\xecnh|tr\u1ebb|b\xe9|em",B.f0,d,B.aDd,a0,c3))
+c3=A.a(["gi\u1ecdng g\xec|gi\u1ecdng n\xf3i|n\xf3i gi\u1ecdng|ti\u1ebfng \u0111\u1ecba ph\u01b0\u01a1ng|n\xf3i ti\u1ebfng g\xec|ng\xf4n ng\u1eef|ng\u01b0\u1eddi d\xe2n n\xf3i|c\xf3 n\xf3i ti\u1ebfng anh|bi\u1ebft ti\u1ebfng anh"],c2)
+j.push(C.bi(a0,a0,A.a(["what language|language do|english spoken|speak english|languages"],c2),B.ae1,"audio|change|switch|app|you speak",B.aeF,"gi\u1ecdng \u0111\u1ecdc|thuy\u1ebft minh|\u0111\u1ed5i|chuy\u1ec3n|b\u1ea1n n\xf3i|app",a0,"/settings",B.aEP,a0,c3))
+c3=A.a(["h\xf2n n\xe0o|nh\u1eefng h\xf2n|c\xe1c h\xf2n|t\xean c\xe1c \u0111\u1ea3o|m\u1ea5y h\xf2n"],c2)
+j.push(C.bi(a0,a0,A.a(["islets|which islands"],c2),B.anH,"",B.abs,"",a0,a2,B.aEz,a0,c3))
+c3=A.a(["r\u1edbt v\xed|r\u01a1i v\xed|m\u1ea5t v\xed|r\u1edbt \u0111i\u1ec7n tho\u1ea1i|r\u01a1i \u0111i\u1ec7n tho\u1ea1i|m\u1ea5t gi\u1ea5y t\u1edd|m\u1ea5t c\u0103n c\u01b0\u1edbc|m\u1ea5t h\u1ed9 chi\u1ebfu|r\u1edbt \u0111\u1ed3|l\xe0m r\u01a1i"],c2)
+j.push(C.bi(a0,new C.bbQ(),A.a(["lost my passport|lost passport|dropped my"],c2),B.and,"",B.apF,"",a0,"/map?point=util_police",B.aI9,a0,c3))
+c3=A.a(["ch\xf3","d\u1eef|c\u1eafn|\u0111u\u1ed5i|th\u1ea3 r\xf4ng|s\u1ee3|nhi\u1ec1u|tr\xean \u0111\u1ea3o"],c2)
+j.push(C.bi(a0,new C.bbR(),A.a(["dogs|stray dogs|dog bite","island|bite|bit|dangerous|safe|are there"],c2),B.tY,"bring|ferry|my dog|allow",B.tZ,"mang|\u0111em|t\xe0u|nh\u1eadn",a0,b9,B.aEu,a0,c3))
+c3=A.a(["ti\u1ec1n \u0111\xf4|\u0111\xf4 la|usd|\u0111\u1ed5i \u0111\xf4|\u0111\u1ed5i ngo\u1ea1i t\u1ec7|ngo\u1ea1i t\u1ec7|ti\u1ec1n n\u01b0\u1edbc ngo\xe0i"],c2)
+j.push(C.bi(a0,a0,A.a(["dollars|usd|foreign currency|exchange money|currency exchange|change money|currency"],c2),B.acV,"",B.aaM,"",a0,b6,B.aLm,a0,c3))
+c3=A.a(["s\u1ea1c \u0111i\u1ec7n tho\u1ea1i|s\u1ea1c pin|h\u1ebft pin|s\u1ea1c nh\u1edd|pin d\u1ef1 ph\xf2ng|s\u1ea1c d\u1ef1 ph\xf2ng"],c2)
+j.push(C.bi(a0,a0,A.a(["charge my phone|charge phone|phone charging|power bank|battery died|out of battery"],c2),B.amY,"",B.agf,"",a0,b6,B.aIX,a0,c3))
+c3=A.a(["mu\u1ed7i|ki\u1ebfn|c\xf4n tr\xf9ng|r\u1eafn|thu\u1ed1c mu\u1ed7i|ch\u1ed1ng mu\u1ed7i"],c2)
+j.push(C.bi(a0,a0,A.a(["mosquito|mosquitoes|insects|snakes|bugs"],c2),B.adi,"bite|bitten|sting",B.alE,"\u0111\u1ed1t|c\u1eafn",a0,b6,B.aB1,a0,c3))
+c3=A.a(["nh\u1eb7t san h\xf4|l\u1ea5y san h\xf4|san h\xf4 v\u1ec1|nh\u1eb7t \u0111\xe1|l\u1ea5y \u0111\xe1|l\u1ea5y c\xe1t|b\u1ebb san h\xf4|nh\u1eb7t v\u1ecf \u1ed1c|\u0111\xe1 v\u1ec1 nh\xe0|mang \u0111\xe1"],c2)
+j.push(C.bi(a0,a0,A.a(["take coral|collect coral|pick up coral|take rocks|collect shells|take shells|take sand"],c2),B.aqU,"",B.ao6,"",a0,a4,B.aJz,a0,c3))
+for(c3=[B.aQM,B.aQz,B.aQt,B.aQS,B.aQP],i=0;i<5;++i){w=c3[i].a
+h=w[0]
+g=w[1]
+f=w[2]
+e=w[3]
+w=A.a([g],c2)
+j.push(C.hK(h,B.Md,a0,A.a([f],c2),"moss","nh\xe0 th\u1edd t\u1ed5|nh\xe0 th\u1edd h\u1ecd|r\xeau",e,w))}c3=A.a(["\u0111\u1ea1o g\xec|t\xf4n gi\xe1o|theo \u0111\u1ea1o|ph\u1eadt gi\xe1o|c\xf4ng gi\xe1o|thi\xean ch\xfaa|cao \u0111\xe0i|tin l\xe0nh|nh\xe0 th\u1edd c\xf4ng gi\xe1o|nh\xe0 th\u1edd thi\xean ch\xfaa|nh\xe0 th\u1edd|th\xe1nh th\u1ea5t"],c2)
+j.push(C.bi(a0,a0,A.a(["religion|religions|church|catholic|buddhist|believe in"],c2),B.aeh,"",B.amC,"nh\xe0 th\u1edd h\u1ecd|nh\xe0 th\u1edd t\u1ed5|nh\xe0 th\u1edd t\u1ed9c|ph\u1ea1m quang|v\xf5 v\u0103n",B.f0,a1,B.aBq,a0,c3))
+c3=A.a(["m\u1ea5y ti\u1ebfng|bao l\xe2u|m\u1ea5t bao l\xe2u|bao nhi\xeau ph\xfat|m\u1ea5y ph\xfat","t\u1edbi \u0111\u1ea3o|ra \u0111\u1ea3o|ra t\u1edbi|\u0111\u1ebfn \u0111\u1ea3o|t\u1edbi l\xfd s\u01a1n|ra l\xfd s\u01a1n|t\u1edbi n\u01a1i"],c2)
+j.push(C.jw(B.zY,A.a(["how long to the island"],c2),"dao be","\u0111\u1ea3o b\xe9|v\xf2ng|tr\u01b0\u1edbc",c3))
+c3=A.a(["t\xe0u|chuy\u1ebfn|v\xe9","h\u1ee7y chuy\u1ebfn|b\u1ecb h\u1ee7y|t\xe0u h\u1ee7y|h\u1ee7y th\xec|t\xe0u ngh\u1ec9|kh\xf4ng ch\u1ea1y|c\u1ea5m bi\u1ec3n","ho\xe0n ti\u1ec1n|tr\u1ea3 ti\u1ec1n|l\u1ea5y l\u1ea1i ti\u1ec1n|\u0111\u1ec1n|l\xe0m sao|th\xec sao|ho\xe0n|ho\xe0n v\xe9"],c2)
+j.push(C.bi(a0,new C.bbS(),A.a(["ferry|boat|ferries|sailing","cancelled|canceled|cancels","what if|refund|money back|what happens|what should"],c2),B.apx,"",B.aqn,"",B.Me,b8,B.aMA,a0,c3))
+c3=A.a(["\u0111\u1eb7t ph\xf2ng tr\u01b0\u1edbc|\u0111\u1eb7t tr\u01b0\u1edbc ph\xf2ng|c\u1ea7n \u0111\u1eb7t ph\xf2ng|ph\u1ea3i \u0111\u1eb7t ph\xf2ng|\u0111\u1eb7t ph\xf2ng tr\u01b0\u1edbc bao l\xe2u|book ph\xf2ng|book tr\u01b0\u1edbc"],c2)
+j.push(C.bi(a0,a0,A.a(["book a room in advance|book in advance|need to book|book ahead|reserve a room"],c2),B.Bu,"ticket|ferry",B.BU,"v\xe9|t\xe0u",a0,a3,B.aAO,a0,c3))
+c3=A.a(["b\u1ea3o qu\u1ea3n|\u0111\u1ec3 \u0111\u01b0\u1ee3c bao l\xe2u|gi\u1eef \u0111\u01b0\u1ee3c bao l\xe2u|c\u1ea5t sao|c\u1ea5t th\u1ebf n\xe0o|\u0111\u1ec3 l\xe2u|b\u1ecb m\u1ecdc m\u1ea7m|m\u1ecdc m\u1ea7m"],c2)
+j.push(C.bi(B.Mf,a0,A.a(["store garlic|keep garlic|how long does garlic|storage"],c2),B.ue,"",B.u2,"h\u1ea3i s\u1ea3n|c\xe1|m\u1ef1c|xe|h\xe0nh l\xfd",a0,a4,B.aAU,a0,c3))
+c3=A.a(["g\u1eedi t\u1ecfi|g\u1eedi h\xe0ng|g\u1eedi qu\xe0|ship t\u1ecfi|ship v\u1ec1|g\u1eedi v\u1ec1|g\u1eedi b\u01b0u \u0111i\u1ec7n|ship h\xe0ng|chuy\u1ec3n ph\xe1t|g\u1eedi \u0111\u1ed3 v\u1ec1"],c2)
+j.push(C.bi(a0,a0,A.a(["ship garlic|send garlic|mail|send home|ship home|shipping|courier"],c2),B.tV,"ferry",B.ui,"h\xe0nh l\xfd|ph\xf2ng",a0,"/map?point=util_post",B.aBS,a0,c3))
+c3=A.a(["ch\u1ee9ng ch\u1ec9 l\u1eb7n|b\u1eb1ng l\u1eb7n|c\u1ea7n ch\u1ee9ng ch\u1ec9|c\xf3 c\u1ea7n b\u1eb1ng|ch\u1ee9ng ch\u1ec9","l\u1eb7n|l\u1eb7n b\xecnh"],c2)
+j.push(C.bi(a0,a0,A.a(["diving licence|diving license|certificate|certified|padi"],c2),B.abd,"",B.apw,"",a0,b4,B.aBV,a0,c3))
+c3=A.a(["ph\u1ecfng n\u1eafng|ch\xe1y n\u1eafng|b\u1ecfng n\u1eafng|r\xe1t da|da b\u1ecb \u0111\u1ecf"],c2)
+j.push(C.bi(a0,new C.bbT(),A.a(["sunburn|sunburned|sunburnt"],c2),B.Bi,"",B.Ch,"",a0,b9,B.aKl,a0,c3))
+c3=A.a(["tr\u1eddi n\xf3ng|n\xf3ng qu\xe1|n\u1eafng qu\xe1|n\u1eafng n\xf3ng|\u0111i \u0111\xe2u m\xe1t|ch\u1ed7 n\xe0o m\xe1t|tr\xe1nh n\u1eafng"],c2)
+j.push(C.bi(a0,a0,A.a(["too hot|so hot|hot day|cool place|escape the heat"],c2),B.adM,"",B.aep,"",a0,c0,B.aFE,a0,c3))
+c3=A.a(["an to\xe0n kh\xf4ng|c\xf3 an to\xe0n|an ninh|tr\u1ed9m c\u1eafp|c\xf3 tr\u1ed9m|m\u1ea5t tr\u1ed9m kh\xf4ng|nguy hi\u1ec3m kh\xf4ng|t\u1ec7 n\u1ea1n"],c2)
+j.push(C.bi(a0,new C.bbU(),A.a(["is it safe|is the island safe|safe island|crime|theft|dangerous","island|ly son|it|there|road|at night|crime|theft"],c2),B.amV,"swim|alone|solo|ferry|water|food|drink|dogs|dog",B.alt,"t\u1eafm|b\u01a1i|l\u1eb7n|m\u1ed9t m\xecnh|1 m\xecnh|t\xe0u|n\u01b0\u1edbc|hang|n\xfai|gi\u1ebfng|\u0111i \u0111\xeam|ch\xf3",a0,b6,B.aHV,a0,c3))
+c3=A.a(["n\u01b0\u1edbc bi\u1ec3n|bi\u1ec3n","s\u1ea1ch kh\xf4ng|c\xf3 s\u1ea1ch|\xf4 nhi\u1ec5m|trong kh\xf4ng|c\xf3 trong|nhi\u1ec1u r\xe1c"],c2)
+j.push(C.bi(a0,a0,A.a(["sea|beach|water","clean|dirty|polluted|clear"],c2),B.BF,"drink|tap|well",B.BA,"u\u1ed1ng|gi\u1ebfng",a0,b2,B.aA8,a0,c3))
+c3=A.a(["ai cai qu\u1ea3n|ai qu\u1ea3n l\xfd \u0111\u1ea3o|ch\u1ee7 t\u1ecbch \u0111\u1ea3o|ch\u1ee7 t\u1ecbch \u0111\u1eb7c khu|b\xed th\u01b0|\u1ee7y ban nh\xe2n d\xe2n|ubnd|ch\xednh quy\u1ec1n"],c2)
+j.push(C.bi(a0,a0,A.a(["who runs the island|government office|mayor|authorities|people s committee"],c2),B.aO,"",B.aU,"",a0,a0,B.aFA,"https://lyson.quangngai.gov.vn/",c3))
+c3=A.a(["c\u1eb7p \u0111\xf4i|hai v\u1ee3 ch\u1ed3ng|ng\u01b0\u1eddi y\xeau|v\u1ee3 ch\u1ed3ng|l\xe3ng m\u1ea1n|tu\u1ea7n tr\u0103ng m\u1eadt|tr\u0103ng m\u1eadt|h\u1eb9n h\xf2|b\u1ea1n g\xe1i|b\u1ea1n trai"],c2)
+j.push(C.bi(a0,a0,A.a(["couple|couples|romantic|honeymoon|girlfriend|boyfriend"],c2),B.ak3,"room|hotel|homestay|cost",B.ajn,"ph\xf2ng|ng\u1ee7|homestay|kh\xe1ch s\u1ea1n|bao nhi\xeau|chi ph\xed",a0,"/itinerary",B.aJZ,a0,c3))
+c3=A.a(["x\xf3a t\xe0i kho\u1ea3n|xo\xe1 t\xe0i kho\u1ea3n|h\u1ee7y t\xe0i kho\u1ea3n|x\xf3a d\u1eef li\u1ec7u|xo\xe1 d\u1eef li\u1ec7u|x\xf3a th\xf4ng tin"],c2)
+j.push(C.bi(a0,a0,A.a(["delete my account|delete account|remove my account|delete my data"],c2),B.Cr,"",B.Bk,"",a0,c1,B.aKU,a0,c3))
+c3=A.a(["theo d\xf5i v\u1ecb tr\xed|l\u1ea5y v\u1ecb tr\xed|l\u01b0u v\u1ecb tr\xed|theo d\xf5i t\xf4i|theo d\xf5i m\xecnh|thu th\u1eadp th\xf4ng tin|thu th\u1eadp d\u1eef li\u1ec7u|b\u1ea3o m\u1eadt|ri\xeang t\u01b0|l\u1ed9 th\xf4ng tin|b\xe1n th\xf4ng tin"],c2)
+j.push(C.bi(a0,a0,A.a(["track me|tracking|my location|privacy|collect data|my data|personal data"],c2),B.abH,"delete|remove",B.aoY,"x\xf3a|xo\xe1",a0,"/privacy",B.aG9,a0,c3))
+c3=A.a(["kh\xf4ng n\xean l\xe0m g\xec|\u0111\u1eebng l\xe0m g\xec|c\u1ea5m g\xec|\u0111i\u1ec1u c\u1ea5m|ki\xeang g\xec|ki\xeang k\u1ef5|l\u01b0u \xfd g\xec|c\u1ea7n l\u01b0u \xfd"],c2)
+j.push(C.bi(a0,a0,A.a(["should i not do|not do on|what to avoid|rules on the island|taboo|etiquette"],c2),B.adG,"ferry",B.anc,"t\xe0u|v\xe9|m\xe1y bay",a0,b6,B.aLN,a0,c3))
+c3=A.a(["s\u1ed1t r\xe9t|s\u1ed1t xu\u1ea5t huy\u1ebft|d\u1ecbch b\u1ec7nh|ti\xeam ph\xf2ng|ti\xeam v\u1eafc xin|v\u1eafc xin"],c2)
+j.push(C.bi(a0,new C.bbV(),A.a(["malaria|dengue|vaccine|vaccination|vaccinations"],c2),B.Bi,"",B.Ch,"",a0,b6,B.aBj,a0,c3))
+c3=A.a(["v\xec sao t\xean l\xe0 l\xfd s\u01a1n|sao g\u1ecdi l\xe0 l\xfd s\u01a1n|t\xean l\xfd s\u01a1n|l\xfd s\u01a1n ngh\u0129a l\xe0|ngh\u0129a c\u1ee7a t\xean"],c2)
+j.push(C.bi(a0,a0,A.a(["called ly son|name ly son|ly son mean|meaning of ly son|name of the island"],c2),B.ar1,"",B.aiW,"",a0,d,B.aJr,a0,c3))
+c3=A.a(["h\xf3c x\u01b0\u01a1ng|m\u1eafc x\u01b0\u01a1ng|h\xf3c|b\u1ecb ngh\u1eb9n|ngh\u1eb9n"],c2)
+j.push(C.bi(a0,new C.bbW(),A.a(["fish bone|fishbone|choking|choke|stuck in my throat"],c2),B.tY,"",B.tZ,"",a0,b9,B.aHQ,a0,c3))
+c3=A.a(["ti\u1ec3u \u0111\u01b0\u1eddng|b\u1ec7nh n\u1ec1n|hen suy\u1ec5n|suy\u1ec5n|\u0111\u1ed9ng kinh|ch\u1ea1y th\u1eadn|ng\u01b0\u1eddi b\u1ec7nh|b\u1ec7nh m\xe3n t\xednh|d\u1ecb \u1ee9ng"],c2)
+j.push(C.bi(a0,new C.bbX(),A.a(["diabetes|diabetic|asthma|allergy|allergies|epilepsy|chronic"],c2),B.amo,"seafood",B.amz,"h\u1ea3i s\u1ea3n",a0,b9,B.aBk,a0,c3))
+c3=A.a(["b\u1ea3o hi\u1ec3m du l\u1ecbch|mua b\u1ea3o hi\u1ec3m|b\u1ea3o hi\u1ec3m"],c2)
+j.push(C.bi(a0,a0,A.a(["travel insurance|insurance"],c2),B.afZ,"",B.abt,"",a0,b6,B.aBE,a0,c3))
+c3=A.a(["bia|r\u01b0\u1ee3u|nh\u1eadu","b\xe1n|c\xf3|gi\xe1|u\u1ed1ng|bao nhi\xeau|kh\xf4ng"],c2)
+j.push(C.bi(a0,a0,A.a(["beer|alcohol|wine|cocktail","much|where|buy|sell|have|price|is there|can i"],c2),B.ab0,"garlic|ferry|plane|ride",B.ago,"r\u01b0\u1ee3u t\u1ecfi|l\xean t\xe0u|m\xe1y bay|l\xe1i",a0,a7,B.aLr,a0,c3))
+c3=A.a(["\u0111\u1ea3o l\u1edbn hay \u0111\u1ea3o b\xe9|\u0111\u1ea3o b\xe9 hay \u0111\u1ea3o l\u1edbn|\u0111\u1ea3o n\xe0o \u0111\u1eb9p|\u0111\u1ea3o n\xe0o h\u01a1n|\u0111\u1ea3o n\xe0o vui|n\xean \u0111i \u0111\u1ea3o n\xe0o|so s\xe1nh \u0111\u1ea3o"],c2)
+j.push(C.bi(a0,a0,A.a(["which island|main island or|better island"],c2),B.abS,"",B.aev,"",a0,a1,B.aMw,a0,c3))
+c3=A.a(["\xedt ng\u01b0\u1eddi|v\u1eafng ng\u01b0\u1eddi|\xedt kh\xe1ch|y\xean t\u0129nh|kh\xf4ng \u0111\xf4ng|tr\xe1nh \u0111\xf4ng","ch\u1ed7|n\u01a1i|\u0111i\u1ec3m|\u0111\xe2u|b\xe3i"],c2)
+j.push(C.bi(a0,a0,A.a(["least crowded|less crowded|quiet place|quiet spot|avoid crowds|hidden gem|hidden gems"],c2),B.afR,"stay|hotel|homestay|room",B.aku,"ng\u1ee7|ph\xf2ng|homestay|kh\xe1ch s\u1ea1n|\u1edf l\u1ea1i",a0,a1,B.aOe,a0,c3))
+c3=A.a(["h\xf4m nay c\xf3 g\xec|c\xf3 g\xec vui|c\xf3 g\xec ch\u01a1i|h\xf4m nay ch\u01a1i g\xec|h\xf4m nay \u0111i \u0111\xe2u|ch\xe1n qu\xe1|gi\u1edd \u0111i \u0111\xe2u"],c2)
+j.push(C.bi(a0,a0,A.a(["what is on today|what to do today|i am bored|bored"],c2),B.adj,"evening|rain|ferry|dao be",B.acf,"\u0111\u1ea3o b\xe9|t\u1ed1i|m\u01b0a|t\xe0u|l\u1ec5|s\u1ef1 ki\u1ec7n|\u0103n",a0,a1,B.aIP,a0,c3))
+c3=A.a(["m\u1ea5t v\xe9|r\u1edbt v\xe9|l\xe0m m\u1ea5t v\xe9|qu\xean v\xe9|v\xe9 b\u1ecb \u01b0\u1edbt"],c2)
+j.push(C.bi(a0,new C.bbY(),A.a(["lost my ticket|lost ticket|lost the ticket"],c2),B.anQ,"",B.aqX,"",B.Me,b8,B.aPd,a0,c3))
+c3=A.a(["t\xe0u","ch\u1edf \u0111\u01b0\u1ee3c bao nhi\xeau|bao nhi\xeau ng\u01b0\u1eddi|bao nhi\xeau ch\u1ed7|bao nhi\xeau gh\u1ebf|m\u1ea5y ch\u1ed7|s\u1ee9c ch\u1ee9a"],c2)
+j.push(C.hK(B.aOm,B.aKk,new C.bbZ(),A.a(["how many people|how many seats|capacity","ferry|boat"],c2),"","gi\xe1|ti\u1ec1n",b8,c3))
+c3=A.a(["c\u1ea5m xe|\u0111\u01b0\u1eddng c\u1ea5m|c\u1ea5m \u0111\u01b0\u1eddng|\u0111\u01b0\u1eddng b\u1ecb ch\u1eb7n|\u0111\u01b0\u1eddng n\xe0o c\u1ea5m"],c2)
+j.push(C.hK(B.aIa,B.aIH,a0,A.a(["closed road|closed roads|road closed|no vehicles"],c2),"","",a2,c3))
+c3=A.a(["c\xfap n\u01b0\u1edbc|m\u1ea5t n\u01b0\u1edbc|h\u1ebft n\u01b0\u1edbc|thi\u1ebfu n\u01b0\u1edbc|n\u01b0\u1edbc y\u1ebfu"],c2)
+j.push(C.hK(B.aEa,B.aOE,a0,A.a(["water cut|water cuts|no water|run out of water"],c2),"","ng\u01b0\u1eddi|c\u01a1 th\u1ec3|say n\u1eafng",b6,c3))
+c3=A.a(["dorm|gi\u01b0\u1eddng t\u1ea7ng|ph\xf2ng t\u1eadp th\u1ec3|ng\u1ee7 t\u1eadp th\u1ec3|ph\xf2ng chung"],c2)
+j.push(C.hK(B.aMU,B.aGz,a0,A.a(["dorm|dorms|bunk bed|shared room|hostel bed"],c2),"","",a3,c3))
+c3=A.a(["th\u1ef1c \u0111\u01a1n ti\u1ebfng anh|menu ti\u1ebfng anh"],c2)
+j.push(C.hK(B.aFn,B.aLY,a0,A.a(["english menu|english menus|menu in english|menus in english"],c2),"","",a7,c3))
+c3=A.a(["ch\u1ee5p h\xecnh v\u1edbi ru\u1ed9ng t\u1ecfi|ch\u1ee5p \u1ea3nh ru\u1ed9ng t\u1ecfi|v\xe0o ru\u1ed9ng t\u1ecfi|xu\u1ed1ng ru\u1ed9ng|ru\u1ed9ng t\u1ecfi ch\u1ee5p|ch\u1ee5p ru\u1ed9ng t\u1ecfi"],c2)
+j.push(C.bi(B.aK_,a0,A.a(["photo in the garlic|walk in the garlic|photos of garlic fields"],c2),B.alu,"",B.amu,"",a0,a5,B.aKx,a0,c3))
+c3=A.a(["kh\xf3a app|kho\xe1 app|m\u1eadt kh\u1ea9u app|\u0111\u1eb7t m\u1eadt kh\u1ea9u cho app|kh\xf3a b\u1eb1ng v\xe2n tay"],c2)
+j.push(C.bi(a0,a0,A.a(["lock the app|app password|passcode"],c2),B.Cr,"",B.Bk,"",a0,c1,B.aFc,a0,c3))
+c3=A.a(["ch\xf9a","\u0111\u1eb9p nh\u1ea5t|linh thi\xeang nh\u1ea5t|n\xean \u0111i|n\u1ed5i ti\u1ebfng nh\u1ea5t|n\xe0o \u0111\u1eb9p|n\xe0o n\u1ed5i ti\u1ebfng"],c2)
+j.push(C.bi(a0,a0,A.a(["pagoda|temple","best|most beautiful|famous|which"],c2),B.Cw,"",B.Cw,"",a0,c0,B.aL6,a0,c3))
+c3=A.a(["b\u1ea1n c\xf3 h\u1ecdc|c\xf3 h\u1ecdc th\xeam|h\u1ecdc m\u1ed7i ng\xe0y|h\u1ecdc h\u1eb1ng ng\xe0y|h\u1ecdc t\u1eeb \u0111\xe2u|\u0111\u01b0\u1ee3c d\u1ea1y|ai d\u1ea1y b\u1ea1n|ai d\u1ea1y em|bi\u1ebft t\u1eeb \u0111\xe2u|d\u1eef li\u1ec7u t\u1eeb \u0111\xe2u|ngu\u1ed3n t\u1eeb \u0111\xe2u|l\u1ea5y tin \u1edf \u0111\xe2u|th\xf4ng tin t\u1eeb \u0111\xe2u|c\u1eadp nh\u1eadt khi n\xe0o"],c2)
+j.push(C.bi(a0,a0,A.a(["do you learn|learn new|learn every day|who taught you|where do you get|your sources|data come from|how often updated"],c2),B.adu,"",B.afO,"",B.aFy,"/credits",B.aBA,a0,c3))
+return j},
+ba6:function ba6(d){this.a=d},
+ba5:function ba5(d){this.a=d},
 b98:function b98(){},
 b99:function b99(){},
 b9a:function b9a(){},
-b9b:function b9b(){},
-b8L:function b8L(){},
-b9c:function b9c(){},
+b9l:function b9l(){},
+b9s:function b9s(){},
+b9t:function b9t(){},
+b9u:function b9u(){},
+b9v:function b9v(){},
+b9w:function b9w(){},
+b95:function b95(){},
+b9x:function b9x(){},
+b9y:function b9y(){},
+b9b:function b9b(d){this.a=d},
+b93:function b93(d){this.a=d},
+b94:function b94(){},
+b9c:function b9c(d){this.a=d},
+b92:function b92(d){this.a=d},
 b9d:function b9d(){},
-b8R:function b8R(d){this.a=d},
-b8J:function b8J(d){this.a=d},
-b8K:function b8K(){},
-b8S:function b8S(d){this.a=d},
-b8I:function b8I(d){this.a=d},
-b8T:function b8T(){},
-b8U:function b8U(){},
-b8V:function b8V(){},
-b8W:function b8W(){},
-b8X:function b8X(){},
-bdH:function bdH(){},
-GV(d,e){var w
+b9e:function b9e(){},
+b9f:function b9f(){},
+b9g:function b9g(){},
+b9h:function b9h(){},
+beu:function beu(){},
+bc7:function bc7(d,e,f,g,h,i,j,k){var _=this
+_.a=d
+_.b=e
+_.c=f
+_.d=g
+_.e=h
+_.f=i
+_.r=j
+_.w=k},
+bbN:function bbN(){},
+bbO:function bbO(d){this.a=d},
+bbM:function bbM(d){this.a=d},
+bbP:function bbP(){},
+bc_:function bc_(){},
+bc0:function bc0(){},
+bc1:function bc1(){},
+bc2:function bc2(){},
+bc3:function bc3(){},
+bc4:function bc4(){},
+bc5:function bc5(){},
+bc6:function bc6(){},
+bbQ:function bbQ(){},
+bbR:function bbR(){},
+bbS:function bbS(){},
+bbT:function bbT(){},
+bbU:function bbU(){},
+bbV:function bbV(){},
+bbW:function bbW(){},
+bbX:function bbX(){},
+bbY:function bbY(){},
+bbZ:function bbZ(){},
+bwl(d){var w,v,u,t,s,r=A.a([],x.s)
+for(w=d.b,v=w.length,u=0;u<w.length;w.length===v||(0,A.z)(w),++u){t=w[u]
+s=!1
+if(t.length>1)if(!$.bAS().n(0,t)){s=A.a7("^\\d+$",!0,!1,!1)
+s=!s.b.test(t)}if(s)r.push(t)}return r},
+bxC(a2,a3){var w,v,u,t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,a0,a1=C.bwl(a2)
+if(a1.length===0)return B.oi
+w=new C.bf_(a2)
+v=a2.b
+u=w.$1(v)
+t=A.a([],x.bJ)
+for(s=a3.length,r=x.N,q=A.J(a1).c,p=x.s,o=0;o<a3.length;a3.length===s||(0,A.z)(a3),++o){n=a3[o]
+m=w.$1(C.dY(n.a).b)
+l=A.a([],p)
+for(k=a1.length,j=0;j<a1.length;a1.length===k||(0,A.z)(a1),++j){i=a1[j]
+h=w.$1(A.a([i],p))
+if(A.H9(m,h,0))l.push(i)}if(l.length===0)continue
+for(g=0,f=0;e=f+1,e<v.length;f=e){d=v[f]
+a0=v[e]
+if(!D.c.n(l,d)||!D.c.n(l,a0))continue
+k=w.$1(A.a([d,a0],p))
+if(A.H9(m,k,0)){k=w.$1(A.a([d,a0],p))
+k=A.H9(u,k,0)}else k=!1
+if(k)++g}if(g===0)k=!(a1.length===1&&D.c.gbS(a1).length>7)
+else k=!1
+if(k)continue
+k=A.lw(l,r).a
+h=A.lw(a1,q).a
+if(A.lw(l,r).a/A.lw(a1,q).a>=0.6)t.push(new A.abH(n,k/h+g*0.25))}D.c.c0(t,new C.beZ())
+v=A.a([],x.a)
+for(s=t.length,o=0;o<t.length;t.length===s||(0,A.z)(t),++o)v.push(t[o].a)
+return v},
+baq(d){var w,v,u,t,s,r,q=A.a([],x.s)
+for(w=A.cU(d,0,x.F),v=J.ai(w.a),w=w.b,u=new A.cC(v,w);u.q();){t=u.c
+t=t>=0?new A.c(w+t,v.gE()):A.a2(A.b5())
+t=A.cJ(t.b.b,0,null).af9(""+(t.a+1))
+s=t.w
+if(s===$){r=t.aAw()
+t.w!==$&&A.ag()
+t.w=r
+s=r}q.push(s)}return q},
+bvE(d){var w,v,u,t,s,r,q=A.a([],x.s)
+for(w=A.cU(d,0,x.F),v=J.ai(w.a),w=w.b,u=new A.cC(v,w);u.q();){t=u.c
+t=t>=0?new A.c(w+t,v.gE()):A.a2(A.b5())
+s=t.b
+t=""+(t.a+1)
+r="B\xe0i "+t
+t="Article "+t
+t=$.d().a===D.b?t:r
+r=s.e
+q.push("\u2022 "+t+", "+(""+A.ab(r)+"/"+A.a1(r)+"/"+A.ao(r))+": "+s.a+" ("+s.c+")")}return D.c.L(q,"\n")},
+bSO(d,e,f){var w,v,u,t,s,r,q,p,o,n=null,m=A.a([],x.a)
+for(w=J.ai(e),v=f.a,u=f.b;w.q();){t=w.gE()
+s=t.e
+r=s.a
+if(r<=v)s=r===v&&s.b>u
+else s=!0
+if(!s)m.push(t)}if(m.length===0){m=$.d().a===D.b
+w=m?"I could not load news about L\xfd S\u01a1n. Try again when you are online.":"M\xecnh ch\u01b0a t\u1ea3i \u0111\u01b0\u1ee3c tin v\u1ec1 L\xfd S\u01a1n. B\u1ea1n th\u1eed l\u1ea1i khi c\xf3 m\u1ea1ng."
+return new C.bH(w,n,n,D.p,B.a1,m?B.tX:B.tW,n,n,n)}w=C.bxC(d,m)
+v=x.S
+q=A.ca(w,0,A.cP(3,"count",v),A.J(w).c).cq(0)
+w=C.bwl(d).length
+p=q.length!==0?q:A.ca(m,0,A.cP(3,"count",v),x.F).cq(0)
+if(q.length!==0){m=$.d()
+o=m.a===D.b?"Articles about that:":"B\xe0i b\xe1o c\xf3 nh\u1eafc t\u1edbi \u0111i\u1ec1u b\u1ea1n h\u1ecfi:"}else if(w!==0){m=$.d()
+w=m.a===D.b?"I have no article about exactly that yet. The latest about L\xfd S\u01a1n:":"M\xecnh ch\u01b0a c\xf3 b\xe0i n\xe0o \u0111\xfang \u0111i\u1ec1u b\u1ea1n h\u1ecfi. Tin m\u1edbi nh\u1ea5t v\u1ec1 L\xfd S\u01a1n:"
+o=w}else{m=$.d()
+w=m.a===D.b?"The latest about L\xfd S\u01a1n:":"Tin m\u1edbi nh\u1ea5t v\u1ec1 L\xfd S\u01a1n:"
+o=w}w=C.bvE(p)
+v=m.a===D.b?y.L:y.t
+u=D.c.gN(C.baq(p))
+t=C.baq(p)
+t=A.ca(t,1,n,A.J(t).c).cq(0)
+m=m.a===D.b
+s=m?B.tX:B.tW
+m=m?"news":"tin t\u1ee9c"
+return new C.bH(o+"\n\n"+w,v,u,t,B.a1,s,m,n,n)},
+bSN(d,e,f){var w,v,u,t,s,r,q,p=null,o=A.a([],x.a)
+for(w=J.ai(e),v=f.a,u=f.b;w.q();){t=w.gE()
+s=t.e
+r=s.a
+if(r<=v)s=r===v&&s.b>u
+else s=!0
+if(!s)o.push(t)}o=C.bxC(d,o)
+q=A.ca(o,0,A.cP(2,"count",x.S),A.J(o).c).cq(0)
+if(q.length===0)return p
+o=$.d()
+w=o.a===D.b?"I do not have the answer in the app yet, but there is an article about it:":"M\xecnh ch\u01b0a c\xf3 c\xe2u tr\u1ea3 l\u1eddi trong app, nh\u01b0ng b\xe1o c\xf3 b\xe0i n\xf3i t\u1edbi chuy\u1ec7n n\xe0y:"
+v=C.bvE(q)
+u=o.a===D.b?y.L:y.t
+t=D.c.gN(C.baq(q))
+s=C.baq(q)
+s=A.ca(s,1,p,A.J(s).c).cq(0)
+o=o.a===D.b?B.tX:B.tW
+return new C.bH(w+"\n\n"+v,u,t,s,B.a1,o,p,p,p)},
+bf_:function bf_(d){this.a=d},
+beZ:function beZ(){},
+H2(d,e){var w
 if(e==null||d==="bike"||d==="tour")w=""
 else w="&island="+(e?"small":"main")
 return"/booking?seg="+d+w},
-bly(d,e){var w
-if(D.c.b7($.bB().gbM(),new B.bdS(d,e))){if(e==null)w=""
+bmo(d,e){var w
+if(D.c.b7($.by().gbI(),new C.beF(d,e))){if(e==null)w=""
 else w="&island="+(e?"small":"main")
 w="/map?list="+d+w}else w=null
 return w},
-bO2(d){var w=A.a([],x.s)
-if(D.c.b7($.cm().gbM(),new B.baC(d)))w.push("/map?point="+d)
+bPa(d){var w=A.a([],x.s)
+if(D.c.b7($.cq().gbI(),new C.bb0(d)))w.push("/map?point="+d)
 return w},
-ah6(d){var w
-if(d.an("\u0111\u1ea3o b\xe9|\u0111\u1ea3o nh\u1ecf|an b\xecnh",!0)!=null||d.am("dao be|small island|an binh",!0)!=null)w=!0
-else w=d.an("\u0111\u1ea3o l\u1edbn",!0)!=null||d.am("dao lon|main island|big island",!0)!=null?!1:null
+aho(d){var w
+if(d.a6("\u0111\u1ea3o b\xe9|\u0111\u1ea3o nh\u1ecf|an b\xecnh",!0)!=null||d.a3("dao be|small island|an binh",!0)!=null)w=!0
+else w=d.a6("\u0111\u1ea3o l\u1edbn",!0)!=null||d.a3("dao lon|main island|big island",!0)!=null?!1:null
 return w},
-bO4(d,e){var w,v,u,t,s,r=A.a([],x.X)
-for(w=A.a7("(\\d{1,2}):(\\d{2})",!0,!1,!1).jC(0,d.y),w=new A.kQ(w.a,w.b,w.c),v=x.F;w.q();){u=w.d
+bPc(d,e){var w,v,u,t,s,r=A.a([],x.X)
+for(w=A.a7("(\\d{1,2}):(\\d{2})",!0,!1,!1).jG(0,d.y),w=new A.kW(w.a,w.b,w.c),v=x.e;w.q();){u=w.d
 t=(u==null?v.a(u):u).b
 s=t[1]
 s.toString
-s=A.cH(s,null)
+s=A.cw(s,null)
 t=t[2]
 t.toString
-r.push(s*60+A.cH(t,null))}return r.length===2&&r[0]<=e&&e<r[1]},
-buQ(d,e){var w=B.bxu(d.b+" | "+d.w+" | "+d.r+" | "+d.e)
-return D.c.b7(A.a(e.split("|"),x.s),new B.bap(w))},
-buJ(d,e){var w,v,u,t=A.aY(d.b),s=A.aY(d.d),r=d.x,q=r.length!==0
-if(q&&!D.d.a6(r,"[")){if(q&&!D.d.a6(r,"["))r=A.k7(r)
-else r=$.c().a===D.b?"Price unavailable":"Ch\u01b0a c\xf3 th\xf4ng tin gi\xe1"
+r.push(s*60+A.cw(t,null))}return r.length===2&&r[0]<=e&&e<r[1]},
+bvM(d,e){var w=C.byu(d.b+" | "+d.w+" | "+d.r+" | "+d.e)
+return D.c.b7(A.a(e.split("|"),x.s),new C.baN(w))},
+bvD(d,e){var w,v,u,t=A.aW(d.b),s=A.aW(d.d),r=d.x,q=r.length!==0
+if(q&&!D.d.a7(r,"[")){if(q&&!D.d.a7(r,"["))r=A.kc(r)
+else r=$.d().a===D.b?"Price unavailable":"Ch\u01b0a c\xf3 th\xf4ng tin gi\xe1"
 r+=", "}else r=""
 q=d.f
-if(q.length!==0&&!D.d.a6(q,"[")){w=$.c()
-q=(w.a===D.b?"phone":"\u0110T")+" "+q}else{q=$.c()
+if(q.length!==0&&!D.d.a7(q,"[")){w=$.d()
+q=(w.a===D.b?"phone":"\u0110T")+" "+q}else{q=$.d()
 w=q.a===D.b?"no phone number yet":"ch\u01b0a c\xf3 s\u1ed1 \u0111i\u1ec7n tho\u1ea1i"
 v=w
 w=q
 q=v}if(e){u=d.y
-u=u.length!==0&&!D.d.a6(u,"[")}else u=!1
+u=u.length!==0&&!D.d.a7(u,"[")}else u=!1
 if(u){w=w.a===D.b?"open":"m\u1edf"
-w=", "+w+" "+d.gmq()}else w=""
-if(d.ho(new A.an(Date.now(),0,!1))===D.i8){u=d.ho(new A.an(Date.now(),0,!1))
+w=", "+w+" "+d.gmr()}else w=""
+if(d.h9(new A.ak(Date.now(),0,!1))===D.ic){u=d.h9(new A.ak(Date.now(),0,!1))
 u.toString
-u=". "+A.GK(u,d.c)}else u=""
+u=". "+A.GU(u,d.c)}else u=""
 return"\u2022 "+t+" ("+s+")\n  "+r+q+w+u},
-bTi(d,e){var w=C.um.h(0,d)
-if(w==null)w=C.tV
-return D.c.b7(w,new B.bh_(e))},
-bwy(d){var w,v,u,t,s,r,q,p,o,n,m=A.a([],x.s)
+bUy(d,e){var w=B.uF.h(0,d)
+if(w==null)w=B.ua
+return D.c.b7(w,new C.bhR(e))},
+bxw(d){var w,v,u,t,s,r,q,p,o,n,m=A.a([],x.s)
 for(w=d.a,v=w[3],u=v.length,t=0;t<v.length;v.length===u||(0,A.z)(v),++t){s=v[t]
 r=w[2]
 q=s.a
 p=q[1]
 o=q[2]
-n=$.c()
+n=$.d()
 if(!D.c.n(r,n.a===D.b?o:p)){r=q[1]
 q=q[2]
-m.push(n.a===D.b?q:r)}}return D.c.P(m,", ")},
-ah0(d,e,f,g){var w,v,u,t,s,r,q,p,o,n,m="homestay|homestays",l=e.an("kh\xe1ch s\u1ea1n",!0)!=null||e.am("hotel|hotels",!0)!=null,k=e.an(m,!0)!=null||e.am(m,!0)!=null,j=$.bB().gbM(),i=A.K(j).i("D<1>"),h=A.W(new A.D(j,new B.bcG(d),i),!0,i.i("C.E"))
-if(f!=null&&d!=="bike"){j=A.K(h).i("D<1>")
-h=A.W(new A.D(h,new B.bcH(f),j),!0,j.i("C.E"))}if(d==="stay"){j=new B.bcO()
-if(l&&!k&&D.c.b7(h,j)){i=A.K(h).i("D<1>")
-h=A.W(new A.D(h,j,i),!0,i.i("C.E"))}if(k&&!l&&D.c.b7(h,new B.bcI())){i=A.K(h).i("D<1>")
-h=A.W(new A.D(h,new B.bcJ(j),i),!0,i.i("C.E"))}}j=!1
-if(d==="tour")if(f===!0)j=!(e.an("l\u1eb7n|c\xe2u c\xe1",!0)!=null||e.am("snorkel|snorkeling|dive|diving|fishing",!0)!=null)
-if(j){j=A.K(h).i("D<1>")
-w=A.W(new A.D(h,new B.bcK(),j),!0,j.i("C.E"))
+m.push(n.a===D.b?q:r)}}return D.c.L(m,", ")},
+ahi(d,e,f,g){var w,v,u,t,s,r,q,p,o,n,m="homestay|homestays",l=e.a6("kh\xe1ch s\u1ea1n",!0)!=null||e.a3("hotel|hotels",!0)!=null,k=e.a6(m,!0)!=null||e.a3(m,!0)!=null,j=$.by().gbI(),i=A.J(j).i("C<1>"),h=A.W(new A.C(j,new C.bdt(d),i),!0,i.i("E.E"))
+if(f!=null&&d!=="bike"){j=A.J(h).i("C<1>")
+h=A.W(new A.C(h,new C.bdu(f),j),!0,j.i("E.E"))}if(d==="stay"){j=new C.bdB()
+if(l&&!k&&D.c.b7(h,j)){i=A.J(h).i("C<1>")
+h=A.W(new A.C(h,j,i),!0,i.i("E.E"))}if(k&&!l&&D.c.b7(h,new C.bdv())){i=A.J(h).i("C<1>")
+h=A.W(new A.C(h,new C.bdw(j),i),!0,i.i("E.E"))}}j=!1
+if(d==="tour")if(f===!0)j=!(e.a6("l\u1eb7n|c\xe2u c\xe1",!0)!=null||e.a3("snorkel|snorkeling|dive|diving|fishing",!0)!=null)
+if(j){j=A.J(h).i("C<1>")
+w=A.W(new A.C(h,new C.bdx(),j),!0,j.i("E.E"))
 if(w.length!==0)h=w}j=A.a([],x.d)
-i=C.um.h(0,d)
-if(i==null)i=C.tV
+i=B.uF.h(0,d)
+if(i==null)i=B.ua
 v=i.length
 u=0
 for(;u<v;++u){t=i[u]
 s=t.a
 r=s[4]
 s=s[0]
-if(e.an(r,!0)!=null||e.am(s,!0)!=null)j.push(t)}q=A.a([],x.s)
+if(e.a6(r,!0)!=null||e.a3(s,!0)!=null)j.push(t)}q=A.a([],x.s)
 for(i=j.length,u=0;u<j.length;j.length===i||(0,A.z)(j),++u){t=j[u]
-v=A.K(h).i("D<1>")
-p=A.W(new A.D(h,new B.bcL(t),v),!0,v.i("C.E"))
+v=A.J(h).i("C<1>")
+p=A.W(new A.C(h,new C.bdy(t),v),!0,v.i("E.E"))
 if(p.length===0){v=t.a
 s=v[1]
 v=v[2]
-q.push($.c().a===D.b?v:s)}else h=p}if(d==="eat")if(e.an("khuya|\u0103n khuya|\u0111\xeam khuya",!0)!=null||e.am("late night|midnight",!0)!=null)o=1320
-else{if(e.an("s\xe1ng|\u0103n s\xe1ng|b\u1eefa s\xe1ng|bu\u1ed5i s\xe1ng",!0)!=null||e.am("breakfast|morning",!0)!=null)i=420
-else if(e.an("tr\u01b0a|\u0103n tr\u01b0a|bu\u1ed5i tr\u01b0a",!0)!=null||e.am("lunch|noon",!0)!=null)i=720
-else i=e.an("t\u1ed1i|\u0103n t\u1ed1i|bu\u1ed5i t\u1ed1i|t\u1ed1i nay",!0)!=null||e.am("dinner|tonight|evening",!0)!=null?1140:null
+q.push($.d().a===D.b?v:s)}else h=p}if(d==="eat")if(e.a6("khuya|\u0103n khuya|\u0111\xeam khuya",!0)!=null||e.a3("late night|midnight",!0)!=null)o=1320
+else{if(e.a6("s\xe1ng|\u0103n s\xe1ng|b\u1eefa s\xe1ng|bu\u1ed5i s\xe1ng",!0)!=null||e.a3("breakfast|morning",!0)!=null)i=420
+else if(e.a6("tr\u01b0a|\u0103n tr\u01b0a|bu\u1ed5i tr\u01b0a",!0)!=null||e.a3("lunch|noon",!0)!=null)i=720
+else i=e.a6("t\u1ed1i|\u0103n t\u1ed1i|bu\u1ed5i t\u1ed1i|t\u1ed1i nay",!0)!=null||e.a3("dinner|tonight|evening",!0)!=null?1140:null
 o=i}else o=null
-if(o!=null){i=A.K(h).i("D<1>")
-n=A.W(new A.D(h,new B.bcM(o),i),!0,i.i("C.E"))
-if(n.length===0){if(o<600)i=$.c().a===D.b?"open early in the morning":"m\u1edf c\u1eeda bu\u1ed5i s\xe1ng s\u1edbm"
-else i=$.c().a===D.b?"open at that time":"m\u1edf c\u1eeda l\xfac \u0111\xf3"
-q.push(i)}else h=n}if(g!=null){i=A.K(h).i("D<1>")
-h=A.W(new A.D(h,new B.bcN(g),i),!0,i.i("C.E"))}return new A.abL([h,o,q,j])},
-bRR(d){var w=d.x,v=w.length!==0
-if(v&&!D.d.a6(w,"["))if(v&&!D.d.a6(w,"["))w=A.k7(w)
-else w=$.c().a===D.b?"Price unavailable":"Ch\u01b0a c\xf3 th\xf4ng tin gi\xe1"
-else w=$.c().a===D.b?"no price yet":"ch\u01b0a c\xf3 gi\xe1"
+if(o!=null){i=A.J(h).i("C<1>")
+n=A.W(new A.C(h,new C.bdz(o),i),!0,i.i("E.E"))
+if(n.length===0){if(o<600)i=$.d().a===D.b?"open early in the morning":"m\u1edf c\u1eeda bu\u1ed5i s\xe1ng s\u1edbm"
+else i=$.d().a===D.b?"open at that time":"m\u1edf c\u1eeda l\xfac \u0111\xf3"
+q.push(i)}else h=n}if(g!=null){i=A.J(h).i("C<1>")
+h=A.W(new A.C(h,new C.bdA(g),i),!0,i.i("E.E"))}return new A.ac0([h,o,q,j])},
+bT5(d){var w=d.x,v=w.length!==0
+if(v&&!D.d.a7(w,"["))if(v&&!D.d.a7(w,"["))w=A.kc(w)
+else w=$.d().a===D.b?"Price unavailable":"Ch\u01b0a c\xf3 th\xf4ng tin gi\xe1"
+else w=$.d().a===D.b?"no price yet":"ch\u01b0a c\xf3 gi\xe1"
 w=A.a([w],x.s)
 v=d.f
-if(v.length!==0&&!D.d.a6(v,"["))w.push(($.c().a===D.b?"phone":"\u0110T")+" "+v)
-if(d.ho(new A.an(Date.now(),0,!1))===D.i8){v=d.ho(new A.an(Date.now(),0,!1))
+if(v.length!==0&&!D.d.a7(v,"["))w.push(($.d().a===D.b?"phone":"\u0110T")+" "+v)
+if(d.h9(new A.ak(Date.now(),0,!1))===D.ic){v=d.h9(new A.ak(Date.now(),0,!1))
 v.toString
-w.push(A.GK(v,d.c).toLowerCase())}return"\u2022 "+A.aY(d.b)+": "+D.c.P(w,", ")},
-VN(c7,c8,c9){var w,v,u,t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,a0,a1,a2,a3,a4,a5,a6,a7,a8,a9,b0,b1,b2,b3,b4,b5,b6=null,b7="kh\xe1ch s\u1ea1n",b8="homestay|homestays",b9="places to eat",c0="Ch\u01b0a c\xf3 th\xf4ng tin gi\xe1",c1="Price unavailable",c2={},c3=c9==null?B.ah6(c8):c9,c4=c8.an(b7,!0)!=null||c8.am("hotel|hotels",!0)!=null,c5=c8.an(b8,!0)!=null||c8.am(b8,!0)!=null,c6=c8.an("c\xe0 ph\xea|cafe|caf\xea|tr\xe0 s\u1eefa|sinh t\u1ed1|qu\xe1n n\u01b0\u1edbc",!0)!=null||c8.am("coffee|cafe|cafes|bubble tea|smoothie",!0)!=null
+w.push(A.GU(v,d.c).toLowerCase())}return"\u2022 "+A.aW(d.b)+": "+D.c.L(w,", ")},
+VY(c7,c8,c9){var w,v,u,t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,a0,a1,a2,a3,a4,a5,a6,a7,a8,a9,b0,b1,b2,b3,b4,b5,b6=null,b7="kh\xe1ch s\u1ea1n",b8="homestay|homestays",b9="places to eat",c0="Ch\u01b0a c\xf3 th\xf4ng tin gi\xe1",c1="Price unavailable",c2={},c3=c9==null?C.aho(c8):c9,c4=c8.a6(b7,!0)!=null||c8.a3("hotel|hotels",!0)!=null,c5=c8.a6(b8,!0)!=null||c8.a3(b8,!0)!=null,c6=c8.a6("c\xe0 ph\xea|cafe|caf\xea|tr\xe0 s\u1eefa|sinh t\u1ed1|qu\xe1n n\u01b0\u1edbc",!0)!=null||c8.a3("coffee|cafe|cafes|bubble tea|smoothie",!0)!=null
 $label0$0:{w="stay"===c7
-if(w){if(c4&&!c5){v=$.c()
+if(w){if(c4&&!c5){v=$.d()
 u=v.a===D.b?"hotels":b7
 t=u
 u=v
-v=t}else{v=$.c()
+v=t}else{v=$.d()
 u=v.a===D.b?"stays":"n\u01a1i \u1edf"
 t=u
 u=v
-v=t}v=new A.d(v,u.a===D.b?"places to stay":"ch\u1ed7 \u1edf")
-break $label0$0}if("eat"===c7){if(c6){v=$.c()
+v=t}v=new A.c(v,u.a===D.b?"places to stay":"ch\u1ed7 \u1edf")
+break $label0$0}if("eat"===c7){if(c6){v=$.d()
 u=v.a===D.b?"places":"qu\xe1n"
 t=u
 u=v
-v=t}else{v=$.c()
+v=t}else{v=$.d()
 u=v.a===D.b?b9:"qu\xe1n \u0103n"
 t=u
 u=v
-v=t}v=new A.d(v,u.a===D.b?b9:"qu\xe1n \u0103n")
-break $label0$0}if("bike"===c7){v=$.c().a===D.b
+v=t}v=new A.c(v,u.a===D.b?b9:"qu\xe1n \u0103n")
+break $label0$0}if("bike"===c7){v=$.d().a===D.b
 u=v?"rentals":"ch\u1ed7 thu\xea xe"
-u=new A.d(u,v?"motorbike rental":"thu\xea xe m\xe1y")
+u=new A.c(u,v?"motorbike rental":"thu\xea xe m\xe1y")
 v=u
-break $label0$0}v=C.aJM
+break $label0$0}v=B.aNZ
 break $label0$0}s=v.a
 r=v.b
-if($.c().a===D.b){$label1$1:{if(w&&c3===!0){v=C.a72
+if($.d().a===D.b){$label1$1:{if(w&&c3===!0){v=B.a7G
 break $label1$1}q="eat"===c7
-if(q&&c3===!0){v=C.aor
-break $label1$1}if(w){v=C.ahI
-break $label1$1}if(q){v=C.aoV
-break $label1$1}if("bike"===c7){v=C.aeo
-break $label1$1}v=C.aoJ
-break $label1$1}p=v}else{$label2$2:{if(w&&c3===!0){v=C.aim
+if(q&&c3===!0){v=B.aqB
+break $label1$1}if(w){v=B.aj6
+break $label1$1}if(q){v=B.ar9
+break $label1$1}if("bike"===c7){v=B.afB
+break $label1$1}v=B.aqV
+break $label1$1}p=v}else{$label2$2:{if(w&&c3===!0){v=B.ajS
 break $label2$2}o="eat"===c7
-if(o&&c3===!0){v=C.a8K
-break $label2$2}if(w){v=C.anH
-break $label2$2}if(o){v=C.ahG
-break $label2$2}if("bike"===c7){v=C.ao_
-break $label2$2}v=C.aes
-break $label2$2}p=v}v=B.ah0(c7,c8,c3,b6).a
+if(o&&c3===!0){v=B.a9n
+break $label2$2}if(w){v=B.apN
+break $label2$2}if(o){v=B.aj4
+break $label2$2}if("bike"===c7){v=B.aq6
+break $label2$2}v=B.afG
+break $label2$2}p=v}v=C.ahi(c7,c8,c3,b6).a
 n=v[0]
 c2.a=null
 u=v[3]
 m=v[2]
 c2.a=v[1]
-l=c8.an("r\u1ebb|r\u1ebb nh\u1ea5t|gi\xe1 r\u1ebb|gi\xe1 m\u1ec1m|b\xecnh d\xe2n|ti\u1ebft ki\u1ec7m|gi\xe1 th\u1ea5p",!0)!=null||c8.am("cheap|cheapest|budget|affordable|inexpensive",!0)!=null
+l=c8.a6("r\u1ebb|r\u1ebb nh\u1ea5t|gi\xe1 r\u1ebb|gi\xe1 m\u1ec1m|b\xecnh d\xe2n|ti\u1ebft ki\u1ec7m|gi\xe1 th\u1ea5p",!0)!=null||c8.a3("cheap|cheapest|budget|affordable|inexpensive",!0)!=null
 v=!l
-k=!v||c8.an("gi\xe1|bao nhi\xeau|bao nhi\xeau ti\u1ec1n|chi ph\xed",!0)!=null||c8.am("price|prices|how much|cost|costs",!0)!=null
+k=!v||c8.a6("gi\xe1|bao nhi\xeau|bao nhi\xeau ti\u1ec1n|chi ph\xed",!0)!=null||c8.a3("price|prices|how much|cost|costs",!0)!=null
 j=x.S
 i=A.F(x.N,j)
-for(h=A.cY(n,0,x.J),g=J.aj(h.a),h=h.b,f=new A.cJ(g,h);f.q();){e=f.c
-e=e>=0?new A.d(h+e,g.gE()):A.a1(A.b7())
-i.p(0,e.b.a,e.a)}D.c.c5(n,new B.bfg(l,k,i))
+for(h=A.cU(n,0,x.J),g=J.ai(h.a),h=h.b,f=new A.cC(g,h);f.q();){e=f.c
+e=e>=0?new A.c(h+e,g.gE()):A.a2(A.b5())
+i.p(0,e.b.a,e.a)}D.c.c0(n,new C.bg6(l,k,i))
 if(n.length===0){v=c3===!0
 u="App ch\u01b0a c\xf3 "+s
 m="The app has no "+s
 if(v){u+=" n\xe0o tr\xean \u0110\u1ea3o B\xe9. B\u1ea1n h\u1ecfi n\u01a1i b\u1ea1n \u1edf ho\u1eb7c ng\u01b0\u1eddi \u0111\xf3n \u1edf b\u1ebfn \u0111\u1ec3 \u0111\u01b0\u1ee3c gi\u1edbi thi\u1ec7u."
 m+=" on \u0110\u1ea3o B\xe9 yet. Ask the place where you are staying or the people at the pier."
-if($.c().a===D.b)u=m}else{u+=" n\xe0o nh\u01b0 b\u1ea1n h\u1ecfi. B\u1ea1n xem danh s\xe1ch \u0111\u1ea7y \u0111\u1ee7, ho\u1eb7c h\u1ecfi n\u01a1i b\u1ea1n \u1edf \u0111\u1ec3 \u0111\u01b0\u1ee3c gi\u1edbi thi\u1ec7u."
+if($.d().a===D.b)u=m}else{u+=" n\xe0o nh\u01b0 b\u1ea1n h\u1ecfi. B\u1ea1n xem danh s\xe1ch \u0111\u1ea7y \u0111\u1ee7, ho\u1eb7c h\u1ecfi n\u01a1i b\u1ea1n \u1edf \u0111\u1ec3 \u0111\u01b0\u1ee3c gi\u1edbi thi\u1ec7u."
 m+=" like that yet. See the full list, or ask the place where you are staying."
-if($.c().a===D.b)u=m}return new B.c8(u,b6,B.GV(c7,v?b6:c3),D.p,C.ak,p,r,b6,b6)}d=(!v||k)&&D.c.b7(n,new B.bfh())?new A.D(n,new B.bfi(),A.K(n).i("D<1>")).gF(0):0
+if($.d().a===D.b)u=m}return new C.bH(u,b6,C.H2(c7,v?b6:c3),D.p,B.a1,p,r,b6,b6)}d=(!v||k)&&D.c.b7(n,new C.bg7())?new A.C(n,new C.bg8(),A.J(n).i("C<1>")).gF(0):0
 v=d>0
-if(v){i=A.K(n).i("D<1>")
-n=A.W(new A.D(n,new B.bfj(),i),!0,i.i("C.E"))}a0=A.cz(n,0,A.da(5,"count",j),A.K(n).c).cV(0)
+if(v){i=A.J(n).i("C<1>")
+n=A.W(new A.C(n,new C.bg9(),i),!0,i.i("E.E"))}a0=A.ca(n,0,A.cP(5,"count",j),A.J(n).c).cq(0)
 if(c3==null||c7==="bike")a1=""
 else{j=c3?" tr\xean \u0110\u1ea3o B\xe9":" tr\xean \u0110\u1ea3o L\u1edbn"
 i=c3?" on \u0110\u1ea3o B\xe9":" on the main island"
-a1=$.c().a===D.b?i:j}j=x.s
+a1=$.d().a===D.b?i:j}j=x.s
 i=A.a([],j)
 for(h=u.length,a2=0;a2<u.length;u.length===h||(0,A.z)(u),++a2){g=u[a2].a
 f=g[1]
 e=g[2]
-a3=$.c()
+a3=$.d()
 if(!D.c.n(m,a3.a===D.b?e:f)){f=g[1]
 g=g[2]
-i.push(a3.a===D.b?g:f)}}a4=D.c.P(i,", ")
-u=A.K(a0)
-i=u.i("D<1>")
-a5=A.W(new A.D(a0,new B.bfk(),i),!0,i.i("C.E"))
-if(m.length!==0){a6="M\xecnh ch\u01b0a th\u1ea5y "+s+" n\xe0o"+a1+" ghi l\xe0 "+D.c.P(m,", ")+". B\u1ea1n xem c\xe1c n\u01a1i n\xe0y:"
-a7="I do not see any "+s+a1+" listed "+D.c.P(m,", ")+". You can look at these:"
-m=$.c()
+i.push(a3.a===D.b?g:f)}}a4=D.c.L(i,", ")
+u=A.J(a0)
+i=u.i("C<1>")
+a5=A.W(new A.C(a0,new C.bga(),i),!0,i.i("E.E"))
+if(m.length!==0){a6="M\xecnh ch\u01b0a th\u1ea5y "+s+" n\xe0o"+a1+" ghi l\xe0 "+D.c.L(m,", ")+". B\u1ea1n xem c\xe1c n\u01a1i n\xe0y:"
+a7="I do not see any "+s+a1+" listed "+D.c.L(m,", ")+". You can look at these:"
+m=$.d()
 if(m.a===D.b)a6=a7}else if(l&&a5.length!==0){m=D.c.gN(a5).x
-if(m.length!==0&&!D.d.a6(m,"["))m=A.k7(m)
-else m=$.c().a===D.b?c1:c0
-a6="Gi\xe1 th\u1ea5p nh\u1ea5t ghi trong app l\xe0 "+m+", \u1edf "+A.aY(D.c.gN(a5).b)+"."
+if(m.length!==0&&!D.d.a7(m,"["))m=A.kc(m)
+else m=$.d().a===D.b?c1:c0
+a6="Gi\xe1 th\u1ea5p nh\u1ea5t ghi trong app l\xe0 "+m+", \u1edf "+A.aW(D.c.gN(a5).b)+"."
 m=D.c.gN(a5).x
-if(m.length!==0&&!D.d.a6(m,"["))m=A.k7(m)
-else m=$.c().a===D.b?c1:c0
-a7="The lowest price in the app is "+m+", at "+A.aY(D.c.gN(a5).b)+"."
-m=$.c()
-if(m.a===D.b)a6=a7}else if(k&&a5.length!==0){a8=D.c.gN(a5).gW8()
+if(m.length!==0&&!D.d.a7(m,"["))m=A.kc(m)
+else m=$.d().a===D.b?c1:c0
+a7="The lowest price in the app is "+m+", at "+A.aW(D.c.gN(a5).b)+"."
+m=$.d()
+if(m.a===D.b)a6=a7}else if(k&&a5.length!==0){a8=D.c.gN(a5).gWc()
 m=A.a([],x.T)
 for(i=a5.length,a2=0;a2<a5.length;a5.length===i||(0,A.z)(a5),++a2){a9=a5[a2]
-if(a9.gW8()===a8)m.push(A.mU(a9.x))}i=x.g
-b0=A.W(new A.iQ(m,i),!0,i.i("C.E"))
-i=A.K(b0).i("a0<1,l>")
-b1=new A.a0(b0,new B.bfl(),i).dk(0,new B.bfm())
-b2=new A.a0(b0,new B.bfn(),i).dk(0,new B.bfo())
-i=new B.bfq()
+if(a9.gWc()===a8)m.push(A.lN(a9.x))}i=x.g
+b0=A.W(new A.iU(m,i),!0,i.i("E.E"))
+i=A.J(b0).i("a0<1,k>")
+b1=new A.a0(b0,new C.bgb(),i).dl(0,new C.bgc())
+b2=new A.a0(b0,new C.bgd(),i).dl(0,new C.bge())
+i=new C.bgg()
 m=b1===b2?"":A.j(i.$1(b1))+" \u2013 "
-b3=A.k7(m+A.j(i.$1(b2))+"\u0111 / "+a8)
+b3=A.kc(m+A.j(i.$1(b2))+"\u0111 / "+a8)
 if(a1.length===0){m="Gi\xe1 ghi trong app: "+b3+"."
 i="Prices in the app: "+b3+"."
-h=$.c()
+h=$.d()
 a6=h.a===D.b?i:m
 m=h}else{m="Gi\xe1 "+s+a1+" ghi trong app: "+b3+"."
 i="Prices"+a1+" in the app: "+b3+"."
-h=$.c()
+h=$.d()
 a6=h.a===D.b?i:m
 m=h}}else{m=s[0]
-i=D.d.bV(s,1)
+i=D.d.bT(s,1)
 h=a4.length!==0
 if(h)g=" "+a4
 else{g=c2.a
@@ -1414,9 +2200,9 @@ g=g!=null?" m\u1edf c\u1eeda l\xfac \u0111\xf3":" c\xf3 trong app"}a6=m.toUpperC
 if(h)h=" "+a4
 else{h=c2.a
 h=h!=null?" open at that time":" in the app"}a7=m.toUpperCase()+i+a1+h+":"
-m=$.c()
+m=$.d()
 if(m.a===D.b)a6=a7}b4=n.length-a0.length
-u=new A.a0(a0,new B.bfp(c2),u.i("a0<1,h>")).P(0,"\n")
+u=new A.a0(a0,new C.bgf(c2),u.i("a0<1,h>")).L(0,"\n")
 if(b4>0){i=""+b4
 h="C\xf2n "+i+" n\u01a1i n\u1eefa trong danh s\xe1ch."
 i+=" more in the full list."
@@ -1426,68 +2212,68 @@ h="C\xf2n "+v+" n\u01a1i ch\u01b0a c\xf3 gi\xe1 trong app, b\u1ea1n g\u1ecdi h\u
 v+=" more without a price in the app yet, please ask them."
 v="\n\n"+(m.a===D.b?v:h)}else v=""
 h=m.a===D.b?y.V:"Gi\xe1 \u0111\u1ec3 tham kh\u1ea3o, n\xean g\u1ecdi h\u1ecfi l\u1ea1i tr\u01b0\u1edbc."
-g=B.GV(c7,c3)
+g=C.H2(c7,c3)
 j=A.a([],j)
-b5=B.bly(c7,c7==="bike"||c7==="tour"?b6:c3)
+b5=C.bmo(c7,c7==="bike"||c7==="tour"?b6:c3)
 if(b5!=null)j.push(b5)
 if(c7==="stay")j.push("/trip/edit")
 f=A.a([],x.n)
-if(a0.length===1){e=D.c.gbU(a0).f
-e=e.length!==0&&!D.d.a6(e,"[")}else e=!1
-if(e){e="G\u1ecdi "+D.c.gbU(a0).f
-a3="Call "+D.c.gbU(a0).f
+if(a0.length===1){e=D.c.gbS(a0).f
+e=e.length!==0&&!D.d.a7(e,"[")}else e=!1
+if(e){e="G\u1ecdi "+D.c.gbS(a0).f
+a3="Call "+D.c.gbS(a0).f
 m=m.a===D.b?a3:e
-f.push(new A.jp(m,D.c.gbU(a0).f))}return new B.c8(a6+"\n\n"+u+i+v,h,g,j,f,p,r,b6,b6)},
-blY(d){var w,v,u,t,s,r,q=A.a([],x.x)
-for(w=x.J,v=0;v<2;++v){u=D.oj[v]
-t=$.bB()
+f.push(new A.hr(m,D.c.gbS(a0).f))}return new C.bH(a6+"\n\n"+u+i+v,h,g,j,f,p,r,b6,b6)},
+bmO(d){var w,v,u,t,s,r,q=A.a([],x.x)
+for(w=x.J,v=0;v<2;++v){u=D.op[v]
+t=$.by()
 s=t.e
-if(s==null){r=A.jc(t.GZ(),!1,w)
+if(s==null){r=A.jg(t.H_(),!1,w)
 r.$flags=3
 t=t.e=r}else t=s
-D.c.u(q,new A.D(t,new B.bgR(d,u),A.K(t).i("D<1>")))}return q},
-bxo(d,e,f,g){var w,v,u=null,t=B.blY(d),s=A.cz(t,0,A.da(5,"count",x.S),A.K(t).c).cV(0),r=t.length===1?A.d6(D.c.gbU(t).a):u,q=new A.a0(s,new B.bgS(),A.K(s).i("a0<1,h>")).P(0,"\n"),p=r==null?"/map?layer="+d:"/map?point="+r.a,o=A.a([],x.n)
-if(s.length===1){w=D.c.gbU(s).f
-w=w.length!==0&&!D.d.a6(w,"[")}else w=!1
-if(w){w="G\u1ecdi "+D.c.gbU(s).f
-v="Call "+D.c.gbU(s).f
-if($.c().a===D.b)w=v
-o.push(new A.jp(w,D.c.gbU(s).f))}return new B.c8(e+"\n\n"+q,g,p,D.p,o,f,u,u,u)},
-bQH(){var w,v=null,u=$.c(),t=A.a([u.a===D.b?"Where can I rent a motorbike?":"Thu\xea xe m\xe1y \u1edf \u0111\xe2u?"],x.s),s=B.blY("fuel")
-if(s.length>1||D.c.b7(s,new B.bd0())){u=u.a===D.b
+D.c.u(q,new A.C(t,new C.bhI(d,u),A.J(t).i("C<1>")))}return q},
+byo(d,e,f,g){var w,v,u=null,t=C.bmO(d),s=A.ca(t,0,A.cP(5,"count",x.S),A.J(t).c).cq(0),r=t.length===1?A.d8(D.c.gbS(t).a):u,q=new A.a0(s,new C.bhJ(),A.J(s).i("a0<1,h>")).L(0,"\n"),p=r==null?"/map?layer="+d:"/map?point="+r.a,o=A.a([],x.n)
+if(s.length===1){w=D.c.gbS(s).f
+w=w.length!==0&&!D.d.a7(w,"[")}else w=!1
+if(w){w="G\u1ecdi "+D.c.gbS(s).f
+v="Call "+D.c.gbS(s).f
+if($.d().a===D.b)w=v
+o.push(new A.hr(w,D.c.gbS(s).f))}return new C.bH(e+"\n\n"+q,g,p,D.p,o,f,u,u,u)},
+bRT(){var w,v=null,u=$.d(),t=A.a([u.a===D.b?"Where can I rent a motorbike?":"Thu\xea xe m\xe1y \u1edf \u0111\xe2u?"],x.s),s=C.bmO("fuel")
+if(s.length>1||D.c.b7(s,new C.bdO())){u=u.a===D.b
 w=u?"Fuel stations in the app:":"Tr\u1ea1m x\u0103ng c\xf3 trong app:"
-return B.bxo("fuel",w,t,u?"Fill up before you ride around the island.":"N\xean \u0111\u1ed5 \u0111\u1ee7 x\u0103ng tr\u01b0\u1edbc khi \u0111i v\xf2ng \u0111\u1ea3o.")}return new B.c8(u.a===D.b?"There is a fuel station on the main island, by the junction northeast of H\xf2n Vung mountain. Fill up before you ride around the island.":"C\xf3 c\xe2y x\u0103ng tr\xean \u0110\u1ea3o L\u1edbn, c\u1ea1nh ng\xe3 ba ph\xeda \u0111\xf4ng b\u1eafc n\xfai H\xf2n Vung. N\xean \u0111\u1ed5 \u0111\u1ee7 x\u0103ng tr\u01b0\u1edbc khi \u0111i v\xf2ng \u0111\u1ea3o.",v,"/map?point=util_fuel",D.p,C.ak,t,v,v,v)},
-GX(d){var w,v,u,t,s,r,q,p,o,n,m,l,k,j,i,h
-for(w=$.bB().gbM(),v=w.length,u=x.N,t=null,s=0,r=0;r<v;++r){q=w[r]
+return C.byo("fuel",w,t,u?"Fill up before you ride around the island.":"N\xean \u0111\u1ed5 \u0111\u1ee7 x\u0103ng tr\u01b0\u1edbc khi \u0111i v\xf2ng \u0111\u1ea3o.")}return new C.bH(u.a===D.b?"There is a fuel station on the main island, by the junction northeast of H\xf2n Vung mountain. Fill up before you ride around the island.":"C\xf3 c\xe2y x\u0103ng tr\xean \u0110\u1ea3o L\u1edbn, c\u1ea1nh ng\xe3 ba ph\xeda \u0111\xf4ng b\u1eafc n\xfai H\xf2n Vung. N\xean \u0111\u1ed5 \u0111\u1ee7 x\u0103ng tr\u01b0\u1edbc khi \u0111i v\xf2ng \u0111\u1ea3o.",v,"/map?point=util_fuel",D.p,B.a1,t,v,v,v)},
+H4(d){var w,v,u,t,s,r,q,p,o,n,m,l,k,j,i,h
+for(w=$.by().gbI(),v=w.length,u=x.N,t=null,s=0,r=0;r<v;++r){q=w[r]
 p=q.b
-if($.c().a===D.b){o=D.ai.h(0,p)
+if($.d().a===D.b){o=D.ah.h(0,p)
 if(o==null)o=p}else o=p
-o=A.dt([p,o],u)
+o=A.du([p,o],u)
 p=o.$ti
-n=new A.jo(o,o.r,p.i("jo<1>"))
+n=new A.js(o,o.r,p.i("js<1>"))
 n.c=o.e
 p=p.c
 for(;n.q();){o=n.d
 if(o==null)o=p.a(o)
-o=D.d.iX(o.toLowerCase(),A.a7("[^0-9a-z\xe0-\u1ef9\u0111]+",!0,!1,!1))
-m=A.K(o).i("D<1>")
-l=A.W(new A.D(o,new B.bfa(),m),!0,m.i("C.E"))
-m=A.K(l)
-o=m.i("D<1>")
-k=A.W(new A.D(l,new B.bfb(),o),!0,o.i("C.E"))
+o=D.d.iY(o.toLowerCase(),A.a7("[^0-9a-z\xe0-\u1ef9\u0111]+",!0,!1,!1))
+m=A.J(o).i("C<1>")
+l=A.W(new A.C(o,new C.bg0(),m),!0,m.i("E.E"))
+m=A.J(l)
+o=m.i("C<1>")
+k=A.W(new A.C(l,new C.bg1(),o),!0,o.i("E.E"))
 o=k.length
 if(o===0)continue
-if(o===1&&J.bO(D.c.gbU(k))<5){o=D.c.eH(l,D.c.gbU(k))-1<0?0:D.c.eH(l,D.c.gbU(k))-1
-j=new A.eD(l,o,null,m.i("eD<1>"))
-j.k7(l,o,null,m.c)
-i=j.iS(0,2).P(0," ")}else i=D.c.P(k," ")
+if(o===1&&J.bQ(D.c.gbS(k))<5){o=D.c.eH(l,D.c.gbS(k))-1<0?0:D.c.eH(l,D.c.gbS(k))-1
+j=new A.eF(l,o,null,m.i("eF<1>"))
+j.ka(l,o,null,m.c)
+i=j.iT(0,2).L(0," ")}else i=D.c.L(k," ")
 h=i.length
-if(h>s)o=d.an(i,!0)!=null||d.am(A.ft(i),!0)!=null
+if(h>s)o=d.a6(i,!0)!=null||d.a3(A.fg(i),!0)!=null
 else o=!1
 if(o){s=h
 t=q}}}return t},
-bRT(a2,a3){var w,v,u,t,s,r,q,p,o,n,m,l,k,j=A.aY(a2.b),i=a2.ho(new A.an(Date.now(),0,!1)),h=a3.an("s\u1ed1 \u0111i\u1ec7n tho\u1ea1i|\u0111i\u1ec7n tho\u1ea1i|li\xean h\u1ec7|g\u1ecdi|s\u1ed1|zalo|hotline",!0)!=null||a3.am("phone|phone number|number|contact|call",!0)!=null,g=a3.an("m\u1edf c\u1eeda|\u0111\xf3ng c\u1eeda|m\u1ea5y gi\u1edd|gi\u1edd|c\xf2n m\u1edf",!0)!=null||a3.am("open|close|closed|opening hours|hours|what time",!0)!=null,f=a3.an("gi\xe1|bao nhi\xeau|bao nhi\xeau ti\u1ec1n|ti\u1ec1n",!0)!=null||a3.am("price|prices|how much|cost",!0)!=null,e=$.c().a===D.b?"not in the app yet":"ch\u01b0a c\xf3 trong app",d=A.a([],x.d),a0=a2.c,a1=C.um.h(0,a0)
-if(a1==null)a1=C.tV
+bT7(a2,a3){var w,v,u,t,s,r,q,p,o,n,m,l,k,j=A.aW(a2.b),i=a2.h9(new A.ak(Date.now(),0,!1)),h=a3.a6("s\u1ed1 \u0111i\u1ec7n tho\u1ea1i|\u0111i\u1ec7n tho\u1ea1i|li\xean h\u1ec7|g\u1ecdi|s\u1ed1|zalo|hotline",!0)!=null||a3.a3("phone|phone number|number|contact|call",!0)!=null,g=a3.a6("m\u1edf c\u1eeda|\u0111\xf3ng c\u1eeda|m\u1ea5y gi\u1edd|gi\u1edd|c\xf2n m\u1edf",!0)!=null||a3.a3("open|close|closed|opening hours|hours|what time",!0)!=null,f=a3.a6("gi\xe1|bao nhi\xeau|bao nhi\xeau ti\u1ec1n|ti\u1ec1n",!0)!=null||a3.a3("price|prices|how much|cost",!0)!=null,e=$.d().a===D.b?"not in the app yet":"ch\u01b0a c\xf3 trong app",d=A.a([],x.d),a0=a2.c,a1=B.uF.h(0,a0)
+if(a1==null)a1=B.ua
 w=a1.length
 v=a0==="eat"
 u=0
@@ -1495,45 +2281,45 @@ for(;u<w;++u){t=a1[u]
 s=t.a
 r=s[4]
 q=s[0]
-if(a3.an(r,!0)!=null||a3.am(q,!0)!=null)s=!(v&&D.d.a6(s[4],"h\u1ea3i s\u1ea3n"))
+if(a3.a6(r,!0)!=null||a3.a3(q,!0)!=null)s=!(v&&D.d.a7(s[4],"h\u1ea3i s\u1ea3n"))
 else s=!1
-if(s)d.push(t)}if(d.length===0)p=h||g||f||a2.r.length===0?"":a2.vY(a2.r)+"\n\n"
-else p=new A.a0(d,new B.bfc(a2),x.c4).P(0," ")+"\n\n"
-d=$.c()
+if(s)d.push(t)}if(d.length===0)p=h||g||f||a2.r.length===0?"":a2.w_(a2.r)+"\n\n"
+else p=new A.a0(d,new C.bg2(a2),x.c4).L(0," ")+"\n\n"
+d=$.d()
 a1=d.a===D.b?"Phone":"\u0110i\u1ec7n tho\u1ea1i"
 w=a2.f
 v=w.length!==0
-s=v&&!D.d.a6(w,"[")?w:e
-s=A.a([new A.d(h,a1+": "+s)],x.A)
+s=v&&!D.d.a7(w,"[")?w:e
+s=A.a([new A.c(h,a1+": "+s)],x.A)
 if(!D.c.n(D.bT,a0)){a1=d.a===D.b
 r=a1?"Guide price":"Gi\xe1 tham kh\u1ea3o"
 q=a2.x
 o=q.length!==0
-if(o&&!D.d.a6(q,"["))if(o&&!D.d.a6(q,"["))a1=A.k7(q)
+if(o&&!D.d.a7(q,"["))if(o&&!D.d.a7(q,"["))a1=A.kc(q)
 else a1=a1?"Price unavailable":"Ch\u01b0a c\xf3 th\xf4ng tin gi\xe1"
 else a1=e
-s.push(new A.d(f,r+": "+a1))}a1=d.a===D.b?"Hours":"Gi\u1edd"
+s.push(new A.c(f,r+": "+a1))}a1=d.a===D.b?"Hours":"Gi\u1edd"
 r=a2.y
-r=r.length!==0&&!D.d.a6(r,"[")?a2.gmq():e
-s.push(new A.d(g,a1+": "+r))
+r=r.length!==0&&!D.d.a7(r,"[")?a2.gmr():e
+s.push(new A.c(g,a1+": "+r))
 a1=d.a===D.b?"Address":"\u0110\u1ecba ch\u1ec9"
-s.push(new A.d(!1,a1+": "+A.aY(a2.e)))
+s.push(new A.c(!1,a1+": "+A.aW(a2.e)))
 a1=x.a5
-r=A.W(new A.D(s,new B.bfd(),a1),!0,x.e)
-D.c.u(r,new A.D(s,new B.bfe(),a1))
-a1=i==null?"":" ("+A.GK(i,a0).toLowerCase()+")"
-r=new A.a0(r,new B.bff(),A.K(r).i("a0<1,h>")).P(0,"\n")
+r=A.W(new A.C(s,new C.bg3(),a1),!0,x.as)
+D.c.u(r,new A.C(s,new C.bg4(),a1))
+a1=i==null?"":" ("+A.GU(i,a0).toLowerCase()+")"
+r=new A.a0(r,new C.bg5(),A.J(r).i("a0<1,h>")).L(0,"\n")
 s=d.a===D.b?"Please call to check before you go.":"N\xean g\u1ecdi h\u1ecfi l\u1ea1i tr\u01b0\u1edbc khi \u0111\u1ebfn."
 q=a2.a
 o=x.s
 n=A.a([],o)
-m=A.d6(q)
+m=A.d8(q)
 if(m!=null)n.push("/map?point="+m.a)
 if(a0==="stay")n.push("/trip/edit")
 l=A.a([],x.n)
-if(v&&!D.d.a6(w,"[")){v="G\u1ecdi "+w
+if(v&&!D.d.a7(w,"[")){v="G\u1ecdi "+w
 k="Call "+w
-l.push(new A.jp(d.a===D.b?k:v,w))}if(d.a===D.b){$label0$0:{if("stay"===a0){d="Places to stay"
+l.push(new A.hr(d.a===D.b?k:v,w))}if(d.a===D.b){$label0$0:{if("stay"===a0){d="Places to stay"
 break $label0$0}if("eat"===a0){d="Places to eat"
 break $label0$0}if("bike"===a0){d="Motorbike rental"
 break $label0$0}if("pharmacy"===a0){d="Emergency numbers"
@@ -1547,45 +2333,45 @@ break $label1$1}if("pharmacy"===a0){d="S\u1ed1 kh\u1ea9n c\u1ea5p"
 break $label1$1}if("fuel"===a0){d="Thu\xea xe m\xe1y \u1edf \u0111\xe2u?"
 break $label1$1}d="Tour kh\xe1c"
 break $label1$1}o=A.a([d,"L\u1ecbch t\xe0u h\xf4m nay"],o)
-d=o}return new B.c8(p+j+a1+":\n\n"+r,s,"/place/"+q,n,l,d,j,null,null)},
-bNU(d){var w,v,u,t,s=A.aA(x.N),r=C.as1.h(0,d.a)
+d=o}return new C.bH(p+j+a1+":\n\n"+r,s,"/place/"+q,n,l,d,j,null,null)},
+bP1(d){var w,v,u,t,s=A.aA(x.N),r=B.auj.h(0,d.a)
 if(r!=null)s.u(0,A.a(r.split("|"),x.s))
 w=d.b
 s.H(0,w.toLowerCase())
-s.H(0,D.d.fd(w.toLowerCase(),A.a7("^(n\xfai|m\u1ed9 v\xe0 nh\xe0 th\u1edd|m\u1ed9 v\xe0 \u0111\u1ec1n th\u1edd) ",!0,!1,!1),""))
-s.H(0,A.ft(D.c.gN(d.CW.a.split(" ("))))
+s.H(0,D.d.ff(w.toLowerCase(),A.a7("^(n\xfai|m\u1ed9 v\xe0 nh\xe0 th\u1edd|m\u1ed9 v\xe0 \u0111\u1ec1n th\u1edd) ",!0,!1,!1),""))
+s.H(0,A.fg(D.c.gN(d.CW.a.split(" ("))))
 for(w=d.ch,v=w.length,u=0;u<v;++u){t=w[u]
-if(!C.aO_.n(0,t))s.H(0,t)}return s.P(0,"|")},
-vS(d){var w,v,u,t,s,r,q,p,o,n,m,l,k,j,i,h,g,f=A.F(x.N,x.B)
-for(w=$.cm().gbM(),v=w.length,u=0;u<v;++u){t=w[u]
+if(!B.aSL.n(0,t))s.H(0,t)}return s.L(0,"|")},
+w_(d){var w,v,u,t,s,r,q,p,o,n,m,l,k,j,i,h,g,f=A.F(x.N,x.B)
+for(w=$.cq().gbI(),v=w.length,u=0;u<v;++u){t=w[u]
 f.p(0,t.a,t)}s=A.a([],x.c)
-r=new B.bda(d,s)
-for(u=0;u<49;++u){q=D.bD[u]
-p=B.bNU(q)
-r.$3(q.a,p,p)}for(w=C.H5.gbJ(),w=w.gV(w);w.q();){v=w.gE()
+r=new C.bdY(d,s)
+for(u=0;u<49;++u){q=D.bF[u]
+p=C.bP1(q)
+r.$3(q.a,p,p)}for(w=B.HG.gbK(),w=w.gV(w);w.q();){v=w.gE()
 o=v.a
-if(f.al(o)){v=v.b
-r.$3(o,v.a,v.b)}}for(w=$.cm().gbM(),v=w.length,u=0;u<v;++u){t=w[u]
+if(f.aj(o)){v=v.b
+r.$3(o,v.a,v.b)}}for(w=$.cq().gbI(),v=w.length,u=0;u<v;++u){t=w[u]
 o=t.a
-if(A.dz(o)==null&&!C.H5.al(o)&&A.VM(t)==null)r.$3(o,t.b,A.ft(t.gdl()))}D.c.c5(s,new B.bd7())
+if(A.dA(o)==null&&!B.HG.aj(o)&&A.VX(t)==null)r.$3(o,t.b,A.fg(t.gdm()))}D.c.c0(s,new C.bdV())
 n=A.aA(x.S)
 m=A.a([],x.i)
-for(w=s.length,v=n.gkq(n),o=x.X,u=0;u<s.length;s.length===w||(0,A.z)(s),++u){l={}
+for(w=s.length,v=n.gkt(n),o=x.X,u=0;u<s.length;s.length===w||(0,A.z)(s),++u){l={}
 k=s[u]
 l.a=null
 l.a=k.a
 j=k.b
 k=A.a([],o)
 for(i=j.b,h=j.a,g=0;g<i;++g)k.push(h+g)
-if(D.c.b7(k,v)||D.c.b7(m,new B.bd8(l)))continue
+if(D.c.b7(k,v)||D.c.b7(m,new C.bdW(l)))continue
 n.u(0,k)
 k=l.a
-m.push(new B.kr(k,A.dz(k),f.h(0,l.a),h,j.c))}D.c.c5(m,new B.bd9())
+m.push(new C.kw(k,A.dA(k),f.h(0,l.a),h,j.c))}D.c.c0(m,new C.bdX())
 return m},
-At(d){return d<1000?""+D.e.aA(d/50)*50+" m":A.i2(d)},
-Au(d){var w=D.h.aZ(d.a,1e6)/60,v=w<1?1:D.e.aA(w),u=$.c().a===D.b?"min":"ph\xfat"
+AA(d){return d<1000?""+D.e.aA(d/50)*50+" m":A.i6(d)},
+AB(d){var w=D.h.aM(d.a,1e6)/60,v=w<1?1:D.e.aA(w),u=$.d().a===D.b?"min":"ph\xfat"
 return""+v+" "+u},
-bkV(d,e){var w,v=null,u=d.c,t=u==null
+blN(d,e){var w,v=null,u=d.c,t=u==null
 if((t?v:u.d)!=null){w=e.c
 w=(w==null?v:w.d)==null||d.goA()!==e.goA()}else w=!0
 if(w)u=v
@@ -1594,70 +2380,70 @@ u.toString
 t=e.c
 t=t==null?v:t.d
 t.toString
-t=A.a05(u,t,D.f5)
+t=A.a0h(u,t,D.f7)
 u=t}return u},
-baO(){var w=$.cm().gbM()
-return new B.kr("sight_cang",null,A.cu(new A.D(w,new B.baP(),A.K(w).i("D<1>"))),0,0)},
-blh(d,e){var w,v,u,t,s,r,q,p,o,n=null,m=$.c(),l=m.a===D.b?C.BH:C.B6
-if(d.goA()!==e.goA()){w=d.geb()+" v\xe0 "+e.geb()+" n\u1eb1m \u1edf hai \u0111\u1ea3o kh\xe1c nhau, ph\u1ea3i \u0111i ca n\xf4. Ca n\xf4 \u0111i t\u1eeb c\u1ea3ng B\u1ebfn \u0110\xecnh."
-v=d.geb()+" and "+e.geb()+" are on two different islands, so you need a boat. Boats leave from B\u1ebfn \u0110\xecnh port."
+bbc(){var w=$.cq().gbI()
+return new C.kw("sight_cang",null,A.cy(new A.C(w,new C.bbd(),A.J(w).i("C<1>"))),0,0)},
+bm7(d,e){var w,v,u,t,s,r,q,p,o,n=null,m=$.d(),l=m.a===D.b?B.Cb:B.Bv
+if(d.goA()!==e.goA()){w=d.ged()+" v\xe0 "+e.ged()+" n\u1eb1m \u1edf hai \u0111\u1ea3o kh\xe1c nhau, ph\u1ea3i \u0111i ca n\xf4. Ca n\xf4 \u0111i t\u1eeb c\u1ea3ng B\u1ebfn \u0110\xecnh."
+v=d.ged()+" and "+e.ged()+" are on two different islands, so you need a boat. Boats leave from B\u1ebfn \u0110\xecnh port."
 m=m.a===D.b?v:w
-return new B.c8(m,n,"/sight/sight_daobe",D.p,C.ak,l,e.geb(),n,n)}u=B.bkV(d,e)
+return new C.bH(m,n,"/sight/sight_daobe",D.p,B.a1,l,e.ged(),n,n)}u=C.blN(d,e)
 if(u==null){w=d.c
 t=(w==null?n:w.d)==null?d:e
-w=t.geb()
+w=t.ged()
 v=t.b
 s=v==null
 if(s)r=""
 else{r=v.d
 q=v.CW.c
 r=" N\u01a1i n\xe0y \u1edf: "+(m.a===D.b?q:r)+"."}r="M\xecnh ch\u01b0a c\xf3 v\u1ecb tr\xed ch\xednh x\xe1c c\u1ee7a "+w+" tr\xean b\u1ea3n \u0111\u1ed3, n\xean ch\u01b0a t\xednh \u0111\u01b0\u1ee3c \u0111\u01b0\u1eddng \u0111i."+r
-w=t.geb()
+w=t.ged()
 if(s)v=""
 else{q=v.d
 v=v.CW.c
 v=" It is here: "+(m.a===D.b?v:q)+"."}v="I do not have the exact position of "+w+" on the map yet, so I cannot work out the way."+v
 m=m.a===D.b?v:r
 w=s?"/map":"/sight/"+t.a
-return new B.c8(m,n,w,D.p,C.ak,l,t.geb(),n,n)}w=d.c
+return new C.bH(m,n,w,D.p,B.a1,l,t.ged(),n,n)}w=d.c
 w=w==null?n:w.d
 w.toString
 v=e.c
 v=v==null?n:v.d
 v.toString
-p=A.a05(w,v,D.pC)
-v=d.geb()
-w=e.geb()
-s=B.At(u.gnh())
-r=B.Au(u.gmm())
+p=A.a0h(w,v,D.pJ)
+v=d.ged()
+w=e.ged()
+s=C.AA(u.gnj())
+r=C.AB(u.gmn())
 q=p!=null
-o=q&&p.gnh()<2500?", \u0111i b\u1ed9 ch\u1eebng "+B.Au(p.gmm()):""
+o=q&&p.gnj()<2500?", \u0111i b\u1ed9 ch\u1eebng "+C.AB(p.gmn()):""
 o="T\u1eeb "+v+" t\u1edbi "+w+" kho\u1ea3ng "+s+" theo \u0111\u01b0\u1eddng tr\xean \u0111\u1ea3o, xe m\xe1y ch\u1ea1y ch\u1eebng "+r+o+"."
-r=B.At(u.gnh())
-s=d.geb()
-w=e.geb()
-v=B.Au(u.gmm())
-q=q&&p.gnh()<2500?" or "+B.Au(p.gmm())+" on foot":""
+r=C.AA(u.gnj())
+s=d.ged()
+w=e.ged()
+v=C.AB(u.gmn())
+q=q&&p.gnj()<2500?" or "+C.AB(p.gmn())+" on foot":""
 q="It is about "+r+" by road from "+s+" to "+w+", around "+v+" by motorbike"+q+"."
 w=m.a===D.b?q:o
-if(u.gyb()>60){v="\u0110o\u1ea1n cu\u1ed1i ph\u1ea3i xu\u1ed1ng xe \u0111i b\u1ed9 ch\u1eebng "+B.At(u.gyb())+"."
-s="You walk the last "+B.At(u.gyb())+" or so."
+if(u.gye()>60){v="\u0110o\u1ea1n cu\u1ed1i ph\u1ea3i xu\u1ed1ng xe \u0111i b\u1ed9 ch\u1eebng "+C.AA(u.gye())+"."
+s="You walk the last "+C.AA(u.gye())+" or so."
 if(m.a===D.b)v=s}else v=n
-s=e.geb()
+s=e.ged()
 m=m.a===D.b?"how far":"bao xa"
-return new B.c8(w,v,"/map?point="+e.a,D.p,C.ak,l,s,m,n)},
-bxs(d){var w,v,u,t,s,r,q,p,o=null,n=d.a
-if(n==="sight_daobe"||n==="port_daobe")return B.bc5(!1)
+return new C.bH(w,v,"/map?point="+e.a,D.p,B.a1,l,s,m,n)},
+bys(d){var w,v,u,t,s,r,q,p,o=null,n=d.a
+if(n==="sight_daobe"||n==="port_daobe")return C.bcU(!1)
 w=d.c
-if((w==null?o:w.d)==null)return B.blh(B.baO(),d)
-v=n==="sight_cang"?o:B.bkV(B.baO(),d)
-if(v==null){w=d.geb()+" c\xf3 tr\xean b\u1ea3n \u0111\u1ed3 c\u1ee7a app."
-u=d.geb()+" is on the map in the app."
-t=$.c()
+if((w==null?o:w.d)==null)return C.bm7(C.bbc(),d)
+v=n==="sight_cang"?o:C.blN(C.bbc(),d)
+if(v==null){w=d.ged()+" c\xf3 tr\xean b\u1ea3n \u0111\u1ed3 c\u1ee7a app."
+u=d.ged()+" is on the map in the app."
+t=$.d()
 if(t.a===D.b)w=u
-u=t}else{w="T\u1eeb c\u1ea3ng B\u1ebfn \u0110\xecnh t\u1edbi "+d.geb()+" kho\u1ea3ng "+B.At(v.gnh())+", xe m\xe1y ch\u1ea1y ch\u1eebng "+B.Au(v.gmm())+"."
-u="From B\u1ebfn \u0110\xecnh port to "+d.geb()+" it is about "+B.At(v.gnh())+", around "+B.Au(v.gmm())+" by motorbike."
-t=$.c()
+u=t}else{w="T\u1eeb c\u1ea3ng B\u1ebfn \u0110\xecnh t\u1edbi "+d.ged()+" kho\u1ea3ng "+C.AA(v.gnj())+", xe m\xe1y ch\u1ea1y ch\u1eebng "+C.AB(v.gmn())+"."
+u="From B\u1ebfn \u0110\xecnh port to "+d.ged()+" it is about "+C.AA(v.gnj())+", around "+C.AB(v.gmn())+" by motorbike."
+t=$.d()
 if(t.a===D.b)w=u
 u=t}t=u.a===D.b
 s=t?'Tap the button below and choose "Directions". The map guides you from where you are and also works offline.':'B\u1ea5m n\xfat b\xean d\u01b0\u1edbi r\u1ed3i ch\u1ecdn "Ch\u1ec9 \u0111\u01b0\u1eddng", b\u1ea3n \u0111\u1ed3 d\u1eabn t\u1eeb ch\u1ed7 b\u1ea1n \u0111ang \u0111\u1ee9ng, m\u1ea5t m\u1ea1ng v\u1eabn d\xf9ng \u0111\u01b0\u1ee3c.'
@@ -1666,103 +2452,109 @@ if(r==null)t=o
 else t=t?r.CW.w:r.ay
 r=A.a([],x.n)
 q=n==="health_center"
-if(q)r.push(B.bl3())
-if(q)r.push(B.bl5())
-q=u.a===D.b?C.aiK:C.ai3
-p=d.geb()
+if(q)r.push(C.ahc())
+if(q)r.push(C.vW())
+q=u.a===D.b?B.BV:B.BR
+p=d.ged()
 u=u.a===D.b?"how do I get to":"\u0111\u01b0\u1eddng \u0111i th\u1ebf n\xe0o"
-return new B.c8(w+" "+s,t,"/map?point="+n,D.p,r,q,p,u,o)},
-bwW(d){var w,v,u,t,s,r,q,p,o,n=d.c,m=n.w
+return new C.bH(w+" "+s,t,"/map?point="+n,D.p,r,q,p,u,o)},
+bxV(d){var w,v,u,t,s,r,q,p,o,n=d.c,m=n.w
 m=m.length!==0?m:""
-w=n.gdl()
-v=D.d.fd(n.grg(),A.a7(" (T\xean ghi theo|The name is from|Name from) OpenStreetMap\\.",!0,!1,!1),"")
+w=n.gdm()
+v=D.d.ff(n.grg(),A.a7(" (T\xean ghi theo|The name is from|Name from) OpenStreetMap\\.",!0,!1,!1),"")
 if(n.x.length===0)u=""
-else{u=$.c().a===D.b?"Hours":"Gi\u1edd m\u1edf c\u1eeda"
-u="\n\n"+u+": "+n.gmq()}t=m.length===0
+else{u=$.d().a===D.b?"Hours":"Gi\u1edd m\u1edf c\u1eeda"
+u="\n\n"+u+": "+n.gmr()}t=m.length===0
 if(t)s=""
-else s="\n\n"+($.c().a===D.b?"Phone":"\u0110i\u1ec7n tho\u1ea1i")+": "+m
+else s="\n\n"+($.d().a===D.b?"Phone":"\u0110i\u1ec7n tho\u1ea1i")+": "+m
 r=n.a
-if(r==="shop_market")q="\n\n"+($.c().a===D.b?"It sells fresh seafood, vegetables, garlic and shallots. Go early and ask local people about the hours.":"Ch\u1ee3 b\xe1n h\u1ea3i s\u1ea3n t\u01b0\u01a1i, rau, t\u1ecfi, h\xe0nh. N\xean \u0111i s\xe1ng s\u1edbm v\xe0 h\u1ecfi ng\u01b0\u1eddi d\xe2n gi\u1edd h\u1ecdp ch\u1ee3.")
+if(r==="shop_market")q="\n\n"+($.d().a===D.b?"It sells fresh seafood, vegetables, garlic and shallots. Go early and ask local people about the hours.":"Ch\u1ee3 b\xe1n h\u1ea3i s\u1ea3n t\u01b0\u01a1i, rau, t\u1ecfi, h\xe0nh. N\xean \u0111i s\xe1ng s\u1edbm v\xe0 h\u1ecfi ng\u01b0\u1eddi d\xe2n gi\u1edd h\u1ecdp ch\u1ee3.")
 else q=""
 p=A.a([],x.n)
-if(r==="health_center")p.push(B.bl3())
+if(r==="health_center")p.push(C.ahc())
 if(!t){t="G\u1ecdi "+m
 o="Call "+m
-p.push(new A.jp($.c().a===D.b?o:t,m))}t=$.c().a===D.b?C.BH:C.B6
-return new B.c8(w+": "+v+u+s+q,null,"/map?point="+r,D.p,p,t,d.geb(),null,null)},
-bl2(d){var w,v,u,t,s,r,q,p,o,n,m,l=$.bW(),k=A.mU(l.bv("boat_fare"))
-if(k==null)return $.c().a===D.b?"The app does not have the fare for the boat alone yet. Ask at the pier or call B\u1ebfn \u0110\xecnh port.":"App ch\u01b0a c\xf3 gi\xe1 v\xe9 ca n\xf4 \u0111i l\u1ebb. B\u1ea1n h\u1ecfi \u1edf b\u1ebfn ho\u1eb7c g\u1ecdi c\u1ea3ng B\u1ebfn \u0110\xecnh."
+p.push(new A.hr($.d().a===D.b?o:t,m))}t=$.d().a===D.b?B.Cb:B.Bv
+return new C.bH(w+": "+v+u+s+q,null,"/map?point="+r,D.p,p,t,d.ged(),null,null)},
+blW(d){var w,v,u,t,s,r,q,p,o,n,m,l=$.bV(),k=A.lN(l.bs("boat_fare"))
+if(k==null)return $.d().a===D.b?"The app does not have the fare for the boat alone yet. Ask at the pier or call B\u1ebfn \u0110\xecnh port.":"App ch\u01b0a c\xf3 gi\xe1 v\xe9 ca n\xf4 \u0111i l\u1ebb. B\u1ea1n h\u1ecfi \u1edf b\u1ebfn ho\u1eb7c g\u1ecdi c\u1ea3ng B\u1ebfn \u0110\xecnh."
 w=d==null?1:d
-v=A.mU(l.bv("boat_return"))
+v=A.lN(l.bs("boat_return"))
 if(v==null){l=k.b
-v=new A.mF(k.a*2,l*2)}l=k.b
+v=new A.mM(k.a*2,l*2)}l=k.b
 u=k.a
 t=l===u
-s=t?A.aX(l):A.aX(l)+" \u2013 "+A.aX(u)
+s=t?A.aY(l):A.aY(l)+" \u2013 "+A.aY(u)
 r=w>1
 q=r?" "+w+" ng\u01b0\u1eddi":""
 p=v.b*w
 o=v.a*w
 n=p===o
-m=n?A.aX(p):A.aX(p)+" \u2013 "+A.aX(o)
+m=n?A.aY(p):A.aY(p)+" \u2013 "+A.aY(o)
 m="V\xe9 ca n\xf4 "+s+" m\u1ed9t ng\u01b0\u1eddi m\u1ed9t l\u01b0\u1ee3t. Kh\u1ee9 h\u1ed3i"+q+": "+m+"."
-l=t?A.aX(l):A.aX(l)+" \u2013 "+A.aX(u)
+l=t?A.aY(l):A.aY(l)+" \u2013 "+A.aY(u)
 u=r?" for "+w+" people":""
-t=n?A.aX(p):A.aX(p)+" \u2013 "+A.aX(o)
+t=n?A.aY(p):A.aY(p)+" \u2013 "+A.aY(o)
 t="The boat is "+l+" per person one way. Return"+u+": "+t+"."
-return $.c().a===D.b?t:m},
-bvV(d){var w,v,u,t,s,r="Ch\u01b0a c\xf3 th\xf4ng tin gi\xe1",q="Price unavailable",p=A.fe("t1")
+return $.d().a===D.b?t:m},
+bwT(d){var w,v,u,t,s,r="Ch\u01b0a c\xf3 th\xf4ng tin gi\xe1",q="Price unavailable",p=A.fh("t1")
 if(p!=null){w=p.x
-w=!(w.length!==0&&!D.d.a6(w,"["))}else w=!0
+w=!(w.length!==0&&!D.d.a7(w,"["))}else w=!0
 if(w)return null
 w=p.b
-v=A.aY(w)
+v=A.aW(w)
 u=p.x
 t=u.length!==0
-if(t&&!D.d.a6(u,"["))s=A.k7(u)
-else s=$.c().a===D.b?q:r
+if(t&&!D.d.a7(u,"["))s=A.kc(u)
+else s=$.d().a===D.b?q:r
 s=v+" "+s+" l\xe0 gi\xe1 tour: g\u1ed3m ca n\xf4 kh\u1ee9 h\u1ed3i v\xe0 \u0111i ch\u01a1i, v\u1ec1 trong ng\xe0y."
-w=A.aY(w)
-if(t&&!D.d.a6(u,"["))v=A.k7(u)
-else v=$.c().a===D.b?q:r
+w=A.aW(w)
+if(t&&!D.d.a7(u,"["))v=A.kc(u)
+else v=$.d().a===D.b?q:r
 v=w+", "+v+", is a tour price: it includes the boat both ways and activities, and returns the same day."
-w=$.c().a===D.b
+w=$.d().a===D.b
 v=w?v:s
 if(d)w=w?" If you stay the night, ask for the boat ticket alone.":" Ng\u1ee7 l\u1ea1i th\xec h\u1ecfi v\xe9 ca n\xf4 ri\xeang."
 else w=""
 return v+w},
-bc5(d){var w,v,u,t,s=B.bvV(!1),r=x.s,q=A.a([],r)
-if(d)q.push(B.bl2(null))
-if(d&&s!=null)q.push(s)
-w="Sang \u0110\u1ea3o B\xe9 b\u1eb1ng ca n\xf4, \u0111i t\u1eeb c\u1ea3ng B\u1ebfn \u0110\xecnh tr\xean \u0110\u1ea3o L\u1edbn, kho\u1ea3ng 30 ph\xfat. "+(A.GL()==null?"":A.j(A.GL())+" ")+"Gi\u1edd ca n\xf4 thay \u0111\u1ed5i theo m\xf9a v\xe0 th\u1eddi ti\u1ebft, h\u1ecfi \u1edf b\u1ebfn t\u1eeb h\xf4m tr\u01b0\u1edbc."
-v="You get to \u0110\u1ea3o B\xe9 by speedboat from B\u1ebfn \u0110\xecnh port on the main island, in about 30 minutes. "+(A.GL()==null?"":A.j(A.GL())+" ")+"Boat times change with the season and weather, so ask at the pier the day before."
-u=$.c()
-q.push(u.a===D.b?v:w)
-w=!d
-if(w)q.push(B.bl2(null))
-if(w&&s!=null)q.push(s)
-q=D.c.P(q,"\n\n")
-w=u.a===D.b?"Boats stop when the sea is rough. Ask what time the boats go back, and bring cash.":"Bi\u1ec3n \u0111\u1ed9ng th\xec ca n\xf4 ngh\u1ec9. Nh\u1edb h\u1ecfi gi\u1edd ca n\xf4 v\u1ec1 v\xe0 mang ti\u1ec1n m\u1eb7t."
-r=A.a(["/map?point=sight_cang",B.GV("stay",!0)],r)
-v=A.a([B.GM()],x.n)
-u=u.a===D.b
-t=u?C.anJ:C.aaX
-return new B.c8(q,w,"/sight/sight_daobe",r,v,t,"\u0110\u1ea3o B\xe9",u?"how do I get to":"\u0111\u01b0\u1eddng \u0111i th\u1ebf n\xe0o",null)},
-agT(d){var w,v,u,t,s,r
-if(d.an("d\u1ed1c|c\xf3 d\u1ed1c|kh\xf3 \u0111i|d\u1ec5 \u0111i|\u0111\u01b0\u1eddng x\u1ea5u",!0)!=null||d.am("steep|hard to ride",!0)!=null)return C.aB9
-for(w=C.uo.gbJ(),w=w.gV(w),v=null,u=0;w.q();){t=w.gE()
+bcU(d){var w,v,u,t,s,r,q,p=null,o=C.bwT(!1)
+if(A.lN($.bV().bs("boat_fare"))!=null||A.AH()!=null)w=p
+else w=$.d().a===D.b?"VnExpress (July 2026) says about 80,000\u2013100,000 VND return. Boats go out from 7:00 to about 11:20 and come back from 10:00 to 14:20. Please check at the pier.":"VnExpress (7/2026) ghi v\xe9 kho\u1ea3ng 80.000\u2013100.000\u0111 kh\u1ee9 h\u1ed3i. Ca n\xf4 ra t\u1eeb 7 gi\u1edd \u0111\u1ebfn kho\u1ea3ng 11 gi\u1edd 20, v\u1ec1 t\u1eeb 10 gi\u1edd \u0111\u1ebfn 14 gi\u1edd 20. B\u1ea1n h\u1ecfi l\u1ea1i \u1edf b\u1ebfn."
+v=x.s
+u=A.a([],v)
+if(d)u.push(C.blW(p))
+if(d&&w!=null)u.push(w)
+if(d&&o!=null)u.push(o)
+t="Sang \u0110\u1ea3o B\xe9 b\u1eb1ng ca n\xf4, \u0111i t\u1eeb c\u1ea3ng B\u1ebfn \u0110\xecnh tr\xean \u0110\u1ea3o L\u1edbn, kho\u1ea3ng 30 ph\xfat. "+(A.AH()==null?"":A.j(A.AH())+" ")+"Gi\u1edd ca n\xf4 thay \u0111\u1ed5i theo m\xf9a v\xe0 th\u1eddi ti\u1ebft, h\u1ecfi \u1edf b\u1ebfn t\u1eeb h\xf4m tr\u01b0\u1edbc."
+s="You get to \u0110\u1ea3o B\xe9 by speedboat from B\u1ebfn \u0110\xecnh port on the main island, in about 30 minutes. "+(A.AH()==null?"":A.j(A.AH())+" ")+"Boat times change with the season and weather, so ask at the pier the day before."
+r=$.d()
+u.push(r.a===D.b?s:t)
+t=!d
+if(t&&w!=null)u.push(w)
+if(t)u.push(C.blW(p))
+if(t&&o!=null)u.push(o)
+u=D.c.L(u,"\n\n")
+t=r.a===D.b?"Boats stop when the sea is rough. Ask what time the boats go back, and bring cash.":"Bi\u1ec3n \u0111\u1ed9ng th\xec ca n\xf4 ngh\u1ec9. Nh\u1edb h\u1ecfi gi\u1edd ca n\xf4 v\u1ec1 v\xe0 mang ti\u1ec1n m\u1eb7t."
+v=A.a(["/map?point=sight_cang",C.H2("stay",!0)],v)
+s=A.a([C.GV()],x.n)
+r=r.a===D.b
+q=r?B.apQ:B.abN
+return new C.bH(u,t,"/sight/sight_daobe",v,s,q,"\u0110\u1ea3o B\xe9",r?"how do I get to":"\u0111\u01b0\u1eddng \u0111i th\u1ebf n\xe0o",p)},
+ah9(d){var w,v,u,t,s,r
+if(d.a6("d\u1ed1c|c\xf3 d\u1ed1c|kh\xf3 \u0111i|d\u1ec5 \u0111i|\u0111\u01b0\u1eddng x\u1ea5u",!0)!=null||d.a3("steep|hard to ride",!0)!=null)return B.aDW
+for(w=B.uH.gbK(),w=w.gV(w),v=null,u=0;w.q();){t=w.gE()
 s=t.b.a
-r=d.an(s[3],!0)
-if(r==null)r=$.c().a===D.b?d.am(s[2],!0):null
+r=d.a6(s[3],!0)
+if(r==null)r=$.d().a===D.b?d.a3(s[2],!0):null
 if(r!=null&&r.c>u){v=t.a
-u=r.c}}return v==null?null:new A.Sc(v,u)},
-bxa(a5,a6){var w,v,u,t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e=null,d="\n\n",a0=a5.b,a1=a5.CW,a2=a1.a,a3=$.c(),a4=D.c.gN((a3.a===D.b?a2:a0).split(" ("))
+u=r.c}}return v==null?null:new A.Sl(v,u)},
+by9(a5,a6){var w,v,u,t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e=null,d="\n\n",a0=a5.b,a1=a5.CW,a2=a1.a,a3=$.d(),a4=D.c.gN((a3.a===D.b?a2:a0).split(" ("))
 a0=a5.a
-a2=$.cm().gbM()
-w=new B.kr(a0,a5,A.cu(new A.D(a2,new B.bgd(a5),A.K(a2).i("D<1>"))),0,0)
-v=new B.bgg(a5)
-u=new B.bgf()
-t=new B.bgb()
+a2=$.cq().gbI()
+w=new C.kw(a0,a5,A.cy(new A.C(a2,new C.bh3(a5),A.J(a2).i("C<1>"))),0,0)
+v=new C.bh6(a5)
+u=new C.bh5()
+t=new C.bh1()
 a2=a3.a===D.b
 s=a2?a1.w:a5.ay
 r=a5.e
@@ -1775,38 +2567,38 @@ if(o!=null){n="N\xean \u0111\u1ebfn l\xfac: "+A.j(u.$1(o))+"."
 m="Best time: "+A.j(u.$1(o))+"."
 a2.push(a3.a===D.b?m:n)}n=a3.a===D.b
 if((n?a1.f:a5.r).length!==0)a2.push(t.$1(n?a1.f:a5.r))
-l=D.c.P(a2,d)
-k=new B.bgi(a4)
+l=D.c.L(a2,d)
+k=new C.bh8(a4)
 a2=a3.a===D.b?a1.f:a5.r
-j=new A.D(a2,new B.bge(),A.K(a2).i("D<1>")).P(0," ")
+j=new A.C(a2,new C.bh4(),A.J(a2).i("C<1>")).L(0," ")
 $label1$1:{a2=a6==null
 if(a2){a1=l
-break $label1$1}if(C.wQ===a6){n=A.a([],p)
+break $label1$1}if(B.xa===a6){n=A.a([],p)
 a1=a3.a===D.b?a1.e:a5.f
 a3=a1.length
 i=0
 for(;i<a3;++i){h=a1[i]
 m=A.a7("\\d+ ?(m|km|ha|hectares?|t\u1ea7ng|m\xb2|km\xb2)(?![a-z\xe0-\u1ef9])",!0,!1,!1)
 if(m.b.test(h))n.push(h)}$label2$2:{if(n.length<=0){a1=A.j(k.$2("s\u1ed1 \u0111o","the size"))
-a3=$.c().a===D.b?q:r
+a3=$.d().a===D.b?q:r
 a3=a1+"\n\n"+a3
 a1=a3
 break $label2$2}a1=a4+":\n\n"+A.j(t.$1(n))
-break $label2$2}break $label1$1}if(C.wR===a6){a1=v.$1(D.aT)
+break $label2$2}break $label1$1}if(B.xb===a6){a1=v.$1(D.aV)
 if(a1==null)a1=v.$1(D.cx)
 if(a1==null)a1=A.j(k.$2("ph\u1ea7n l\u1ecbch s\u1eed","the history"))+"\n\n"+l
-break $label1$1}if(C.wS===a6){a1=v.$1(D.aC)
-if(a1==null)a1=v.$1(D.aT)
+break $label1$1}if(B.xc===a6){a1=v.$1(D.aC)
+if(a1==null)a1=v.$1(D.aV)
 if(a1==null)a1=A.j(k.$2("chuy\u1ec7n k\u1ec3","a story"))+"\n\n"+l
-break $label1$1}if(C.wT===a6){a1=v.$1(D.cx)
-if(a1==null)a1=v.$1(D.aT)
+break $label1$1}if(B.xd===a6){a1=v.$1(D.cx)
+if(a1==null)a1=v.$1(D.aV)
 if(a1==null)a1=l
-break $label1$1}if(C.qh===a6){r=A.a([a3.a===D.b?q:r],p)
+break $label1$1}if(B.qo===a6){r=A.a([a3.a===D.b?q:r],p)
 g=v.$1(D.ay)
 if(g!=null)r.push(g)
 if((a3.a===D.b?a1.e:a5.f).length!==0&&v.$1(D.ay)==null)r.push(t.$1(a3.a===D.b?a1.e:a5.f))
-a1=D.c.P(r,d)
-break $label1$1}if(C.wU===a6){r=a3.a===D.b
+a1=D.c.L(r,d)
+break $label1$1}if(B.xe===a6){r=a3.a===D.b
 if((r?a1.r:a5.ax)==null){a1=A.j(k.$2("gi\u1edd \u0111\u1eb9p nh\u1ea5t","the best time"))
 a3=a3.a===D.b?"Early morning or late afternoon is usually cooler.":"S\xe1ng s\u1edbm ho\u1eb7c chi\u1ec1u mu\u1ed9n th\u01b0\u1eddng m\xe1t h\u01a1n."
 a3=a1+" "+a3
@@ -1816,48 +2608,48 @@ r="N\xean \u0111\u1ebfn "+a4+" l\xfac: "+A.j(u.$1(r))+"."
 a1=a3.a===D.b?a1.r:a5.ax
 a1.toString
 a1="Best time for "+a4+": "+A.j(u.$1(a1))+"."
-a1=a3.a===D.b?a1:r}break $label1$1}if(C.qi===a6){a1=A.j(k.$2("gi\u1edd m\u1edf c\u1eeda","the opening hours"))
+a1=a3.a===D.b?a1:r}break $label1$1}if(B.qp===a6){a1=A.j(k.$2("gi\u1edd m\u1edf c\u1eeda","the opening hours"))
 if(j.length===0)a3=a3.a===D.b?"Ask the place where you are staying before you go.":"B\u1ea1n h\u1ecfi n\u01a1i \u0111ang \u1edf tr\u01b0\u1edbc khi \u0111i."
 else a3=j
 a3=a1+" "+a3
 a1=a3
-break $label1$1}if(C.mi===a6){a1="M\xecnh ch\u01b0a c\xf3 th\xf4ng tin v\xe9 v\xe0o "+a4+"."
+break $label1$1}if(B.mm===a6){a1="M\xecnh ch\u01b0a c\xf3 th\xf4ng tin v\xe9 v\xe0o "+a4+"."
 r="I do not have information about an entrance fee for "+a4+"."
 a3=a3.a===D.b
 if(a3)a1=r
 a3=a3?"Ask the people in charge when you arrive, and bring cash.":"B\u1ea1n h\u1ecfi ng\u01b0\u1eddi tr\xf4ng coi khi t\u1edbi, v\xe0 mang s\u1eb5n ti\u1ec1n m\u1eb7t."
 a3=a1+" "+a3
 a1=a3
-break $label1$1}if(C.qj===a6){if(s==null){r="App ch\u01b0a ghi l\u1ec7nh c\u1ea5m n\xe0o \u1edf "+a4+". B\u1ea1n l\xe0m theo bi\u1ec3n b\xe1o v\xe0 ng\u01b0\u1eddi c\xf3 tr\xe1ch nhi\u1ec7m t\u1ea1i ch\u1ed7."
+break $label1$1}if(B.qq===a6){if(s==null){r="App ch\u01b0a ghi l\u1ec7nh c\u1ea5m n\xe0o \u1edf "+a4+". B\u1ea1n l\xe0m theo bi\u1ec3n b\xe1o v\xe0 ng\u01b0\u1eddi c\xf3 tr\xe1ch nhi\u1ec7m t\u1ea1i ch\u1ed7."
 q="The app has no notice of a ban at "+a4+". Follow the signs and the people in charge there."
 a3=a3.a===D.b
 if(a3)r=q
 if((a3?a1.f:a5.r).length===0)a1=""
 else a1="\n\n"+A.j(t.$1(a3?a1.f:a5.r))
 a1=r+a1}else a1=s
-break $label1$1}if(C.qk===a6){a1=B.bvs(w,a5)
-break $label1$1}if(C.qf===a6){n=A.a([],p)
+break $label1$1}if(B.qr===a6){a1=C.bwq(w,a5)
+break $label1$1}if(B.qm===a6){n=A.a([],p)
 m=a3.a===D.b
 if((m?a1.f:a5.r).length!==0)n.push(a4+":\n\n"+A.j(t.$1(m?a1.f:a5.r)))
 else n.push(m?q:r)
 n.push(a3.a===D.b?"Only swim where other people are, and ask local people where it is safe that day. Do not swim in big waves.":"Ch\u1ec9 t\u1eafm \u1edf b\xe3i c\xf3 ng\u01b0\u1eddi, v\xe0 h\u1ecfi ng\u01b0\u1eddi d\xe2n ch\u1ed7 n\xe0o t\u1eafm \u0111\u01b0\u1ee3c h\xf4m \u0111\xf3. Kh\xf4ng t\u1eafm khi s\xf3ng l\u1edbn.")
-a1=D.c.P(n,d)
-break $label1$1}if(C.qg===a6){r=A.a([B.bvs(w,a5)],p)
+a1=D.c.L(n,d)
+break $label1$1}if(B.qn===a6){r=A.a([C.bwq(w,a5)],p)
 a3=a3.a===D.b
 if((a3?a1.f:a5.r).length!==0)r.push(t.$1(a3?a1.f:a5.r))
-a1=D.c.P(r,d)
-break $label1$1}if(C.mh===a6||C.i5===a6){a1=""
-break $label1$1}a1=e}if(a6===C.mi&&a0==="sight_daobe")return B.bc5(!0)
-if(a6===C.mh)return B.bxs(w)
-if(a6===C.i5)return B.blh(B.baO(),w)
-a3=a6===C.qj&&s!=null
+a1=D.c.L(r,d)
+break $label1$1}if(B.ml===a6||B.i9===a6){a1=""
+break $label1$1}a1=e}if(a6===B.mm&&a0==="sight_daobe")return C.bcU(!0)
+if(a6===B.ml)return C.bys(w)
+if(a6===B.i9)return C.bm7(C.bbc(),w)
+a3=a6===B.qq&&s!=null
 r=w.c
 q=r==null
-f=(q?e:r.d)==null?e:B.bNX(w)
+f=(q?e:r.d)==null?e:C.bP4(w)
 a3=!a3?s:e
-n=A.W(B.bO2(a0),!0,x.N)
-if(a0==="sight_daobe")n.push(B.GV("stay",!0))
-m=$.c()
+n=A.W(C.bPa(a0),!0,x.N)
+if(a0==="sight_daobe")n.push(C.H2("stay",!0))
+m=$.d()
 if(m.a===D.b){p=A.a([],p)
 r=(q?e:r.d)!=null
 if(r)p.push("How do I get to "+a4+"?")
@@ -1868,64 +2660,64 @@ if((q?e:r.d)!=null)p.push("\u0110\u01b0\u1eddng \u0111\u1ebfn "+a4)
 if(f!=null)p.push(f)
 p.push("\u0110i \u0111\xe2u tr\xean \u0111\u1ea3o?")
 r=p}if(a2)a2=e
-else{a2=C.uo.h(0,a6).a[0]
-q=C.uo.h(0,a6).a[1]
-if(m.a===D.b)a2=q}return new B.c8(a1,a3,"/sight/"+a0,n,C.ak,r,a4,a2,e)},
-bvs(d,e){var w,v=B.bkV(B.baO(),d),u=d.geb(),t=e.d,s=e.CW.c,r=$.c(),q=r.a===D.b?s:t
+else{a2=B.uH.h(0,a6).a[0]
+q=B.uH.h(0,a6).a[1]
+if(m.a===D.b)a2=q}return new C.bH(a1,a3,"/sight/"+a0,n,B.a1,r,a4,a2,e)},
+bwq(d,e){var w,v=C.blN(C.bbc(),d),u=d.ged(),t=e.d,s=e.CW.c,r=$.d(),q=r.a===D.b?s:t
 q=u+" \u1edf: "+q+"."
-u=d.geb()
+u=d.ged()
 w=r.a===D.b
 if(w)t=s
 t=u+" is here: "+t+"."
 u=w?t:q
 if(v==null)t=""
-else{t=" T\u1eeb c\u1ea3ng B\u1ebfn \u0110\xecnh t\u1edbi \u0111\xf3 kho\u1ea3ng "+B.At(v.gnh())+", xe m\xe1y ch\u1eebng "+B.Au(v.gmm())+"."
-s=" From B\u1ebfn \u0110\xecnh port it is about "+B.At(v.gnh())+", around "+B.Au(v.gmm())+" by motorbike."
+else{t=" T\u1eeb c\u1ea3ng B\u1ebfn \u0110\xecnh t\u1edbi \u0111\xf3 kho\u1ea3ng "+C.AA(v.gnj())+", xe m\xe1y ch\u1eebng "+C.AB(v.gmn())+"."
+s=" From B\u1ebfn \u0110\xecnh port it is about "+C.AA(v.gnj())+", around "+C.AB(v.gmn())+" by motorbike."
 if(r.a===D.b)t=s}return u+t},
-bNX(d){var w,v,u,t,s,r,q,p=A.a([],x.v)
-for(w=$.cm().gbM(),v=w.length,u=d.a,t=d.c,s=0;s<v;++s){r=w[s]
+bP4(d){var w,v,u,t,s,r,q,p=A.a([],x.v)
+for(w=$.cq().gbI(),v=w.length,u=d.a,t=d.c,s=0;s<v;++s){r=w[s]
 if(r.c==="sight"){q=r.a
-q=q!==u&&r.r===d.goA()&&q!=="sight_daobe"&&A.dz(q)!=null}else q=!1
+q=q!==u&&r.r===d.goA()&&q!=="sight_daobe"&&A.dA(q)!=null}else q=!1
 if(q){q=t==null?null:t.d
 q.toString
-p.push(new A.d(r,D.ed.mR(D.dN,q,r.d)))}}D.c.c5(p,new B.baB())
+p.push(new A.c(r,D.ed.mS(D.dO,q,r.d)))}}D.c.c0(p,new C.baZ())
 if(p.length===0)p=null
-else{p=A.dz(D.c.gN(p).a.a)
+else{p=A.dA(D.c.gN(p).a.a)
 w=p.b
 p=p.CW.a
-p=D.c.gN(($.c().a===D.b?p:w).split(" ("))}return p},
-bP4(){var w,v,u,t,s,r,q,p,o,n,m,l=A.F(x.N,x.cS)
-for(w=$.cm().gbM(),v=w.length,u=0;u<v;++u){t=w[u]
-l.p(0,t.a,t.d)}for(s=0,r=D.W,q=1;q<6;++q){p=l.h(0,C.Bj[q-1])
-o=l.h(0,C.Bj[q])
-n=p==null||o==null?null:A.a05(p,o,D.f5)
+p=D.c.gN(($.d().a===D.b?p:w).split(" ("))}return p},
+bQf(){var w,v,u,t,s,r,q,p,o,n,m,l=A.F(x.N,x.cS)
+for(w=$.cq().gbI(),v=w.length,u=0;u<v;++u){t=w[u]
+l.p(0,t.a,t.d)}for(s=0,r=D.W,q=1;q<6;++q){p=l.h(0,B.BM[q-1])
+o=l.h(0,B.BM[q])
+n=p==null||o==null?null:A.a0h(p,o,D.f7)
 if(n==null)continue
-s+=n.gnh()
-r=new A.bf(r.a+n.gmm().a)}l=""+D.e.aA(s/1000)
-w=""+D.e.aA(D.h.aZ(r.a,6e7)/5)*5
+s+=n.gnj()
+r=new A.bc(r.a+n.gmn().a)}l=""+D.e.aA(s/1000)
+w=""+D.e.aA(D.h.aM(r.a,6e7)/5)*5
 v="M\u1ed9t v\xf2ng t\u1eeb c\u1ea3ng B\u1ebfn \u0110\xecnh qua Ch\xf9a Hang, Hang C\xe2u, Th\u1edbi L\u1edbi, T\xf2 V\xf2 r\u1ed3i v\u1ec1 c\u1ea3ng d\xe0i kho\u1ea3ng "+l+" km. Xe m\xe1y ch\u1ea1y li\u1ec1n ch\u1eebng "+w+" ph\xfat. T\xednh c\u1ea3 l\xfac d\u1eebng ng\u1eafm c\u1ea3nh th\xec n\xean d\xe0nh n\u1eeda ng\xe0y."
 w="A loop from B\u1ebfn \u0110\xecnh port past Ch\xf9a Hang, Hang C\xe2u, Th\u1edbi L\u1edbi and T\xf2 V\xf2 and back is about "+l+" km, around "+w+" minutes of riding. With stops, set aside half a day."
-l=$.c().a===D.b
+l=$.d().a===D.b
 w=l?w:v
 v=l?"The road up Th\u1edbi L\u1edbi is steep with sharp turns, so ride slowly.":"\u0110\u01b0\u1eddng l\xean Th\u1edbi L\u1edbi d\u1ed1c v\xe0 cua g\u1ea5p, n\xean ch\u1ea1y ch\u1eadm."
-m=l?C.alo:C.alb
-return new B.c8(w,v,"/map",D.p,C.ak,m,l?"around the island":"\u0111i v\xf2ng \u0111\u1ea3o",null,null)},
-blj(d,a0){var w,v,u,t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e=null
-if(d.an("ch\xe1y|h\u1ecfa ho\u1ea1n|ch\xe1y nh\xe0|b\u1ecb ch\xe1y|ch\u1eefa ch\xe1y|c\u1ee9u h\u1ecfa",!0)!=null||d.am("fire|burning",!0)!=null)w="114"
-else if(d.an("t\xe0u c\xe1|g\u1eb7p n\u1ea1n|tr\xean bi\u1ec3n|m\u1ea5t t\xedch|tr\xf4i|ch\xecm|\u0111\u1eafm|c\u1ee9u n\u1ea1n",!0)!=null||d.am("at sea|missing|sinking|drifting|missing person",!0)!=null)w="112"
-else{v=d.an("c\xf4ng an|tr\u1ed9m|c\u01b0\u1edbp|\u0111\xe1nh nhau|h\xe0nh hung|\u0111e d\u1ecda|b\u1ecb \u0111\xe1nh",!0)!=null||d.am("police|robbed|thief|fight|attacked",!0)!=null?"113":"115"
-w=v}u=d.an("\u0111u\u1ed1i n\u01b0\u1edbc|ch\u1ebft \u0111u\u1ed1i",!0)!=null||d.am("drowning",!0)!=null
-t=D.c.jL(D.kP,new B.bch(w))
-if(D.c.b7(a0,new B.bci(d)))s=e
-else if(d.an("bi\xean ph\xf2ng",!0)!=null||d.am("border guard|coast guard",!0)!=null){v=new A.bv(D.HE,e,"112")
-s=v}else{if(d.an("c\xf4ng an",!0)!=null||d.am("police",!0)!=null)v=new A.bv(D.HF,"util_police","113")
-else v=d.an("b\u1ec7nh vi\u1ec7n|tr\u1ea1m y t\u1ebf|b\xe1c s\u0129",!0)!=null||d.am("hospital|doctor|clinic",!0)!=null?new A.bv(D.HG,"health_center","115"):e
-s=v}v=$.cm().gbM()
-r=A.cu(new A.D(v,new B.bcj(s),A.K(v).i("D<1>")))
+m=l?B.ana:B.amX
+return new C.bH(w,v,"/map",D.p,B.a1,m,l?"around the island":"\u0111i v\xf2ng \u0111\u1ea3o",null,null)},
+bm9(d,a0){var w,v,u,t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e=null
+if(d.a6("ch\xe1y|h\u1ecfa ho\u1ea1n|ch\xe1y nh\xe0|b\u1ecb ch\xe1y|ch\u1eefa ch\xe1y|c\u1ee9u h\u1ecfa",!0)!=null||d.a3("fire|burning",!0)!=null)w="114"
+else if(d.a6("t\xe0u c\xe1|g\u1eb7p n\u1ea1n|tr\xean bi\u1ec3n|m\u1ea5t t\xedch|tr\xf4i|ch\xecm|\u0111\u1eafm|c\u1ee9u n\u1ea1n",!0)!=null||d.a3("at sea|missing|sinking|drifting|missing person",!0)!=null)w="112"
+else{v=d.a6("c\xf4ng an|tr\u1ed9m|c\u01b0\u1edbp|\u0111\xe1nh nhau|h\xe0nh hung|\u0111e d\u1ecda|b\u1ecb \u0111\xe1nh",!0)!=null||d.a3("police|robbed|thief|fight|attacked",!0)!=null?"113":"115"
+w=v}u=d.a6("\u0111u\u1ed1i n\u01b0\u1edbc|ch\u1ebft \u0111u\u1ed1i",!0)!=null||d.a3("drowning",!0)!=null
+t=D.c.ja(D.kT,new C.bd5(w))
+if(D.c.b7(a0,new C.bd6(d)))s=e
+else if(d.a6("bi\xean ph\xf2ng",!0)!=null||d.a3("border guard|coast guard",!0)!=null){v=new A.bb(D.Ie,e,"112")
+s=v}else{if(d.a6("c\xf4ng an",!0)!=null||d.a3("police",!0)!=null)v=new A.bb(D.If,"util_police","113")
+else v=d.a6("b\u1ec7nh vi\u1ec7n|tr\u1ea1m y t\u1ebf|b\xe1c s\u0129",!0)!=null||d.a3("hospital|doctor|clinic",!0)!=null?new A.bb(D.Ig,"health_center","115"):e
+s=v}v=$.cq().gbI()
+r=A.cy(new A.C(v,new C.bd7(s),A.J(v).i("C<1>")))
 v=s==null
 q=!v
 if(q){p=s.a
-o=A.aY(p.a)
+o=A.aW(p.a)
 n=r==null
 m=n?"":" "+r.grg()
 n=n?e:D.d.n(r.grg(),s.c)
@@ -1933,17 +2725,17 @@ if(n===!0)n=""
 else{n=s.c
 l="C\u1ea7n g\u1ea5p th\xec g\u1ecdi "+n+"."
 n="If it is urgent, call "+n+"."
-n="\n\n"+($.c().a===D.b?n:l)}k=o+": "+p.b+"."+m+n}else if(u){p=$.c().a===D.b?"Call 115 and 112 now. Shout for help and throw a float or a rope. Do not jump in unless you are trained.":"G\u1ecdi ngay 115 v\xe0 112. K\xeau ng\u01b0\u1eddi xung quanh gi\xfap, n\xe9m phao ho\u1eb7c d\xe2y, \u0111\u1eebng nh\u1ea3y xu\u1ed1ng n\u1ebfu b\u1ea1n kh\xf4ng bi\u1ebft c\u1ee9u \u0111u\u1ed1i."
+n="\n\n"+($.d().a===D.b?n:l)}k=o+": "+p.b+"."+m+n}else if(u){p=$.d().a===D.b?"Call 115 and 112 now. Shout for help and throw a float or a rope. Do not jump in unless you are trained.":"G\u1ecdi ngay 115 v\xe0 112. K\xeau ng\u01b0\u1eddi xung quanh gi\xfap, n\xe9m phao ho\u1eb7c d\xe2y, \u0111\u1eebng nh\u1ea3y xu\u1ed1ng n\u1ebfu b\u1ea1n kh\xf4ng bi\u1ebft c\u1ee9u \u0111u\u1ed1i."
 k=p}else{p=t.a
 o="G\u1ecdi ngay "+w+" ("+p.toLowerCase()+")."
-p="Call "+w+" now ("+A.aY(p).toLowerCase()+")."
-p=$.c().a===D.b?p:o
-k=p}p=$.c()
+p="Call "+w+" now ("+A.aW(p).toLowerCase()+")."
+p=$.d().a===D.b?p:o
+k=p}p=$.d()
 o=p.a===D.b?"National numbers":"S\u1ed1 to\xe0n qu\u1ed1c"
 n=x.bY
-m=new A.a0(D.kP,new B.bck(),n).P(0,"\n")
+m=new A.a0(D.kT,new C.bd8(),n).L(0,"\n")
 l=p.a===D.b?"Numbers on the island":"S\u1ed1 tr\xean \u0111\u1ea3o"
-n=new A.a0(D.ob,new B.bcl(),n).P(0,"\n")
+n=new A.a0(D.og,new C.bd9(),n).L(0,"\n")
 if(q)j=e
 else j=p.a===D.b?"Say that you are on L\xfd S\u01a1n island, Qu\u1ea3ng Ng\xe3i province, and name a landmark near you.":"N\xf3i r\xf5 b\u1ea1n \u0111ang \u1edf \u0111\u1ea3o L\xfd S\u01a1n, t\u1ec9nh Qu\u1ea3ng Ng\xe3i, v\xe0 m\u1ed1c d\u1ec5 nh\u1eadn ra g\u1ea7n \u0111\xf3."
 if(r!=null)i="/map?point="+r.a
@@ -1951,151 +2743,163 @@ else i=w==="115"&&v?"/map?point=health_center":"/account"
 h=A.a([],x.n)
 if(q){q=s.a
 g=q.a
-f="G\u1ecdi "+A.aY(g)
-g="Call "+A.aY(g)
+f="G\u1ecdi "+A.aW(g)
+g="Call "+A.aW(g)
 g=p.a===D.b?g:f
-h.push(new A.jp(g,q.b))}q=v?e:s.c
+h.push(new A.hr(g,q.b))}q=v?e:s.c
 q="G\u1ecdi "+(q==null?w:q)
 g=v?e:s.c
 g="Call "+(g==null?w:g)
 if(p.a===D.b)q=g
 g=v?e:s.c
-h.push(new A.jp(q,g==null?w:g))
-if(u)h.push(new A.jp(p.a===D.b?"Call 112":"G\u1ecdi 112","112"))
-if(v&&w==="115")h.push(B.bl5())
-if(v&&w==="113")h.push(new A.jp(p.a===D.b?"Call L\xfd S\u01a1n police":"G\u1ecdi C\xf4ng an L\xfd S\u01a1n","0255 3867 231"))
-if(v&&w==="112")h.push(B.bl4())
+h.push(new A.hr(q,g==null?w:g))
+if(u)h.push(new A.hr(p.a===D.b?"Call 112":"G\u1ecdi 112","112"))
+if(v&&w==="115")h.push(C.vW())
+if(v&&w==="113")h.push(new A.hr(p.a===D.b?"Call L\xfd S\u01a1n police":"G\u1ecdi C\xf4ng an L\xfd S\u01a1n","0255 3867 231"))
+if(v&&w==="112")h.push(C.bcG())
 v=p.a===D.b
-q=v?C.abA:C.al6
+q=v?B.acs:B.amQ
 v=v?"emergency numbers":"s\u1ed1 kh\u1ea9n c\u1ea5p"
-return new B.c8(k+"\n\n"+o+":\n"+m+"\n\n"+l+":\n"+n,j,i,D.p,h,q,v,e,e)},
-bdS:function bdS(d,e){this.a=d
+return new C.bH(k+"\n\n"+o+":\n"+m+"\n\n"+l+":\n"+n,j,i,D.p,h,q,v,e,e)},
+beF:function beF(d,e){this.a=d
 this.b=e},
-baC:function baC(d){this.a=d},
-bap:function bap(d){this.a=d},
-bh_:function bh_(d){this.a=d},
-bcG:function bcG(d){this.a=d},
-bcH:function bcH(d){this.a=d},
-bcO:function bcO(){},
-bcI:function bcI(){},
-bcJ:function bcJ(d){this.a=d},
-bcK:function bcK(){},
-bcL:function bcL(d){this.a=d},
-bcM:function bcM(d){this.a=d},
-bcN:function bcN(d){this.a=d},
-bfg:function bfg(d,e,f){this.a=d
+bb0:function bb0(d){this.a=d},
+baN:function baN(d){this.a=d},
+bhR:function bhR(d){this.a=d},
+bdt:function bdt(d){this.a=d},
+bdu:function bdu(d){this.a=d},
+bdB:function bdB(){},
+bdv:function bdv(){},
+bdw:function bdw(d){this.a=d},
+bdx:function bdx(){},
+bdy:function bdy(d){this.a=d},
+bdz:function bdz(d){this.a=d},
+bdA:function bdA(d){this.a=d},
+bg6:function bg6(d,e,f){this.a=d
 this.b=e
 this.c=f},
-bfh:function bfh(){},
-bfi:function bfi(){},
-bfj:function bfj(){},
-bfk:function bfk(){},
-bfl:function bfl(){},
-bfm:function bfm(){},
-bfn:function bfn(){},
-bfo:function bfo(){},
-bfq:function bfq(){},
-bfr:function bfr(){},
-bfp:function bfp(d){this.a=d},
-bgR:function bgR(d,e){this.a=d
+bg7:function bg7(){},
+bg8:function bg8(){},
+bg9:function bg9(){},
+bga:function bga(){},
+bgb:function bgb(){},
+bgc:function bgc(){},
+bgd:function bgd(){},
+bge:function bge(){},
+bgg:function bgg(){},
+bgh:function bgh(){},
+bgf:function bgf(d){this.a=d},
+bhI:function bhI(d,e){this.a=d
 this.b=e},
-bgS:function bgS(){},
-bd0:function bd0(){},
-bfa:function bfa(){},
-bfb:function bfb(){},
-bfc:function bfc(d){this.a=d},
-bfd:function bfd(){},
-bfe:function bfe(){},
-bff:function bff(){},
-kr:function kr(d,e,f,g,h){var _=this
+bhJ:function bhJ(){},
+bdO:function bdO(){},
+bg0:function bg0(){},
+bg1:function bg1(){},
+bg2:function bg2(d){this.a=d},
+bg3:function bg3(){},
+bg4:function bg4(){},
+bg5:function bg5(){},
+kw:function kw(d,e,f,g,h){var _=this
 _.a=d
 _.b=e
 _.c=f
 _.d=g
 _.e=h},
-bda:function bda(d,e){this.a=d
+bdY:function bdY(d,e){this.a=d
 this.b=e},
-bd7:function bd7(){},
-bd8:function bd8(d){this.a=d},
+bdV:function bdV(){},
+bdW:function bdW(d){this.a=d},
+bdX:function bdX(){},
+bbd:function bbd(){},
+ib:function ib(d,e){this.a=d
+this.b=e},
+bh3:function bh3(d){this.a=d},
+bh6:function bh6(d){this.a=d},
+bh7:function bh7(d){this.a=d},
+bh5:function bh5(){},
+bh1:function bh1(){},
+bh2:function bh2(){},
+bh8:function bh8(d){this.a=d},
+bh4:function bh4(){},
+baZ:function baZ(){},
+bd5:function bd5(d){this.a=d},
+bd6:function bd6(d){this.a=d},
+bd7:function bd7(d){this.a=d},
+bd8:function bd8(){},
 bd9:function bd9(){},
-baP:function baP(){},
-i7:function i7(d,e){this.a=d
-this.b=e},
-bgd:function bgd(d){this.a=d},
-bgg:function bgg(d){this.a=d},
-bgh:function bgh(d){this.a=d},
-bgf:function bgf(){},
-bgb:function bgb(){},
-bgc:function bgc(){},
-bgi:function bgi(d){this.a=d},
-bge:function bge(){},
-baB:function baB(){},
-bch:function bch(d){this.a=d},
-bci:function bci(d){this.a=d},
-bcj:function bcj(d){this.a=d},
-bck:function bck(){},
-bcl:function bcl(){},
-vO(){return new A.jp($.c().a===D.b?"Call Sa K\u1ef3 port":"G\u1ecdi c\u1ea3ng Sa K\u1ef3","02553626431")},
-GM(){return new A.jp($.c().a===D.b?"Call B\u1ebfn \u0110\xecnh port":"G\u1ecdi c\u1ea3ng B\u1ebfn \u0110\xecnh","02553879999")},
-bl3(){return new A.jp($.c().a===D.b?"Call 115":"G\u1ecdi 115","115")},
-bl5(){return new A.jp($.c().a===D.b?"Call the medical center":"G\u1ecdi Trung t\xe2m Y t\u1ebf","0255 3867 211")},
-bl4(){return new A.jp($.c().a===D.b?"Call the border guard":"G\u1ecdi \u0110\u1ed3n Bi\xean ph\xf2ng","0255 3867 233")},
-bSn(d){var w,v,u,t,s,r,q,p,o,n,m=null,l=A.cR(d,0,m),k=l.gxK().length>1?l.gxK()[1]:"",j=l.ge0().h(0,"island")==="small",i=l.gcp(),h="/booking"===i
-if(h&&j&&l.ge0().h(0,"seg")==="stay")return $.c().a===D.b?"Stays on \u0110\u1ea3o B\xe9":"N\u01a1i \u1edf tr\xean \u0110\u1ea3o B\xe9"
-if(h){w=l.ge0().h(0,"seg")
-$label0$0:{if("stay"===w){v=$.c().a===D.b?"See stays":"Xem n\u01a1i \u1edf"
-break $label0$0}if("eat"===w){v=$.c().a===D.b?"See places to eat":"Xem qu\xe1n \u0103n"
-break $label0$0}if("tour"===w){v=$.c().a===D.b?"See tours":"Xem tour"
-break $label0$0}if("bike"===w){v=$.c().a===D.b?"See rentals":"Xem ch\u1ed7 thu\xea xe"
-break $label0$0}v=$.c().a===D.b?"See ferry times":"Xem l\u1ecbch t\xe0u"
-break $label0$0}return v}u="/map"===i
-if(u&&l.ge0().al("list")){v=j?"B\u1ea3n \u0111\u1ed3 ch\u1ed7 \u1edf \u0110\u1ea3o B\xe9":"Xem tr\xean b\u1ea3n \u0111\u1ed3"
-t=j?"\u0110\u1ea3o B\xe9 on the map":"See on the map"
-return $.c().a===D.b?t:v}if(u&&l.ge0().h(0,"point")==="sight_cang")return $.c().a===D.b?"Way to B\u1ebfn \u0110\xecnh port":"\u0110\u01b0\u1eddng ra c\u1ea3ng B\u1ebfn \u0110\xecnh"
-if(u){v=$.cm().gbM()
-if(A.cu(new A.D(v,new B.bfH(l),A.K(v).i("D<1>")))==null)v=$.c().a===D.b?"Open the map":"M\u1edf b\u1ea3n \u0111\u1ed3"
-else v=$.c().a===D.b?"Show on the map":"Ch\u1ec9 \u0111\u01b0\u1eddng tr\xean b\u1ea3n \u0111\u1ed3"
-return v}if("/home"===i)return $.c().a===D.b?"See on Home":"Xem \u1edf Trang ch\u1ee7"
-if("/sights"===i)return $.c().a===D.b?"See all sights":"Xem m\u1ecdi \u0111i\u1ec3m \u0111\u1ebfn"
-if("/handbook"===i)return $.c().a===D.b?"Open the guidebook":"M\u1edf C\u1ea9m nang"
-if("/specialties"===i)return $.c().a===D.b?"See local products":"Xem \u0111\u1eb7c s\u1ea3n"
-if("/itinerary"===i)return $.c().a===D.b?"See itineraries":"Xem l\u1ecbch tr\xecnh"
-s="/trip/edit"===i
-if(s&&l.ge0().al("days")){v=l.ge0().h(0,"days")
-v.toString
-r=A.cH(v,m)
-q=r-1
-if(q===0)v=$.c().a===D.b?"Plan 1 day":"L\u1eadp l\u1ecbch 1 ng\xe0y"
-else{v=""+r
-t=""+q
-p="L\u1eadp l\u1ecbch "+v+" ng\xe0y "+t+" \u0111\xeam"
-o=q===1?"night":"nights"
-o="Plan "+v+" days, "+t+" "+o
-v=$.c().a===D.b?o:p}return v}if(s)return $.c().a===D.b?"Plan my trip":"X\u1ebfp l\u1ecbch cho t\xf4i"
-if("/trip/money"===i)return $.c().a===D.b?"Open shared expenses":"M\u1edf s\u1ed5 chia ti\u1ec1n"
-if("/listen"===i)return $.c().a===D.b?"Open the audio list":"M\u1edf danh s\xe1ch b\xe0i nghe"
-if("/help"===i)return $.c().a===D.b?"Open Help":"M\u1edf trang Tr\u1ee3 gi\xfap"
-if("/privacy"===i)return $.c().a===D.b?"See Privacy":"Xem Quy\u1ec1n ri\xeang t\u01b0"
-if("/account"===i)return $.c().a===D.b?"Open the Profile tab":"M\u1edf tab C\xe1 nh\xe2n"
-if("/alerts"===i)return $.c().a===D.b?"Open Alerts":"M\u1edf ph\u1ea7n Th\xf4ng b\xe1o"
-if("/settings"===i)return $.c().a===D.b?"Open Settings":"M\u1edf C\xe0i \u0111\u1eb7t"
-if("/passport"===i)return $.c().a===D.b?"Open the Passport":"M\u1edf H\u1ed9 chi\u1ebfu"
-if("/login"===i)return $.c().a===D.b?"Open Sign in":"M\u1edf \u0110\u0103ng nh\u1eadp"
-if("/partner"===i)return $.c().a===D.b?"Open the business page":"M\u1edf trang c\u01a1 s\u1edf d\u1ecbch v\u1ee5"
-if(D.d.a6(l.gcp(),"/listen/"))return $.c().a===D.b?"Listen":"Nghe b\xe0i n\xe0y"
-v=A.fe(k)
-n=v==null?m:A.aY(v.b)
-if(n==null){v=A.dz(k)
-if(v==null)n=m
-else{t=v.b
-v=v.CW.a
-v=D.c.gN(($.c().a===D.b?v:t).split(" ("))
-n=v}}if(n!=null&&n.length<=24){v=A.j(n)
-t="Xem "+v
-v="See "+v
-v=$.c().a===D.b?v:t}else v=$.c().a===D.b?"See details":"Xem chi ti\u1ebft"
-return v},
-c8:function c8(d,e,f,g,h,i,j,k,l){var _=this
+j6(){return new A.hr($.d().a===D.b?"Call Sa K\u1ef3 port":"G\u1ecdi c\u1ea3ng Sa K\u1ef3","02553626431")},
+GV(){return new A.hr($.d().a===D.b?"Call B\u1ebfn \u0110\xecnh port":"G\u1ecdi c\u1ea3ng B\u1ebfn \u0110\xecnh","02553879999")},
+ahc(){return new A.hr($.d().a===D.b?"Call 115":"G\u1ecdi 115","115")},
+vW(){return new A.hr($.d().a===D.b?"Call the medical center":"G\u1ecdi Trung t\xe2m Y t\u1ebf","0255 3867 211")},
+bcG(){return new A.hr($.d().a===D.b?"Call the border guard":"G\u1ecdi \u0110\u1ed3n Bi\xean ph\xf2ng","0255 3867 233")},
+bTC(d){var w,v,u,t,s,r,q,p,o,n,m,l,k,j,i,h=null,g=A.cJ(d,0,h)
+if(g.geM()==="https"){if(g.gjb().length!==0){w="\u0110\u1ecdc b\xe0i "+g.gjb()
+v="Read article "+g.gjb()
+return $.d().a===D.b?v:w}u=g.gje()
+$label0$0:{if("vnexpress.net"===u){w=$.d().a===D.b?"Read on VnExpress":"\u0110\u1ecdc tr\xean VnExpress"
+break $label0$0}if("baovanhoa.vn"===u){w=$.d().a===D.b?"Read on B\xe1o V\u0103n H\xf3a":"\u0110\u1ecdc tr\xean B\xe1o V\u0103n H\xf3a"
+break $label0$0}if("lyson.quangngai.gov.vn"===u){w=$.d().a===D.b?"Official L\xfd S\u01a1n website":"Trang c\u1ee7a \u0111\u1eb7c khu L\xfd S\u01a1n"
+break $label0$0}w=$.d().a===D.b?"Read the article":"\u0110\u1ecdc b\xe0i g\u1ed1c"
+break $label0$0}return w}t=g.gxM().length>1?g.gxM()[1]:""
+s=g.ge0().h(0,"island")==="small"
+r=g.gcp()
+q="/booking"===r
+if(q&&s&&g.ge0().h(0,"seg")==="stay")return $.d().a===D.b?"Stays on \u0110\u1ea3o B\xe9":"N\u01a1i \u1edf tr\xean \u0110\u1ea3o B\xe9"
+if(q){p=g.ge0().h(0,"seg")
+$label1$1:{if("stay"===p){w=$.d().a===D.b?"See stays":"Xem n\u01a1i \u1edf"
+break $label1$1}if("eat"===p){w=$.d().a===D.b?"See places to eat":"Xem qu\xe1n \u0103n"
+break $label1$1}if("tour"===p){w=$.d().a===D.b?"See tours":"Xem tour"
+break $label1$1}if("bike"===p){w=$.d().a===D.b?"See rentals":"Xem ch\u1ed7 thu\xea xe"
+break $label1$1}w=$.d().a===D.b?"See ferry times":"Xem l\u1ecbch t\xe0u"
+break $label1$1}return w}o="/map"===r
+if(o&&g.ge0().aj("list")){w=s?"B\u1ea3n \u0111\u1ed3 ch\u1ed7 \u1edf \u0110\u1ea3o B\xe9":"Xem tr\xean b\u1ea3n \u0111\u1ed3"
+v=s?"\u0110\u1ea3o B\xe9 on the map":"See on the map"
+return $.d().a===D.b?v:w}if(o&&g.ge0().h(0,"point")==="sight_cang")return $.d().a===D.b?"Way to B\u1ebfn \u0110\xecnh port":"\u0110\u01b0\u1eddng ra c\u1ea3ng B\u1ebfn \u0110\xecnh"
+if(o){w=$.cq().gbI()
+if(A.cy(new A.C(w,new C.bgx(g),A.J(w).i("C<1>")))==null)w=$.d().a===D.b?"Open the map":"M\u1edf b\u1ea3n \u0111\u1ed3"
+else w=$.d().a===D.b?"Show on the map":"Ch\u1ec9 \u0111\u01b0\u1eddng tr\xean b\u1ea3n \u0111\u1ed3"
+return w}if("/home"===r)return $.d().a===D.b?"See on Home":"Xem \u1edf Trang ch\u1ee7"
+if("/sights"===r)return $.d().a===D.b?"See all sights":"Xem m\u1ecdi \u0111i\u1ec3m \u0111\u1ebfn"
+if("/handbook"===r)return $.d().a===D.b?"Open the guidebook":"M\u1edf C\u1ea9m nang"
+if("/specialties"===r)return $.d().a===D.b?"See local products":"Xem \u0111\u1eb7c s\u1ea3n"
+if("/itinerary"===r)return $.d().a===D.b?"See itineraries":"Xem l\u1ecbch tr\xecnh"
+n="/trip/edit"===r
+if(n&&g.ge0().aj("days")){w=g.ge0().h(0,"days")
+w.toString
+m=A.cw(w,h)
+l=m-1
+if(l===0)w=$.d().a===D.b?"Plan 1 day":"L\u1eadp l\u1ecbch 1 ng\xe0y"
+else{w=""+m
+v=""+l
+k="L\u1eadp l\u1ecbch "+w+" ng\xe0y "+v+" \u0111\xeam"
+j=l===1?"night":"nights"
+j="Plan "+w+" days, "+v+" "+j
+w=$.d().a===D.b?j:k}return w}if(n)return $.d().a===D.b?"Plan my trip":"X\u1ebfp l\u1ecbch cho t\xf4i"
+if("/trip/money"===r)return $.d().a===D.b?"Open shared expenses":"M\u1edf s\u1ed5 chia ti\u1ec1n"
+if("/listen"===r)return $.d().a===D.b?"Open the audio list":"M\u1edf danh s\xe1ch b\xe0i nghe"
+if("/help"===r)return $.d().a===D.b?"Open Help":"M\u1edf trang Tr\u1ee3 gi\xfap"
+if("/credits"===r)return $.d().a===D.b?"See the sources":"Xem ngu\u1ed3n t\u01b0 li\u1ec7u"
+if("/privacy"===r)return $.d().a===D.b?"See Privacy":"Xem Quy\u1ec1n ri\xeang t\u01b0"
+if("/account"===r)return $.d().a===D.b?"Open the Profile tab":"M\u1edf tab C\xe1 nh\xe2n"
+if("/alerts"===r)return $.d().a===D.b?"Open Alerts":"M\u1edf ph\u1ea7n Th\xf4ng b\xe1o"
+if("/settings"===r)return $.d().a===D.b?"Open Settings":"M\u1edf C\xe0i \u0111\u1eb7t"
+if("/passport"===r)return $.d().a===D.b?"Open the Passport":"M\u1edf H\u1ed9 chi\u1ebfu"
+if("/login"===r)return $.d().a===D.b?"Open Sign in":"M\u1edf \u0110\u0103ng nh\u1eadp"
+if("/partner"===r)return $.d().a===D.b?"Open the business page":"M\u1edf trang c\u01a1 s\u1edf d\u1ecbch v\u1ee5"
+if(D.d.a7(g.gcp(),"/listen/"))return $.d().a===D.b?"Listen":"Nghe b\xe0i n\xe0y"
+w=A.fh(t)
+i=w==null?h:A.aW(w.b)
+if(i==null){w=A.dA(t)
+if(w==null)i=h
+else{v=w.b
+w=w.CW.a
+w=D.c.gN(($.d().a===D.b?w:v).split(" ("))
+i=w}}if(i!=null&&i.length<=24){w=A.j(i)
+v="Xem "+w
+w="See "+w
+w=$.d().a===D.b?w:v}else w=$.d().a===D.b?"See details":"Xem chi ti\u1ebft"
+return w},
+bH:function bH(d,e,f,g,h,i,j,k,l){var _=this
 _.a=d
 _.b=e
 _.c=f
@@ -2105,67 +2909,71 @@ _.f=i
 _.r=j
 _.w=k
 _.x=l},
-bfH:function bfH(d){this.a=d},
-bOp(d){return D.c.jL($.ahJ(),new B.baX(d))},
-bSr(d,e){var w,v,u,t,s,r,q,p,o,n,m,l,k=null,j="january february march april may june july august september october november december",i="/handbook"
-if(d.an("t\u1ecfi|h\xe0nh|\xe2m l\u1ecbch|\xe2m|l\u1ec5|l\u1ec5 g\xec|l\u1ec5 h\u1ed9i|h\u1ed9i|khao l\u1ec1",!0)!=null||d.am("garlic|festival|festivals|harvest",!0)!=null)return k
+bgx:function bgx(d){this.a=d},
+bPx(d){return D.c.ja($.ai0(),new C.bbl(d))},
+bTG(d,e){var w,v,u,t,s,r,q,p,o,n,m,l,k,j=null,i="january february march april may june july august september october november december",h="/handbook"
+if(d.a6("t\u1ecfi|h\xe0nh|\xe2m l\u1ecbch|\xe2m|l\u1ec5|l\u1ec5 g\xec|l\u1ec5 h\u1ed9i|h\u1ed9i|khao l\u1ec1|\xe1o kho\xe1c|\xe1o \u1ea5m|l\u1ea1nh|r\xeau|b\xe3o",!0)!=null||d.a3("garlic|festival|festivals|harvest|jacket|cold|coat|moss|typhoon|typhoons",!0)!=null)return j
 w=d.b
-v=A.a7("(?:th\xe1ng|thang) (\\d{1,2})",!0,!1,!1).dR(D.c.P(w," "))
+v=A.a7("(?:th\xe1ng|thang) (\\d{1,2})",!0,!1,!1).dd(D.c.L(w," "))
 u=v==null
 if(!u){t=A.a7("(?:ng\xe0y|ngay) \\d{1,2} (?:th\xe1ng|thang)",!0,!1,!1)
-w=D.c.P(w," ")
-w=t.b.test(w)}else w=!1
-if(w)return k
-if(u)s=k
-else{w=v.b[1]
-w.toString
-s=A.cH(w,k)}if(s==null){r=D.c.or(A.a(j.split(" "),x.s),new B.bfL(d))
-if(r>=0)s=r+1
-if(d.am("in may",!0)!=null)s=5
-if(d.am("in march",!0)!=null)s=3}if(s==null)w=!(d.an("m\u1ea5y|n\xe0o|g\xec",!0)!=null||d.am("best|which",!0)!=null)
+s=D.c.L(w," ")
+t=t.b.test(s)}else t=!1
+if(t)return j
+if(u)r=j
+else{u=v.b[1]
+u.toString
+r=A.cw(u,j)}if(r==null){q=D.c.nc(A.a(i.split(" "),x.s),new C.bgB(d))
+if(q>=0)r=q+1
+if(d.a3("in may",!0)!=null)r=5
+if(d.a3("in march",!0)!=null)r=3}p=A.a7("(?:30 4|1 5|2 9)(?= |$)",!0,!1,!1).dd(D.c.L(w," "))
+w=!1
+if(r==null)if(p!=null)w=!(d.a6("t\xe0u|v\xe9|l\u1ecbch t\xe0u|ph\xf2ng",!0)!=null||d.a3("ferry|ticket|room",!0)!=null)
+if(w)r=p.b[0]==="2 9"?9:4
+if(r==null)w=!(d.a6("m\u1ea5y|n\xe0o|g\xec",!0)!=null||d.a3("best|which",!0)!=null)
 else w=!1
-if(w){if(d.an("m\xf9a n\xe0y|th\xe1ng n\xe0y|d\u1ea1o n\xe0y|th\u1eddi \u0111i\u1ec3m n\xe0y",!0)!=null||d.am("this month|this season|this time of year",!0)!=null)s=A.a4(e)
-if(d.an("m\xf9a h\xe8|h\xe8 n\xe0y|h\xe8|ngh\u1ec9 h\xe8",!0)!=null||d.am("in summer|this summer|summer",!0)!=null)s=6
-if(d.an("m\xf9a \u0111\xf4ng|cu\u1ed1i n\u0103m|m\xf9a bi\u1ec3n \u0111\u1ed9ng|noel|gi\xe1ng sinh|t\u1ebft d\u01b0\u01a1ng",!0)!=null||d.am("in winter|winter|christmas|new year s eve",!0)!=null)s=12
-if(d.an("m\xf9a thu",!0)!=null||d.am("autumn",!0)!=null)s=9
-if(s!=null)w=d.an("t\xe0u|v\xe9|l\u1ecbch t\xe0u",!0)!=null||d.am("ferry|ticket",!0)!=null
+if(w){if(d.a6("m\xf9a n\xe0y|th\xe1ng n\xe0y|d\u1ea1o n\xe0y|th\u1eddi \u0111i\u1ec3m n\xe0y",!0)!=null||d.a3("this month|this season|this time of year",!0)!=null)r=A.a1(e)
+if(d.a6("m\xf9a h\xe8|h\xe8 n\xe0y|h\xe8|ngh\u1ec9 h\xe8",!0)!=null||d.a3("in summer|this summer|summer",!0)!=null)r=6
+if(d.a6("m\xf9a \u0111\xf4ng|cu\u1ed1i n\u0103m|m\xf9a bi\u1ec3n \u0111\u1ed9ng|noel|gi\xe1ng sinh|t\u1ebft d\u01b0\u01a1ng",!0)!=null||d.a3("in winter|winter|christmas|new year s eve",!0)!=null)r=12
+if(d.a6("m\xf9a thu",!0)!=null||d.a3("autumn",!0)!=null)r=9
+if(r!=null)w=d.a6("t\xe0u|v\xe9|l\u1ecbch t\xe0u",!0)!=null||d.a3("ferry|ticket",!0)!=null
 else w=!1
-if(w)s=k}w=$.c()
+if(w)r=j}w=$.d()
 u=w.a===D.b
-q=u?C.aaT:C.a9U
-if(s!=null&&s>=1&&s<=12){p=u?new B.bfM().$1(D.c.dg(A.a(j.split(" "),x.s),s-1)):"Th\xe1ng "+A.j(s)
-if(s===3){u=p+" b\u1eaft \u0111\u1ea7u m\xf9a kh\xf4, bi\u1ec3n th\u01b0\u1eddng \xeam h\u01a1n. \u0110\xe2y c\u0169ng l\xe0 l\xfac n\xf4ng d\xe2n thu ho\u1ea1ch v\xe0 ph\u01a1i t\u1ecfi."
-t=p+" is the start of the dry season, and the sea is usually calmer. Farmers also harvest and dry the garlic around this time."
+o=u?B.abI:B.aaC
+if(r!=null&&r>=1&&r<=12){n=u?new C.bgC().$1(D.c.dh(A.a(i.split(" "),x.s),r-1)):"Th\xe1ng "+A.j(r)
+if(r===3){u=n+" b\u1eaft \u0111\u1ea7u m\xf9a kh\xf4, bi\u1ec3n th\u01b0\u1eddng \xeam h\u01a1n. \u0110\xe2y c\u0169ng l\xe0 l\xfac n\xf4ng d\xe2n thu ho\u1ea1ch v\xe0 ph\u01a1i t\u1ecfi."
+t=n+" is the start of the dry season, and the sea is usually calmer. Farmers also harvest and dry the garlic around this time."
 w=w.a
-o=w===D.b?t:u}else{n=B.bOp(s)
-$label0$0:{u=n.a
-t=n.b
-m=n.c
-l=p+" n\u1eb1m trong "+u.toLowerCase()+" ("+t.toLowerCase()+"). "+m
-m=p+" is in the "+A.aY(u).toLowerCase()+" ("+A.aY(t)+"). "+A.aY(m)
+m=w===D.b?t:u}else{l=C.bPx(r)
+$label0$0:{u=l.a
+t=l.b
+s=l.c
+k=n+" n\u1eb1m trong "+u.toLowerCase()+" ("+t.toLowerCase()+"). "+s
+s=n+" is in the "+A.aW(u).toLowerCase()+" ("+A.aW(t)+"). "+A.aW(s)
 w=w.a
-u=w===D.b?m:l
-break $label0$0}o=u}w=w===D.b
+u=w===D.b?s:k
+break $label0$0}m=u}w=w===D.b
 u=w?"Every year is different, so check the ferry times before you book a room.":"Bi\u1ec3n m\u1ed7i n\u0103m m\u1ed7i kh\xe1c, xem l\u1ecbch t\xe0u tr\u01b0\u1edbc khi \u0111\u1eb7t ph\xf2ng."
-t="\u0111i th\xe1ng "+A.j(s)
-return new B.c8(o,u,i,D.p,C.ak,q,w?p:t,k,k)}if(d.an("t\u1ebft|t\u1ebft nguy\xean \u0111\xe1n|d\u1ecbp t\u1ebft|m\xf9ng",!0)!=null||d.am("tet|lunar new year|new year",!0)!=null){w=w.a===D.b
+t="\u0111i th\xe1ng "+A.j(r)
+return new C.bH(m,u,h,D.p,B.a1,o,w?n:t,j,j)}if(d.a6("t\u1ebft|t\u1ebft nguy\xean \u0111\xe1n|d\u1ecbp t\u1ebft|m\xf9ng",!0)!=null||d.a3("tet|lunar new year|new year",!0)!=null){w=w.a===D.b
 u=w?"At T\u1ebft the island has the boat race on days 4 to 7, a joint race on day 8, and the pomelo game on the afternoon of day 7.\n\nT\u1ebft falls in the rough sea season and ferries may stop for days. Leave spare days for the trip back.":"D\u1ecbp T\u1ebft \u0111\u1ea3o c\xf3 \u0111ua thuy\u1ec1n t\u1ee9 linh t\u1eeb m\xf9ng 4 \u0111\u1ebfn m\xf9ng 7, m\xf9ng 8 hai l\xe0ng \u0111ua chung, v\xe0 h\u1ed9i d\u1ed3i b\xf2ng chi\u1ec1u m\xf9ng 7.\n\nT\u1ebft r\u01a1i v\xe0o m\xf9a bi\u1ec3n \u0111\u1ed9ng, t\xe0u c\xf3 th\u1ec3 d\u1eebng nhi\u1ec1u ng\xe0y. N\xean \u0111\u1ec3 d\u01b0 ng\xe0y v\u1ec1."
 t=w?"Ask if your stay and the restaurants are open during T\u1ebft.":"H\u1ecfi tr\u01b0\u1edbc n\u01a1i \u1edf v\xe0 qu\xe1n \u0103n c\xf3 m\u1edf c\u1eeda d\u1ecbp T\u1ebft kh\xf4ng."
-return new B.c8(u,t,i,D.p,C.ak,q,w?"Tet":"d\u1ecbp T\u1ebft",k,k)}return k},
-buX(d){return $.c().a===D.b?D.e.ag(d,1):D.d.fd(D.e.ag(d,1),".",",")},
-bvz(d){var w=!1
-if(d.an("bi\u1ec3n \u0111\u1ed9ng|bi\u1ec3n c\xf3 \u0111\u1ed9ng|bi\u1ec3n s\u1ebd \u0111\u1ed9ng|bi\u1ec3n c\xf2n \u0111\u1ed9ng|bi\u1ec3n h\u1ebft \u0111\u1ed9ng|bi\u1ec3n \xeam|bi\u1ec3n c\xf3 \xeam|bi\u1ec3n l\u1eb7ng|s\xf3ng to|s\xf3ng c\xf3 to|s\xf3ng l\u1edbn|s\xf3ng c\xf3 l\u1edbn|s\xf3ng cao|d\u1ef1 b\xe1o bi\u1ec3n|d\u1ef1 b\xe1o s\xf3ng",!0)!=null||d.am("sea forecast|wave forecast|waves forecast|rough sea|sea be rough|sea be calm|sea get rough|sea calm|calm sea|big waves|waves be",!0)!=null)if(d.an("ng\xe0y t\u1edbi|ng\xe0y mai|mai|ng\xe0y kia|m\u1ed1t|h\xf4m n\u1eefa|ng\xe0y n\u1eefa|s\u1eafp t\u1edbi|t\u1edbi \u0111\xe2y|d\u1ef1 b\xe1o|khi n\xe0o|bao gi\u1edd",!0)!=null||d.am("next|tomorrow|coming|forecast|when|days",!0)!=null)w=!(d.an("t\xe0u|ca n\xf4|v\xe9|th\xe1ng|m\xf9a|l\u1ecbch tr\xecnh|tour|\u0111i \u0111\u01b0\u1ee3c",!0)!=null||d.am("ferry|ferries|boat|month|season|itinerary|tour|ticket",!0)!=null)
+return new C.bH(u,t,h,D.p,B.a1,o,w?"Tet":"d\u1ecbp T\u1ebft",j,j)}return j},
+bvU(d){return $.d().a===D.b?D.e.ai(d,1):D.d.ff(D.e.ai(d,1),".",",")},
+bwx(d){var w=!1
+if(d.a6("bi\u1ec3n \u0111\u1ed9ng|bi\u1ec3n c\xf3 \u0111\u1ed9ng|bi\u1ec3n s\u1ebd \u0111\u1ed9ng|bi\u1ec3n c\xf2n \u0111\u1ed9ng|bi\u1ec3n h\u1ebft \u0111\u1ed9ng|bi\u1ec3n \xeam|bi\u1ec3n c\xf3 \xeam|bi\u1ec3n l\u1eb7ng|s\xf3ng to|s\xf3ng c\xf3 to|s\xf3ng l\u1edbn|s\xf3ng c\xf3 l\u1edbn|s\xf3ng cao|d\u1ef1 b\xe1o bi\u1ec3n|d\u1ef1 b\xe1o s\xf3ng",!0)!=null||d.a3("sea forecast|wave forecast|waves forecast|rough sea|sea be rough|sea be calm|sea get rough|sea calm|calm sea|big waves|waves be",!0)!=null)if(d.a6("ng\xe0y t\u1edbi|ng\xe0y mai|mai|ng\xe0y kia|m\u1ed1t|h\xf4m n\u1eefa|ng\xe0y n\u1eefa|s\u1eafp t\u1edbi|t\u1edbi \u0111\xe2y|d\u1ef1 b\xe1o|khi n\xe0o|bao gi\u1edd",!0)!=null||d.a3("next|tomorrow|coming|forecast|when|days",!0)!=null)w=!(d.a6("t\xe0u|ca n\xf4|v\xe9|th\xe1ng|m\xf9a|l\u1ecbch tr\xecnh|tour|\u0111i \u0111\u01b0\u1ee3c",!0)!=null||d.a3("ferry|ferries|boat|month|season|itinerary|tour|ticket",!0)!=null)
 return w},
-bm1(a1,a2,a3){var w,v,u,t,s,r,q,p,o,n,m,l,k,j,i=null,h=B.agY(a2,a3),g=h!=null&&h.qw(A.bG(A.av(a3),A.a4(a3),A.ae(a3),0,0,0,0,0))||a2.an("cu\u1ed1i tu\u1ea7n|tu\u1ea7n sau|tu\u1ea7n t\u1edbi",!0)!=null||a2.am("weekend|next week",!0)!=null,f=$.c(),e=f.a===D.b,d=e?C.BW:C.BQ,a0=e?"weather":"th\u1eddi ti\u1ebft"
+bmS(a1,a2,a3){var w,v,u,t,s,r,q,p,o,n,m,l,k,j,i=null,h=C.VK(a2,a3),g=h!=null&&h.qw(A.bA(A.ao(a3),A.a1(a3),A.ab(a3),0,0,0,0,0))||a2.a6("cu\u1ed1i tu\u1ea7n|tu\u1ea7n sau|tu\u1ea7n t\u1edbi",!0)!=null||a2.a3("weekend|next week",!0)!=null,f=$.d(),e=f.a===D.b,d=e?B.Cu:B.Cn,a0=e?"weather":"th\u1eddi ti\u1ebft"
 if(a1==null){f=e?"I could not load the weather. Open Home when you are online, it is at the top of the page.":"M\xecnh ch\u01b0a t\u1ea3i \u0111\u01b0\u1ee3c th\u1eddi ti\u1ebft. B\u1ea1n m\u1edf Trang ch\u1ee7 khi c\xf3 m\u1ea1ng, s\u1ed1 li\u1ec7u n\u1eb1m \u1edf \u0111\u1ea7u trang."
-return new B.c8(f,e?"To be sure about ferries, call Sa K\u1ef3 port: 0255 3626 431.":"Mu\u1ed1n ch\u1eafc chuy\u1ec7n t\xe0u th\xec g\u1ecdi c\u1ea3ng Sa K\u1ef3: 0255 3626 431.","/home",D.p,C.ak,d,a0,i,i)}e=e?"Sky":"Tr\u1eddi"
-w=a1.gTw()
+return new C.bH(f,e?"To be sure about ferries, call Sa K\u1ef3 port: 0255 3626 431.":"Mu\u1ed1n ch\u1eafc chuy\u1ec7n t\xe0u th\xec g\u1ecdi c\u1ea3ng Sa K\u1ef3: 0255 3626 431.","/home",D.p,B.a1,d,a0,i,i)}e=e?"Sky":"Tr\u1eddi"
+w=a1.gTz()
 v=D.e.aA(a1.a)
 u=f.a===D.b?"today":"h\xf4m nay"
 t=D.e.aA(a1.b)
 s=D.e.aA(a1.c)
-r="Gi\xf3: c\u1ea5p "+a1.gpV()+", h\u01b0\u1edbng "+a1.gag5()
-q="Wind: force "+a1.gpV()+", from "+a1.gag4()
+r="Gi\xf3: c\u1ea5p "+a1.gpV()+", h\u01b0\u1edbng "+a1.gag7()
+q="Wind: force "+a1.gpV()+", from "+a1.gag6()
 if(f.a===D.b)r=q
 q=x.s
 r=A.a(["\u2022 "+e+": "+w.toLowerCase()+", "+v+"\xb0C ("+u+" "+t+"\u2013"+s+"\xb0C)","\u2022 "+r],q)
@@ -2173,151 +2981,154 @@ e=a1.w
 w=e==null
 if(!w||a1.x!=null){v=f.a===D.b?"Waves":"S\xf3ng"
 u=A.a([],q)
-if(!w)u.push(B.buX(e)+" m")
+if(!w)u.push(C.bvU(e)+" m")
 e=a1.x
 if(e!=null){w=f.a===D.b?"highest today":"cao nh\u1ea5t trong ng\xe0y"
-u.push(w+" "+B.buX(e)+" m")}r.push("\u2022 "+v+": "+D.c.P(u,", "))}if(a2.an("s\xf3ng|bi\u1ec3n",!0)!=null||a2.am("wave|waves|sea",!0)!=null)p=r.length-1
-else p=a2.an("gi\xf3",!0)!=null||a2.am("wind|windy",!0)!=null?1:0
-D.c.jb(r,0,D.c.hR(r,p))
-o=B.bvz(a2)
-e=$.bW().dm("switches")
+u.push(w+" "+C.bvU(e)+" m")}r.push("\u2022 "+v+": "+D.c.L(u,", "))}if(a2.a6("s\xf3ng|bi\u1ec3n",!0)!=null||a2.a3("wave|waves|sea",!0)!=null)p=r.length-1
+else p=a2.a6("gi\xf3",!0)!=null||a2.a3("wind|windy",!0)!=null?1:0
+D.c.iP(r,0,D.c.hw(r,p))
+o=C.bwx(a2)
+e=$.bV().dn("switches")
 n=e.h(0,"forecast")!=="off"?a1.z:i
 if(n==null||n.gim().length===0)m=i
-else{e=n.gjk()
-w=n.gWO()
+else{e=n.gjo()
+w=n.gWR()
 q=A.a([],q)
 for(v=n.gim(),u=v.length,l=0;l<v.length;v.length===u||(0,A.z)(v),++l){k=v[l]
 t=k.a
-s=A.fO(t)
-t=A.a4(A.fO(t))
-s=""+A.ae(s)
+s=A.fP(t)
+t=A.a1(A.fP(t))
+s=""+A.ab(s)
 j=s+"/"+t
 t=s+" "+D.dD[t-1]
 t=f.a===D.b?t:j
 s=D.c.gN(k.b)
-if(f.a===D.b)s=D.e.ag(s,1)
-else{s=D.e.ag(s,1)
-s=A.blP(s,".",",",0)}q.push("\u2022 "+t+": "+s+" m, "+k.gX7().toLowerCase())}v=D.c.P(q,"\n")
+if(f.a===D.b)s=D.e.ai(s,1)
+else{s=D.e.ai(s,1)
+s=A.bmF(s,".",",",0)}q.push("\u2022 "+t+": "+s+" m, "+k.gXa().toLowerCase())}v=D.c.L(q,"\n")
 u=f.a===D.b?"This is a forecast, it can change.":"\u0110\xe2y l\xe0 d\u1ef1 b\xe1o, c\xf3 th\u1ec3 thay \u0111\u1ed5i."
-m=e+". "+w+"\n"+v+"\n"+u}e=D.h.aZ(new A.an(Date.now(),0,!1).cY(a1.y).a,36e8)
+m=e+". "+w+"\n"+v+"\n"+u}e=D.h.aM(new A.ak(Date.now(),0,!1).cS(a1.y).a,36e8)
 if(g&&m==null)w=(f.a===D.b?"I only have the weather for today, not a forecast.":"M\xecnh ch\u1ec9 c\xf3 th\u1eddi ti\u1ebft h\xf4m nay, ch\u01b0a c\xf3 d\u1ef1 b\xe1o cho ng\xe0y sau.")+"\n\n"
 else w=""
 v=o&&m!=null?m+"\n\n":""
 if(e>=3)e=f.a===D.b?"Saved earlier, it may have changed":"S\u1ed1 li\u1ec7u l\u01b0u t\u1eeb tr\u01b0\u1edbc, c\xf3 th\u1ec3 \u0111\xe3 kh\xe1c"
 else e=f.a===D.b?"L\xfd S\u01a1n right now":"L\xfd S\u01a1n l\xfac n\xe0y"
-r=D.c.P(r,"\n")
+r=D.c.L(r,"\n")
 u=o||m==null?"":"\n\n"+m
-if(a1.gadk())f=f.a===D.b?"The sea is rough. The port decides if ferries run, so check the ferry times before you go to the port.":"Bi\u1ec3n \u0111ang \u0111\u1ed9ng. T\xe0u c\xf3 ch\u1ea1y hay kh\xf4ng do c\u1ea3ng quy\u1ebft \u0111\u1ecbnh, xem l\u1ecbch t\xe0u tr\u01b0\u1edbc khi ra c\u1ea3ng."
+if(a1.gadm())f=f.a===D.b?"The sea is rough. The port decides if ferries run, so check the ferry times before you go to the port.":"Bi\u1ec3n \u0111ang \u0111\u1ed9ng. T\xe0u c\xf3 ch\u1ea1y hay kh\xf4ng do c\u1ea3ng quy\u1ebft \u0111\u1ecbnh, xem l\u1ecbch t\xe0u tr\u01b0\u1edbc khi ra c\u1ea3ng."
 else f=f.a===D.b?"The port decides if ferries run, so check the ferry times.":"T\xe0u c\xf3 ch\u1ea1y hay kh\xf4ng do c\u1ea3ng quy\u1ebft \u0111\u1ecbnh, xem l\u1ecbch t\xe0u."
-return new B.c8(w+v+e+":\n\n"+r+u,f,"/home",D.p,C.ak,d,a0,i,i)},
-baX:function baX(d){this.a=d},
-bfL:function bfL(d){this.a=d},
-bfM:function bfM(){},
-bBY(d){return new B.pW(d,null,!0,D.p,C.ak,D.p,null)},
-bBZ(d,e,f){return new B.B9(A.bQt(),new B.akq(),f,C.Or,C.tU)},
-bnH(d,e,f){return B.bBZ(d,e,f)},
-bhN(d){var w,v,u
-for(w=0;w<4;++w){v=C.apj[w]
+return new C.bH(w+v+e+":\n\n"+r+u,f,"/home",D.p,B.a1,d,a0,i,i)},
+bbl:function bbl(d){this.a=d},
+bgB:function bgB(d){this.a=d},
+bgC:function bgC(){},
+bCZ(d){return new C.q2(d,null,!0,D.p,B.a1,D.p,null)},
+bD_(d,e,f,g){return new C.Bj(A.bRF(),new C.akJ(),C.bSq(),g,B.P3,B.u9)},
+box(d,e,f,g){return C.bD_(d,e,f,g)},
+biD(d){var w,v,u
+for(w=0;w<4;++w){v=B.arA[w]
 u=v.a
-if(d.an(v.b,!0)!=null||d.am(v.c,!0)!=null)return u}return null},
-bC_(d){var w
-$label0$0:{if(C.kQ===d){w=$.c().a===D.b?"places to stay":"ch\u1ed7 \u1edf"
-break $label0$0}if(C.kR===d){w=$.c().a===D.b?"places to eat":"qu\xe1n \u0103n"
-break $label0$0}if(C.oo===d){w=$.c().a===D.b?"motorbike rental":"thu\xea xe m\xe1y"
-break $label0$0}if(C.on===d){w="tour"
-break $label0$0}if(C.om===d){w=$.c().a===D.b?"ferry":"l\u1ecbch t\xe0u"
+if(d.a6(v.b,!0)!=null||d.a3(v.c,!0)!=null)return u}return null},
+bD0(d){var w
+$label0$0:{if(B.kU===d){w=$.d().a===D.b?"places to stay":"ch\u1ed7 \u1edf"
+break $label0$0}if(B.kV===d){w=$.d().a===D.b?"places to eat":"qu\xe1n \u0103n"
+break $label0$0}if(B.ou===d){w=$.d().a===D.b?"motorbike rental":"thu\xea xe m\xe1y"
+break $label0$0}if(B.ot===d){w="tour"
+break $label0$0}if(B.os===d){w=$.d().a===D.b?"ferry":"l\u1ecbch t\xe0u"
 break $label0$0}w=null
 break $label0$0}return w},
-wB(d){var w,v=B.bnJ(d,new B.ake(d))
-if($.c().a!==D.b)return v==null?B.bnK(d):v
-w=B.bnK(d)
-if(w==null)w=d.gE9()?null:v
+wI(d){var w,v=C.boz(d,new C.akx(d))
+if($.d().a!==D.b)return v==null?C.boA(d):v
+w=C.boA(d)
+if(w==null)w=d.gyb()?null:v
 return w},
-bnK(d){return B.bnJ(d,new B.akf(d))},
-bnO(){if($.c().a===D.b){var w=$.bum
-if(w==null){w=B.bu3()
-$.bum=w}}else{w=$.bvr
-if(w==null){w=B.bu3()
-$.bvr=w}}w=A.W(w,!0,x.j)
-D.c.u(w,C.Bk)
-D.c.u(w,$.bAN())
-D.c.u(w,$.bAB())
+boA(d){return C.boz(d,new C.aky(d))},
+boE(){if($.d().a===D.b){var w=$.bve
+if(w==null){w=C.buW()
+$.bve=w}}else{w=$.bwp
+if(w==null){w=C.buW()
+$.bwp=w}}w=A.W(w,!0,x.l)
+D.c.u(w,B.Cd)
+D.c.u(w,$.bBO())
+D.c.u(w,$.bBC())
 return w},
-bnJ(d,e){var w,v,u,t,s,r,q,p,o
-for(w=B.bnO(),v=w.length,u=x.N,t=null,s=0,r=0;r<w.length;w.length===v||(0,A.z)(w),++r){q=w[r]
+boz(d,e){var w,v,u,t,s,r,q,p,o
+for(w=C.boE(),v=w.length,u=x.N,t=null,s=0,r=0;r<w.length;w.length===v||(0,A.z)(w),++r){q=w[r]
 p=e.$1(q)
-if(p>0&&q.c===C.op)return new A.Sh(q,p)
+if(p>0&&q.c===B.ov)return new A.Sq(q,p)
 if(p>s){if(q.ay){o=A.W(q.a,!0,u)
 D.c.u(o,q.r.c)
-o=B.bBX(d,o).length!==0}else o=!1
+o=C.bCY(d,o).length!==0}else o=!1
 o=!o}else o=!1
 if(o){s=p
-t=q}}return t==null?null:new A.Sh(t,s)},
-bnN(d){var w=B.wB(d),v=w==null?null:w.a
-if((v==null?null:v.c)===C.op){w=A.W(v.a,!0,x.N)
-D.c.u(w,v.r.c)}else w=null
+t=q}}return t==null?null:new A.Sq(t,s)},
+boD(d){var w,v,u=null
+if(d.a6("t\u1ea1m tr\xfa|khai b\xe1o l\u01b0u tr\xfa",!0)!=null||d.a3("register|registration",!0)!=null)return u
+w=C.wI(d)
+v=w==null?u:w.a
+if((v==null?u:v.c)===B.ov){w=A.W(v.a,!0,x.N)
+D.c.u(w,v.r.c)}else w=u
 return w},
-bnL(d){var w,v,u=!1
-if(B.vS(d).length>1){w=$.bm8()
-v=D.c.P(d.b," ")
-if(!w.b.test(v)){u=B.agT(d)
-u=(u==null?null:u.a)===C.i5||d.an("t\u1eeb|c\xe1ch|g\u1ea7n h\u01a1n",!0)!=null||d.am("from|between",!0)!=null}}return u},
-bnI(d){var w
+boB(d){var w,v,u=!1
+if(C.w_(d).length>1){w=$.bmZ()
+v=D.c.L(d.b," ")
+if(!w.b.test(v)){u=C.ah9(d)
+u=(u==null?null:u.a)===B.i9||d.a6("t\u1eeb|c\xe1ch|g\u1ea7n h\u01a1n",!0)!=null||d.a3("from|between",!0)!=null}}return u},
+boy(d){var w
 if(d.b.length>1){w=!0
-if(B.vS(d).length===0)if(B.GX(d)==null){w=B.wB(d)
+if(C.w_(d).length===0)if(C.H4(d)==null){w=C.wI(d)
 w=(w==null?null:w.a.ay)===!1}}else w=!1
 return w},
-bC0(d){var w,v,u=null,t=d.b
-if(t.length>8||d.an("thuy\u1ebft minh|gi\u1ecdng|b\xe0i nghe|h\u01b0\u1edbng d\u1eabn vi\xean",!0)!=null||d.am("audio|guide|voice",!0)!=null)return u
-w=d.an("ti\u1ebfng anh",!0)!=null||d.am("english",!0)!=null
-if(w===(d.an("ti\u1ebfng vi\u1ec7t",!0)!=null||d.am("vietnamese|tieng viet",!0)!=null))return u
-if(!(d.an("\u0111\u1ed5i|chuy\u1ec3n|n\xf3i|tr\u1ea3 l\u1eddi|d\xf9ng|sang|b\u1eb1ng",!0)!=null||d.am("please|switch|change|speak|answer|in|use|can you|do you",!0)!=null||t.length<=2))return u
-t=$.c().a===D.b
+bD1(d){var w,v,u=null,t=d.b
+if(t.length>8||d.a6("thuy\u1ebft minh|gi\u1ecdng|b\xe0i nghe|h\u01b0\u1edbng d\u1eabn vi\xean",!0)!=null||d.a3("audio|guide|voice",!0)!=null)return u
+w=d.a6("ti\u1ebfng anh",!0)!=null||d.a3("english",!0)!=null
+if(w===(d.a6("ti\u1ebfng vi\u1ec7t",!0)!=null||d.a3("vietnamese|tieng viet",!0)!=null))return u
+if(!(d.a6("\u0111\u1ed5i|chuy\u1ec3n|n\xf3i|tr\u1ea3 l\u1eddi|d\xf9ng|sang|b\u1eb1ng",!0)!=null||d.a3("please|switch|change|speak|answer|in|use|can you|do you",!0)!=null||t.length<=2))return u
+t=$.d().a===D.b
 v=t?"I will answer in English from now on. To change back to Vietnamese, tap VI at the top.":"T\u1eeb gi\u1edd m\xecnh tr\u1ea3 l\u1eddi b\u1eb1ng ti\u1ebfng Vi\u1ec7t. Mu\u1ed1n \u0111\u1ed5i sang ti\u1ebfng Anh (English), b\u1ea5m n\xfat EN \u1edf g\xf3c tr\xean."
-return new B.c8(v,u,u,D.p,C.ak,t?C.bJ:C.bK,u,u,w)},
-bhM(d){var w,v,u,t,s,r=A.a([],x.s)
+return new C.bH(v,u,u,D.p,B.a1,t?B.aO:B.aU,u,u,w)},
+biC(d){var w,v,u,t,s,r=A.a([],x.s)
 for(w=d.split("\n"),v=w.length,u=0,t=0;t<v;++t){s=w[t]
-if(D.d.a6(s,"\u2022"))++u
-else if(!D.d.a6(s," "))u=0
-if(u<=3)r.push(s)}w=D.c.P(r,"\n")
+if(D.d.a7(s,"\u2022"))++u
+else if(!D.d.a7(s," "))u=0
+if(u<=3)r.push(s)}w=D.c.L(r,"\n")
 v=A.a7("\\n\\n(?:C\xf2n \\d+ n\u01a1i|\\d+ more)[^\\n]*",!0,!1,!1)
-return A.bt(w,v,"")},
-bnP(d){var w,v=null,u=$.c(),t=u.a===D.b?C.aph:C.aec
-if(d.an("ngu|ngu qu\xe1|d\u1edf qu\xe1|d\u1edf \u1eb9c|t\u1ec7 qu\xe1|v\xf4 d\u1ee5ng|tr\u1ea3 l\u1eddi sai|sai r\u1ed3i|kh\xf4ng \u0111\xfang|ch\xe1n qu\xe1",!0)!=null||d.am("stupid|useless|wrong answer|that is wrong|you are wrong",!0)!=null)return new B.c8(u.a===D.b?'Sorry, that was not what you needed. Try a short, clear question, such as "ferry times tomorrow" or "homestay under 400k".':'Xin l\u1ed7i, m\xecnh tr\u1ea3 l\u1eddi ch\u01b0a \u0111\xfang \xfd b\u1ea1n. B\u1ea1n th\u1eed h\u1ecfi ng\u1eafn v\xe0 r\xf5 h\u01a1n, v\xed d\u1ee5 "l\u1ecbch t\xe0u ng\xe0y mai" ho\u1eb7c "homestay d\u01b0\u1edbi 400k".',v,v,D.p,C.ak,t,v,v,v)
-if(d.an("c\u1ea3m \u01a1n|c\xe1m \u01a1n|c\u1ea3m \u01a1n nhi\u1ec1u|tks|thanks|thank",!0)!=null||d.am("thanks|thank you|thank|thx",!0)!=null)return new B.c8(u.a===D.b?"You are welcome! Have a great trip on L\xfd S\u01a1n island.":"Kh\xf4ng c\xf3 g\xec! Ch\xfac b\u1ea1n c\xf3 chuy\u1ebfn \u0111i vui tr\xean \u0111\u1ea3o L\xfd S\u01a1n.",v,v,D.p,C.ak,D.p,v,v,v)
-if(d.an("t\u1ea1m bi\u1ec7t|bye|bai|h\u1eb9n g\u1eb7p l\u1ea1i|ch\xe0o nh\xe9",!0)!=null||d.am("bye|goodbye|see you",!0)!=null)return new B.c8(u.a===D.b?"Goodbye! Have a great trip. Check the ferry times again before you go to the port.":"T\u1ea1m bi\u1ec7t! Ch\xfac b\u1ea1n c\xf3 chuy\u1ebfn \u0111i vui. Tr\u01b0\u1edbc khi ra c\u1ea3ng, nh\u1edb xem l\u1ea1i l\u1ecbch t\xe0u.",v,v,D.p,C.ak,D.p,v,v,v)
-if(d.an("xin ch\xe0o|ch\xe0o|ch\xe0o b\u1ea1n|hello|hi|hey|alo|h\u1ebf l\xf4",!0)!=null||d.am("hello|hi|hey|good morning|good afternoon|good evening",!0)!=null)return new B.c8(u.a===D.b?"Hello! You can ask me about ferry times, stays, food, sights, rentals or how to prepare for your trip.":"Ch\xe0o b\u1ea1n! B\u1ea1n c\xf3 th\u1ec3 h\u1ecfi m\xecnh v\u1ec1 l\u1ecbch t\xe0u, ch\u1ed7 \u1edf, \u0103n u\u1ed1ng, \u0111i\u1ec3m \u0111\u1ebfn, thu\xea xe ho\u1eb7c c\xe1ch chu\u1ea9n b\u1ecb chuy\u1ebfn \u0111i.",v,v,D.p,C.ak,t,v,v,v)
-if(d.b.length<=4)w=d.an("ok|oke|okay|okie|\u1eeb|v\xe2ng|d\u1ea1|\u0111\u01b0\u1ee3c r\u1ed3i|hi\u1ec3u r\u1ed3i|hay qu\xe1|t\u1ed1t qu\xe1|tuy\u1ec7t|gi\u1ecfi|hay|r\u1ed3i",!0)!=null||d.am("ok|okay|great|good|nice|cool|got it|yes",!0)!=null
+return A.bv(w,v,"")},
+boF(d){var w,v=null,u=$.d(),t=u.a===D.b?B.arx:B.afp
+if(d.a6("ngu|ngu qu\xe1|d\u1edf qu\xe1|d\u1edf \u1eb9c|t\u1ec7 qu\xe1|v\xf4 d\u1ee5ng|tr\u1ea3 l\u1eddi sai|sai r\u1ed3i|kh\xf4ng \u0111\xfang|ch\xe1n qu\xe1",!0)!=null||d.a3("stupid|useless|wrong answer|that is wrong|you are wrong",!0)!=null)return new C.bH(u.a===D.b?'Sorry, that was not what you needed. Try a short, clear question, such as "ferry times tomorrow" or "homestay under 400k".':'Xin l\u1ed7i, m\xecnh tr\u1ea3 l\u1eddi ch\u01b0a \u0111\xfang \xfd b\u1ea1n. B\u1ea1n th\u1eed h\u1ecfi ng\u1eafn v\xe0 r\xf5 h\u01a1n, v\xed d\u1ee5 "l\u1ecbch t\xe0u ng\xe0y mai" ho\u1eb7c "homestay d\u01b0\u1edbi 400k".',v,v,D.p,B.a1,t,v,v,v)
+if(d.a6("c\u1ea3m \u01a1n|c\xe1m \u01a1n|c\u1ea3m \u01a1n nhi\u1ec1u|tks|thanks|thank",!0)!=null||d.a3("thanks|thank you|thank|thx",!0)!=null)return new C.bH(u.a===D.b?"You are welcome! Have a great trip on L\xfd S\u01a1n island.":"Kh\xf4ng c\xf3 g\xec! Ch\xfac b\u1ea1n c\xf3 chuy\u1ebfn \u0111i vui tr\xean \u0111\u1ea3o L\xfd S\u01a1n.",v,v,D.p,B.a1,D.p,v,v,v)
+if(d.a6("t\u1ea1m bi\u1ec7t|bye|bai|h\u1eb9n g\u1eb7p l\u1ea1i|ch\xe0o nh\xe9",!0)!=null||d.a3("bye|goodbye|see you",!0)!=null)return new C.bH(u.a===D.b?"Goodbye! Have a great trip. Check the ferry times again before you go to the port.":"T\u1ea1m bi\u1ec7t! Ch\xfac b\u1ea1n c\xf3 chuy\u1ebfn \u0111i vui. Tr\u01b0\u1edbc khi ra c\u1ea3ng, nh\u1edb xem l\u1ea1i l\u1ecbch t\xe0u.",v,v,D.p,B.a1,D.p,v,v,v)
+if(d.a6("xin ch\xe0o|ch\xe0o|ch\xe0o b\u1ea1n|hello|hi|hey|alo|h\u1ebf l\xf4",!0)!=null||d.a3("hello|hi|hey|good morning|good afternoon|good evening",!0)!=null)return new C.bH(u.a===D.b?"Hello! You can ask me about ferry times, stays, food, sights, rentals or how to prepare for your trip.":"Ch\xe0o b\u1ea1n! B\u1ea1n c\xf3 th\u1ec3 h\u1ecfi m\xecnh v\u1ec1 l\u1ecbch t\xe0u, ch\u1ed7 \u1edf, \u0103n u\u1ed1ng, \u0111i\u1ec3m \u0111\u1ebfn, thu\xea xe ho\u1eb7c c\xe1ch chu\u1ea9n b\u1ecb chuy\u1ebfn \u0111i.",v,v,D.p,B.a1,t,v,v,v)
+if(d.b.length<=4)w=d.a6("ok|oke|okay|okie|\u1eeb|v\xe2ng|d\u1ea1|\u0111\u01b0\u1ee3c r\u1ed3i|hi\u1ec3u r\u1ed3i|hay qu\xe1|t\u1ed1t qu\xe1|tuy\u1ec7t|gi\u1ecfi|hay|r\u1ed3i",!0)!=null||d.a3("ok|okay|great|good|nice|cool|got it|yes",!0)!=null
 else w=!1
-if(w)return new B.c8(u.a===D.b?"Ask me anything else you need.":"B\u1ea1n c\u1ee9 h\u1ecfi ti\u1ebfp khi c\u1ea7n nh\xe9.",v,v,D.p,C.ak,t,v,v,v)
+if(w)return new C.bH(u.a===D.b?"Ask me anything else you need.":"B\u1ea1n c\u1ee9 h\u1ecfi ti\u1ebfp khi c\u1ea7n nh\xe9.",v,v,D.p,B.a1,t,v,v,v)
 return v},
-bC1(d){var w,v,u,t,s,r,q=$.bB().gbM().length*1000+$.cm().gbM().length
-if(q!==$.bnG)$.bhL=$.bhK=null
-$.bnG=q
-w=$.c()
-if(w.a===D.b){v=$.bhK
-if(v==null){v=B.bnF(B.bkE())
-$.bhK=v}}else{v=$.bhL
-if(v==null){v=B.bnF(B.bkE())
-$.bhL=v}}u=v.aQy(d)
+bD2(d){var w,v,u,t,s,r,q=$.by().gbI().length*1000+$.cq().gbI().length
+if(q!==$.bow)$.biB=$.biA=null
+$.bow=q
+w=$.d()
+if(w.a===D.b){v=$.biA
+if(v==null){v=C.bov(C.blw())
+$.biA=v}}else{v=$.biB
+if(v==null){v=C.bov(C.blw())
+$.biB=v}}u=v.aQB(d)
 if(u==null)return null
 v=u.a
 t=u.b
 w=w.a===D.b
 s=w?"I found this in the app. If it is not what you meant, try a shorter question.":"M\xecnh t\xecm th\u1ea5y \u0111o\u1ea1n n\xe0y trong app. N\u1ebfu ch\u01b0a \u0111\xfang \xfd, b\u1ea1n h\u1ecfi l\u1ea1i ng\u1eafn h\u01a1n nh\xe9."
 r=u.c
-w=w?C.B5:C.Bq
-return new B.c8(v+":\n\n"+t,s,r,D.p,C.ak,w,v,null,null)},
-bnM(){var w,v,u,t,s,r,q,p,o,n,m,l="[^a-z0-9]+",k=x.N,j=A.dt(["stock","gold","news","vang","chung","khoan"],k)
-for(w=B.bnO(),v=w.length,u=0;u<w.length;w.length===v||(0,A.z)(w),++u){t=w[u]
-if($.c().a===D.b){s=A.W(t.r.c,!0,k)
+w=w?B.Bt:B.BT
+return new C.bH(v+":\n\n"+t,s,r,D.p,B.a1,w,v,null,null)},
+boC(){var w,v,u,t,s,r,q,p,o,n,m,l="[^a-z0-9]+",k=x.N,j=A.du(["stock","gold","news","vang","chung","khoan"],k)
+for(w=C.boE(),v=w.length,u=0;u<w.length;w.length===v||(0,A.z)(w),++u){t=w[u]
+if($.d().a===D.b){s=A.W(t.r.c,!0,k)
 D.c.u(s,t.x)}else{s=A.W(t.a,!0,k)
 D.c.u(s,t.w)}r=s.length
 q=0
-for(;q<s.length;s.length===r||(0,A.z)(s),++q)for(p=D.d.iX(A.ft(s[q]),A.a7(l,!0,!1,!1)),o=p.length,n=0;n<p.length;p.length===o||(0,A.z)(p),++n){m=p[n]
-if(m.length>2)j.H(0,m)}}for(k=$.bB().gbM(),w=k.length,u=0;u<w;++u)for(v=D.d.iX(A.ft(k[u].b),A.a7(l,!0,!1,!1)),s=v.length,q=0;q<v.length;v.length===s||(0,A.z)(v),++q){m=v[q]
+for(;q<s.length;s.length===r||(0,A.z)(s),++q)for(p=D.d.iY(A.fg(s[q]),A.a7(l,!0,!1,!1)),o=p.length,n=0;n<p.length;p.length===o||(0,A.z)(p),++n){m=p[n]
+if(m.length>2)j.H(0,m)}}for(k=$.by().gbI(),w=k.length,u=0;u<w;++u)for(v=D.d.iY(A.fg(k[u].b),A.a7(l,!0,!1,!1)),s=v.length,q=0;q<v.length;v.length===s||(0,A.z)(v),++q){m=v[q]
 if(m.length>2)j.H(0,m)}return j},
-pW:function pW(d,e,f,g,h,i,j){var _=this
+q2:function q2(d,e,f,g,h,i,j){var _=this
 _.a=d
 _.b=e
 _.c=f
@@ -2325,42 +3136,43 @@ _.d=g
 _.e=h
 _.f=i
 _.r=j},
-B9:function B9(d,e,f,g,h){var _=this
+Bj:function Bj(d,e,f,g,h,i){var _=this
 _.a=d
 _.b=e
 _.c=f
-_.e=_.d=null
-_.f=g
-_.r=null
-_.w=h},
-akq:function akq(){},
-akm:function akm(){},
-akn:function akn(){},
-akp:function akp(d,e){this.a=d
+_.d=g
+_.f=_.e=null
+_.r=h
+_.w=null
+_.x=i},
+akJ:function akJ(){},
+akF:function akF(){},
+akG:function akG(){},
+akI:function akI(d,e){this.a=d
 this.b=e},
-ake:function ake(d){this.a=d},
-akf:function akf(d){this.a=d},
-akk:function akk(d){this.a=d},
-akl:function akl(d){this.a=d},
-akh:function akh(d){this.a=d},
-aki:function aki(){},
-akj:function akj(){},
-ako:function ako(){},
-akg:function akg(d){this.a=d},
-bnS(d,e){var w,v=$.c()
-if(v.a!==D.b&&B.bRo(d))w=C.a7F
-else w=v.a===D.b&&B.bwh(d)?C.ajA:D.p
+akx:function akx(d){this.a=d},
+aky:function aky(d){this.a=d},
+akD:function akD(d){this.a=d},
+akE:function akE(d){this.a=d},
+akA:function akA(d){this.a=d},
+akB:function akB(){},
+akC:function akC(){},
+akH:function akH(){},
+akz:function akz(d){this.a=d},
+boI(d,e){var w,v=$.d()
+if(v.a!==D.b&&C.bSB(d))w=B.a8h
+else w=v.a===D.b&&C.bxf(d)?B.alb:D.p
 v=A.W(w,!0,x.N)
 D.c.u(v,e.f)
 return v.length===0?null:v},
-bRo(d){var w
-if(B.bwh(d))return!1
-w=A.dx(D.d.iX(d.toLowerCase(),A.a7("[^a-z]+",!0,!1,!1)),x.N).jN(C.aNZ)
+bSB(d){var w
+if(C.bxf(d))return!1
+w=A.dv(D.d.iY(d.toLowerCase(),A.a7("[^a-z]+",!0,!1,!1)),x.N).jQ(B.aSK)
 return w.gF(w)>=2},
-bwh(d){var w=A.a7("[\xe0-\u1ef9\u0111]",!0,!1,!1),v=A.a7("l\xfd s\u01a1n|\u0111\u1ea3o b\xe9|sa k\u1ef3|ch\xf9a hang|hang c\xe2u|t\xf2 v\xf2|th\u1edbi l\u1edbi|b\u1ebfn \u0111\xecnh",!0,!1,!1)
-v=A.bt(d.toLowerCase(),v,"")
+bxf(d){var w=A.a7("[\xe0-\u1ef9\u0111]",!0,!1,!1),v=A.a7("l\xfd s\u01a1n|\u0111\u1ea3o b\xe9|sa k\u1ef3|ch\xf9a hang|hang c\xe2u|t\xf2 v\xf2|th\u1edbi l\u1edbi|b\u1ebfn \u0111\xecnh",!0,!1,!1)
+v=A.bv(d.toLowerCase(),v,"")
 return w.b.test(v)},
-I0:function I0(d,e,f){var _=this
+I9:function I9(d,e,f){var _=this
 _.a=d
 _.c=_.b=$
 _.d=e
@@ -2368,23 +3180,23 @@ _.e=!1
 _.f=null
 _.r=!1
 _.y2$=_.w=0
-_.O$=f
-_.R$=_.ai$=0},
-aks:function aks(d,e,f,g,h,i){var _=this
+_.P$=f
+_.R$=_.al$=0},
+akL:function akL(d,e,f,g,h,i){var _=this
 _.a=d
 _.b=e
 _.c=f
 _.d=g
 _.e=h
 _.f=i},
-bg9:function bg9(d){this.a=d},
-bxb(d,e,f){var w,v,u,t,s,r,q,p,o,n,m=null,l=252e8,k=A.ft(B.bxu(d)),j=new B.bgj(k),i=B.ahb(d),h=A.a7(" (mot|hai|ba|bon|nam|one|two|three|four|five) (?:ngay|days?) ",!0,!1,!1).dR(k)
-h=C.as_.h(0,h==null?m:h.b[1])
-if(h==null){h=A.a7(" (\\d) ngay ",!0,!1,!1).dR(k)
-h=h==null?m:h.b[1]}if(h==null){h=A.a7(" (\\d)n\\dd ",!0,!1,!1).dR(k)
+bh_:function bh_(d){this.a=d},
+bya(d,e,f){var w,v,u,t,s,r,q,p,o,n,m=null,l=252e8,k=A.fg(C.byu(d)),j=new C.bh9(k),i=C.aht(d),h=A.a7(" (mot|hai|ba|bon|nam|one|two|three|four|five) (?:ngay|days?) ",!0,!1,!1).dd(k)
+h=B.auh.h(0,h==null?m:h.b[1])
+if(h==null){h=A.a7(" (\\d) ngay ",!0,!1,!1).dd(k)
+h=h==null?m:h.b[1]}if(h==null){h=A.a7(" (\\d)n\\dd ",!0,!1,!1).dd(k)
 h=h==null?m:h.b[1]
 w=h}else w=h
-if(w==null){h=A.a7(" (\\d) days? ",!0,!1,!1).dR(k)
+if(w==null){h=A.a7(" (\\d) days? ",!0,!1,!1).dd(k)
 w=h==null?m:h.b[1]}h=x.s
 v=j.$1(A.a(["tre nho","tre em","em be","con nho","kids","kid","child","children","baby","toddler"],h))
 u=j.$1(A.a(["bao nhieu tien","het bao nhieu","ton bao nhieu","ton co nao","ton khoang","ton nhieu","ton kem","ton tien","het khoang","het co","het nhieu","mat bao nhieu","bao nhieu la du","du khong","tam bao nhieu","chi phi","ngan sach","can bao nhieu","budget","how much money","cost","how much for","how much is it for"],h))
@@ -2395,170 +3207,170 @@ else t=s
 else t=!1
 else t=s
 else t=s
-if(t){r=f.bt(new B.my(w==null?m:D.h.cd(A.cH(w,m),1,5),m,i,!1,v,m,m,m))
+if(t){r=f.bu(new C.mF(w==null?m:D.h.cd(A.cw(w,m),1,5),m,i,!1,v,m,m,m))
 q=r.a
-p=new B.my(m,r.b,m,!1,r.e,m,r.r,m).gJl()
-o=p.length===0?"":" ("+D.c.P(p,", ")+")"
+p=new C.mF(m,r.b,m,!1,r.e,m,r.r,m).gJm()
+o=p.length===0?"":" ("+D.c.L(p,", ")+")"
 j=q==null
 h=j?"":" "+A.j(q)+" ng\xe0y"
 t=i==null
 if(t)s=u?", r\u1ed3i \u01b0\u1edbc t\xednh chi ph\xed":""
-else s=", r\u1ed3i so chi ph\xed v\u1edbi ng\xe2n s\xe1ch "+A.aX(i)
+else s=", r\u1ed3i so chi ph\xed v\u1edbi ng\xe2n s\xe1ch "+A.aY(i)
 s="M\xecnh x\u1ebfp \u0111\u01b0\u1ee3c l\u1ecbch"+h+" theo gi\u1edd t\xe0u v\xe0 s\u1edf th\xedch c\u1ee7a b\u1ea1n"+o+s+".\n\nB\u1ea5m n\xfat b\xean d\u01b0\u1edbi \u0111\u1ec3 ch\u1ecdn ng\xe0y \u0111i v\xe0 s\u1ed1 ng\u01b0\u1eddi."
 if(j)j="your trip"
 else{j=q===1?"day":"days"
 j=A.j(q)+" "+j}if(t)h=u?", then estimate the cost":""
-else h=", then compare the cost with your "+A.aX(i)+" budget"
+else h=", then compare the cost with your "+A.aY(i)+" budget"
 h="I can plan "+j+" around the ferry times and your interests"+o+h+".\n\nTap the button below to choose the dates and number of people."
-j=$.c()
+j=$.d()
 h=j.a===D.b?h:s
-t=r.gxN()
-return new B.c8(h,m,t,D.p,C.ak,j.a===D.b?C.bJ:C.bK,m,m,m)}if(i!=null&&j.$1(A.a(["homestay","khach san","nha nghi","phong","cho o","luu tru","homestays","hotel","hotels","room","rooms","stay","accommodation"],h)))return B.bOz(i,B.e7(d),f)
+t=r.gxP()
+return new C.bH(h,m,t,D.p,B.a1,j.a===D.b?B.aO:B.aU,m,m,m)}if(i!=null&&j.$1(A.a(["homestay","khach san","nha nghi","phong","cho o","luu tru","homestays","hotel","hotels","room","rooms","stay","accommodation"],h)))return C.bPH(i,C.dY(d),f)
 t=!j.$1(A.a(["homestay","khach san","nha nghi","phong","cho o","cho ngu","thue xe","tour","hotel","hotels","room","rooms","rental"],h))
-if(t&&j.$1(A.a(["gan day","quanh day","gan toi","gan nhat","gan","dang o","near","nearby","nearest","closest","close to"],h))){n=B.bNV(k,j.$1(A.a(["an","quan","quan an","nha hang","ca phe","eat","food","restaurant","restaurants","cafe","coffee","lunch","dinner"],h)))
-if(n!=null)return n}if(t&&!j.$1(A.a(["cau ca"],h))&&j.$1(A.a(["hoang hon","mat troi lan","sunset"],h))){j=A.ahl(e.bE().bH(l)).b
-h="H\xf4m nay m\u1eb7t tr\u1eddi l\u1eb7n kho\u1ea3ng "+A.eY(j)+". Nhi\u1ec1u ng\u01b0\u1eddi ng\u1eafm ho\xe0ng h\xf4n \u1edf C\u1ed5ng T\xf2 V\xf2.\n\nN\xean \u0111\u1ebfn tr\u01b0\u1edbc 30\u201345 ph\xfat. \u0110\xe1 \u1edf \u0111\xe2y tr\u01a1n v\xe0 s\u1eafc, ch\xfa \xfd s\xf3ng khi \u0111\u1ee9ng s\xe1t m\xe9p."
-j="Today the sun sets at about "+A.eY(j)+". Many people watch it at T\xf2 V\xf2 Gate.\n\nGet there 30\u201345 minutes early. The rocks are slippery and sharp, so watch the waves near the edge."
-t=$.c().a===D.b
+if(t&&j.$1(A.a(["gan day","quanh day","gan toi","gan nhat","gan","dang o","near","nearby","nearest","closest","close to"],h))){n=C.bP2(k,j.$1(A.a(["an","quan","quan an","nha hang","ca phe","eat","food","restaurant","restaurants","cafe","coffee","lunch","dinner"],h)))
+if(n!=null)return n}if(t&&!j.$1(A.a(["cau ca"],h))&&j.$1(A.a(["hoang hon","mat troi lan","sunset"],h))){j=A.ahD(e.bF().bC(l)).b
+h="H\xf4m nay m\u1eb7t tr\u1eddi l\u1eb7n kho\u1ea3ng "+A.eZ(j)+". Nhi\u1ec1u ng\u01b0\u1eddi ng\u1eafm ho\xe0ng h\xf4n \u1edf C\u1ed5ng T\xf2 V\xf2.\n\nN\xean \u0111\u1ebfn tr\u01b0\u1edbc 30\u201345 ph\xfat. \u0110\xe1 \u1edf \u0111\xe2y tr\u01a1n v\xe0 s\u1eafc, ch\xfa \xfd s\xf3ng khi \u0111\u1ee9ng s\xe1t m\xe9p."
+j="Today the sun sets at about "+A.eZ(j)+". Many people watch it at T\xf2 V\xf2 Gate.\n\nGet there 30\u201345 minutes early. The rocks are slippery and sharp, so watch the waves near the edge."
+t=$.d().a===D.b
 j=t?j:h
-return new B.c8(j,m,"/sight/sight_tovo",D.p,C.ak,t?C.ajv:C.aeC,m,m,m)}if(j.$1(A.a(["binh minh","mat troi moc","sunrise"],h))){j=A.ahl(e.bE().bH(l)).a
-h="H\xf4m nay m\u1eb7t tr\u1eddi m\u1ecdc kho\u1ea3ng "+A.eY(j)+". H\xf2n M\xf9 Cu, ph\xeda \u0111\xf4ng \u0110\u1ea3o L\u1edbn, l\xe0 n\u01a1i \u0111\xf3n b\xecnh minh quen thu\u1ed9c.\n\nN\xean \u0111\u1ebfn tr\u01b0\u1edbc 30 ph\xfat v\xe0 mang \u0111\xe8n pin, v\xec tr\u1eddi c\xf2n t\u1ed1i."
-j="Today the sun rises at about "+A.eY(j)+". H\xf2n M\xf9 Cu, east of the main island, is a favourite place to watch it.\n\nGet there 30 minutes early and bring a torch, because it is still dark."
-t=$.c().a===D.b
+return new C.bH(j,m,"/sight/sight_tovo",D.p,B.a1,t?B.al5:B.afS,m,m,m)}if(j.$1(A.a(["binh minh","mat troi moc","sunrise"],h))){j=A.ahD(e.bF().bC(l)).a
+h="H\xf4m nay m\u1eb7t tr\u1eddi m\u1ecdc kho\u1ea3ng "+A.eZ(j)+". H\xf2n M\xf9 Cu, ph\xeda \u0111\xf4ng \u0110\u1ea3o L\u1edbn, l\xe0 n\u01a1i \u0111\xf3n b\xecnh minh quen thu\u1ed9c.\n\nN\xean \u0111\u1ebfn tr\u01b0\u1edbc 30 ph\xfat v\xe0 mang \u0111\xe8n pin, v\xec tr\u1eddi c\xf2n t\u1ed1i."
+j="Today the sun rises at about "+A.eZ(j)+". H\xf2n M\xf9 Cu, east of the main island, is a favourite place to watch it.\n\nGet there 30 minutes early and bring a torch, because it is still dark."
+t=$.d().a===D.b
 j=t?j:h
-return new B.c8(j,m,"/sight/sight_mucu",D.p,C.ak,t?C.aj0:C.aak,m,m,m)}if(v&&!j.$1(A.a(["ve","ve tau","tau","tuoi","ticket","tickets","ferry","fare","boat","life jacket","ao phao"],h))){j=$.c().a===D.b
+return new C.bH(j,m,"/sight/sight_mucu",D.p,B.a1,t?B.aky:B.ab4,m,m,m)}if(v&&!j.$1(A.a(["ve","ve tau","tau","tuoi","ticket","tickets","ferry","fare","boat","life jacket","ao phao"],h))){j=$.d().a===D.b
 h=j?"With small children, you can choose:\n\n\u2022 An electric cart with a driver to go around the island\n\u2022 The garlic fields, seen from the path\n\u2022 The Ho\xe0ng Sa Fleet museum (ask about opening hours first)\n\nAt T\xf2 V\xf2 Gate and Hang C\xe2u the rocks are slippery and close to the waves, so keep children next to you. The road up Th\u1edbi L\u1edbi is steep.":"\u0110i c\xf9ng tr\u1ebb nh\u1ecf, b\u1ea1n c\xf3 th\u1ec3 ch\u1ecdn:\n\n\u2022 Xe \u0111i\u1ec7n c\xf3 t\xe0i x\u1ebf \u0111\u1ec3 \u0111i v\xf2ng \u0111\u1ea3o\n\u2022 Ng\u1eafm ru\u1ed9ng t\u1ecfi t\u1eeb l\u1ed1i \u0111i\n\u2022 Nh\xe0 tr\u01b0ng b\xe0y H\u1ea3i \u0111\u1ed9i Ho\xe0ng Sa (h\u1ecfi gi\u1edd m\u1edf c\u1eeda tr\u01b0\u1edbc)\n\n\u1ede C\u1ed5ng T\xf2 V\xf2 v\xe0 Hang C\xe2u, \u0111\xe1 tr\u01a1n v\xe0 s\xe1t s\xf3ng, n\xean gi\u1eef tr\u1ebb b\xean c\u1ea1nh. \u0110\u01b0\u1eddng l\xean Th\u1edbi L\u1edbi d\u1ed1c."
-return new B.c8(h,m,"/trip/edit?interest=family",D.p,C.ak,j?C.aoz:C.adT,m,m,m)}return m},
-bOz(d,e,f){var w,v,u,t,s,r,q,p,o=null,n=B.ah6(e)
+return new C.bH(h,m,"/trip/edit?interest=family",D.p,B.a1,j?B.aqK:B.af5,m,m,m)}return m},
+bPH(d,e,f){var w,v,u,t,s,r,q,p,o=null,n=C.aho(e)
 if(n==null)n=f.r
-w=B.ah0("stay",e,n,o).a
+w=C.ahi("stay",e,n,o).a
 v=w[0]
-u=A.K(v).i("D<1>")
-t=A.W(new A.D(v,new B.bb5(d),u),!0,u.i("C.E"))
-D.c.c5(t,A.bx1())
+u=A.J(v).i("C<1>")
+t=A.W(new A.C(v,new C.bbw(d),u),!0,u.i("E.E"))
+D.c.c0(t,A.by0())
 u=w[0]
-s=new A.D(u,new B.bb6(),A.K(u).i("D<1>")).gF(0)
+s=new A.C(u,new C.bbx(),A.J(u).i("C<1>")).gF(0)
 if(n==null)r=""
 else{v=n?" tr\xean \u0110\u1ea3o B\xe9":" tr\xean \u0110\u1ea3o L\u1edbn"
 u=n?" on \u0110\u1ea3o B\xe9":" on the main island"
-r=$.c().a===D.b?u:v}if(t.length===0){v="Trong app ch\u01b0a c\xf3 n\u01a1i \u1edf n\xe0o"+r+" ghi gi\xe1 t\u1eeb "+A.aX(d)+" tr\u1edf xu\u1ed1ng."
-u="No stay in the app"+r+" lists a price of "+A.aX(d)+" or less."
-q=$.c()
+r=$.d().a===D.b?u:v}if(t.length===0){v="Trong app ch\u01b0a c\xf3 n\u01a1i \u1edf n\xe0o"+r+" ghi gi\xe1 t\u1eeb "+A.aY(d)+" tr\u1edf xu\u1ed1ng."
+u="No stay in the app"+r+" lists a price of "+A.aY(d)+" or less."
+q=$.d()
 if(q.a===D.b)v=u
-u=q}else{v="N\u01a1i \u1edf"+r+" c\xf3 gi\xe1 t\u1eeb "+A.aX(d)+" tr\u1edf xu\u1ed1ng"
-u="Stays"+r+" for "+A.aX(d)+" or less"
-q=$.c()
+u=q}else{v="N\u01a1i \u1edf"+r+" c\xf3 gi\xe1 t\u1eeb "+A.aY(d)+" tr\u1edf xu\u1ed1ng"
+u="Stays"+r+" for "+A.aY(d)+" or less"
+q=$.d()
 if(q.a===D.b)v=u
-v=v+":\n\n"+new A.a0(t,new B.bb7(),A.K(t).i("a0<1,h>")).P(0,"\n")
+v=v+":\n\n"+new A.a0(t,new C.bby(),A.J(t).i("a0<1,h>")).L(0,"\n")
 u=q}v=A.a([v],x.s)
 q=w[2]
-if(q.length!==0&&t.length!==0){q="App ch\u01b0a ghi n\u01a1i n\xe0o "+D.c.P(q,", ")+"."
-w="The app has no stay listed "+D.c.P(w[2],", ")+"."
+if(q.length!==0&&t.length!==0){q="App ch\u01b0a ghi n\u01a1i n\xe0o "+D.c.L(q,", ")+"."
+w="The app has no stay listed "+D.c.L(w[2],", ")+"."
 v.push(u.a===D.b?w:q)}if(s>0){w=""+s
 q="C\xf2n "+w+" n\u01a1i \u1edf ch\u01b0a c\xf3 gi\xe1 trong app, b\u1ea1n g\u1ecdi h\u1ecfi th\xeam."
 p=s===1?"stay has":"stays have"
 p=w+" more "+p+" no price in the app yet, please ask them."
 v.push(u.a===D.b?p:q)}if(t.length!==0)v.push(u.a===D.b?y.V:"Gi\xe1 \u0111\u1ec3 tham kh\u1ea3o, n\xean g\u1ecdi h\u1ecfi l\u1ea1i tr\u01b0\u1edbc.")
-w=D.c.P(v,"\n\n")
-return new B.c8(w,o,"/booking?seg=stay",D.p,C.ak,u.a===D.b?C.aa0:C.abU,o,o,o)},
-buS(d){return new A.fr(B.bNT(d),x.aQ)},
-bNT(d){return function(){var w=d
+w=D.c.L(v,"\n\n")
+return new C.bH(w,o,"/booking?seg=stay",D.p,B.a1,u.a===D.b?B.aaJ:B.acP,o,o,o)},
+bvO(d){return new A.ft(C.bP0(d),x.aQ)},
+bP0(d){return function(){var w=d
 var v=0,u=2,t,s,r,q
-return function $async$buS(e,f,g){if(f===1){t=g
+return function $async$bvO(e,f,g){if(f===1){t=g
 v=u}while(true)switch(v){case 0:v=3
-return e.b=D.d.fd(D.d.fd(A.ft(w.b),"dinh ",""),"cang ",""),1
-case 3:s=A.dz(w.a)
+return e.b=D.d.ff(D.d.ff(A.fg(w.b),"dinh ",""),"cang ",""),1
+case 3:s=A.dA(w.a)
 s=s==null?null:s.ch
 if(s==null)s=D.p
 r=s.length
 q=0
 case 4:if(!(q<r)){v=6
 break}v=7
-return e.b=A.ft(s[q]),1
+return e.b=A.fg(s[q]),1
 case 7:case 5:++q
 v=4
 break
-case 6:if($.c().a!==D.b){v=1
+case 6:if($.d().a!==D.b){v=1
 break}v=8
-return e.b=J.bB4(D.c.gN(A.ft(w.gdl()).split(" (")),A.a7(" (peak|gate|port|cave)$",!0,!1,!1),""),1
+return e.b=J.bC5(D.c.gN(A.fg(w.gdm()).split(" (")),A.a7(" (peak|gate|port|cave)$",!0,!1,!1),""),1
 case 8:case 1:return 0
 case 2:return e.c=t,3}}}},
-bNV(d,e){var w,v,u,t,s,r,q,p,o,n,m=null,l=" (t\xednh \u0111\u01b0\u1eddng chim bay)",k=" (straight-line distance)",j="/booking?seg=eat",i=A.a7(" gan nhat | nearest | closest ",!0,!1,!1),h=i.b.test(d)
-i=$.cm()
-w=i.gbM()
-v=A.K(w).i("D<1>")
-u=A.cu(new A.D(new A.D(w,new B.bat(h),v),new B.bau(d),v.i("D<C.E>")))
-if(u==null)t=D.BC
+bP2(d,e){var w,v,u,t,s,r,q,p,o,n,m=null,l=" (t\xednh \u0111\u01b0\u1eddng chim bay)",k=" (straight-line distance)",j="/booking?seg=eat",i=A.a7(" gan nhat | nearest | closest ",!0,!1,!1),h=i.b.test(d)
+i=$.cq()
+w=i.gbI()
+v=A.J(w).i("C<1>")
+u=A.cy(new A.C(new A.C(w,new C.baR(h),v),new C.baS(d),v.i("C<E.E>")))
+if(u==null)t=D.C6
 else{w=A.a([],x.v)
-for(i=i.gbM(),v=i.length,s=u.r,r=u.d,q=0;q<v;++q){p=i[q]
-if(p.c==="eat"&&p.r===s)w.push(new A.d(p,D.ed.mR(D.dN,r,p.d)))}D.c.c5(w,new B.bav())
-t=w}i=$.bB().gbM()
-w=A.K(i).i("D<1>")
-o=A.W(new A.D(i,new B.baw(),w),!0,w.i("C.E"))
+for(i=i.gbI(),v=i.length,s=u.r,r=u.d,q=0;q<v;++q){p=i[q]
+if(p.c==="eat"&&p.r===s)w.push(new A.c(p,D.ed.mS(D.dO,r,p.d)))}D.c.c0(w,new C.baT())
+t=w}i=$.by().gbI()
+w=A.J(i).i("C<1>")
+o=A.W(new A.C(i,new C.baU(),w),!0,w.i("E.E"))
 if(t.length!==0){i="Qu\xe1n \u0103n g\u1ea7n "+u.b+l
-w="Places to eat near "+u.gdl()+k
-v=$.c()
+w="Places to eat near "+u.gdm()+k
+v=$.d()
 if(v.a===D.b)i=w
-w=A.cz(t,0,A.da(4,"count",x.S),A.K(t).c)
-n=i+":\n\n"+new A.a0(w,new B.bax(),w.$ti.i("a0<az.E,h>")).P(0,"\n")
-i=v}else{i=$.c()
+w=A.ca(t,0,A.cP(4,"count",x.S),A.J(t).c)
+n=i+":\n\n"+new A.a0(w,new C.baV(),w.$ti.i("a0<az.E,h>")).L(0,"\n")
+i=v}else{i=$.d()
 w=i.a===D.b
 v=w?"The places to eat do not have an exact position on the map yet, so I cannot work out the distance.":"Qu\xe1n \u0103n ch\u01b0a c\xf3 v\u1ecb tr\xed ch\xednh x\xe1c tr\xean b\u1ea3n \u0111\u1ed3, n\xean m\xecnh ch\u01b0a t\xednh \u0111\u01b0\u1ee3c kho\u1ea3ng c\xe1ch."
 if(o.length===0)w=""
 else{w=w?"Places with a phone number":"C\xe1c qu\xe1n c\xf3 s\u1ed1 li\xean h\u1ec7"
-w=w+":\n\n"+new A.a0(o,new B.bay(),A.K(o).i("a0<1,h>")).P(0,"\n")}n=v+" "+w}if(u==null){w=A.a7(" day | toi | here | me | nearby ",!0,!1,!1)
+w=w+":\n\n"+new A.a0(o,new C.baW(),A.J(o).i("a0<1,h>")).L(0,"\n")}n=v+" "+w}if(u==null){w=A.a7(" day | toi | here | me | nearby ",!0,!1,!1)
 if(!w.b.test(d)&&!e)return m
-if(e)w=D.d.ah(n)
+if(e)w=D.d.ak(n)
 else w=i.a===D.b?'Open the Map, tap the list of places and choose "Sort by distance". The app will ask to use your location and only works it out on your phone.':'B\u1ea1n m\u1edf B\u1ea3n \u0111\u1ed3, b\u1ea5m danh s\xe1ch \u0111\u1ecba \u0111i\u1ec3m r\u1ed3i ch\u1ecdn "X\u1ebfp theo kho\u1ea3ng c\xe1ch". App s\u1ebd h\u1ecfi quy\u1ec1n d\xf9ng v\u1ecb tr\xed v\xe0 ch\u1ec9 t\xednh ngay tr\xean m\xe1y b\u1ea1n.'
 v=e?j:"/map"
-return new B.c8(w,m,v,D.p,C.ak,i.a===D.b?C.AX:C.B3,m,m,m)}i=A.a([],x.v)
-for(w=$.cm().gbM(),v=w.length,s=u.a,r=u.d,q=0;q<v;++q){p=w[q]
-if(p.a!==s&&!p.r&&p.c==="sight")i.push(new A.d(p,D.ed.mR(D.dN,r,p.d)))}D.c.c5(i,new B.baz())
-if(e)i=D.d.ah(n)
+return new C.bH(w,m,v,D.p,B.a1,i.a===D.b?B.Bh:B.Bq,m,m,m)}i=A.a([],x.v)
+for(w=$.cq().gbI(),v=w.length,s=u.a,r=u.d,q=0;q<v;++q){p=w[q]
+if(p.a!==s&&!p.r&&p.c==="sight")i.push(new A.c(p,D.ed.mS(D.dO,r,p.d)))}D.c.c0(i,new C.baX())
+if(e)i=D.d.ak(n)
 else{w="G\u1ea7n "+u.b+l
-v="Near "+u.gdl()+k
-if($.c().a===D.b)w=v
-i=A.cz(i,0,A.da(3,"count",x.S),x.ac)
-i=w+":\n\n"+new A.a0(i,new B.baA(),i.$ti.i("a0<az.E,h>")).P(0,"\n")}if(e)w=j
-else w=A.dz(s)==null?"/map":"/sight/"+s
-return new B.c8(i,m,w,D.p,C.ak,$.c().a===D.b?C.B5:C.Bq,m,m,m)},
-bgj:function bgj(d){this.a=d},
-bgk:function bgk(d){this.a=d},
-bb5:function bb5(d){this.a=d},
-bb6:function bb6(){},
-bb7:function bb7(){},
-bat:function bat(d){this.a=d},
-bau:function bau(d){this.a=d},
-bas:function bas(d){this.a=d},
-bav:function bav(){},
-baw:function baw(){},
-bax:function bax(){},
-bay:function bay(){},
-baz:function baz(){},
-baA:function baA(){},
-aJQ(d){var w=A.hA(d,null)
-if(w==null){w=C.oH.h(0,d)
+v="Near "+u.gdm()+k
+if($.d().a===D.b)w=v
+i=A.ca(i,0,A.cP(3,"count",x.S),x.ac)
+i=w+":\n\n"+new A.a0(i,new C.baY(),i.$ti.i("a0<az.E,h>")).L(0,"\n")}if(e)w=j
+else w=A.dA(s)==null?"/map":"/sight/"+s
+return new C.bH(i,m,w,D.p,B.a1,$.d().a===D.b?B.Bt:B.BT,m,m,m)},
+bh9:function bh9(d){this.a=d},
+bha:function bha(d){this.a=d},
+bbw:function bbw(d){this.a=d},
+bbx:function bbx(){},
+bby:function bby(){},
+baR:function baR(d){this.a=d},
+baS:function baS(d){this.a=d},
+baQ:function baQ(d){this.a=d},
+baT:function baT(){},
+baU:function baU(){},
+baV:function baV(){},
+baW:function baW(){},
+baX:function baX(){},
+baY:function baY(){},
+aK9(d){var w=A.h3(d,null)
+if(w==null){w=B.oN.h(0,d)
 w.toString}return w},
-bjY(d,e){var w,v,u,t,s,r,q,p,o,n,m,l=null,k=" "+A.ft(D.c.P(d.b," "))+" ",j=new B.aJP(k),i=$.byW().dR(k),h=i==null,g=h?j.$1($.byU()):l,f=h?j.$1($.byS()):l
+bkQ(d,e){var w,v,u,t,s,r,q,p,o,n,m,l=null,k=" "+A.fg(D.c.L(d.b," "))+" ",j=new C.aK8(k),i=$.bzW().dd(k),h=i==null,g=h?j.$1($.bzU()):l,f=h?j.$1($.bzS()):l
 if(!h){w=i.b[1]
 w.toString
-v=A.cH(w,l)}else if(f!=null){w=f.b[1]
+v=A.cw(w,l)}else if(f!=null){w=f.b[1]
 w.toString
-w=B.aJQ(w)
+w=C.aK9(w)
 v=w}else{if(g!=null){w=g.b[1]
 w.toString
-w=B.aJQ(w)+1}else w=l
+w=C.aK9(w)+1}else w=l
 v=w}if(v!=null)w=v<1||v>30
 else w=!1
 if(w)v=l
-for(w=[$.byV(),$.byT()],u=0,t=0;t<2;++t){s=w[t]
+for(w=[$.bzV(),$.bzT()],u=0,t=0;t<2;++t){s=w[t]
 if(u>0)break
-r=s.dR(k)
+r=s.dd(k)
 if(r==null)q=0
 else{p=r.b[1]
 p.toString
-o=A.hA(p,l)
-if(o==null){p=C.oH.h(0,p)
+o=A.h3(p,l)
+if(o==null){p=B.oN.h(0,p)
 p.toString
 q=p}else q=o}if(q<=1)if(q===1){p=A.a7(" (?:di|cho|for) (?:1|mot|one) (?:nguoi|person) ",!0,!1,!1)
 p=p.b.test(k)}else p=!1
@@ -2569,195 +3381,195 @@ if(w)u=2
 if(u===0){w=A.a7(" (?:mot minh|di minh ho|alone|solo|by myself) ",!0,!1,!1)
 w=w.b.test(k)}else w=!1
 if(w)u=1
-n=$.byR().dR(k)
+n=$.bzR().dd(k)
 w=n==null
 if(!w){if(u<=0){p=n.b[1]
 p.toString
-p=B.aJQ(p)>0}else p=!0
+p=C.aK9(p)>0}else p=!0
 p=p&&!D.d.n(k," tuoi ")}else p=!1
 if(p){p=n.b[1]
 p.toString
-u+=B.aJQ(p)}p=u<1||u>60?l:u
-o=B.bJr(d)
+u+=C.aK9(p)}p=u<1||u>60?l:u
+o=C.bKv(d)
 m=!0
 if(g==null)if(h){h=A.a7(" (?:ngu lai|qua dem|o lai|nghi lai|nghi dem|overnight|sleep|spend the night|stay the night) ",!0,!1,!1)
 h=h.b.test(k)}else h=m
 else h=m
 if(w){w=A.a7(" (?:tre nho|tre em|em be|con nho|kids?|children|child|baby|toddler) ",!0,!1,!1)
 w=w.b.test(k)}else w=!0
-return new B.my(v,p,o,h,w,B.agY(d,e),l,l)},
-bJr(d){var w=B.ahb(d.a)
-if(w==null||d.an("m\u1ed9t ng\u01b0\u1eddi|m\u1ed7i ng\u01b0\u1eddi|m\u1ed9t \u0111\xeam|m\u1ed7i \u0111\xeam|m\u1ed9t ng\xe0y|m\u1ed7i ng\xe0y",!0)!=null||d.am("per person|per night|a night|a day|per day|each",!0)!=null)return null
-if(d.an("ng\xe2n s\xe1ch|kinh ph\xed|budget",!0)!=null||d.am("budget",!0)!=null)return w
-if(w<1e6||d.an("ph\xf2ng|homestay|kh\xe1ch s\u1ea1n|nh\xe0 ngh\u1ec9",!0)!=null||d.am("room|hotel|homestay",!0)!=null)return null
+return new C.mF(v,p,o,h,w,C.VK(d,e),l,l)},
+bKv(d){var w=C.aht(d.a)
+if(w==null||d.a6("m\u1ed9t ng\u01b0\u1eddi|m\u1ed7i ng\u01b0\u1eddi|m\u1ed9t \u0111\xeam|m\u1ed7i \u0111\xeam|m\u1ed9t ng\xe0y|m\u1ed7i ng\xe0y",!0)!=null||d.a3("per person|per night|a night|a day|per day|each",!0)!=null)return null
+if(d.a6("ng\xe2n s\xe1ch|kinh ph\xed|budget",!0)!=null||d.a3("budget",!0)!=null)return w
+if(w<1e6||d.a6("ph\xf2ng|homestay|kh\xe1ch s\u1ea1n|nh\xe0 ngh\u1ec9",!0)!=null||d.a3("room|hotel|homestay",!0)!=null)return null
 return w},
-bvy(d){var w,v
-if(d.an(y.E,!0)!=null||d.am(y.I,!0)!=null){w=$.Wg()
-v=A.ft(D.c.P(d.b," "))
-if(w.b.test(" "+v+" "))w=!(d.an("gi\xe1|gi\xe1 v\xe9|bao nhi\xeau ti\u1ec1n",!0)!=null||d.am("price|cost|fare",!0)!=null)
+bww(d){var w,v
+if(d.a6(y.E,!0)!=null||d.a3(y.I,!0)!=null){w=$.Wr()
+v=A.fg(D.c.L(d.b," "))
+if(w.b.test(" "+v+" "))w=!(d.a6("gi\xe1|gi\xe1 v\xe9|bao nhi\xeau ti\u1ec1n",!0)!=null||d.a3("price|cost|fare",!0)!=null)
 else w=!1
 w=!w}else w=!1
 return w},
-ah7(d){var w=d.an("\u0111\u1ea3o b\xe9|\u0111\u1ea3o nh\u1ecf|an b\xecnh",!0)!=null||d.am("dao be|small island|an binh",!0)!=null
-return new A.abv(d.an("\u0111\u1ea3o l\u1edbn",!0)!=null||d.am("dao lon|main island|big island",!0)!=null,w)},
-bO9(d){var w,v,u,t,s=A.a([],x.t)
-for(w=D.d.iX(d.a,$.bA_()),v=w.length,u=0;u<w.length;w.length===v||(0,A.z)(w),++u){t=w[u]
-if(D.d.ah(t).length!==0)D.c.u(s,B.bud(B.e7(t)))}return s},
-bud(a1){var w,v,u,t,s,r,q,p,o,n,m,l,k,j,i=null,h=" ",g=y.E,f=y.I,e="gi\xe1|gi\xe1 v\xe9|bao nhi\xeau ti\u1ec1n",d="price|cost|fare",a0=a1.b
+ahp(d){var w=d.a6("\u0111\u1ea3o b\xe9|\u0111\u1ea3o nh\u1ecf|an b\xecnh",!0)!=null||d.a3("dao be|small island|an binh",!0)!=null
+return new A.abJ(d.a6("\u0111\u1ea3o l\u1edbn",!0)!=null||d.a3("dao lon|main island|big island",!0)!=null,w)},
+bPh(d){var w,v,u,t,s=A.a([],x.t)
+for(w=D.d.iY(d.a,$.bB0()),v=w.length,u=0;u<w.length;w.length===v||(0,A.z)(w),++u){t=w[u]
+if(D.d.ak(t).length!==0)D.c.u(s,C.bv5(C.dY(t)))}return s},
+bv5(a1){var w,v,u,t,s,r,q,p,o,n,m,l,k,j,i=null,h=" ",g=y.E,f=y.I,e="gi\xe1|gi\xe1 v\xe9|bao nhi\xeau ti\u1ec1n",d="price|cost|fare",a0=a1.b
 if(a0.length<5){w=A.a([],x.t)
 if(a0.length!==0)w.push(a1)
-return w}v=" "+D.c.P(a1.c,h)+" "
-for(w=$.bzW().jC(0,v),w=new A.kQ(w.a,w.b,w.c),u=A.K(a0),t=u.c,u=u.i("eD<1>"),s=x.F;w.q();){r=w.d
+return w}v=" "+D.c.L(a1.c,h)+" "
+for(w=$.bAX().jG(0,v),w=new A.kW(w.a,w.b,w.c),u=A.J(a0),t=u.c,u=u.i("eF<1>"),s=x.e;w.q();){r=w.d
 q=(r==null?s.a(r):r).b
-p=D.d.ah(D.d.S(v,0,q.index+q[0].length)).split(h).length
+p=D.d.ak(D.d.S(v,0,q.index+q[0].length)).split(h).length
 if(p>=a0.length)break
-q=new A.eD(a0,0,p,u)
-q.k7(a0,0,p,t)
-o=B.e7(q.P(0,h))
-q=new A.eD(a0,p,i,u)
-q.k7(a0,p,i,t)
-n=B.e7(q.P(0,h))
-m=B.agS(o,i)
-l=B.agS(n,i)
+q=new A.eF(a0,0,p,u)
+q.ka(a0,0,p,t)
+o=C.dY(q.L(0,h))
+q=new A.eF(a0,p,i,u)
+q.ka(a0,p,i,t)
+n=C.dY(q.L(0,h))
+m=C.ah8(o,i)
+l=C.ah8(n,i)
 if(m==null||n.b.length<2)continue
 q=l==null
 if(!(!q&&l!==m)){k=!1
-if(q){if(n.an(g,!0)!=null||n.am(f,!0)!=null){q=$.Wg()
-j=A.ft(D.c.P(n.b,h))
-if(q.b.test(" "+j+" "))q=!(n.an(e,!0)!=null||n.am(d,!0)!=null)
+if(q){if(n.a6(g,!0)!=null||n.a3(f,!0)!=null){q=$.Wr()
+j=A.fg(D.c.L(n.b,h))
+if(q.b.test(" "+j+" "))q=!(n.a6(e,!0)!=null||n.a3(d,!0)!=null)
 else q=!1
 q=!q}else q=!1
-if(q){if(o.an(g,!0)!=null||o.am(f,!0)!=null){q=$.Wg()
-k=A.ft(D.c.P(o.b,h))
-if(q.b.test(" "+k+" "))q=!(o.an(e,!0)!=null||o.am(d,!0)!=null)
+if(q){if(o.a6(g,!0)!=null||o.a3(f,!0)!=null){q=$.Wr()
+k=A.fg(D.c.L(o.b,h))
+if(q.b.test(" "+k+" "))q=!(o.a6(e,!0)!=null||o.a3(d,!0)!=null)
 else q=!1
 q=!q}else q=!1
 q=!q}else q=k}else q=k}else q=!0
 if(q){a0=A.a([o],x.t)
-D.c.u(a0,B.bud(n))
+D.c.u(a0,C.bv5(n))
 return a0}}return A.a([a1],x.t)},
-agS(d,e){var w,v,u,t,s,r,q,p,o,n
-if(d.an(y.u,!0)!=null||d.am(y.A,!0)!=null)return null
-w=d.an("kh\xf4ng \u0111i tour|kh\xf4ng tour|kh\xf4ng mua tour|kh\xf4ng c\u1ea7n tour|kh\xf4ng theo tour|kh\u1ecfi tour",!0)!=null||d.am("no tour|without a tour|not a tour",!0)!=null
-v=B.bLD(d,B.ah7(d).b,e)
-u=A.a([],x.R)
-for(t=0;t<7;++t){s=C.air[t]
+ah8(d,e){var w,v,u,t,s,r,q,p,o,n
+if(d.a6(y.u,!0)!=null||d.a3(y.A,!0)!=null)return null
+w=d.a6("kh\xf4ng \u0111i tour|kh\xf4ng tour|kh\xf4ng mua tour|kh\xf4ng c\u1ea7n tour|kh\xf4ng theo tour|kh\u1ecfi tour",!0)!=null||d.a3("no tour|without a tour|not a tour",!0)!=null
+v=C.bMH(d,C.ahp(d).b,e)
+u=A.a([],x.ct)
+for(t=0;t<7;++t){s=B.ajX[t]
 r=s.a
-if(!(r===C.iZ&&w)){q=d.an(s.b,!0)
-if(q==null)q=d.am(s.c,!0)
-if(q!=null)u.push(new A.d(q.a,r))}}if(!v){p=B.bML(d)
-if(p!=null)u.push(new A.d(p.a,C.cu))}D.c.c5(u,new B.bbe())
-if(D.c.b7(u,new B.bbf()))return D.c.gN(u).b
-if(v)return C.bV
+if(!(r===B.j2&&w)){q=d.a6(s.b,!0)
+if(q==null)q=d.a3(s.c,!0)
+if(q!=null)u.push(new A.c(q.a,r))}}if(!v){p=C.bNR(d)
+if(p!=null)u.push(new A.c(p.a,B.cu))}D.c.c0(u,new C.bbF())
+if(D.c.b7(u,new C.bbG()))return D.c.gN(u).b
+if(v)return B.bV
 s=!1
 if(u.length===0){o=A.a7(" (?:\\d+|mot|hai|ba|bon|one|two|three) (?:dem|nights?) ",!0,!1,!1)
-n=A.ft(D.c.P(d.b," "))
-if(o.b.test(" "+n+" "))s=d.an("\u1edf",!0)!=null||d.am("on|in|at",!0)!=null}if(s)return C.fp
-u=A.cu(u)
+n=A.fg(D.c.L(d.b," "))
+if(o.b.test(" "+n+" "))s=d.a6("\u1edf",!0)!=null||d.a3("on|in|at",!0)!=null}if(s)return B.fu
+u=A.cy(u)
 return u==null?null:u.b},
-bML(d){var w
-if(d.an("b\u1ebfn t\xe0u|c\u1ea3ng t\xe0u|c\u1ea7u t\xe0u|t\xe0u c\xe1",!0)!=null||d.am("fishing boat",!0)!=null)return null
-w=d.an("t\xe0u|t\xe0u cao t\u1ed1c|cao t\u1ed1c|v\xe9 t\xe0u|l\u1ecbch t\xe0u",!0)
-if(w==null)w=d.am("ferry|ferries|ferry ticket|boat|boats|speedboat",!0)
-if(w==null)if(d.an("b\u1eb1ng g\xec|c\xe1ch n\xe0o|ki\u1ec3u g\xec|\u0111i ki\u1ec3u g\xec|\u0111i th\u1ebf n\xe0o|\u0111i nh\u01b0 th\u1ebf n\xe0o|\u0111i sao|l\xe0m sao|\u0111\u01b0\u1eddng \u0111i|ph\u01b0\u01a1ng ti\u1ec7n|ph\u01b0\u01a1ng ti\u1ec7n g\xec|di chuy\u1ec3n|t\u1eeb \u0111\xe2u|b\u1ebfn n\xe0o|c\u1ea3ng n\xe0o|\u0111i t\u1eeb|gi\xe1|gi\xe1 v\xe9|bao nhi\xeau ti\u1ec1n|nhi\xeau ti\u1ec1n|m\u1ea5y ti\u1ec1n|bao nhi\xeau|chi ph\xed|ti\u1ec1n v\xe9|t\u1ed1n|h\u1ebft bao nhi\xeau|gi\xe1 c\u1ea3|nhi\xeau|bao l\xe2u|m\u1ea5y gi\u1edd",!0)!=null||d.am("how do i get|how to get|how can i get|get to|get there|how do we get|leave from|where from|from where|which pier|how much|price|prices|cost|costs|fare|fares|rate|rates|how long|what time",!0)!=null){w=d.an("t\u1eeb sa k\u1ef3|sa k\u1ef3 ra|t\u1eeb \u0111\u1ea5t li\u1ec1n|t\u1eeb qu\u1ea3ng ng\xe3i",!0)
-if(w==null)w=d.am("from sa ky|from the mainland|from quang ngai",!0)}else w=null
+bNR(d){var w
+if(d.a6("b\u1ebfn t\xe0u|c\u1ea3ng t\xe0u|c\u1ea7u t\xe0u|t\xe0u c\xe1",!0)!=null||d.a3("fishing boat",!0)!=null)return null
+w=d.a6("t\xe0u|t\xe0u cao t\u1ed1c|cao t\u1ed1c|v\xe9 t\xe0u|l\u1ecbch t\xe0u",!0)
+if(w==null)w=d.a3("ferry|ferries|ferry ticket|boat|boats|speedboat",!0)
+if(w==null)if(d.a6("b\u1eb1ng g\xec|c\xe1ch n\xe0o|ki\u1ec3u g\xec|\u0111i ki\u1ec3u g\xec|\u0111i th\u1ebf n\xe0o|\u0111i nh\u01b0 th\u1ebf n\xe0o|\u0111i sao|l\xe0m sao|\u0111\u01b0\u1eddng \u0111i|ph\u01b0\u01a1ng ti\u1ec7n|ph\u01b0\u01a1ng ti\u1ec7n g\xec|di chuy\u1ec3n|t\u1eeb \u0111\xe2u|b\u1ebfn n\xe0o|c\u1ea3ng n\xe0o|\u0111i t\u1eeb|gi\xe1|gi\xe1 v\xe9|bao nhi\xeau ti\u1ec1n|nhi\xeau ti\u1ec1n|m\u1ea5y ti\u1ec1n|bao nhi\xeau|chi ph\xed|ti\u1ec1n v\xe9|t\u1ed1n|h\u1ebft bao nhi\xeau|gi\xe1 c\u1ea3|nhi\xeau|bao l\xe2u|m\u1ea5y gi\u1edd",!0)!=null||d.a3("how do i get|how to get|how can i get|get to|get there|how do we get|leave from|where from|from where|which pier|how much|price|prices|cost|costs|fare|fares|rate|rates|how long|what time",!0)!=null){w=d.a6("t\u1eeb sa k\u1ef3|sa k\u1ef3 ra|t\u1eeb \u0111\u1ea5t li\u1ec1n|t\u1eeb qu\u1ea3ng ng\xe3i",!0)
+if(w==null)w=d.a3("from sa ky|from the mainland|from quang ngai",!0)}else w=null
 return w},
-bLD(d,e,f){var w,v
-if(d.an("thu\xea ca n\xf4|bao ca n\xf4|t\xe0u c\xe1|thuy\u1ec1n th\xfang|ghe|v\u01b0\u1ee3t bi\u1ec3n|\u0111\u1ea5t li\u1ec1n",!0)!=null||d.am("fishing boat|basket boat|mainland",!0)!=null)return!1
-if(d.an("ca n\xf4|cano",!1)!=null)return!0
-w=d.an("sa k\u1ef3|cao t\u1ed1c|qu\u1ea3ng ng\xe3i|\u0111\u1ea5t li\u1ec1n",!0)!=null||d.am("sa ky|mainland|quang ngai",!0)!=null
-if(d.am("boat|boats|speedboat|speedboats",!0)!=null){v=!1
-if(!w)if(d.am("fishing|tour",!0)==null)v=e||f===!0
+bMH(d,e,f){var w,v
+if(d.a6("thu\xea ca n\xf4|bao ca n\xf4|t\xe0u c\xe1|thuy\u1ec1n th\xfang|ghe|v\u01b0\u1ee3t bi\u1ec3n|\u0111\u1ea5t li\u1ec1n",!0)!=null||d.a3("fishing boat|basket boat|mainland",!0)!=null)return!1
+if(d.a6("ca n\xf4|cano",!1)!=null)return!0
+w=d.a6("sa k\u1ef3|cao t\u1ed1c|qu\u1ea3ng ng\xe3i|\u0111\u1ea5t li\u1ec1n",!0)!=null||d.a3("sa ky|mainland|quang ngai",!0)!=null
+if(d.a3("boat|boats|speedboat|speedboats",!0)!=null){v=!1
+if(!w)if(d.a3("fishing|tour",!0)==null)v=e||f===!0
 return v}if(!e)return!1
-if((d.an("t\xe0u|thuy\u1ec1n|v\xe9",!0)!=null||d.am("ticket",!0)!=null)&&!w)return!0
-if(d.an("c\xf3 g\xec|ch\u01a1i g\xec|\u1edf \u0111\xe2u|\u0111\u1eb9p|qu\xe1n|\u0103n",!0)!=null||d.am("what to|where is",!0)!=null)return!1
-if(d.an("b\u1eb1ng g\xec|c\xe1ch n\xe0o|ki\u1ec3u g\xec|\u0111i ki\u1ec3u g\xec|\u0111i th\u1ebf n\xe0o|\u0111i nh\u01b0 th\u1ebf n\xe0o|\u0111i sao|l\xe0m sao|\u0111\u01b0\u1eddng \u0111i|ph\u01b0\u01a1ng ti\u1ec7n|ph\u01b0\u01a1ng ti\u1ec7n g\xec|di chuy\u1ec3n|t\u1eeb \u0111\xe2u|b\u1ebfn n\xe0o|c\u1ea3ng n\xe0o|\u0111i t\u1eeb",!0)!=null||d.am("how do i get|how to get|how can i get|get to|get there|how do we get|leave from|where from|from where|which pier",!0)!=null)return!0
+if((d.a6("t\xe0u|thuy\u1ec1n|v\xe9",!0)!=null||d.a3("ticket",!0)!=null)&&!w)return!0
+if(d.a6("c\xf3 g\xec|ch\u01a1i g\xec|\u1edf \u0111\xe2u|\u0111\u1eb9p|qu\xe1n|\u0103n",!0)!=null||d.a3("what to|where is",!0)!=null)return!1
+if(d.a6("b\u1eb1ng g\xec|c\xe1ch n\xe0o|ki\u1ec3u g\xec|\u0111i ki\u1ec3u g\xec|\u0111i th\u1ebf n\xe0o|\u0111i nh\u01b0 th\u1ebf n\xe0o|\u0111i sao|l\xe0m sao|\u0111\u01b0\u1eddng \u0111i|ph\u01b0\u01a1ng ti\u1ec7n|ph\u01b0\u01a1ng ti\u1ec7n g\xec|di chuy\u1ec3n|t\u1eeb \u0111\xe2u|b\u1ebfn n\xe0o|c\u1ea3ng n\xe0o|\u0111i t\u1eeb",!0)!=null||d.a3("how do i get|how to get|how can i get|get to|get there|how do we get|leave from|where from|from where|which pier",!0)!=null)return!0
 v=!1
-if(d.an("\u0111i|ra|qua|sang|t\u1edbi",!0)!=null||d.am("to",!0)!=null)if(B.bvy(d))v=!(d.an("ph\xf2ng|homestay|tour|qu\xe1n",!0)!=null||d.am("room|hotel|tour",!0)!=null)
+if(d.a6("\u0111i|ra|qua|sang|t\u1edbi",!0)!=null||d.a3("to",!0)!=null)if(C.bww(d))v=!(d.a6("ph\xf2ng|homestay|tour|qu\xe1n",!0)!=null||d.a3("room|hotel|tour",!0)!=null)
 return v},
-bSG(b4,b5){var w,v,u,t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,a0,a1,a2,a3,a4,a5,a6,a7,a8,a9,b0,b1={},b2=B.ah7(b4),b3=b2.b
+bTV(b4,b5){var w,v,u,t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,a0,a1,a2,a3,a4,a5,a6,a7,a8,a9,b0,b1={},b2=C.ahp(b4),b3=b2.b
 if(b3===b2.a)b3=b3?null:b5
 w=A.a([],x.O)
-v=A.a([],x.K)
+v=A.a([],x.d9)
 b1.a=!1
-u=new B.bgm(b1,w)
-t=B.bO9(b4)
+u=new C.bhc(b1,w)
+t=C.bPh(b4)
 for(s=t.length,r=b3===!0,q=!r,p=b4.a,o=x.Y,n=x.m,m=0;m<t.length;t.length===s||(0,A.z)(t),++m){l=t[m]
-k=l.an("\u0111\u1ea3o b\xe9|\u0111\u1ea3o nh\u1ecf|an b\xecnh",!0)!=null||l.am("dao be|small island|an binh",!0)!=null
-j=l.an("\u0111\u1ea3o l\u1edbn",!0)!=null||l.am("dao lon|main island|big island",!0)!=null
+k=l.a6("\u0111\u1ea3o b\xe9|\u0111\u1ea3o nh\u1ecf|an b\xecnh",!0)!=null||l.a3("dao be|small island|an binh",!0)!=null
+j=l.a6("\u0111\u1ea3o l\u1edbn",!0)!=null||l.a3("dao lon|main island|big island",!0)!=null
 i=k===j?b3:k
-if(l.an(y.E,!0)!=null||l.am(y.I,!0)!=null){h=$.Wg()
-g=A.ft(D.c.P(l.b," "))
-if(h.b.test(" "+g+" "))h=!(l.an("gi\xe1|gi\xe1 v\xe9|bao nhi\xeau ti\u1ec1n",!0)!=null||l.am("price|cost|fare",!0)!=null)
+if(l.a6(y.E,!0)!=null||l.a3(y.I,!0)!=null){h=$.Wr()
+g=A.fg(D.c.L(l.b," "))
+if(h.b.test(" "+g+" "))h=!(l.a6("gi\xe1|gi\xe1 v\xe9|bao nhi\xeau ti\u1ec1n",!0)!=null||l.a3("price|cost|fare",!0)!=null)
 else h=!1
 f=!h}else f=!1
-e=f||l.an(y.Z,!0)!=null||l.am(y.N,!0)!=null
+e=f||l.a6(y.Z,!0)!=null||l.a3(y.N,!0)!=null
 h=!1
-if(l.an("bao l\xe2u|m\u1ea5y ti\u1ebfng|m\u1ea5y ph\xfat|bao nhi\xeau ph\xfat|bao nhi\xeau ti\u1ebfng",!0)!=null||l.am("how long|how many minutes|how many hours",!0)!=null)if(l.b.length<=6)if(B.agS(l,null)==null)h=!(l.an("ch\xf9a|hang|n\xfai|\u0111\u1ec9nh|c\u1ed5ng|h\u1ea3i \u0111\u0103ng|b\xe3i|\u0111\xecnh",!0)!=null||l.am("temple|cave|mountain|gate|lighthouse|beach",!0)!=null)&&D.c.b7(w,new B.bgo())
-if(h){for(j=A.cY(w,0,o),h=J.aj(j.a),j=j.b,g=new A.cJ(h,j);g.q();){d=g.c
-d=d>=0?new A.d(j+d,h.gE()):A.a1(A.b7())
+if(l.a6("bao l\xe2u|m\u1ea5y ti\u1ebfng|m\u1ea5y ph\xfat|bao nhi\xeau ph\xfat|bao nhi\xeau ti\u1ebfng",!0)!=null||l.a3("how long|how many minutes|how many hours",!0)!=null)if(l.b.length<=6)if(C.ah8(l,null)==null)h=!(l.a6("ch\xf9a|hang|n\xfai|\u0111\u1ec9nh|c\u1ed5ng|h\u1ea3i \u0111\u0103ng|b\xe3i|\u0111\xecnh",!0)!=null||l.a3("temple|cave|mountain|gate|lighthouse|beach",!0)!=null)&&D.c.b7(w,new C.bhe())
+if(h){for(j=A.cU(w,0,o),h=J.ai(j.a),j=j.b,g=new A.cC(h,j);g.q();){d=g.c
+d=d>=0?new A.c(j+d,h.gE()):A.a2(A.b5())
 a0=d.b
 a1=a0.a
-if(a1===C.bV||a1===C.cu)w[d.a]=a0.aOD(!0,!0)}continue}if((l.an("\u0111i l\u1ea1i|ph\u01b0\u01a1ng ti\u1ec7n|gi\xe1 xe|di chuy\u1ec3n",!0)!=null||l.am("getting around|transport|transportation|get around",!0)!=null)&&B.agS(l,b3)==null&&!k){j=A.a([],n)
-if(l.an("tr\xean \u0111\u1ea3o|quanh \u0111\u1ea3o",!1)==null)j.push(C.cu)
-j.push(C.Hj)
-j.push(C.bV)
+if(a1===B.bV||a1===B.cu)w[d.a]=a0.aOG(!0,!0)}continue}if((l.a6("\u0111i l\u1ea1i|ph\u01b0\u01a1ng ti\u1ec7n|gi\xe1 xe|di chuy\u1ec3n",!0)!=null||l.a3("getting around|transport|transportation|get around",!0)!=null)&&C.ah8(l,b3)==null&&!k){j=A.a([],n)
+if(l.a6("tr\xean \u0111\u1ea3o|quanh \u0111\u1ea3o",!1)==null)j.push(B.cu)
+j.push(B.HU)
+j.push(B.bV)
 h=j.length
 a2=0
 for(;a2<j.length;j.length===h||(0,A.z)(j),++a2)u.$5$asked$on$price(j[a2],l,!0,i,f)
-continue}a3=B.agS(l,b3)
-if(a3!=null){a4=f&&a3!==C.lc&&a3!==C.j_&&a3!==C.eX
-j=a3===C.bV
+continue}a3=C.ah8(l,b3)
+if(a3!=null){a4=f&&a3!==B.lg&&a3!==B.j3&&a3!==B.eX
+j=a3===B.bV
 h=!1
-if(j||a3===C.cu)if(k)h=l.an("t\u1eeb sa k\u1ef3|sa k\u1ef3|t\u1eeb \u0111\u1ea5t li\u1ec1n|t\u1eeb qu\u1ea3ng ng\xe3i|t\u1eeb \u0111\xe0 n\u1eb5ng",!0)!=null||l.am("sa ky|mainland|quang ngai|da nang",!0)!=null
-if(h){u.$4$asked$price(C.cu,l,e,f)
-u.$5$asked$on$price(C.bV,l,e,!0,f)
+if(j||a3===B.cu)if(k)h=l.a6("t\u1eeb sa k\u1ef3|sa k\u1ef3|t\u1eeb \u0111\u1ea5t li\u1ec1n|t\u1eeb qu\u1ea3ng ng\xe3i|t\u1eeb \u0111\xe0 n\u1eb5ng",!0)!=null||l.a3("sa ky|mainland|quang ngai|da nang",!0)!=null
+if(h){u.$4$asked$price(B.cu,l,e,f)
+u.$5$asked$on$price(B.bV,l,e,!0,f)
 continue}h=!1
-if(a3===C.cu)if(r)h=l.an("t\u1eeb \u0111\xe2u|b\u1ebfn n\xe0o|c\u1ea3ng n\xe0o",!0)!=null||l.am("leave from|where from|which pier",!0)!=null
-if(h){u.$4$asked$price(C.cu,l,!0,f)
-u.$5$asked$on$price(C.bV,l,!0,!0,f)
+if(a3===B.cu)if(r)h=l.a6("t\u1eeb \u0111\xe2u|b\u1ebfn n\xe0o|c\u1ea3ng n\xe0o",!0)!=null||l.a3("leave from|where from|which pier",!0)!=null
+if(h){u.$4$asked$price(B.cu,l,!0,f)
+u.$5$asked$on$price(B.bV,l,!0,!0,f)
 continue}u.$5$asked$on$price(a3,l,e,i,a4)
-if(j)j=l.an("ng\u1ee7|ng\u1ee7 l\u1ea1i|qua \u0111\xeam|\u1edf l\u1ea1i|homestay|kh\xe1ch s\u1ea1n",!0)!=null||l.am("stay|sleep|overnight|homestay|hotel",!0)!=null
+if(j)j=l.a6("ng\u1ee7|ng\u1ee7 l\u1ea1i|qua \u0111\xeam|\u1edf l\u1ea1i|homestay|kh\xe1ch s\u1ea1n",!0)!=null||l.a3("stay|sleep|overnight|homestay|hotel",!0)!=null
 else j=!1
-if(j)u.$5$asked$on$price(C.fp,l,!1,!0,!1)
-continue}if(w.length!==0&&B.bTi(D.c.gX(w).a.b,l)){j=D.c.gX(w)
-D.c.sX(w,new B.n0(j.a,B.e7(j.b.a+", "+l.a),j.c,j.d,j.e,j.f))
+if(j)u.$5$asked$on$price(B.fu,l,!1,!0,!1)
+continue}if(w.length!==0&&C.bUy(D.c.gX(w).a.b,l)){j=D.c.gX(w)
+D.c.sX(w,new C.lR(j.a,C.dY(j.b.a+", "+l.a),j.c,j.d,j.e,j.f))
 continue}h=!1
 if(w.length!==0){g=D.c.gX(w).a
-if(g===C.bV||g===C.cu)if(l.b.length<=7)if(!j)j=l.an("chuy\u1ebfn|m\u1ea5y gi\u1edd|gi\u1edd n\xe0o|gi\u1edd v\u1ec1|kh\u1ee9 h\u1ed3i",!0)!=null||l.am("what time|last one|first one|return",!0)!=null
+if(g===B.bV||g===B.cu)if(l.b.length<=7)if(!j)j=l.a6("chuy\u1ebfn|m\u1ea5y gi\u1edd|gi\u1edd n\xe0o|gi\u1edd v\u1ec1|kh\u1ee9 h\u1ed3i",!0)!=null||l.a3("what time|last one|first one|return",!0)!=null
 else j=h
 else j=h
 else j=h}else j=h
 if(j){j=D.c.gX(w)
 h=j.a
-g=B.e7(j.b.a+", "+l.a)
+g=C.dY(j.b.a+", "+l.a)
 d=j.c
 a1=j.d
 a5=j.e
 j=j.f
 a6=D.c.gX(w).c||f
-D.c.sX(w,new B.n0(h,g,d,a1,a5,j).T6(!0,a6))
-continue}if(l.an("t\u1ef1 \u0111i|t\u1ef1 t\xfac|\u0111i t\u1ef1 t\xfac|t\u1ef1 qua|t\u1ef1 sang",!0)!=null||l.am("on my own|by myself|by ourselves|on our own|independently",!0)!=null)j=!q||b4.an("\u0111\u1ea3o b\xe9",!0)!=null||b4.am("dao be",!0)!=null
+D.c.sX(w,new C.lR(h,g,d,a1,a5,j).T9(!0,a6))
+continue}if(l.a6("t\u1ef1 \u0111i|t\u1ef1 t\xfac|\u0111i t\u1ef1 t\xfac|t\u1ef1 qua|t\u1ef1 sang",!0)!=null||l.a3("on my own|by myself|by ourselves|on our own|independently",!0)!=null)j=!q||b4.a6("\u0111\u1ea3o b\xe9",!0)!=null||b4.a3("dao be",!0)!=null
 else j=!1
-if(j){u.$5$asked$on$price(C.bV,l,!0,!0,!0)
+if(j){u.$5$asked$on$price(B.bV,l,!0,!0,!0)
 continue}j=!1
-if(k)if(t.length>1)if(l.b.length<=6)if(!(l.an(y.u,!0)!=null||l.am(y.A,!0)!=null))if(!(l.an("trong ng\xe0y|n\u1eeda ng\xe0y|k\u1ecbp|\u0111\u1ee7",!0)!=null||l.am("day trip|half a day|enough",!0)!=null))j=l.an("\u0111i|sang|qua|ra|t\u1edbi",!0)!=null||l.am("go to|going to|to",!0)!=null
-if(j){u.$5$asked$on$price(C.bV,l,!1,!0,f)
-continue}if(l.an("\u0111\u1ee7",!0)!=null||l.am("enough",!0)!=null)a7=B.ahb(p)!=null||l.an("ti\u1ec1n",!0)!=null||l.am("money",!0)!=null
+if(k)if(t.length>1)if(l.b.length<=6)if(!(l.a6(y.u,!0)!=null||l.a3(y.A,!0)!=null))if(!(l.a6("trong ng\xe0y|n\u1eeda ng\xe0y|k\u1ecbp|\u0111\u1ee7",!0)!=null||l.a3("day trip|half a day|enough",!0)!=null))j=l.a6("\u0111i|sang|qua|ra|t\u1edbi",!0)!=null||l.a3("go to|going to|to",!0)!=null
+if(j){u.$5$asked$on$price(B.bV,l,!1,!0,f)
+continue}if(l.a6("\u0111\u1ee7",!0)!=null||l.a3("enough",!0)!=null)a7=C.aht(p)!=null||l.a6("ti\u1ec1n",!0)!=null||l.a3("money",!0)!=null
 else a7=!1
-a8=a7||l.an("h\u1ebft bao nhi\xeau|h\u1ebft kho\u1ea3ng|h\u1ebft t\u1ea7m|h\u1ebft m\u1ea5y|t\u1ed1n bao nhi\xeau|t\u1ed1n kho\u1ea3ng|t\u1ed1n c\u1ee1 n\xe0o|t\u1ed1n k\xe9m|t\u1ed5ng c\u1ed9ng|t\u1ed5ng chi ph\xed|t\u1ed5ng ti\u1ec1n|chi ph\xed|c\u1ea3 chuy\u1ebfn|tr\u1ecdn g\xf3i|c\u1ea7n bao nhi\xeau ti\u1ec1n|bao nhi\xeau l\xe0 \u0111\u1ee7|mang bao nhi\xeau",!0)!=null||l.am("total|in total|altogether|how much will it cost|how much would it cost|how much money|total cost|whole trip|will it cost|would it cost|does it cost|cost",!0)!=null
-j=B.bjY(l,A.bG(2026,1,1,0,0,0,0,0))
+a8=a7||l.a6("h\u1ebft bao nhi\xeau|h\u1ebft kho\u1ea3ng|h\u1ebft t\u1ea7m|h\u1ebft m\u1ea5y|t\u1ed1n bao nhi\xeau|t\u1ed1n kho\u1ea3ng|t\u1ed1n c\u1ee1 n\xe0o|t\u1ed1n k\xe9m|t\u1ed5ng c\u1ed9ng|t\u1ed5ng chi ph\xed|t\u1ed5ng ti\u1ec1n|chi ph\xed|c\u1ea3 chuy\u1ebfn|tr\u1ecdn g\xf3i|c\u1ea7n bao nhi\xeau ti\u1ec1n|bao nhi\xeau l\xe0 \u0111\u1ee7|mang bao nhi\xeau",!0)!=null||l.a3("total|in total|altogether|how much will it cost|how much would it cost|how much money|total cost|whole trip|will it cost|would it cost|does it cost|cost",!0)!=null
+j=C.bkQ(l,A.bA(2026,1,1,0,0,0,0,0))
 a9=j.a!=null||j.b!=null||j.c!=null
-if(f&&!a9&&l.b.length<=7&&w.length>1&&D.c.co(w,new B.bgp())){for(j=A.cY(w,0,o),h=J.aj(j.a),j=j.b,g=new A.cJ(h,j);g.q();){d=g.c
-d=d>=0?new A.d(j+d,h.gE()):A.a1(A.b7())
-w[d.a]=d.b.T6(!0,!0)}continue}j=!1
-if(a8)if(!(l.an("gi\xe1",!0)!=null||l.am("price|fare",!0)!=null))j=w.length!==1||D.c.gbU(w).a===C.lc||D.c.gbU(w).a===C.eX||a9
-if(j){u.$4$asked$price(C.fq,l,!0,!0)
-continue}if(f&&l.b.length<=7&&B.GX(l)==null&&D.c.co(B.vS(l),new B.bgq())){b0=D.c.Kc(w,new B.bgr())
-if(b0>=0)w[b0]=w[b0].T6(!0,!0)
+if(f&&!a9&&l.b.length<=7&&w.length>1&&D.c.co(w,new C.bhf())){for(j=A.cU(w,0,o),h=J.ai(j.a),j=j.b,g=new A.cC(h,j);g.q();){d=g.c
+d=d>=0?new A.c(j+d,h.gE()):A.a2(A.b5())
+w[d.a]=d.b.T9(!0,!0)}continue}j=!1
+if(a8)if(!(l.a6("gi\xe1",!0)!=null||l.a3("price|fare",!0)!=null))j=w.length!==1||D.c.gbS(w).a===B.lg||D.c.gbS(w).a===B.eX||a9
+if(j){u.$4$asked$price(B.eY,l,!0,!0)
+continue}if(f&&l.b.length<=7&&C.H4(l)==null&&D.c.co(C.w_(l),new C.bhg())){b0=D.c.Kd(w,new C.bhh())
+if(b0>=0)w[b0]=w[b0].T9(!0,!0)
 else b1.a=!0
-continue}v.push(new A.abl(w.length,l))}return new A.abn(w,v)},
-my:function my(d,e,f,g,h,i,j,k){var _=this
+continue}v.push(new A.abx(w.length,l))}return new A.abz(w,v)},
+mF:function mF(d,e,f,g,h,i,j,k){var _=this
 _.a=d
 _.b=e
 _.c=f
@@ -2766,46 +3578,46 @@ _.e=h
 _.f=i
 _.r=j
 _.w=k},
-aJP:function aJP(d){this.a=d},
-f5:function f5(d,e){this.a=d
+aK8:function aK8(d){this.a=d},
+f7:function f7(d,e){this.a=d
 this.b=e},
-n0:function n0(d,e,f,g,h,i){var _=this
+lR:function lR(d,e,f,g,h,i){var _=this
 _.a=d
 _.b=e
 _.c=f
 _.d=g
 _.e=h
 _.f=i},
-bbe:function bbe(){},
-bbf:function bbf(){},
-bgm:function bgm(d,e){this.a=d
+bbF:function bbF(){},
+bbG:function bbG(){},
+bhc:function bhc(d,e){this.a=d
 this.b=e},
-bgn:function bgn(d){this.a=d},
-bgo:function bgo(){},
-bgp:function bgp(){},
-bgq:function bgq(){},
-bgr:function bgr(){},
-bvh(d){var w,v,u,t,s=A.a([],x.s)
-for(w=$.bAx().jC(0,B.bT2(d)),w=new A.kQ(w.a,w.b,w.c),v=x.F;w.q();){u=w.d
+bhd:function bhd(d){this.a=d},
+bhe:function bhe(){},
+bhf:function bhf(){},
+bhg:function bhg(){},
+bhh:function bhh(){},
+bwe(d){var w,v,u,t,s=A.a([],x.s)
+for(w=$.bBy().jG(0,C.bUh(d)),w=new A.kW(w.a,w.b,w.c),v=x.e;w.q();){u=w.d
 t=(u==null?v.a(u):u).b[0]
 t.toString
 s.push(t)}return s},
-bO8(d){var w,v,u,t,s,r,q,p,o=$.bv_.h(0,d)
-if(o==null){o=A.a([],x.P)
-for(w=d.split("|"),v=w.length,u=x.s,t=0;t<w.length;w.length===v||(0,A.z)(w),++t){s=B.bvh(w[t])
+bPg(d){var w,v,u,t,s,r,q,p,o=$.bvX.h(0,d)
+if(o==null){o=A.a([],x.cX)
+for(w=d.split("|"),v=w.length,u=x.s,t=0;t<w.length;w.length===v||(0,A.z)(w),++t){s=C.bwe(w[t])
 r=s.length
 if(r!==0){r=A.a([],u)
-for(q=s.length,p=0;p<s.length;s.length===q||(0,A.z)(s),++p)r.push(A.ft(s[p]))
-o.push(new A.abG(D.c.P(s," ").length,r,s))}}$.bv_.p(0,d,o)}return o},
-brn(d,e){var w,v,u=A.a([],x.s)
-for(w=e.length,v=0;v<e.length;e.length===w||(0,A.z)(e),++v)u.push(A.ft(e[v]))
-return new B.nw(d,e,u)},
-e7(d){var w,v,u,t,s,r,q,p,o,n,m=B.bvh(d)
-if($.c().a===D.b&&!D.c.b7(m,new B.aAO()))return B.brn(d,m)
+for(q=s.length,p=0;p<s.length;s.length===q||(0,A.z)(s),++p)r.push(A.fg(s[p]))
+o.push(new A.abV(D.c.L(s," ").length,r,s))}}$.bvX.p(0,d,o)}return o},
+bsf(d,e){var w,v,u=A.a([],x.s)
+for(w=e.length,v=0;v<e.length;e.length===w||(0,A.z)(e),++v)u.push(A.fg(e[v]))
+return new C.nC(d,e,u)},
+dY(d){var w,v,u,t,s,r,q,p,o,n,m=C.bwe(d)
+if($.d().a===D.b&&!D.c.b7(m,new C.aB7()))return C.bsf(d,m)
 w=x.s
 v=A.a([],w)
-for(u=A.cY(m,0,x.N),t=J.aj(u.a),u=u.b,s=new A.cJ(t,u);s.q();){r=s.c
-r=r>=0?new A.d(u+r,t.gE()):A.a1(A.b7())
+for(u=A.cU(m,0,x.N),t=J.ai(u.a),u=u.b,s=new A.cC(t,u);s.q();){r=s.c
+r=r>=0?new A.c(u+r,t.gE()):A.a2(A.b5())
 q=r.a
 p=r.b
 o=q===0?"":m[q-1]
@@ -2816,187 +3628,237 @@ else{if(p==="h")r=o==="m\u1ea5y"||o==="may"||n
 else r=!1
 if(r)v.push("gi\u1edd")
 else if((p==="nhi\xeau"||p==="nhiu")&&o==="bao")v.push("nhi\xeau")
-else{r=C.asa.h(0,p)
-D.c.u(v,A.a((r==null?p:r).split(" "),w))}}}return B.brn(d,v)},
-bQj(d,e){var w,v,u,t,s,r,q,p,o,n,m,l,k=A.a([],x.I)
-for(w=d.length,v=e.length,u=v+1,t=x.S,s=0;s<=w;++s){r=A.bQ(u,0,!1,t)
+else{r=B.aus.h(0,p)
+D.c.u(v,A.a((r==null?p:r).split(" "),w))}}}return C.bsf(d,v)},
+bRv(d,e){var w,v,u,t,s,r,q,p,o,n,m,l,k=A.a([],x.R)
+for(w=d.length,v=e.length,u=v+1,t=x.S,s=0;s<=w;++s){r=A.bS(u,0,!1,t)
 r[0]=s
 k.push(r)}for(q=0;q<=v;++q)k[0][q]=q
 for(u=x.X,s=1;s<=w;++s)for(t=s>1,r=s-1,p=s-2,q=1;q<=v;++q){o=q-1
 n=d[r]===e[o]?0:1
 m=k[r]
-l=D.c.dk(A.a([m[q]+1,k[s][o]+1,m[o]+n],u),new B.bcg())
+l=D.c.dl(A.a([m[q]+1,k[s][o]+1,m[o]+n],u),new C.bd4())
 m=!1
 if(t)if(q>1){m=q-2
 o=d[r]===e[m]&&d[p]===e[o]&&k[p][m]+1<l}else o=m
 else o=m
 if(o)l=k[p][q-2]+1
 k[s][q]=l}return k[w][v]},
-bQx(d,e){var w,v,u,t,s,r,q,p,o={}
+bRJ(d,e){var w,v,u,t,s,r,q,p,o={}
 o.a=!1
 w=A.a([],x.s)
-for(v=A.cY(d.b,0,x.N),u=J.aj(v.a),v=v.b,t=new A.cJ(u,v),s=d.c;t.q();){r={}
+for(v=A.cU(d.b,0,x.N),u=J.ai(v.a),v=v.b,t=new A.cC(u,v),s=d.c;t.q();){r={}
 q=t.c
-q=q>=0?new A.d(v+q,u.gE()):A.a1(A.b7())
-p=B.bNW(s[q.a],e)
+q=q>=0?new A.c(v+q,u.gE()):A.a2(A.b5())
+p=C.bP3(s[q.a],e)
 r.a=null
 if(p!=null){r.a=p
-w.push(new B.bcY(o,r).$0())}else w.push(q.b)}return o.a?D.c.P(w," "):null},
-bNW(d,e){var w,v,u,t,s,r,q,p,o,n,m=d.length,l=!0
+w.push(new C.bdL(o,r).$0())}else w.push(q.b)}return o.a?D.c.L(w," "):null},
+bP3(d,e){var w,v,u,t,s,r,q,p,o,n,m=d.length,l=!0
 if(m>=3)if(!e.n(0,d)){l=A.a7("\\d",!0,!1,!1)
 l=l.b.test(d)}if(l)return null
 w=m>=8?2:1
 v=w+1
-for(l=A.dr(e,e.r,A.y(e).c),u=m<5,t=l.$ti.c,s=x.s,r=null;l.q();){q=l.d
+for(l=A.ds(e,e.r,A.y(e).c),u=m<5,t=l.$ti.c,s=x.s,r=null;l.q();){q=l.d
 p=q==null?t.a(q):q
 q=p.length
 if(Math.abs(q-m)>w||p[0]!==d[0])continue
 if(u){if(q===m){q=A.a(p.split(""),s)
 D.c.hY(q)
-q=D.c.nc(q)
+q=D.c.ne(q)
 o=A.a(d.split(""),s)
 D.c.hY(o)
-o=q===D.c.nc(o)
+o=q===D.c.ne(o)
 q=o}else q=!1
 q=!q}else q=!1
 if(q)continue
-n=B.bQj(d,p)
+n=C.bRv(d,p)
 if(n<v){v=n
 r=p}}return r},
-nw:function nw(d,e,f){var _=this
+nC:function nC(d,e,f){var _=this
 _.a=d
 _.b=e
 _.c=f
 _.d=$},
-aAO:function aAO(){},
-aAP:function aAP(d){this.a=d},
-bcg:function bcg(){},
-bcY:function bcY(d,e){this.a=d
+aB7:function aB7(){},
+aB8:function aB8(d){this.a=d},
+bd4:function bd4(){},
+bdL:function bdL(d,e){this.a=d
 this.b=e},
-wA:function wA(d){this.a=d},
-Pm:function Pm(d,e,f,g){var _=this
+wH:function wH(d){this.a=d},
+Pv:function Pv(d,e,f,g){var _=this
 _.d=d
 _.e=e
 _.f=f
 _.r=$
 _.w=g
 _.c=_.a=null},
-aPM:function aPM(){},
-aPO:function aPO(d,e){this.a=d
+aQ5:function aQ5(){},
+aQ7:function aQ7(d,e){this.a=d
 this.b=e},
-aPN:function aPN(d){this.a=d},
-aPQ:function aPQ(d){this.a=d},
-aPR:function aPR(){},
-aPP:function aPP(d,e){this.a=d
+aQ6:function aQ6(d){this.a=d},
+aQ9:function aQ9(d){this.a=d},
+aQa:function aQa(){},
+aQ8:function aQ8(d,e){this.a=d
 this.b=e},
-aPL:function aPL(d){this.a=d},
-U6:function U6(d){this.a=d},
-af_:function af_(d,e){var _=this
+aQ4:function aQ4(d){this.a=d},
+Uf:function Uf(d){this.a=d},
+aff:function aff(d,e){var _=this
 _.d=$
-_.f0$=d
-_.c1$=e
+_.f1$=d
+_.c2$=e
 _.c=_.a=null},
-b7q:function b7q(d){this.a=d},
-b7p:function b7p(d){this.a=d},
-Vl:function Vl(){},
-bNd(d){var w,v=A.cR(d,0,null),u=v.gcp()
-$label0$0:{if("/map"===u){w=D.tn
-break $label0$0}if("/trip/edit"===u){w=D.h6
-break $label0$0}if("/booking"===u){if(v.ge0().h(0,"seg")==="tau")w="ferry"
-else{w=v.ge0().h(0,"seg")
-if(w==null)w=""}w=A.f3(D.cj,x.k).h(0,w)
-w=w==null?null:w.e
-if(w==null)w=C.Ak
-break $label0$0}w=C.Ak
-break $label0$0}return w},
-bkQ(d){return A.j3(A.j3(d,A.a7("((\u0110T|phone|call) )?0\\d{2,3} \\d{3} \\d{3,4}",!0,!1,!1),new B.ba0(),null),A.a7("(\u0111|VND) / ",!0,!1,!1),new B.ba1(),null)},
-bSl(d){var w,v,u,t,s,r,q=null,p=x.p,o=A.a([],p)
+b7K:function b7K(d){this.a=d},
+b7J:function b7J(d){this.a=d},
+Vu:function Vu(){},
+bOj(d){var w,v,u=A.cJ(d,0,null)
+if(u.geM()==="https")return D.tp
+w=u.gcp()
+$label0$0:{if("/map"===w){v=D.tw
+break $label0$0}if("/trip/edit"===w){v=D.ha
+break $label0$0}if("/booking"===w){if(u.ge0().h(0,"seg")==="tau")v="ferry"
+else{v=u.ge0().h(0,"seg")
+if(v==null)v=""}v=A.f5(D.cj,x.k).h(0,v)
+v=v==null?null:v.e
+if(v==null)v=B.AF
+break $label0$0}v=B.AF
+break $label0$0}return v},
+blI(d){return A.j7(A.j7(d,A.a7("((\u0110T|phone|call) )?0\\d{2,3} \\d{3} \\d{3,4}",!0,!1,!1),new C.ban(),null),A.a7("(\u0111|VND) / ",!0,!1,!1),new C.bao(),null)},
+bTA(d){var w,v,u,t,s,r,q=null,p=x.p,o=A.a([],p)
 for(w=d.split("\n"),v=w.length,u=!1,t=0;t<v;++t){s=w[t]
-r=D.d.ah(s)
+r=D.d.ak(s)
 if(r.length===0){u=o.length!==0
 continue}if(u)o.push(D.z)
-if(D.d.a6(s,"# ")){r=A.f(D.d.bV(s,2),q,q,q,q,C.vY.aaz(D.b2,D.y),q,q,q)
-o.push(new A.P(C.Y7,new A.aL(new A.ra(q,q,q,q,q,q,q,q,!0,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q),!1,!1,!1,!1,r,q),q))}else if(D.d.a6(s,"\u2022")){r=o.length===0||D.c.gX(o) instanceof A.bJ?0:4
-o.push(new A.P(new A.M(0,r,0,0),A.a3(A.a([C.a04,new A.cX(1,D.ap,A.f(B.bkQ(D.d.ah(D.d.bV(s,1))),q,q,q,q,C.vY,q,q,q),q)],p),D.q,D.f,D.i,0),q))}else if(D.d.a6(s," "))o.push(new A.P(C.Z2,A.f(B.bkQ(r),q,q,q,q,C.aXH,q,q,q),q))
-else o.push(A.f(B.bkQ(s),q,q,q,q,C.vY,q,q,q))
+if(D.d.a7(s,"# ")){r=A.f(D.d.bT(s,2),q,q,q,q,B.wi.aaB(D.b4,D.y),q,q,q)
+o.push(new A.P(B.YL,new A.aM(new A.rg(q,q,q,q,q,q,q,q,!0,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q),!1,!1,!1,!1,r,q),q))}else if(D.d.a7(s,"\u2022")){r=o.length===0||D.c.gX(o) instanceof A.bL?0:4
+o.push(new A.P(new A.N(0,r,0,0),A.a4(A.a([B.a0I,new A.d_(1,D.ap,A.f(C.blI(D.d.ak(D.d.bT(s,1))),q,q,q,q,B.wi,q,q,q),q)],p),D.q,D.f,D.i,0),q))}else if(D.d.a7(s," "))o.push(new A.P(B.ZG,A.f(C.blI(r),q,q,q,q,B.b1t,q,q,q),q))
+else o.push(A.f(C.blI(s),q,q,q,q,B.wi,q,q,q))
 u=!1}return o},
-B_:function B_(d,e){this.c=d
+B9:function B9(d,e){this.c=d
 this.a=e},
-a25:function a25(d,e){this.c=d
+a2h:function a2h(d,e){this.c=d
 this.a=e},
-aCo:function aCo(){},
-aCp:function aCp(d,e){this.a=d
+aCI:function aCI(){},
+aCJ:function aCJ(d,e){this.a=d
 this.b=e},
-aCq:function aCq(d,e){this.a=d
+aCK:function aCK(d,e){this.a=d
 this.b=e},
-ba0:function ba0(){},
-ba1:function ba1(){},
-Ae:function Ae(d,e,f,g,h,i){var _=this
+ban:function ban(){},
+bao:function bao(){},
+Al:function Al(d,e,f,g,h,i){var _=this
 _.c=d
 _.d=e
 _.e=f
 _.f=g
 _.r=h
 _.a=i},
-ahb(d){var w,v,u,t,s,r=A.bw7(d.toLowerCase()),q=A.a7("\\d{1,3}(?:[.,]\\d{3})+",!0,!1,!1).dR(r)
+bvs(d,e,f){var w=D.h.aM(14-e,12),v=f+4800-w
+return d+D.h.aM(153*(e+12*w-3)+2,5)+365*v+D.h.aM(v,4)-D.h.aM(v,100)+D.h.aM(v,400)-32045},
+AC(a1){var w,v,u=a1/1236.85,t=u*u,s=t*u,r=Math.sin((166.56+132.87*u-0.009173*t)*0.017453292519943295),q=359.2242+29.10535608*a1-0.0000333*t-0.00000347*s,p=306.0253+385.81691806*a1+0.0107306*t+0.00001236*s,o=21.2964+390.67050646*a1-0.0016528*t-0.00000239*s,n=Math.sin(q*0.017453292519943295),m=Math.sin(0.03490658503988659*q),l=Math.sin(p*0.017453292519943295),k=Math.sin(0.03490658503988659*p),j=Math.sin(0.05235987755982989*p),i=Math.sin(0.03490658503988659*o),h=Math.sin(0.017453292519943295*(q+p)),g=Math.sin(0.017453292519943295*(q-p)),f=2*o,e=Math.sin(0.017453292519943295*(f+q)),d=Math.sin(0.017453292519943295*(f-q)),a0=Math.sin(0.017453292519943295*(f+p))
+f=Math.sin(0.017453292519943295*(f-p))
+w=Math.sin(0.017453292519943295*(2*p+q))
+v=u<-11?0.001+0.000839*u+0.0002261*t-0.00000845*s-81e-9*u*s:-0.000278+0.000265*u+0.000262*t
+return D.e.cv(2415020.75933+29.53058868*a1+0.0001178*t-155e-9*s+0.00033*r+((0.1734-0.000393*u)*n+0.0021*m-0.4068*l+0.0161*k-0.0004*j+0.0104*i-0.0051*h-0.0074*g+0.0004*e-0.0004*d-0.0006*a0+0.001*f+0.0005*w)-v+0.5+0.2916666666666667)},
+blQ(d){var w=(d-2451545.5-0.2916666666666667)/36525,v=w*w,u=357.5291+35999.0503*w-0.0001559*v-48e-8*w*v,t=(280.46645+36000.76983*w+0.0003032*v+((1.9146-0.004817*w-0.000014*v)*Math.sin(0.017453292519943295*u)+(0.019993-0.000101*w)*Math.sin(0.03490658503988659*u)+0.00029*Math.sin(0.05235987755982989*u)))*0.017453292519943295
+return D.e.cv((t-6.283185307179586*D.e.cv(t/6.283185307179586))/3.141592653589793*6)},
+ah0(d){var w=D.e.cv((C.bvs(31,12,d)-2415021)/29.530588853),v=C.AC(w)
+return C.blQ(v)>=9?C.AC(w-1):v},
+bvz(d){var w,v=D.e.cv((d-2415021.076998695)/29.530588853+0.5),u=C.blQ(C.AC(v+1)),t=1
+do{++t
+w=C.blQ(C.AC(v+t))
+if(w!==u&&t<14){u=w
+continue}else break}while(!0)
+return t-1},
+bhx(d){var w,v,u,t,s,r,q,p,o=C.bvs(A.ab(d),A.a1(d),A.ao(d)),n=D.e.cv((o-2415021.076998695)/29.530588853),m=C.AC(n+1)
+if(m>o)m=C.AC(n)
+w=C.ah0(A.ao(d))
+if(w>=m){v=A.ao(d)
+u=C.ah0(A.ao(d)-1)
+t=w
+w=u}else{v=A.ao(d)+1
+t=C.ah0(A.ao(d)+1)}s=D.h.aM(m-w,29)
+r=s+11
+q=!1
+if(t-w>365){p=C.bvz(w)
+if(s>=p){r=s+10
+q=s===p}}if(r>12)r-=12
+if(r>=11&&s<4)--v
+return new A.ac_([o-m+1,q,r,v])},
+pG(d,e,f){var w,v,u,t,s,r,q,p=e<11,o=C.ah0(p?f-1:f),n=C.ah0(p?f:f+1),m=D.e.cv(0.5+(o-2415021.076998695)/29.530588853),l=e-11
+if(l<0)l+=12
+p=m+(n-o>365&&l>=C.bvz(o)?l+1:l)
+w=C.AC(p)
+if(d<1||w+d-1>=C.AC(p+1))return null
+v=w+d-1+32044
+u=D.h.aM(4*v+3,146097)
+t=v-D.h.aM(u*146097,4)
+s=D.h.aM(4*t+3,1461)
+r=t-D.h.aM(1461*s,4)
+q=D.h.aM(5*r+2,153)
+p=D.h.aM(q,10)
+return A.bA(u*100+s-4800+p,q+3-12*p,r-D.h.aM(153*q+2,5)+1,0,0,0,0,0)},
+beO(d){return B.aqJ[D.h.Y(d+6,10)]+" "+B.a9U[D.h.Y(d+8,12)]},
+aht(d){var w,v,u,t,s,r=A.bx5(d.toLowerCase()),q=A.a7("\\d{1,3}(?:[.,]\\d{3})+",!0,!1,!1).dd(r)
 if(q!=null){w=q.b[0]
 w.toString
 v=A.a7("[.,]",!0,!1,!1)
-return A.cH(A.bt(w,v,""),null)}u=A.a7("(\\d+(?:[.,]\\d+)?)\\s*(tri\u1ec7u|trieu|tr|million|mil|thousand|ngh\xecn|nghin|ng\xe0n|ngan|k)(?![\\p{L}])",!0,!1,!0).dR(r)
+return A.cw(A.bv(w,v,""),null)}u=A.a7("(\\d+(?:[.,]\\d+)?)\\s*(tri\u1ec7u|trieu|tr|million|mil|thousand|ngh\xecn|nghin|ng\xe0n|ngan|k)(?![\\p{L}])",!0,!1,!0).dd(r)
 if(u!=null){w=u.b
 v=w[2]
 v.toString
-t=D.d.a6(v,A.a7("tr|mil",!0,!1,!1))?1e6:1000
+t=D.d.a7(v,A.a7("tr|mil",!0,!1,!1))?1e6:1000
 w=w[1]
 w.toString
-return D.e.aA(A.GS(A.bt(w,",","."))*t)}s=A.a7("\\d{5,9}",!0,!1,!1).dR(r)
+return D.e.aA(A.H0(A.bv(w,",","."))*t)}s=A.a7("\\d{5,9}",!0,!1,!1).dd(r)
 if(s==null)w=null
 else{w=s.b[0]
 w.toString
-w=A.cH(w,null)}return w}},C,H,E
+w=A.cw(w,null)}return w}},B,H,I,E
 J=c[1]
 A=c[0]
 D=c[2]
 G=c[15]
-F=c[16]
-B=a.updateHolder(c[5],B)
-C=c[13]
-H=c[9]
+F=c[17]
+C=a.updateHolder(c[5],C)
+B=c[13]
+H=c[16]
+I=c[9]
 E=c[14]
-B.hT.prototype={}
-B.kl.prototype={
+C.jM.prototype={}
+C.hX.prototype={}
+C.kq.prototype={
 K(){return"FerryPart."+this.b}}
-B.kD.prototype={}
-B.akc.prototype={
-anV(d){var w,v,u,t,s,r,q,p,o,n
+C.kI.prototype={}
+C.akv.prototype={
+anX(d){var w,v,u,t,s,r,q,p,o,n
 for(w=this.a,v=w.length,u=this.c,t=this.b,s=0;s<w.length;w.length===v||(0,A.z)(w),++s){r=w[s]
-for(q=r.d,q=A.qx(q,A.K(q).c),p=A.y(q),o=new A.jo(q,q.r,p.i("jo<1>")),o.c=q.e,p=p.c;o.q();){q=o.d
+for(q=r.d,q=A.lw(q,A.J(q).c),p=A.y(q),o=new A.js(q,q.r,p.i("js<1>")),o.c=q.e,p=p.c;o.q();){q=o.d
 if(q==null)q=p.a(q)
 n=t.h(0,q)
-t.p(0,q,(n==null?0:n)+1)}for(q=r.e,q=A.qx(q,A.K(q).c),p=A.y(q),o=new A.jo(q,q.r,p.i("jo<1>")),o.c=q.e,p=p.c;o.q();){q=o.d
+t.p(0,q,(n==null?0:n)+1)}for(q=r.e,q=A.lw(q,A.J(q).c),p=A.y(q),o=new A.js(q,q.r,p.i("js<1>")),o.c=q.e,p=p.c;o.q();){q=o.d
 if(q==null)q=p.a(q)
 n=u.h(0,q)
 u.p(0,q,(n==null?0:n)+1)}}},
-aQy(b0){var w,v,u,t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,a0,a1,a2,a3,a4,a5,a6=null,a7=A.a([],x.u),a8=x.N,a9=A.aA(a8)
-for(a8=A.cY(b0.b,0,a8),w=J.aj(a8.a),a8=a8.b,v=new A.cJ(w,a8),u=this.a,t=this.b,s=b0.c,r=this.c;v.q();){q=v.c
-q=q>=0?new A.d(a8+q,w.gE()):A.a1(A.b7())
+aQB(b0){var w,v,u,t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,a0,a1,a2,a3,a4,a5,a6=null,a7=A.a([],x.u),a8=x.N,a9=A.aA(a8)
+for(a8=A.cU(b0.b,0,a8),w=J.ai(a8.a),a8=a8.b,v=new A.cC(w,a8),u=this.a,t=this.b,s=b0.c,r=this.c;v.q();){q=v.c
+q=q>=0?new A.c(a8+q,w.gE()):A.a2(A.b5())
 p=q.b
-o=$.c().a===D.b
-if(o)n=C.Mz
-else n=b0.gE9()?$.bmw():$.bhe()
+o=$.d().a===D.b
+if(o)n=B.Nb
+else n=b0.gyb()?$.bnm():$.bi5()
 m=!0
 if(!n.n(0,p))if(a9.H(0,p)){n=A.a7("^\\d+$",!0,!1,!1)
 n=n.b.test(p)}else n=m
 else n=m
 if(n)continue
 n=!o
-l=!n||b0.gE9()
+l=!n||b0.gyb()
 k=o?s[q.a]:p
-if(b0.gE9()&&n&&k.length<3)continue
+if(b0.gyb()&&n&&k.length<3)continue
 q=(l?r:t).h(0,k)
 if(q==null)q=0
-a7.push(new A.abH(l,Math.log((u.length+1)/(q+0.5)),k))}if(a7.length===0)return a6
-j=D.c.hs(a7,0,new B.akd(),x.cb)
+a7.push(new A.abW(l,Math.log((u.length+1)/(q+0.5)),k))}if(a7.length===0)return a6
+j=D.c.hs(a7,0,new C.akw(),x.cb)
 for(a8=u.length,i=a6,h=0,g=0;g<u.length;u.length===a8||(0,A.z)(u),++g){f=u[g]
 for(w=a7.length,v=f.d,t=f.e,e=a6,d=0,a0=0,a1=0;s=a7.length,a1<s;a7.length===w||(0,A.z)(a7),++a1){a2=a7[a1]
 s=a2.a?t:v
@@ -3005,67 +3867,67 @@ if(a3<0){e=a6
 continue}++a0
 d+=a2.b
 if(e!=null&&a3===e+1)d+=1.5
-e=a3}if(s===1)a4=a0===1&&D.c.gbU(a7).b>4
+e=a3}if(s===1)a4=a0===1&&D.c.gbS(a7).b>4
 else a4=a0>=2&&d/j>=0.7&&d>=6.5
 if(!a4)continue
 a5=d-v.length/120
 if(a5>h){h=a5
 i=f}}return i}}
-B.ni.prototype={
+C.no.prototype={
 K(){return"LiveTopic."+this.b}}
-B.dJ.prototype={
-XM(d,e){var w,v,u,t,s,r,q,p=this,o=e?p.z:p.y
-if(o.length!==0)w=e?d.am(o,!0)!=null:d.an(o,!0)!=null
+C.dK.prototype={
+XP(d,e){var w,v,u,t,s,r,q,p=this,o=e?p.z:p.y
+if(o.length!==0)w=e?d.a3(o,!0)!=null:d.a6(o,!0)!=null
 else w=!1
 if(w)return 0
 v=e?p.x:p.w
-for(w=v.length,u=0,t=0;s=v.length,t<s;v.length===w||(0,A.z)(v),++t){r=d.Uq(v[t],e,s>1)
+for(w=v.length,u=0,t=0;s=v.length,t<s;v.length===w||(0,A.z)(v),++t){r=d.Ut(v[t],e,s>1)
 if(r==null)return 0
 u+=r.c+6}w=e?p.r.c:p.a
 s=w.length
 t=0
-for(;t<w.length;w.length===s||(0,A.z)(w),++t){q=d.am(w[t],e)
+for(;t<w.length;w.length===s||(0,A.z)(w),++t){q=d.a3(w[t],e)
 q=q==null?null:q.c
 u+=q==null?0:q}return u},
-ahq(d){return this.XM(d,!1)}}
-B.kr.prototype={
-geb(){var w,v=this.b
+ahs(d){return this.XP(d,!1)}}
+C.kw.prototype={
+ged(){var w,v=this.b
 if(v==null)v=null
 else{w=v.b
 v=v.CW.a
-v=$.c().a===D.b?v:w}return D.c.gN((v==null?this.c.gdl():v).split(" ("))},
+v=$.d().a===D.b?v:w}return D.c.gN((v==null?this.c.gdm():v).split(" ("))},
 goA(){var w=this.c
 w=w==null?null:w.r
 if(w==null){w=this.b
 w=(w==null?null:w.Q)===D.dF}return w},
 gF(d){return this.e}}
-B.i7.prototype={
+C.ib.prototype={
 K(){return"Aspect."+this.b}}
-B.c8.prototype={
-T8(d,e,f){var w=this,v=e==null?w.a:e,u=f==null?w.d:f,t=d==null?w.r:d
-return new B.c8(v,w.b,w.c,u,w.e,w.f,t,w.w,w.x)},
-aOg(d){return this.T8(null,d,null)},
-aOd(d){return this.T8(d,null,null)},
-aOp(d){return this.T8(null,null,d)}}
-B.pW.prototype={}
-B.B9.prototype={
-uE(d){return this.ah1(d)},
-ah1(d){var w=0,v=A.w(x.y),u,t=this,s,r,q,p,o,n,m,l,k
-var $async$uE=A.x(function(e,f){if(e===1)return A.t(f,v)
+C.bH.prototype={
+Tb(d,e,f){var w=this,v=e==null?w.a:e,u=f==null?w.d:f,t=d==null?w.r:d
+return new C.bH(v,w.b,w.c,u,w.e,w.f,t,w.w,w.x)},
+aOj(d){return this.Tb(null,d,null)},
+aOs(d){return this.Tb(null,null,d)},
+aOg(d){return this.Tb(d,null,null)}}
+C.q2.prototype={}
+C.Bj.prototype={
+uF(d){return this.ah3(d)},
+ah3(d){var w=0,v=A.w(x.y),u,t=this,s,r,q,p,o,n,m,l,k
+var $async$uF=A.x(function(e,f){if(e===1)return A.t(f,v)
 while(true)switch(w){case 0:w=4
-return A.k(t.nT(B.e7(d)),$async$uE)
+return A.l(t.lK(C.dY(d)),$async$uF)
 case 4:w=3
-return A.k(t.I5(f),$async$uE)
+return A.l(t.I6(f),$async$uF)
 case 3:l=f
 k=l.r
-if(k!=null){t.d=k
-t.e=l.w}k=t.gar_()
+if(k!=null){t.e=k
+t.f=l.w}k=t.gar1()
 s=l.a
 r=l.b
 q=l.c
 q=q==null?null:k.$1(q)
 p=l.d
-o=A.K(p).i("a0<1,h>")
+o=A.J(p).i("a0<1,h>")
 o=A.W(new A.a0(p,k,o),!0,o.i("az.E"))
 k=l.e
 p=l.f
@@ -3073,212 +3935,261 @@ n=l.x
 m=A.aA(x.N)
 if(q!=null)m.H(0,q)
 m.u(0,o)
-u=new B.pW(s,r,!1,A.W(m,!0,m.$ti.c),k,p,n)
+u=new C.q2(s,r,!1,A.W(m,!0,m.$ti.c),k,p,n)
 w=1
 break
 case 1:return A.u(u,v)}})
-return A.v($async$uE,v)},
-ar0(d){var w,v,u=null,t=A.cR(d,0,u)
+return A.v($async$uF,v)},
+ar2(d){var w,v,u=null,t=A.cJ(d,0,u)
 if(t.gcp()!=="/trip/edit")return d
 w=x.N
-w=A.dE(t.ge0(),w,w)
-w.u(0,A.cR(this.f.gxN(),0,u).ge0())
+w=A.dF(t.ge0(),w,w)
+w.u(0,A.cJ(this.r.gxP(),0,u).ge0())
 v=t.gcp()
-return A.mL(u,u,v,u,u,w.a===0?u:w,u,u).gmH()},
-aGr(d,e){var w,v,u,t,s,r,q,p=this,o=null,n=A.aA(x.Q)
+return A.mS(u,u,v,u,u,w.a===0?u:w,u,u).gmI()},
+aGu(d,e){var w,v,u,t,s,r,q,p=this,o=null,n=A.aA(x.Q)
 for(w=e.length,v=0;v<e.length;e.length===w||(0,A.z)(e),++v)n.H(0,e[v].a)
-u=B.bjY(d,p.c.$0())
-if(d.an("v\u1ec1|r\u1eddi \u0111\u1ea3o",!0)!=null||d.am("back|return|leave the island",!0)!=null)u=u.aga()
-if(u.a==null){n=n.jN(C.aOe)
+u=C.bkQ(d,p.d.$0())
+if(d.a6("v\u1ec1|r\u1eddi \u0111\u1ea3o",!0)!=null||d.a3("back|return|leave the island",!0)!=null)u=u.agc()
+if(u.a==null){n=n.jQ(B.aT_)
 n=n.gar(n)}else n=!1
-if(n)u=u.aga()
-t=B.ah7(d)
+if(n)u=u.agc()
+t=C.ahp(d)
 n=t.b
-if(n!==t.a)p.r=n
-else if(d.an("l\xfd s\u01a1n",!1)!=null||D.c.b7(B.vS(d),new B.akm()))p.r=null
-s=A.cu(new A.D(e,new B.akn(),A.K(e).i("D<1>")))
-r=B.GX(d)
+if(n!==t.a)p.w=n
+else if(d.a6("l\xfd s\u01a1n",!1)!=null||D.c.b7(C.w_(d),new C.akF()))p.w=null
+s=A.cy(new A.C(e,new C.akG(),A.J(e).i("C<1>")))
+r=C.H4(d)
 if(r!=null){n=r.c==="stay"
 q=r}else{q=o
-n=!1}if(n)u=u.bt(new B.my(o,o,o,!1,!1,o,A.mT(q),q.a))
+n=!1}if(n)u=u.bu(new C.mF(o,o,o,!1,!1,o,A.n0(q),q.a))
 else{if(s!=null){n=s.f
-n=(n==null?p.r:n)!=null}else n=!1
+n=(n==null?p.w:n)!=null}else n=!1
 if(n){n=s.f
-u=u.bt(new B.my(o,o,o,!1,!1,o,n==null?p.r:n,o))}}p.f=p.f.bt(u)
+u=u.bu(new C.mF(o,o,o,!1,!1,o,n==null?p.w:n,o))}}p.r=p.r.bu(u)
 return u},
-I5(d){return this.aLU(d)},
-aLU(d){var w=0,v=A.w(x.D),u,t=this,s,r
-var $async$I5=A.x(function(e,f){if(e===1)return A.t(f,v)
-while(true)switch(w){case 0:if(d.r==="\u0110\u1ea3o B\xe9"){s=$.c().a===D.b?"how do I get to":"\u0111\u01b0\u1eddng \u0111i th\u1ebf n\xe0o"
+I6(d){return this.aLX(d)},
+aLX(d){var w=0,v=A.w(x.D),u,t=this,s,r
+var $async$I6=A.x(function(e,f){if(e===1)return A.t(f,v)
+while(true)switch(w){case 0:if(d.r==="\u0110\u1ea3o B\xe9"){s=$.d().a===D.b?"how do I get to":"\u0111\u01b0\u1eddng \u0111i th\u1ebf n\xe0o"
 s=d.w!==s}else s=!0
 if(s){u=d
 w=1
-break}s=$.c().a===D.b?y.m:y.T
-if(D.d.a6(d.a,s)){u=d
+break}s=$.d().a===D.b?y.m:y.T
+if(D.d.a7(d.a,s)){u=d
 w=1
 break}r=d
 w=3
-return A.k(t.vu(),$async$I5)
-case 3:u=t.a_e(r,f)
+return A.l(t.vv(),$async$I6)
+case 3:u=t.a_h(r,f)
 w=1
 break
 case 1:return A.u(u,v)}})
-return A.v($async$I5,v)},
-a_e(d,e){var w=A.cN(this.c.$0())
-if((e==null?null:e.jt(w,w))!==D.cs)return d
-return d.aOg(($.c().a===D.b?y.m:y.T)+"\n\n"+d.a)},
-nT(d){return this.aGG(d)},
-aGG(a1){var w=0,v=A.w(x.D),u,t=this,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,a0
-var $async$nT=A.x(function(a2,a3){if(a2===1)return A.t(a3,v)
-while(true)switch(w){case 0:if(a1.b.length===0){s=$.c().a===D.b
+return A.v($async$I6,v)},
+a_h(d,e){var w=A.cQ(this.d.$0())
+if((e==null?null:e.jx(w,w))!==D.cs)return d
+return d.aOj(($.d().a===D.b?y.m:y.T)+"\n\n"+d.a)},
+lK(d){return this.aGJ(d)},
+aGJ(a4){var w=0,v=A.w(x.D),u,t=this,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,a0,a1,a2,a3
+var $async$lK=A.x(function(a5,a6){if(a5===1)return A.t(a6,v)
+while(true)switch(w){case 0:if(a4.b.length===0){s=$.d().a===D.b
 r=s?y.b:y.D
-u=new B.c8(r,null,null,D.p,C.ak,s?C.Bd:C.Be,null,null,null)
+u=new C.bH(r,null,null,D.p,B.a1,s?B.BG:B.BH,null,null,null)
 w=1
-break}q=B.bnN(a1)
-if(q!=null){u=B.blj(a1,q)
+break}q=C.boD(a4)
+if(q!=null){u=C.bm9(a4,q)
 w=1
-break}p=B.bC0(a1)
+break}p=C.bD1(a4)
 if(p!=null){u=p
 w=1
-break}w=B.bvz(a1)?3:4
+break}w=C.bwx(a4)?3:4
 break
-case 3:t.w=C.tU
-a0=B
+case 3:t.x=B.u9
+a2=C
 w=5
-return A.k(t.w9(),$async$nT)
-case 5:u=a0.bm1(a3,a1,t.c.$0())
+return A.l(t.wb(),$async$lK)
+case 5:u=a2.bmS(a6,a4,t.d.$0())
 w=1
 break
-case 4:a1=t.aJZ(a1)
-o=B.bSG(a1,t.r)
-s=o.a
-w=6
-return A.k(t.A4(a1,o,t.aGr(a1,s)),$async$nT)
-case 6:n=a3
-if(n!=null){u=n
-w=1
-break}if(s.length===0)t.w=C.tU
-m=t.FV(a1,t.d,t.e)
-w=m!=null?7:8
+case 4:a4=t.aK1(a4)
+if(a4.a6("c\u1ea5m t\xe0u|ng\u01b0ng t\xe0u|ng\u1eebng t\xe0u",!0)!=null||a4.a3("ferries stop",!0)!=null)s=a4.a6("c\u1ea5p m\u1ea5y|c\u1ea5p bao nhi\xeau|m\u1ea5y m\xe9t|bao nhi\xeau m\xe9t|ai quy\u1ebft",!0)!=null||a4.a3("who decides",!0)!=null
+else s=!1
+w=s?6:7
 break
-case 7:w=9
-return A.k(t.l_(B.e7(m)),$async$nT)
-case 9:l=a3
+case 6:w=8
+return A.l(t.j2(a4),$async$lK)
+case 8:o=a6
+if(o!=null){u=o
+w=1
+break}case 7:n=C.bTV(a4,t.w)
+s=n.a
+m=t.aGu(a4,s)
+w=9
+return A.l(t.A7(a4,n,m),$async$lK)
+case 9:l=a6
 if(l!=null){u=l
 w=1
-break}case 8:w=10
-return A.k(t.z3(a1),$async$nT)
-case 10:k=a3
-if(k!=null){u=k
+break}s=s.length===0
+if(s)t.x=B.u9
+r=!1
+if(s)if(m.c!=null)s=a4.a6("\u0111i \u0111\u01b0\u1ee3c kh\xf4ng|\u0111\u01b0\u1ee3c kh\xf4ng|\u0111\u1ee7 kh\xf4ng|c\xf3 \u0111\u1ee7|\u0111\u1ee7",!0)!=null||a4.a3("enough|can i visit|can i go",!0)!=null
+else s=r
+else s=r
+if(s){u=t.O1(a4,A.a([new C.lR(B.eY,a4,!1,!1,!1,null)],x.O))
 w=1
-break}w=11
-return A.k(t.l_(a1),$async$nT)
-case 11:j=a3
+break}k=t.FW(a4,t.e,t.f)
+w=k!=null?10:11
+break
+case 10:w=12
+return A.l(t.j2(C.dY(k)),$async$lK)
+case 12:j=a6
 if(j!=null){u=j
 w=1
-break}i=B.bnP(a1)
+break}case 11:w=13
+return A.l(t.z6(a4),$async$lK)
+case 13:i=a6
 if(i!=null){u=i
 w=1
-break}s=$.c()
-if(s.a===D.b){r=$.bnQ
-if(r==null){r=B.bnM()
-$.bnQ=r}}else{r=$.bnR
-if(r==null){r=B.bnM()
-$.bnR=r}}h=B.bQx(a1,r)
-w=h!=null?12:13
-break
-case 12:g=B.e7(h)
-f=B.bnN(g)
-if(f!=null){u=B.blj(g,f)
-w=1
 break}w=14
-return A.k(t.l_(g),$async$nT)
-case 14:e=a3
-if(e!=null){u=e
+return A.l(t.j2(a4),$async$lK)
+case 14:h=a6
+if(h!=null){u=h
 w=1
-break}d=B.bnP(g)
-if(d!=null){u=d
+break}g=C.boF(a4)
+if(g!=null){u=g
 w=1
-break}case 13:r=B.bC1(a1)
-if(r==null){s=s.a===D.b
+break}s=$.d()
+if(s.a===D.b){r=$.boG
+if(r==null){r=C.boC()
+$.boG=r}}else{r=$.boH
+if(r==null){r=C.boC()
+$.boH=r}}f=C.bRJ(a4,r)
+w=f!=null?15:16
+break
+case 15:e=C.dY(f)
+d=C.boD(e)
+if(d!=null){u=C.bm9(e,d)
+w=1
+break}w=17
+return A.l(t.j2(e),$async$lK)
+case 17:a0=a6
+if(a0!=null){u=a0
+w=1
+break}a1=C.boF(e)
+if(a1!=null){u=a1
+w=1
+break}case 16:r=C.bD2(a4)
+w=r==null?18:19
+break
+case 18:a2=C
+a3=a4
+w=20
+return A.l(t.vK(),$async$lK)
+case 20:r=a2.bSN(a3,a6,t.d.$0())
+case 19:if(r==null){s=s.a===D.b
 r=s?y.b:y.D
-r=new B.c8(r,null,null,D.p,C.ak,s?C.Bd:C.Be,null,null,null)
+r=new C.bH(r,null,null,D.p,B.a1,s?B.BG:B.BH,null,null,null)
 s=r}else s=r
 u=s
 w=1
 break
 case 1:return A.u(u,v)}})
-return A.v($async$nT,v)},
-l_(d){return this.aKJ(d)},
-aKJ(a2){var w=0,v=A.w(x.Z),u,t=this,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,a0,a1
-var $async$l_=A.x(function(a3,a4){if(a3===1)return A.t(a4,v)
-while(true)switch(w){case 0:if(B.ah7(a2).b)s=a2.an("s\u1ed1t|b\u1ecb s\u1ed1t|\u1ed1m|b\u1ecb \u1ed1m|b\u1ecb th\u01b0\u01a1ng|ng\u1ed9 \u0111\u1ed9c|\u0111au b\u1ee5ng",!0)!=null||a2.am("fever|sick|injured|hurt",!0)!=null
+return A.v($async$lK,v)},
+j2(d){return this.aKM(d)},
+aKM(a6){var w=0,v=A.w(x.Z),u,t=this,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,a0,a1,a2,a3,a4,a5
+var $async$j2=A.x(function(a7,a8){if(a7===1)return A.t(a8,v)
+while(true)switch(w){case 0:if(C.ahp(a6).b)s=a6.a6("s\u1ed1t|b\u1ecb s\u1ed1t|\u1ed1m|b\u1ecb \u1ed1m|b\u1ecb th\u01b0\u01a1ng|ng\u1ed9 \u0111\u1ed9c|\u0111au b\u1ee5ng",!0)!=null||a6.a3("fever|sick|injured|hurt",!0)!=null
 else s=!1
 w=s?3:4
 break
-case 3:s=D.c.P(a2.b," ")
+case 3:s=D.c.L(a6.b," ")
 r=A.a7("(?:\u1edf |tr\xean |on |in )?(?:\u0111\u1ea3o b\xe9|dao be|\u0111\u1ea3o nh\u1ecf|small island|an b\xecnh)",!0,!1,!1)
 w=5
-return A.k(t.l_(B.e7(D.d.ah(A.bt(s,r," ")))),$async$l_)
-case 5:q=a4
+return A.l(t.j2(C.dY(D.d.ak(A.bv(s,r," ")))),$async$j2)
+case 5:q=a8
 if(q!=null){u=q
 w=1
-break}case 4:s=t.c
-p=B.bSr(a2,s.$0())
+break}case 4:if(a6.a6("tin t\u1ee9c|tin m\u1edbi|tin m\u1edbi nh\u1ea5t|tin g\xec m\u1edbi|c\xf3 tin g\xec|tin g\xec|tin n\xf3ng|b\u1ea3n tin|th\u1eddi s\u1ef1|c\xf3 g\xec m\u1edbi|c\xf3 g\xec hot|b\xe1o n\xf3i|b\xe1o vi\u1ebft|b\xe1o \u0111\u01b0a tin|b\xe1o ch\xed|b\xe0i b\xe1o|tin h\xf4m nay|tin l\xfd s\u01a1n|tin v\u1ec1|\u0111\u1ecdc tin|c\u1eadp nh\u1eadt g\xec m\u1edbi",!0)!=null||a6.a3("news|what s new|whats new|what is new|latest|headlines|any updates",!0)!=null)s=!(a6.a6("t\xe0u|ca n\xf4|l\u1ecbch t\xe0u|c\u1ea3ng|app|\u1ee9ng d\u1ee5ng|tin nh\u1eafn|nh\u1eafn tin|wifi|th\xf4ng b\xe1o",!0)!=null||a6.a3("ferry|ferries|boat|app|port|learn",!0)!=null)
+else s=!1
+w=s?6:7
+break
+case 6:a3=C
+a4=a6
+w=8
+return A.l(t.vK(),$async$j2)
+case 8:u=a3.bSO(a4,a8,t.d.$0())
+w=1
+break
+case 7:s=t.d
+r=s.$0()
+a3=C
+a4=a6
+a5=r
+w=a6.a6("s\u1ef1 ki\u1ec7n|s\u1eafp t\u1edbi|ho\u1ea1t \u0111\u1ed9ng",!0)!=null||a6.a3("event|events|upcoming",!0)!=null?9:11
+break
+case 9:w=12
+return A.l(t.vK(),$async$j2)
+case 12:w=10
+break
+case 11:a8=B.oi
+case 10:p=a3.bQE(a4,a5,a8)
 if(p!=null){u=p
 w=1
-break}o=B.bxb(D.c.P(a2.b," "),s.$0(),t.f)
-if(o!=null){if(o.c==="/trip/edit?interest=family"){s=B.wB(a2)
-n=s==null?null:s.a}else n=null
-if(n==null||n.ay||n.c!=null||n.e==="/sights"){u=o
+break}o=C.bTG(a6,s.$0())
+if(o!=null){u=o
 w=1
-break}}m=B.bhN(a2)
-l=B.agT(a2)
+break}n=C.bya(D.c.L(a6.b," "),s.$0(),t.r)
+if(n!=null){if(n.c==="/trip/edit?interest=family"){s=C.wI(a6)
+m=s==null?null:s.a}else m=null
+if(m==null||m.ay||m.c!=null||m.e==="/sights"){u=n
+w=1
+break}}l=C.biD(a6)
+k=C.ah9(a6)
 s=A.a([],x.i)
-for(r=B.vS(a2),k=r.length,j=0;j<r.length;r.length===k||(0,A.z)(r),++j){i=r[j]
-if(i.a==="sight_cang")h=a2.an("sa k\u1ef3",!0)!=null||a2.am("sa ky",!0)!=null
-else h=!1
-if(!h)s.push(i)}if(s.length>1)r=(l==null?null:l.a)===C.i5||a2.an("t\u1eeb|c\xe1ch|g\u1ea7n h\u01a1n",!0)!=null||a2.am("from|between",!0)!=null
+for(r=C.w_(a6),j=r.length,i=0;i<r.length;r.length===j||(0,A.z)(r),++i){h=r[i]
+if(h.a==="sight_cang")g=a6.a6("sa k\u1ef3|chu lai|\u0111\xe0 n\u1eb5ng|h\u1ed9i an|s\xe2n bay|qu\u1ea3ng ng\xe3i",!0)!=null||a6.a3("sa ky|chu lai|da nang|hoi an|airport|quang ngai",!0)!=null
+else g=!1
+if(!g)s.push(h)}if(s.length>1)r=(k==null?null:k.a)===B.i9||a6.a6("t\u1eeb|c\xe1ch|g\u1ea7n h\u01a1n",!0)!=null||a6.a3("from|between",!0)!=null
 else r=!1
-if(r){u=B.blh(s[0],s[1])
+if(r){u=C.bm7(s[0],s[1])
 w=1
-break}g=B.GX(a2)
-if(g!=null){u=B.bRT(g,a2)
+break}f=C.H4(a6)
+if(f!=null){u=C.bT7(f,a6)
 w=1
-break}if(s.length!==0)f=null
-else if(m===C.kQ){r=t.f.r
-if(r==null)r=t.r
-f=r}else{r=m===C.kR?t.r:null
-f=r}e=B.wB(a2)
-d=A.cu(new A.D(s,new B.akp(m,l),x.au))
-if(d!=null){s=d.e
-r=l==null
-k=r?0:l.b+6
-if(e==null||e.b<=s+6+k||e.a.c===C.eq){s=d.b
-if(s!=null)s=B.bxa(s,r?null:l.a)
-else{if((r?null:l.a)!==C.mh)s=(r?null:l.a)===C.i5
+break}if(s.length!==0)e=null
+else if(l===B.kU){r=t.r.r
+if(r==null)r=t.w
+e=r}else{r=l===B.kV?t.w:null
+e=r}d=C.wI(a6)
+a0=A.cy(new A.C(s,new C.akI(l,k),x.au))
+if(a0!=null){s=a0.e
+r=k==null
+j=r?0:k.b+6
+if(d==null||d.b<=s+6+j||d.a.c===B.er){s=a0.b
+if(s!=null)s=C.by9(s,r?null:k.a)
+else{if((r?null:k.a)!==B.ml)s=(r?null:k.a)===B.i9
 else s=!0
-s=s?B.bxs(d):B.bwW(d)}u=s
+s=s?C.bys(a0):C.bxV(a0)}u=s
 w=1
-break}}if(e==null){u=null
+break}}if(d==null){u=null
 w=1
-break}if(m!=null&&e.a.c===C.eq){u=B.VN(m.b,a2,f)
+break}if(l!=null&&d.a.c===B.er){u=C.VY(l.b,a6,e)
 w=1
-break}s=e.a
-a0=B.bC_(s.c)
-w=6
-return A.k(t.z0(s,a2,f),$async$l_)
-case 6:a1=a4
-u=a1.r==null&&a0!=null?a1.aOd(a0):a1
+break}s=d.a
+a1=C.bD0(s.c)
+w=13
+return A.l(t.z3(s,a6,e),$async$j2)
+case 13:a2=a8
+u=a2.r==null&&a1!=null?a2.aOg(a1):a2
 w=1
 break
 case 1:return A.u(u,v)}})
-return A.v($async$l_,v)},
-vu(){var w=0,v=A.w(x.bd),u,t=2,s,r=this,q,p,o
-var $async$vu=A.x(function(d,e){if(d===1){s=e
+return A.v($async$j2,v)},
+vv(){var w=0,v=A.w(x.bd),u,t=2,s,r=this,q,p,o
+var $async$vv=A.x(function(d,e){if(d===1){s=e
 w=t}while(true)switch(w){case 0:t=4
 w=7
-return A.k(r.a.$0(),$async$vu)
+return A.l(r.a.$0(),$async$vv)
 case 7:q=e
 u=q
 w=1
@@ -3297,12 +4208,12 @@ case 3:w=2
 break
 case 6:case 1:return A.u(u,v)
 case 2:return A.t(s,v)}})
-return A.v($async$vu,v)},
-w9(){var w=0,v=A.w(x.h),u,t=2,s,r=this,q,p,o
-var $async$w9=A.x(function(d,e){if(d===1){s=e
+return A.v($async$vv,v)},
+wb(){var w=0,v=A.w(x.h),u,t=2,s,r=this,q,p,o
+var $async$wb=A.x(function(d,e){if(d===1){s=e
 w=t}while(true)switch(w){case 0:t=4
 w=7
-return A.k(r.b.$0(),$async$w9)
+return A.l(r.b.$0(),$async$wb)
 case 7:q=e
 u=q
 w=1
@@ -3321,10 +4232,34 @@ case 3:w=2
 break
 case 6:case 1:return A.u(u,v)
 case 2:return A.t(s,v)}})
-return A.v($async$w9,v)},
-z0(d,e,f){return this.apa(d,e,f)},
-apa(d,e,f){var w=0,v=A.w(x.D),u,t=this,s,r,q,p,o,n,m,l,k
-var $async$z0=A.x(function(g,h){if(g===1)return A.t(h,v)
+return A.v($async$wb,v)},
+vK(){var w=0,v=A.w(x.z),u,t=2,s,r=this,q,p,o
+var $async$vK=A.x(function(d,e){if(d===1){s=e
+w=t}while(true)switch(w){case 0:t=4
+w=7
+return A.l(r.c.$0(),$async$vK)
+case 7:q=e
+u=q
+w=1
+break
+t=2
+w=6
+break
+case 4:t=3
+o=s
+u=B.oi
+w=1
+break
+w=6
+break
+case 3:w=2
+break
+case 6:case 1:return A.u(u,v)
+case 2:return A.t(s,v)}})
+return A.v($async$vK,v)},
+z3(d,e,f){return this.apc(d,e,f)},
+apc(d,e,f){var w=0,v=A.w(x.D),u,t=this,s,r,q,p,o,n,m,l,k
+var $async$z3=A.x(function(g,h){if(g===1)return A.t(h,v)
 while(true)switch(w){case 0:n=d.Q
 if(n!=null){u=n.$1(e)
 w=1
@@ -3332,84 +4267,84 @@ break}s=d.c
 if(s==null){r=d.b
 q=d.r
 p=q.a
-o=$.c()
+o=$.d()
 if(o.a===D.b)r=p
 p=d.ax
 p=p==null?null:p.$0()
-if(p==null)p=C.ak
+if(p==null)p=B.a1
 q=o.a===D.b?q.b:d.f
-u=new B.c8(r,d.at,d.e,D.p,p,q,null,null,null)
+u=new C.bH(r,d.at,d.e,D.p,p,q,null,null,null)
 w=1
-break}w=C.om===s?3:4
+break}w=B.os===s?3:4
 break
-case 3:m=B
+case 3:m=C
 l=d.as
 k=e
 w=5
-return A.k(t.vu(),$async$z0)
-case 5:u=m.bQr(l,k,h,t.c.$0())
+return A.l(t.vv(),$async$z3)
+case 5:u=m.bRD(l,k,h,t.d.$0())
 w=1
 break
-case 4:w=C.BY===s?6:7
+case 4:w=B.Cx===s?6:7
 break
-case 6:m=B
+case 6:m=C
 w=8
-return A.k(t.w9(),$async$z0)
-case 8:u=m.bm1(h,e,t.c.$0())
+return A.l(t.wb(),$async$z3)
+case 8:u=m.bmS(h,e,t.d.$0())
 w=1
 break
-case 7:if(C.kQ===s||C.kR===s||C.oo===s||C.on===s){u=B.VN(s.b,e,f)
+case 7:if(B.kU===s||B.kV===s||B.ou===s||B.ot===s){u=C.VY(s.b,e,f)
 w=1
-break}if(C.op===s){u=B.blj(e,D.p)
+break}if(B.ov===s){u=C.bm9(e,D.p)
 w=1
-break}if(C.eq===s){r=d.d
+break}if(B.er===s){r=d.d
 r.toString
-r=A.dz(r)
+r=A.dA(r)
 r.toString
-u=B.bxa(r,null)
+u=C.by9(r,null)
 w=1
 break}case 1:return A.u(u,v)}})
-return A.v($async$z0,v)},
-A4(d,e,f){return this.aBG(d,e,f)},
-aBG(b2,b3,b4){var w=0,v=A.w(x.Z),u,t=this,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,a0,a1,a2,a3,a4,a5,a6,a7,a8,a9,b0,b1
-var $async$A4=A.x(function(b5,b6){if(b5===1)return A.t(b6,v)
+return A.v($async$z3,v)},
+A7(d,e,f){return this.aBJ(d,e,f)},
+aBJ(b2,b3,b4){var w=0,v=A.w(x.Z),u,t=this,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,a0,a1,a2,a3,a4,a5,a6,a7,a8,a9,b0,b1
+var $async$A7=A.x(function(b5,b6){if(b5===1)return A.t(b6,v)
 while(true)switch(w){case 0:b1=b3.a
-if(B.bnL(b2)){u=null
+if(C.boB(b2)){u=null
 w=1
-break}s=b1.length===1?D.c.gbU(b1):null
-if(b1.length===0){r=B.ah7(b2)
+break}s=b1.length===1?D.c.gbS(b1):null
+if(b1.length===0){r=C.ahp(b2)
 q=r.b
 if(q!==r.a){p=b2.b
 o=p.length
 if(o<=7){n=!0
-if(o>3){o=$.bm7()
-m=D.c.P(p," ")
-if(!o.b.test(m)){o=$.bm6()
-p=D.c.P(p," ")
+if(o>3){o=$.bmY()
+m=D.c.L(p," ")
+if(!o.b.test(m)){o=$.bmX()
+p=D.c.L(p," ")
 p=o.b.test(p)}else p=n}else p=n
 n=p}else n=!1}else n=!1
-l=new B.akk(t)
-k=t.w.length>1||l.$1(C.fq)||l.$1(C.eX)
-if(n&&l.$1(C.fp))t.f=t.f.bt(new B.my(null,null,null,!1,!1,null,q,null))
-if(!b4.gJV())p=n&&k
+l=new C.akD(t)
+k=t.x.length>1||l.$1(B.eY)||l.$1(B.eX)
+if(n&&l.$1(B.fu))t.r=t.r.bu(new C.mF(null,null,null,!1,!1,null,q,null))
+if(!b4.gJW())p=n&&k
 else p=!0
-if(p&&D.c.co(b3.b,new B.akh(n))&&b2.b.length<=12){if(t.w.length===0){if(b4.gJV())q=!(b2.an(y.Z,!0)!=null||b2.am(y.N,!0)!=null||B.bvy(b2))
+if(p&&D.c.co(b3.b,new C.akA(n))&&b2.b.length<=12){if(t.x.length===0){if(b4.gJW())q=!(b2.a6(y.Z,!0)!=null||b2.a3(y.N,!0)!=null||C.bww(b2))
 else q=!1
-if(q){q="M\xecnh ghi nh\u1edb r\u1ed3i: "+D.c.P(t.f.gJl(),", ")+".\n\nB\u1ea1n mu\u1ed1n bi\u1ebft g\xec tr\u01b0\u1edbc: t\xe0u, ch\u1ed7 ng\u1ee7, hay \u0111\u1ec3 app x\u1ebfp l\u1ecbch lu\xf4n?"
-p="Got it: "+D.c.P(t.f.gJl(),", ")+".\n\nWhat would you like first: ferries, a place to sleep, or a full plan?"
-o=$.c()
+if(q){q="M\xecnh ghi nh\u1edb r\u1ed3i: "+D.c.L(t.r.gJm(),", ")+".\n\nB\u1ea1n mu\u1ed1n bi\u1ebft g\xec tr\u01b0\u1edbc: t\xe0u, ch\u1ed7 ng\u1ee7, hay \u0111\u1ec3 app x\u1ebfp l\u1ecbch lu\xf4n?"
+p="Got it: "+D.c.L(t.r.gJm(),", ")+".\n\nWhat would you like first: ferries, a place to sleep, or a full plan?"
+o=$.d()
 if(o.a===D.b)q=p
-p=t.f.gxN()
-m=A.a([B.GV("stay",t.f.r),"/booking?seg=tau"],x.s)
+p=t.r.gxP()
+m=A.a([C.H2("stay",t.r.r),"/booking?seg=tau"],x.s)
 o=o.a===D.b
-j=o?C.alW:C.ahn
-q=new B.c8(q,null,p,m,C.ak,j,o?"itinerary":"l\u1ecbch tr\xecnh",null,null)}else q=null
+j=o?B.anM:B.aiK
+q=new C.bH(q,null,p,m,B.a1,j,o?"itinerary":"l\u1ecbch tr\xecnh",null,null)}else q=null
 u=q
 w=1
 break}p=A.a([],x.O)
-for(o=t.w,m=o.length,j=!q,i=0;i<o.length;o.length===m||(0,A.z)(o),++i){h=o[i]
-if(!(n&&h.a===C.bV&&j))p.push(n?h.aOs(q):h)}if(n&&D.c.b7(p,new B.aki()))t.f=t.f.bt(new B.my(null,null,null,!1,!1,null,q,null))
-u=t.arO(b2,p,!0)
+for(o=t.x,m=o.length,j=!q,i=0;i<o.length;o.length===m||(0,A.z)(o),++i){h=o[i]
+if(!(n&&h.a===B.bV&&j))p.push(n?h.aOv(q):h)}if(n&&D.c.b7(p,new C.akB()))t.r=t.r.bu(new C.mF(null,null,null,!1,!1,null,q,null))
+u=t.arQ(b2,p,!0)
 w=1
 break}u=null
 w=1
@@ -3419,168 +4354,168 @@ p=b3.b
 o=p.length
 w=q+o>1?3:4
 break
-case 3:q=x.s,m=t.c,i=0
+case 3:q=x.s,m=t.d,i=0
 case 5:if(!(i<p.length)){w=7
 break}j=p[i]
 f=j.b
 e=!0
-if(g.length<2)if(B.bnI(f)){if(!(f.an(y.Z,!0)!=null||f.am(y.N,!0)!=null))if(f.an(y.E,!0)!=null||f.am(y.I,!0)!=null){e=$.Wg()
-d=A.ft(D.c.P(f.b," "))
-if(e.b.test(" "+d+" "))e=!(f.an("gi\xe1|gi\xe1 v\xe9|bao nhi\xeau ti\u1ec1n",!0)!=null||f.am("price|cost|fare",!0)!=null)
+if(g.length<2)if(C.boy(f)){if(!(f.a6(y.Z,!0)!=null||f.a3(y.N,!0)!=null))if(f.a6(y.E,!0)!=null||f.a3(y.I,!0)!=null){e=$.Wr()
+d=A.fg(D.c.L(f.b," "))
+if(e.b.test(" "+d+" "))e=!(f.a6("gi\xe1|gi\xe1 v\xe9|bao nhi\xeau ti\u1ec1n",!0)!=null||f.a3("price|cost|fare",!0)!=null)
 else e=!1
 e=!e}else e=!1
 else e=!0
-if(!e){e=B.bjY(f,m.$0())
+if(!e){e=C.bkQ(f,m.$0())
 e=e.a!=null||e.b!=null||e.c!=null}else e=!1}if(e){w=6
-break}e=A.hN(g)
+break}e=A.hR(g)
 e=e==null?null:e.b.r
-d=A.hN(g)
-a0=t.FV(f,e,d==null?null:d.b.w)
+d=A.hR(g)
+a0=t.FW(f,e,d==null?null:d.b.w)
 w=a0==null?8:10
 break
 case 8:b6=null
 w=9
 break
 case 10:w=11
-return A.k(t.l_(B.e7(a0)),$async$A4)
+return A.l(t.j2(C.dY(a0)),$async$A7)
 case 11:case 9:a1=b6
 w=a1==null?12:13
 break
 case 12:w=14
-return A.k(t.l_(f),$async$A4)
+return A.l(t.j2(f),$async$A7)
 case 14:a1=b6
 case 13:if(a1==null||a1.a.length===0){w=6
-break}if(D.c.b7(b1,new B.akj())&&a1.r==="\u0110\u1ea3o B\xe9"&&B.agT(f)==null){w=6
+break}if(D.c.b7(b1,new C.akC())&&a1.r==="\u0110\u1ea3o B\xe9"&&C.ah9(f)==null){w=6
 break}e=a1.r
-if(e!=null)d=B.vS(B.e7(e)).length!==0||B.GX(B.e7(e))!=null
+if(e!=null)d=C.w_(C.dY(e)).length!==0||C.H4(C.dY(e))!=null
 else d=!1
 if(d){e.toString
-d=e}else d=D.d.ah(f.a)
-d=d.length===0?d:d[0].toUpperCase()+D.d.bV(d,1)
-a2=B.bhM(a1.a)
+d=e}else d=D.d.ak(f.a)
+d=d.length===0?d:d[0].toUpperCase()+D.d.bT(d,1)
+a2=C.biC(a1.a)
 a3=A.a([],q)
 a4=a1.c
 if(a4!=null)a3.push(a4)
-a4=J.w0(a1.e,1).cV(0)
+a4=J.w7(a1.e,1).cq(0)
 a5=a1.b
 a6=a1.w
 a7=a1.f
-a8=A.K(a7)
-a9=new A.eD(a7,0,1,a8.i("eD<1>"))
-a9.k7(a7,0,1,a8.c)
-g.push(new A.abm(j.a,new B.hT(!0,d,a2,a3,a4,a5,e,a6,a9.cV(0))))
+a8=A.J(a7)
+a9=new A.eF(a7,0,1,a8.i("eF<1>"))
+a9.ka(a7,0,1,a8.c)
+g.push(new A.aby(j.a,new C.hX(!0,d,a2,a3,a4,a5,e,a6,a9.cq(0))))
 case 6:p.length===o||(0,A.z)(p),++i
 w=5
 break
 case 7:case 4:if(s!=null&&g.length===0){b0=s.a
-if(C.bV===b0){q=!0
-if(!s.c)if(!(b2.an(y.Q,!0)!=null||b2.am(y.y,!0)!=null)){p=B.wB(b2)
-if((p==null?null:p.a.c)==null){q=B.wB(b2)
+if(B.bV===b0){q=!0
+if(!s.c)if(!(b2.a6(y.g,!0)!=null||b2.a3(y.y,!0)!=null)){p=C.wI(b2)
+if((p==null?null:p.a.c)==null){q=C.wI(b2)
 q=(q==null?null:q.a.Q)!=null}}}else q=!1
-if(q){t.w=b1
-a1=B.bc5(s.c)
-if(t.f.gJV()){q=A.W(a1.d,!0,x.N)
+if(q){t.x=b1
+a1=C.bcU(s.c)
+if(t.r.gJW()){q=A.W(a1.d,!0,x.N)
 q.push("/trip/edit")
-q=a1.aOp(q)}else q=a1
+q=a1.aOs(q)}else q=a1
 u=q
 w=1
-break}if(C.fq===b0){q=t.f
-q=q.a!=null||q.b!=null||b2.an("c\u1ea3 chuy\u1ebfn|chuy\u1ebfn \u0111i|t\u1ed5ng c\u1ed9ng|t\u1ed5ng chi ph\xed",!0)!=null||b2.am("in total|total cost|whole trip|altogether",!0)!=null}else q=!1
-if(q){u=t.a05(b2,b1)
+break}if(B.eY===b0){q=t.r
+q=q.a!=null||q.b!=null||b2.a6("c\u1ea3 chuy\u1ebfn|chuy\u1ebfn \u0111i|t\u1ed5ng c\u1ed9ng|t\u1ed5ng chi ph\xed",!0)!=null||b2.a3("in total|total cost|whole trip|altogether",!0)!=null}else q=!1
+if(q){u=t.O1(b2,b1)
 w=1
-break}if(C.fp===b0&&b4.gJV()&&B.ahb(b2.a)==null){u=t.a05(b2,b1)
+break}if(B.fu===b0&&b4.gJW()&&C.aht(b2.a)==null){u=t.O1(b2,b1)
 w=1
-break}t.w=b1
+break}t.x=b1
 u=null
 w=1
-break}u=b1.length+g.length<2?null:t.arP(b2,b1,g)
+break}u=b1.length+g.length<2?null:t.arR(b2,b1,g)
 w=1
 break
 case 1:return A.u(u,v)}})
-return A.v($async$A4,v)},
-rC(d,e,f,g){return this.arQ(d,e,f,g)},
-arO(d,e,f){return this.rC(d,e,f,C.BG)},
-a05(d,e){return this.rC(d,e,!1,C.BG)},
-arP(d,e,f){return this.rC(d,e,!1,f)},
-arQ(d,e,f,g){var w=0,v=A.w(x.D),u,t=this,s,r,q,p,o,n
+return A.v($async$A7,v)},
+rC(d,e,f,g){return this.arS(d,e,f,g)},
+O1(d,e){return this.rC(d,e,!1,B.Ca)},
+arQ(d,e,f){return this.rC(d,e,f,B.Ca)},
+arR(d,e,f){return this.rC(d,e,!1,f)},
+arS(d,e,f,g){var w=0,v=A.w(x.D),u,t=this,s,r,q,p,o,n
 var $async$rC=A.x(function(h,i){if(h===1)return A.t(i,v)
 while(true)switch(w){case 0:n=A.aA(x.Q)
 for(s=e.length,r=0;r<e.length;e.length===s||(0,A.z)(e),++r)n.H(0,e[r].a)
-w=n.n(0,C.j_)?3:5
+w=n.n(0,B.j3)?3:5
 break
 case 3:w=6
-return A.k(t.w9(),$async$rC)
+return A.l(t.wb(),$async$rC)
 case 6:w=4
 break
 case 5:i=null
 case 4:q=i
-w=n.n(0,C.cu)||n.n(0,C.fq)||n.n(0,C.bV)?7:9
+w=n.n(0,B.cu)||n.n(0,B.eY)||n.n(0,B.bV)?7:9
 break
 case 7:w=10
-return A.k(t.vu(),$async$rC)
+return A.l(t.vv(),$async$rC)
 case 10:w=8
 break
 case 9:i=null
 case 8:p=i
-o=B.bPE(e,t.f,new A.abF(p,t.c.$0(),q),g)
-if(!f)t.w=e
-u=n.n(0,C.bV)&&!n.n(0,C.cu)?t.a_e(o,p):o
+o=C.bQQ(e,t.r,new A.abU(p,t.d.$0(),q),g)
+if(!f)t.x=e
+u=n.n(0,B.bV)&&!n.n(0,B.cu)?t.a_h(o,p):o
 w=1
 break
 case 1:return A.u(u,v)}})
 return A.v($async$rC,v)},
-aJZ(d){var w=y.Q,v=y.y,u=B.GX(d),t=$.bxB(),s=d.b,r=D.c.P(s," ")
-if(!t.b.test(r)||D.c.b7(B.vS(d),new B.ako()))return d
+aK1(d){var w=y.g,v=y.y,u=C.H4(d),t=$.byB(),s=d.b,r=D.c.L(s," ")
+if(!t.b.test(r)||D.c.b7(C.w_(d),new C.akH()))return d
 r=!1
-if(u==null){if(this.r===!0){r=this.d
-r=B.vS(B.e7(r==null?"":r)).length===0}}else if(A.mT(u))r=d.an(w,!0)!=null||d.am(v,!0)!=null
+if(u==null){if(this.w===!0){r=this.e
+r=C.w_(C.dY(r==null?"":r)).length===0}}else if(A.n0(u))r=d.a6(w,!0)!=null||d.a3(v,!0)!=null
 if(!r)return d
-if(d.an("\u1edf \u0111\xf3|t\u1edbi \u0111\xf3|\u0111\u1ebfn \u0111\xf3|ra \u0111\xf3|qua \u0111\xf3|sang \u0111\xf3|ch\u1ed7 \u0111\xf3|n\u01a1i \u0111\xf3|b\xean \u0111\xf3|ngo\xe0i \u0111\xf3",!1)==null){r=$.bxz()
-s=D.c.P(s," ")
+if(d.a6("\u1edf \u0111\xf3|t\u1edbi \u0111\xf3|\u0111\u1ebfn \u0111\xf3|ra \u0111\xf3|qua \u0111\xf3|sang \u0111\xf3|ch\u1ed7 \u0111\xf3|n\u01a1i \u0111\xf3|b\xean \u0111\xf3|ngo\xe0i \u0111\xf3",!1)==null){r=$.byz()
+s=D.c.L(s," ")
 s=!r.b.test(s)}else s=!1
 if(s)return d
 t=A.a7(t.a,!1,!1,!1)
-if(d.an(w,!0)!=null||d.am(v,!0)!=null)s=$.c().a===D.b?"to dao be":"sang \u0111\u1ea3o b\xe9"
-else s=$.c().a===D.b?"on dao be":"\u1edf \u0111\u1ea3o b\xe9"
-return B.e7(D.d.fd(d.a,t,s))},
-z3(d){return this.apz(d)},
-apz(a1){var w=0,v=A.w(x.Z),u,t=this,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,a0
-var $async$z3=A.x(function(a2,a3){if(a2===1)return A.t(a3,v)
+if(d.a6(w,!0)!=null||d.a3(v,!0)!=null)s=$.d().a===D.b?"to dao be":"sang \u0111\u1ea3o b\xe9"
+else s=$.d().a===D.b?"on dao be":"\u1edf \u0111\u1ea3o b\xe9"
+return C.dY(D.d.ff(d.a,t,s))},
+z6(d){return this.apB(d)},
+apB(a1){var w=0,v=A.w(x.Z),u,t=this,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,a0
+var $async$z6=A.x(function(a2,a3){if(a2===1)return A.t(a3,v)
 while(true)switch(w){case 0:a0=A.a([],x.t)
-for(s=D.d.iX(a1.a,$.bxA()),r=s.length,q=0;q<s.length;s.length===r||(0,A.z)(s),++q){p=s[q]
-if(D.d.ah(p).length!==0)a0.push(B.e7(p))}s=a0.length
-if(s<2||s>3||B.bxb(D.c.P(a1.b," "),t.c.$0(),C.Or)!=null){u=null
+for(s=D.d.iY(a1.a,$.byA()),r=s.length,q=0;q<s.length;s.length===r||(0,A.z)(s),++q){p=s[q]
+if(D.d.ak(p).length!==0)a0.push(C.dY(p))}s=a0.length
+if(s<2||s>3||C.bya(D.c.L(a1.b," "),t.d.$0(),B.P3)!=null){u=null
 w=1
-break}if(B.bnL(a1)){u=null
+break}if(C.boB(a1)){u=null
 w=1
-break}o=A.a([],x.W)
+break}o=A.a([],x.af)
 s=a0.length,q=0
 case 3:if(!(q<a0.length)){w=5
 break}p=a0[q]
 if(p.b.length<2){u=null
 w=1
-break}if(o.length!==0){r=B.wB(p)
-r=(r==null?null:r.a.ay)===!0&&t.FV(p,D.c.gX(o).r,D.c.gX(o).w)==null}else r=!1
+break}if(o.length!==0){r=C.wI(p)
+r=(r==null?null:r.a.ay)===!0&&t.FW(p,D.c.gX(o).r,D.c.gX(o).w)==null}else r=!1
 if(r){w=4
-break}n=A.hN(o)
+break}n=A.hR(o)
 r=n==null
 m=r?null:n.r
-l=t.FV(p,m,r?null:n.w)
+l=t.FW(p,m,r?null:n.w)
 w=l==null?6:8
 break
 case 6:a3=null
 w=7
 break
 case 8:w=9
-return A.k(t.l_(B.e7(l)),$async$z3)
+return A.l(t.j2(C.dY(l)),$async$z6)
 case 9:case 7:k=a3
 w=k==null?10:11
 break
 case 10:w=12
-return A.k(t.l_(p),$async$z3)
+return A.l(t.j2(p),$async$z6)
 case 12:k=a3
 case 11:if(k==null){w=4
-break}if(D.c.co(o,new B.akg(k)))o.push(k)
+break}if(D.c.co(o,new C.akz(k)))o.push(k)
 case 4:a0.length===s||(0,A.z)(a0),++q
 w=3
 break
@@ -3590,65 +4525,65 @@ break}j=o[0]
 i=o[1]
 a0=x.N
 s=A.aA(a0)
-for(r=x.S,m=A.cz(o,0,A.da(2,"count",r),x.D),h=m.$ti,m=new A.bF(m,m.gF(0),h.i("bF<az.E>")),h=h.i("az.E");m.q();){g=m.d
+for(r=x.S,m=A.ca(o,0,A.cP(2,"count",r),x.D),h=m.$ti,m=new A.bI(m,m.gF(0),h.i("bI<az.E>")),h=h.i("az.E");m.q();){g=m.d
 g=(g==null?h.a(g):g).b
-if(g!=null)s.H(0,g)}m=B.bhM(j.a)
-h=B.bhM(i.a)
-s=s.a===0?null:s.P(0," ")
+if(g!=null)s.H(0,g)}m=C.biC(j.a)
+h=C.biC(i.a)
+s=s.a===0?null:s.L(0," ")
 g=j.c
 f=A.aA(a0)
 e=i.c
 if(e!=null)f.H(0,e)
 f.u(0,j.d)
-f=A.v5(f,2,f.$ti.c)
-f=A.W(f,!0,A.y(f).i("C.E"))
-e=J.w0(j.e,1).cV(0)
+f=A.vc(f,2,f.$ti.c)
+f=A.W(f,!0,A.y(f).i("E.E"))
+e=J.w7(j.e,1).cq(0)
 d=i.f
-a0=A.dx(A.cz(d,0,A.da(2,"count",r),A.K(d).c),a0)
+a0=A.dv(A.ca(d,0,A.cP(2,"count",r),A.J(d).c),a0)
 d=j.f
-a0.u(0,A.cz(d,0,A.da(2,"count",r),A.K(d).c))
-u=new B.c8(m+"\n\n"+h,s,g,f,e,A.W(a0,!0,A.y(a0).c),i.r,i.w,null)
+a0.u(0,A.ca(d,0,A.cP(2,"count",r),A.J(d).c))
+u=new C.bH(m+"\n\n"+h,s,g,f,e,A.W(a0,!0,A.y(a0).c),i.r,i.w,null)
 w=1
 break
 case 1:return A.u(u,v)}})
-return A.v($async$z3,v)},
-FV(d,e,f){var w,v,u,t,s,r,q,p,o,n=null
+return A.v($async$z6,v)},
+FW(d,e,f){var w,v,u,t,s,r,q,p,o,n=null
 if(e==null||d.b.length>9)return n
 w=d.b
-v=D.c.P(w," ")
-u=$.bm7()
+v=D.c.L(w," ")
+u=$.bmY()
 t=u.b.test(v)
-s=$.bm8()
-r=s.b.test(v)&&d.am("is there|are there|there is|there are|is it",!0)==null
-q=B.vS(d).length!==0||B.GX(d)!=null
-p=t?D.d.fd(D.d.fd(v,u,""),$.bm6(),""):v
-if(q){if(r)w=d.an("t\u1eeb|c\xe1ch",!0)!=null||d.am("from",!0)!=null
+s=$.bmZ()
+r=s.b.test(v)&&d.a3("is there|are there|there is|there are|is it",!0)==null
+q=C.w_(d).length!==0||C.H4(d)!=null
+p=t?D.d.ff(D.d.ff(v,u,""),$.bmX(),""):v
+if(q){if(r)w=d.a6("t\u1eeb|c\xe1ch",!0)!=null||d.a3("from",!0)!=null
 else w=!1
-if(w)return D.d.fd(v,s,e)
+if(w)return D.d.ff(v,s,e)
 if(!t)return n
-if(B.ah6(d)!=null&&B.bhN(B.e7(e))!=null)return A.j(e)+" "+p
-return f==null||B.agT(d)!=null?n:p+" "+A.j(f)}if(r)return A.j(e)+" "+D.d.ah(A.bt(p,s," "))
-if(B.bhN(d)!=null){if(B.ah6(B.e7(e))===!0&&B.ah6(d)==null&&d.an("l\xfd s\u01a1n",!1)==null&&w.length<=7){w=$.c().a===D.b?"dao be":"\u0111\u1ea3o b\xe9"
+if(C.aho(d)!=null&&C.biD(C.dY(e))!=null)return A.j(e)+" "+p
+return f==null||C.ah9(d)!=null?n:p+" "+A.j(f)}if(r)return A.j(e)+" "+D.d.ak(A.bv(p,s," "))
+if(C.biD(d)!=null){if(C.aho(C.dY(e))===!0&&C.aho(d)==null&&d.a6("l\xfd s\u01a1n",!1)==null&&w.length<=7){w=$.d().a===D.b?"dao be":"\u0111\u1ea3o b\xe9"
 w=p+" "+w}else w=n
-return w}w=B.wB(d)
+return w}w=C.wI(d)
 o=w==null?n:w.a
 if(t)w=o==null||o.ay
 else w=!1
 if(w)return A.j(e)+" "+p
-if(B.agT(d)!=null||B.agY(d,this.c.$0())!=null||B.blg(d)!=null||d.an("s\u1ed1 \u0111i\u1ec7n tho\u1ea1i|\u0111i\u1ec7n tho\u1ea1i|r\u1ebb nh\u1ea5t|r\u1ebb h\u01a1n|g\u1ea7n nh\u1ea5t|c\xf3 gi\xe1",!0)!=null||d.am("phone|phone number|cheaper|cheapest|price",!0)!=null)w=o==null||o.ay
+if(C.ah9(d)!=null||C.VK(d,this.d.$0())!=null||C.bm6(d)!=null||d.a6("s\u1ed1 \u0111i\u1ec7n tho\u1ea1i|\u0111i\u1ec7n tho\u1ea1i|r\u1ebb nh\u1ea5t|r\u1ebb h\u01a1n|g\u1ea7n nh\u1ea5t|c\xf3 gi\xe1",!0)!=null||d.a3("phone|phone number|cheaper|cheapest|price",!0)!=null)w=o==null||o.ay
 else w=!1
 return w?A.j(e)+" "+p:n}}
-B.I0.prototype={
-l(){$.c().I(this.ga3y())
-if(this===$.akr)$.akr=null
-this.cX()},
-Iw(d){return this.aN4(d)},
-aN4(d){var w=0,v=A.w(x.H),u,t=this,s,r,q,p,o,n,m
-var $async$Iw=A.x(function(e,f){if(e===1)return A.t(f,v)
-while(true)switch(w){case 0:m=D.d.ah(d)
+C.I9.prototype={
+l(){$.d().I(this.ga3A())
+if(this===$.akK)$.akK=null
+this.cZ()},
+Ix(d){return this.aN7(d)},
+aN7(d){var w=0,v=A.w(x.H),u,t=this,s,r,q,p,o,n,m
+var $async$Ix=A.x(function(e,f){if(e===1)return A.t(f,v)
+while(true)switch(w){case 0:m=D.d.ak(d)
 if(m.length===0||t.e){w=1
 break}s=t.d
-s.push(B.bBY(m))
+s.push(C.bCZ(m))
 t.e=!0
 t.f=D.p
 t.T()
@@ -3656,35 +4591,35 @@ r=t.w
 q=t.b
 q===$&&A.b()
 w=3
-return A.k(q.uE(m),$async$Iw)
+return A.l(q.uF(m),$async$Ix)
 case 3:p=f
 if(r!==t.w){w=1
 break}o=p.r
-if(o!=null){q=o!==($.c().a===D.b)
+if(o!=null){q=o!==($.d().a===D.b)
 n=o}else{n=null
 q=!1}if(q){t.e=!1
-A.aiC(n)
+A.aiV(n)
 w=1
 break}s.push(p)
 t.e=!1
-t.f=B.bnS(m,p)
+t.f=C.boI(m,p)
 t.T()
 case 1:return A.u(u,v)}})
-return A.v($async$Iw,v)},
-aa(d){var w,v,u=this,t=u.d,s=A.W(t,!0,x.y),r=u.b
+return A.v($async$Ix,v)},
+ac(d){var w,v,u=this,t=u.d,s=A.W(t,!0,x.y),r=u.b
 r===$&&A.b()
 w=u.f
 v=u.c
 v===$&&A.b();++u.w
 u.b=u.a.$0()
-D.c.aa(t)
+D.c.ac(t)
 u.e=u.r=!1
 u.f=null
 u.T()
-return new B.aks(u,s,u.w,v,r,w)},
-Gv(){var w=0,v=A.w(x.H),u,t=this,s,r,q,p,o,n,m,l,k,j
-var $async$Gv=A.x(function(d,e){if(d===1)return A.t(e,v)
-while(true)switch(w){case 0:k=$.c().a===D.b
+return new C.akL(u,s,u.w,v,r,w)},
+Gw(){var w=0,v=A.w(x.H),u,t=this,s,r,q,p,o,n,m,l,k,j
+var $async$Gw=A.x(function(d,e){if(d===1)return A.t(e,v)
+while(true)switch(w){case 0:k=$.d().a===D.b
 j=t.c
 j===$&&A.b()
 if(k===j){w=1
@@ -3704,24 +4639,24 @@ n=k.length,r=0
 case 3:if(!(r<k.length)){w=5
 break}m=k[r]
 w=6
-return A.k(t.b.uE(m),$async$Gv)
+return A.l(t.b.uF(m),$async$Gw)
 case 6:l=e
 if(s!==t.w){w=1
-break}D.c.u(o,A.a([new B.pW(m,null,!0,D.p,C.ak,D.p,null),l],p))
+break}D.c.u(o,A.a([new C.q2(m,null,!0,D.p,B.a1,D.p,null),l],p))
 case 4:k.length===n||(0,A.z)(k),++r
 w=3
 break
-case 5:D.c.aa(j)
+case 5:D.c.ac(j)
 D.c.u(j,o)
 t.e=!1
-t.f=B.bnS(D.c.gX(k),D.c.gX(o))
+t.f=C.boI(D.c.gX(k),D.c.gX(o))
 t.T()
 t.r=!1
 case 1:return A.u(u,v)}})
-return A.v($async$Gv,v)}}
-B.my.prototype={
-gJV(){return this.a!=null||this.b!=null||this.c!=null},
-bt(d){var w,v,u,t,s,r,q,p,o,n=this,m=d.a
+return A.v($async$Gw,v)}}
+C.mF.prototype={
+gJW(){return this.a!=null||this.b!=null||this.c!=null},
+bu(d){var w,v,u,t,s,r,q,p,o,n=this,m=d.a
 if(m==null)m=n.a
 w=d.b
 if(w==null)w=n.b
@@ -3737,34 +4672,34 @@ p=q?n.r:r
 o=d.w
 if(o==null)r=!q&&r!==n.r?null:n.w
 else r=o
-return new B.my(m,w,v,u,t,s,p,r)},
-aga(){var w=this
-return new B.my(w.a,w.b,w.c,w.d,w.e,null,w.r,w.w)},
+return new C.mF(m,w,v,u,t,s,p,r)},
+agc(){var w=this
+return new C.mF(w.a,w.b,w.c,w.d,w.e,null,w.r,w.w)},
 gF(d){var w,v,u,t=this.a
 if(t==null)t=null
 else{w=t-1
-if(w===0)t=$.c().a===D.b?"a day trip":"\u0111i trong ng\xe0y"
+if(w===0)t=$.d().a===D.b?"a day trip":"\u0111i trong ng\xe0y"
 else{t=A.j(t)
 v=t+" ng\xe0y "+w+" \u0111\xeam"
 u=w===1?"night":"nights"
 u=t+" days, "+w+" "+u
-t=$.c().a===D.b?u:v}}return t},
-gJl(){var w,v,u,t,s,r,q=this,p=A.a([],x.s),o=q.gF(0)
+t=$.d().a===D.b?u:v}}return t},
+gJm(){var w,v,u,t,s,r,q=this,p=A.a([],x.s),o=q.gF(0)
 if(o!=null)p.push(o)
 w=q.r
-if(w!=null){if(w)v=$.c().a===D.b?"sleeping on \u0110\u1ea3o B\xe9":"ng\u1ee7 \u1edf \u0110\u1ea3o B\xe9"
-else v=$.c().a===D.b?"sleeping on the main island":"ng\u1ee7 \u1edf \u0110\u1ea3o L\u1edbn"
+if(w!=null){if(w)v=$.d().a===D.b?"sleeping on \u0110\u1ea3o B\xe9":"ng\u1ee7 \u1edf \u0110\u1ea3o B\xe9"
+else v=$.d().a===D.b?"sleeping on the main island":"ng\u1ee7 \u1edf \u0110\u1ea3o L\u1edbn"
 p.push(v)}u=q.b
 if(u!=null){v=A.j(u)
 t=v+" ng\u01b0\u1eddi"
 s=u===1?"person":"people"
 s=v+" "+s
-p.push($.c().a===D.b?s:t)}if(q.e)p.push($.c().a===D.b?"with children":"c\xf3 tr\u1ebb nh\u1ecf")
+p.push($.d().a===D.b?s:t)}if(q.e)p.push($.d().a===D.b?"with children":"c\xf3 tr\u1ebb nh\u1ecf")
 r=q.c
-if(r!=null){v="ng\xe2n s\xe1ch "+A.aX(r)
-t=A.aX(r)+" budget"
-p.push($.c().a===D.b?t:v)}return p},
-gxN(){var w,v,u,t,s,r=this,q=null,p=x.N
+if(r!=null){v="ng\xe2n s\xe1ch "+A.aY(r)
+t=A.aY(r)+" budget"
+p.push($.d().a===D.b?t:v)}return p},
+gxP(){var w,v,u,t,s,r=this,q=null,p=x.N
 p=A.F(p,p)
 w=r.a
 if(w==null)w=r.d?2:q
@@ -3775,218 +4710,218 @@ u=r.c
 if(u!=null)p.p(0,"budget",A.j(u))
 if(r.e)p.p(0,"interest","family")
 t=r.f
-if(t!=null)p.p(0,"date",""+A.av(t)+"-"+D.d.bd(""+A.a4(t),2,"0")+"-"+D.d.bd(""+A.ae(t),2,"0"))
+if(t!=null)p.p(0,"date",""+A.ao(t)+"-"+D.d.bd(""+A.a1(t),2,"0")+"-"+D.d.bd(""+A.ab(t),2,"0"))
 s=r.w
 if(s!=null)p.p(0,"stay",s)
 else if(r.r===!0)p.p(0,"stay","small")
-return A.mL(q,q,"/trip/edit",q,q,p.a===0?q:p,q,q).gmH()}}
-B.f5.prototype={
+return A.mS(q,q,"/trip/edit",q,q,p.a===0?q:p,q,q).gmI()}}
+C.f7.prototype={
 K(){return"Need."+this.b}}
-B.n0.prototype={
-aVn(d){var w=this
-return new B.n0(w.a,B.e7(w.b.a+", "+d.a),w.c,w.d,w.e,w.f)},
-IU(d,e,f,g){var w=this,v=e==null?w.c:e,u=d==null?w.d:d,t=g==null?w.e:g,s=f==null?w.f:f
-return new B.n0(w.a,w.b,v,u,t,s)},
-aOs(d){return this.IU(null,null,d,null)},
-aOD(d,e){return this.IU(d,null,null,e)},
-T6(d,e){return this.IU(d,e,null,null)},
-aOV(d,e,f){return this.IU(d,e,f,null)}}
-B.nw.prototype={
-gE9(){var w,v=this,u=v.d
-if(u===$){w=A.cY(v.b,0,x.N).b7(0,new B.aAP(v))
+C.lR.prototype={
+aVq(d){var w=this
+return new C.lR(w.a,C.dY(w.b.a+", "+d.a),w.c,w.d,w.e,w.f)},
+IV(d,e,f,g){var w=this,v=e==null?w.c:e,u=d==null?w.d:d,t=g==null?w.e:g,s=f==null?w.f:f
+return new C.lR(w.a,w.b,v,u,t,s)},
+aOv(d){return this.IV(null,null,d,null)},
+aOG(d,e){return this.IV(d,null,null,e)},
+T9(d,e){return this.IV(d,e,null,null)},
+aOY(d,e,f){return this.IV(d,e,f,null)}}
+C.nC.prototype={
+gyb(){var w,v=this,u=v.d
+if(u===$){w=A.cU(v.b,0,x.N).b7(0,new C.aB8(v))
 v.d!==$&&A.ag()
 u=v.d=!w}return u},
 gF(d){return this.b.length},
-Uq(a1,a2,a3){var w,v,u,t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,a0
-for(w=B.bO8(a1),v=w.length,u=this.b,t=!a3,s=this.c,r=null,q=0;q<w.length;w.length===v||(0,A.z)(w),++q){p=w[q]
+Ut(a1,a2,a3){var w,v,u,t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,a0
+for(w=C.bPg(a1),v=w.length,u=this.b,t=!a3,s=this.c,r=null,q=0;q<w.length;w.length===v||(0,A.z)(w),++q){p=w[q]
 if(r!=null&&p.a<=r.c)continue
 o=p.c
-n=J.bk(o)
+n=J.bm(o)
 m=n.gF(o)
 l=m===1
-for(k=p.b,j=J.bk(k),i=0;i+m<=u.length;++i){h=!0
+for(k=p.b,j=J.bm(k),i=0;i+m<=u.length;++i){h=!0
 g=0
 while(!0){if(!(h&&g<m))break
 f=i+g
 e=u[f]
 if(a2){f=l?e:s[f]
 h=f===j.h(k,g)}else if(e!==n.h(o,g)){h=!1
-if(e===j.h(k,g))if(l){if(this.gE9())if($.c().a!==D.b)f=!t||!C.aP8.n(0,n.h(o,g))
+if(e===j.h(k,g))if(l){if(this.gyb())if($.d().a!==D.b)f=!t||!B.aTV.n(0,n.h(o,g))
 else f=h
 else f=h
 h=f}else h=!0}++g}if(h&&l){f=i+1
 d=f<u.length?u[i]+" "+u[f]:""
 a0=i>0?u[i-1]+" "+u[i]:""
-f=$.bzS()
-if(!f.b.test(d)){f=$.bzT()
-h=!f.b.test(a0)}else h=!1}if(h){r=new A.abD(i,m,p.a)
+f=$.bAT()
+if(!f.b.test(d)){f=$.bAU()
+h=!f.b.test(a0)}else h=!1}if(h){r=new A.abR(i,m,p.a)
 break}}}return r},
-an(d,e){return this.Uq(d,!1,e)},
-am(d,e){return this.Uq(d,e,!1)}}
-B.wA.prototype={
-M(){var w=null
-return new B.Pm(new A.cA(D.bq,$.aa()),A.uT(0,w,w),A.jz(!0,w,!0,!0,w,w,!1),new A.bd(w,x.f))}}
-B.Pm.prototype={
-ghI(){var w,v,u,t=this,s=t.r
+a6(d,e){return this.Ut(d,!1,e)},
+a3(d,e){return this.Ut(d,e,!1)}}
+C.wH.prototype={
+O(){var w=null
+return new C.Pv(new A.cE(D.bs,$.aa()),A.v_(0,w,w),A.jD(!0,w,!0,!0,w,w,!1),new A.bf(w,x.cl))}}
+C.Pv.prototype={
+ghK(){var w,v,u,t=this,s=t.r
 if(s===$){t.a.toString
-w=$.akr
+w=$.akK
 if(w==null){w=A.a([],x._)
-w=new B.I0(B.bvG(),w,$.aa())
-w.b=B.bvG().$0()
-v=$.c()
+w=new C.I9(C.bwE(),w,$.aa())
+w.b=C.bwE().$0()
+v=$.d()
 w.c=v.a===D.b
-v.L(w.ga3y())
-$.akr=w
+v.M(w.ga3A())
+$.akK=w
 u=w}else u=w
 t.r!==$&&A.ag()
 s=t.r=u}return s},
-gOj(){var w=this.ghI().f
-if(w==null)w=$.c().a===D.b?C.anS:C.acc
+gOm(){var w=this.ghK().f
+if(w==null)w=$.d().a===D.b?B.apZ:B.ad9
 return w},
 a_(){var w=this
-w.ad()
-w.ghI().L(w.ga_E())
-if(w.ghI().d.length!==0)w.a6v(!0)},
-aqZ(){var w=this
+w.af()
+w.ghK().M(w.ga_H())
+if(w.ghK().d.length!==0)w.a6x(!0)},
+ar0(){var w=this
 if(w.c==null)return
-w.A(new B.aPM())
-if(w.ghI().r)return
-if(w.ghI().e||w.ghI().d.length===0)w.a5S()
-else w.aIF()},
+w.A(new C.aQ5())
+if(w.ghK().r)return
+if(w.ghK().e||w.ghK().d.length===0)w.a5U()
+else w.aII()},
 l(){var w,v=this
-v.ghI().I(v.ga_E())
+v.ghK().I(v.ga_H())
 w=v.d
-w.O$=$.aa()
+w.P$=$.aa()
 w.y2$=0
 v.e.l()
 v.f.l()
-v.a9()},
-R2(d){if(D.d.ah(d).length===0||this.ghI().e)return
-this.d.eW(D.f2)
-this.ghI().Iw(d)},
-aCA(){var w,v,u=null,t=this.ghI().aa(0),s=this.c.a4(x.cB).f
-s.CI()
-w=$.c().a===D.b
+v.ab()},
+R5(d){if(D.d.ak(d).length===0||this.ghK().e)return
+this.d.eX(D.f4)
+this.ghK().Ix(d)},
+aCD(){var w,v,u=null,t=this.ghK().ac(0),s=this.c.a5(x.cB).f
+s.CL()
+w=$.d().a===D.b
 v=A.f(w?"Chat cleared":"\u0110\xe3 xo\xe1 cu\u1ed9c tr\xf2 chuy\u1ec7n",u,u,u,u,u,u,u,u)
-s.df(A.eu(A.Nt(w?"Undo":"L\u1ea5y l\u1ea1i",t),u,u,u,u,D.r,u,v,u,D.aF,u,u,u,u,u,u,u,u,u))},
-a6v(d){$.al.dx$.push(new B.aPO(this,d))},
-aIF(){return this.a6v(!1)},
-a5S(){$.al.dx$.push(new B.aPN(this))},
-t(d){var w,v,u,t,s,r,q,p,o,n,m,l=this,k=null,j=A.ab(d).c
+s.dg(A.ev(A.NC(w?"Undo":"L\u1ea5y l\u1ea1i",t),u,u,u,u,D.r,u,v,u,D.aF,u,u,u,u,u,u,u,u,u))},
+a6x(d){$.am.dx$.push(new C.aQ7(this,d))},
+aII(){return this.a6x(!1)},
+a5U(){$.am.dx$.push(new C.aQ6(this))},
+t(d){var w,v,u,t,s,r,q,p,o,n,m,l=this,k=null,j=A.ac(d).c
 j===$&&A.b()
-if(j.eE()){j=$.c()
+if(j.eE()){j=$.d()
 w=j.a===D.b?"Back":"Quay l\u1ea1i"
 v=w
 w=j
-j=v}else{j=$.c()
+j=v}else{j=$.d()
 w=j.a===D.b?"Go to Home":"V\u1ec1 Trang ch\u1ee7"
 v=w
 w=j
-j=v}u=A.ab(d).c
+j=v}u=A.ac(d).c
 u===$&&A.b()
-j=A.e5(k,k,k,A.aP(u.eE()?D.ko:D.iD,k,k,k),k,k,new B.aPQ(d),k,k,k,j)
-u=A.f(w.a===D.b?"L\xfd S\u01a1n assistant":"Tr\u1ee3 l\xfd L\xfd S\u01a1n",1,D.bd,k,k,D.b_,k,k,k)
-if(l.ghI().e)t=w.a===D.b?"Typing...":"\u0110ang tr\u1ea3 l\u1eddi..."
+j=A.e7(k,k,k,A.aQ(u.eE()?D.ks:D.iH,k,k,k),k,k,new C.aQ9(d),k,k,k,j)
+u=A.f(w.a===D.b?"L\xfd S\u01a1n assistant":"Tr\u1ee3 l\xfd L\xfd S\u01a1n",1,D.bf,k,k,D.b1,k,k,k)
+if(l.ghK().e)t=w.a===D.b?"Typing...":"\u0110ang tr\u1ea3 l\u1eddi..."
 else t=w.a===D.b?"L\xfd S\u01a1n Go automated assistant":"Tr\u1ee3 l\xfd t\u1ef1 \u0111\u1ed9ng c\u1ee7a L\xfd S\u01a1n Go"
 s=x.p
-t=A.a3(A.a([C.Qg,D.aJ,new A.ed(1,D.bf,A.a_(A.a([u,A.lW(D.E,A.f(t,k,k,k,k,A.aK(k,k,l.ghI().e?D.cT:D.x,k,k,k,k,k,k,k,k,12.5,k,k,k,k,k,!0,k,k,k,k,k,k,k,k),k,k,k),D.c1)],s),D.q,D.f,D.i,0),k)],s),D.n,D.f,D.i,0)
-u=A.a([C.a61],s)
-if(l.ghI().d.length!==0){w=w.a===D.b?"New chat, clears this conversation":"Tr\xf2 chuy\u1ec7n m\u1edbi, xo\xe1 n\u1ed9i dung hi\u1ec7n t\u1ea1i"
-u.push(A.e5(k,k,k,C.a4g,k,k,l.gaCz(),k,k,k,w))}else u.push(D.au)
-j=A.d1(u,k,!0,k,k,1,k,k,k,!1,k,!1,k,k,j,k,!0,k,k,k,k,k,t,k,k,k,1,k)
+t=A.a4(A.a([B.QT,D.aJ,new A.ee(1,D.bh,A.a_(A.a([u,A.m3(D.E,A.f(t,k,k,k,k,A.aL(k,k,l.ghK().e?D.cT:D.x,k,k,k,k,k,k,k,k,12.5,k,k,k,k,k,!0,k,k,k,k,k,k,k,k),k,k,k),D.c1)],s),D.q,D.f,D.i,0),k)],s),D.n,D.f,D.i,0)
+u=A.a([B.a6E],s)
+if(l.ghK().d.length!==0){w=w.a===D.b?"New chat, clears this conversation":"Tr\xf2 chuy\u1ec7n m\u1edbi, xo\xe1 n\u1ed9i dung hi\u1ec7n t\u1ea1i"
+u.push(A.e7(k,k,k,B.a4T,k,k,l.gaCC(),k,k,k,w))}else u.push(D.au)
+j=A.d3(u,k,!0,k,k,1,k,k,k,!1,k,!1,k,k,j,k,!0,k,k,k,k,k,t,k,k,k,1,k)
 w=A.a([],s)
-if(l.ghI().d.length===0)w.push(l.aqz())
-for(u=A.cY(l.ghI().d,0,x.y),t=J.aj(u.a),u=u.b,r=new A.cJ(t,u),q=l.w;r.q();){p=r.c
-p=p>=0?new A.d(u+p,t.gE()):A.a1(A.b7())
+if(l.ghK().d.length===0)w.push(l.aqB())
+for(u=A.cU(l.ghK().d,0,x.y),t=J.ai(u.a),u=u.b,r=new A.cC(t,u),q=l.w;r.q();){p=r.c
+p=p>=0?new A.c(u+p,t.gE()):A.a2(A.b5())
 o=p.b
-if(o.c){p=p.a===D.c.Kc(l.ghI().d,new B.aPR())?q:k
+if(o.c){p=p.a===D.c.Kd(l.ghK().d,new C.aQa())?q:k
 n=o.b
 m=o.a
 n=n==null?m:m+"\n\n"+n
 m=A.a7("^# ",!0,!0,!1)
-p=new A.P(C.ZN,new A.db(D.i2,k,k,A.a8(k,A.f(A.bt(n,m,""),k,k,k,k,C.aZC,k,k,k),D.l,k,k,C.Sm,k,k,k,k,D.n4,k,k,k),k),p)}else p=new B.a25(o,k)
-w.push(p)}if(l.ghI().e)w.push(new A.P(D.df,A.a3(A.a([C.wW,D.au,A.a8(k,C.b8T,D.l,k,k,new A.ar(D.j,k,A.dO(D.bC,1),C.x4,k,k,D.w),k,k,k,k,D.rF,k,k,k)],s),D.n,D.f,D.i,0),k))
-w=A.a([A.au(A.eN(A.a_(w,D.G,D.f,D.i,0),D.r,l.e,C.Ze,D.ad),1)],s)
-if(l.ghI().d.length!==0&&l.gOj().length!==0)w.push(l.aqq())
-w.push(l.aq1())
-return A.cy(j,D.c9,A.a_(w,D.n,D.f,D.i,0),k,!1,k,k,k)},
-aqz(){var w,v,u,t,s,r=null,q=$.c().a===D.b,p=A.f(q?"L\xfd S\u01a1n assistant":"Tr\u1ee3 l\xfd L\xfd S\u01a1n",r,r,r,r,D.d6,r,r,r)
+p=new A.P(B.a_q,new A.dc(D.i6,k,k,A.a8(k,A.f(A.bv(n,m,""),k,k,k,k,B.b3o,k,k,k),D.l,k,k,B.SZ,k,k,k,k,D.n8,k,k,k),k),p)}else p=new C.a2h(o,k)
+w.push(p)}if(l.ghK().e)w.push(new A.P(D.df,A.a4(A.a([B.xg,D.au,A.a8(k,B.bdF,D.l,k,k,new A.as(D.j,k,A.dP(D.bE,1),B.xp,k,k,D.w),k,k,k,k,D.rM,k,k,k)],s),D.n,D.f,D.i,0),k))
+w=A.a([A.av(A.eO(A.a_(w,D.G,D.f,D.i,0),D.r,l.e,B.ZS,D.ae),1)],s)
+if(l.ghK().d.length!==0&&l.gOm().length!==0)w.push(l.aqs())
+w.push(l.aq3())
+return A.cD(j,D.c9,A.a_(w,D.n,D.f,D.i,0),k,!1,k,k,k)},
+aqB(){var w,v,u,t,s,r=null,q=$.d().a===D.b,p=A.f(q?"L\xfd S\u01a1n assistant":"Tr\u1ee3 l\xfd L\xfd S\u01a1n",r,r,r,r,D.d6,r,r,r)
 q=q?"Ask me about your trip to L\xfd S\u01a1n: ferries, stays, food, sights, weather, emergency numbers.":"H\u1ecfi m\xecnh v\u1ec1 chuy\u1ebfn \u0111i L\xfd S\u01a1n: l\u1ecbch t\xe0u, ch\u1ed7 \u1edf, \u0103n u\u1ed1ng, \u0111i\u1ec3m \u0111\u1ebfn, th\u1eddi ti\u1ebft, s\u1ed1 kh\u1ea9n c\u1ea5p."
-q=A.f(q,r,r,r,r,A.aK(r,r,D.x,r,r,r,r,r,r,r,r,14,r,r,r,r,1.5,!0,r,r,r,r,r,r,r,r),D.aO,r,r)
+q=A.f(q,r,r,r,r,A.aL(r,r,D.x,r,r,r,r,r,r,r,r,14,r,r,r,r,1.5,!0,r,r,r,r,r,r,r,r),D.aP,r,r)
 w=x.p
 v=A.a([],w)
-for(u=this.gOj(),t=u.length,s=0;s<u.length;u.length===t||(0,A.z)(u),++s)v.push(this.a6V(u[s]))
-v=A.cM(D.OE,v,D.am,8,8)
-u=A.aS(14)
-t=A.aP(D.iC,D.m,r,18)
-return A.a_(A.a([D.bn,C.Qh,D.aw,p,D.av,q,D.aV,v,D.bn,A.a8(r,A.a3(A.a([t,D.aJ,A.au(A.f($.c().a===D.b?"These are automatic answers from the data in the app, not from a real person. Your questions stay on this device.\n\nFerry times come from Sa K\u1ef3 port, please check with the port before you travel.":"\u0110\xe2y l\xe0 tr\u1ea3 l\u1eddi t\u1ef1 \u0111\u1ed9ng t\u1eeb d\u1eef li\u1ec7u trong app, kh\xf4ng ph\u1ea3i ng\u01b0\u1eddi th\u1eadt. C\xe2u b\u1ea1n h\u1ecfi ch\u1ec9 x\u1eed l\xfd tr\xean m\xe1y n\xe0y, kh\xf4ng g\u1eedi \u0111i.\n\nL\u1ecbch t\xe0u l\u1ea5y t\u1eeb c\u1ea3ng Sa K\u1ef3, c\u1ea7n ki\u1ec3m tra l\u1ea1i v\u1edbi c\u1ea3ng tr\u01b0\u1edbc khi \u0111i.",r,r,r,r,E.O1,r,r,r),1)],w),D.n,D.f,D.i,0),D.l,r,r,new A.ar(D.F,r,r,u,r,r,D.w),r,r,r,r,D.bQ,r,r,r),D.bn],w),D.n,D.f,D.i,0)},
-aqq(){var w,v,u,t=null,s=A.a([],x.p)
-for(w=this.gOj(),v=w.length,u=0;u<w.length;w.length===v||(0,A.z)(w),++u)s.push(this.a6V(w[u]))
-return A.a8(t,A.eN(A.a3(s,D.n,D.f,D.i,8),D.r,t,D.dh,D.bm),D.l,t,t,t,t,t,t,t,D.is,t,t,1/0)},
-a6V(d){var w=null,v=A.dO(D.bC,1),u=A.aS(20)
-return new A.b9(new B.aPP(this,d),A.a8(w,A.cP(A.f(d,w,w,w,w,D.lN,w,w,w),1,1),D.l,w,D.ia,new A.ar(D.j,w,v,u,w,w,D.w),w,w,w,w,E.z0,w,w,w),w,w,w)},
-aq1(){var w,v,u=this,t=null,s=u.c
+for(u=this.gOm(),t=u.length,s=0;s<u.length;u.length===t||(0,A.z)(u),++s)v.push(this.a6X(u[s]))
+v=A.cO(D.Pg,v,D.am,8,8)
+u=A.aT(14)
+t=A.aQ(D.iG,D.m,r,18)
+return A.a_(A.a([D.bp,B.QU,D.aw,p,D.av,q,D.aX,v,D.bp,A.a8(r,A.a4(A.a([t,D.aJ,A.av(A.f($.d().a===D.b?"These are automatic answers from the data in the app, not from a real person. Your questions stay on this device.\n\nFerry times come from Sa K\u1ef3 port, please check with the port before you travel.":"\u0110\xe2y l\xe0 tr\u1ea3 l\u1eddi t\u1ef1 \u0111\u1ed9ng t\u1eeb d\u1eef li\u1ec7u trong app, kh\xf4ng ph\u1ea3i ng\u01b0\u1eddi th\u1eadt. C\xe2u b\u1ea1n h\u1ecfi ch\u1ec9 x\u1eed l\xfd tr\xean m\xe1y n\xe0y, kh\xf4ng g\u1eedi \u0111i.\n\nL\u1ecbch t\xe0u l\u1ea5y t\u1eeb c\u1ea3ng Sa K\u1ef3, c\u1ea7n ki\u1ec3m tra l\u1ea1i v\u1edbi c\u1ea3ng tr\u01b0\u1edbc khi \u0111i.",r,r,r,r,E.OE,r,r,r),1)],w),D.n,D.f,D.i,0),D.l,r,r,new A.as(D.F,r,r,u,r,r,D.w),r,r,r,r,D.bQ,r,r,r),D.bp],w),D.n,D.f,D.i,0)},
+aqs(){var w,v,u,t=null,s=A.a([],x.p)
+for(w=this.gOm(),v=w.length,u=0;u<w.length;w.length===v||(0,A.z)(w),++u)s.push(this.a6X(w[u]))
+return A.a8(t,A.eO(A.a4(s,D.n,D.f,D.i,8),D.r,t,D.dh,D.bo),D.l,t,t,t,t,t,t,t,D.iw,t,t,1/0)},
+a6X(d){var w=null,v=A.dP(D.bE,1),u=A.aT(20)
+return new A.b9(new C.aQ8(this,d),A.a8(w,A.cS(A.f(d,w,w,w,w,D.lR,w,w,w),1,1),D.l,w,D.ie,new A.as(D.j,w,v,u,w,w,D.w),w,w,w,w,E.zm,w,w,w),w,w,w)},
+aq3(){var w,v,u=this,t=null,s=u.c
 s.toString
-s=A.bc(s,t,x.bN).w
-w=$.c()
+s=A.be(s,t,x.cz).w
+w=$.d()
 v=w.a===D.b?"Ask about L\xfd S\u01a1n\u2026":"H\u1ecfi g\xec v\u1ec1 L\xfd S\u01a1n\u2026"
-v=A.au(A.dM(!0,D.p,!1,t,!0,D.r,t,A.dS(),u.d,t,t,t,t,t,2,A.fR(t,t,t,D.n4,t,t,t,t,!0,t,t,t,t,t,t,D.c9,!0,t,t,t,t,t,t,t,t,t,t,t,t,A.aK(t,t,D.x,t,t,t,t,t,t,t,t,15,t,t,t,t,t,!0,t,t,t,t,t,t,t,t),v,t,t,t,t,t,t,t,t,t,!0,t,t,t,t,t,t,t,t,t,t,t,t,t),D.P,!0,t,!0,t,!1,u.f,D.al,t,t,t,t,t,t,t,1,t,t,!1,"\u2022",t,t,t,u.gaI3(),t,!1,t,!1,t,!0,t,D.ao,t,t,D.an,D.aj,t,t,t,t,t,t,G.e4,D.O,t,D.bj,t,D.NF,t,t),1)
+v=A.av(A.dN(!0,D.p,!1,t,!0,D.r,t,A.dV(),u.d,t,t,t,t,t,2,A.fS(t,t,t,D.n8,t,t,t,t,!0,t,t,t,t,t,t,D.c9,!0,t,t,t,t,t,t,t,t,t,t,t,t,A.aL(t,t,D.x,t,t,t,t,t,t,t,t,15,t,t,t,t,t,!0,t,t,t,t,t,t,t,t),v,t,t,t,t,t,t,t,t,t,!0,t,t,t,t,t,t,t,t,t,t,t,t,t),D.P,!0,t,!0,t,!1,u.f,D.al,t,t,t,t,t,t,t,1,t,t,!1,"\u2022",t,t,t,u.gaI6(),t,!1,t,!1,t,!0,t,D.ao,t,t,D.an,D.ak,t,t,t,t,t,t,G.e5,D.O,t,D.bl,t,D.Oh,t,t),1)
 w=w.a===D.b?"Send":"G\u1eedi c\xe2u h\u1ecfi"
-return A.a8(t,A.a3(A.a([v,D.aJ,new A.b9(new B.aPL(u),A.a8(t,C.a3X,D.l,t,t,new A.ar(D.m,t,t,A.aS(24),t,t,D.w),t,48,t,t,t,t,t,48),w,t,t)],x.p),D.n,D.f,D.i,0),D.l,t,t,D.mn,t,t,t,t,new A.M(16,12,16,s.r.d+12),t,t,t)}}
-B.U6.prototype={
-M(){return new B.af_(null,null)}}
-B.af_.prototype={
+return A.a8(t,A.a4(A.a([v,D.aJ,new A.b9(new C.aQ4(u),A.a8(t,B.a4z,D.l,t,t,new A.as(D.m,t,t,A.aT(24),t,t,D.w),t,48,t,t,t,t,t,48),w,t,t)],x.p),D.n,D.f,D.i,0),D.l,t,t,D.mr,t,t,t,t,new A.N(16,12,16,s.r.d+12),t,t,t)}}
+C.Uf.prototype={
+O(){return new C.aff(null,null)}}
+C.aff.prototype={
 a_(){var w,v=this
-v.ad()
-w=A.c4(null,D.yK,null,1,null,v)
-w.DL()
-v.d!==$&&A.cl()
+v.af()
+w=A.c6(null,D.z4,null,1,null,v)
+w.DO()
+v.d!==$&&A.cp()
 v.d=w},
 l(){var w=this.d
 w===$&&A.b()
 w.l()
-this.anP()},
+this.anR()},
 t(d){var w=this.d
 w===$&&A.b()
-return A.ka(w,new B.b7q(this),null)}}
-B.Vl.prototype={
-l(){var w=this,v=w.c1$
+return A.kf(w,new C.b7K(this),null)}}
+C.Vu.prototype={
+l(){var w=this,v=w.c2$
 if(v!=null)v.I(w.gi7())
-w.c1$=null
-w.a9()},
-bS(){this.cP()
-this.cD()
+w.c2$=null
+w.ab()},
+bU(){this.cR()
+this.cF()
 this.i8()}}
-B.B_.prototype={
+C.B9.prototype={
 t(d){var w=null,v=this.c
-return new A.f4(!0,A.a8(D.E,new A.Ch(v*0.6,D.j,w),D.l,w,w,D.xd,w,v,w,w,w,w,w,v),w)}}
-B.a25.prototype={
-t(d){var w,v,u,t,s,r=null,q=this.c,p=q.b,o=q.e,n=J.d0(o),m=n.b7(o,new B.aCo()),l=x.a,k=A.a([],l)
-for(w=q.d,w=A.cz(w,0,A.da(4,"count",x.S),A.K(w).c),v=w.$ti,w=new A.bF(w,w.gF(0),v.i("bF<az.E>")),v=v.i("az.E");w.q();){u=w.d
+return new A.f6(!0,A.a8(D.E,new A.Cr(v*0.6,D.j,w),D.l,w,w,D.xy,w,v,w,w,w,w,w,v),w)}}
+C.a2h.prototype={
+t(d){var w,v,u,t,s,r=null,q=this.c,p=q.b,o=q.e,n=J.d2(o),m=n.b7(o,new C.aCI()),l=x.bN,k=A.a([],l)
+for(w=q.d,w=A.ca(w,0,A.cP(4,"count",x.S),A.J(w).c),v=w.$ti,w=new A.bI(w,w.gF(0),v.i("bI<az.E>")),v=v.i("az.E");w.q();){u=w.d
 if(u==null)u=v.a(u)
-k.push(new B.Ae(B.bSn(u),B.bNd(u),!1,!1,new B.aCp(d,u),r))}l=A.a([],l)
-for(o=n.iS(o,3),n=o.$ti,o=new A.bF(o,o.gF(0),n.i("bF<az.E>")),n=n.i("az.E");o.q();){t=o.d
+k.push(new C.Al(C.bTC(u),C.bOj(u),!1,!1,new C.aCJ(d,u),r))}l=A.a([],l)
+for(o=n.iT(o,3),n=o.$ti,o=new A.bI(o,o.gF(0),n.i("bI<az.E>")),n=n.i("az.E");o.q();){t=o.d
 if(t==null)t=n.a(t)
-l.push(new B.Ae(t.a,D.cV,!0,C.Mx.n(0,t.b),new B.aCq(d,t),r))}o=x.cu
+l.push(new C.Al(t.a,D.cV,!0,B.N9.n(0,t.b),new C.aCK(d,t),r))}o=x.cu
 if(m){o=A.W(l,!0,o)
 D.c.u(o,k)
 s=o}else{o=A.W(k,!0,o)
 D.c.u(o,l)
-s=o}o=A.dO(D.bC,1)
-q=A.W(B.bSl(q.a),!0,x.l)
+s=o}o=A.dP(D.bE,1)
+q=A.W(C.bTA(q.a),!0,x.j)
 if(p!=null)D.c.u(q,A.a([D.z,A.f(p,r,r,r,r,D.dH,r,r,r)],x.p))
-q=A.a8(r,A.a_(q,D.q,D.f,D.i,0),D.l,r,r,new A.ar(D.j,r,o,C.x4,r,r,D.w),r,r,r,r,D.n4,r,r,r)
+q=A.a8(r,A.a_(q,D.q,D.f,D.i,0),D.l,r,r,new A.as(D.j,r,o,B.xp,r,r,D.w),r,r,r,r,D.n8,r,r,r)
 o=x.p
-q=A.a([new A.aL(A.b0(r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,!0,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r),!0,!1,!1,!1,q,r)],o)
-if(s.length!==0)q.push(new A.P(D.fg,A.cM(D.aa,s,D.am,8,8),r))
-return new A.P(D.df,A.a3(A.a([C.avL,D.au,new A.ed(1,D.bf,A.a_(q,D.q,D.f,D.i,0),r)],o),D.q,D.f,D.i,0),r)}}
-B.Ae.prototype={
+q=A.a([new A.aM(A.b0(r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,!0,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r),!0,!1,!1,!1,q,r)],o)
+if(s.length!==0)q.push(new A.P(D.fi,A.cO(D.ab,s,D.am,8,8),r))
+return new A.P(D.df,A.a4(A.a([B.ay4,D.au,new A.ee(1,D.bh,A.a_(q,D.q,D.f,D.i,0),r)],o),D.q,D.f,D.i,0),r)}}
+C.Al.prototype={
 t(d){var w,v,u=this,t=null,s=u.f,r=s?D.j:D.m
 if(s)w=D.a0
 else w=u.e?D.j:D.F
-s=u.e&&!s?A.dO(D.r8,1):t
-v=A.aS(14)
-return new A.b9(u.r,A.a8(t,A.a3(A.a([A.aP(u.d,r,t,16),D.jj,new A.ed(1,D.bf,A.f(u.c,t,t,t,t,A.aK(t,t,r,t,t,t,t,t,t,t,t,13.5,t,t,D.I,t,t,!0,t,t,t,t,t,t,t,t),t,t,t),t)],x.p),D.n,D.f,D.a_,0),D.l,t,D.du,new A.ar(w,t,s,v,t,t,D.w),t,t,t,t,D.z3,t,t,t),t,t,t)},
+s=u.e&&!s?A.dP(D.rf,1):t
+v=A.aT(14)
+return new A.b9(u.r,A.a8(t,A.a4(A.a([A.aQ(u.d,r,t,16),D.jn,new A.ee(1,D.bh,A.f(u.c,t,t,t,t,A.aL(t,t,r,t,t,t,t,t,t,t,t,13.5,t,t,D.I,t,t,!0,t,t,t,t,t,t,t,t),t,t,t),t)],x.p),D.n,D.f,D.a_,0),D.l,t,D.du,new A.as(w,t,s,v,t,t,D.w),t,t,t,t,D.zp,t,t,t),t,t,t)},
 $0(){return this.e.$0()},
 $1(d){return this.e.$1(d)},
 $2(d,e){return this.e.$2(d,e)},
@@ -4171,7 +5106,7 @@ $1$body(d){return this.e.$1$body(d)},
 $2$sure(d,e){return this.e.$2$sure(d,e)},
 $2$loose(d,e){return this.e.$2$loose(d,e)},
 $2$english(d,e){return this.e.$2$english(d,e)},
-$1$about(d){return this.e.$1$about(d)},
+$1$fragment(d){return this.e.$1$fragment(d)},
 $1$small(d){return this.e.$1$small(d)},
 $3$keep(d,e,f){return this.e.$3$keep(d,e,f)},
 $1$more(d){return this.e.$1$more(d)},
@@ -4181,6 +5116,7 @@ $5$asked$on$price(d,e,f,g,h){return this.e.$5$asked$on$price(d,e,f,g,h)},
 $4$asked$price(d,e,f,g){return this.e.$4$asked$price(d,e,f,g)},
 $2$asked$price(d,e){return this.e.$2$asked$price(d,e)},
 $3$asked$price$small(d,e,f){return this.e.$3$asked$price$small(d,e,f)},
+$1$about(d){return this.e.$1$about(d)},
 $2$onSmall(d,e){return this.e.$2$onSmall(d,e)},
 $3$exact(d,e,f){return this.e.$3$exact(d,e,f)},
 $1$maxScaleFactor(d){return this.e.$1$maxScaleFactor(d)},
@@ -4265,196 +5201,216 @@ $1$maxExtent(d){return this.e.$1$maxExtent(d)},
 $4$isScrolling$newPosition$oldPosition$velocity(d,e,f,g){return this.e.$4$isScrolling$newPosition$oldPosition$velocity(d,e,f,g)},
 $2$from$to(d,e){return this.e.$2$from$to(d,e)},
 $2$bottomNavigationBarTop$floatingActionButtonArea(d,e){return this.e.$2$bottomNavigationBarTop$floatingActionButtonArea(d,e)}}
-var z=a.updateTypes(["c8(nw)","o(n0)","o(kr)","~()","o(hT)","o(CA)","l(dJ)","wA(aB)","o(xg)","l(kr,kr)","h(h)","o(f5)","o(+after,part(l,nw))","o(c8)","ah<~>()","o(dJ)","l(+(l,f5),+(l,f5))","o(+(l,f5))","~(f5,nw{asked!o,on:o?,price!o})","~(h)","o(pW)","h(c3)","B9({loadFerry:ah<lf>()?,loadWeather:ah<pd?>()?,now:an()})"])
-B.bel.prototype={
-$1(d){return C.UB},
+var z=a.updateTypes(["bH(nC)","o(lR)","o(kw)","~()","o(hX)","o(CK)","k(dK)","wH(aB)","o(xn)","k(+item,score(jM,G),+item,score(jM,G))","k(kw,kw)","h(h)","o(f7)","o(+after,part(k,nC))","o(bH)","af<~>()","o(dK)","k(+(k,f7),+(k,f7))","o(+(k,f7))","~(f7,nC{asked!o,on:o?,price!o})","~(h)","o(q2)","af<L<jM>>()","h(c5)","Bj({loadFerry:af<lk>()?,loadNews:af<L<jM>>()?,loadWeather:af<pj?>()?,now:ak()})"])
+C.bfb.prototype={
+$1(d){return B.Vd},
 $S:z+7}
-B.bgE.prototype={
+C.asQ.prototype={
+$0(){return $.bjE=null},
+$S:24}
+C.bht.prototype={
 $1(d){var w,v,u,t,s,r,q,p,o={},n=d.h(0,1)
 n.toString
 o.a=n
 n=x.U
-w=A.cu(new A.D(C.o8,new B.bgC(o),n))
+w=A.cy(new A.C(B.od,new C.bhr(o),n))
 if(w!=null){v=D.d.eH(w,o.a)
 o.a=w[0]}else v=0
 for(u=d.h(0,2).split(""),t=u.length,s=0;s<t;++s){r=u[s]
-q=C.at9.h(0,r)
+q=B.avr.h(0,r)
 p=q==null?null:q.h(0,o.a)
 o.a=p==null?o.a:p
-if(D.c.n(C.B4,r))v=D.c.eH(C.B4,r)+1}n=A.cu(new A.D(C.o8,new B.bgD(o),n))
-n=n==null?null:J.aT(n,v)
+if(D.c.n(B.Br,r))v=D.c.eH(B.Br,r)+1}n=A.cy(new A.C(B.od,new C.bhs(o),n))
+n=n==null?null:J.aK(n,v)
 return n==null?o.a:n},
-$S:15}
-B.bgC.prototype={
+$S:16}
+C.bhr.prototype={
 $1(d){return D.d.n(d,this.a.a)},
 $S:8}
-B.bgD.prototype={
+C.bhs.prototype={
 $1(d){return d[0]===this.a.a},
 $S:8}
-B.bgF.prototype={
-$1(d){var w=D.c.jL(C.o8,new B.bgA(d))
-return J.aT(D.c.jL(C.o8,new B.bgB(d)),D.d.eH(w,d.h(0,1)[1]))+w[0]},
-$S:15}
-B.bgA.prototype={
+C.bhu.prototype={
+$1(d){var w=D.c.ja(B.od,new C.bhp(d))
+return J.aK(D.c.ja(B.od,new C.bhq(d)),D.d.eH(w,d.h(0,1)[1]))+w[0]},
+$S:16}
+C.bhp.prototype={
 $1(d){return D.d.n(d,this.a.h(0,1)[1])},
 $S:8}
-B.bgB.prototype={
+C.bhq.prototype={
 $1(d){return d[0]===this.a.h(0,1)[0]},
 $S:8}
-B.bbZ.prototype={
+C.bhH.prototype={
+$2(d,e){return d.a.aH(0,e.a)},
+$S:860}
+C.ba9.prototype={
+$1(d){var w=d==="May"||d==="March"?"in "+d.toLowerCase():d.toLowerCase()
+return this.a.a3(w,!0)!=null},
+$S:8}
+C.baa.prototype={
+$1(d){var w=this.a.a
+return this.b?d.b.a[4]===w:A.a1(d.a)===w},
+$S:861}
+C.bb_.prototype={
+$1(d){var w=d.b,v=w.a,u=v[6]
+v=v[0]
+v=$.d().a===D.b?v:u
+return"\u2022 "+v+": "+C.bbp(w,d.c)},
+$S:862}
+C.bcN.prototype={
 $1(d){return d.a},
 $S:z+4}
-B.bc_.prototype={
+C.bcO.prototype={
 $1(d){return!d.a},
 $S:z+4}
-B.bc0.prototype={
-$1(d){return!D.d.a6(d,"/trip/edit")},
+C.bcP.prototype={
+$1(d){return!D.d.a7(d,"/trip/edit")},
 $S:8}
-B.bb4.prototype={
+C.bbv.prototype={
 $2(d,e){var w,v,u
-if(this.a.c||this.b!=null)w=A.agX(d,e)
+if(this.a.c||this.b!=null)w=A.ahe(d,e)
 else{v=d.x
-v=v.length!==0&&!D.d.a6(v,"[")?0:1
+v=v.length!==0&&!D.d.a7(v,"[")?0:1
 u=e.x
-w=v-(u.length!==0&&!D.d.a6(u,"[")?0:1)}if(w!==0)v=w
+w=v-(u.length!==0&&!D.d.a7(u,"[")?0:1)}if(w!==0)v=w
 else{v=this.c
 u=v.h(0,d.a)
 u.toString
 v=v.h(0,e.a)
 v.toString
 v=u-v}return v},
-$S:59}
-B.ba5.prototype={
+$S:63}
+C.bat.prototype={
 $2(d,e){var w,v
-if(this.a.c)w=A.agX(d,e)
+if(this.a.c)w=A.ahe(d,e)
 else{w=d.f
-w=w.length!==0&&!D.d.a6(w,"[")?0:1
+w=w.length!==0&&!D.d.a7(w,"[")?0:1
 v=e.f
-w-=v.length!==0&&!D.d.a6(v,"[")?0:1}return w},
-$S:59}
-B.ba6.prototype={
+w-=v.length!==0&&!D.d.a7(v,"[")?0:1}return w},
+$S:63}
+C.bau.prototype={
 $1(d){var w=d.x
-return w.length!==0&&!D.d.a6(w,"[")},
+return w.length!==0&&!D.d.a7(w,"[")},
 $S:7}
-B.bbg.prototype={
+C.bbH.prototype={
 $1(d){return d.a==="t1"},
 $S:7}
-B.baY.prototype={
+C.bbm.prototype={
 $1(d){return d.Q===D.dF&&d.a!=="sight_daobe"},
-$S:42}
-B.baZ.prototype={
+$S:43}
+C.bbn.prototype={
 $1(d){var w=d.b,v=d.CW.a
-return D.c.gN(($.c().a===D.b?v:w).split(" ("))},
-$S:124}
-B.bgK.prototype={
+return D.c.gN(($.d().a===D.b?v:w).split(" ("))},
+$S:110}
+C.bhA.prototype={
 $1(d){var w=d.x
-return w.length!==0&&!D.d.a6(w,"[")},
+return w.length!==0&&!D.d.a7(w,"[")},
 $S:7}
-B.bgL.prototype={
+C.bhB.prototype={
 $1(d){return d.a},
-$S:38}
-B.bgY.prototype={
+$S:39}
+C.bhP.prototype={
 $1(d){return"."},
-$S:15}
-B.bcv.prototype={
+$S:16}
+C.bdi.prototype={
 $1(d){return d.length!==0},
 $S:8}
-B.bcw.prototype={
-$1(d){return this.a.jt(d,this.b)},
-$S:860}
-B.bbc.prototype={
+C.bdj.prototype={
+$1(d){return this.a.jx(d,this.b)},
+$S:863}
+C.bbD.prototype={
 $1(d){return d.c===this.a},
-$S:58}
-B.bbd.prototype={
-$2(d,e){return D.d.aI(D.d.bd(d.a,5,"0"),D.d.bd(e.a,5,"0"))},
-$S:163}
-B.bcx.prototype={
+$S:57}
+C.bbE.prototype={
+$2(d,e){return D.d.aH(D.d.bd(d.a,5,"0"),D.d.bd(e.a,5,"0"))},
+$S:174}
+C.bdk.prototype={
 $1(d){return d.b},
-$S:76}
-B.bcy.prototype={
+$S:78}
+C.bdl.prototype={
 $2(d,e){return d<e?d:e},
-$S:40}
-B.bcz.prototype={
+$S:42}
+C.bdm.prototype={
 $1(d){return d.a},
-$S:76}
-B.bcA.prototype={
+$S:78}
+C.bdn.prototype={
 $2(d,e){return d>e?d:e},
-$S:40}
-B.akd.prototype={
+$S:42}
+C.akw.prototype={
 $2(d,e){return d+e.b},
-$S:861}
-B.bdr.prototype={
+$S:864}
+C.bee.prototype={
 $1(d){return"\u2022 "+d},
 $S:20}
-B.bds.prototype={
-$1(d){return"\u2022 "+A.j(D.ai.h(0,d))},
+C.bef.prototype={
+$1(d){return"\u2022 "+A.j(D.ah.h(0,d))},
 $S:20}
-B.b9M.prototype={
-$1(d){var w,v,u,t,s=A.a([],x.z)
-for(w=$.bhk(),v=0;v<5;++v)D.c.u(s,w[v].e)
-u=D.c.jL(s,new B.b9L(this.a))
-s=A.aY(u.b)
+C.ba6.prototype={
+$1(d){var w,v,u,t,s=A.a([],x.K)
+for(w=$.bib(),v=0;v<5;++v)D.c.u(s,w[v].e)
+u=D.c.ja(s,new C.ba5(this.a))
+s=A.aW(u.b)
 w=u.c
-w=w==null?null:A.aY(w)
-t=$.c().a===D.b?C.ace:C.ae_
-return new B.c8(s,w,"/handbook",D.p,C.ak,t,A.aY(u.a),null,null)},
+w=w==null?null:A.aW(w)
+t=$.d().a===D.b?B.adb:B.afc
+return new C.bH(s,w,"/handbook",D.p,B.a1,t,A.aW(u.a),null,null)},
 $S:z+0}
-B.b9L.prototype={
+C.ba5.prototype={
 $1(d){return d.a===this.a},
 $S:z+8}
-B.b8O.prototype={
-$0(){return A.a([B.vO()],x.n)},
-$S:67}
-B.b8P.prototype={
-$0(){return A.a([B.vO()],x.n)},
-$S:67}
-B.b8Q.prototype={
-$1(d){var w,v,u=$.c(),t=u.a===D.b,s=t?"The two ports:\n\n\u2022 Sa K\u1ef3 port (mainland): 0255 3626 431\n\u2022 B\u1ebfn \u0110\xecnh port (L\xfd S\u01a1n): 0255 3879 999":"S\u1ed1 hai c\u1ea3ng:\n\n\u2022 C\u1ea3ng Sa K\u1ef3 (\u0111\u1ea5t li\u1ec1n): 0255 3626 431\n\u2022 C\u1ea3ng B\u1ebfn \u0110\xecnh (L\xfd S\u01a1n): 0255 3879 999"
+C.b98.prototype={
+$0(){return A.a([C.j6()],x.n)},
+$S:14}
+C.b99.prototype={
+$0(){return A.a([C.j6()],x.n)},
+$S:14}
+C.b9a.prototype={
+$1(d){var w,v,u=$.d(),t=u.a===D.b,s=t?"The two ports:\n\n\u2022 Sa K\u1ef3 port (mainland): 0255 3626 431\n\u2022 B\u1ebfn \u0110\xecnh port (L\xfd S\u01a1n): 0255 3879 999":"S\u1ed1 hai c\u1ea3ng:\n\n\u2022 C\u1ea3ng Sa K\u1ef3 (\u0111\u1ea5t li\u1ec1n): 0255 3626 431\n\u2022 C\u1ea3ng B\u1ebfn \u0110\xecnh (L\xfd S\u01a1n): 0255 3879 999"
 t=t?"Call Sa K\u1ef3 for ferries to the island, and B\u1ebfn \u0110\xecnh for ferries back.":"H\u1ecfi gi\u1edd t\xe0u ra \u0111\u1ea3o th\xec g\u1ecdi Sa K\u1ef3, h\u1ecfi t\xe0u v\u1ec1 th\xec g\u1ecdi B\u1ebfn \u0110\xecnh."
-w=A.a([B.vO(),B.GM()],x.n)
+w=A.a([C.j6(),C.GV()],x.n)
 u=u.a===D.b
-v=u?C.am9:C.akN
-return new B.c8(s,t,"/booking?seg=tau",D.p,w,v,u?"port":"c\u1ea3ng",null,null)},
+v=u?B.ao2:B.ams
+return new C.bH(s,t,"/booking?seg=tau",D.p,w,v,u?"port":"c\u1ea3ng",null,null)},
 $S:z+0}
-B.b90.prototype={
-$0(){return A.a([B.vO()],x.n)},
-$S:67}
-B.b97.prototype={
-$0(){return A.a([B.vO()],x.n)},
-$S:67}
-B.b98.prototype={
-$1(d){return B.bc5(!1)},
+C.b9l.prototype={
+$0(){return A.a([C.j6()],x.n)},
+$S:14}
+C.b9s.prototype={
+$0(){return A.a([C.j6()],x.n)},
+$S:14}
+C.b9t.prototype={
+$1(d){return C.bcU(!1)},
 $S:z+0}
-B.b99.prototype={
-$1(d){return B.VN("stay",d,null)},
+C.b9u.prototype={
+$1(d){return C.VY("stay",d,null)},
 $S:z+0}
-B.b9a.prototype={
-$0(){return A.a([B.GM()],x.n)},
-$S:67}
-B.b9b.prototype={
-$1(d){return B.bwW(new B.kr("shop_market",null,D.c.jL($.cm().gbM(),new B.b8L()),0,0))},
+C.b9v.prototype={
+$0(){return A.a([C.GV()],x.n)},
+$S:14}
+C.b9w.prototype={
+$1(d){return C.bxV(new C.kw("shop_market",null,D.c.ja($.cq().gbI(),new C.b95()),0,0))},
 $S:z+0}
-B.b8L.prototype={
+C.b95.prototype={
 $1(d){return d.a==="shop_market"},
 $S:11}
-B.b9c.prototype={
-$1(d){return B.bP4()},
+C.b9x.prototype={
+$1(d){return C.bQf()},
 $S:z+0}
-B.b9d.prototype={
-$1(d){var w,v=$.c(),u=B.VN("eat",B.e7(v.a===D.b?"dinner restaurant":"qu\xe1n \u0103n bu\u1ed5i t\u1ed1i"),null)
+C.b9y.prototype={
+$1(d){var w,v=$.d(),u=C.VY("eat",C.dY(v.a===D.b?"dinner restaurant":"qu\xe1n \u0103n bu\u1ed5i t\u1ed1i"),null)
 v=v.a===D.b
 w=v?"The app has no nightlife information yet. You could watch the sunset at T\xf2 V\xf2 Gate and then have dinner.":"App ch\u01b0a c\xf3 th\xf4ng tin v\u1ec1 ch\u1ed7 vui ch\u01a1i bu\u1ed5i t\u1ed1i. B\u1ea1n c\xf3 th\u1ec3 ng\u1eafm ho\xe0ng h\xf4n \u1edf C\u1ed5ng T\xf2 V\xf2 r\u1ed3i \u0111i \u0103n."
-v=v?C.amT:C.aem
-return new B.c8(w+"\n\n"+u.a,u.b,u.c,D.p,C.ak,v,u.r,null,null)},
+v=v?B.aoR:B.afz
+return new C.bH(w+"\n\n"+u.a,u.b,u.c,D.p,B.a1,v,u.r,null,null)},
 $S:z+0}
-B.b8R.prototype={
-$1(d){var w,v,u,t=this.a,s=x.L,r=A.W(new A.D(D.bD,new B.b8J(t),s),!0,s.i("C.E"))
-s=$.c()
+C.b9b.prototype={
+$1(d){var w,v,u,t=this.a,s=x.L,r=A.W(new A.C(D.bF,new C.b93(t),s),!0,s.i("E.E"))
+s=$.d()
 w=s.a
 t=t.a
 t=w===D.b?t.b:t.a
-w=A.cz(r,0,A.da(6,"count",x.S),A.K(r).c)
-w=new A.a0(w,new B.b8K(),w.$ti.i("a0<az.E,h>")).P(0,"\n")
+w=A.ca(r,0,A.cP(6,"count",x.S),A.J(r).c)
+w=new A.a0(w,new C.b94(),w.$ti.i("a0<az.E,h>")).L(0,"\n")
 v=r.length
 if(v>6){v=""+(v-6)
 u="C\xf2n "+v+" n\u01a1i n\u1eefa trong trang \u0110i\u1ec3m \u0111\u1ebfn."
@@ -4462,123 +5418,255 @@ v+=" more on the page Places to see."
 v="\n\n"+(s.a===D.b?v:u)}else v=""
 s=s.a===D.b
 u=s?"These are places of worship. Dress modestly and keep quiet.":"\u0110\xe2y l\xe0 n\u01a1i th\u1edd t\u1ef1: m\u1eb7c k\xedn \u0111\xe1o v\xe0 gi\u1eef y\xean l\u1eb7ng."
-s=s?C.a7z:C.ai2
-return new B.c8(t+":\n\n"+w+v,u,"/sights",D.p,C.ak,s,null,null,null)},
+s=s?B.a8b:B.ajz
+return new C.bH(t+":\n\n"+w+v,u,"/sights",D.p,B.a1,s,null,null,null)},
 $S:z+0}
-B.b8J.prototype={
+C.b93.prototype={
 $1(d){return d.Q===this.a.b},
-$S:42}
-B.b8K.prototype={
+$S:43}
+C.b94.prototype={
 $1(d){var w=d.b,v=d.CW.a
-return"\u2022 "+($.c().a===D.b?v:w)},
-$S:124}
-B.b8S.prototype={
-$1(d){var w=D.c.jL($.ahJ(),new B.b8I(this.a)),v=w.a,u=A.aY(v),t=A.aY(w.b),s=A.aY(w.c),r=$.c().a===D.b,q=r?"Some years the dates change, so ask before you buy tickets.":"C\xf3 n\u0103m ng\xe0y l\u1ec5 thay \u0111\u1ed5i, n\xean h\u1ecfi tr\u01b0\u1edbc khi \u0111\u1eb7t v\xe9."
-r=r?C.aiD:C.abZ
-return new B.c8(u+": "+t+".\n\n"+s,q,"/handbook",D.p,C.ak,r,A.aY(v),null,null)},
+return"\u2022 "+($.d().a===D.b?v:w)},
+$S:110}
+C.b9c.prototype={
+$1(d){var w=D.c.ja($.ai0(),new C.b92(this.a)),v=w.a,u=A.aW(v),t=A.aW(w.b),s=A.aW(w.c),r=$.d().a===D.b,q=r?"Some years the dates change, so ask before you buy tickets.":"C\xf3 n\u0103m ng\xe0y l\u1ec5 thay \u0111\u1ed5i, n\xean h\u1ecfi tr\u01b0\u1edbc khi \u0111\u1eb7t v\xe9."
+r=r?B.ak9:B.acU
+return new C.bH(u+": "+t+".\n\n"+s,q,"/handbook",D.p,B.a1,r,A.aW(v),null,null)},
 $S:z+0}
-B.b8I.prototype={
+C.b92.prototype={
 $1(d){return d.a===this.a.a},
 $S:z+5}
-B.b8T.prototype={
+C.b9d.prototype={
 $1(d){var w,v,u,t,s="pharmacy"
-if(B.blY(s).length!==0){w=$.c().a===D.b
+if(C.bmO(s).length!==0){w=$.d().a===D.b
 v=w?"Pharmacies in the app:":"Nh\xe0 thu\u1ed1c c\xf3 trong app:"
 u=w?"Call before you go. For a doctor or an emergency, go to the Medical Center near B\u1ebfn \u0110\xecnh port, or call 0255 3867 211.":"N\xean g\u1ecdi h\u1ecfi tr\u01b0\u1edbc. C\u1ea7n kh\xe1m b\u1ec7nh ho\u1eb7c c\u1ea5p c\u1ee9u, b\u1ea1n t\u1edbi Trung t\xe2m Y t\u1ebf Qu\xe2n d\xe2n y, g\u1ea7n c\u1ea3ng B\u1ebfn \u0110\xecnh, ho\u1eb7c g\u1ecdi 0255 3867 211."
-v=B.bxo(s,v,w?C.BP:C.BT,u)
-w=v}else{w=$.c()
+v=C.byo(s,v,w?B.Cm:B.Cq,u)
+w=v}else{w=$.d()
 v=w.a===D.b
 u=v?"I do not have the address of a pharmacy on the island. For medicine or a doctor, go to the Medical Center near B\u1ebfn \u0110\xecnh port, or call 0255 3867 211.":"M\xecnh ch\u01b0a c\xf3 \u0111\u1ecba ch\u1ec9 nh\xe0 thu\u1ed1c n\xe0o tr\xean \u0111\u1ea3o. C\u1ea7n thu\u1ed1c ho\u1eb7c kh\xe1m b\u1ec7nh, b\u1ea1n t\u1edbi Trung t\xe2m Y t\u1ebf Qu\xe2n d\xe2n y, g\u1ea7n c\u1ea3ng B\u1ebfn \u0110\xecnh, ho\u1eb7c g\u1ecdi 0255 3867 211."
 v=v?"Bring enough of your daily medicine from home.":"Thu\u1ed1c u\u1ed1ng h\u1eb1ng ng\xe0y n\xean mang \u0111\u1ee7 t\u1eeb nh\xe0."
-t=A.a([B.bl5(),B.bl3()],x.n)
-v=new B.c8(u,v,"/map?point=health_center",D.p,t,w.a===D.b?C.BP:C.BT,null,null,null)
+t=A.a([C.vW(),C.ahc()],x.n)
+v=new C.bH(u,v,"/map?point=health_center",D.p,t,w.a===D.b?B.Cm:B.Cq,null,null,null)
 w=v}return w},
 $S:z+0}
-B.b8U.prototype={
-$0(){return A.a([B.bl4()],x.n)},
-$S:67}
-B.b8V.prototype={
-$0(){return A.a([B.bl4()],x.n)},
-$S:67}
-B.b8W.prototype={
-$1(d){var w,v=null,u="owner_name",t=$.bW(),s="L\xfd S\u01a1n Go l\xe0 app du l\u1ecbch ri\xeang cho \u0111\u1ea3o L\xfd S\u01a1n, do "+(t.bv(u).length===0?"ng\u01b0\u1eddi d\xe2n tr\xean \u0111\u1ea3o":t.bv(u))+" l\xe0m. App gom l\u1ecbch t\xe0u, n\u01a1i \u1edf, qu\xe1n \u0103n, b\u1ea3n \u0111\u1ed3 v\xe0 chuy\u1ec7n k\u1ec3 v\u1ec1 \u0111\u1ea3o v\xe0o m\u1ed9t ch\u1ed7."
-t="L\xfd S\u01a1n Go is a travel app just for L\xfd S\u01a1n island, made by "+(t.bv(u).length===0?"people who live here":t.bv(u))+". It brings ferry times, stays, food, the map and island stories together."
-w=$.c().a===D.b
+C.b9e.prototype={
+$0(){return A.a([C.bcG()],x.n)},
+$S:14}
+C.b9f.prototype={
+$0(){return A.a([C.bcG()],x.n)},
+$S:14}
+C.b9g.prototype={
+$1(d){var w,v=null,u="owner_name",t=$.bV(),s="L\xfd S\u01a1n Go l\xe0 app du l\u1ecbch ri\xeang cho \u0111\u1ea3o L\xfd S\u01a1n, do "+(t.bs(u).length===0?"ng\u01b0\u1eddi d\xe2n tr\xean \u0111\u1ea3o":t.bs(u))+" l\xe0m. App gom l\u1ecbch t\xe0u, n\u01a1i \u1edf, qu\xe1n \u0103n, b\u1ea3n \u0111\u1ed3 v\xe0 chuy\u1ec7n k\u1ec3 v\u1ec1 \u0111\u1ea3o v\xe0o m\u1ed9t ch\u1ed7."
+t="L\xfd S\u01a1n Go is a travel app just for L\xfd S\u01a1n island, made by "+(t.bs(u).length===0?"people who live here":t.bs(u))+". It brings ferry times, stays, food, the map and island stories together."
+w=$.d().a===D.b
 t=w?t:s
-return new B.c8(t,v,"/privacy",D.p,C.ak,w?C.aon:C.abm,v,v,v)},
+return new C.bH(t,v,"/privacy",D.p,B.a1,w?B.aqx:B.acd,v,v,v)},
 $S:z+0}
-B.b8X.prototype={
-$1(d){var w,v,u,t=null,s="owner_contact",r=$.bW()
-if(r.bv(s).length===0){r=$.c()
+C.b9h.prototype={
+$1(d){var w,v,u,t=null,s="owner_contact",r=$.bV()
+if(r.bs(s).length===0){r=$.d()
 w=r.a===D.b?"The app is still adding a contact address, so I have no number for you yet. For ferries call the port, and for rooms, food and tours call the business directly.":"App \u0111ang b\u1ed5 sung \u0111\u1ecba ch\u1ec9 li\xean h\u1ec7, n\xean m\xecnh ch\u01b0a c\xf3 s\u1ed1 \u0111\u1ec3 b\u1ea1n g\u1ecdi. H\u1ecfi v\u1ec1 t\xe0u th\xec g\u1ecdi c\u1ea3ng, h\u1ecfi v\u1ec1 ph\xf2ng, qu\xe1n, tour th\xec g\u1ecdi th\u1eb3ng c\u01a1 s\u1edf."
 v=w
 w=r
-r=v}else{w="B\u1ea1n li\xean h\u1ec7 ng\u01b0\u1eddi l\xe0m app \u1edf \u0111\xe2y: "+r.bv(s)+"."
-r="You can reach the people who make the app here: "+r.bv(s)+"."
-u=$.c()
+r=v}else{w="B\u1ea1n li\xean h\u1ec7 ng\u01b0\u1eddi l\xe0m app \u1edf \u0111\xe2y: "+r.bs(s)+"."
+r="You can reach the people who make the app here: "+r.bs(s)+"."
+u=$.d()
 r=u.a===D.b?r:w
-w=u}u=A.a([B.vO()],x.n)
-return new B.c8(r,t,"/privacy",D.p,u,w.a===D.b?C.ad2:C.aag,t,t,t)},
+w=u}u=A.a([C.j6()],x.n)
+return new C.bH(r,t,"/privacy",D.p,u,w.a===D.b?B.ae9:B.ab_,t,t,t)},
 $S:z+0}
-B.bdH.prototype={
-$1(d){return"\u2022 "+A.aY(d.b)+": "+A.aY(d.c)},
-$S:863}
-B.bdS.prototype={
+C.beu.prototype={
+$1(d){return"\u2022 "+A.aW(d.b)+": "+A.aW(d.c)},
+$S:866}
+C.bc7.prototype={
+$1(d){var w,v,u,t,s,r=this,q=null,p=r.a,o=$.d(),n=o.a===D.b
+p=n?p.b:p.a
+w=r.b
+if(w==null)n=q
+else n=n?w.b:w.a
+w=r.c
+v=w==null
+if(v)w=r.d
+u=A.a([],x.s)
+if(!v&&r.d!=null)u.push(r.d)
+v=r.e
+v=v==null?q:v.$0()
+if(v==null)v=B.a1
+o=o.a===D.b
+t=o?r.f:r.r
+s=r.w
+if(s==null)o=q
+else o=o?s.b:s.a
+return new C.bH(p,n,w,u,v,t,o,q,q)},
+$S:z+0}
+C.bbN.prototype={
+$0(){return A.a([C.j6()],x.n)},
+$S:14}
+C.bbO.prototype={
+$1(d){var w,v,u,t,s=this.a,r=D.c.ja(D.oe,new C.bbM(s)),q=r.b,p=A.aW(q),o=r.f
+o=new A.a0(o,A.ahg(),A.J(o).i("a0<1,h>")).L(0," ")
+w=s.a
+if(w==="toiden"){w=$.d()
+v=w.a===D.b?"These are food, not medicine. The app has no prices yet, ask the seller.":"\u0110\xe2y l\xe0 th\u1ef1c ph\u1ea9m, kh\xf4ng thay thu\u1ed1c ch\u1eefa b\u1ec7nh. App ch\u01b0a c\xf3 gi\xe1, b\u1ea1n h\u1ecfi n\u01a1i b\xe1n."
+u=v
+v=w
+w=u}else if(w!=="hanh"){w=$.d()
+v=w.a===D.b?"The app has no prices yet, ask the seller.":"App ch\u01b0a c\xf3 gi\xe1, b\u1ea1n h\u1ecfi n\u01a1i b\xe1n."
+u=v
+v=w
+w=u}else{w=$.d()
+v=w.a===D.b?"Farmers plant about 185 hectares of shallots each season, B\xe1o V\u0103n H\xf3a reports.":"Theo B\xe1o V\u0103n H\xf3a, m\u1ed7i v\u1ee5 \u0111\u1ea3o tr\u1ed3ng kho\u1ea3ng 185 ha h\xe0nh t\xedm."
+u=v
+v=w
+w=u}t=A.a([],x.s)
+if(s.a==="hanh")t.push("https://baovanhoa.vn/dac-khu-ly-son-huong-den-san-xuat-hanh-tim-an-toan-nang-gia-tri-nong-san-270212.html")
+s=v.a===D.b?B.tV:B.ui
+return new C.bH(p+": "+o,w,"/specialties",t,B.a1,s,A.aW(q),null,null)},
+$S:z+0}
+C.bbM.prototype={
+$1(d){return d.a===this.a.a},
+$S:203}
+C.bbP.prototype={
+$0(){return A.a([new A.hr($.d().a===D.b?"Call L\xfd S\u01a1n police":"G\u1ecdi C\xf4ng an L\xfd S\u01a1n","0255 3867 231")],x.n)},
+$S:14}
+C.bc_.prototype={
+$0(){return A.a([C.bcG()],x.n)},
+$S:14}
+C.bc0.prototype={
+$0(){return A.a([C.ahc(),C.vW()],x.n)},
+$S:14}
+C.bc1.prototype={
+$0(){return A.a([C.j6()],x.n)},
+$S:14}
+C.bc2.prototype={
+$0(){return A.a([C.j6()],x.n)},
+$S:14}
+C.bc3.prototype={
+$0(){return A.a([C.j6()],x.n)},
+$S:14}
+C.bc4.prototype={
+$0(){return A.a([C.j6()],x.n)},
+$S:14}
+C.bc5.prototype={
+$1(d){var w,v,u,t,s,r,q,p,o=null,n=A.a([],x.x)
+for(w=$.by().gbI(),v=w.length,u=0;u<v;++u){t=w[u]
+s=!1
+if(t.c==="stay")if(t.h9(new A.ak(Date.now(),0,!1))!==D.dK){s=A.a7("\u0111\xf3n (?:kh\xe1ch )?(?:\u1edf |t\u1ea1i |t\u1eadn )?c\u1ea3ng",!0,!1,!1)
+s=s.b.test((t.r+" "+t.w).toLowerCase())}if(s)n.push(t)}r=A.ca(n,0,A.cP(3,"count",x.S),x.J).cq(0)
+if(r.length===0)n=""
+else{n=$.d()
+w=n.a===D.b?"Stays that say they help with pickup at the port":"N\u01a1i \u1edf ghi l\xe0 c\xf3 h\u1ed7 tr\u1ee3 \u0111\xf3n \u1edf c\u1ea3ng"
+v=A.a([],x.s)
+for(s=r.length,u=0;u<r.length;r.length===s||(0,A.z)(r),++u){t=r[u]
+q=t.b
+if(n.a===D.b){p=D.ah.h(0,q)
+q=p==null?q:p}p=t.f
+if(p.length!==0&&!D.d.a7(p,"["))p=", "+(n.a===D.b?"phone":"\u0110T")+" "+p
+else p=""
+v.push("\u2022 "+q+p)}n=w+":\n\n"+D.c.L(v,"\n")+"\n\n"}w=$.d().a===D.b
+v=w?"For other places, ask when you book if they pick you up and if it is free, and send your arrival time. If nobody meets you, there are motorbike taxis at the gate of B\u1ebfn \u0110\xecnh port.":"Ch\u1ed7 kh\xe1c th\xec b\u1ea1n h\u1ecfi khi \u0111\u1eb7t ph\xf2ng: c\xf3 \u0111\xf3n kh\xf4ng, c\xf3 t\xednh ti\u1ec1n kh\xf4ng, v\xe0 g\u1eedi gi\u1edd t\xe0u c\u1eadp b\u1ebfn. Kh\xf4ng c\xf3 ai \u0111\xf3n th\xec c\u1ed5ng c\u1ea3ng B\u1ebfn \u0110\xecnh c\xf3 xe \xf4m."
+w=w?B.Bs:B.Ck
+return new C.bH(n+v,o,"/booking?seg=stay",D.p,B.a1,w,o,o,o)},
+$S:z+0}
+C.bc6.prototype={
+$0(){var w=A.aW("G\u1ecdi 1800 6838"),v=$.d().a===D.b?"Call L\xfd S\u01a1n police":"G\u1ecdi C\xf4ng an L\xfd S\u01a1n"
+return A.a([new A.hr(w,"1800 6838"),new A.hr(v,"0255 3867 231")],x.n)},
+$S:14}
+C.bbQ.prototype={
+$0(){var w=$.d().a===D.b?"Call L\xfd S\u01a1n police":"G\u1ecdi C\xf4ng an L\xfd S\u01a1n"
+return A.a([new A.hr(w,"0255 3867 231"),C.j6()],x.n)},
+$S:14}
+C.bbR.prototype={
+$0(){return A.a([C.vW()],x.n)},
+$S:14}
+C.bbS.prototype={
+$0(){return A.a([C.j6()],x.n)},
+$S:14}
+C.bbT.prototype={
+$0(){return A.a([C.vW()],x.n)},
+$S:14}
+C.bbU.prototype={
+$0(){return A.a([new A.hr($.d().a===D.b?"Call L\xfd S\u01a1n police":"G\u1ecdi C\xf4ng an L\xfd S\u01a1n","0255 3867 231")],x.n)},
+$S:14}
+C.bbV.prototype={
+$0(){return A.a([C.vW()],x.n)},
+$S:14}
+C.bbW.prototype={
+$0(){return A.a([C.ahc(),C.vW()],x.n)},
+$S:14}
+C.bbX.prototype={
+$0(){return A.a([C.vW()],x.n)},
+$S:14}
+C.bbY.prototype={
+$0(){return A.a([C.j6()],x.n)},
+$S:14}
+C.bbZ.prototype={
+$0(){return A.a([C.j6()],x.n)},
+$S:14}
+C.bf_.prototype={
+$1(d){return" "+J.ai4(this.a.gyb()?new A.a0(d,A.bUx(),A.J(d).i("a0<1,h>")):d," ")+" "},
+$S:205}
+C.beZ.prototype={
+$2(d,e){var w=D.e.aH(e.b,d.b)
+return w!==0?w:e.a.e.aH(0,d.a.e)},
+$S:z+9}
+C.beF.prototype={
 $1(d){var w
 if(d.c===this.a){w=this.b
-w=(w==null||A.mT(d)===w)&&A.d6(d.a)!=null}else w=!1
+w=(w==null||A.n0(d)===w)&&A.d8(d.a)!=null}else w=!1
 return w},
 $S:7}
-B.baC.prototype={
+C.bb0.prototype={
 $1(d){return d.a===this.a},
 $S:11}
-B.bap.prototype={
+C.baN.prototype={
 $1(d){return D.d.n(this.a," "+d+" ")},
 $S:8}
-B.bh_.prototype={
+C.bhR.prototype={
 $1(d){var w=this.a,v=d.a,u=v[4]
 v=v[0]
-return w.an(u,!0)!=null||w.am(v,!0)!=null},
-$S:864}
-B.bcG.prototype={
-$1(d){return d.c===this.a&&d.ho(new A.an(Date.now(),0,!1))!==D.ea},
+return w.a6(u,!0)!=null||w.a3(v,!0)!=null},
+$S:868}
+C.bdt.prototype={
+$1(d){return d.c===this.a&&d.h9(new A.ak(Date.now(),0,!1))!==D.dK},
 $S:7}
-B.bcH.prototype={
-$1(d){return A.mT(d)===this.a},
+C.bdu.prototype={
+$1(d){return A.n0(d)===this.a},
 $S:7}
-B.bcO.prototype={
+C.bdB.prototype={
 $1(d){var w=A.a7("kh\xe1ch s\u1ea1n|hotel",!1,!1,!1)
 return w.b.test(d.b)},
 $S:7}
-B.bcI.prototype={
+C.bdv.prototype={
 $1(d){return D.d.n(d.b.toLowerCase(),"homestay")},
 $S:7}
-B.bcJ.prototype={
+C.bdw.prototype={
 $1(d){return!this.a.$1(d)},
 $S:7}
-B.bcK.prototype={
+C.bdx.prototype={
 $1(d){return D.d.n(d.b,"\u0110\u1ea3o B\xe9")},
 $S:7}
-B.bcL.prototype={
-$1(d){return B.buQ(d,this.a.a[3])},
+C.bdy.prototype={
+$1(d){return C.bvM(d,this.a.a[3])},
 $S:7}
-B.bcM.prototype={
-$1(d){return B.bO4(d,this.a)},
+C.bdz.prototype={
+$1(d){return C.bPc(d,this.a)},
 $S:7}
-B.bcN.prototype={
+C.bdA.prototype={
 $1(d){var w=d.x
-if(w.length!==0&&!D.d.a6(w,"[")){w=d.gKq()
+if(w.length!==0&&!D.d.a7(w,"[")){w=d.gKr()
 if(w==null)w=0
 w=w<=this.a}else w=!0
 return w},
 $S:7}
-B.bfg.prototype={
+C.bg6.prototype={
 $2(d,e){var w,v,u,t
-if(this.a||this.b){w=A.agX(d,e)
+if(this.a||this.b){w=A.ahe(d,e)
 if(w!==0)return w}v=d.f
-v=v.length!==0&&!D.d.a6(v,"[")?0:1
+v=v.length!==0&&!D.d.a7(v,"[")?0:1
 u=e.f
-t=v-(u.length!==0&&!D.d.a6(u,"[")?0:1)
+t=v-(u.length!==0&&!D.d.a7(u,"[")?0:1)
 if(t!==0)v=t
 else{v=this.c
 u=v.h(0,d.a)
@@ -4586,227 +5674,227 @@ u.toString
 v=v.h(0,e.a)
 v.toString
 v=u-v}return v},
-$S:59}
-B.bfh.prototype={
+$S:63}
+C.bg7.prototype={
 $1(d){var w=d.x
-return w.length!==0&&!D.d.a6(w,"[")},
+return w.length!==0&&!D.d.a7(w,"[")},
 $S:7}
-B.bfi.prototype={
+C.bg8.prototype={
 $1(d){var w=d.x
-return!(w.length!==0&&!D.d.a6(w,"["))},
+return!(w.length!==0&&!D.d.a7(w,"["))},
 $S:7}
-B.bfj.prototype={
+C.bg9.prototype={
 $1(d){var w=d.x
-return w.length!==0&&!D.d.a6(w,"[")},
+return w.length!==0&&!D.d.a7(w,"[")},
 $S:7}
-B.bfk.prototype={
+C.bga.prototype={
 $1(d){var w=d.x
-return w.length!==0&&!D.d.a6(w,"[")},
+return w.length!==0&&!D.d.a7(w,"[")},
 $S:7}
-B.bfl.prototype={
+C.bgb.prototype={
 $1(d){return d.b},
-$S:76}
-B.bfm.prototype={
+$S:78}
+C.bgc.prototype={
 $2(d,e){return d<e?d:e},
-$S:40}
-B.bfn.prototype={
+$S:42}
+C.bgd.prototype={
 $1(d){return d.a},
-$S:76}
-B.bfo.prototype={
+$S:78}
+C.bge.prototype={
 $2(d,e){return d>e?d:e},
-$S:40}
-B.bfq.prototype={
-$1(d){return A.j3(""+d,A.a7("\\B(?=(\\d{3})+$)",!0,!1,!1),new B.bfr(),null)},
-$S:70}
-B.bfr.prototype={
+$S:42}
+C.bgg.prototype={
+$1(d){return A.j7(""+d,A.a7("\\B(?=(\\d{3})+$)",!0,!1,!1),new C.bgh(),null)},
+$S:71}
+C.bgh.prototype={
 $1(d){return"."},
-$S:15}
-B.bfp.prototype={
-$1(d){return B.buJ(d,this.a.a!=null)},
-$S:38}
-B.bgR.prototype={
+$S:16}
+C.bgf.prototype={
+$1(d){return C.bvD(d,this.a.a!=null)},
+$S:39}
+C.bhI.prototype={
 $1(d){var w
 if(d.c===this.a){w=d.f
-w=w.length!==0&&!D.d.a6(w,"[")
-w=w===this.b&&d.ho(new A.an(Date.now(),0,!1))!==D.ea}else w=!1
+w=w.length!==0&&!D.d.a7(w,"[")
+w=w===this.b&&d.h9(new A.ak(Date.now(),0,!1))!==D.dK}else w=!1
 return w},
 $S:7}
-B.bgS.prototype={
-$1(d){return B.buJ(d,!0)},
-$S:38}
-B.bd0.prototype={
+C.bhJ.prototype={
+$1(d){return C.bvD(d,!0)},
+$S:39}
+C.bdO.prototype={
 $1(d){var w=d.f
-if(!(w.length!==0&&!D.d.a6(w,"["))){w=d.y
-w=w.length!==0&&!D.d.a6(w,"[")||d.ho(new A.an(Date.now(),0,!1))!=null}else w=!0
+if(!(w.length!==0&&!D.d.a7(w,"["))){w=d.y
+w=w.length!==0&&!D.d.a7(w,"[")||d.h9(new A.ak(Date.now(),0,!1))!=null}else w=!0
 return w},
 $S:7}
-B.bfa.prototype={
+C.bg0.prototype={
 $1(d){return d.length!==0},
 $S:8}
-B.bfb.prototype={
-$1(d){return!$.bzZ().n(0,d)},
+C.bg1.prototype={
+$1(d){return!$.bB_().n(0,d)},
 $S:8}
-B.bfc.prototype={
+C.bg2.prototype={
 $1(d){var w,v=d.a
-if(B.buQ(this.a,v[3])){w="C\xf3, n\u01a1i n\xe0y ghi l\xe0 "+v[1]+"."
+if(C.bvM(this.a,v[3])){w="C\xf3, n\u01a1i n\xe0y ghi l\xe0 "+v[1]+"."
 v="Yes, it is listed "+v[2]+"."
-v=$.c().a===D.b?v:w}else{w="App ch\u01b0a ghi n\u01a1i n\xe0y "+v[1]+", b\u1ea1n g\u1ecdi h\u1ecfi gi\xfap nh\xe9."
+v=$.d().a===D.b?v:w}else{w="App ch\u01b0a ghi n\u01a1i n\xe0y "+v[1]+", b\u1ea1n g\u1ecdi h\u1ecfi gi\xfap nh\xe9."
 v="The app does not say if it is "+v[2]+", so please ask them."
-v=$.c().a===D.b?v:w}return v},
-$S:865}
-B.bfd.prototype={
-$1(d){return d.a},
-$S:325}
-B.bfe.prototype={
-$1(d){return!d.a},
-$S:325}
-B.bff.prototype={
-$1(d){return"\u2022 "+d.b},
-$S:867}
-B.bda.prototype={
-$3(d,e,f){var w=this.a,v=w.an(e,!0)
-if(v==null)v=$.c().a===D.b?w.am(f,!0):null
-if(v!=null)this.b.push(new A.d(d,v))},
-$S:868}
-B.bd7.prototype={
-$2(d,e){return e.b.c-d.b.c},
+v=$.d().a===D.b?v:w}return v},
 $S:869}
-B.bd8.prototype={
+C.bg3.prototype={
+$1(d){return d.a},
+$S:197}
+C.bg4.prototype={
+$1(d){return!d.a},
+$S:197}
+C.bg5.prototype={
+$1(d){return"\u2022 "+d.b},
+$S:871}
+C.bdY.prototype={
+$3(d,e,f){var w=this.a,v=w.a6(e,!0)
+if(v==null)v=$.d().a===D.b?w.a3(f,!0):null
+if(v!=null)this.b.push(new A.c(d,v))},
+$S:872}
+C.bdV.prototype={
+$2(d,e){return e.b.c-d.b.c},
+$S:873}
+C.bdW.prototype={
 $1(d){return d.a===this.a.a},
 $S:z+2}
-B.bd9.prototype={
+C.bdX.prototype={
 $2(d,e){return d.d-e.d},
-$S:z+9}
-B.baP.prototype={
+$S:z+10}
+C.bbd.prototype={
 $1(d){return d.a==="sight_cang"},
 $S:11}
-B.bgd.prototype={
+C.bh3.prototype={
 $1(d){return d.a===this.a.a},
 $S:11}
-B.bgg.prototype={
-$1(d){var w,v=A.brR(this.a),u=A.cu(new A.D(v,new B.bgh(d),A.K(v).i("D<1>")))
+C.bh6.prototype={
+$1(d){var w,v=A.bsJ(this.a),u=A.cy(new A.C(v,new C.bh7(d),A.J(v).i("C<1>")))
 $label0$0:{v=null
 if(u!=null){v=u.b
 w=u.c
-v=D.c.P(A.a(($.c().a===D.b?w:v).split("\n"),x.s),"\n\n")
+v=D.c.L(A.a(($.d().a===D.b?w:v).split("\n"),x.s),"\n\n")
 break $label0$0}break $label0$0}return v},
-$S:870}
-B.bgh.prototype={
+$S:874}
+C.bh7.prototype={
 $1(d){return d.a===this.a},
-$S:871}
-B.bgf.prototype={
-$1(d){return d[0].toLowerCase()+D.d.bV(d,1)},
+$S:875}
+C.bh5.prototype={
+$1(d){return d[0].toLowerCase()+D.d.bT(d,1)},
 $S:20}
-B.bgb.prototype={
-$1(d){return new A.a0(d,new B.bgc(),A.K(d).i("a0<1,h>")).P(0,"\n")},
-$S:872}
-B.bgc.prototype={
+C.bh1.prototype={
+$1(d){return new A.a0(d,new C.bh2(),A.J(d).i("a0<1,h>")).L(0,"\n")},
+$S:205}
+C.bh2.prototype={
 $1(d){return"\u2022 "+d},
 $S:20}
-B.bgi.prototype={
+C.bh8.prototype={
 $2(d,e){var w=this.a,v="M\xecnh ch\u01b0a c\xf3 "+d+" c\u1ee7a "+w+"."
 w="I do not have "+e+" for "+w+" yet."
-return $.c().a===D.b?w:v},
-$S:165}
-B.bge.prototype={
+return $.d().a===D.b?w:v},
+$S:171}
+C.bh4.prototype={
 $1(d){var w=A.a7("h\u1ecfi|ask",!1,!1,!1)
 return w.b.test(d)},
 $S:8}
-B.baB.prototype={
-$2(d,e){return D.e.aI(d.b,e.b)},
-$S:117}
-B.bch.prototype={
+C.baZ.prototype={
+$2(d,e){return D.e.aH(d.b,e.b)},
+$S:108}
+C.bd5.prototype={
 $1(d){return d.b===this.a},
-$S:873}
-B.bci.prototype={
+$S:876}
+C.bd6.prototype={
 $1(d){var w
-if(!C.aO0.n(0,d)){w=this.a
-w=w.an(d,!1)!=null||w.am(d,!0)!=null}else w=!1
+if(!B.aSM.n(0,d)){w=this.a
+w=w.a6(d,!1)!=null||w.a3(d,!0)!=null}else w=!1
 return w},
 $S:8}
-B.bcj.prototype={
+C.bd7.prototype={
 $1(d){var w=this.a
 w=w==null?null:w.b
 return d.a===w},
 $S:11}
-B.bck.prototype={
-$1(d){return"\u2022 "+d.b+": "+A.aY(d.a)},
-$S:314}
-B.bcl.prototype={
-$1(d){return"\u2022 "+d.b+": "+A.aY(d.a)},
-$S:314}
-B.bfH.prototype={
+C.bd8.prototype={
+$1(d){return"\u2022 "+d.b+": "+A.aW(d.a)},
+$S:195}
+C.bd9.prototype={
+$1(d){return"\u2022 "+d.b+": "+A.aW(d.a)},
+$S:195}
+C.bgx.prototype={
 $1(d){return d.a===this.a.ge0().h(0,"point")},
 $S:11}
-B.baX.prototype={
+C.bbl.prototype={
 $1(d){var w,v=this.a
 $label0$0:{if(v>=4&&v<=8){w="M\xf9a h\xe8 du l\u1ecbch"
 break $label0$0}if(v>=9&&v<=11){w="M\xf9a gi\xf3"
 break $label0$0}w="M\xf9a bi\u1ec3n \u0111\u1ed9ng"
 break $label0$0}return d.a===w},
 $S:z+5}
-B.bfL.prototype={
-$1(d){return d!=="may"&&d!=="march"&&this.a.am(d,!0)!=null},
+C.bgB.prototype={
+$1(d){return d!=="may"&&d!=="march"&&this.a.a3(d,!0)!=null},
 $S:8}
-B.bfM.prototype={
-$1(d){return d[0].toUpperCase()+D.d.bV(d,1)},
+C.bgC.prototype={
+$1(d){return d[0].toUpperCase()+D.d.bT(d,1)},
 $S:20}
-B.akq.prototype={
+C.akJ.prototype={
 $0(){var w=0,v=A.w(x.h),u
 var $async$$0=A.x(function(d,e){if(d===1)return A.t(e,v)
 while(true)switch(w){case 0:w=3
-return A.k(A.zI(),$async$$0)
+return A.l(A.zP(),$async$$0)
 case 3:u=e.a
 w=1
 break
 case 1:return A.u(u,v)}})
 return A.v($async$$0,v)},
-$S:875}
-B.akm.prototype={
+$S:878}
+C.akF.prototype={
 $1(d){var w=d.b
 return w!=null&&w.Q!==D.dF},
 $S:z+2}
-B.akn.prototype={
-$1(d){return d.a===C.fp},
+C.akG.prototype={
+$1(d){return d.a===B.fu},
 $S:z+1}
-B.akp.prototype={
+C.akI.prototype={
 $1(d){var w
 if(this.a!=null){w=this.b
 w=w==null?null:w.a
-w=!(d.a==="sight_daobe"&&w!==C.qf||d.b==null||w==null||C.aP7.n(0,w))}else w=!0
+w=!(d.a==="sight_daobe"&&w!==B.qm||d.b==null||w==null||B.aTT.n(0,w))}else w=!0
 return w},
 $S:z+2}
-B.ake.prototype={
-$1(d){return d.ahq(this.a)},
+C.akx.prototype={
+$1(d){return d.ahs(this.a)},
 $S:z+6}
-B.akf.prototype={
-$1(d){var w=d.XM(this.a,!0)
-return d.c===C.eq?Math.min(w,2):w},
+C.aky.prototype={
+$1(d){var w=d.XP(this.a,!0)
+return d.c===B.er?Math.min(w,2):w},
 $S:z+6}
-B.akk.prototype={
-$1(d){return D.c.b7(this.a.w,new B.akl(d))},
-$S:z+11}
-B.akl.prototype={
+C.akD.prototype={
+$1(d){return D.c.b7(this.a.x,new C.akE(d))},
+$S:z+12}
+C.akE.prototype={
 $1(d){return d.a===this.a},
 $S:z+1}
-B.akh.prototype={
-$1(d){return this.a||!B.bnI(d.b)},
-$S:z+12}
-B.aki.prototype={
+C.akA.prototype={
+$1(d){return this.a||!C.boy(d.b)},
+$S:z+13}
+C.akB.prototype={
 $1(d){var w=d.a
-return w===C.fq||w===C.eX},
+return w===B.eY||w===B.eX},
 $S:z+1}
-B.akj.prototype={
-$1(d){return d.a===C.bV},
+C.akC.prototype={
+$1(d){return d.a===B.bV},
 $S:z+1}
-B.ako.prototype={
+C.akH.prototype={
 $1(d){return d.a!=="sight_cang"},
 $S:z+2}
-B.akg.prototype={
+C.akz.prototype={
 $1(d){var w=this.a
 return d.c!=w.c&&d.a!==w.a},
-$S:z+13}
-B.aks.prototype={
+$S:z+14}
+C.akL.prototype={
 $0(){var w,v,u=this,t=u.b
 if(t.length!==0&&D.c.gX(t).c)t.pop()
 w=u.a
@@ -4820,865 +5908,1171 @@ t=u.f
 w.f=t==null||t.length===0?null:t
 w.T()},
 $S:0}
-B.bg9.prototype={
+C.bh_.prototype={
 $1(d){return d.d!==this.a.a},
-$S:z+15}
-B.bgj.prototype={
-$1(d){return D.c.b7(d,new B.bgk(this.a))},
-$S:80}
-B.bgk.prototype={
+$S:z+16}
+C.bh9.prototype={
+$1(d){return D.c.b7(d,new C.bha(this.a))},
+$S:77}
+C.bha.prototype={
 $1(d){return D.d.n(this.a," "+d+" ")},
 $S:8}
-B.bb5.prototype={
-$1(d){var w=d.gKq()
+C.bbw.prototype={
+$1(d){var w=d.gKr()
 if(w==null)w=this.a+1
 return w<=this.a},
 $S:7}
-B.bb6.prototype={
+C.bbx.prototype={
 $1(d){var w=d.x
-return!(w.length!==0&&!D.d.a6(w,"["))},
+return!(w.length!==0&&!D.d.a7(w,"["))},
 $S:7}
-B.bb7.prototype={
-$1(d){var w,v,u=A.aY(d.b),t=A.aY(d.d),s=d.x
-if(s.length!==0&&!D.d.a6(s,"["))s=A.k7(s)
-else s=$.c().a===D.b?"Price unavailable":"Ch\u01b0a c\xf3 th\xf4ng tin gi\xe1"
+C.bby.prototype={
+$1(d){var w,v,u=A.aW(d.b),t=A.aW(d.d),s=d.x
+if(s.length!==0&&!D.d.a7(s,"["))s=A.kc(s)
+else s=$.d().a===D.b?"Price unavailable":"Ch\u01b0a c\xf3 th\xf4ng tin gi\xe1"
 w=d.f
-if(w.length!==0&&!D.d.a6(w,"["))w=", "+($.c().a===D.b?"phone":"\u0110T")+" "+w
+if(w.length!==0&&!D.d.a7(w,"["))w=", "+($.d().a===D.b?"phone":"\u0110T")+" "+w
 else w=""
-if(d.ho(new A.an(Date.now(),0,!1))===D.i8){v=d.ho(new A.an(Date.now(),0,!1))
+if(d.h9(new A.ak(Date.now(),0,!1))===D.ic){v=d.h9(new A.ak(Date.now(),0,!1))
 v.toString
-v=". "+A.GK(v,"stay")}else v=""
+v=". "+A.GU(v,"stay")}else v=""
 return"\u2022 "+u+" ("+t+")\n  "+s+w+v},
-$S:38}
-B.bat.prototype={
+$S:39}
+C.baR.prototype={
 $1(d){var w
 if(this.a){w=d.c
 w=w==="sight"||w==="service"}else w=!0
 return w},
 $S:11}
-B.bau.prototype={
-$1(d){return B.buS(d).b7(0,new B.bas(this.a))},
+C.baS.prototype={
+$1(d){return C.bvO(d).b7(0,new C.baQ(this.a))},
 $S:11}
-B.bas.prototype={
+C.baQ.prototype={
 $1(d){return D.d.n(this.a," "+d+" ")},
 $S:8}
-B.bav.prototype={
-$2(d,e){return D.e.aI(d.b,e.b)},
-$S:117}
-B.baw.prototype={
+C.baT.prototype={
+$2(d,e){return D.e.aH(d.b,e.b)},
+$S:108}
+C.baU.prototype={
 $1(d){var w
 if(d.c==="eat"){w=d.f
-w=w.length!==0&&!D.d.a6(w,"[")&&d.ho(new A.an(Date.now(),0,!1))!==D.ea}else w=!1
+w=w.length!==0&&!D.d.a7(w,"[")&&d.h9(new A.ak(Date.now(),0,!1))!==D.dK}else w=!1
 return w},
 $S:7}
-B.bax.prototype={
-$1(d){return"\u2022 "+d.a.gdl()+": "+A.i2(d.b)},
-$S:294}
-B.bay.prototype={
-$1(d){var w=A.aY(d.b),v=A.aY(d.d),u=$.c().a===D.b?"phone":"\u0110T"
+C.baV.prototype={
+$1(d){return"\u2022 "+d.a.gdm()+": "+A.i6(d.b)},
+$S:217}
+C.baW.prototype={
+$1(d){var w=A.aW(d.b),v=A.aW(d.d),u=$.d().a===D.b?"phone":"\u0110T"
 return"\u2022 "+w+" ("+v+"), "+u+" "+d.f},
-$S:38}
-B.baz.prototype={
-$2(d,e){return D.e.aI(d.b,e.b)},
-$S:117}
-B.baA.prototype={
-$1(d){return"\u2022 "+d.a.gdl()+": "+A.i2(d.b)},
-$S:294}
-B.aJP.prototype={
+$S:39}
+C.baX.prototype={
+$2(d,e){return D.e.aH(d.b,e.b)},
+$S:108}
+C.baY.prototype={
+$1(d){return"\u2022 "+d.a.gdm()+": "+A.i6(d.b)},
+$S:217}
+C.aK8.prototype={
 $1(d){var w,v,u,t,s,r,q
-for(w=this.a,v=w.length,u=0;u<v;){t=A.cu(d.wj(0,w,u))
+for(w=this.a,v=w.length,u=0;u<v;){t=A.cy(d.wl(0,w,u))
 if(t==null)return null
 s=t.b
 r=s[1]
 r.toString
-q=A.hA(r,null)
-if(q==null){r=C.oH.h(0,r)
+q=A.h3(r,null)
+if(q==null){r=B.oN.h(0,r)
 r.toString}else r=q
-if(r===1){r=$.byX()
+if(r===1){r=$.bzX()
 q=D.d.S(w,0,s.index+1)
 r=r.b.test(q)}else r=!1
 if(!r)return t
 u=s.index+1}return null},
-$S:877}
-B.bbe.prototype={
+$S:880}
+C.bbF.prototype={
 $2(d,e){return d.a-e.a},
-$S:z+16}
-B.bbf.prototype={
-$1(d){return d.b===C.iZ},
 $S:z+17}
-B.bgm.prototype={
-$5$asked$on$price(d,e,f,g,h){var w,v,u,t,s=this,r=s.b,q=D.c.or(r,new B.bgn(d))
-if(q>=0){w=r[q].aVn(e)
+C.bbG.prototype={
+$1(d){return d.b===B.j2},
+$S:z+18}
+C.bhc.prototype={
+$5$asked$on$price(d,e,f,g,h){var w,v,u,t,s=this,r=s.b,q=D.c.nc(r,new C.bhd(d))
+if(q>=0){w=r[q].aVq(e)
 v=r[q]
 u=v.c||h
 t=v.d||f
 v=v.f
-r[q]=w.aOV(t,u,v==null?g:v)}else{w=h||s.a.a
-r.push(new B.n0(d,e,w,f||s.a.a,!1,g))
+r[q]=w.aOY(t,u,v==null?g:v)}else{w=h||s.a.a
+r.push(new C.lR(d,e,w,f||s.a.a,!1,g))
 s.a.a=!1}},
 $4$asked$price(d,e,f,g){return this.$5$asked$on$price(d,e,f,null,g)},
-$S:z+18}
-B.bgn.prototype={
+$S:z+19}
+C.bhd.prototype={
 $1(d){return d.a===this.a},
 $S:z+1}
-B.bgo.prototype={
+C.bhe.prototype={
 $1(d){var w=d.a
-return w===C.bV||w===C.cu},
+return w===B.bV||w===B.cu},
 $S:z+1}
-B.bgp.prototype={
+C.bhf.prototype={
 $1(d){var w=d.a
-return w===C.bV||w===C.cu},
+return w===B.bV||w===B.cu},
 $S:z+1}
-B.bgq.prototype={
+C.bhg.prototype={
 $1(d){var w=d.a
 return w==="sight_daobe"||w==="sight_cang"},
 $S:z+2}
-B.bgr.prototype={
+C.bhh.prototype={
 $1(d){var w=d.a
-return w!==C.lc&&w!==C.j_&&w!==C.eX},
+return w!==B.lg&&w!==B.j3&&w!==B.eX},
 $S:z+1}
-B.aAO.prototype={
-$1(d){return A.ft(d)!==d},
+C.aB7.prototype={
+$1(d){return A.fg(d)!==d},
 $S:8}
-B.aAP.prototype={
+C.aB8.prototype={
 $1(d){return d.b!==this.a.c[d.a]},
-$S:208}
-B.bcg.prototype={
+$S:297}
+C.bd4.prototype={
 $2(d,e){return d<e?d:e},
-$S:40}
-B.bcY.prototype={
+$S:42}
+C.bdL.prototype={
 $0(){this.a.a=!0
 return this.b.a},
-$S:36}
-B.aPM.prototype={
+$S:38}
+C.aQ5.prototype={
 $0(){},
 $S:0}
-B.aPO.prototype={
-$1(d){var w=this.a,v=$.al.aD$.x.h(0,w.w),u=w.c
+C.aQ7.prototype={
+$1(d){var w=this.a,v=$.am.aD$.x.h(0,w.w),u=w.c
 if(u==null)return
-if(v==null||v.e==null)return w.a5S()
-if(!this.b){w=A.bz(u,D.fI)
+if(v==null||v.e==null)return w.a5U()
+if(!this.b){w=A.bC(u,D.fM)
 w=w==null?null:w.ax
 w=w===!0}else w=!0
-A.MX(v,0,D.hC,D.eg,w?D.W:D.cE)},
+A.N5(v,0,D.hG,D.eg,w?D.W:D.cE)},
 $S:3}
-B.aPN.prototype={
+C.aQ6.prototype={
 $1(d){var w=this.a.e,v=w.f
-if(v.length!==0){v=D.c.gbU(v).Q
+if(v.length!==0){v=D.c.gbS(v).Q
 v.toString
-w.jD(v,D.eg,D.cE)}},
+w.jH(v,D.eg,D.cE)}},
 $S:3}
-B.aPQ.prototype={
-$0(){var w=this.a,v=A.ab(w).c
+C.aQ9.prototype={
+$0(){var w=this.a,v=A.ac(w).c
 v===$&&A.b()
-if(v.eE()){w=A.ab(w).c
+if(v.eE()){w=A.ac(w).c
 w===$&&A.b()
 w.bc(null)
-w=null}else w=A.ab(w).dM("/home",null)
+w=null}else w=A.ac(w).dN("/home",null)
 return w},
 $S:0}
-B.aPR.prototype={
+C.aQa.prototype={
 $1(d){return d.c},
-$S:z+20}
-B.aPP.prototype={
-$0(){return this.a.R2(this.b)},
+$S:z+21}
+C.aQ8.prototype={
+$0(){return this.a.R5(this.b)},
 $S:0}
-B.aPL.prototype={
+C.aQ4.prototype={
 $0(){var w=this.a
-return w.R2(w.d.a.a)},
+return w.R5(w.d.a.a)},
 $S:0}
-B.b7q.prototype={
-$2(d,e){return A.a3(A.a_g(3,new B.b7p(this.a),!0,x.l),D.n,D.f,D.a_,0)},
-$S:878}
-B.b7p.prototype={
+C.b7K.prototype={
+$2(d,e){return A.a4(A.a_s(3,new C.b7J(this.a),!0,x.j),D.n,D.f,D.a_,0)},
+$S:881}
+C.b7J.prototype={
 $1(d){var w,v=null,u=this.a.d
 u===$&&A.b()
 u=u.x
 u===$&&A.b()
 w=D.e.cd(D.e.Y(u-d*0.2,1),0,1)
 u=D.e.cd(w<0.5?w*2:(1-w)*2,0,1)
-return new A.P(D.za,A.CX(A.a8(v,v,D.l,v,v,new A.ar(D.x,v,v,A.aS(4),v,v,D.w),v,7,v,v,v,v,v,7),0.3+0.7*u),v)},
-$S:879}
-B.aCo.prototype={
-$1(d){return C.Mx.n(0,d.b)},
-$S:880}
-B.aCp.prototype={
-$0(){return H.bwI(this.a,this.b)},
+return new A.P(D.zw,A.D6(A.a8(v,v,D.l,v,v,new A.as(D.x,v,v,A.aT(4),v,v,D.w),v,7,v,v,v,v,v,7),0.3+0.7*u),v)},
+$S:882}
+C.aCI.prototype={
+$1(d){return B.N9.n(0,d.b)},
+$S:883}
+C.aCJ.prototype={
+$0(){return I.bxH(this.a,this.b)},
 $S:0}
-B.aCq.prototype={
-$0(){return A.lF(this.a,this.b.b)},
+C.aCK.prototype={
+$0(){return A.lL(this.a,this.b.b)},
 $S:0}
-B.ba0.prototype={
+C.ban.prototype={
 $1(d){var w=d.h(0,0)
 w.toString
-return A.bt(w," ","\xa0")},
-$S:15}
-B.ba1.prototype={
+return A.bv(w," ","\xa0")},
+$S:16}
+C.bao.prototype={
 $1(d){return A.j(d.h(0,1))+"\xa0/\xa0"},
-$S:15};(function aliases(){var w=B.Vl.prototype
-w.anP=w.l})();(function installTearOffs(){var w=a._static_1,v=a.installStaticTearOff,u=a._instance_1u,t=a._instance_0u
-w(B,"bPv","bMQ",0)
-w(B,"bPw","bRe",0)
-w(B,"bl6","bRR",21)
-v(B,"bvG",0,null,["$3$loadFerry$loadWeather$now","$0"],["bnH",function(){return B.bnH(null,null,A.mP())}],22,0)
-u(B.B9.prototype,"gar_","ar0",10)
-var s
-t(s=B.I0.prototype,"gcL","l",3)
-t(s,"ga3y","Gv",14)
-t(s=B.Pm.prototype,"ga_E","aqZ",3)
-u(s,"gaI3","R2",19)
-t(s,"gaCz","aCA",3)})();(function inheritance(){var w=a.mixinHard,v=a.inheritMany,u=a.inherit
-v(A.iB,[B.bel,B.bgE,B.bgC,B.bgD,B.bgF,B.bgA,B.bgB,B.bbZ,B.bc_,B.bc0,B.ba6,B.bbg,B.baY,B.baZ,B.bgK,B.bgL,B.bgY,B.bcv,B.bcw,B.bbc,B.bcx,B.bcz,B.bdr,B.bds,B.b9M,B.b9L,B.b8Q,B.b98,B.b99,B.b9b,B.b8L,B.b9c,B.b9d,B.b8R,B.b8J,B.b8K,B.b8S,B.b8I,B.b8T,B.b8W,B.b8X,B.bdH,B.bdS,B.baC,B.bap,B.bh_,B.bcG,B.bcH,B.bcO,B.bcI,B.bcJ,B.bcK,B.bcL,B.bcM,B.bcN,B.bfh,B.bfi,B.bfj,B.bfk,B.bfl,B.bfn,B.bfq,B.bfr,B.bfp,B.bgR,B.bgS,B.bd0,B.bfa,B.bfb,B.bfc,B.bfd,B.bfe,B.bff,B.bda,B.bd8,B.baP,B.bgd,B.bgg,B.bgh,B.bgf,B.bgb,B.bgc,B.bge,B.bch,B.bci,B.bcj,B.bck,B.bcl,B.bfH,B.baX,B.bfL,B.bfM,B.akm,B.akn,B.akp,B.ake,B.akf,B.akk,B.akl,B.akh,B.aki,B.akj,B.ako,B.akg,B.bg9,B.bgj,B.bgk,B.bb5,B.bb6,B.bb7,B.bat,B.bau,B.bas,B.baw,B.bax,B.bay,B.baA,B.aJP,B.bbf,B.bgm,B.bgn,B.bgo,B.bgp,B.bgq,B.bgr,B.aAO,B.aAP,B.aPO,B.aPN,B.aPR,B.b7p,B.aCo,B.ba0,B.ba1])
-v(A.E,[B.hT,B.kD,B.akc,B.dJ,B.kr,B.c8,B.pW,B.B9,B.my,B.n0,B.nw])
-v(A.lN,[B.bb4,B.ba5,B.bbd,B.bcy,B.bcA,B.akd,B.bfg,B.bfm,B.bfo,B.bd7,B.bd9,B.bgi,B.baB,B.bav,B.baz,B.bbe,B.bcg,B.b7q])
-v(A.pl,[B.kl,B.ni,B.i7,B.f5])
-v(A.lM,[B.b8O,B.b8P,B.b90,B.b97,B.b9a,B.b8U,B.b8V,B.akq,B.aks,B.bcY,B.aPM,B.aPQ,B.aPP,B.aPL,B.aCp,B.aCq])
-u(B.I0,A.hL)
-v(A.Q,[B.wA,B.U6])
-v(A.U,[B.Pm,B.Vl])
-u(B.af_,B.Vl)
-v(A.V,[B.B_,B.a25,B.Ae])
-w(B.Vl,A.hW)})()
-A.rX(b.typeUniverse,JSON.parse('{"I0":{"ai":[]},"wA":{"Q":[],"e":[]},"U6":{"Q":[],"e":[]},"Pm":{"U":["wA"]},"af_":{"U":["U6"]},"Ae":{"V":[],"e":[]},"B_":{"V":[],"e":[]},"a25":{"V":[],"e":[]}}'))
-var y={T:"C\u1ea3ng Sa K\u1ef3 \u0111ang b\xe1o kh\xf4ng xu\u1ea5t t\xe0u. Ca n\xf4 sang \u0110\u1ea3o B\xe9 c\xf3 th\u1ec3 c\u0169ng ngh\u1ec9, b\u1ea1n h\u1ecfi \u1edf b\u1ebfn tr\u01b0\u1edbc.",J:"C\u1ea7n ki\u1ec3m tra l\u1ea1i v\u1edbi c\u1ea3ng Sa K\u1ef3 tr\u01b0\u1edbc khi \u0111i: 0255 3626 431.",b:"I do not have information about this yet. Try asking about ferry times, sights, food, stays, rentals, tours or emergency numbers.",D:"M\xecnh ch\u01b0a c\xf3 th\xf4ng tin v\u1ec1 c\xe2u h\u1ecfi n\xe0y. B\u1ea1n th\u1eed h\u1ecfi v\u1ec1 l\u1ecbch t\xe0u, \u0111i\u1ec3m \u0111\u1ebfn, qu\xe1n \u0103n, ch\u1ed7 \u1edf, thu\xea xe, tour ho\u1eb7c s\u1ed1 kh\u1ea9n c\u1ea5p.",n:"Please check with Sa K\u1ef3 port before you travel: 0255 3626 431.",V:"Prices are a guide, please call to check first.",m:"Sa K\u1ef3 port says there are no ferries now. The boat to \u0110\u1ea3o B\xe9 may have stopped too, so ask at the pier first.",u:"an to\xe0n|say s\xf3ng|\xe1o phao|nguy hi\u1ec3m|s\u1ed1t|b\u1ecb \u1ed1m|b\u1ecb \u0111au|\u0111au b\u1ee5ng|\u0111au \u0111\u1ea7u|b\u1ecb th\u01b0\u01a1ng|ng\u1ed9 \u0111\u1ed9c",Q:"b\u1eb1ng g\xec|c\xe1ch n\xe0o|ki\u1ec3u g\xec|\u0111i ki\u1ec3u g\xec|\u0111i th\u1ebf n\xe0o|\u0111i nh\u01b0 th\u1ebf n\xe0o|\u0111i sao|l\xe0m sao|\u0111\u01b0\u1eddng \u0111i|ph\u01b0\u01a1ng ti\u1ec7n|ph\u01b0\u01a1ng ti\u1ec7n g\xec|di chuy\u1ec3n|t\u1eeb \u0111\xe2u|b\u1ebfn n\xe0o|c\u1ea3ng n\xe0o|\u0111i t\u1eeb|\u1edf \u0111\xe2u",E:"gi\xe1|gi\xe1 v\xe9|bao nhi\xeau ti\u1ec1n|nhi\xeau ti\u1ec1n|m\u1ea5y ti\u1ec1n|bao nhi\xeau|chi ph\xed|ti\u1ec1n v\xe9|t\u1ed1n|h\u1ebft bao nhi\xeau|gi\xe1 c\u1ea3|nhi\xeau",y:"how do i get|how to get|how can i get|get to|get there|how do we get|leave from|where from|from where|which pier|where",I:"how much|price|prices|cost|costs|fare|fares|rate|rates",N:"how|what|when|where|which|can|could|is|are|do|does|should|find|recommend|any",Z:"kh\xf4ng|\u0111\u01b0\u1ee3c kh\xf4ng|bao nhi\xeau|\u0111\xe2u|t\u1eeb \u0111\xe2u|\u1edf \u0111\xe2u|m\u1ea5y gi\u1edd|m\u1ea5y|th\u1ebf n\xe0o|nh\u01b0 th\u1ebf n\xe0o|ra sao|bao l\xe2u|bao xa|b\u1eb1ng g\xec|c\xe1ch n\xe0o|ki\u1ec3u g\xec|g\xec|n\xe0o|sao|khi n\xe0o|c\xf3 n\xean|n\xean|ch\u1ec9|h\u1ecfi|g\u1ee3i \xfd|t\xecm",A:"safe|safety|seasick|life jacket|dangerous|fever|sick|hurt|injured"}
+$S:16};(function aliases(){var w=C.Vu.prototype
+w.anR=w.l})();(function installTearOffs(){var w=a._static_0,v=a._static_1,u=a.installStaticTearOff,t=a._instance_1u,s=a._instance_0u
+w(C,"bSq","bGn",22)
+v(C,"bQH","bNW",0)
+v(C,"bQI","bSr",0)
+v(C,"blX","bT5",23)
+u(C,"bwE",0,null,["$4$loadFerry$loadNews$loadWeather$now","$0"],["box",function(){return C.box(null,null,null,A.mW())}],24,0)
+t(C.Bj.prototype,"gar1","ar2",11)
+var r
+s(r=C.I9.prototype,"gcN","l",3)
+s(r,"ga3A","Gw",15)
+s(r=C.Pv.prototype,"ga_H","ar0",3)
+t(r,"gaI6","R5",20)
+s(r,"gaCC","aCD",3)})();(function inheritance(){var w=a.mixinHard,v=a.inheritMany,u=a.inherit
+v(A.iF,[C.bfb,C.bht,C.bhr,C.bhs,C.bhu,C.bhp,C.bhq,C.ba9,C.baa,C.bb_,C.bcN,C.bcO,C.bcP,C.bau,C.bbH,C.bbm,C.bbn,C.bhA,C.bhB,C.bhP,C.bdi,C.bdj,C.bbD,C.bdk,C.bdm,C.bee,C.bef,C.ba6,C.ba5,C.b9a,C.b9t,C.b9u,C.b9w,C.b95,C.b9x,C.b9y,C.b9b,C.b93,C.b94,C.b9c,C.b92,C.b9d,C.b9g,C.b9h,C.beu,C.bc7,C.bbO,C.bbM,C.bc5,C.bf_,C.beF,C.bb0,C.baN,C.bhR,C.bdt,C.bdu,C.bdB,C.bdv,C.bdw,C.bdx,C.bdy,C.bdz,C.bdA,C.bg7,C.bg8,C.bg9,C.bga,C.bgb,C.bgd,C.bgg,C.bgh,C.bgf,C.bhI,C.bhJ,C.bdO,C.bg0,C.bg1,C.bg2,C.bg3,C.bg4,C.bg5,C.bdY,C.bdW,C.bbd,C.bh3,C.bh6,C.bh7,C.bh5,C.bh1,C.bh2,C.bh4,C.bd5,C.bd6,C.bd7,C.bd8,C.bd9,C.bgx,C.bbl,C.bgB,C.bgC,C.akF,C.akG,C.akI,C.akx,C.aky,C.akD,C.akE,C.akA,C.akB,C.akC,C.akH,C.akz,C.bh_,C.bh9,C.bha,C.bbw,C.bbx,C.bby,C.baR,C.baS,C.baQ,C.baU,C.baV,C.baW,C.baY,C.aK8,C.bbG,C.bhc,C.bhd,C.bhe,C.bhf,C.bhg,C.bhh,C.aB7,C.aB8,C.aQ7,C.aQ6,C.aQa,C.b7J,C.aCI,C.ban,C.bao])
+v(A.B,[C.jM,C.hX,C.kI,C.akv,C.dK,C.kw,C.bH,C.q2,C.Bj,C.mF,C.lR,C.nC])
+v(A.lU,[C.asQ,C.b98,C.b99,C.b9l,C.b9s,C.b9v,C.b9e,C.b9f,C.bbN,C.bbP,C.bc_,C.bc0,C.bc1,C.bc2,C.bc3,C.bc4,C.bc6,C.bbQ,C.bbR,C.bbS,C.bbT,C.bbU,C.bbV,C.bbW,C.bbX,C.bbY,C.bbZ,C.akJ,C.akL,C.bdL,C.aQ5,C.aQ9,C.aQ8,C.aQ4,C.aCJ,C.aCK])
+v(A.lV,[C.bhH,C.bbv,C.bat,C.bbE,C.bdl,C.bdn,C.akw,C.beZ,C.bg6,C.bgc,C.bge,C.bdV,C.bdX,C.bh8,C.baZ,C.baT,C.baX,C.bbF,C.bd4,C.b7K])
+v(A.pr,[C.kq,C.no,C.ib,C.f7])
+u(C.I9,A.hP)
+v(A.Q,[C.wH,C.Uf])
+v(A.U,[C.Pv,C.Vu])
+u(C.aff,C.Vu)
+v(A.V,[C.B9,C.a2h,C.Al])
+w(C.Vu,A.i_)})()
+A.t3(b.typeUniverse,JSON.parse('{"I9":{"aj":[]},"wH":{"Q":[],"e":[]},"Uf":{"Q":[],"e":[]},"Pv":{"U":["wH"]},"aff":{"U":["Uf"]},"Al":{"V":[],"e":[]},"B9":{"V":[],"e":[]},"a2h":{"V":[],"e":[]}}'))
+var y={f:"C\xf3 n\u0103m ng\xe0y l\u1ec5 d\u1eddi v\xe0i h\xf4m, n\xean h\u1ecfi tr\u01b0\u1edbc khi \u0111\u1eb7t v\xe9.",O:"C\xf3. Ch\u1ea1y xe m\xe1y ph\u1ea3i c\xf3 gi\u1ea5y ph\xe9p l\xe1i xe h\u1ee3p v\u1edbi lo\u1ea1i xe v\xe0 \u0111\u1ed9i m\u0169 b\u1ea3o hi\u1ec3m. \u0110\xe3 u\u1ed1ng r\u01b0\u1ee3u bia th\xec kh\xf4ng l\xe1i.\n\nKh\xf4ng c\xf3 b\u1eb1ng th\xec \u0111i xe \u0111i\u1ec7n c\xf3 t\xe0i x\u1ebf, ho\u1eb7c xe \xf4m \u1edf c\u1ed5ng c\u1ea3ng.",T:"C\u1ea3ng Sa K\u1ef3 \u0111ang b\xe1o kh\xf4ng xu\u1ea5t t\xe0u. Ca n\xf4 sang \u0110\u1ea3o B\xe9 c\xf3 th\u1ec3 c\u0169ng ngh\u1ec9, b\u1ea1n h\u1ecfi \u1edf b\u1ebfn tr\u01b0\u1edbc.",J:"C\u1ea7n ki\u1ec3m tra l\u1ea1i v\u1edbi c\u1ea3ng Sa K\u1ef3 tr\u01b0\u1edbc khi \u0111i: 0255 3626 431.",b:"I do not have information about this yet. Try asking about ferry times, sights, food, stays, rentals, tours or emergency numbers.",L:"I only know the titles, not the articles. The pages are in Vietnamese.",D:"M\xecnh ch\u01b0a c\xf3 th\xf4ng tin v\u1ec1 c\xe2u h\u1ecfi n\xe0y. B\u1ea1n th\u1eed h\u1ecfi v\u1ec1 l\u1ecbch t\xe0u, \u0111i\u1ec3m \u0111\u1ebfn, qu\xe1n \u0103n, ch\u1ed7 \u1edf, thu\xea xe, tour ho\u1eb7c s\u1ed1 kh\u1ea9n c\u1ea5p.",t:"M\xecnh ch\u1ec9 bi\u1ebft t\xean b\xe0i, ch\u01b0a \u0111\u1ecdc n\u1ed9i dung. B\u1ea5m n\xfat \u0111\u1ec3 xem b\xe0i g\u1ed1c.",n:"Please check with Sa K\u1ef3 port before you travel: 0255 3626 431.",V:"Prices are a guide, please call to check first.",m:"Sa K\u1ef3 port says there are no ferries now. The boat to \u0110\u1ea3o B\xe9 may have stopped too, so ask at the pier first.",Q:"Some years the dates move by a few days, so ask before you buy tickets.",u:"an to\xe0n|say s\xf3ng|\xe1o phao|nguy hi\u1ec3m|s\u1ed1t|b\u1ecb \u1ed1m|b\u1ecb \u0111au|\u0111au b\u1ee5ng|\u0111au \u0111\u1ea7u|b\u1ecb th\u01b0\u01a1ng|ng\u1ed9 \u0111\u1ed9c",g:"b\u1eb1ng g\xec|c\xe1ch n\xe0o|ki\u1ec3u g\xec|\u0111i ki\u1ec3u g\xec|\u0111i th\u1ebf n\xe0o|\u0111i nh\u01b0 th\u1ebf n\xe0o|\u0111i sao|l\xe0m sao|\u0111\u01b0\u1eddng \u0111i|ph\u01b0\u01a1ng ti\u1ec7n|ph\u01b0\u01a1ng ti\u1ec7n g\xec|di chuy\u1ec3n|t\u1eeb \u0111\xe2u|b\u1ebfn n\xe0o|c\u1ea3ng n\xe0o|\u0111i t\u1eeb|\u1edf \u0111\xe2u",G:"festival|festivals|event|events|ceremony|ceremonies",E:"gi\xe1|gi\xe1 v\xe9|bao nhi\xeau ti\u1ec1n|nhi\xeau ti\u1ec1n|m\u1ea5y ti\u1ec1n|bao nhi\xeau|chi ph\xed|ti\u1ec1n v\xe9|t\u1ed1n|h\u1ebft bao nhi\xeau|gi\xe1 c\u1ea3|nhi\xeau",y:"how do i get|how to get|how can i get|get to|get there|how do we get|leave from|where from|from where|which pier|where",I:"how much|price|prices|cost|costs|fare|fares|rate|rates",N:"how|what|when|where|which|can|could|is|are|do|does|should|find|recommend|any",R:"khao le|hoang sa ceremony|hoang sa festival|hoang sa soldiers",v:"khao l\u1ec1|khao l\u1ec1 th\u1ebf l\xednh|l\u1ec5 khao l\u1ec1|l\u1ec5 ho\xe0ng sa|l\xednh ho\xe0ng sa",l:"khi n\xe0o|ng\xe0y n\xe0o|ng\xe0y m\u1ea5y|ng\xe0y bao nhi\xeau|bao gi\u1edd|m\u1ea5y h\xf4m n\u1eefa|m\u1ea5y ng\xe0y n\u1eefa|bao nhi\xeau ng\xe0y n\u1eefa|c\xf2n bao nhi\xeau ng\xe0y|c\xf2n m\u1ea5y ng\xe0y|bao l\xe2u n\u1eefa|r\u01a1i v\xe0o|th\xe1ng m\u1ea5y|th\xe1ng n\xe0o|h\xf4m n\xe0o|ng\xe0y d\u01b0\u01a1ng|d\u01b0\u01a1ng l\u1ecbch|l\xe0 ng\xe0y|m\xf9ng m\u1ea5y|l\xfac n\xe0o|th\u1ee9 m\u1ea5y|m\u1ea5y d\u01b0\u01a1ng",Z:"kh\xf4ng|\u0111\u01b0\u1ee3c kh\xf4ng|bao nhi\xeau|\u0111\xe2u|t\u1eeb \u0111\xe2u|\u1edf \u0111\xe2u|m\u1ea5y gi\u1edd|m\u1ea5y|th\u1ebf n\xe0o|nh\u01b0 th\u1ebf n\xe0o|ra sao|bao l\xe2u|bao xa|b\u1eb1ng g\xec|c\xe1ch n\xe0o|ki\u1ec3u g\xec|g\xec|n\xe0o|sao|khi n\xe0o|c\xf3 n\xean|n\xean|ch\u1ec9|h\u1ecfi|g\u1ee3i \xfd|t\xecm",A:"safe|safety|seasick|life jacket|dangerous|fever|sick|hurt|injured",c:"when|what day|what date|which day|which date|which month|date|dates|how many days|how long until|january|february|solar"}
 var x=(function rtii(){var w=A.a5
-return{Y:w("n0"),y:w("pW"),w:w("br<h,h>"),M:w("eI<h>"),q:w("b1<E?>"),O:w("r<n0>"),_:w("r<pW>"),G:w("r<om>"),o:w("r<jy>"),i:w("r<kr>"),z:w("r<xg>"),V:w("r<nf>"),b:w("r<dJ>"),I:w("r<N<l>>"),m:w("r<f5>"),x:w("r<c3>"),t:w("r<nw>"),v:w("r<+(b8,H)>"),c:w("r<+(h,+at,count,length(l,l,l))>"),n:w("r<+label,phone(h,h)>"),A:w("r<+(o,h)>"),K:w("r<+after,part(l,nw)>"),C:w("r<+after,section(l,hT)>"),R:w("r<+(l,f5)>"),u:w("r<+plain,weight,word(o,H,h)>"),P:w("r<+length,plain,words(l,N<h>,N<h>)>"),d:w("r<+en,label,labelEn,text,vi(h,h,h,h,h)>"),W:w("r<c8>"),E:w("r<hT>"),r:w("r<bp>"),s:w("r<h>"),p:w("r<e>"),a:w("r<Ae>"),X:w("r<l>"),T:w("r<+high,low(l,l)?>"),j:w("dJ"),f:w("bd<U<Q>>"),cS:w("ba"),B:w("b8"),bY:w("a0<hz,h>"),c4:w("a0<+en,label,labelEn,text,vi(h,h,h,h,h),h>"),bN:w("ii"),Q:w("f5"),g:w("iQ<+high,low(l,l)>"),J:w("c3"),ac:w("+(b8,H)"),bb:w("+label,phone(h,h)"),e:w("+(o,h)"),F:w("r1"),D:w("c8"),c9:w("hT"),k:w("ji"),N:w("h"),au:w("D<kr>"),as:w("D<c3>"),a5:w("D<+(o,h)>"),d4:w("D<hT>"),L:w("D<bp>"),U:w("D<h>"),l:w("e"),cu:w("Ae"),cB:w("mI"),az:w("fr<kD>"),aQ:w("fr<h>"),cb:w("H"),S:w("l"),bd:w("lf?"),Z:w("c8?"),h:w("pd?"),H:w("~")}})();(function constants(){var w=a.makeConstList
-C.wQ=new B.i7(0,"size")
-C.wR=new B.i7(1,"history")
-C.mh=new B.i7(10,"way")
-C.i5=new B.i7(11,"far")
-C.qf=new B.i7(12,"swim")
-C.qg=new B.i7(13,"road")
-C.wS=new B.i7(2,"legend")
-C.wT=new B.i7(3,"nature")
-C.qh=new B.i7(4,"see")
-C.wU=new B.i7(5,"when")
-C.qi=new B.i7(6,"open")
-C.mi=new B.i7(7,"fee")
-C.qj=new B.i7(8,"climb")
-C.qk=new B.i7(9,"where")
-C.wW=new B.B_(28,null)
-C.Qg=new B.B_(32,null)
-C.Qh=new B.B_(64,null)
-C.jc=new A.b2(18,18)
-C.x4=new A.cT(D.eZ,C.jc,C.jc,C.jc)
-C.RE=new A.cT(C.jc,C.jc,C.jc,D.eZ)
-C.Sm=new A.ar(D.m,null,null,C.RE,null,null,D.w)
-C.UB=new B.wA(null)
-C.Y7=new A.M(0,0,0,3)
-C.Z2=new A.M(16,0,0,0)
-C.Ze=new A.M(16,16,16,8)
-C.ZN=new A.M(40,0,0,12)
-C.b1r=new A.p(!0,D.m,null,null,null,null,14.5,null,null,null,null,null,1.5,null,null,null,null,null,null,null,null,null,null,null,null,null)
-C.b44=new A.af("\u2022",null,C.b1r,null,null,null,null,null,null,null,null)
-C.aVl=new A.bJ(16,null,C.b44,null)
-C.a04=new A.f4(!0,C.aVl,null)
-C.aB=new B.kl(0,"times")
-C.zA=new B.kl(1,"price")
-C.a0i=new B.kl(10,"parking")
-C.zB=new B.kl(11,"missed")
-C.a0j=new B.kl(2,"ride")
-C.a0k=new B.kl(3,"ticket")
-C.a0l=new B.kl(4,"change")
-C.a0m=new B.kl(5,"luggage")
-C.a0n=new B.kl(6,"pets")
-C.a0o=new B.kl(7,"kids")
-C.a0p=new B.kl(8,"early")
-C.zC=new B.kl(9,"access")
-C.Ak=new A.a6(57421,"Lucide","lucide_icons_flutter",!1)
-C.a2H=new A.a6(58610,"Lucide","lucide_icons_flutter",!1)
-C.a3X=new A.aq(C.a2H,20,D.j,null,null)
-C.a2I=new A.a6(58380,"Lucide","lucide_icons_flutter",!1)
-C.a4g=new A.aq(C.a2I,21,null,null,null)
-C.a61=new A.Cq(!1,!0,null)
-C.a71=A.a(w(["What should I pack?","Ch\xf9a Hang"]),x.s)
-C.a7_=A.a(w(["\u0110\u1ea3o r\u1ed9ng bao nhi\xeau?","L\xfd S\u01a1n \u1edf \u0111\xe2u?"]),x.s)
-C.a72=A.a(w(["How do I get to \u0110\u1ea3o B\xe9?","Cheapest room","Weather today"]),x.s)
-C.a7z=A.a(w(["Ch\xf9a Hang","Ho\xe0ng Sa fleet"]),x.s)
-C.AX=A.a(w(["What should I see on the island?","Where can I rent a motorbike?"]),x.s)
-C.a7F=A.a(w(["Answer in English"]),x.s)
-C.a7G=A.a(w(["how many days","what to do in one day","what to do in 1 day","what to do in 2 days","what to do in two days","day trip","itinerary","itineraries","sample plan","1 day","2 days","3 days","one day","two days","three days","days do i need"]),x.s)
-C.a87=A.a(w(["Cheapest room"]),x.s)
-C.a8a=A.a(w(["How do I buy a ferry ticket?","Luggage on the ferry"]),x.s)
-C.a8K=A.a(w(["Qu\xe1n \u0103n tr\xean \u0110\u1ea3o L\u1edbn","N\xean th\u1eed m\xf3n g\xec?"]),x.s)
-C.a8T=A.a(w(["\u0110i v\xf2ng \u0111\u1ea3o bao xa?","\u0110\u1ea3o c\xf3 bao nhi\xeau ng\u01b0\u1eddi?"]),x.s)
-C.B_=A.a(w(["/map?point=sight_cang"]),x.s)
-C.a9g=A.a(w(["How do I get to \u0110\u1ea3o B\xe9?"]),x.s)
-C.a9x=A.a(w(["Ferry times today","How do I buy a ferry ticket?","Luggage on the ferry"]),x.s)
-C.a9U=A.a(w(["M\xf9a n\xe0o \u0111\u1eb9p nh\u1ea5t?","L\u1ecbch t\xe0u h\xf4m nay"]),x.s)
-C.a9Y=A.a(w(["Gi\xe1 v\xe9 t\xe0u","H\xe0nh l\xfd l\xean t\xe0u","K\u1eb9t l\u1ea1i \u0111\u1ea3o th\xec sao?"]),x.s)
-C.aa0=A.a(w(["Ferry times today","Where can I rent a motorbike?"]),x.s)
-C.aa3=A.a(w(["Room prices","Ferry price"]),x.s)
-C.aag=A.a(w(["S\u1ed1 \u0111i\u1ec7n tho\u1ea1i c\u1ea3ng","S\u1ed1 kh\u1ea9n c\u1ea5p"]),x.s)
-C.aak=A.a(w(["Ho\xe0ng h\xf4n m\u1ea5y gi\u1edd?","\u0110i \u0111\xe2u tr\xean \u0111\u1ea3o?"]),x.s)
-C.aal=A.a(w(["Where is the market?","How do I know real L\xfd S\u01a1n garlic?"]),x.s)
-C.B3=A.a(w(["\u0110i \u0111\xe2u tr\xean \u0111\u1ea3o?","Thu\xea xe m\xe1y \u1edf \u0111\xe2u?"]),x.s)
-C.aaz=A.a(w(["Ph\xf2ng r\u1ebb nh\u1ea5t"]),x.s)
-C.B4=A.a(w(["\u0300","\u0301","\u0309","\u0303","\u0323"]),x.s)
-C.aaD=A.a(w(["How far around the island?","How many people live here?"]),x.s)
-C.aaG=A.a(w(["Places to stay","Where can I rent a motorbike?"]),x.s)
-C.aaJ=A.a(w(["M\xf9a n\xe0o \u0111\u1eb9p nh\u1ea5t?","Ch\u1ed7 \u1edf tr\xean \u0111\u1ea3o"]),x.s)
-C.B5=A.a(w(["What should I see on the island?","Ferry times today"]),x.s)
-C.aaT=A.a(w(["When is the best season?","Ferry times today"]),x.s)
-C.aaX=A.a(w(["Tour \u0110\u1ea3o B\xe9","Ch\u1ed7 \u1edf tr\xean \u0110\u1ea3o B\xe9","Th\u1eddi ti\u1ebft h\xf4m nay"]),x.s)
-C.ab0=A.a(w(["C\u1ea7n mang theo g\xec?","Ch\xf9a Hang"]),x.s)
-C.ab7=A.a(w(["S\u1ed1 kh\u1ea9n c\u1ea5p","Ch\u1ed7 \u1edf tr\xean \u0111\u1ea3o"]),x.s)
-C.ab8=A.a(w(["Ferry times today"]),x.s)
-C.abf=A.a(w(["th\u1eddi ti\u1ebft h\xf4m nay","th\u1eddi ti\u1ebft","tr\u1eddi h\xf4m nay","d\u1ef1 b\xe1o","d\u1ef1 b\xe1o th\u1eddi ti\u1ebft","nhi\u1ec7t \u0111\u1ed9","bao nhi\xeau \u0111\u1ed9","m\u1ea5y \u0111\u1ed9","tr\u1eddi th\u1ebf n\xe0o","tr\u1eddi sao","tr\u1eddi c\xf3 m\u01b0a","c\xf3 m\u01b0a kh\xf4ng","c\xf3 n\u1eafng kh\xf4ng","s\xf3ng cao","s\xf3ng l\u1edbn kh\xf4ng","gi\xf3 c\u1ea5p m\u1ea5y","gi\xf3 m\u1ea1nh kh\xf4ng","bi\u1ec3n \xeam kh\xf4ng","bi\u1ec3n c\xf3 \xeam","\xeam kh\xf4ng","s\xf3ng to kh\xf4ng","tr\u1eddi c\xf3 l\u1ea1nh","c\xf3 l\u1ea1nh kh\xf4ng","c\xf3 n\xf3ng kh\xf4ng","n\u1eafng kh\xf4ng","tr\u1eddi th\u1ebf"]),x.s)
-C.abj=A.a(w(["How do I get to \u0110\u1ea3o B\xe9?","Places to stay on \u0110\u1ea3o B\xe9"]),x.s)
-C.abm=A.a(w(["C\xe1ch d\xf9ng app","B\u1ea1n l\xe0 ai?"]),x.s)
-C.abA=A.a(w(["Where is the hospital?","How to use the app"]),x.s)
-C.abD=A.a(w(["When is the best season?","Places to stay"]),x.s)
-C.abU=A.a(w(["L\u1ecbch t\xe0u h\xf4m nay","Thu\xea xe m\xe1y \u1edf \u0111\xe2u?"]),x.s)
-C.B6=A.a(w(["Thu\xea xe m\xe1y \u1edf \u0111\xe2u?","\u0110i \u0111\xe2u tr\xean \u0111\u1ea3o?"]),x.s)
-C.abX=A.a(w(["C\xf3 xe \u0111i\u1ec7n kh\xf4ng?","B\u1ec7nh vi\u1ec7n \u1edf \u0111\xe2u?"]),x.s)
-C.abZ=A.a(w(["L\u1ec5 h\u1ed9i tr\xean \u0111\u1ea3o","\u0110\u1ed9i Ho\xe0ng Sa l\xe0 g\xec?"]),x.s)
-C.ac6=A.a(w(["Electric cart","Where is the hospital?"]),x.s)
-C.acc=A.a(w(["\u0110i \u0110\u1ea3o B\xe9 b\u1eb1ng g\xec?","L\xean l\u1ecbch 2 ng\xe0y 1 \u0111\xeam","T\xecm ch\u1ed7 \u1edf tr\xean \u0110\u1ea3o L\u1edbn"]),x.s)
-C.ace=A.a(w(["First time on L\xfd S\u01a1n","Ferry times today"]),x.s)
-C.acj=A.a(w(["Gi\xe1 ph\xf2ng","Gi\xe1 v\xe9 t\xe0u"]),x.s)
-C.acs=A.a(w(["Garlic fields","Where can I buy garlic?"]),x.s)
-C.acQ=A.a(w(["C\xe1ch d\xf9ng app","S\u1ed1 kh\u1ea9n c\u1ea5p"]),x.s)
-C.ad1=A.a(w(["How to use the app","Who made this app?"]),x.s)
-C.ad2=A.a(w(["Port phone number","Emergency numbers"]),x.s)
-C.ad3=A.a(w(["Th\u1eddi ti\u1ebft h\xf4m nay","\u0110i \u0110\u1ea3o B\xe9 b\u1eb1ng g\xec?"]),x.s)
-C.Ba=A.a(w(["Electric cart","Where can I rent a motorbike?"]),x.s)
-C.adA=A.a(w(["Snorkeling","What should I buy to take home?"]),x.s)
-C.adC=A.a(w(["L\u1ecbch t\xe0u h\xf4m nay","K\u1eb9t l\u1ea1i \u0111\u1ea3o th\xec sao?"]),x.s)
-C.Bd=A.a(w(["Ferry times today","What should I see on the island?","Emergency numbers"]),x.s)
-C.adN=A.a(w(["M\xf9a t\u1ecfi khi n\xe0o?","L\u1ec5 h\u1ed9i tr\xean \u0111\u1ea3o"]),x.s)
-C.adQ=A.a(w(["Mua t\u1ecfi \u1edf \u0111\xe2u?","L\xe0m sao bi\u1ebft t\u1ecfi L\xfd S\u01a1n th\u1eadt?"]),x.s)
-C.Be=A.a(w(["L\u1ecbch t\xe0u h\xf4m nay","\u0110i \u0111\xe2u tr\xean \u0111\u1ea3o?","S\u1ed1 kh\u1ea9n c\u1ea5p"]),x.s)
-C.adT=A.a(w(["Thu\xea xe \u0111i\u1ec7n","S\u1ed1 kh\u1ea9n c\u1ea5p"]),x.s)
-C.ae_=A.a(w(["L\u1ea7n \u0111\u1ea7u \u0111\u1ebfn L\xfd S\u01a1n","L\u1ecbch t\xe0u h\xf4m nay"]),x.s)
-C.Bf=A.a(w(["Ferry times today","Emergency numbers"]),x.s)
-C.ae9=A.a(w(["weather","weather today","forecast","temperature","how hot","how cold","is it raining","will it rain","how high are the waves","wave height","windy today","is the sea calm","sea rough","sea calm","rough today","how is the sea","waves today","sea conditions","is it hot","is it cold","is it windy"]),x.s)
-C.aec=A.a(w(["L\u1ecbch t\xe0u h\xf4m nay","L\u1eadp l\u1ecbch 2 ng\xe0y","\u0110i \u0111\xe2u tr\xean \u0111\u1ea3o?"]),x.s)
-C.aem=A.a(w(["Ho\xe0ng h\xf4n m\u1ea5y gi\u1edd?","N\xean th\u1eed m\xf3n g\xec?"]),x.s)
-C.aen=A.a(w(["sight_tovo","sight_thoiloi","sight_hangcau","sight_chuahang","sight_nhatrungbay"]),x.s)
-C.aeo=A.a(w(["Where can I get gas?","How far around the island?","Do I need a driving licence?"]),x.s)
-C.aer=A.a(w(["How big is the island?","Where is L\xfd S\u01a1n?"]),x.s)
-C.aes=A.a(w(["\u0110i \u0110\u1ea3o B\xe9 b\u1eb1ng g\xec?","M\xf9a n\xe0o \u0111\u1eb9p nh\u1ea5t?"]),x.s)
-C.aet=A.a(w(["L\u1ecbch t\xe0u h\xf4m nay","H\xe0nh l\xfd l\xean t\xe0u"]),x.s)
-C.aeC=A.a(w(["B\xecnh minh m\u1ea5y gi\u1edd?","\u0110i \u0111\xe2u tr\xean \u0111\u1ea3o?"]),x.s)
-C.aeD=A.a(w(["Ferry times today","Luggage on the ferry"]),x.s)
-C.aeF=A.a(w(["\xc2m Linh T\u1ef1","\u0110\u1ed9i Ho\xe0ng Sa l\xe0 g\xec?"]),x.s)
-C.aeP=A.a(w(["Th\u1eddi ti\u1ebft h\xf4m nay","Tour \u0110\u1ea3o B\xe9"]),x.s)
-C.aeS=A.a(w(["\xc2m Linh T\u1ef1","Ho\xe0ng Sa fleet"]),x.s)
-C.Bh=A.a(w(["D\xf9ng app khi m\u1ea5t m\u1ea1ng","C\xe1ch d\xf9ng app"]),x.s)
-C.o8=A.a(w(["a\xe0\xe1\u1ea3\xe3\u1ea1","\u0103\u1eb1\u1eaf\u1eb3\u1eb5\u1eb7","\xe2\u1ea7\u1ea5\u1ea9\u1eab\u1ead","e\xe8\xe9\u1ebb\u1ebd\u1eb9","\xea\u1ec1\u1ebf\u1ec3\u1ec5\u1ec7","i\xec\xed\u1ec9\u0129\u1ecb","o\xf2\xf3\u1ecf\xf5\u1ecd","\xf4\u1ed3\u1ed1\u1ed5\u1ed7\u1ed9","\u01a1\u1edd\u1edb\u1edf\u1ee1\u1ee3","u\xf9\xfa\u1ee7\u0169\u1ee5","\u01b0\u1eeb\u1ee9\u1eed\u1eef\u1ef1","y\u1ef3\xfd\u1ef7\u1ef9\u1ef5"]),x.s)
-C.ahn=A.a(w(["L\u1ecbch t\xe0u h\xf4m nay","Ch\u1ed7 \u1edf","C\u1ea3 chuy\u1ebfn h\u1ebft bao nhi\xeau ti\u1ec1n?"]),x.s)
-C.ahr=A.a(w(["How to use the app","Emergency numbers"]),x.s)
-C.Bj=A.a(w(["sight_cang","sight_chuahang","sight_hangcau","sight_thoiloi","sight_tovo","sight_cang"]),x.s)
-C.ahv=A.a(w(["Ferry times today","What should I see on the island?","How to use the app"]),x.s)
-C.ahG=A.a(w(["N\xean th\u1eed m\xf3n g\xec?","\u0110\u1eb7c s\u1ea3n n\xe0o n\xean mua?","Thu\xea xe m\xe1y \u1edf \u0111\xe2u?"]),x.s)
-C.ahI=A.a(w(["Places to stay on \u0110\u1ea3o B\xe9","Cheapest room","Where can I rent a motorbike?"]),x.s)
-C.ahN=A.a(w(["\u0110i \u0110\u1ea3o B\xe9 b\u1eb1ng g\xec?","Ch\u1ed7 \u1edf tr\xean \u0110\u1ea3o B\xe9"]),x.s)
-C.a78=A.a(w(["t\xe0u","l\u1ecbch t\xe0u","gi\u1edd t\xe0u","v\xe9 t\xe0u","gi\xe1 v\xe9 t\xe0u","c\xf3 t\xe0u kh\xf4ng","t\xe0u ch\u1ea1y","Sa K\u1ef3","c\u1ea3ng","cao t\u1ed1c","kh\u1edfi h\xe0nh","mua v\xe9","\u0111i t\xe0u","c\u1ea5m t\xe0u","bi\u1ec3n \u0111\u1ed9ng","t\u1ea1m d\u1eebng","ho\xe3n","h\u1ee7y chuy\u1ebfn","s\xf3ng"]),x.s)
-C.om=new B.ni(0,"ferry")
-C.alO=A.a(w(["K\u1eb9t l\u1ea1i \u0111\u1ea3o th\xec sao?","Thu\xea xe m\xe1y \u1edf \u0111\xe2u?"]),x.s)
-C.anZ=A.a(w(["What if I am stuck on the island?","Where can I rent a motorbike?"]),x.s)
-C.a7P=A.a(w(["ferry","ferries","boat","boats","speedboat","speedboats","ferry times","boat times","schedule","timetable","ferry ticket","ferry tickets","ferry price","sa ky","port","departure","departures","rough sea","waves","cancelled","canceled"]),x.s)
-C.aLq=new A.dN("",C.anZ,C.a7P)
-C.a5H=new B.dJ(C.a78,"",C.om,null,"/booking?seg=tau",C.alO,C.aLq,D.p,D.p,"","",null,C.aB,null,null,!1)
-C.aoL=A.a(w(["k\u1eb9t l\u1ea1i \u0111\u1ea3o","k\u1eb9t l\u1ea1i","k\u1eb9t \u0111\u1ea3o","b\u1ecb k\u1eb9t","m\u1eafc k\u1eb9t","k\u1eb9t tr\xean \u0111\u1ea3o","k\u1eb9t \u1edf \u0111\u1ea3o","k\u1eb9t ngo\xe0i \u0111\u1ea3o","\u0111ang k\u1eb9t"]),x.s)
-C.BV=A.a(w(["L\u1ecbch t\xe0u h\xf4m nay","S\u1ed1 kh\u1ea9n c\u1ea5p"]),x.s)
-C.acE=A.a(w(["stuck","stuck on the island","stranded","cannot leave","can t leave"]),x.s)
-C.aLi=new A.dN('If the ferries stop and you cannot leave yet:\n\n\u2022 Ask the place where you are staying about extra nights\n\u2022 Call the port to ask about changing or returning your ticket\n\u2022 Turn on "Tell me when ferries stop" on the Profile tab, under Ferry alerts, to get news\n\u2022 Do not hire a fishing boat or a small speedboat to cross the sea',C.Bf,C.acE)
-C.a5R=new B.dJ(C.aoL,'N\u1ebfu t\xe0u t\u1ea1m d\u1eebng v\xe0 b\u1ea1n ch\u01b0a v\u1ec1 \u0111\u01b0\u1ee3c:\n\n\u2022 H\u1ecfi n\u01a1i \u0111ang \u1edf v\u1ec1 vi\u1ec7c \u1edf th\xeam \u0111\xeam\n\u2022 G\u1ecdi c\u1ea3ng \u0111\u1ec3 h\u1ecfi \u0111\u1ed5i ho\u1eb7c tr\u1ea3 v\xe9\n\u2022 B\u1eadt "B\xe1o khi t\xe0u ng\u1eebng ch\u1ea1y" \u1edf tab C\xe1 nh\xe2n, m\u1ee5c Th\xf4ng b\xe1o l\u1ecbch t\xe0u, \u0111\u1ec3 nh\u1eadn tin m\u1edbi\n\u2022 Kh\xf4ng thu\xea t\xe0u c\xe1 ho\u1eb7c ca n\xf4 nh\u1ecf \u0111\u1ec3 v\u01b0\u1ee3t bi\u1ec3n',null,null,"/booking?seg=tau",C.BV,C.aLi,D.p,D.p,"","",null,C.aB,null,null,!1)
-C.a8D=A.a(w(["\u0111i \u0111\xe2u","tham quan","ch\u01a1i g\xec","ch\u1ed7 ch\u01a1i","n\xean \u0111i","n\xean gh\xe9","n\xean \u0111\u1ebfn","\u0111i\u1ec3m \u0111\u1eb9p","c\u1ea3nh \u0111\u1eb9p","ch\u1ed7 \u0111\u1eb9p","check in","ch\u1ee5p \u1ea3nh","ch\u1ee5p h\xecnh","s\u1ed1ng \u1ea3o","\u0111i\u1ec3m \u0111\u1ebfn","\u0111\u1ecba \u0111i\u1ec3m","\u0111i\u1ec3m du l\u1ecbch","danh lam","th\u1eafng c\u1ea3nh"]),x.s)
-C.ao9=A.a(w(["Ch\xf9a Hang","\u0110\u1ec9nh Th\u1edbi L\u1edbi","H\xf2n M\xf9 Cu","Tour \u0110\u1ea3o B\xe9"]),x.s)
-C.abY=A.a(w(["Ch\xf9a Hang","Th\u1edbi L\u1edbi Peak","H\xf2n M\xf9 Cu","\u0110\u1ea3o B\xe9 tour"]),x.s)
-C.aeG=A.a(w(["where to go","what to do","what to see","should i see","things to do","sightseeing","sights","sight","places to see","places to visit","visit","attractions","photo spots","beach","beaches"]),x.s)
-C.aL3=new A.dN("The main sights on L\xfd S\u01a1n:\n\n\u2022 \u0110\u1ea3o B\xe9: clear sea, small sandy beaches between the rocks\n\u2022 T\xf2 V\xf2 Gate: a volcanic rock arch by the sea, good for sunset\n\u2022 Ch\xf9a Hang: a pagoda inside a cave\n\u2022 Th\u1edbi L\u1edbi Peak: the crater of the highest volcano on the island\n\u2022 Hang C\xe2u: a seaside cave\n\u2022 H\xf2n M\xf9 Cu: watch the sunrise\n\u2022 \xc2m Linh T\u1ef1, An V\u0129nh Communal House and the Ho\xe0ng Sa Fleet Museum: the story of the Ho\xe0ng Sa sailors\n\u2022 Garlic fields: a familiar sight on the island\n\nThe page Places to see lists every place by group.",C.abY,C.aeG)
-C.a5Y=new B.dJ(C.a8D,"C\xe1c \u0111i\u1ec3m \u0111\u1ebfn n\u1ed5i b\u1eadt \u1edf L\xfd S\u01a1n:\n\n\u2022 \u0110\u1ea3o B\xe9: bi\u1ec3n trong, b\xe3i c\xe1t nh\u1ecf gi\u1eefa gh\u1ec1nh \u0111\xe1\n\u2022 C\u1ed5ng T\xf2 V\xf2: v\xf2m \u0111\xe1 n\xfai l\u1eeda s\xe1t bi\u1ec3n, ng\u1eafm ho\xe0ng h\xf4n\n\u2022 Ch\xf9a Hang: ch\xf9a n\u1eb1m trong hang \u0111\xe1\n\u2022 \u0110\u1ec9nh Th\u1edbi L\u1edbi: mi\u1ec7ng n\xfai l\u1eeda cao nh\u1ea5t \u0111\u1ea3o\n\u2022 Hang C\xe2u: hang \u0111\xe1 ven bi\u1ec3n\n\u2022 H\xf2n M\xf9 Cu: \u0111\xf3n b\xecnh minh\n\u2022 \xc2m Linh T\u1ef1, \u0111\xecnh An V\u0129nh, Nh\xe0 tr\u01b0ng b\xe0y H\u1ea3i \u0111\u1ed9i Ho\xe0ng Sa: d\u1ea5u t\xedch l\xednh Ho\xe0ng Sa\n\u2022 Ru\u1ed9ng t\u1ecfi: h\xecnh \u1ea3nh quen thu\u1ed9c c\u1ee7a \u0111\u1ea3o\n\nTrang \u0110i\u1ec3m \u0111\u1ebfn n\u1ed5i b\u1eadt c\xf3 \u0111\u1ee7 m\u1ecdi n\u01a1i, chia theo nh\xf3m.",null,null,"/sights",C.ao9,C.aL3,D.p,D.p,"","",null,C.aB,null,null,!1)
-C.tM=A.a(w(["Ch\xf9a Hang"]),x.s)
-C.eq=new B.ni(6,"sight")
-C.aiA=A.a(w(["Hang C\xe2u","Thu\xea xe m\xe1y \u1edf \u0111\xe2u?"]),x.s)
-C.akC=A.a(w(["Hang C\xe2u","Where can I rent a motorbike?"]),x.s)
-C.aoP=A.a(w(["chua hang","cave pagoda"]),x.s)
-C.aLp=new A.dN("",C.akC,C.aoP)
-C.a6_=new B.dJ(C.tM,"",C.eq,"sight_chuahang","/sight/sight_chuahang",C.aiA,C.aLp,D.p,D.p,"","",null,C.aB,null,null,!1)
-C.amh=A.a(w(["Th\u1edbi L\u1edbi","\u0111\u1ec9nh Th\u1edbi L\u1edbi","n\xfai l\u1eeda"]),x.s)
-C.ad6=A.a(w(["C\u1ed5ng T\xf2 V\xf2","Thu\xea xe m\xe1y \u1edf \u0111\xe2u?"]),x.s)
-C.akU=A.a(w(["T\xf2 V\xf2 Gate","Where can I rent a motorbike?"]),x.s)
-C.an4=A.a(w(["thoi loi","thoi loi peak","volcano","volcanoes","crater"]),x.s)
-C.aLP=new A.dN("",C.akU,C.an4)
-C.a5N=new B.dJ(C.amh,"",C.eq,"sight_thoiloi","/sight/sight_thoiloi",C.ad6,C.aLP,D.p,D.p,"","",null,C.aB,null,null,!1)
-C.anc=A.a(w(["Ho\xe0ng Sa","h\u1ea3i \u0111\u1ed9i Ho\xe0ng Sa","\u0111\u1ed9i Ho\xe0ng Sa","l\xednh Ho\xe0ng Sa","khao l\u1ec1","khao l\u1ec1 th\u1ebf l\xednh","m\u1ed9 gi\xf3"]),x.s)
-C.ao0=A.a(w(["C\xe2u chuy\u1ec7n c\u1ee7a \u0111\u1ea3o","\u0110i \u0111\xe2u tr\xean \u0111\u1ea3o?"]),x.s)
-C.ai1=A.a(w(["Island stories","What should I see on the island?"]),x.s)
-C.aac=A.a(w(["hoang sa","hoang sa fleet","hoang sa sailors","paracel","paracels","khao le","wind tomb","wind tombs"]),x.s)
-C.aLB=new A.dN("In the early 17th century the Nguy\u1ec5n lords set up the Ho\xe0ng Sa fleet, with 70 men from An V\u0129nh. The Khao l\u1ec1 th\u1ebf l\xednh ceremony is held in their memory: on the 19th and 20th of the 2nd lunar month in An H\u1ea3i, and on the 15th and 16th of the 3rd in An V\u0129nh. Some years the dates move by a few days, so ask first.\n\nYou can hear the whole story in the app.",C.ai1,C.aac)
-C.a5C=new B.dJ(C.anc,"\u0110\u1ea7u th\u1ebf k\u1ef7 17, ch\xfaa Nguy\u1ec5n Ph\xfac Nguy\xean l\u1eadp \u0111\u1ed9i Ho\xe0ng Sa. \u0110\u1ed9i c\xf3 70 ng\u01b0\u1eddi, l\u1ea5y t\u1eeb x\xe3 An V\u0129nh. Ng\u01b0\u1eddi d\xe2n l\xe0m l\u1ec5 khao l\u1ec1 th\u1ebf l\xednh \u0111\u1ec3 t\u01b0\u1edfng nh\u1edb h\u1ecd: ng\xe0y 19 v\xe0 20 th\xe1ng 2 \xe2m l\u1ecbch \u1edf \u0111\xecnh An H\u1ea3i, ng\xe0y 15 v\xe0 16 th\xe1ng 3 \u1edf \u0111\xecnh An V\u0129nh. C\xf3 n\u0103m l\u1ec5 d\u1eddi m\u1ed9t v\xe0i ng\xe0y, n\xean h\u1ecfi tr\u01b0\u1edbc.\n\nB\u1ea1n nghe tr\u1ecdn c\xe2u chuy\u1ec7n trong app.",null,null,"/listen/story_hoangsa",C.ao0,C.aLB,D.p,D.p,"","",null,C.aB,null,null,!1)
-C.a9y=A.a(w(["l\u1ec5 h\u1ed9i","l\u1ec5 g\xec","l\u1ec5 n\xe0o","ng\xe0y l\u1ec5","c\xf3 l\u1ec5","c\xfang","h\u1ed9i","\u0111ua thuy\u1ec1n","t\u1ee9 linh","d\u1ed3i b\xf2ng","l\u1ec5 h\u1ed9i L\xfd S\u01a1n","l\u1ec5 h\u1ed9i \u0111\u1ea7u n\u0103m"]),x.s)
-C.a6W=A.a(w(["H\u1ea3i \u0111\u1ed9i Ho\xe0ng Sa","L\u1ecbch t\xe0u h\xf4m nay"]),x.s)
-C.anT=A.a(w(["Ho\xe0ng Sa fleet","Ferry times today"]),x.s)
-C.acw=A.a(w(["festival","festivals","boat race","pomelo game","events"]),x.s)
-C.aLy=new A.dN("The main festivals, by the lunar calendar:\n\n\u2022 Days 4 to 7 of T\u1ebft: the boat race in An H\u1ea3i and An V\u0129nh. On day 8 the two villages race together\n\u2022 Afternoon of day 7 of T\u1ebft: the pomelo game in An H\u1ea3i\n\u2022 19th and 20th of month 2: the Khao l\u1ec1 th\u1ebf l\xednh ceremony in An H\u1ea3i\n\u2022 15th and 16th of month 3: the Khao l\u1ec1 th\u1ebf l\xednh ceremony in An V\u0129nh\n\nSome years the dates change, so ask before you buy tickets.",C.anT,C.acw)
-C.a5I=new B.dJ(C.a9y,"C\xe1c l\u1ec5 h\u1ed9i ch\xednh tr\xean \u0111\u1ea3o, t\xednh theo \xe2m l\u1ecbch:\n\n\u2022 M\xf9ng 4 \u0111\u1ebfn m\xf9ng 7 T\u1ebft: \u0111ua thuy\u1ec1n t\u1ee9 linh \u1edf hai l\xe0ng An H\u1ea3i v\xe0 An V\u0129nh. M\xf9ng 8 hai l\xe0ng \u0111ua chung\n\u2022 Chi\u1ec1u m\xf9ng 7 T\u1ebft: h\u1ed9i d\u1ed3i b\xf2ng \u1edf An H\u1ea3i\n\u2022 19 v\xe0 20 th\xe1ng 2: l\u1ec5 khao l\u1ec1 th\u1ebf l\xednh Ho\xe0ng Sa \u1edf \u0111\xecnh An H\u1ea3i\n\u2022 15 v\xe0 16 th\xe1ng 3: l\u1ec5 khao l\u1ec1 th\u1ebf l\xednh Ho\xe0ng Sa \u1edf \u0111\xecnh An V\u0129nh\n\nC\xf3 n\u0103m ng\xe0y l\u1ec5 thay \u0111\u1ed5i, n\xean h\u1ecfi tr\u01b0\u1edbc khi \u0111\u1eb7t v\xe9.",null,null,"/handbook",C.a6W,C.aLy,D.p,D.p,"","",null,C.aB,null,null,!1)
-C.a8Q=A.a(w(["c\xe2u chuy\u1ec7n","c\xe2u chuy\u1ec7n c\u1ee7a \u0111\u1ea3o","k\u1ec3 chuy\u1ec7n","l\u1ecbch s\u1eed \u0111\u1ea3o"]),x.s)
-C.ap3=A.a(w(["H\u1ea3i \u0111\u1ed9i Ho\xe0ng Sa","\u0110\u1ec9nh Th\u1edbi L\u1edbi"]),x.s)
-C.a8R=A.a(w(["Ho\xe0ng Sa fleet","Th\u1edbi L\u1edbi Peak"]),x.s)
-C.abl=A.a(w(["story","stories","island stories","history","history of the island"]),x.s)
-C.aL4=new A.dN("The app has three stories to hear or read: the volcanoes of L\xfd S\u01a1n, growing shallots and garlic, and the sailors of Ho\xe0ng Sa.",C.a8R,C.abl)
-C.a5M=new B.dJ(C.a8Q,"App c\xf3 ba c\xe2u chuy\u1ec7n \u0111\u1ec3 nghe ho\u1eb7c \u0111\u1ecdc: n\xfai l\u1eeda L\xfd S\u01a1n, ngh\u1ec1 tr\u1ed3ng h\xe0nh t\u1ecfi v\xe0 nh\u1eefng ng\u01b0\u1eddi l\xednh Ho\xe0ng Sa.",null,null,"/listen",C.ap3,C.aL4,D.p,D.p,"","",null,C.aB,null,null,!1)
-C.a9z=A.a(w(["T\xf2 V\xf2","c\u1ed5ng T\xf2 V\xf2","ho\xe0ng h\xf4n"]),x.s)
-C.ahE=A.a(w(["\u0110i \u0111\xe2u tr\xean \u0111\u1ea3o?"]),x.s)
-C.ani=A.a(w(["What should I see on the island?"]),x.s)
-C.aoA=A.a(w(["to vo","to vo gate","rock arch","sunset"]),x.s)
-C.aLI=new A.dN("",C.ani,C.aoA)
-C.a5A=new B.dJ(C.a9z,"",C.eq,"sight_tovo","/sight/sight_tovo",C.ahE,C.aLI,D.p,D.p,"","",null,C.aB,null,null,!1)
-C.anj=A.a(w(["Hang C\xe2u"]),x.s)
-C.a9u=A.a(w(["hang cau","hang cau cave"]),x.s)
-C.aLl=new A.dN("",C.tM,C.a9u)
-C.a5L=new B.dJ(C.anj,"",C.eq,"sight_hangcau","/sight/sight_hangcau",C.tM,C.aLl,D.p,D.p,"","",null,C.aB,null,null,!1)
-C.ad9=A.a(w(["\u0110\u1ea3o B\xe9","An B\xecnh"]),x.s)
-C.aoH=A.a(w(["Tour \u0110\u1ea3o B\xe9","L\u1ecbch t\xe0u h\xf4m nay"]),x.s)
-C.a7I=A.a(w(["\u0110\u1ea3o B\xe9 tour","Ferry times today"]),x.s)
-C.ac1=A.a(w(["dao be","small island","an binh"]),x.s)
-C.aLw=new A.dN("",C.a7I,C.ac1)
-C.a5U=new B.dJ(C.ad9,"",C.eq,"sight_daobe","/sight/sight_daobe",C.aoH,C.aLw,D.p,D.p,"","",null,C.aB,null,null,!1)
-C.aou=A.a(w(["tour","tour \u0110\u1ea3o B\xe9","\u0111\u1eb7t tour","l\u1eb7n","san h\xf4","cano","ca n\xf4","thuy\u1ec1n th\xfang","c\xe2u c\xe1"]),x.s)
-C.on=new B.ni(3,"tour")
-C.aeX=A.a(w(["\u0110\u1ea3o B\xe9","M\xf9a n\xe0o \u0111\u1eb9p nh\u1ea5t?"]),x.s)
-C.amI=A.a(w(["\u0110\u1ea3o B\xe9","When is the best season?"]),x.s)
-C.aj2=A.a(w(["tour","tours","dao be tour","book a tour","snorkel","snorkeling","snorkelling","diving","dive","scuba","coral","basket boat","fishing"]),x.s)
-C.aLA=new A.dN("",C.amI,C.aj2)
-C.a5K=new B.dJ(C.aou,"",C.on,null,"/booking?seg=tour",C.aeX,C.aLA,D.p,D.p,"","",null,C.aB,null,null,!1)
-C.aiM=A.a(w(["\u0103n","\u0103n g\xec","\u0111\xf3i","\u0111\xf3i b\u1ee5ng","th\xe8m","kh\xe1t","kh\xe1t n\u01b0\u1edbc","tr\xe0 s\u1eefa","u\u1ed1ng n\u01b0\u1edbc","gi\u1ea3i kh\xe1t","\u0103n \u1edf","\u0103n s\xe1ng","\u0103n tr\u01b0a","\u0103n t\u1ed1i","\u0103n u\u1ed1ng","qu\xe1n nh\u1eadu","c\xe0 ph\xea","b\xfan","ph\u1edf","ch\xe1o","l\u1ea9u","b\xe1nh x\xe8o","cua hu\u1ef3nh \u0111\u1ebf","qu\xe1n","qu\xe1n \u0103n","qu\xe1n n\xe0o","h\u1ea3i s\u1ea3n","nh\xe0 h\xe0ng","g\u1ecfi t\u1ecfi","m\xf3n ngon"]),x.s)
-C.kR=new B.ni(2,"eat")
-C.aol=A.a(w(["\u0110\u1eb7c s\u1ea3n n\xe0o n\xean mua?","Thu\xea xe m\xe1y \u1edf \u0111\xe2u?"]),x.s)
-C.alB=A.a(w(["What should I buy to take home?","Where can I rent a motorbike?"]),x.s)
-C.amC=A.a(w(["eat","food","eating","restaurant","restaurants","places to eat","seafood","garlic salad","lunch","dinner","breakfast","hungry","thirsty","cafe","coffee","bubble tea","milk tea","smoothie","drinks","juice"]),x.s)
-C.aL5=new A.dN("",C.alB,C.amC)
-C.a5Q=new B.dJ(C.aiM,"",C.kR,null,"/booking?seg=eat",C.aol,C.aL5,D.p,D.p,"","",null,C.aB,null,null,!1)
-C.aop=A.a(w(["homestay","ph\xf2ng","\u0111\u1eb7t ph\xf2ng","gi\xe1 ph\xf2ng","ngh\u1ec9","kh\xe1ch s\u1ea1n","l\u01b0u tr\xfa","ch\u1ed7 \u1edf","n\u01a1i \u1edf","ch\u1ed7 n\xe0o \u1edf","nh\xe0 ngh\u1ec9","nh\xe0 tr\u1ecd","n\u1ea5u \u0103n","t\u1ef1 n\u1ea5u","gi\u1eb7t \u0111\u1ed3","ng\u1ee7","\u1edf l\u1ea1i"]),x.s)
-C.kQ=new B.ni(1,"stay")
-C.acr=A.a(w(["Thu\xea xe m\xe1y \u1edf \u0111\xe2u?","L\u1ea7n \u0111\u1ea7u \u0111\u1ebfn L\xfd S\u01a1n"]),x.s)
-C.alu=A.a(w(["Where can I rent a motorbike?","First time on L\xfd S\u01a1n"]),x.s)
-C.aaB=A.a(w(["homestay","homestays","hotel","hotels","room","rooms","place to stay","places to stay","where to stay","stays","accommodation","sleep","book a room","stay overnight"]),x.s)
-C.aLh=new A.dN("",C.alu,C.aaB)
-C.a5O=new B.dJ(C.aop,"",C.kQ,null,"/booking?seg=stay",C.acr,C.aLh,D.p,D.p,"","",null,C.aB,null,null,!1)
-C.aex=A.a(w(["xe m\xe1y","thu\xea xe","thu\xea xe m\xe1y","xe \u0111i\u1ec7n","di chuy\u1ec3n","\u0111i l\u1ea1i"]),x.s)
-C.oo=new B.ni(4,"bike")
-C.aaH=A.a(w(["\u0110\u1ec9nh Th\u1edbi L\u1edbi","\u0110\u1ed5 x\u0103ng \u1edf \u0111\xe2u?"]),x.s)
-C.ap4=A.a(w(["Th\u1edbi L\u1edbi Peak","Where can I get gas?"]),x.s)
-C.abC=A.a(w(["motorbike","motorbikes","scooter","scooters","bike","bikes","rent a motorbike","rent a bike","rental","electric cart","electric carts","electric car","getting around","get around","transport"]),x.s)
-C.aLH=new A.dN("",C.ap4,C.abC)
-C.a5E=new B.dJ(C.aex,"",C.oo,null,"/booking?seg=bike",C.aaH,C.aLH,D.p,D.p,"","",null,C.aB,null,null,!1)
-C.abe=A.a(w(["t\u1ecfi","\u0111\u1eb7c s\u1ea3n","qu\xe0","mua qu\xe0","h\xe0nh t\xedm","mang v\u1ec1"]),x.s)
-C.a70=A.a(w(["Qu\xe1n \u0103n tr\xean \u0111\u1ea3o","\u0110i \u0111\xe2u tr\xean \u0111\u1ea3o?"]),x.s)
-C.an5=A.a(w(["Places to eat","What should I see on the island?"]),x.s)
-C.acF=A.a(w(["garlic","specialty","specialties","souvenir","souvenirs","gift","gifts","what to buy","should i buy","shallot","shallots","take home","seaweed"]),x.s)
-C.aLb=new A.dN("Garlic is the best-known product of the island. Lonely garlic is a bulb with only one clove.\n\nThere are also shallots, ramie leaf cakes, seaweed, dried seafood and fish sauce.\n\nWhen you buy:\n\u2022 Ask for the price per kilo first\n\u2022 Ask where it was grown, because L\xfd S\u01a1n garlic has a protected geographical indication",C.an5,C.acF)
-C.a5X=new B.dJ(C.abe,"T\u1ecfi l\xe0 \u0111\u1eb7c s\u1ea3n n\u1ed5i ti\u1ebfng nh\u1ea5t c\u1ee7a \u0111\u1ea3o. T\u1ecfi c\xf4 \u0111\u01a1n l\xe0 lo\u1ea1i c\u1ee7 ch\u1ec9 c\xf3 m\u1ed9t t\xe9p.\n\nNgo\xe0i ra c\xf3 h\xe0nh t\xedm, b\xe1nh \xedt l\xe1 gai, rong bi\u1ec3n, h\u1ea3i s\u1ea3n kh\xf4 v\xe0 n\u01b0\u1edbc m\u1eafm.\n\nKhi mua:\n\u2022 H\u1ecfi r\xf5 gi\xe1 theo kg tr\u01b0\u1edbc\n\u2022 H\u1ecfi ngu\u1ed3n g\u1ed1c, v\xec t\u1ecfi L\xfd S\u01a1n \u0111\xe3 \u0111\u01b0\u1ee3c b\u1ea3o h\u1ed9 ch\u1ec9 d\u1eabn \u0111\u1ecba l\xfd",null,null,"/specialties",C.a70,C.aLb,D.p,D.p,"","",null,C.aB,null,null,!1)
-C.aiS=A.a(w(["chia ti\u1ec1n","t\xednh ti\u1ec1n nh\xf3m","chi ti\xeau nh\xf3m","ai tr\u1ea3 ti\u1ec1n"]),x.s)
-C.apm=A.a(w(["L\u1eadp l\u1ecbch tr\xecnh 2 ng\xe0y","Mua \u0111\u1eb7c s\u1ea3n g\xec?"]),x.s)
-C.abn=A.a(w(["Plan 2 days","What should I buy to take home?"]),x.s)
-C.apl=A.a(w(["split","split the bill","split money","split costs","shared expenses","group expenses","who pays"]),x.s)
-C.aLE=new A.dN("The app has a page for shared expenses. Write down who paid for what, and the app works out who pays whom.",C.abn,C.apl)
-C.a5S=new B.dJ(C.aiS,"App c\xf3 s\u1ed5 chia ti\u1ec1n. B\u1ea1n ghi ai tr\u1ea3 kho\u1ea3n n\xe0o, app t\xednh ai chuy\u1ec3n cho ai.",null,null,"/trip/money",C.apm,C.aLE,D.p,D.p,"","",null,C.aB,null,null,!1)
-C.ab_=A.a(w(["m\u01b0a","th\u1eddi ti\u1ebft","n\u1eafng","gi\xf3","m\xf9a n\xe0o","m\xf9a \u0111\u1eb9p","th\xe1ng m\u1ea5y","khi n\xe0o \u0111i"]),x.s)
-C.ao3=A.a(w(["L\u1ecbch t\xe0u h\xf4m nay","Tr\u1eddi m\u01b0a \u0111i \u0111\xe2u?"]),x.s)
-C.acY=A.a(w(["Ferry times today","What to do when it rains?"]),x.s)
-C.aaM=A.a(w(["weather","rain","raining","sunny","wind","windy","season","best season","best time","best month","which month","when to go"]),x.s)
-C.aLo=new A.dN("The dry season is from March to August, and the sea is usually calmer then. At the end and the start of the year it is often rough, and ferries may stop for many days.\n\nThe current weather (temperature, wind, waves) is at the top of Home.",C.acY,C.aaM)
-C.a5B=new B.dJ(C.ab_,"M\xf9a kh\xf4 t\u1eeb th\xe1ng 3 \u0111\u1ebfn th\xe1ng 8, bi\u1ec3n th\u01b0\u1eddng \xeam h\u01a1n. Cu\u1ed1i n\u0103m v\xe0 \u0111\u1ea7u n\u0103m hay c\xf3 bi\u1ec3n \u0111\u1ed9ng, t\xe0u c\xf3 th\u1ec3 d\u1eebng nhi\u1ec1u ng\xe0y.\n\nTh\u1eddi ti\u1ebft hi\u1ec7n t\u1ea1i (nhi\u1ec7t \u0111\u1ed9, gi\xf3, s\xf3ng) c\xf3 \u1edf \u0111\u1ea7u Trang ch\u1ee7.",null,null,"/home",C.ao3,C.aLo,D.p,D.p,"","",null,C.aB,null,null,!1)
-C.a9V=A.a(w(["tr\u1eddi m\u01b0a","chi\u1ec1u m\u01b0a","m\u01b0a \u0111i \u0111\xe2u","tr\u1eddi m\u01b0a \u0111i \u0111\xe2u","chi\u1ec1u m\u01b0a \u0111i \u0111\xe2u"]),x.s)
-C.ajz=A.a(w(["Ch\xf9a Hang","Qu\xe1n \u0103n tr\xean \u0111\u1ea3o"]),x.s)
-C.acb=A.a(w(["Ch\xf9a Hang","Places to eat"]),x.s)
-C.alY=A.a(w(["when it rains","rainy day","rainy","if it rains","in the rain"]),x.s)
-C.aLs=new A.dN("When it rains, you can:\n\n\u2022 Visit Ch\xf9a Hang, where the shrine is inside a cave\n\u2022 Sit in a restaurant or a drinks shop\n\nWet roads and rocks are very slippery: ride slowly and keep away from the rocks by the sea.",C.acb,C.alY)
-C.a5G=new B.dJ(C.a9V,"Khi tr\u1eddi m\u01b0a, b\u1ea1n c\xf3 th\u1ec3:\n\n\u2022 Gh\xe9 Ch\xf9a Hang, ph\u1ea7n th\u1edd n\u1eb1m trong hang \u0111\xe1\n\u2022 Ng\u1ed3i qu\xe1n \u0103n ho\u1eb7c qu\xe1n n\u01b0\u1edbc\n\n\u0110\u01b0\u1eddng v\xe0 \u0111\xe1 \u01b0\u1edbt r\u1ea5t tr\u01a1n: \u0111i xe ch\u1eadm, tr\xe1nh gh\u1ec1nh \u0111\xe1 s\xe1t bi\u1ec3n.",null,null,null,C.ajz,C.aLs,D.p,D.p,"","",null,C.aB,null,null,!1)
-C.amb=A.a(w(["m\u1eb9o","mu\u1ed1n \u0111i l\xfd s\u01a1n","\u0111\u1ecbnh \u0111i l\xfd s\u01a1n","s\u1eafp \u0111i l\xfd s\u01a1n","t\u01b0 v\u1ea5n","gi\xfap t\xf4i v\u1edbi","gi\xfap m\xecnh v\u1edbi","b\u1eaft \u0111\u1ea7u t\u1eeb \u0111\xe2u","c\u1ea7n bi\u1ebft g\xec","l\u1ea7n \u0111\u1ea7u","l\u1ea7n \u0111\u1ea7u \u0111\u1ebfn L\xfd S\u01a1n","chu\u1ea9n b\u1ecb","mang g\xec","mang theo","mang theo g\xec","\u0111em g\xec","\u0111em theo","\u0111\u1ed3 d\xf9ng","l\u01b0u \xfd","kinh nghi\u1ec7m","c\u1ea9m nang"]),x.s)
-C.a7E=A.a(w(["L\u1ecbch t\xe0u h\xf4m nay","\u0110i m\u1ea5y ng\xe0y l\xe0 \u0111\u1ee7?"]),x.s)
-C.abE=A.a(w(["Ferry times today","How many days do I need?"]),x.s)
-C.ahX=A.a(w(["tips","tip","first time","first time on ly son","prepare","pack","packing","what to bring","bring","advice","handbook","id card"]),x.s)
-C.aLV=new A.dN("For your first time on L\xfd S\u01a1n:\n\n\u2022 Check the ferry times right before you go, ferries stop in rough sea\n\u2022 Bring your passport or ID card to buy ferry tickets\n\u2022 Bring enough cash\n\u2022 Bring sunscreen, a hat and shoes with a good grip\n\u2022 If you get seasick, bring medicine\n\nThe handbook in the app has more details.",C.abE,C.ahX)
-C.a5T=new B.dJ(C.amb,"Cho ng\u01b0\u1eddi l\u1ea7n \u0111\u1ea7u \u0111\u1ebfn L\xfd S\u01a1n:\n\n\u2022 Ki\u1ec3m tra l\u1ecbch t\xe0u ngay tr\u01b0\u1edbc ng\xe0y \u0111i, bi\u1ec3n \u0111\u1ed9ng l\xe0 t\xe0u d\u1eebng\n\u2022 Mang gi\u1ea5y t\u1edd t\xf9y th\xe2n \u0111\u1ec3 mua v\xe9 t\xe0u\n\u2022 Mang \u0111\u1ee7 ti\u1ec1n m\u1eb7t\n\u2022 Mang kem ch\u1ed1ng n\u1eafng, m\u0169, gi\xe0y b\xe1m t\u1ed1t\n\u2022 Ng\u01b0\u1eddi d\u1ec5 say s\xf3ng n\xean chu\u1ea9n b\u1ecb thu\u1ed1c\n\nC\u1ea9m nang trong app c\xf3 h\u01b0\u1edbng d\u1eabn chi ti\u1ebft h\u01a1n.",null,null,"/handbook",C.a7E,C.aLV,D.p,D.p,"","",null,C.aB,null,null,!1)
-C.a9r=A.a(w(["bao l\xe2u","m\u1ea5y ng\xe0y","\u0111i m\u1ea5y ng\xe0y","l\u1ecbch tr\xecnh","k\u1ebf ho\u1ea1ch","2 ng\xe0y 1 \u0111\xeam","3 ng\xe0y"]),x.s)
-C.bK=A.a(w(["L\u1ecbch t\xe0u h\xf4m nay","\u0110i \u0111\xe2u tr\xean \u0111\u1ea3o?"]),x.s)
-C.bJ=A.a(w(["Ferry times today","What should I see on the island?"]),x.s)
-C.ail=A.a(w(["how long","how many days","itinerary","itineraries","2 days 1 night","1 day","2 days","plan","3 days","sample plan"]),x.s)
-C.aLz=new A.dN("The app has sample itineraries for 1 day, 2 days and 3 days. You can also plan your own trip by date, number of people and interests.\n\nTimes in the itineraries are only a guide. For the real ferry times, see Ferries.",C.bJ,C.ail)
-C.a5W=new B.dJ(C.a9r,"App c\xf3 l\u1ecbch tr\xecnh m\u1eabu 1 ng\xe0y, 2 ng\xe0y 1 \u0111\xeam v\xe0 3 ng\xe0y 2 \u0111\xeam. B\u1ea1n c\u0169ng c\xf3 th\u1ec3 l\u1eadp chuy\u1ebfn \u0111i ri\xeang theo ng\xe0y \u0111i, s\u1ed1 ng\u01b0\u1eddi v\xe0 s\u1edf th\xedch.\n\nGi\u1edd trong l\u1ecbch tr\xecnh ch\u1ec9 \u0111\u1ec3 tham kh\u1ea3o. Gi\u1edd t\xe0u th\u1eadt xem \u1edf m\u1ee5c L\u1ecbch t\xe0u.",null,null,"/itinerary",C.bK,C.aLz,D.p,D.p,"","",null,C.aB,null,null,!0)
-C.anv=A.a(w(["gi\xe1","bao nhi\xeau ti\u1ec1n","chi ph\xed","ng\xe2n s\xe1ch","t\u1ed1n bao nhi\xeau"]),x.s)
-C.ahS=A.a(w(["Gi\xe1 ph\xf2ng","Thu\xea xe m\xe1y","Tour \u0110\u1ea3o B\xe9","Gi\xe1 v\xe9 t\xe0u"]),x.s)
-C.aeq=A.a(w(["Room prices","Motorbike rental","\u0110\u1ea3o B\xe9 tour","Ferry price"]),x.s)
-C.ajK=A.a(w(["price","prices","how much","cost","costs","budget","expensive","cheap"]),x.s)
-C.aLv=new A.dN("Which prices would you like to know? I have guide prices for some stays, places to eat, tours and rentals. Prices can change, so please ask again before you book.",C.aeq,C.ajK)
-C.a5F=new B.dJ(C.anv,"B\u1ea1n mu\u1ed1n h\u1ecfi gi\xe1 m\u1ee5c n\xe0o? M\xecnh c\xf3 gi\xe1 tham kh\u1ea3o c\u1ee7a m\u1ed9t s\u1ed1 n\u01a1i \u1edf, qu\xe1n \u0103n, tour v\xe0 xe. Gi\xe1 c\xf3 th\u1ec3 thay \u0111\u1ed5i, n\xean h\u1ecfi l\u1ea1i tr\u01b0\u1edbc khi \u0111\u1eb7t.",null,null,null,C.ahS,C.aLv,D.p,D.p,"","",null,C.aB,null,null,!0)
-C.ajq=A.a(w(["L\xfd S\u01a1n \u1edf \u0111\xe2u","gi\u1edbi thi\u1ec7u","m\u1ea5y h\xf2n","m\u1ea5y \u0111\u1ea3o","m\u1ea5y h\xf2n \u0111\u1ea3o","bao nhi\xeau \u0111\u1ea3o","g\u1ed3m nh\u1eefng \u0111\u1ea3o n\xe0o","bao xa","d\xe2n s\u1ed1","thu\u1ed9c t\u1ec9nh n\xe0o"]),x.s)
-C.ai8=A.a(w(["L\u1ecbch t\xe0u h\xf4m nay","L\u1ea7n \u0111\u1ea7u \u0111\u1ebfn L\xfd S\u01a1n"]),x.s)
-C.a7j=A.a(w(["Ferry times today","First time on L\xfd S\u01a1n"]),x.s)
-C.ae7=A.a(w(["where is ly son","about ly son","how far","population","which province","quang ngai"]),x.s)
-C.aL2=new A.dN("L\xfd S\u01a1n is a special zone of Qu\u1ea3ng Ng\xe3i province, made up of the main island and \u0110\u1ea3o B\xe9, about 10.4 km\xb2 in all. Volcanoes built it about 1 million years ago, and it is known for its shallots and garlic. Its old name is C\xf9 Lao R\xe9.\n\nIt is about 15 nautical miles, almost 28 km, from Sa K\u1ef3 port, where the speedboats leave.",C.a7j,C.ae7)
-C.a5Z=new B.dJ(C.ajq,"L\xfd S\u01a1n l\xe0 \u0111\u1eb7c khu thu\u1ed9c t\u1ec9nh Qu\u1ea3ng Ng\xe3i, g\u1ed3m \u0110\u1ea3o L\u1edbn v\xe0 \u0110\u1ea3o B\xe9, r\u1ed9ng kho\u1ea3ng 10,4 km\xb2. \u0110\u1ea3o do n\xfai l\u1eeda t\u1ea1o n\xean kho\u1ea3ng 1 tri\u1ec7u n\u0103m tr\u01b0\u1edbc, n\u1ed5i ti\u1ebfng v\u1edbi c\xe2y h\xe0nh, c\xe2y t\u1ecfi. T\xean c\u0169 c\u1ee7a \u0111\u1ea3o l\xe0 C\xf9 Lao R\xe9.\n\n\u0110\u1ea3o c\xe1ch c\u1ea3ng Sa K\u1ef3 kho\u1ea3ng 15 h\u1ea3i l\xfd, g\u1ea7n 28 km. T\u1eeb \u0111\u1ea5t li\u1ec1n, kh\xe1ch \u0111i t\xe0u cao t\u1ed1c t\u1ea1i c\u1ea3ng n\xe0y.",null,null,"/home",C.ai8,C.aL2,D.p,D.p,"","",null,C.aB,null,null,!1)
-C.a8d=A.a(w(["SOS","c\u1ea5p c\u1ee9u","b\u1ec7nh vi\u1ec7n","tr\u1ea1m y t\u1ebf","c\xf4ng an","kh\u1ea9n c\u1ea5p","s\u1ed1 kh\u1ea9n c\u1ea5p","c\u1ee9u","tai n\u1ea1n","\u0111u\u1ed1i n\u01b0\u1edbc","ch\u1ebft \u0111u\u1ed1i","h\u1ecfa ho\u1ea1n","b\u1ecb ch\xe1y","ch\xe1y nh\xe0","ch\xe1y r\u1eebng","m\u1ea5t t\xedch","c\u1ee9u n\u1ea1n","c\u1ee9u h\u1ed9","ng\u1ea5t","b\u1ea5t t\u1ec9nh","x\u1ec9u","kh\xf3 th\u1edf","ch\u1ea3y m\xe1u","co gi\u1eadt","ng\u1ed9 \u0111\u1ed9c","\u0111\u1ed9t qu\u1ef5","g\xe3y tay","g\xe3y ch\xe2n","g\xe3y x\u01b0\u01a1ng","\u0111au tim","\u0111au d\u1eef d\u1ed9i","\u0111au b\u1ee5ng d\u1eef d\u1ed9i","\u0111au qu\xe1","s\u1ed1t cao","r\u1eafn c\u1eafn","s\u1ee9a c\u1eafn","b\u1ecb s\u1ee9a","b\u1ecb \u0111\u1ed1t","c\u1ea7u gai","nhum \u0111\xe2m","\u0111i\u1ec7n gi\u1eadt","say n\u1eafng","b\u1ecb b\u1ecfng","t\xe9 xe","ng\xe3 xe","\u0111\u1ee5ng xe","t\xf4ng xe","b\xe1c s\u0129","bi\xean ph\xf2ng","g\u1eb7p n\u1ea1n","b\u1ecb tr\xf4i","tr\xf4i d\u1ea1t","ch\xecm t\xe0u","t\xe0u ch\xecm","b\u1ecb c\u01b0\u1edbp","b\u1ecb tr\u1ed9m","b\u1ecb \u0111\xe1nh","b\u1ecb h\xe0nh hung","b\u1ecb \u0111e d\u1ecda"]),x.s)
-C.op=new B.ni(5,"emergency")
-C.al4=A.a(w(["sos","emergency","emergencies","emergency numbers","ambulance","hospital","doctor","police","accident","drowning","fire","missing person","rescue","fainted","unconscious","bleeding","cannot breathe","can t breathe","seizure","heart attack","stroke","snake bite","jellyfish","stung","broken leg","broken arm","heat stroke","food poisoning","crashed","robbed","attacked","sinking","border guard","coast guard"]),x.s)
-C.aLD=new A.dN("",D.p,C.al4)
-C.a5V=new B.dJ(C.a8d,"",C.op,null,"/account",D.p,C.aLD,D.p,D.p,"","",null,C.aB,null,null,!1)
-C.aiI=A.a(w(["quy\u1ec1n ri\xeang t\u01b0","ri\xeang t\u01b0","d\u1eef li\u1ec7u c\xe1 nh\xe2n","d\u1eef li\u1ec7u c\u1ee7a t\xf4i","\u0111i\u1ec1u kho\u1ea3n","b\u1ea3o m\u1eadt","xo\xe1 d\u1eef li\u1ec7u","x\xf3a d\u1eef li\u1ec7u"]),x.s)
-C.aoW=A.a(w(["C\xe1ch d\xf9ng app"]),x.s)
-C.adY=A.a(w(["How to use the app"]),x.s)
-C.an1=A.a(w(["privacy","personal data","my data","terms","delete my data","delete data"]),x.s)
-C.aLr=new A.dN("You can use the app without an account. Your location is only used on your phone. It is not saved or sent. The app has no ads and does not sell data.\n\nThe Privacy and terms page shows what the app keeps and where, and has a button to delete the data on this phone.",C.adY,C.an1)
-C.a5J=new B.dJ(C.aiI,"D\xf9ng app kh\xf4ng c\u1ea7n t\xe0i kho\u1ea3n. V\u1ecb tr\xed ch\u1ec9 d\xf9ng tr\xean m\xe1y b\u1ea1n, kh\xf4ng l\u01b0u v\xe0 kh\xf4ng g\u1eedi \u0111i. App kh\xf4ng qu\u1ea3ng c\xe1o v\xe0 kh\xf4ng b\xe1n d\u1eef li\u1ec7u.\n\nTrang Quy\u1ec1n ri\xeang t\u01b0 v\xe0 \u0111i\u1ec1u kho\u1ea3n ghi r\xf5 app gi\u1eef g\xec, \u1edf \u0111\xe2u, v\xe0 c\xf3 n\xfat \u0111\u1ec3 b\u1ea1n xo\xe1 d\u1eef li\u1ec7u tr\xean m\xe1y n\xe0y.",null,null,"/privacy",C.aoW,C.aLr,D.p,D.p,"","",null,C.aB,null,null,!1)
-C.an9=A.a(w(["c\xe1ch d\xf9ng","c\xe1ch d\xf9ng app","h\u01b0\u1edbng d\u1eabn","tr\u1ee3 gi\xfap","s\u1eed d\u1ee5ng app","d\xf9ng app"]),x.s)
-C.ao7=A.a(w(["\u0110\u1eb7t chu\xf4ng nh\u1eafc","D\xf9ng app khi m\u1ea5t m\u1ea1ng","M\u1ea5t \u0111\u1ed3 th\xec sao?"]),x.s)
-C.amm=A.a(w(["Set a reminder","Use the app offline","I lost something"]),x.s)
-C.aho=A.a(w(["how to use","how to use the app","use the app","using the app","help","guide to the app"]),x.s)
-C.aLR=new A.dN("The Help page shows how to use each feature, with a button that opens it: setting a reminder for the port, using the app offline, directions, splitting costs and the audio guides.\n\nIt also explains what to do if you lose something, your rental breaks down or the ferries stop.",C.amm,C.aho)
-C.a60=new B.dJ(C.an9,"Trang Tr\u1ee3 gi\xfap ch\u1ec9 c\xe1ch d\xf9ng t\u1eebng ch\u1ee9c n\u0103ng, k\xe8m n\xfat m\u1edf th\u1eb3ng: \u0111\u1eb7t chu\xf4ng nh\u1eafc gi\u1edd ra c\u1ea3ng, d\xf9ng khi m\u1ea5t m\u1ea1ng, ch\u1ec9 \u0111\u01b0\u1eddng, chia ti\u1ec1n, nghe thuy\u1ebft minh.\n\n\u1ede \u0111\xf3 c\u0169ng c\xf3 c\xe1ch x\u1eed l\xfd khi m\u1ea5t \u0111\u1ed3, h\u1ecfng xe ho\u1eb7c t\xe0u ng\u1eebng.",null,null,"/help",C.ao7,C.aLR,D.p,D.p,"","",null,C.aB,null,null,!1)
-C.aew=A.a(w(["x\u0103ng","\u0111\u1ed5 x\u0103ng","c\xe2y x\u0103ng"]),x.s)
-C.aaP=A.a(w(["Thu\xea xe m\xe1y \u1edf \u0111\xe2u?"]),x.s)
-C.a95=A.a(w(["Where can I rent a motorbike?"]),x.s)
-C.ap6=A.a(w(["gas","petrol","fuel","gas station","petrol station"]),x.s)
-C.aLW=new A.dN("",C.a95,C.ap6)
-C.a5D=new B.dJ(C.aew,"",null,null,"/map?point=util_fuel",C.aaP,C.aLW,D.p,D.p,"","",B.bPv(),C.aB,null,null,!1)
-C.aja=A.a(w(["ATM","r\xfat ti\u1ec1n","ng\xe2n h\xe0ng","ti\u1ec1n m\u1eb7t","qu\u1eb9t th\u1ebb","th\u1ebb t\xedn d\u1ee5ng","\u0111\u1ed5i ti\u1ec1n","chuy\u1ec3n kho\u1ea3n"]),x.s)
-C.BI=A.a(w(["L\u1ea7n \u0111\u1ea7u \u0111\u1ebfn L\xfd S\u01a1n"]),x.s)
-C.Bx=A.a(w(["First time on L\xfd S\u01a1n"]),x.s)
-C.aeQ=A.a(w(["atm","atms","withdraw","bank","banks","cash","money exchange","exchange money","credit card","cards"]),x.s)
-C.aLn=new A.dN("Agribank has a branch and an ATM on the main island. The ATM sometimes runs out of money, mostly on weekends and holidays.\n\nBring enough cash for the whole trip, especially if you go to \u0110\u1ea3o B\xe9. Some places only take cash.",C.Bx,C.aeQ)
-C.a5P=new B.dJ(C.aja,"Agribank c\xf3 chi nh\xe1nh v\xe0 c\xe2y ATM tr\xean \u0110\u1ea3o L\u1edbn. M\xe1y c\xf3 l\xfac h\u1ebft ti\u1ec1n, nh\u1ea5t l\xe0 cu\u1ed1i tu\u1ea7n v\xe0 d\u1ecbp l\u1ec5.\n\nN\xean mang \u0111\u1ee7 ti\u1ec1n m\u1eb7t cho c\u1ea3 chuy\u1ebfn, nh\u1ea5t l\xe0 khi sang \u0110\u1ea3o B\xe9. C\xf3 n\u01a1i ch\u1ec9 nh\u1eadn ti\u1ec1n m\u1eb7t.",null,null,"/handbook",C.BI,C.aLn,D.p,D.p,"","",null,C.aB,null,null,!1)
-C.Bk=A.a(w([C.a5H,C.a5R,C.a5Y,C.a6_,C.a5N,C.a5C,C.a5I,C.a5M,C.a5A,C.a5L,C.a5U,C.a5K,C.a5Q,C.a5O,C.a5E,C.a5X,C.a5S,C.a5B,C.a5G,C.a5T,C.a5W,C.a5F,C.a5Z,C.a5V,C.a5J,C.a60,C.a5D,C.a5P]),x.b)
-C.ai0=A.a(w(["/trip/edit"]),x.s)
-C.Bn=A.a(w(["Use the app offline","How to use the app"]),x.s)
-C.ai2=A.a(w(["Ch\xf9a Hang","\u0110\u1ed9i Ho\xe0ng Sa l\xe0 g\xec?"]),x.s)
-C.ai3=A.a(w(["Thu\xea xe m\xe1y \u1edf \u0111\xe2u?","\u0110\u1ed5 x\u0103ng \u1edf \u0111\xe2u?"]),x.s)
-C.aim=A.a(w(["\u0110i \u0110\u1ea3o B\xe9 b\u1eb1ng g\xec?","Ph\xf2ng r\u1ebb nh\u1ea5t","Th\u1eddi ti\u1ebft h\xf4m nay"]),x.s)
-C.iZ=new B.f5(4,"tour")
-C.aLj=new A.bv(C.iZ,"tour|l\u1eb7n|c\xe2u c\xe1|c\xe2u m\u1ef1c|ng\u1eafm san h\xf4","tour|tours|snorkel|snorkeling|snorkelling|diving|dive|fishing")
-C.fp=new B.f5(2,"stay")
-C.aLf=new A.bv(C.fp,"homestay|kh\xe1ch s\u1ea1n|nh\xe0 ngh\u1ec9|ph\xf2ng|ch\u1ed7 \u1edf|n\u01a1i \u1edf|ch\u1ed7 ng\u1ee7|ch\u1ed7 ngh\u1ec9|n\u01a1i ng\u1ee7|l\u01b0u tr\xfa|resort|nh\xe0 tr\u1ecd|bungalow|ng\u1ee7|ng\u1ee7 l\u1ea1i|qua \u0111\xeam|\u1edf l\u1ea1i|ngh\u1ec9 l\u1ea1i|ngh\u1ec9 \u0111\xeam|n\xean \u1edf \u0111\xe2u|\u1edf \u0111\xe2u t\u1ed1t|\u1edf khu n\xe0o|\u1edf ch\u1ed7 n\xe0o","homestay|homestays|hotel|hotels|hostel|room|rooms|accommodation|place to stay|places to stay|sleep|overnight|stay|stays|spend the night|where to stay")
-C.Hj=new B.f5(5,"bike")
-C.aLu=new A.bv(C.Hj,"thu\xea xe|xe m\xe1y|xe \u0111i\u1ec7n|thu\xea xe m\xe1y","motorbike|motorbikes|scooter|scooters|rent a bike|electric cart|rental")
-C.atH=new B.f5(3,"eat")
-C.aLG=new A.bv(C.atH,"qu\xe1n|qu\xe1n \u0103n|nh\xe0 h\xe0ng|\u0103n g\xec|\u0103n \u1edf|\u0103n u\u1ed1ng|ch\u1ed7 \u0103n|h\u1ea3i s\u1ea3n|\u0103n s\xe1ng|\u0103n tr\u01b0a|\u0103n t\u1ed1i|qu\xe1n n\u01b0\u1edbc|c\xe0 ph\xea|cafe|\u0111\u1ed3 \u0103n|m\xf3n ngon|qu\xe1n nh\u1eadu","restaurant|restaurants|eat|food|cafe|coffee|lunch|dinner|seafood")
-C.lc=new B.f5(6,"see")
-C.aL6=new A.bv(C.lc,"\u0111i ch\u01a1i|ch\u01a1i g\xec|ch\u01a1i \u0111\xe2u|ch\u01a1i nh\u1eefng \u0111\xe2u|\u0111i \u0111\xe2u|\u0111i nh\u1eefng \u0111\xe2u|tham quan|\u0111i\u1ec3m \u0111\u1ebfn|c\u1ea3nh \u0111\u1eb9p|check in|c\xf3 g\xec ch\u01a1i|c\xf3 g\xec \u0111\u1eb9p|ch\u1ed7 ch\u01a1i|\u0111\u1ecba \u0111i\u1ec3m|ch\u1ed7 n\xe0o \u0111\u1eb9p|ng\u1eafm c\u1ea3nh","what to see|what to do|things to do|places to visit|places to see|sights|sightseeing|visit|what can i see|what should i see|what can i do|what should i do|what can we see|what should we see|what can we do|what should we do|should we visit|where should we go|where should i go")
-C.j_=new B.f5(7,"weather")
-C.aL7=new A.bv(C.j_,"th\u1eddi ti\u1ebft|m\u01b0a|n\u1eafng|s\xf3ng|gi\xf3|nhi\u1ec7t \u0111\u1ed9|bi\u1ec3n \xeam|bi\u1ec3n c\xf3 \xeam","weather|rain|waves|wind|sea calm")
-C.eX=new B.f5(8,"plan")
-C.aLN=new A.bv(C.eX,"l\u1ecbch tr\xecnh|l\u1eadp l\u1ecbch|x\u1ebfp l\u1ecbch|l\xean l\u1ecbch|k\u1ebf ho\u1ea1ch|l\xean k\u1ebf ho\u1ea1ch|l\u1eadp k\u1ebf ho\u1ea1ch","itinerary|plan")
-C.air=A.a(w([C.aLj,C.aLf,C.aLu,C.aLG,C.aL6,C.aL7,C.aLN]),A.a5("r<+(f5,h,h)>"))
-C.Bq=A.a(w(["\u0110i \u0111\xe2u tr\xean \u0111\u1ea3o?","L\u1ecbch t\xe0u h\xf4m nay"]),x.s)
-C.aiD=A.a(w(["Festivals","Ho\xe0ng Sa fleet"]),x.s)
-C.aiK=A.a(w(["Where can I rent a motorbike?","Where can I get gas?"]),x.s)
-C.aiL=A.a(w(["How do I get to \u0110\u1ea3o B\xe9?","Weather today"]),x.s)
-C.aiO=A.a(w(["Ru\u1ed9ng t\u1ecfi","Mua t\u1ecfi \u1edf \u0111\xe2u?"]),x.s)
-C.aj_=A.a(w(["When is the garlic season?","Festivals"]),x.s)
-C.aj0=A.a(w(["What time is sunset?","What should I see on the island?"]),x.s)
-C.aj5=A.a(w(["Mua v\xe9 t\xe0u \u1edf \u0111\xe2u?","H\xe0nh l\xfd l\xean t\xe0u"]),x.s)
-C.ajb=A.a(w(["App n\xe0y c\u1ee7a ai?","C\xe1ch d\xf9ng app"]),x.s)
-C.ajo=A.a(w(["m\u1ea5y ng\xe0y","\u0111i m\u1ea5y ng\xe0y","bao nhi\xeau ng\xe0y","m\u1ea5y ng\xe0y l\xe0 \u0111\u1ee7","l\u1ecbch tr\xecnh","l\u1ecbch tr\xecnh m\u1eabu","2 ng\xe0y 1 \u0111\xeam","3 ng\xe0y 2 \u0111\xeam","1 ng\xe0y","2 ng\xe0y","3 ng\xe0y"]),x.s)
-C.ajv=A.a(w(["What time is sunrise?","What should I see on the island?"]),x.s)
-C.ajA=A.a(w(["Tr\u1ea3 l\u1eddi b\u1eb1ng ti\u1ebfng Vi\u1ec7t"]),x.s)
-C.ajH=A.a(w(["Emergency numbers","Places to stay"]),x.s)
-C.tU=A.a(w([]),x.O)
-C.BG=A.a(w([]),x.C)
-C.ak=A.a(w([]),x.n)
-C.tV=A.a(w([]),x.d)
-C.aks=A.a(w(["Who made this app?","How to use the app"]),x.s)
-C.BH=A.a(w(["Where can I rent a motorbike?","What should I see on the island?"]),x.s)
-C.aku=A.a(w(["\u0110i t\xe0u m\u1ea5t bao l\xe2u?","L\u1ecbch t\xe0u h\xf4m nay"]),x.s)
-C.akN=A.a(w(["L\u1ecbch t\xe0u h\xf4m nay","Mua v\xe9 t\xe0u \u1edf \u0111\xe2u?"]),x.s)
-C.akR=A.a(w(["\u0110\u1ec9nh Th\u1edbi L\u1edbi","Gi\u1ebfng Ti\u1ec1n"]),x.s)
-C.al6=A.a(w(["B\u1ec7nh vi\u1ec7n \u1edf \u0111\xe2u?","C\xe1ch d\xf9ng app"]),x.s)
-C.ala=A.a(w(["/home"]),x.s)
-C.alb=A.a(w(["Thu\xea xe m\xe1y \u1edf \u0111\xe2u?","C\xf3 xe \u0111i\u1ec7n kh\xf4ng?","\u0110\u1ed5 x\u0103ng \u1edf \u0111\xe2u?"]),x.s)
-C.ald=A.a(w(["/booking?seg=tau"]),x.s)
-C.alo=A.a(w(["Where can I rent a motorbike?","Electric cart","Where can I get gas?"]),x.s)
-C.alC=A.a(w(["Weather today","\u0110\u1ea3o B\xe9 tour"]),x.s)
-C.alW=A.a(w(["Ferry times today","Places to stay","How much will it cost in total?"]),x.s)
-C.alX=A.a(w(["Ch\u1ed7 \u1edf tr\xean \u0111\u1ea3o","Thu\xea xe m\xe1y \u1edf \u0111\xe2u?"]),x.s)
-C.alZ=A.a(w(["Qu\xe1n h\u1ea3i s\u1ea3n","\u0110\u1eb7c s\u1ea3n n\xe0o n\xean mua?"]),x.s)
-C.BP=A.a(w(["Emergency numbers","What should I pack?"]),x.s)
-C.BQ=A.a(w(["L\u1ecbch t\xe0u h\xf4m nay","M\xf9a n\xe0o \u0111\u1eb9p nh\u1ea5t?"]),x.s)
-C.am8=A.a(w(["Weather today","How do I get to \u0110\u1ea3o B\xe9?"]),x.s)
-C.am9=A.a(w(["Ferry times today","How do I buy a ferry ticket?"]),x.s)
-C.ami=A.a(w(["C\xe1ch d\xf9ng app","App n\xe0y c\u1ee7a ai?"]),x.s)
-C.amk=A.a(w(["Ferry times today","Plan 1 day"]),x.s)
-C.amu=A.a(w(["\u0110i \u0110\u1ea3o B\xe9 b\u1eb1ng g\xec?","Th\u1eddi ti\u1ebft h\xf4m nay"]),x.s)
-C.amD=A.a(w(["Ho\xe0ng Sa fleet","How was the island formed?"]),x.s)
-C.amN=A.a(w(["How long is the ferry ride?","Ferry times today"]),x.s)
-C.amT=A.a(w(["What time is sunset?","What dishes should I try?"]),x.s)
-C.an_=A.a(w(["\u0110\u1ed9i Ho\xe0ng Sa l\xe0 g\xec?","\u0110\u1ea3o h\xecnh th\xe0nh th\u1ebf n\xe0o?"]),x.s)
-C.an2=A.a(w(["L\u1ecbch t\xe0u h\xf4m nay","L\u1eadp l\u1ecbch 1 ng\xe0y"]),x.s)
-C.BT=A.a(w(["S\u1ed1 kh\u1ea9n c\u1ea5p","C\u1ea7n mang theo g\xec?"]),x.s)
-C.and=A.a(w(["Ferry times today","What if I am stuck on the island?"]),x.s)
-C.ank=A.a(w(["Where can I buy garlic?","How do I know real L\xfd S\u01a1n garlic?"]),x.s)
-C.BU=A.a(w(["C\xf3 xe \u0111i\u1ec7n kh\xf4ng?","Thu\xea xe m\xe1y \u1edf \u0111\xe2u?"]),x.s)
-C.anp=A.a(w(["L\u1ecbch t\xe0u h\xf4m nay"]),x.s)
-C.anH=A.a(w(["Ch\u1ed7 \u1edf tr\xean \u0110\u1ea3o B\xe9","Ph\xf2ng r\u1ebb nh\u1ea5t","Thu\xea xe m\xe1y \u1edf \u0111\xe2u?"]),x.s)
-C.anJ=A.a(w(["\u0110\u1ea3o B\xe9 tour","Places to stay on \u0110\u1ea3o B\xe9","Weather today"]),x.s)
-C.anK=A.a(w(["L\u1eb7n ng\u1eafm san h\xf4","Mua g\xec l\xe0m qu\xe0?"]),x.s)
-C.anS=A.a(w(["How do I get to \u0110\u1ea3o B\xe9?","Plan a two-day trip with one overnight stay","Find stays on \u0110\u1ea3o L\u1edbn"]),x.s)
-C.BW=A.a(w(["Ferry times today","When is the best season?"]),x.s)
-C.anV=A.a(w(["Mua t\u1ecfi \u1edf \u0111\xe2u?","T\u1ecfi c\xf4 \u0111\u01a1n l\xe0 g\xec?"]),x.s)
-C.ao_=A.a(w(["\u0110\u1ed5 x\u0103ng \u1edf \u0111\xe2u?","\u0110i v\xf2ng \u0111\u1ea3o bao xa?","C\xf3 c\u1ea7n b\u1eb1ng l\xe1i kh\xf4ng?"]),x.s)
-C.aom=A.a(w(["L\u1ecbch t\xe0u h\xf4m nay","\u0110i \u0111\xe2u tr\xean \u0111\u1ea3o?","C\xe1ch d\xf9ng app"]),x.s)
-C.aon=A.a(w(["How to use the app","Are you a real person?"]),x.s)
-C.aor=A.a(w(["Places to eat on the main island","What dishes should I try?"]),x.s)
-C.aoz=A.a(w(["Electric cart","Emergency numbers"]),x.s)
-C.aoC=A.a(w(["How much is the ferry ticket?","Luggage on the ferry","What if I am stuck on the island?"]),x.s)
-C.aoF=A.a(w(["Th\u1edbi L\u1edbi Peak","Gi\u1ebfng Ti\u1ec1n"]),x.s)
-C.aoI=A.a(w(["Ch\u1ee3 \u1edf \u0111\xe2u?","L\xe0m sao bi\u1ebft t\u1ecfi L\xfd S\u01a1n th\u1eadt?"]),x.s)
-C.aoJ=A.a(w(["How do I get to \u0110\u1ea3o B\xe9?","When is the best season?"]),x.s)
-C.aoN=A.a(w(["L\u1ecbch t\xe0u h\xf4m nay","Mua v\xe9 t\xe0u \u1edf \u0111\xe2u?","H\xe0nh l\xfd l\xean t\xe0u"]),x.s)
-C.aoV=A.a(w(["What dishes should I try?","What should I buy to take home?","Where can I rent a motorbike?"]),x.s)
-C.ap2=A.a(w(["Where can I buy garlic?","What is lonely garlic?"]),x.s)
-C.apa=A.a(w(["\u0110i \u0110\u1ea3o B\xe9 b\u1eb1ng g\xec?"]),x.s)
-C.apf=A.a(w(["Seafood restaurants","What should I buy to take home?"]),x.s)
-C.aph=A.a(w(["Ferry times today","Plan 2 days","What should I see on the island?"]),x.s)
-C.aLK=new A.bv(C.kQ,"homestay|kh\xe1ch s\u1ea1n|nh\xe0 ngh\u1ec9|t\u1ef1 n\u1ea5u|n\u1ea5u \u0103n|ph\xf2ng|ch\u1ed7 \u1edf|n\u01a1i \u1edf|ch\u1ed7 n\xe0o \u1edf|l\u01b0u tr\xfa|ch\u1ed7 ng\u1ee7|ng\u1ee7|ngh\u1ec9 \u0111\xeam|resort|nh\xe0 tr\u1ecd","homestay|homestays|hotel|hotels|room|rooms|places to stay|accommodation|hostel|resort")
-C.aLS=new A.bv(C.kR,"qu\xe1n|qu\xe1n \u0103n|nh\xe0 h\xe0ng|\u0103n g\xec|\u0103n \u1edf|\u0103n u\u1ed1ng|h\u1ea3i s\u1ea3n|\u0103n s\xe1ng|\u0103n tr\u01b0a|\u0103n t\u1ed1i|qu\xe1n n\u01b0\u1edbc|c\xe0 ph\xea|cafe|b\xfan|ph\u1edf|ch\xe1o|l\u1ea9u|b\xe1nh x\xe8o|cua hu\u1ef3nh \u0111\u1ebf|qu\xe1n nh\u1eadu|tr\xe0 s\u1eefa|sinh t\u1ed1|\u0111\xf3i|\u0111\xf3i b\u1ee5ng|th\xe8m|kh\xe1t|kh\xe1t n\u01b0\u1edbc|u\u1ed1ng n\u01b0\u1edbc","restaurant|restaurants|eat|food|cafe|coffee|lunch|dinner|seafood|bubble tea|milk tea|smoothie|drinks|hungry|thirsty")
-C.aL8=new A.bv(C.on,"tour|l\u1eb7n|san h\xf4|c\xe2u c\xe1|c\xe2u m\u1ef1c","tour|tours|snorkel|snorkeling|diving|fishing")
-C.aLC=new A.bv(C.oo,"thu\xea xe|xe m\xe1y|xe \u0111i\u1ec7n|thu\xea xe m\xe1y","motorbike|scooter|rent a bike|electric cart|rental")
-C.apj=A.a(w([C.aLK,C.aLS,C.aL8,C.aLC]),A.a5("r<+(ni,h,h)>"))
-C.BY=new B.ni(7,"weather")
-C.atM={"Tour \u0110\u1ea3o B\xe9":0,"\u0110\u1ea3o B\xe9 tour":1,"\u0110i \u0110\u1ea3o B\xe9 b\u1eb1ng g\xec?":2,"How do I get to \u0110\u1ea3o B\xe9?":3,"Th\u1eddi ti\u1ebft h\xf4m nay":4,"Weather today":5,"Gi\xe1 v\xe9 t\xe0u":6,"Ferry price":7}
-C.bV=new B.f5(1,"boat")
-C.cu=new B.f5(0,"ferry")
-C.arN=new A.br(C.atM,[C.iZ,C.iZ,C.bV,C.bV,C.j_,C.j_,C.cu,C.cu],A.a5("br<h,f5>"))
-C.au6={mot:0,hai:1,ba:2,bon:3,nam:4,one:5,two:6,three:7,four:8,five:9}
-C.as_=new A.br(C.au6,["1","2","3","4","5","1","2","3","4","5"],x.w)
-C.auh={sight_tovo:0,sight_thoiloi:1,sight_daobe:2,sight_chuahang:3,sight_hangcau:4,sight_toi:5,sight_giengtien:6,sight_amlinhtu:7,sight_nhatrungbay:8}
-C.as1=new A.br(C.auh,["t\xf2 v\xf2|to vo|to vo gate","th\u1edbi l\u1edbi|\u0111\u1ec9nh th\u1edbi l\u1edbi|n\xfai th\u1edbi l\u1edbi|\u0111\u1ec9nh n\xfai l\u1eeda|l\xean n\xfai l\u1eeda|thoi loi|thoi loi peak|to the volcano|the volcano","\u0111\u1ea3o b\xe9|\u0111\u1ea3o nh\u1ecf|dao be|small island","ch\xf9a hang|chua hang|cave pagoda","hang c\xe2u|hang cau","ru\u1ed9ng t\u1ecfi|\u0111\u1ed3ng t\u1ecfi|c\xe1nh \u0111\u1ed3ng t\u1ecfi|v\u01b0\u1eddn t\u1ecfi|garlic fields|garlic field","gi\u1ebfng ti\u1ec1n|gieng tien","\xe2m linh t\u1ef1|am linh tu","nh\xe0 tr\u01b0ng b\xe0y|b\u1ea3o t\xe0ng|museum"],x.w)
-C.aup={k:0,ko:1,kh:2,hok:3,hong:4,"h\xf4ng":5,hem:6,khum:7,dc:8,"\u0111c":9,"\u0111k":10,dk:11,"\u0111\u01b0\u01a1c":12,bn:13,bnh:14,bnhiu:15,nhiu:16,"nhi\xeau":17,"nhi\xeao":18,j:19,r:20,mik:21,mk:22,mjk:23,vs:24,cx:25,ng:26,nc:27,ntn:28,tn:29,bh:30,trc:31,lm:32,hnay:33,hn:34,"\u0111t":35,dt:36,"s\u0111t":37,sdt:38,phone:39,ks:40,hsty:41,ls:42,"can\xf4":43,cano:44,"m\u01b0\u1edbn":45,"b\u1ef1":46,"z\u1eady":47}
-C.asa=new A.br(C.aup,["kh\xf4ng","kh\xf4ng","kh\xf4ng","kh\xf4ng","kh\xf4ng","kh\xf4ng","kh\xf4ng","kh\xf4ng","\u0111\u01b0\u1ee3c","\u0111\u01b0\u1ee3c","\u0111\u01b0\u1ee3c","\u0111\u01b0\u1ee3c","\u0111\u01b0\u1ee3c","bao nhi\xeau","bao nhi\xeau","bao nhi\xeau","bao nhi\xeau","bao nhi\xeau","bao nhi\xeau","g\xec","r\u1ed3i","m\xecnh","m\xecnh","m\xecnh","v\u1edbi","c\u0169ng","ng\u01b0\u1eddi","n\u01b0\u1edbc","nh\u01b0 th\u1ebf n\xe0o","th\u1ebf n\xe0o","bao gi\u1edd","tr\u01b0\u1edbc","l\xe0m","h\xf4m nay","h\xf4m nay","\u0111i\u1ec7n tho\u1ea1i","\u0111i\u1ec7n tho\u1ea1i","s\u1ed1 \u0111i\u1ec7n tho\u1ea1i","s\u1ed1 \u0111i\u1ec7n tho\u1ea1i","\u0111i\u1ec7n tho\u1ea1i","kh\xe1ch s\u1ea1n","homestay","l\xfd s\u01a1n","ca n\xf4","ca n\xf4","thu\xea","to","v\u1eady"],x.w)
-C.au_={stay:0,eat:1,bike:2,tour:3}
-C.aMy=new A.ew(["pool|swimming pool","c\xf3 b\u1ec3 b\u01a1i","with a pool","b\u1ec3 b\u01a1i","h\u1ed3 b\u01a1i|b\u1ec3 b\u01a1i"])
-C.aMv=new A.ew(["breakfast","c\xf3 b\u1eefa s\xe1ng","with breakfast","b\u1eefa s\xe1ng","b\u1eefa s\xe1ng|\u0103n s\xe1ng"])
-C.aMH=new A.ew(["sea view|ocean view|beachfront|by the sea|near the beach|by the beach","nh\xecn ra bi\u1ec3n ho\u1eb7c s\xe1t bi\u1ec3n","with a sea view or by the sea","view bi\u1ec3n|h\u01b0\u1edbng bi\u1ec3n|s\xe1t bi\u1ec3n","view bi\u1ec3n|s\xe1t bi\u1ec3n|g\u1ea7n bi\u1ec3n|nh\xecn ra bi\u1ec3n|h\u01b0\u1edbng bi\u1ec3n|ng\u1eafm bi\u1ec3n|view \u0111\u1eb9p"])
-C.aMK=new A.ew(["near the port|near port|close to the port","g\u1ea7n c\u1ea3ng","near the port","g\u1ea7n c\u1ea3ng","g\u1ea7n c\u1ea3ng|c\u1ea1nh c\u1ea3ng|g\u1ea7n b\u1ebfn"])
-C.aMx=new A.ew(["near the market","g\u1ea7n ch\u1ee3","near the market","ch\u1ee3","g\u1ea7n ch\u1ee3"])
-C.aMw=new A.ew(["pick up|pickup","c\xf3 \u0111\xf3n \u1edf c\u1ea3ng","with port pick-up","\u0111\xf3n c\u1ea3ng","\u0111\xf3n c\u1ea3ng|\u0111\u01b0a \u0111\xf3n|\u0111\xf3n kh\xe1ch"])
-C.aMR=new A.ew(["quiet","y\xean t\u0129nh","in a quiet spot","y\xean t\u0129nh","y\xean t\u0129nh"])
-C.aMS=new A.ew(["air con|air conditioning|aircon","c\xf3 \u0111i\u1ec1u h\xf2a","with air conditioning","\u0111i\u1ec1u h\xf2a","m\xe1y l\u1ea1nh|\u0111i\u1ec1u h\xf2a"])
-C.aMt=new A.ew(["bungalow|bungalows","ki\u1ec3u bungalow","with bungalows","bungalow","bungalow"])
-C.aMJ=new A.ew(["kitchen|laundry|washing machine","c\xf3 b\u1ebfp ho\u1eb7c m\xe1y gi\u1eb7t","with a kitchen or laundry","b\u1ebfp|m\xe1y gi\u1eb7t","gi\u1eb7t \u0111\u1ed3|m\xe1y gi\u1eb7t|b\u1ebfp|n\u1ea5u \u0103n|t\u1ef1 n\u1ea5u"])
-C.aMD=new A.ew(["family","h\u1ee3p v\u1edbi gia \u0111\xecnh","good for families","gia \u0111\xecnh","gia \u0111\xecnh|\u0111\xf4ng ng\u01b0\u1eddi"])
-C.abi=A.a(w([C.aMy,C.aMv,C.aMH,C.aMK,C.aMx,C.aMw,C.aMR,C.aMS,C.aMt,C.aMJ,C.aMD]),x.d)
-C.aMQ=new A.ew(["snails|snail|shellfish","c\xf3 m\xf3n \u1ed1c","with sea snails","\u1ed1c","qu\xe1n \u1ed1c|\u0103n \u1ed1c|\u1ed1c"])
-C.aMO=new A.ew(["rice","b\xe1n c\u01a1m","with rice meals","c\u01a1m","c\u01a1m|qu\xe1n c\u01a1m|c\u01a1m tr\u01b0a"])
-C.aMz=new A.ew(["coffee|cafe|cafes|bubble tea|milk tea|smoothie|smoothies|juice|drinks","b\xe1n n\u01b0\u1edbc u\u1ed1ng","with drinks","tr\xe0 s\u1eefa|sinh t\u1ed1|c\xe0 ph\xea","c\xe0 ph\xea|cafe|caf\xea|coffee|tr\xe0 s\u1eefa|sinh t\u1ed1|n\u01b0\u1edbc \xe9p|qu\xe1n n\u01b0\u1edbc|u\u1ed1ng g\xec|\u0111\u1ed3 u\u1ed1ng|gi\u1ea3i kh\xe1t"])
-C.aME=new A.ew(["garlic salad","c\xf3 g\u1ecfi t\u1ecfi","with garlic salad","g\u1ecfi t\u1ecfi","g\u1ecfi t\u1ecfi"])
-C.aMB=new A.ew(["noodles|noodle|pho|hotpot|chicken|beef|ice cream|pizza|burger","c\xf3 m\xf3n n\xe0y","with this dish","b\xfan|ph\u1edf|b\xe1nh x\xe8o|l\u1ea9u","b\xfan|ph\u1edf|m\xec qu\u1ea3ng|h\u1ee7 ti\u1ebfu|b\xe1nh m\xec|b\xe1nh x\xe8o|b\xe1nh canh|l\u1ea9u|g\xe0|v\u1ecbt|b\xf2|ch\xe8|kem|hu\u1ef3nh \u0111\u1ebf"])
-C.aMG=new A.ew(["porridge|congee","c\xf3 ch\xe1o","with rice porridge","ch\xe1o","ch\xe1o"])
-C.aMI=new A.ew(["seaweed","c\xf3 rong bi\u1ec3n","with seaweed dishes","rong bi\u1ec3n|rau c\xe2u","rong bi\u1ec3n|g\u1ecfi rong|rau c\xe2u"])
-C.aMC=new A.ew(["seafood|fish|squid|shrimp|lobster","c\xf3 h\u1ea3i s\u1ea3n","with seafood","h\u1ea3i s\u1ea3n","h\u1ea3i s\u1ea3n|\u0111\u1ed3 bi\u1ec3n|t\xf4m|m\u1ef1c|cua|c\xe1|gh\u1eb9|nhum|s\xf2|s\xf2 \u0111i\u1ec7p|qu\xe1n nh\u1eadu|nh\u1eadu"])
-C.aMF=new A.ew(["sea view|view|ocean view","nh\xecn ra bi\u1ec3n","with a sea view","view bi\u1ec3n","view bi\u1ec3n|view \u0111\u1eb9p|view|nh\xecn ra bi\u1ec3n|s\xe1t bi\u1ec3n|g\u1ea7n bi\u1ec3n"])
-C.aMr=new A.ew(["near the market","g\u1ea7n ch\u1ee3","near the market","g\u1ea7n ch\u1ee3","g\u1ea7n ch\u1ee3"])
-C.aoM=A.a(w([C.aMQ,C.aMO,C.aMz,C.aME,C.aMB,C.aMG,C.aMI,C.aMC,C.aMF,C.aMr]),x.d)
-C.aML=new A.ew(["deliver|delivery|bring it to the port","giao xe t\u1eadn c\u1ea3ng","that deliver to the port","giao t\u1eadn c\u1ea3ng|giao xe","giao xe|giao t\u1eadn|t\u1eadn c\u1ea3ng|t\u1eadn n\u01a1i|giao t\u1edbi"])
-C.aMs=new A.ew(["electric|electric cart|electric car|driver|cannot ride|can t ride|golf cart","c\xf3 t\xe0i x\u1ebf ch\u1edf","with a driver","xe \u0111i\u1ec7n","xe \u0111i\u1ec7n|kh\xf4ng bi\u1ebft ch\u1ea1y|kh\xf4ng bi\u1ebft l\xe1i|kh\xf4ng ch\u1ea1y \u0111\u01b0\u1ee3c|t\xe0i x\u1ebf|c\xf3 ng\u01b0\u1eddi l\xe1i|kh\xf4ng bi\u1ebft \u0111i xe"])
-C.aMu=new A.ew(["motorbike|motorbikes|scooter|scooters","c\xf3 xe m\xe1y","with motorbikes","xe m\xe1y","xe m\xe1y|xe honda|xe ga|xe s\u1ed1|xe tay ga|honda"])
-C.a93=A.a(w([C.aML,C.aMs,C.aMu]),x.d)
-C.aMN=new A.ew(["snorkel|snorkeling|snorkelling|dive|diving|scuba|coral","c\xf3 l\u1eb7n ng\u1eafm san h\xf4","with snorkelling or diving","l\u1eb7n|san h\xf4","l\u1eb7n|san h\xf4|b\xecnh h\u01a1i"])
-C.aMM=new A.ew(["fishing","c\xf3 c\xe2u c\xe1","with fishing","c\xe2u c\xe1","c\xe2u c\xe1|c\xe2u m\u1ef1c"])
-C.aMA=new A.ew(["around the island","\u0111i quanh \u0111\u1ea3o","around the island","v\xf2ng quanh","v\xf2ng quanh|quanh \u0111\u1ea3o|v\xf2ng \u0111\u1ea3o"])
-C.aMP=new A.ew(["basket boat","c\xf3 thuy\u1ec1n th\xfang","with basket boats","thuy\u1ec1n th\xfang","thuy\u1ec1n th\xfang|th\xfang"])
-C.abJ=A.a(w([C.aMN,C.aMM,C.aMA,C.aMP]),x.d)
-C.um=new A.br(C.au_,[C.abi,C.aoM,C.a93,C.abJ],A.a5("br<h,N<+en,label,labelEn,text,vi(h,h,h,h,h)>>"))
-C.atT={shop_market:0,util_post:1,util_fuel:2,health_center:3,util_police:4,util_parking_thoiloi:5,port_daobe:6,sight_cang:7}
-C.aGR=new A.d("ch\u1ee3|ch\u1ee3 huy\u1ec7n|ch\u1ee3 l\xfd s\u01a1n","market")
-C.aBx=new A.d("b\u01b0u \u0111i\u1ec7n|vnpost","post office")
-C.aIy=new A.d("c\xe2y x\u0103ng|tr\u1ea1m x\u0103ng|c\u1eeda h\xe0ng x\u0103ng","gas station|petrol station")
-C.aAt=new A.d("b\u1ec7nh vi\u1ec7n|trung t\xe2m y t\u1ebf|tr\u1ea1m y t\u1ebf|tr\u1ea1m x\xe1|qu\xe2n d\xe2n y|ph\xf2ng kh\xe1m","hospital|medical center|clinic")
-C.aEq=new A.d("\u0111\u1ed3n c\xf4ng an|tr\u1ee5 s\u1edf c\xf4ng an|c\xf4ng an","police station|police")
-C.aDt=new A.d("b\xe3i \u0111\u1ed7 xe th\u1edbi l\u1edbi|b\xe3i xe th\u1edbi l\u1edbi|\u0111\u1eadu xe th\u1edbi l\u1edbi","thoi loi parking")
-C.aAb=new A.d("c\u1ea7u t\xe0u \u0111\u1ea3o b\xe9|b\u1ebfn \u0111\u1ea3o b\xe9|c\u1ea3ng \u0111\u1ea3o b\xe9","dao be pier")
-C.ayw=new A.d("c\u1ea3ng b\u1ebfn \u0111\xecnh|b\u1ebfn \u0111\xecnh|c\u1ea3ng l\xfd s\u01a1n|c\u1ea3ng|b\u1ebfn c\u1ea3ng|b\u1ebfn t\xe0u","ben dinh|ben dinh port|port|harbor|harbour|pier")
-C.H5=new A.br(C.atT,[C.aGR,C.aBx,C.aIy,C.aAt,C.aEq,C.aDt,C.aAb,C.ayw],A.a5("br<h,+(h,h)>"))
-C.atO={"\u0302":0,"\u0306":1,"\u031b":2}
-C.atS={a:0,e:1,o:2}
-C.as5=new A.br(C.atS,["\xe2","\xea","\xf4"],x.w)
-C.au2={a:0}
-C.as3=new A.br(C.au2,["\u0103"],x.w)
-C.auk={o:0,u:1}
-C.atc=new A.br(C.auk,["\u01a1","\u01b0"],x.w)
-C.at9=new A.br(C.atO,[C.as5,C.as3,C.atc],A.a5("br<h,aH<h,h>>"))
-C.au4={mot:0,hai:1,ba:2,bon:3,nam:4,sau:5,bay:6,tam:7,chin:8,muoi:9,one:10,a:11,two:12,three:13,four:14,five:15,six:16,seven:17,eight:18,nine:19,ten:20}
-C.oH=new A.br(C.au4,[1,2,3,4,5,6,7,8,9,10,1,1,2,3,4,5,6,7,8,9,10],A.a5("br<h,l>"))
-C.aMm=new A.j1(["cao bao nhi\xeau","how high","how tall|how high|how big|how deep|how long|how wide|height|size|tall|high","cao|r\u1ed9ng|d\xe0i|s\xe2u|bao nhi\xeau m\xe9t|m\u1ea5y m\xe9t|di\u1ec7n t\xedch|bao l\u1edbn|to c\u1ee1 n\xe0o|l\u1edbn c\u1ee1 n\xe0o"])
-C.aMa=new A.j1(["l\u1ecbch s\u1eed","history","history|how old|when was|who built|built|century|who is|who was|worship","l\u1ecbch s\u1eed|n\u0103m n\xe0o|x\xe2y|x\xe2y d\u1ef1ng|khi n\xe0o x\xe2y|bao nhi\xeau tu\u1ed5i|bao nhi\xeau n\u0103m|ai x\xe2y|c\xf3 t\u1eeb|t\u1eeb bao gi\u1edd|ngu\u1ed3n g\u1ed1c|th\u1ebf k\u1ef7|th\u1edd ai|th\u1edd g\xec|l\xe0 ai|tr\xf4ng coi"])
-C.aM7=new A.j1(["truy\u1ec1n thuy\u1ebft","legend","legend|legends|story|myth|culture|folk","s\u1ef1 t\xedch|truy\u1ec1n thuy\u1ebft|huy\u1ec1n tho\u1ea1i|chuy\u1ec7n|c\xe2u chuy\u1ec7n|v\u0103n h\xf3a|linh thi\xeang|c\xfang|l\u1ec5"])
-C.aM9=new A.j1(["h\xecnh th\xe0nh th\u1ebf n\xe0o","how was it formed","how was it formed|formed|geology|why","h\xecnh th\xe0nh|v\xec sao|t\u1ea1i sao|do \u0111\xe2u|t\u1ea1o n\xean|t\u1ea1o th\xe0nh|\u0111\u1ecba ch\u1ea5t|\u0111\xe1 g\xec"])
-C.aMq=new A.j1(["c\xf3 g\xec","what to see","what to see|what is there|what can i see|what to do|special|worth","c\xf3 g\xec|ch\u01a1i g\xec|xem g\xec|\u0111\u1eb7c bi\u1ec7t|c\xf3 \u0111\u1eb9p|\u0111\u1eb9p kh\xf4ng|l\xe0m g\xec|n\u1ed5i b\u1eadt|th\xfa v\u1ecb"])
-C.aMj=new A.j1(["n\xean \u0111i l\xfac n\xe0o","best time","best time|when should|when to|what time should","khi n\xe0o|l\xfac n\xe0o|th\u1eddi \u0111i\u1ec3m|bu\u1ed5i n\xe0o|m\u1ea5y gi\u1edd \u0111\u1eb9p|m\xf9a n\xe0o|gi\u1edd n\xe0o"])
-C.aLY=new A.j1(["m\u1edf c\u1eeda m\u1ea5y gi\u1edd","opening hours","open|opening hours|close|closed|hours","m\u1edf c\u1eeda|\u0111\xf3ng c\u1eeda|gi\u1edd m\u1edf|gi\u1edd \u0111\xf3ng|m\u1ea5y gi\u1edd"])
-C.aM0=new A.j1(["gi\xe1 v\xe9 v\xe0o","entrance fee","fee|entrance fee|ticket|tickets|free|how much|cost|price","v\xe9|gi\xe1 v\xe9|m\u1ea5t ti\u1ec1n|t\u1ed1n ti\u1ec1n|thu ph\xed|mi\u1ec5n ph\xed|bao nhi\xeau ti\u1ec1n|ph\xed|gi\xe1"])
-C.aM1=new A.j1(["leo l\xean \u0111\u01b0\u1ee3c kh\xf4ng","can I climb","climb|go up|walk up|dangerous|safe|hike|allowed","leo|leo l\xean|tr\xe8o|l\xean \u0111\u01b0\u1ee3c|\u0111\u01b0\u1ee3c l\xean|l\xean \u0111\u1ec9nh|l\xean mi\u1ec7ng|l\xean tr\xean|c\u1ea5m|nguy hi\u1ec3m|an to\xe0n|c\u1ea5m leo|c\u1ea5m l\xean|sao c\u1ea5m|t\u1ea1i sao c\u1ea5m|v\xec sao c\u1ea5m|\u0111\xf3ng c\u1eeda r\u1ed3i|t\u1ea1m \u0111\xf3ng"])
-C.aMf=new A.j1(["\u1edf \u0111\xe2u","where is","where|where is|location|address","\u1edf \u0111\xe2u|ch\u1ed7 n\xe0o|v\u1ecb tr\xed|n\u1eb1m \u1edf|khu n\xe0o|th\xf4n n\xe0o|l\xe0ng n\xe0o|\u0111\u1ecba ch\u1ec9"])
-C.aM3=new A.j1(["\u0111\u01b0\u1eddng \u0111i th\u1ebf n\xe0o","how do I get to","how do i get to|how to get to|how can i get to|directions|way to|get there|navigate to","\u0111\u01b0\u1eddng \u0111\u1ebfn|\u0111\u01b0\u1eddng t\u1edbi|\u0111\u01b0\u1eddng \u0111i|\u0111\u01b0\u1eddng ra|\u0111\u01b0\u1eddng l\xean|ch\u1ec9 \u0111\u01b0\u1eddng|d\u1eabn \u0111\u01b0\u1eddng|\u0111i th\u1ebf n\xe0o|\u0111i nh\u01b0 th\u1ebf n\xe0o|\u0111i sao|\u0111i ki\u1ec3u g\xec|\u0111i b\u1eb1ng g\xec|ki\u1ec3u g\xec|c\xe1ch n\xe0o|b\u1eb1ng c\xe1ch n\xe0o|b\u1eb1ng g\xec|l\xe0m sao t\u1edbi|l\xe0m sao \u0111\u1ebfn|l\xe0m sao \u0111\u1ec3 t\u1edbi|l\xe0m sao \u0111\u1ec3 \u0111\u1ebfn|l\xe0m sao ra|t\u1edbi b\u1eb1ng c\xe1ch n\xe0o|\u0111i \u0111\u01b0\u1eddng n\xe0o"])
-C.aM8=new A.j1(["bao xa","how far","how far|distance|far from","bao xa|c\xe1ch|c\xe1ch bao xa|m\u1ea5y km|bao nhi\xeau km|m\u1ea5y c\xe2y|m\u1ea5y c\xe2y s\u1ed1|xa kh\xf4ng|kho\u1ea3ng c\xe1ch|g\u1ea7n kh\xf4ng"])
-C.aLX=new A.j1(["\u0111\u01b0\u1eddng c\xf3 kh\xf3 \u0111i kh\xf4ng","is the road steep","steep|road|by motorbike|ride up|drive up|walk to|on foot","d\u1ed1c|d\u1ed1c kh\xf4ng|c\xf3 d\u1ed1c|kh\xf3 \u0111i|d\u1ec5 \u0111i|\u0111i xe m\xe1y|b\u1eb1ng xe m\xe1y|ch\u1ea1y xe|xe m\xe1y l\xean|ch\u1ea1y l\xean|\u0111i b\u1ed9 l\xean|\u0111i b\u1ed9"])
-C.aM_=new A.j1(["t\u1eafm \u0111\u01b0\u1ee3c kh\xf4ng","can I swim","swim|swimming","t\u1eafm|b\u01a1i|t\u1eafm bi\u1ec3n"])
-C.uo=new A.aZ([C.wQ,C.aMm,C.wR,C.aMa,C.wS,C.aM7,C.wT,C.aM9,C.qh,C.aMq,C.wU,C.aMj,C.qi,C.aLY,C.mi,C.aM0,C.qj,C.aM1,C.qk,C.aMf,C.mh,C.aM3,C.i5,C.aM8,C.qg,C.aLX,C.qf,C.aM_],A.a5("aZ<i7,+ask,askEn,en,vi(h,h,h,h)>"))
-C.fq=new B.f5(9,"total")
-C.avL=new A.P(D.dW,C.wW,null)
-C.axN=new A.d("Kh\xf4ng t\u1eafm khi s\xf3ng cao tr\xean 1,5 m ho\u1eb7c c\xf3 c\u1edd \u0111\u1ecf.","Do not swim when waves are over 1.5 m or a red flag is up.")
-C.axO=new A.d("gi\u1ea5y ph\xe9p cho kh\xe1ch n\u01b0\u1edbc ngo\xe0i","permits for foreign visitors")
-C.ayb=new A.d("H\u1ecfi gi\xe1 tr\u01b0\u1edbc khi l\xean xe.","Agree on the price before you get on.")
-C.ayg=new A.d("v\xe9 t\xe0u gi\u1ea3m gi\xe1","discounted ferry tickets")
-C.ayl=new A.d("H\u1ecfi r\xf5 ti\u1ec1n c\u1ecdc v\xe0 c\xe1ch hu\u1ef7 tr\u01b0\u1edbc khi chuy\u1ec3n ti\u1ec1n.","Ask about the deposit and cancellation before you pay.")
-C.ayu=new A.d("Tr\xean \u0111\u1ea3o kh\xe1ch th\u01b0\u1eddng \u0111i xe m\xe1y, ho\u1eb7c xe \u0111i\u1ec7n c\xf3 t\xe0i x\u1ebf n\u1ebfu \u0111i \u0111\xf4ng ng\u01b0\u1eddi.","Most visitors ride motorbikes, or take the electric cart with a driver if they are a group.")
-C.ayx=new A.d("N\u01b0\u1edbc m\u1eafm, r\u01b0\u1ee3u, \u0111\u1ed3 n\u1eb7ng m\xf9i: h\u1ecfi h\xe3ng bay tr\u01b0\u1edbc khi mang, nhi\u1ec1u h\xe3ng kh\xf4ng cho \u0111\u1ec3 trong h\xe0nh l\xfd x\xe1ch tay. Tr\xean t\xe0u cao t\u1ed1c, c\u1ea3ng kh\xf4ng cho mang \u0111\u1ed3 \u0103n n\u1eb7ng m\xf9i, v\xe0 m\u1ed7i kh\xe1ch \u0111\u01b0\u1ee3c 20 kg h\xe0nh l\xfd.\n\nT\u1ecfi kh\xf4, h\xe0nh kh\xf4, h\u1ea3i s\u1ea3n kh\xf4: g\xf3i k\xedn nhi\u1ec1u l\u1edbp.","For fish sauce, wine and anything with a strong smell, ask the airline first. Many do not allow it in hand luggage. The ferry does not allow strong-smelling food, and each passenger may bring 20 kg.\n\nWrap dried garlic, shallots and seafood in several layers.")
-C.ayG=new A.d("N\xean mang theo:\n\n\u2022 Gi\u1ea5y t\u1edd: c\u0103n c\u01b0\u1edbc ho\u1eb7c h\u1ed9 chi\u1ebfu, c\u1ea7n khi mua v\xe9 t\xe0u\n\u2022 Ti\u1ec1n m\u1eb7t \u0111\u1ee7 cho c\u1ea3 chuy\u1ebfn\n\u2022 Kem ch\u1ed1ng n\u1eafng, m\u0169, \xe1o d\xe0i tay\n\u2022 Gi\xe0y ho\u1eb7c d\xe9p b\xe1m t\u1ed1t\n\u2022 Thu\u1ed1c c\xe1 nh\xe2n v\xe0 thu\u1ed1c ch\u1ed1ng say s\xf3ng\n\u2022 S\u1ea1c d\u1ef1 ph\xf2ng, t\xfai ch\u1ed1ng n\u01b0\u1edbc cho \u0111i\u1ec7n tho\u1ea1i","Bring:\n\n\u2022 Passport or ID card, needed to buy ferry tickets\n\u2022 Enough cash for the whole trip\n\u2022 Sunscreen, a hat and long sleeves\n\u2022 Shoes with a good grip\n\u2022 Your own medicine and something for seasickness\n\u2022 A power bank and a waterproof bag for your phone")
-C.az4=new A.d("L\xfd S\u01a1n r\u1ed9ng kho\u1ea3ng 10,4 km\xb2, g\u1ed3m \u0110\u1ea3o L\u1edbn v\xe0 \u0110\u1ea3o B\xe9. Ri\xeang \u0110\u1ea3o B\xe9 kho\u1ea3ng 0,67 km\xb2.","L\xfd S\u01a1n covers about 10.4 km\xb2, the main island and \u0110\u1ea3o B\xe9 together. \u0110\u1ea3o B\xe9 alone is about 0.67 km\xb2.")
-C.az6=new A.d("C\xf3 b\u1ec7nh n\u1ec1n ho\u1eb7c \u0111ang mang thai th\xec h\u1ecfi b\xe1c s\u0129, d\u01b0\u1ee3c s\u0129 tr\u01b0\u1edbc khi u\u1ed1ng thu\u1ed1c.","If you have a health condition or are pregnant, ask a doctor or pharmacist before taking medicine.")
-C.azo=new A.d("\u0110i trong 1 ng\xe0y \u0111\u01b0\u1ee3c, n\u1ebfu ra chuy\u1ebfn s\xe1ng s\u1edbm v\xe0 v\u1ec1 chuy\u1ebfn chi\u1ec1u. Th\u1eddi gian \u0111\xf3 \u0111\u1ee7 \u0111\u1ec3 \u0111i m\u1ed9t v\xf2ng \u0110\u1ea3o L\u1edbn. Mu\u1ed1n sang \u0110\u1ea3o B\xe9 th\xec n\xean \u1edf l\u1ea1i \xedt nh\u1ea5t m\u1ed9t \u0111\xeam.","You can do it in 1 day if you take an early ferry out and an afternoon ferry back. That is enough for a loop of the main island. For \u0110\u1ea3o B\xe9, stay at least one night.")
-C.azC=new A.d("Ch\u1ed7 t\u1eafm \u0111\u01b0\u1ee3c nhi\u1ec1u ng\u01b0\u1eddi ch\u1ecdn l\xe0 B\xe3i Hang v\xe0 B\xe3i Sau tr\xean \u0110\u1ea3o B\xe9, v\xe0o ng\xe0y bi\u1ec3n \xeam.\n\n\u2022 Ch\u1ec9 t\u1eafm \u1edf b\xe3i c\xf3 ng\u01b0\u1eddi, h\u1ecfi ng\u01b0\u1eddi d\xe2n ch\u1ed7 n\xe0o t\u1eafm \u0111\u01b0\u1ee3c h\xf4m \u0111\xf3\n\u2022 Tr\xe1nh \u0111\xe1 ng\u1ea7m v\xe0 d\xf2ng ch\u1ea3y xi\u1ebft\n\u2022 Mang gi\xe0y \u0111i bi\u1ec3n, \u0111\xe1 \u1edf \u0111\xe2y s\u1eafc","Most people swim at B\xe3i Hang and B\xe3i Sau beaches on \u0110\u1ea3o B\xe9, on calm days.\n\n\u2022 Only swim where other people are, and ask local people where it is safe that day\n\u2022 Keep away from rocks under the water and strong currents\n\u2022 Wear water shoes, the rocks are sharp")
-C.azF=new A.d("C\xf3 n\u01a1i ch\u1ec9 nh\u1eadn ti\u1ec1n m\u1eb7t, n\xean b\u1ea1n h\u1ecfi tr\u01b0\u1edbc khi d\xf9ng d\u1ecbch v\u1ee5. N\xean mang \u0111\u1ee7 ti\u1ec1n m\u1eb7t cho c\u1ea3 chuy\u1ebfn, nh\u1ea5t l\xe0 khi sang \u0110\u1ea3o B\xe9.\n\nAgribank c\xf3 chi nh\xe1nh v\xe0 c\xe2y ATM tr\xean \u0110\u1ea3o L\u1edbn, nh\u01b0ng m\xe1y c\xf3 l\xfac h\u1ebft ti\u1ec1n.","Some places only take cash, so ask before you order. Bring enough cash for the whole trip, especially if you go to \u0110\u1ea3o B\xe9.\n\nAgribank has a branch and an ATM on the main island, but it sometimes runs out of money.")
-C.azJ=new A.d("T\u1ecfi c\xf4 \u0111\u01a1n, c\xf2n g\u1ecdi l\xe0 t\u1ecfi m\u1ed9t, l\xe0 c\u1ee7 t\u1ecfi ch\u1ec9 c\xf3 m\u1ed9t t\xe9p. Lo\u1ea1i n\xe0y \xedt n\xean th\u01b0\u1eddng \u0111\u1eaft h\u01a1n t\u1ecfi nhi\u1ec1u t\xe9p.","Lonely garlic is a bulb with only one clove. It is rare, so it usually costs more than normal garlic.")
-C.aA0=new A.d("Mang c\u0103n c\u01b0\u1edbc ho\u1eb7c h\u1ed9 chi\u1ebfu, c\u1ea7n khi mua v\xe9 v\xe0 khi l\xean t\xe0u. N\xean ch\u1ee5p \u1ea3nh gi\u1ea5y t\u1edd l\u01b0u trong \u0111i\u1ec7n tho\u1ea1i ph\xf2ng khi m\u1ea5t.","Bring your ID card or passport. You need it to buy a ticket and to board. Keep a photo of it on your phone in case you lose it.")
-C.aAo=new A.d("B\u1ea1n h\u1ecfi ph\xf2ng v\xe9 v\u1ec1 gi\xe1 cho ng\u01b0\u1eddi l\u1edbn tu\u1ed5i, tr\u1ebb em, h\u1ecdc sinh ho\u1eb7c \u0111o\xe0n \u0111\xf4ng: 0255 3626 431.","Ask the ticket office about fares for older people, children, students or groups: 0255 3626 431.")
-C.aAw=new A.d("V\xe0o \u0111\xecnh, ch\xf9a, l\u0103ng: m\u1eb7c k\xedn \u0111\xe1o, che vai v\xe0 g\u1ed1i, gi\u1eef y\xean l\u1eb7ng.\n\n\u0110i ch\u01a1i ngo\xe0i tr\u1eddi: \xe1o d\xe0i tay ch\u1ed1ng n\u1eafng, m\u0169, gi\xe0y ho\u1eb7c d\xe9p b\xe1m t\u1ed1t. Bu\u1ed5i t\u1ed1i g\u1ea7n bi\u1ec3n c\xf3 gi\xf3, n\xean mang \xe1o kho\xe1c m\u1ecfng.","In temples and pagodas, dress modestly, cover your shoulders and knees, and keep quiet.\n\nOutdoors, wear long sleeves for the sun, a hat and shoes with a good grip. It is windy by the sea in the evening, so bring a light jacket.")
-C.aAL=new A.d("C\xf3. Ch\u1ea1y xe m\xe1y ph\u1ea3i c\xf3 gi\u1ea5y ph\xe9p l\xe1i xe h\u1ee3p v\u1edbi lo\u1ea1i xe v\xe0 \u0111\u1ed9i m\u0169 b\u1ea3o hi\u1ec3m. \u0110\xe3 u\u1ed1ng r\u01b0\u1ee3u bia th\xec kh\xf4ng l\xe1i.\n\nKh\xf4ng c\xf3 b\u1eb1ng th\xec \u0111i xe \u0111i\u1ec7n c\xf3 t\xe0i x\u1ebf, ho\u1eb7c xe \xf4m \u1edf c\u1ed5ng c\u1ea3ng.","Yes. To ride a motorbike you need a licence that is valid in Vietnam for that kind of bike, and a helmet. Do not ride after drinking.\n\nWithout a licence, take the electric cart with a driver or a motorbike taxi from the port gate.")
-C.aAM=new A.d("Tr\u1ebb em ch\u01b0a c\xf3 c\u0103n c\u01b0\u1edbc th\xec h\u1ecfi c\u1ea3ng c\u1ea7n gi\u1ea5y t\u1edd g\xec: 0255 3626 431.","Ask the port which papers children need: 0255 3626 431.")
-C.aAV=new A.d("N\xean th\u1eed c\xe1c m\xf3n n\xe0y, theo gi\u1edbi thi\u1ec7u c\u1ee7a qu\xe1n trong app:\n\n\u2022 G\u1ecfi t\u1ecfi: qu\xe1n Xu\xe2n Truy\u1ec1n, nh\xe0 h\xe0ng Long Hi\u1ec1n\n\u2022 Ch\xe1o nhum, s\xf2 \u0111i\u1ec7p n\u01b0\u1edbng m\u1ee1 h\xe0nh: nh\xe0 h\xe0ng Long Hi\u1ec1n\n\u2022 G\u1ecfi rong bi\u1ec3n, ch\u1ea3 cu\u1ed1n rau c\xe2u: qu\xe1n Xu\xe2n Truy\u1ec1n\n\u2022 \u1ed0c h\u01b0\u01a1ng n\u01b0\u1edbng: qu\xe1n \u1ed1c Ch\u1ecb T\u01b0\n\u2022 B\xe1nh \xedt l\xe1 gai: h\u1ecfi mua \u1edf ch\u1ee3","Try these, from the restaurants in the app:\n\n\u2022 Garlic shoot salad: Xu\xe2n Truy\u1ec1n, Long Hi\u1ec1n\n\u2022 Sea urchin porridge, grilled scallops: Long Hi\u1ec1n\n\u2022 Seaweed salad, agar rolls: Xu\xe2n Truy\u1ec1n\n\u2022 Grilled sea snails: Ch\u1ecb T\u01b0\n\u2022 Ramie leaf cakes: ask at the market")
-C.aB0=new A.d("mang xe l\xean t\xe0u","taking a motorbike or car on the ferry")
-C.aB5=new A.d("n\u01a1i b\xe1n SIM","where to buy a SIM card")
-C.aB6=new A.d("quy \u0111\u1ecbnh bay flycam","the rules for flying a drone")
-C.aB9=new A.Sc(C.qg,2)
-C.aBg=new A.d("B\u1ea1n h\u1ecfi n\u01a1i \u0111ang \u1edf ho\u1eb7c C\xf4ng an L\xfd S\u01a1n 0255 3867 231 tr\u01b0\u1edbc, v\xec ven bi\u1ec3n c\xf3 gi\xf3 m\u1ea1nh v\xe0 c\xf3 ch\u1ed7 kh\xf4ng cho \u1edf l\u1ea1i \u0111\xeam.","Ask the place where you are staying or L\xfd S\u01a1n police at 0255 3867 231 first. The coast is windy and some places do not allow overnight stays.")
-C.aBr=new A.d('B\u1ea1n m\u1edf tab C\xe1 nh\xe2n, b\u1ea5m "D\xe0nh cho c\u01a1 s\u1edf d\u1ecbch v\u1ee5", \u0111\u0103ng nh\u1eadp r\u1ed3i g\u1eedi y\xeau c\u1ea7u. Ng\u01b0\u1eddi qu\u1ea3n tr\u1ecb duy\u1ec7t xong th\xec b\u1ea1n t\u1ef1 s\u1eeda \u0111\u01b0\u1ee3c gi\xe1, gi\u1edd m\u1edf c\u1eeda v\xe0 t\xecnh tr\u1ea1ng c\xf2n ph\xf2ng.','Open the Profile tab, tap "For local businesses", sign in and send a request. Once it is approved, you can update your own prices, hours and availability.')
-C.aBG=new A.d("App ch\u1ec9 c\xf3 \u0111\u01b0\u1eddng ra \u0111\u1ea3o b\u1eb1ng t\xe0u cao t\u1ed1c t\u1eeb c\u1ea3ng Sa K\u1ef3. M\xecnh ch\u01b0a c\xf3 th\xf4ng tin v\u1ec1 chuy\u1ebfn bay n\xe0o ra L\xfd S\u01a1n.","The app only knows the speedboat from Sa K\u1ef3 port. I do not have information about any flight to L\xfd S\u01a1n.")
-C.aBI=new A.d("Kh\xf4ng thu\xea t\xe0u c\xe1 ho\u1eb7c ca n\xf4 nh\u1ecf \u0111\u1ec3 v\u01b0\u1ee3t bi\u1ec3n, r\u1ea5t nguy hi\u1ec3m. Ch\u1ec9 \u0111i t\xe0u kh\xe1ch \u1edf c\u1ea3ng Sa K\u1ef3 v\xe0 c\u1ea3ng B\u1ebfn \u0110\xecnh. T\xe0u kh\xe1ch ng\u1eebng th\xec \u0111\xf3 l\xe0 l\xfac bi\u1ec3n \u0111ang \u0111\u1ed9ng.","Do not hire a fishing boat or a small speedboat to cross the sea, it is very dangerous. Only take the passenger ferries at Sa K\u1ef3 and B\u1ebfn \u0110\xecnh ports. When they stop, the sea is rough.")
-C.aBO=new A.d("Bi\u1ec3n \u0111\u1ed9ng c\xf3 th\u1ec3 k\u1eb9t l\u1ea1i \u0111\u1ea3o. C\u1ea7n ki\u1ec3m tra l\u1ea1i v\u1edbi c\u1ea3ng Sa K\u1ef3 tr\u01b0\u1edbc khi \u0111i.","Rough sea can leave you stuck on the island. Please check with Sa K\u1ef3 port before you travel.")
-C.aBS=new A.d("N\xean mua SIM \u1edf \u0111\u1ea5t li\u1ec1n tr\u01b0\u1edbc khi ra \u0111\u1ea3o. Tr\xean \u0111\u1ea3o th\xec h\u1ecfi b\u01b0u \u0111i\u1ec7n \u1edf An V\u0129nh.","Buy one on the mainland before you come. On the island, ask at the post office in An V\u0129nh.")
-C.aCs=new A.d("\u0110i m\u1ed9t m\xecnh \u0111\u01b0\u1ee3c, ch\u1ec9 c\u1ea7n th\xeam v\xe0i th\xf3i quen:\n\n\u2022 B\xe1o n\u01a1i \u1edf bi\u1ebft b\u1ea1n \u0111\u1ecbnh \u0111i \u0111\xe2u, m\u1ea5y gi\u1edd v\u1ec1\n\u2022 Kh\xf4ng t\u1eafm bi\u1ec3n, kh\xf4ng leo n\xfai m\u1ed9t m\xecnh\n\u2022 Ch\u1ea1y xe ch\u1eadm, v\u1ec1 tr\u01b0\u1edbc khi tr\u1eddi t\u1ed1i\n\u2022 L\u01b0u s\u1ed1 n\u01a1i \u1edf v\xe0 s\u1ed1 kh\u1ea9n c\u1ea5p trong \u0111i\u1ec7n tho\u1ea1i","You can travel alone. A few habits help:\n\n\u2022 Tell the place where you stay where you are going and when you will be back\n\u2022 Do not swim or climb alone\n\u2022 Ride slowly and be back before dark\n\u2022 Keep the number of your stay and the emergency numbers in your phone")
-C.LD=new A.d("Theo s\xe1ch \u0110\u1ecba ch\xed huy\u1ec7n L\xfd S\u01a1n, 2024.","From the book \u0110\u1ecba ch\xed huy\u1ec7n L\xfd S\u01a1n, 2024.")
-C.aCY=new A.d("Ng\u01b0\u1eddi l\u1edbn tu\u1ed5i \u0111i \u0111\u01b0\u1ee3c, n\xean ch\u1ecdn n\u01a1i \xedt b\u1eadc v\xe0 \xedt d\u1ed1c:\n\n\u2022 \u0110i quanh \u0111\u1ea3o b\u1eb1ng xe \u0111i\u1ec7n c\xf3 t\xe0i x\u1ebf\n\u2022 Ng\u1eafm ru\u1ed9ng t\u1ecfi, Nh\xe0 tr\u01b0ng b\xe0y H\u1ea3i \u0111\u1ed9i Ho\xe0ng Sa, \u0111\xecnh An V\u0129nh\n\u2022 Ng\u1eafm C\u1ed5ng T\xf2 V\xf2 t\u1eeb tr\xean b\u1edd, kh\xf4ng xu\u1ed1ng gh\u1ec1nh \u0111\xe1\n\nNg\u1ed3i gi\u1eefa t\xe0u cho \u0111\u1ee1 l\u1eafc.","Older visitors can enjoy the island. Choose places with few steps:\n\n\u2022 Go around the island by electric cart with a driver\n\u2022 See the garlic fields, the Ho\xe0ng Sa Fleet Museum and An V\u0129nh Communal House\n\u2022 Look at T\xf2 V\xf2 Gate from the shore, not from the rocks\n\nSit in the middle of the ferry, where it moves least.")
-C.aD4=new A.d("Ch\xf9a Hang ph\u1ea3i b\u01b0\u1edbc xu\u1ed1ng nhi\u1ec1u b\u1eadc \u0111\xe1. \u0110\u01b0\u1eddng l\xean Th\u1edbi L\u1edbi d\u1ed1c.","Ch\xf9a Hang has many stone steps going down. The road up Th\u1edbi L\u1edbi is steep.")
-C.aDb=new A.d("L\xean t\xe0u, ca n\xf4 th\xec m\u1eb7c \xe1o phao, ng\u1ed3i y\xean v\xe0 \u0111\u1ec3 tr\u1ebb ng\u1ed3i c\u1ea1nh ng\u01b0\u1eddi l\u1edbn.\n\nApp ch\u01b0a c\xf3 th\xf4ng tin c\u1ee7a t\u1eebng ca n\xf4. Tr\u01b0\u1edbc khi l\xean, b\u1ea1n h\u1ecfi ng\u01b0\u1eddi ch\u1ea1y ca n\xf4 c\xf3 \u0111\u1ee7 \xe1o phao kh\xf4ng, c\xf3 c\u1ee1 cho tr\u1ebb em kh\xf4ng.","On the ferry or boat, wear a life jacket, stay seated and keep children next to an adult.\n\nThe app has no details about each boat. Before you get on, ask the boat owner if there are enough life jackets, including child sizes.")
-C.aDf=new A.d("C\u1ed5ng c\u1ea3ng B\u1ebfn \u0110\xecnh c\xf3 nhi\u1ec1u xe \xf4m. M\xecnh ch\u01b0a c\xf3 s\u1ed1 c\u1ee7a h\xe3ng taxi n\xe0o tr\xean \u0111\u1ea3o.\n\nXe \u0111i\u1ec7n c\xf3 t\xe0i x\u1ebf ch\u1edf quanh \u0111\u1ea3o th\xec c\xf3 s\u1ed1 trong app.","There are many motorbike taxis at the gate of B\u1ebfn \u0110\xecnh port. I do not have a number for a car taxi on the island.\n\nThe app has the number of an electric cart with a driver that goes around the island.")
-C.aDh=new A.d("T\u1ecfi tr\u1ed3ng t\u1eeb kho\u1ea3ng th\xe1ng 9 \xe2m l\u1ecbch v\xe0 thu ho\u1ea1ch kho\u1ea3ng th\xe1ng Gi\xeang \xe2m l\u1ecbch, t\u1ee9c ch\u1eebng th\xe1ng 2 \u0111\u1ebfn th\xe1ng 3 d\u01b0\u01a1ng l\u1ecbch. L\xfac \u0111\xf3 kh\u1eafp \u0111\u1ed3ng ph\u01a1i t\u1ecfi, ch\u1ee5p \u1ea3nh r\u1ea5t \u0111\u1eb9p.","Garlic is planted around the 9th lunar month and harvested around the 1st, which is about February to March. The fields are full of drying garlic then and make great photos.")
-C.aDj=new A.d("B\u1ea1n h\u1ecfi n\u01a1i \u0111ang \u1edf, nhi\u1ec1u nh\xe0 c\xf3 xe cho kh\xe1ch m\u01b0\u1ee3n. \u0110\u01b0\u1eddng ven bi\u1ec3n \xedt d\u1ed1c, c\xf2n \u0111\u01b0\u1eddng l\xean Th\u1edbi L\u1edbi r\u1ea5t d\u1ed1c.","Ask the place where you are staying. The coast road is mostly flat, but the road up Th\u1edbi L\u1edbi is very steep.")
-C.aDm=new A.d("V\u1ecb tr\xed ch\u1ec9 d\xf9ng tr\xean m\xe1y b\u1ea1n, kh\xf4ng l\u01b0u v\xe0 kh\xf4ng g\u1eedi \u0111i.","Your location is only used on your phone. It is not saved or sent.")
-C.aDq=new A.d("U\u1ed1ng thu\u1ed1c ch\u1ed1ng say 30 ph\xfat tr\u01b0\u1edbc khi l\xean t\xe0u v\xe0 ng\u1ed3i gi\u1eefa t\xe0u, ch\u1ed7 \u0111\xf3 \xedt l\u1eafc nh\u1ea5t. Nh\xecn ra \u0111\u01b0\u1eddng ch\xe2n tr\u1eddi, \u0111\u1eebng nh\xecn \u0111i\u1ec7n tho\u1ea1i.","Take seasickness medicine 30 minutes before boarding and sit in the middle of the boat, where it moves least. Look at the horizon, not at your phone.")
-C.aDP=new A.d("T\xe0u cao t\u1ed1c ch\u1ea1y t\u1eeb c\u1ea3ng Sa K\u1ef3 (\u0111\u1ea5t li\u1ec1n) v\xe0 c\u1eadp c\u1ea3ng B\u1ebfn \u0110\xecnh tr\xean \u0110\u1ea3o L\u1edbn. C\u1ed5ng c\u1ea3ng c\xf3 xe \xf4m v\xe0 ch\u1ed7 cho thu\xea xe m\xe1y.","Speedboats leave from Sa K\u1ef3 port on the mainland and arrive at B\u1ebfn \u0110\xecnh port on the main island. There are motorbike taxis and rentals at the gate.")
-C.aEa=new A.d("ch\u1ed7 c\u1eafm tr\u1ea1i","camping places")
-C.aEf=new A.d("M\xecnh l\xe0 tr\u1ee3 l\xfd t\u1ef1 \u0111\u1ed9ng c\u1ee7a app L\xfd S\u01a1n Go, kh\xf4ng ph\u1ea3i ng\u01b0\u1eddi th\u1eadt. M\xecnh tr\u1ea3 l\u1eddi t\u1eeb d\u1eef li\u1ec7u trong app: l\u1ecbch t\xe0u c\u1ee7a c\u1ea3ng, \u0111i\u1ec3m \u0111\u1ebfn, n\u01a1i \u1edf, qu\xe1n \u0103n, b\u1ea3n \u0111\u1ed3, c\u1ea9m nang. C\xe2u n\xe0o app ch\u01b0a c\xf3 th\xec m\xecnh n\xf3i l\xe0 ch\u01b0a c\xf3.","I am the automatic assistant of the L\xfd S\u01a1n Go app, not a real person. I answer from the data in the app: the port schedule, sights, stays, food, the map and the guidebook. When the app does not know something, I say so.")
-C.aEi=new A.d("\u0110\xf4ng nh\u1ea5t l\xe0 d\u1ecbp 30/4\u20131/5 v\xe0 th\xe1ng 6\u20137. L\xfac \u0111\xf3 n\xean \u0111\u1eb7t ph\xf2ng v\xe0 v\xe9 t\xe0u tr\u01b0\u1edbc 2\u20134 tu\u1ea7n.\n\nTh\xe1ng 9 \u0111\u1ebfn th\xe1ng 11 v\u1eafng kh\xe1ch v\xe0 gi\xe1 ph\xf2ng th\u1ea5p h\u01a1n, nh\u01b0ng s\xf3ng l\u1edbn.","The busiest times are 30 April to 1 May and June to July. Book rooms and ferry tickets 2 to 4 weeks ahead.\n\nSeptember to November is quiet and rooms cost less, but the sea is rougher.")
-C.aEm=new A.d("ch\u1ed7 thu\xea \xf4 t\xf4","car rental")
-C.aEz=new A.d("B\u1ea1n g\u1ecdi qu\xe1n h\u1ecfi tr\u01b0\u1edbc xem c\xf3 m\xf3n rau, \u0111\u1eadu h\u0169 n\u1ea5u ri\xeang kh\xf4ng. D\u1ecbp r\u1eb1m, h\u1ecfi th\xeam \u1edf c\xe1c ch\xf9a.","Call a restaurant first and ask for vegetable or tofu dishes.")
-C.aEB=new A.d("Gi\xe1 \u0111\u1ed5i theo m\xf9a v\xe0 lo\u1ea1i c\u1ee7, t\u1ecfi c\xf4 \u0111\u01a1n \u0111\u1eaft h\u01a1n t\u1ecfi th\u01b0\u1eddng. B\u1ea1n h\u1ecfi v\xe0i n\u01a1i \u1edf ch\u1ee3 r\u1ed3i h\xe3y mua, v\xe0 h\u1ecfi gi\xe1 theo kg.","The price changes with the season and type, and lonely garlic costs more. Compare a few sellers at the market and ask per kilo.")
-C.aF9=new A.d('App ch\u1ea1y ngay trong tr\xecnh duy\u1ec7t c\u1ee7a iPhone, Android v\xe0 m\xe1y t\xednh, kh\xf4ng c\u1ea7n t\u1ea3i t\u1eeb c\u1eeda h\xe0ng \u1ee9ng d\u1ee5ng.\n\n\u2022 iPhone: m\u1edf b\u1eb1ng Safari, b\u1ea5m Chia s\u1ebb, ch\u1ecdn "Th\xeam v\xe0o MH ch\xednh"\n\u2022 Android: m\u1edf b\u1eb1ng Chrome, b\u1ea5m d\u1ea5u ba ch\u1ea5m, ch\u1ecdn "Th\xeam v\xe0o m\xe0n h\xecnh ch\xednh"','The app runs in the browser of an iPhone, Android phone or computer. There is nothing to download from an app store.\n\n\u2022 iPhone: open it in Safari, tap Share, then "Add to Home Screen"\n\u2022 Android: open it in Chrome, tap the three dots, then "Add to Home screen"')
-C.aFB=new A.d("App mi\u1ec5n ph\xed, kh\xf4ng thu ti\u1ec1n v\xe0 kh\xf4ng b\xe1n v\xe9. App c\u0169ng kh\xf4ng c\xf3 qu\u1ea3ng c\xe1o.","The app is free. It does not take payments, sell tickets or show ads.")
-C.aFL=new A.d("C\xf3 n\u01a1i ch\u1ec9 nh\u1eadn ti\u1ec1n m\u1eb7t, n\xean mang theo \u0111\u1ee7.","Some places only take cash, so bring enough.")
-C.aGd=new A.d("App c\u1ea7n quy\u1ec1n d\xf9ng v\u1ecb tr\xed:\n\n\u2022 M\u1edf B\u1ea3n \u0111\u1ed3, b\u1ea5m n\xfat v\u1ecb tr\xed r\u1ed3i ch\u1ecdn Cho ph\xe9p\n\u2022 \u0110\xe3 l\u1ee1 ch\u1ecdn Kh\xf4ng: v\xe0o c\xe0i \u0111\u1eb7t c\u1ee7a tr\xecnh duy\u1ec7t, t\xecm quy\u1ec1n V\u1ecb tr\xed c\u1ee7a trang n\xe0y v\xe0 b\u1eadt l\u1ea1i\n\u2022 Ra ch\u1ed7 tho\xe1ng v\xe0 ch\u1edd m\u1ed9t l\xe1t, trong nh\xe0 hay hang \u0111\xe1 th\xec \u0111\u1ecbnh v\u1ecb k\xe9m","The app needs permission to use your location:\n\n\u2022 Open the Map, tap the location button and choose Allow\n\u2022 If you chose Block before, open your browser settings, find Location for this site and turn it on\n\u2022 Go outside and wait a moment, GPS is weak indoors and in caves")
-C.aGe=new A.d("ch\u1ed7 thu\xea xe \u0111\u1ea1p","bicycle rental")
-C.aGh=new A.d('T\xean c\u0169 c\u1ee7a L\xfd S\u01a1n l\xe0 C\xf9 Lao R\xe9. "C\xf9 lao" l\xe0 h\xf2n \u0111\u1ea3o. C\xe2y r\xe9 t\u1eebng m\u1ecdc d\xe0y tr\xean \u0111\u1ea3o, v\xe0 c\xf3 m\u1eb7t trong chuy\u1ec7n k\u1ec3 v\u1ec1 nh\u1eefng ng\u01b0\u1eddi Vi\u1ec7t \u0111\u1ea7u ti\xean ra \u0111\xe2y l\u1eadp l\xe0ng.','The old name of L\xfd S\u01a1n is C\xf9 Lao R\xe9. "C\xf9 lao" means island. R\xe9, a plant of the ginger family, once grew thickly here, and it appears in the story of the first Vietnamese settlers.')
-C.aGS=new A.d("gi\xe1 t\u1ecfi, h\xe0nh v\xe0 \u0111\u1eb7c s\u1ea3n h\xf4m nay","today's prices of garlic and other local products")
-C.aH3=new A.d("L\xfd S\u01a1n c\xe1ch c\u1ea3ng Sa K\u1ef3 kho\u1ea3ng 15 h\u1ea3i l\xfd, g\u1ea7n 28 km. Kh\xe1ch \u0111i t\xe0u cao t\u1ed1c t\u1eeb c\u1ea3ng n\xe0y ra \u0111\u1ea3o.","L\xfd S\u01a1n is about 15 nautical miles, almost 28 km, from Sa K\u1ef3 port. Visitors take the speedboat from there.")
-C.aH4=new A.d("M\xecnh ch\u1ea1y ngay tr\xean m\xe1y b\u1ea1n, c\xe2u h\u1ecfi kh\xf4ng g\u1eedi \u0111i \u0111\xe2u.","I run on your phone. Your questions are not sent anywhere.")
-C.aH8=new A.d("qu\xe1n chay","vegetarian restaurants")
-C.aHk=new A.d("Xem nh\xe3n tr\u01b0\u1edbc: t\u1ecfi L\xfd S\u01a1n c\xf3 nh\xe3n hi\u1ec7u t\u1eadp th\u1ec3 (2009) v\xe0 ch\u1ec9 d\u1eabn \u0111\u1ecba l\xfd (2020). Ch\u1ecdn h\xe0ng ghi r\xf5 t\xean, \u0111\u1ecba ch\u1ec9 n\u01a1i b\xe1n v\xe0 c\xf3 m\xe3 tra ngu\u1ed3n g\u1ed1c.\n\nT\u1ecfi L\xfd S\u01a1n c\u1ee7 nh\u1ecf v\u1eeba, v\u1ecf m\u1ecfng v\xe0 tr\u1eafng, cay d\u1ecbu, th\u01a1m nh\u1eb9. Nh\xecn b\u1eb1ng m\u1eaft th\xec kh\xf3 ch\u1eafc ch\u1eafn, n\xean h\u1ecfi ng\u01b0\u1eddi b\xe1n t\u1ecfi tr\u1ed3ng \u1edf \u0111\xe2u.","Check the label first. L\xfd S\u01a1n garlic has a protected trademark (2009) and geographical indication (2020). Choose packs with the name and address of the seller and a code to check the origin.\n\nL\xfd S\u01a1n garlic has small to medium bulbs, thin white skin and a mild taste. It is hard to be sure by looking, so ask where it was grown.")
-C.aHr=new A.d("App ch\u01b0a c\xf3 thanh to\xe1n. B\u1ea1n tr\u1ea3 ti\u1ec1n th\u1eb3ng cho c\u01a1 s\u1edf, v\xe0 mua v\xe9 t\xe0u \u1edf ph\xf2ng v\xe9 ho\u1eb7c cangsaky.com.vn.","The app does not take payments yet. Pay the business directly, and buy ferry tickets at the ticket office or on cangsaky.com.vn.")
-C.aHt=new A.d("M\xf3n thay \u0111\u1ed5i theo m\xf9a, n\xean g\u1ecdi h\u1ecfi tr\u01b0\u1edbc.","Dishes change with the season, so call first.")
-C.aHE=new A.d("B\u1ea1n h\u1ecfi b\xe1c s\u0129 tr\u01b0\u1edbc khi \u0111i, v\xec t\xe0u cao t\u1ed1c l\u1eafc khi c\xf3 s\xf3ng.\n\n\u2022 Ch\u1ecdn ng\xe0y bi\u1ec3n \xeam, ng\u1ed3i gi\u1eefa t\xe0u\n\u2022 B\xe1o nh\xe2n vi\xean tr\xean t\xe0u \u0111\u1ec3 \u0111\u01b0\u1ee3c gi\xfap khi l\xean xu\u1ed1ng\n\u2022 Kh\xf4ng t\u1ef1 u\u1ed1ng thu\u1ed1c ch\u1ed1ng say khi ch\u01b0a h\u1ecfi b\xe1c s\u0129, d\u01b0\u1ee3c s\u0129\n\nM\xecnh ch\u01b0a c\xf3 quy \u0111\u1ecbnh ri\xeang c\u1ee7a t\xe0u cho tr\u01b0\u1eddng h\u1ee3p n\xe0y, b\u1ea1n g\u1ecdi c\u1ea3ng h\u1ecfi th\xeam.","Ask your doctor before you travel, because the speedboat rocks in the waves.\n\n\u2022 Choose a calm day and sit in the middle\n\u2022 Tell the crew so they can help you on and off\n\u2022 Do not take seasickness medicine without asking a doctor or pharmacist\n\nI do not have the boat rules for this case, so call the port to ask.")
-C.aIe=new A.d("L\xfd S\u01a1n l\xe0 \u0111\u1ea3o ti\u1ec1n ti\xeau, n\xean \u0111\u1eebng bay khi ch\u01b0a h\u1ecfi. B\u1ea1n g\u1ecdi \u0110\u1ed3n Bi\xean ph\xf2ng 0255 3867 233.","L\xfd S\u01a1n is an outpost island, so do not fly before you ask. Call the border guard at 0255 3867 233.")
-C.aIj=new A.d("Bi\u1ec3n \u0111\u1ed9ng th\xec t\xe0u v\xe0 ca n\xf4 ngh\u1ec9. Th\u1ea5y s\xf3ng l\u1edbn th\xec \u0111\u1eebng c\u1ed1 \u0111i.","Ferries and boats stop when the sea is rough. Do not push to go if the waves are big.")
-C.aIG=new A.d("App gi\xfap b\u1ea1n t\xecm v\xe0 g\u1ecdi th\u1eb3ng cho c\u01a1 s\u1edf, ch\u01b0a gi\u1eef ch\u1ed7 h\u1ed9.\n\n\u2022 M\u1edf m\u1ee5c Ch\u1ed7 \u1edf, \u0102n u\u1ed1ng, Tour ho\u1eb7c Di chuy\u1ec3n, ch\u1ecdn m\u1ed9t n\u01a1i\n\u2022 B\u1ea5m G\u1ecdi \u0111i\u1ec7n ho\u1eb7c Nh\u1eafn Zalo \u0111\u1ec3 h\u1ecfi gi\xe1 v\xe0 gi\u1eef ch\u1ed7","The app helps you find a place and contact it directly. It does not book for you yet.\n\n\u2022 Open Stays, Dining, Tours or Transport and choose a place\n\u2022 Tap Call or Chat on Zalo to ask the price and book")
-C.aIM=new A.d("N\u1eeda ng\xe0y l\xe0 \u0111\u1ee7 \u0111\u1ec3 \u0111i B\xe3i Hang, B\xe3i Sau v\xe0 t\u1eafm bi\u1ec3n tr\xean \u0110\u1ea3o B\xe9. N\xean \u0111i bu\u1ed5i s\xe1ng, s\xf3ng th\u01b0\u1eddng \xeam h\u01a1n. Mu\u1ed1n y\xean t\u0129nh th\xec ng\u1ee7 l\u1ea1i m\u1ed9t \u0111\xeam.","Half a day is enough for B\xe3i Hang, B\xe3i Sau and a swim on \u0110\u1ea3o B\xe9. Go in the morning, when the sea is usually calmer. For peace and quiet, stay one night.")
-C.aJ5=new A.d("N\xfai l\u1eeda t\u1ea1o n\xean c\u1ea3 h\xf2n \u0111\u1ea3o, kho\u1ea3ng 1 tri\u1ec7u n\u0103m tr\u01b0\u1edbc. Tr\xean \u0110\u1ea3o L\u1edbn c\xf3 n\u0103m n\xfai l\u1eeda: Th\u1edbi L\u1edbi (169 m, cao nh\u1ea5t), H\xf2n S\u1ecfi, H\xf2n Tai, Gi\u1ebfng Ti\u1ec1n v\xe0 H\xf2n Vung. \u0110\u1ea3o B\xe9 c\xf3 th\xeam ba mi\u1ec7ng n\xfai l\u1eeda.","Volcanoes built the whole island about 1 million years ago. The main island has five: Th\u1edbi L\u1edbi (169 m, the highest), H\xf2n S\u1ecfi, H\xf2n Tai, Gi\u1ebfng Ti\u1ec1n and H\xf2n Vung. \u0110\u1ea3o B\xe9 has three more craters.")
-C.aJ7=new A.d("B\xe0 con s\u1ed1ng ch\u1ee7 y\u1ebfu b\u1eb1ng ngh\u1ec1 bi\u1ec3n v\xe0 tr\u1ed3ng h\xe0nh, t\u1ecfi. \u1ede L\u0103ng Ch\xe1nh, ng\u01b0 d\xe2n v\u1eabn l\xe0m l\u1ec5 xu\u1ed1ng ngh\u1ec1 \u0111\u1ea7u m\xf9a v\xe0 l\u1ec5 t\u1ea1 \u01a1n cu\u1ed1i m\xf9a.","People on the island mostly fish and grow shallots and garlic. At L\u0103ng Ch\xe1nh, fishermen still hold a ceremony when the season opens and another to give thanks when it ends.")
-C.aJ9=new A.d("gi\xe1 h\u1ea3i s\u1ea3n theo kg","seafood prices per kilo")
-C.aJe=new A.d("Gi\xe1 \u0111\u1ed5i theo ng\xe0y v\xe0 theo m\xf9a. H\xe3y h\u1ecfi gi\xe1 tr\u01b0\u1edbc khi g\u1ecdi m\xf3n, nh\u1ea5t l\xe0 t\xf4m h\xf9m, m\u1ef1c, \u1ed1c b\xe1n theo kg, v\xe0 c\xe2n tr\u01b0\u1edbc m\u1eb7t.","Prices change with the day and season. Ask the price before you order, above all for lobster, squid and sea snails sold by the kilo, and have it weighed in front of you.")
-C.aJj=new A.d("M\u1ed9 gi\xf3 l\xe0 ng\xf4i m\u1ed9 kh\xf4ng c\xf3 thi h\xe0i. Khi ng\u01b0\u1eddi l\xednh \u0111i Ho\xe0ng Sa m\u1ea5t ngo\xe0i bi\u1ec3n, gia \u0111\xecnh n\u1eb7n h\xecnh nh\xe2n b\u1eb1ng \u0111\u1ea5t s\xe9t \u0111\u1ec3 g\u1ecdi h\u1ed3n v\u1ec1, r\u1ed3i ch\xf4n thay cho ng\u01b0\u1eddi \u0111\xe3 khu\u1ea5t. \u1ede \xc2m Linh T\u1ef1 c\xf3 m\u1ed9 l\xednh Ho\xe0ng Sa.","A wind tomb is a grave without a body. When a Ho\xe0ng Sa sailor was lost at sea, the family made a clay figure to call the soul home and buried it instead. There are graves of Ho\xe0ng Sa sailors at \xc2m Linh T\u1ef1.")
-C.aJv=new A.d("T\u1ecfi v\xe0 \u0111\u1eb7c s\u1ea3n c\xf3 b\xe1n \u1edf ch\u1ee3 An V\u0129nh, g\u1ea7n b\u01b0u \u0111i\u1ec7n, v\xe0 \u1edf nhi\u1ec1u nh\xe0 d\xe2n tr\u1ed3ng t\u1ecfi. App ch\u01b0a c\xf3 c\u1eeda h\xe0ng n\xe0o \u0111\xe3 x\xe1c minh.\n\n\u2022 Ch\u1ecdn h\xe0ng ghi r\xf5 t\xean, \u0111\u1ecba ch\u1ec9 n\u01a1i b\xe1n v\xe0 c\xf3 m\xe3 tra ngu\u1ed3n g\u1ed1c\n\u2022 H\u1ecfi gi\xe1 theo kg v\xe0 c\xe2n tr\u01b0\u1edbc m\u1eb7t","You can buy garlic and local products at the market in An V\u0129nh, near the post office, and from many garlic growers. The app has no verified shop yet.\n\n\u2022 Choose packs with the name and address of the seller and a code to check where it comes from\n\u2022 Ask the price per kilo and have it weighed in front of you")
-C.aJM=new A.d("tour","tour")
-C.aJT=new A.d("N\u0103m 2020, L\xfd S\u01a1n c\xf3 kho\u1ea3ng 18.900 ng\u01b0\u1eddi. M\xecnh ch\u01b0a c\xf3 s\u1ed1 m\u1edbi h\u01a1n. \u0110\u1ea3o B\xe9 c\xf3 kho\u1ea3ng 500 ng\u01b0\u1eddi.","In 2020 about 18,900 people lived on L\xfd S\u01a1n. I do not have a newer number. About 500 people live on \u0110\u1ea3o B\xe9.")
-C.aJY=new A.d("T\xe0u cao t\u1ed1c ch\u1ec9 ghi quy \u0111\u1ecbnh cho kh\xe1ch v\xe0 h\xe0nh l\xfd. B\u1ea1n g\u1ecdi c\u1ea3ng Sa K\u1ef3 0255 3626 431, ho\u1eb7c g\u1eedi xe \u1edf c\u1ea3ng r\u1ed3i thu\xea xe tr\xean \u0111\u1ea3o.","The port only lists rules for passengers and luggage. Call Sa K\u1ef3 port at 0255 3626 431, or park at the port and rent a motorbike on the island.")
-C.aKE=new A.d("Kh\xf4ng mua, kh\xf4ng l\u1ea5y v\xe0 kh\xf4ng ch\u1ea1m v\xe0o san h\xf4, d\xf9 c\xf2n s\u1ed1ng hay \u0111\xe3 ch\u1ebft. San h\xf4 l\xe0 sinh v\u1eadt s\u1ed1ng, l\u1edbn r\u1ea5t ch\u1eadm, v\xe0 t\u1ef1 l\u1ea5y san h\xf4 c\xf3 th\u1ec3 b\u1ecb ph\u1ea1t.\n\nKhi l\u1eb7n, \u0111\u1eebng \u0111\u1ee9ng l\xean san h\xf4. D\xf9ng kem ch\u1ed1ng n\u1eafng kho\xe1ng ch\u1ea5t ho\u1eb7c m\u1eb7c \xe1o ch\u1ed1ng n\u1eafng.","Do not buy, take or touch coral, living or dead. Coral is alive and grows very slowly, and you can be fined for taking it.\n\nWhen you snorkel, do not stand on it. Use mineral sunscreen or wear a sun shirt.")
-C.aKL=new A.d("T\u1ecfi l\xe0 th\u1ef1c ph\u1ea9m v\xe0 gia v\u1ecb, kh\xf4ng thay thu\u1ed1c ch\u1eefa b\u1ec7nh. \u0110ang u\u1ed1ng thu\u1ed1c ho\u1eb7c c\xf3 b\u1ec7nh th\xec h\u1ecfi b\xe1c s\u0129 tr\u01b0\u1edbc khi d\xf9ng nhi\u1ec1u.","Garlic is a food and a spice. It does not replace medicine. If you are ill or take medicine, ask a doctor before eating a lot of it.")
-C.aKU=new A.d("H\xe3y mang h\u1ed9 chi\u1ebfu v\xe0 th\u1ecb th\u1ef1c c\xf2n h\u1ea1n, r\u1ed3i g\u1ecdi h\u1ecfi tr\u01b0\u1edbc \u0110\u1ed3n Bi\xean ph\xf2ng 0255 3867 233 ho\u1eb7c n\u01a1i b\u1ea1n s\u1ebd \u1edf.","Bring your passport and a valid visa, and ask the border guard at 0255 3867 233 or the place where you will stay before you come.")
-C.aLm=new A.bv("H\u1ed9i d\u1ed3i b\xf2ng An H\u1ea3i","d\u1ed3i b\xf2ng","pomelo game|pomelo")
-C.aLF=new A.bv("L\u1ec5 Khao l\u1ec1 th\u1ebf l\xednh Ho\xe0ng Sa","khao l\u1ec1|khao l\u1ec1 th\u1ebf l\xednh|l\u1ec5 khao l\u1ec1","khao le|hoang sa ceremony")
-C.aLT=new A.bv("L\u1ec5 h\u1ed9i \u0111ua thuy\u1ec1n T\u1ee9 linh","\u0111ua thuy\u1ec1n|t\u1ee9 linh","boat race|boat racing|dragon boat")
-C.aGN=new A.d("D\u1ea5u t\xedch Ho\xe0ng Sa tr\xean \u0111\u1ea3o","Ho\xe0ng Sa sites on the island")
-C.aMi=new A.j0(["di t\xedch ho\xe0ng sa|d\u1ea5u t\xedch ho\xe0ng sa|di t\xedch","hoang sa sites|heritage sites|historic sites|historical places",D.fA,C.aGN])
-C.aKX=new A.d("\u0110\xecnh, ch\xf9a, l\u0103ng tr\xean \u0111\u1ea3o","Temples and shrines on the island")
-C.aMk=new A.j0(["ch\xf9a|\u0111\xecnh|\u0111\u1ec1n|l\u0103ng|mi\u1ebfu|dinh|ch\xf9a chi\u1ec1n|\u0111\xecnh ch\xf9a","temple|temples|pagoda|pagodas|shrine|shrines",D.bF,C.aKX])
-C.aua={what:0,where:1,when:2,how:3,which:4,is:5,are:6,the:7,can:8,i:9,much:10,many:11,does:12,from:13,want:14,there:15,please:16,should:17,price:18,ferry:19,boat:20,hotel:21,restaurant:22,weather:23,tomorrow:24,today:25,rent:26,stay:27,night:28,people:29}
-C.aNZ=new A.eI(C.aua,30,x.M)
-C.auf={"b\xecnh minh":0,"m\u1eb7t tr\u1eddi m\u1ecdc":1,sunrise:2,"b\xe3i t\u1eafm":3,"l\u1eb7n bi\u1ec3n":4,diving:5,"kh\u1ea3o c\u1ed5":6,"Dinh B\xe0":7}
-C.aO_=new A.eI(C.auf,8,x.M)
-C.atV={SOS:0,"c\u1ea5p c\u1ee9u":1,"b\u1ec7nh vi\u1ec7n":2,"tr\u1ea1m y t\u1ebf":3,"c\xf4ng an":4,"kh\u1ea9n c\u1ea5p":5,"s\u1ed1 kh\u1ea9n c\u1ea5p":6,"bi\xean ph\xf2ng":7,"b\xe1c s\u0129":8,sos:9,emergency:10,emergencies:11,"emergency numbers":12,ambulance:13,hospital:14,doctor:15,police:16,"border guard":17,"coast guard":18}
-C.aO0=new A.eI(C.atV,19,x.M)
-C.auo={"112":0,"113":1,"114":2,"115":3}
-C.Mx=new A.eI(C.auo,4,x.M)
-C.au1={the:0,a:1,an:2,is:3,are:4,was:5,were:6,do:7,does:8,did:9,can:10,i:11,you:12,we:13,it:14,they:15,there:16,to:17,of:18,in:19,on:20,at:21,for:22,with:23,and:24,or:25,what:26,where:27,when:28,who:29,why:30,how:31,which:32,any:33,some:34,my:35,me:36,your:37,have:38,has:39,be:40,about:41,tell:42,please:43,much:44,many:45,ly:46,son:47,island:48,this:49,that:50,from:51,get:52,go:53,will:54,should:55,would:56,could:57,if:58,not:59,no:60,so:61,as:62,by:63,up:64,out:65,very:66,good:67,place:68,near:69}
-C.Mz=new A.eI(C.au1,70,x.M)
-C.aOe=new A.b1([C.cu,C.eX,C.fq,C.fp],x.q)
-C.aOt=new A.b1([C.fp,C.bV,C.eX,C.fq,C.lc,C.cu],x.q)
-C.aP7=new A.b1([C.qk,C.mi,C.qi,C.qh],A.a5("b1<i7>"))
-C.au3={"t\u1ecfi":0,"m\u01b0a":1,"gi\xf3":2,"gi\xe1":3,"qu\xe0":4,"\u0103n":5,"ch\u1ee3":6,"l\u1ec5":7,"h\u1ed9i":8,"t\u1ebft":9,mai:10,"v\u1ec1":11,"ch\xf9a":12,"l\u0103ng":13,"\u0111\u1ec1n":14,"ng\u1ee7":15,"r\u1ebb":16,"\u1ed1c":17,"c\u01a1m":18,"b\xe9":19,"m\u1eb9o":20,"c\u1ee9u":21,"qu\xe1n":22,"ph\xf2ng":23,"b\u01a1i":24,"s\xe9t":25,"\u0111\xf3i":26,"ch\xf3":27,"m\xe8o":28,"c\u0169":29,leo:30,"n\xf3":31,"\u0111\xf3":32}
-C.aP8=new A.eI(C.au3,33,x.M)
-C.aXH=new A.p(!0,D.x,null,null,null,null,13.5,null,null,null,null,null,1.45,null,null,null,null,null,null,null,null,null,null,null,null,null)
-C.aZC=new A.p(!0,D.j,null,null,null,null,15,null,null,null,null,null,1.4,null,null,null,null,null,null,null,null,null,null,null,null,null)
-C.vY=new A.p(!0,D.aA,null,null,null,null,14.5,null,null,null,null,null,1.5,null,null,null,null,null,null,null,null,null,null,null,null,null)
-C.Or=new B.my(null,null,null,!1,!1,null,null,null)
-C.b8T=new B.U6(null)})();(function staticFields(){$.bhL=null
-$.bhK=null
-$.bnG=0
-$.bvr=null
-$.bum=null
-$.bnR=null
-$.bnQ=null
-$.akr=null
-$.bv_=A.F(x.N,A.a5("N<+length,plain,words(l,N<h>,N<h>)>"))})();(function lazyInitializers(){var w=a.lazyFinal
-w($,"bZA","bAG",()=>A.am(["/chat",new B.bel()],x.N,A.a5("e(aB)")))
-w($,"bXP","bhe",()=>D.c.kL(B.e7("l\xe0 g\xec c\xf3 kh\xf4ng \u1edf \u0111\xe2u bao nhi\xeau th\u1ebf n\xe0o cho t\xf4i m\xecnh h\u1ecfi \u0111\u01b0\u1ee3c v\xe0 hay v\u1edbi c\u1ee7a c\xe1c nh\u1eefng m\u1ed9t c\xe1i n\xe0y kia \u0111\xf3 th\xec m\xe0 n\xe0o sao v\u1eady \u1ea1 nh\xe9 nha b\u1ea1n em anh ch\u1ecb \u01a1i mu\u1ed1n c\u1ea7n xin bi\u1ebft n\xean h\xf4m nay b\xe2y gi\u1edd khi l\xfac \u0111i \u0111\u1ebfn t\u1edbi ra v\xe0o l\xean tr\xean trong t\u1eeb v\u1ec1 ng\u01b0\u1eddi ta \u0111ang s\u1ebd \u0111\xe3 r\u1ed3i c\xf2n n\u1eefa nh\u1ea5t r\u1ea5t qu\xe1 l\u1eafm l\xfd s\u01a1n \u0111\u1ea3o ch\u1ed7 n\u01a1i \u0111i\u1ec3m gi\xf9m gi\xfap h\u1ea3 \xe0 \u1eeb v\xec t\u1ea1i do nh\u01b0 l\xe0m").b))
-w($,"bXQ","bmw",()=>{var v,u=A.aA(x.N)
-for(v=$.bhe().gV(0);v.q();)u.H(0,A.ft(v.gE()))
+return{Y:w("lR"),y:w("q2"),w:w("bs<h,h>"),I:w("bs<h,k>"),M:w("ey<h>"),q:w("b1<B?>"),O:w("q<lR>"),_:w("q<q2>"),G:w("q<os>"),o:w("q<jC>"),i:w("q<kw>"),K:w("q<xn>"),V:w("q<nl>"),b:w("q<dK>"),R:w("q<L<k>>"),m:w("q<f7>"),a:w("q<jM>"),x:w("q<c5>"),t:w("q<nC>"),v:w("q<+(b8,G)>"),bJ:w("q<+item,score(jM,G)>"),c:w("q<+(h,+at,count,length(k,k,k))>"),n:w("q<+label,phone(h,h)>"),A:w("q<+(o,h)>"),d9:w("q<+after,part(k,nC)>"),C:w("q<+after,section(k,hX)>"),ct:w("q<+(k,f7)>"),aN:w("q<+at,feast,year(ak,+en,from,key,keyEn,month,to,vi(h,k,h,h,k,k,h),k)>"),u:w("q<+plain,weight,word(o,G,h)>"),cX:w("q<+length,plain,words(k,L<h>,L<h>)>"),d:w("q<+en,label,labelEn,text,vi(h,h,h,h,h)>"),P:w("q<+en,from,key,keyEn,month,to,vi(h,k,h,h,k,k,h)>"),af:w("q<bH>"),E:w("q<hX>"),r:w("q<bt>"),s:w("q<h>"),p:w("q<e>"),bN:w("q<Al>"),X:w("q<k>"),T:w("q<+high,low(k,k)?>"),cm:w("q<h?>"),l:w("dK"),cl:w("bf<U<Q>>"),cS:w("ba"),z:w("L<jM>"),W:w("L<B?>"),B:w("b8"),f:w("aH<@,@>"),cc:w("aH<B?,B?>"),bY:w("a0<hD,h>"),c4:w("a0<+en,label,labelEn,text,vi(h,h,h,h,h),h>"),cz:w("im"),Q:w("f7"),F:w("jM"),g:w("iU<+high,low(k,k)>"),J:w("c5"),ac:w("+(b8,G)"),bb:w("+label,phone(h,h)"),as:w("+(o,h)"),e:w("r7"),D:w("bH"),c9:w("hX"),k:w("jm"),N:w("h"),au:w("C<kw>"),cn:w("C<c5>"),a5:w("C<+(o,h)>"),d4:w("C<hX>"),L:w("C<bt>"),U:w("C<h>"),j:w("e"),cu:w("Al"),cB:w("mP"),az:w("ft<kI>"),aQ:w("ft<h>"),cb:w("G"),S:w("k"),bd:w("lk?"),Z:w("bH?"),h:w("pj?"),H:w("~")}})();(function constants(){var w=a.makeConstList
+B.xa=new C.ib(0,"size")
+B.xb=new C.ib(1,"history")
+B.ml=new C.ib(10,"way")
+B.i9=new C.ib(11,"far")
+B.qm=new C.ib(12,"swim")
+B.qn=new C.ib(13,"road")
+B.xc=new C.ib(2,"legend")
+B.xd=new C.ib(3,"nature")
+B.qo=new C.ib(4,"see")
+B.xe=new C.ib(5,"when")
+B.qp=new C.ib(6,"open")
+B.mm=new C.ib(7,"fee")
+B.qq=new C.ib(8,"climb")
+B.qr=new C.ib(9,"where")
+B.xg=new C.B9(28,null)
+B.QT=new C.B9(32,null)
+B.QU=new C.B9(64,null)
+B.jg=new A.b2(18,18)
+B.xp=new A.cW(D.f_,B.jg,B.jg,B.jg)
+B.Sg=new A.cW(B.jg,B.jg,B.jg,D.f_)
+B.SZ=new A.as(D.m,null,null,B.Sg,null,null,D.w)
+B.Vd=new C.wH(null)
+B.YL=new A.N(0,0,0,3)
+B.ZG=new A.N(16,0,0,0)
+B.ZS=new A.N(16,16,16,8)
+B.a_q=new A.N(40,0,0,12)
+B.b6d=new A.p(!0,D.m,null,null,null,null,14.5,null,null,null,null,null,1.5,null,null,null,null,null,null,null,null,null,null,null,null,null)
+B.b8R=new A.ah("\u2022",null,B.b6d,null,null,null,null,null,null,null,null)
+B.b_7=new A.bL(16,null,B.b8R,null)
+B.a0I=new A.f6(!0,B.b_7,null)
+B.aB=new C.kq(0,"times")
+B.zW=new C.kq(1,"price")
+B.a0W=new C.kq(10,"parking")
+B.zX=new C.kq(11,"missed")
+B.zY=new C.kq(2,"ride")
+B.a0X=new C.kq(3,"ticket")
+B.a0Y=new C.kq(4,"change")
+B.a0Z=new C.kq(5,"luggage")
+B.a1_=new C.kq(6,"pets")
+B.a10=new C.kq(7,"kids")
+B.a11=new C.kq(8,"early")
+B.t_=new C.kq(9,"access")
+B.AF=new A.a6(57421,"Lucide","lucide_icons_flutter",!1)
+B.a3j=new A.a6(58610,"Lucide","lucide_icons_flutter",!1)
+B.a4z=new A.ar(B.a3j,20,D.j,null,null)
+B.a3k=new A.a6(58380,"Lucide","lucide_icons_flutter",!1)
+B.a4T=new A.ar(B.a3k,21,null,null,null)
+B.a6E=new A.CA(!1,!0,null)
+B.a7F=A.a(w(["What should I pack?","Ch\xf9a Hang"]),x.s)
+B.tV=A.a(w(["Where can I buy garlic?","What should I buy to take home?"]),x.s)
+B.a7D=A.a(w(["\u0110\u1ea3o r\u1ed9ng bao nhi\xeau?","L\xfd S\u01a1n \u1edf \u0111\xe2u?"]),x.s)
+B.a7G=A.a(w(["How do I get to \u0110\u1ea3o B\xe9?","Cheapest room","Weather today"]),x.s)
+B.a8b=A.a(w(["Ch\xf9a Hang","Ho\xe0ng Sa fleet"]),x.s)
+B.Bh=A.a(w(["What should I see on the island?","Where can I rent a motorbike?"]),x.s)
+B.a8h=A.a(w(["Answer in English"]),x.s)
+B.a8i=A.a(w(["how many days","what to do in one day","what to do in 1 day","what to do in 2 days","what to do in two days","day trip","itinerary","itineraries","sample plan","1 day","2 days","3 days","one day","two days","three days","days do i need"]),x.s)
+B.Bi=A.a(w(["Where is the hospital?","What should I pack?"]),x.s)
+B.a8K=A.a(w(["Cheapest room"]),x.s)
+B.a8N=A.a(w(["How do I buy a ferry ticket?","Luggage on the ferry"]),x.s)
+B.Bk=A.a(w(["App c\xf3 theo d\xf5i v\u1ecb tr\xed kh\xf4ng?","C\xe1ch d\xf9ng app"]),x.s)
+B.a9a=A.a(w(["Places to stay","What should I pack?"]),x.s)
+B.tW=A.a(w(["S\u1eafp t\u1edbi c\xf3 l\u1ec5 h\u1ed9i g\xec?","L\u1ecbch t\xe0u h\xf4m nay"]),x.s)
+B.a9n=A.a(w(["Qu\xe1n \u0103n tr\xean \u0110\u1ea3o L\u1edbn","N\xean th\u1eed m\xf3n g\xec?"]),x.s)
+B.a9v=A.a(w(["th\u1ee9 Hai","th\u1ee9 Ba","th\u1ee9 T\u01b0","th\u1ee9 N\u0103m","th\u1ee9 S\xe1u","th\u1ee9 B\u1ea3y","Ch\u1ee7 nh\u1eadt"]),x.s)
+B.a9x=A.a(w(["\u0110i v\xf2ng \u0111\u1ea3o bao xa?","\u0110\u1ea3o c\xf3 bao nhi\xeau ng\u01b0\u1eddi?"]),x.s)
+B.Bm=A.a(w(["/map?point=sight_cang"]),x.s)
+B.a9L=A.a(w(["\u0110\xecnh l\xe0ng An V\u0129nh","\u0110i \u0111\xe2u tr\xean \u0111\u1ea3o?"]),x.s)
+B.a9U=A.a(w(["T\xfd","S\u1eedu","D\u1ea7n","M\xe3o","Th\xecn","T\u1ef5","Ng\u1ecd","M\xf9i","Th\xe2n","D\u1eadu","Tu\u1ea5t","H\u1ee3i"]),x.s)
+B.a9X=A.a(w(["How do I get to \u0110\u1ea3o B\xe9?"]),x.s)
+B.aa7=A.a(w(["L\u1ecbch t\xe0u h\xf4m nay","C\xf3 tin g\xec m\u1edbi?","C\xe1ch d\xf9ng app"]),x.s)
+B.aad=A.a(w(["\u0110\u1ea3o B\xe9 c\xf3 g\xec ch\u01a1i?","\u0110i \u0110\u1ea3o B\xe9 b\u1eb1ng g\xec?"]),x.s)
+B.aaf=A.a(w(["Ferry times today","How do I buy a ferry ticket?","Luggage on the ferry"]),x.s)
+B.aaC=A.a(w(["M\xf9a n\xe0o \u0111\u1eb9p nh\u1ea5t?","L\u1ecbch t\xe0u h\xf4m nay"]),x.s)
+B.aaF=A.a(w(["Gi\xe1 v\xe9 t\xe0u","H\xe0nh l\xfd l\xean t\xe0u","K\u1eb9t l\u1ea1i \u0111\u1ea3o th\xec sao?"]),x.s)
+B.aaI=A.a(w(["Weather today","What should I pack?"]),x.s)
+B.aaJ=A.a(w(["Ferry times today","Where can I rent a motorbike?"]),x.s)
+B.aaM=A.a(w(["ATM \u1edf \u0111\xe2u?","Tr\u1ea3 th\u1ebb \u0111\u01b0\u1ee3c kh\xf4ng?"]),x.s)
+B.aaN=A.a(w(["Room prices","Ferry price"]),x.s)
+B.ab_=A.a(w(["S\u1ed1 \u0111i\u1ec7n tho\u1ea1i c\u1ea3ng","S\u1ed1 kh\u1ea9n c\u1ea5p"]),x.s)
+B.tX=A.a(w(["Upcoming festivals","Ferry times today"]),x.s)
+B.ab0=A.a(w(["Seafood restaurants","What is open late?"]),x.s)
+B.ab4=A.a(w(["Ho\xe0ng h\xf4n m\u1ea5y gi\u1edd?","\u0110i \u0111\xe2u tr\xean \u0111\u1ea3o?"]),x.s)
+B.ab5=A.a(w(["Where is the market?","How do I know real L\xfd S\u01a1n garlic?"]),x.s)
+B.abd=A.a(w(["Snorkeling","Weather today"]),x.s)
+B.Bq=A.a(w(["\u0110i \u0111\xe2u tr\xean \u0111\u1ea3o?","Thu\xea xe m\xe1y \u1edf \u0111\xe2u?"]),x.s)
+B.abk=A.a(w(["Ph\xf2ng r\u1ebb nh\u1ea5t"]),x.s)
+B.Br=A.a(w(["\u0300","\u0301","\u0309","\u0303","\u0323"]),x.s)
+B.abo=A.a(w(["How far around the island?","How many people live here?"]),x.s)
+B.Bs=A.a(w(["Places to stay","Where can I rent a motorbike?"]),x.s)
+B.abs=A.a(w(["\u0110i \u0110\u1ea3o B\xe9 b\u1eb1ng g\xec?","H\xf2n M\xf9 Cu"]),x.s)
+B.abt=A.a(w(["K\u1eb9t l\u1ea1i \u0111\u1ea3o th\xec sao?","S\u1ed1 kh\u1ea9n c\u1ea5p"]),x.s)
+B.abu=A.a(w(["X\xf3 La Well","Hang C\xe2u"]),x.s)
+B.abw=A.a(w(["M\xf9a n\xe0o \u0111\u1eb9p nh\u1ea5t?","Ch\u1ed7 \u1edf tr\xean \u0111\u1ea3o"]),x.s)
+B.abx=A.a(w(["Tours","Weather today"]),x.s)
+B.abH=A.a(w(["Delete my account","How to use the app"]),x.s)
+B.Bt=A.a(w(["What should I see on the island?","Ferry times today"]),x.s)
+B.abI=A.a(w(["When is the best season?","Ferry times today"]),x.s)
+B.abL=A.a(w(["Th\u1eddi ti\u1ebft h\xf4m nay","C\u1ea7n mang theo g\xec?"]),x.s)
+B.abN=A.a(w(["Tour \u0110\u1ea3o B\xe9","Ch\u1ed7 \u1edf tr\xean \u0110\u1ea3o B\xe9","Th\u1eddi ti\u1ebft h\xf4m nay"]),x.s)
+B.abR=A.a(w(["C\u1ea7n mang theo g\xec?","Ch\xf9a Hang"]),x.s)
+B.abS=A.a(w(["How do I get to \u0110\u1ea3o B\xe9?","Plan a 2 day trip"]),x.s)
+B.abX=A.a(w(["Ch\u1ed7 \u1edf tr\xean \u0111\u1ea3o","C\u1ea7n mang theo g\xec?"]),x.s)
+B.ac_=A.a(w(["S\u1ed1 kh\u1ea9n c\u1ea5p","Ch\u1ed7 \u1edf tr\xean \u0111\u1ea3o"]),x.s)
+B.ac0=A.a(w(["Ferry times today"]),x.s)
+B.aca=A.a(w(["How do I get to \u0110\u1ea3o B\xe9?","Places to stay on \u0110\u1ea3o B\xe9"]),x.s)
+B.acd=A.a(w(["C\xe1ch d\xf9ng app","B\u1ea1n l\xe0 ai?"]),x.s)
+B.acf=A.a(w(["Th\u1eddi ti\u1ebft h\xf4m nay","S\u1eafp t\u1edbi c\xf3 l\u1ec5 h\u1ed9i g\xec?"]),x.s)
+B.acs=A.a(w(["Where is the hospital?","How to use the app"]),x.s)
+B.acv=A.a(w(["When is the best season?","Places to stay"]),x.s)
+B.acy=A.a(w(["L\u0103ng T\xe2n","L\u1ecbch t\xe0u h\xf4m nay"]),x.s)
+B.acA=A.a(w(["Qu\xe1n c\xf3 g\u1ecfi t\u1ecfi","N\xean th\u1eed m\xf3n g\xec?"]),x.s)
+B.Bu=A.a(w(["Places to stay","Ferry times today"]),x.s)
+B.acE=A.a(w(["C\u1ea7n mang theo g\xec?","\u0110\u1ea3o c\xf3 \u0111i\u1ec7n kh\xf4ng?"]),x.s)
+B.acP=A.a(w(["L\u1ecbch t\xe0u h\xf4m nay","Thu\xea xe m\xe1y \u1edf \u0111\xe2u?"]),x.s)
+B.Bv=A.a(w(["Thu\xea xe m\xe1y \u1edf \u0111\xe2u?","\u0110i \u0111\xe2u tr\xean \u0111\u1ea3o?"]),x.s)
+B.acS=A.a(w(["C\xf3 xe \u0111i\u1ec7n kh\xf4ng?","B\u1ec7nh vi\u1ec7n \u1edf \u0111\xe2u?"]),x.s)
+B.acV=A.a(w(["Are there ATMs?","Do they accept credit cards?"]),x.s)
+B.acU=A.a(w(["L\u1ec5 h\u1ed9i tr\xean \u0111\u1ea3o","\u0110\u1ed9i Ho\xe0ng Sa l\xe0 g\xec?"]),x.s)
+B.ad2=A.a(w(["Electric cart","Where is the hospital?"]),x.s)
+B.ad6=A.a(w(["Ai l\xe0 ng\u01b0\u1eddi khai ph\xe1 \u0111\u1ea3o?","\u0110\u1ea3o h\xecnh th\xe0nh th\u1ebf n\xe0o?"]),x.s)
+B.ad9=A.a(w(["\u0110i \u0110\u1ea3o B\xe9 b\u1eb1ng g\xec?","L\xean l\u1ecbch 2 ng\xe0y 1 \u0111\xeam","T\xecm ch\u1ed7 \u1edf tr\xean \u0110\u1ea3o L\u1edbn"]),x.s)
+B.tY=A.a(w(["Where is the hospital?","Emergency numbers"]),x.s)
+B.adb=A.a(w(["First time on L\xfd S\u01a1n","Ferry times today"]),x.s)
+B.adg=A.a(w(["Gi\xe1 ph\xf2ng","Gi\xe1 v\xe9 t\xe0u"]),x.s)
+B.adi=A.a(w(["What should I pack?","Where is the hospital?"]),x.s)
+B.adj=A.a(w(["Weather today","Upcoming festivals"]),x.s)
+B.adr=A.a(w(["Garlic fields","Where can I buy garlic?"]),x.s)
+B.adu=A.a(w(["Any news?","What can you do?"]),x.s)
+B.adD=A.a(w(["C\xe1c tour c\xf3 trong app","Th\u1eddi ti\u1ebft h\xf4m nay"]),x.s)
+B.adG=A.a(w(["What should I wear in a temple?","What should I pack?"]),x.s)
+B.adL=A.a(w(["Th\u1eddi ti\u1ebft h\xf4m nay","K\u1eb9t l\u1ea1i \u0111\u1ea3o th\xec sao?"]),x.s)
+B.adM=A.a(w(["Ch\xf9a Hang","Coffee and drinks"]),x.s)
+B.tZ=A.a(w(["B\u1ec7nh vi\u1ec7n \u1edf \u0111\xe2u?","S\u1ed1 kh\u1ea9n c\u1ea5p"]),x.s)
+B.adT=A.a(w(["\u0110\xecnh l\xe0ng An H\u1ea3i","T\xean c\u0169 c\u1ee7a \u0111\u1ea3o"]),x.s)
+B.adU=A.a(w(["C\xe1ch d\xf9ng app","S\u1ed1 kh\u1ea9n c\u1ea5p"]),x.s)
+B.adZ=A.a(w(["3 ng\xe0y t\u1edbi bi\u1ec3n c\xf3 \u0111\u1ed9ng kh\xf4ng?","L\u1ecbch t\xe0u h\xf4m nay"]),x.s)
+B.ae1=A.a(w(["Do foreigners need a permit?","What should I see on the island?"]),x.s)
+B.ae7=A.a(w(["How to use the app","Who made this app?"]),x.s)
+B.ae8=A.a(w(["Garlic fields","When is the garlic season?"]),x.s)
+B.ae9=A.a(w(["Port phone number","Emergency numbers"]),x.s)
+B.aea=A.a(w(["Th\u1eddi ti\u1ebft h\xf4m nay","\u0110i \u0110\u1ea3o B\xe9 b\u1eb1ng g\xec?"]),x.s)
+B.BA=A.a(w(["T\u1eafm bi\u1ec3n \u1edf \u0111\xe2u?","Th\u1eddi ti\u1ebft h\xf4m nay"]),x.s)
+B.aeh=A.a(w(["Temples and pagodas","What should I wear in a temple?"]),x.s)
+B.BB=A.a(w(["Electric cart","Where can I rent a motorbike?"]),x.s)
+B.aep=A.a(w(["Ch\xf9a Hang","Qu\xe1n n\u01b0\u1edbc"]),x.s)
+B.aev=A.a(w(["\u0110i \u0110\u1ea3o B\xe9 b\u1eb1ng g\xec?","\u0110i 2 ng\xe0y n\xean \u0111i \u0111\xe2u?"]),x.s)
+B.u0=A.a(w(["Qu\xe1n h\u1ea3i s\u1ea3n","N\xean th\u1eed m\xf3n g\xec?"]),x.s)
+B.aeE=A.a(w(["Qu\xe1n h\u1ea3i s\u1ea3n","Ch\u1ee3 \u1edf \u0111\xe2u?"]),x.s)
+B.aeF=A.a(w(["Ng\u01b0\u1eddi n\u01b0\u1edbc ngo\xe0i ra \u0111\u1ea3o c\u1ea7n g\xec?","\u0110i \u0111\xe2u tr\xean \u0111\u1ea3o?"]),x.s)
+B.aeM=A.a(w(["Snorkeling","What should I buy to take home?"]),x.s)
+B.BE=A.a(w(["L\u1ecbch t\xe0u h\xf4m nay","K\u1eb9t l\u1ea1i \u0111\u1ea3o th\xec sao?"]),x.s)
+B.BF=A.a(w(["Where can I swim?","Weather today"]),x.s)
+B.aeP=A.a(w(["How do I get to \u0110\u1ea3o B\xe9?","Seafood restaurants"]),x.s)
+B.aeQ=A.a(w(["H\xe0nh l\xfd \u0111\u01b0\u1ee3c mang bao nhi\xeau?","Mua g\xec l\xe0m qu\xe0?"]),x.s)
+B.aeT=A.a(w(["Where is the market?","What should I pack?"]),x.s)
+B.BG=A.a(w(["Ferry times today","What should I see on the island?","Emergency numbers"]),x.s)
+B.af0=A.a(w(["M\xf9a t\u1ecfi khi n\xe0o?","L\u1ec5 h\u1ed9i tr\xean \u0111\u1ea3o"]),x.s)
+B.u2=A.a(w(["Mua t\u1ecfi \u1edf \u0111\xe2u?","L\xe0m sao bi\u1ebft t\u1ecfi L\xfd S\u01a1n th\u1eadt?"]),x.s)
+B.BH=A.a(w(["L\u1ecbch t\xe0u h\xf4m nay","\u0110i \u0111\xe2u tr\xean \u0111\u1ea3o?","S\u1ed1 kh\u1ea9n c\u1ea5p"]),x.s)
+B.af5=A.a(w(["Thu\xea xe \u0111i\u1ec7n","S\u1ed1 kh\u1ea9n c\u1ea5p"]),x.s)
+B.afc=A.a(w(["L\u1ea7n \u0111\u1ea7u \u0111\u1ebfn L\xfd S\u01a1n","L\u1ecbch t\xe0u h\xf4m nay"]),x.s)
+B.BI=A.a(w(["Ferry times today","Emergency numbers"]),x.s)
+B.afm=A.a(w(["weather","weather today","forecast","temperature","how hot","how cold","is it raining","will it rain","how high are the waves","wave height","windy today","is the sea calm","sea rough","sea calm","rough today","how is the sea","waves today","sea conditions","is it hot","is it cold","is it windy"]),x.s)
+B.afp=A.a(w(["L\u1ecbch t\xe0u h\xf4m nay","L\u1eadp l\u1ecbch 2 ng\xe0y","\u0110i \u0111\xe2u tr\xean \u0111\u1ea3o?"]),x.s)
+B.afz=A.a(w(["Ho\xe0ng h\xf4n m\u1ea5y gi\u1edd?","N\xean th\u1eed m\xf3n g\xec?"]),x.s)
+B.afA=A.a(w(["sight_tovo","sight_thoiloi","sight_hangcau","sight_chuahang","sight_nhatrungbay"]),x.s)
+B.afB=A.a(w(["Where can I get gas?","How far around the island?","Do I need a driving licence?"]),x.s)
+B.afE=A.a(w(["Upcoming festivals","L\u0103ng T\xe2n"]),x.s)
+B.afF=A.a(w(["How big is the island?","Where is L\xfd S\u01a1n?"]),x.s)
+B.afG=A.a(w(["\u0110i \u0110\u1ea3o B\xe9 b\u1eb1ng g\xec?","M\xf9a n\xe0o \u0111\u1eb9p nh\u1ea5t?"]),x.s)
+B.afH=A.a(w(["L\u1ecbch t\xe0u h\xf4m nay","H\xe0nh l\xfd l\xean t\xe0u"]),x.s)
+B.afO=A.a(w(["C\xf3 tin g\xec m\u1edbi?","B\u1ea1n l\xe0m \u0111\u01b0\u1ee3c g\xec?"]),x.s)
+B.afR=A.a(w(["X\xf3 La Well","B\xe3i Sau"]),x.s)
+B.afS=A.a(w(["B\xecnh minh m\u1ea5y gi\u1edd?","\u0110i \u0111\xe2u tr\xean \u0111\u1ea3o?"]),x.s)
+B.afT=A.a(w(["What time is sunset?","Weather today"]),x.s)
+B.oc=A.a(w(["Seafood restaurants","What dishes should I try?"]),x.s)
+B.afU=A.a(w(["Ferry times today","Luggage on the ferry"]),x.s)
+B.afW=A.a(w(["\xc2m Linh T\u1ef1","\u0110\u1ed9i Ho\xe0ng Sa l\xe0 g\xec?"]),x.s)
+B.afZ=A.a(w(["What if I am stuck on the island?","Emergency numbers"]),x.s)
+B.ag2=A.a(w(["Will the sea be rough in the next 3 days?","Ferry times today"]),x.s)
+B.ag7=A.a(w(["Th\u1eddi ti\u1ebft h\xf4m nay","Tour \u0110\u1ea3o B\xe9"]),x.s)
+B.ag8=A.a(w(["Weather today","What if I am stuck on the island?"]),x.s)
+B.agb=A.a(w(["\xc2m Linh T\u1ef1","Ho\xe0ng Sa fleet"]),x.s)
+B.agf=A.a(w(["C\u1ea7n mang theo g\xec?","D\xf9ng app khi m\u1ea5t m\u1ea1ng?"]),x.s)
+B.BK=A.a(w(["D\xf9ng app khi m\u1ea5t m\u1ea1ng","C\xe1ch d\xf9ng app"]),x.s)
+B.ago=A.a(w(["Qu\xe1n h\u1ea3i s\u1ea3n","Qu\xe1n n\xe0o m\u1edf khuya?"]),x.s)
+B.agp=A.a(w(["Luggage on the ferry","What should I buy to take home?"]),x.s)
+B.od=A.a(w(["a\xe0\xe1\u1ea3\xe3\u1ea1","\u0103\u1eb1\u1eaf\u1eb3\u1eb5\u1eb7","\xe2\u1ea7\u1ea5\u1ea9\u1eab\u1ead","e\xe8\xe9\u1ebb\u1ebd\u1eb9","\xea\u1ec1\u1ebf\u1ec3\u1ec5\u1ec7","i\xec\xed\u1ec9\u0129\u1ecb","o\xf2\xf3\u1ecf\xf5\u1ecd","\xf4\u1ed3\u1ed1\u1ed5\u1ed7\u1ed9","\u01a1\u1edd\u1edb\u1edf\u1ee1\u1ee3","u\xf9\xfa\u1ee7\u0169\u1ee5","\u01b0\u1eeb\u1ee9\u1eed\u1eef\u1ef1","y\u1ef3\xfd\u1ef7\u1ef9\u1ef5"]),x.s)
+B.aiK=A.a(w(["L\u1ecbch t\xe0u h\xf4m nay","Ch\u1ed7 \u1edf","C\u1ea3 chuy\u1ebfn h\u1ebft bao nhi\xeau ti\u1ec1n?"]),x.s)
+B.aiO=A.a(w(["How to use the app","Emergency numbers"]),x.s)
+B.BM=A.a(w(["sight_cang","sight_chuahang","sight_hangcau","sight_thoiloi","sight_tovo","sight_cang"]),x.s)
+B.aiS=A.a(w(["H\xf4m nay \xe2m l\u1ecbch ng\xe0y m\u1ea5y?","Ho\xe0ng h\xf4n m\u1ea5y gi\u1edd?"]),x.s)
+B.aiW=A.a(w(["T\xean c\u0169 c\u1ee7a \u0111\u1ea3o","Ai l\xe0 ng\u01b0\u1eddi khai ph\xe1 \u0111\u1ea3o?"]),x.s)
+B.aj1=A.a(w(["M\xf9a n\xe0o \u0111\xf4ng kh\xe1ch?","M\xf9a n\xe0o \u0111\u1eb9p nh\u1ea5t?"]),x.s)
+B.aj4=A.a(w(["N\xean th\u1eed m\xf3n g\xec?","\u0110\u1eb7c s\u1ea3n n\xe0o n\xean mua?","Thu\xea xe m\xe1y \u1edf \u0111\xe2u?"]),x.s)
+B.aj6=A.a(w(["Places to stay on \u0110\u1ea3o B\xe9","Cheapest room","Where can I rent a motorbike?"]),x.s)
+B.ajb=A.a(w(["Seafood restaurants","Where is the market?"]),x.s)
+B.ajc=A.a(w(["\u0110i \u0110\u1ea3o B\xe9 b\u1eb1ng g\xec?","Ch\u1ed7 \u1edf tr\xean \u0110\u1ea3o B\xe9"]),x.s)
+B.aji=A.a(w(["How was the island formed?","What should I see on the island?"]),x.s)
+B.ajk=A.a(w(["Weather today","Emergency numbers"]),x.s)
+B.ajm=A.a(w(["Th\u1eddi ti\u1ebft h\xf4m nay","L\u1eb7n ng\u1eafm san h\xf4"]),x.s)
+B.ajl=A.a(w(["Where is the market?","What should I buy to take home?"]),x.s)
+B.ajn=A.a(w(["Ho\xe0ng h\xf4n m\u1ea5y gi\u1edd?","N\u01a1i \u1edf tr\xean \u0110\u1ea3o B\xe9"]),x.s)
+B.ajo=A.a(w(["Who first settled the island?","How was the island formed?"]),x.s)
+B.ajv=A.a(w(["Ch\u1ee3 \u1edf \u0111\xe2u?","C\u1ea7n mang theo g\xec?"]),x.s)
+B.ajx=A.a(w(["/trip/edit"]),x.s)
+B.BP=A.a(w(["Use the app offline","How to use the app"]),x.s)
+B.ajz=A.a(w(["Ch\xf9a Hang","\u0110\u1ed9i Ho\xe0ng Sa l\xe0 g\xec?"]),x.s)
+B.BR=A.a(w(["Thu\xea xe m\xe1y \u1edf \u0111\xe2u?","\u0110\u1ed5 x\u0103ng \u1edf \u0111\xe2u?"]),x.s)
+B.ajS=A.a(w(["\u0110i \u0110\u1ea3o B\xe9 b\u1eb1ng g\xec?","Ph\xf2ng r\u1ebb nh\u1ea5t","Th\u1eddi ti\u1ebft h\xf4m nay"]),x.s)
+B.j2=new C.f7(4,"tour")
+B.aPI=new A.bb(B.j2,"tour|l\u1eb7n|c\xe2u c\xe1|c\xe2u m\u1ef1c|ng\u1eafm san h\xf4","tour|tours|snorkel|snorkeling|snorkelling|diving|dive|fishing")
+B.fu=new C.f7(2,"stay")
+B.aPE=new A.bb(B.fu,"homestay|kh\xe1ch s\u1ea1n|nh\xe0 ngh\u1ec9|ph\xf2ng|ch\u1ed7 \u1edf|n\u01a1i \u1edf|ch\u1ed7 ng\u1ee7|ch\u1ed7 ngh\u1ec9|n\u01a1i ng\u1ee7|l\u01b0u tr\xfa|resort|nh\xe0 tr\u1ecd|bungalow|ng\u1ee7|ng\u1ee7 l\u1ea1i|qua \u0111\xeam|\u1edf l\u1ea1i|ngh\u1ec9 l\u1ea1i|ngh\u1ec9 \u0111\xeam|n\xean \u1edf \u0111\xe2u|\u1edf \u0111\xe2u t\u1ed1t|\u1edf khu n\xe0o|\u1edf ch\u1ed7 n\xe0o","homestay|homestays|hotel|hotels|hostel|room|rooms|accommodation|place to stay|places to stay|sleep|overnight|stay|stays|spend the night|where to stay")
+B.HU=new C.f7(5,"bike")
+B.aPY=new A.bb(B.HU,"thu\xea xe|xe m\xe1y|xe \u0111i\u1ec7n|thu\xea xe m\xe1y","motorbike|motorbikes|scooter|scooters|rent a bike|electric cart|rental")
+B.avZ=new C.f7(3,"eat")
+B.aQa=new A.bb(B.avZ,"qu\xe1n|qu\xe1n \u0103n|nh\xe0 h\xe0ng|\u0103n g\xec|\u0103n \u1edf|\u0103n u\u1ed1ng|ch\u1ed7 \u0103n|h\u1ea3i s\u1ea3n|\u0103n s\xe1ng|\u0103n tr\u01b0a|\u0103n t\u1ed1i|qu\xe1n n\u01b0\u1edbc|c\xe0 ph\xea|cafe|\u0111\u1ed3 \u0103n|m\xf3n ngon|qu\xe1n nh\u1eadu","restaurant|restaurants|eat|food|cafe|coffee|lunch|dinner|seafood")
+B.lg=new C.f7(6,"see")
+B.aPs=new A.bb(B.lg,"\u0111i ch\u01a1i|ch\u01a1i g\xec|ch\u01a1i \u0111\xe2u|ch\u01a1i nh\u1eefng \u0111\xe2u|\u0111i \u0111\xe2u|\u0111i nh\u1eefng \u0111\xe2u|tham quan|\u0111i\u1ec3m \u0111\u1ebfn|c\u1ea3nh \u0111\u1eb9p|check in|c\xf3 g\xec ch\u01a1i|c\xf3 g\xec \u0111\u1eb9p|ch\u1ed7 ch\u01a1i|\u0111\u1ecba \u0111i\u1ec3m|ch\u1ed7 n\xe0o \u0111\u1eb9p|ng\u1eafm c\u1ea3nh","what to see|what to do|things to do|places to visit|places to see|sights|sightseeing|visit|what can i see|what should i see|what can i do|what should i do|what can we see|what should we see|what can we do|what should we do|should we visit|where should we go|where should i go")
+B.j3=new C.f7(7,"weather")
+B.aPt=new A.bb(B.j3,"th\u1eddi ti\u1ebft|m\u01b0a|n\u1eafng|s\xf3ng|gi\xf3|nhi\u1ec7t \u0111\u1ed9|bi\u1ec3n \xeam|bi\u1ec3n c\xf3 \xeam","weather|rain|waves|wind|sea calm")
+B.eX=new C.f7(8,"plan")
+B.aQi=new A.bb(B.eX,"l\u1ecbch tr\xecnh|l\u1eadp l\u1ecbch|x\u1ebfp l\u1ecbch|l\xean l\u1ecbch|k\u1ebf ho\u1ea1ch|l\xean k\u1ebf ho\u1ea1ch|l\u1eadp k\u1ebf ho\u1ea1ch","itinerary|plan")
+B.ajX=A.a(w([B.aPI,B.aPE,B.aPY,B.aQa,B.aPs,B.aPt,B.aQi]),A.a5("q<+(f7,h,h)>"))
+B.BT=A.a(w(["\u0110i \u0111\xe2u tr\xean \u0111\u1ea3o?","L\u1ecbch t\xe0u h\xf4m nay"]),x.s)
+B.fq=A.a(w(["Festivals","Ferry times today"]),x.s)
+B.ak3=A.a(w(["What time is sunset?","Places to stay on \u0110\u1ea3o B\xe9"]),x.s)
+B.BU=A.a(w(["Ch\u1ed7 \u1edf tr\xean \u0111\u1ea3o","L\u1ecbch t\xe0u h\xf4m nay"]),x.s)
+B.ak9=A.a(w(["Festivals","Ho\xe0ng Sa fleet"]),x.s)
+B.BV=A.a(w(["Where can I rent a motorbike?","Where can I get gas?"]),x.s)
+B.akg=A.a(w(["How do I get to \u0110\u1ea3o B\xe9?","Weather today"]),x.s)
+B.akk=A.a(w(["Ru\u1ed9ng t\u1ecfi","Mua t\u1ecfi \u1edf \u0111\xe2u?"]),x.s)
+B.aku=A.a(w(["Gi\u1ebfng X\xf3 La","B\xe3i Sau"]),x.s)
+B.akx=A.a(w(["When is the garlic season?","Festivals"]),x.s)
+B.aky=A.a(w(["What time is sunset?","What should I see on the island?"]),x.s)
+B.akD=A.a(w(["Mua v\xe9 t\xe0u \u1edf \u0111\xe2u?","H\xe0nh l\xfd l\xean t\xe0u"]),x.s)
+B.akE=A.a(w(["th\u1eddi ti\u1ebft h\xf4m nay","th\u1eddi ti\u1ebft","tr\u1eddi h\xf4m nay","d\u1ef1 b\xe1o","d\u1ef1 b\xe1o th\u1eddi ti\u1ebft","nhi\u1ec7t \u0111\u1ed9","bao nhi\xeau \u0111\u1ed9","m\u1ea5y \u0111\u1ed9","tr\u1eddi th\u1ebf n\xe0o","tr\u1eddi sao","tr\u1eddi c\xf3 m\u01b0a","c\xf3 m\u01b0a kh\xf4ng","c\xf3 n\u1eafng kh\xf4ng","s\xf3ng cao","s\xf3ng l\u1edbn kh\xf4ng","gi\xf3 c\u1ea5p m\u1ea5y","gi\xf3 m\u1ea1nh kh\xf4ng","bi\u1ec3n \xeam kh\xf4ng","bi\u1ec3n c\xf3 \xeam","\xeam kh\xf4ng","s\xf3ng to kh\xf4ng","bi\u1ec3n h\xf4m nay","h\xf4m nay bi\u1ec3n","bi\u1ec3n th\u1ebf n\xe0o","bi\u1ec3n sao r\u1ed3i","tr\u1eddi c\xf3 l\u1ea1nh","c\xf3 l\u1ea1nh kh\xf4ng","c\xf3 n\xf3ng kh\xf4ng","n\u1eafng kh\xf4ng","tr\u1eddi th\u1ebf"]),x.s)
+B.akH=A.a(w(["\u0110\u1ea3o h\xecnh th\xe0nh th\u1ebf n\xe0o?","\u0110i \u0111\xe2u tr\xean \u0111\u1ea3o?"]),x.s)
+B.aRB=new A.rW(["Boat race in An H\u1ea3i and An V\u0129nh",4,"\u0111ua thuy\u1ec1n|t\u1ee9 linh|\u0111ua ghe","boat race|boat racing|dragon boat",1,7,"\u0110ua thuy\u1ec1n t\u1ee9 linh \u1edf An H\u1ea3i v\xe0 An V\u0129nh"])
+B.aRC=new A.rW(["Pomelo game in An H\u1ea3i, in the afternoon",7,"d\u1ed3i b\xf2ng","pomelo game|pomelo",1,7,"H\u1ed9i d\u1ed3i b\xf2ng \u1edf An H\u1ea3i, bu\u1ed5i chi\u1ec1u"])
+B.aRy=new A.rW(["Joint boat race of the two villages",8,"\u0111ua thuy\u1ec1n|t\u1ee9 linh|\u0111ua ghe","boat race|boat racing|dragon boat",1,8,"Hai l\xe0ng \u0111ua thuy\u1ec1n chung"])
+B.aRD=new A.rW(["Khao l\u1ec1 th\u1ebf l\xednh ceremony in An H\u1ea3i",19,y.v,y.R,2,20,"Khao l\u1ec1 th\u1ebf l\xednh Ho\xe0ng Sa \u1edf \u0111\xecnh An H\u1ea3i"])
+B.aRz=new A.rW(["Main ceremony at L\xe2n V\u0129nh H\xf2a",25,"l\xe2n v\u0129nh h\xf2a|v\u0129nh h\xf2a","vinh hoa",2,25,"L\u1ec5 ch\xednh \u1edf L\xe2n V\u0129nh H\xf2a"])
+B.aRA=new A.rW(["Khao l\u1ec1 th\u1ebf l\xednh ceremony in An V\u0129nh",15,y.v,y.R,3,16,"Khao l\u1ec1 th\u1ebf l\xednh Ho\xe0ng Sa \u1edf \u0111\xecnh An V\u0129nh"])
+B.u5=A.a(w([B.aRB,B.aRC,B.aRy,B.aRD,B.aRz,B.aRA]),x.P)
+B.akL=A.a(w(["App n\xe0y c\u1ee7a ai?","C\xe1ch d\xf9ng app"]),x.s)
+B.akY=A.a(w(["m\u1ea5y ng\xe0y","\u0111i m\u1ea5y ng\xe0y","bao nhi\xeau ng\xe0y","m\u1ea5y ng\xe0y l\xe0 \u0111\u1ee7","l\u1ecbch tr\xecnh","l\u1ecbch tr\xecnh m\u1eabu","2 ng\xe0y 1 \u0111\xeam","3 ng\xe0y 2 \u0111\xeam","1 ng\xe0y","2 ng\xe0y","3 ng\xe0y"]),x.s)
+B.al4=A.a(w(["Hang C\xe2u","Weather today"]),x.s)
+B.al5=A.a(w(["What time is sunrise?","What should I see on the island?"]),x.s)
+B.al8=A.a(w(["Hang C\xe2u","Th\u1eddi ti\u1ebft h\xf4m nay"]),x.s)
+B.alb=A.a(w(["Tr\u1ea3 l\u1eddi b\u1eb1ng ti\u1ebfng Vi\u1ec7t"]),x.s)
+B.ali=A.a(w(["Emergency numbers","Places to stay"]),x.s)
+B.alt=A.a(w(["S\u1ed1 kh\u1ea9n c\u1ea5p","\u0110i m\u1ed9t m\xecnh \u0111\u01b0\u1ee3c kh\xf4ng?"]),x.s)
+B.alu=A.a(w(["When is the garlic season?","Garlic fields"]),x.s)
+B.alE=A.a(w(["C\u1ea7n mang theo g\xec?","B\u1ec7nh vi\u1ec7n \u1edf \u0111\xe2u?"]),x.s)
+B.C1=A.a(w(["First time on L\xfd S\u01a1n"]),x.s)
+B.u9=A.a(w([]),x.O)
+B.oi=A.a(w([]),x.a)
+B.Ca=A.a(w([]),x.C)
+B.a1=A.a(w([]),x.n)
+B.ua=A.a(w([]),x.d)
+B.am6=A.a(w(["Who made this app?","How to use the app"]),x.s)
+B.Cb=A.a(w(["Where can I rent a motorbike?","What should I see on the island?"]),x.s)
+B.am8=A.a(w(["\u0110i t\xe0u m\u1ea5t bao l\xe2u?","L\u1ecbch t\xe0u h\xf4m nay"]),x.s)
+B.Cc=A.a(w(["L\u1ea7n \u0111\u1ea7u \u0111\u1ebfn L\xfd S\u01a1n"]),x.s)
+B.a7L=A.a(w(["t\xe0u","l\u1ecbch t\xe0u","gi\u1edd t\xe0u","v\xe9 t\xe0u","gi\xe1 v\xe9 t\xe0u","c\xf3 t\xe0u kh\xf4ng","t\xe0u ch\u1ea1y","Sa K\u1ef3","c\u1ea3ng","cao t\u1ed1c","kh\u1edfi h\xe0nh","mua v\xe9","\u0111i t\xe0u","c\u1ea5m t\xe0u","bi\u1ec3n \u0111\u1ed9ng","t\u1ea1m d\u1eebng","ho\xe3n","h\u1ee7y chuy\u1ebfn","s\xf3ng"]),x.s)
+B.os=new C.no(0,"ferry")
+B.anD=A.a(w(["K\u1eb9t l\u1ea1i \u0111\u1ea3o th\xec sao?","Thu\xea xe m\xe1y \u1edf \u0111\xe2u?"]),x.s)
+B.aq5=A.a(w(["What if I am stuck on the island?","Where can I rent a motorbike?"]),x.s)
+B.a8r=A.a(w(["ferry","ferries","boat","boats","speedboat","speedboats","ferry times","boat times","schedule","timetable","ferry ticket","ferry tickets","ferry price","sa ky","port","departure","departures","rough sea","waves","cancelled","canceled"]),x.s)
+B.aPR=new A.dO("",B.aq5,B.a8r)
+B.a6i=new C.dK(B.a7L,"",B.os,null,"/booking?seg=tau",B.anD,B.aPR,D.p,D.p,"","",null,B.aB,null,null,!1)
+B.aqZ=A.a(w(["k\u1eb9t l\u1ea1i \u0111\u1ea3o","k\u1eb9t l\u1ea1i","k\u1eb9t \u0111\u1ea3o","b\u1ecb k\u1eb9t","m\u1eafc k\u1eb9t","k\u1eb9t tr\xean \u0111\u1ea3o","k\u1eb9t \u1edf \u0111\u1ea3o","k\u1eb9t ngo\xe0i \u0111\u1ea3o","\u0111ang k\u1eb9t"]),x.s)
+B.Ct=A.a(w(["L\u1ecbch t\xe0u h\xf4m nay","S\u1ed1 kh\u1ea9n c\u1ea5p"]),x.s)
+B.adE=A.a(w(["stuck","stuck on the island","stranded","cannot leave","can t leave"]),x.s)
+B.aPH=new A.dO('If the ferries stop and you cannot leave yet:\n\n\u2022 Ask the place where you are staying about extra nights\n\u2022 Call the port to ask about changing or returning your ticket\n\u2022 Turn on "Tell me when ferries stop" on the Profile tab, under Ferry alerts, to get news\n\u2022 Do not hire a fishing boat or a small speedboat to cross the sea',B.BI,B.adE)
+B.a6s=new C.dK(B.aqZ,'N\u1ebfu t\xe0u t\u1ea1m d\u1eebng v\xe0 b\u1ea1n ch\u01b0a v\u1ec1 \u0111\u01b0\u1ee3c:\n\n\u2022 H\u1ecfi n\u01a1i \u0111ang \u1edf v\u1ec1 vi\u1ec7c \u1edf th\xeam \u0111\xeam\n\u2022 G\u1ecdi c\u1ea3ng \u0111\u1ec3 h\u1ecfi \u0111\u1ed5i ho\u1eb7c tr\u1ea3 v\xe9\n\u2022 B\u1eadt "B\xe1o khi t\xe0u ng\u1eebng ch\u1ea1y" \u1edf tab C\xe1 nh\xe2n, m\u1ee5c Th\xf4ng b\xe1o l\u1ecbch t\xe0u, \u0111\u1ec3 nh\u1eadn tin m\u1edbi\n\u2022 Kh\xf4ng thu\xea t\xe0u c\xe1 ho\u1eb7c ca n\xf4 nh\u1ecf \u0111\u1ec3 v\u01b0\u1ee3t bi\u1ec3n',null,null,"/booking?seg=tau",B.Ct,B.aPH,D.p,D.p,"","",null,B.aB,null,null,!1)
+B.a9g=A.a(w(["\u0111i \u0111\xe2u","tham quan","ch\u01a1i g\xec","ch\u1ed7 ch\u01a1i","n\xean \u0111i","n\xean gh\xe9","n\xean \u0111\u1ebfn","\u0111i\u1ec3m \u0111\u1eb9p","c\u1ea3nh \u0111\u1eb9p","ch\u1ed7 \u0111\u1eb9p","check in","ch\u1ee5p \u1ea3nh","ch\u1ee5p h\xecnh","s\u1ed1ng \u1ea3o","\u0111i\u1ec3m \u0111\u1ebfn","\u0111\u1ecba \u0111i\u1ec3m","\u0111i\u1ec3m du l\u1ecbch","danh lam","th\u1eafng c\u1ea3nh"]),x.s)
+B.aqi=A.a(w(["Ch\xf9a Hang","\u0110\u1ec9nh Th\u1edbi L\u1edbi","H\xf2n M\xf9 Cu","Tour \u0110\u1ea3o B\xe9"]),x.s)
+B.acT=A.a(w(["Ch\xf9a Hang","Th\u1edbi L\u1edbi Peak","H\xf2n M\xf9 Cu","\u0110\u1ea3o B\xe9 tour"]),x.s)
+B.afX=A.a(w(["where to go","what to do","what to see","should i see","things to do","sightseeing","sights","sight","places to see","places to visit","visit","attractions","photo spots","beach","beaches"]),x.s)
+B.aPp=new A.dO("The main sights on L\xfd S\u01a1n:\n\n\u2022 \u0110\u1ea3o B\xe9: clear sea, small sandy beaches between the rocks\n\u2022 T\xf2 V\xf2 Gate: a volcanic rock arch by the sea, good for sunset\n\u2022 Ch\xf9a Hang: a pagoda inside a cave\n\u2022 Th\u1edbi L\u1edbi Peak: the crater of the highest volcano on the island\n\u2022 Hang C\xe2u: a seaside cave\n\u2022 H\xf2n M\xf9 Cu: watch the sunrise\n\u2022 \xc2m Linh T\u1ef1, An V\u0129nh Communal House and the Ho\xe0ng Sa Fleet Museum: the story of the Ho\xe0ng Sa sailors\n\u2022 Garlic fields: a familiar sight on the island\n\nThe page Places to see lists every place by group.",B.acT,B.afX)
+B.a6A=new C.dK(B.a9g,"C\xe1c \u0111i\u1ec3m \u0111\u1ebfn n\u1ed5i b\u1eadt \u1edf L\xfd S\u01a1n:\n\n\u2022 \u0110\u1ea3o B\xe9: bi\u1ec3n trong, b\xe3i c\xe1t nh\u1ecf gi\u1eefa gh\u1ec1nh \u0111\xe1\n\u2022 C\u1ed5ng T\xf2 V\xf2: v\xf2m \u0111\xe1 n\xfai l\u1eeda s\xe1t bi\u1ec3n, ng\u1eafm ho\xe0ng h\xf4n\n\u2022 Ch\xf9a Hang: ch\xf9a n\u1eb1m trong hang \u0111\xe1\n\u2022 \u0110\u1ec9nh Th\u1edbi L\u1edbi: mi\u1ec7ng n\xfai l\u1eeda cao nh\u1ea5t \u0111\u1ea3o\n\u2022 Hang C\xe2u: hang \u0111\xe1 ven bi\u1ec3n\n\u2022 H\xf2n M\xf9 Cu: \u0111\xf3n b\xecnh minh\n\u2022 \xc2m Linh T\u1ef1, \u0111\xecnh An V\u0129nh, Nh\xe0 tr\u01b0ng b\xe0y H\u1ea3i \u0111\u1ed9i Ho\xe0ng Sa: d\u1ea5u t\xedch l\xednh Ho\xe0ng Sa\n\u2022 Ru\u1ed9ng t\u1ecfi: h\xecnh \u1ea3nh quen thu\u1ed9c c\u1ee7a \u0111\u1ea3o\n\nTrang \u0110i\u1ec3m \u0111\u1ebfn n\u1ed5i b\u1eadt c\xf3 \u0111\u1ee7 m\u1ecdi n\u01a1i, chia theo nh\xf3m.",null,null,"/sights",B.aqi,B.aPp,D.p,D.p,"","",null,B.aB,null,null,!1)
+B.u_=A.a(w(["Ch\xf9a Hang"]),x.s)
+B.er=new C.no(6,"sight")
+B.ak6=A.a(w(["Hang C\xe2u","Thu\xea xe m\xe1y \u1edf \u0111\xe2u?"]),x.s)
+B.amg=A.a(w(["Hang C\xe2u","Where can I rent a motorbike?"]),x.s)
+B.ar3=A.a(w(["chua hang","cave pagoda"]),x.s)
+B.aPQ=new A.dO("",B.amg,B.ar3)
+B.a6C=new C.dK(B.u_,"",B.er,"sight_chuahang","/sight/sight_chuahang",B.ak6,B.aPQ,D.p,D.p,"","",null,B.aB,null,null,!1)
+B.aob=A.a(w(["Th\u1edbi L\u1edbi","\u0111\u1ec9nh Th\u1edbi L\u1edbi","n\xfai l\u1eeda"]),x.s)
+B.aed=A.a(w(["C\u1ed5ng T\xf2 V\xf2","Thu\xea xe m\xe1y \u1edf \u0111\xe2u?"]),x.s)
+B.amB=A.a(w(["T\xf2 V\xf2 Gate","Where can I rent a motorbike?"]),x.s)
+B.ap3=A.a(w(["thoi loi","thoi loi peak","volcano","volcanoes","crater"]),x.s)
+B.aQk=new A.dO("",B.amB,B.ap3)
+B.a6o=new C.dK(B.aob,"",B.er,"sight_thoiloi","/sight/sight_thoiloi",B.aed,B.aQk,D.p,D.p,"","",null,B.aB,null,null,!1)
+B.apc=A.a(w(["Ho\xe0ng Sa","h\u1ea3i \u0111\u1ed9i Ho\xe0ng Sa","\u0111\u1ed9i Ho\xe0ng Sa","l\xednh Ho\xe0ng Sa","khao l\u1ec1","khao l\u1ec1 th\u1ebf l\xednh","m\u1ed9 gi\xf3"]),x.s)
+B.aq7=A.a(w(["C\xe2u chuy\u1ec7n c\u1ee7a \u0111\u1ea3o","\u0110i \u0111\xe2u tr\xean \u0111\u1ea3o?"]),x.s)
+B.ajy=A.a(w(["Island stories","What should I see on the island?"]),x.s)
+B.aaW=A.a(w(["hoang sa","hoang sa fleet","hoang sa sailors","paracel","paracels","khao le","wind tomb","wind tombs"]),x.s)
+B.aQ4=new A.dO("In the early 17th century the Nguy\u1ec5n lords set up the Ho\xe0ng Sa fleet, with 70 men from An V\u0129nh. The Khao l\u1ec1 th\u1ebf l\xednh ceremony is held in their memory: on the 19th and 20th of the 2nd lunar month in An H\u1ea3i, and on the 15th and 16th of the 3rd in An V\u0129nh. Some years the dates move by a few days, so ask first.\n\nYou can hear the whole story in the app.",B.ajy,B.aaW)
+B.a6e=new C.dK(B.apc,"\u0110\u1ea7u th\u1ebf k\u1ef7 17, ch\xfaa Nguy\u1ec5n Ph\xfac Nguy\xean l\u1eadp \u0111\u1ed9i Ho\xe0ng Sa. \u0110\u1ed9i c\xf3 70 ng\u01b0\u1eddi, l\u1ea5y t\u1eeb x\xe3 An V\u0129nh. Ng\u01b0\u1eddi d\xe2n l\xe0m l\u1ec5 khao l\u1ec1 th\u1ebf l\xednh \u0111\u1ec3 t\u01b0\u1edfng nh\u1edb h\u1ecd: ng\xe0y 19 v\xe0 20 th\xe1ng 2 \xe2m l\u1ecbch \u1edf \u0111\xecnh An H\u1ea3i, ng\xe0y 15 v\xe0 16 th\xe1ng 3 \u1edf \u0111\xecnh An V\u0129nh. C\xf3 n\u0103m l\u1ec5 d\u1eddi m\u1ed9t v\xe0i ng\xe0y, n\xean h\u1ecfi tr\u01b0\u1edbc.\n\nB\u1ea1n nghe tr\u1ecdn c\xe2u chuy\u1ec7n trong app.",null,null,"/listen/story_hoangsa",B.aq7,B.aQ4,D.p,D.p,"","",null,B.aB,null,null,!1)
+B.aag=A.a(w(["l\u1ec5 h\u1ed9i","l\u1ec5 g\xec","l\u1ec5 n\xe0o","ng\xe0y l\u1ec5","c\xf3 l\u1ec5","c\xfang","h\u1ed9i","\u0111ua thuy\u1ec1n","t\u1ee9 linh","d\u1ed3i b\xf2ng","l\u1ec5 h\u1ed9i L\xfd S\u01a1n","l\u1ec5 h\u1ed9i \u0111\u1ea7u n\u0103m"]),x.s)
+B.a7z=A.a(w(["H\u1ea3i \u0111\u1ed9i Ho\xe0ng Sa","L\u1ecbch t\xe0u h\xf4m nay"]),x.s)
+B.aq_=A.a(w(["Ho\xe0ng Sa fleet","Ferry times today"]),x.s)
+B.adw=A.a(w(["festival","festivals","boat race","pomelo game","events"]),x.s)
+B.aQ1=new A.dO("The main festivals, by the lunar calendar:\n\n\u2022 Days 4 to 7 of T\u1ebft: the boat race in An H\u1ea3i and An V\u0129nh. On day 8 the two villages race together\n\u2022 Afternoon of day 7 of T\u1ebft: the pomelo game in An H\u1ea3i\n\u2022 19th and 20th of month 2: the Khao l\u1ec1 th\u1ebf l\xednh ceremony in An H\u1ea3i\n\u2022 15th and 16th of month 3: the Khao l\u1ec1 th\u1ebf l\xednh ceremony in An V\u0129nh\n\nSome years the dates change, so ask before you buy tickets.",B.aq_,B.adw)
+B.a6j=new C.dK(B.aag,"C\xe1c l\u1ec5 h\u1ed9i ch\xednh tr\xean \u0111\u1ea3o, t\xednh theo \xe2m l\u1ecbch:\n\n\u2022 M\xf9ng 4 \u0111\u1ebfn m\xf9ng 7 T\u1ebft: \u0111ua thuy\u1ec1n t\u1ee9 linh \u1edf hai l\xe0ng An H\u1ea3i v\xe0 An V\u0129nh. M\xf9ng 8 hai l\xe0ng \u0111ua chung\n\u2022 Chi\u1ec1u m\xf9ng 7 T\u1ebft: h\u1ed9i d\u1ed3i b\xf2ng \u1edf An H\u1ea3i\n\u2022 19 v\xe0 20 th\xe1ng 2: l\u1ec5 khao l\u1ec1 th\u1ebf l\xednh Ho\xe0ng Sa \u1edf \u0111\xecnh An H\u1ea3i\n\u2022 15 v\xe0 16 th\xe1ng 3: l\u1ec5 khao l\u1ec1 th\u1ebf l\xednh Ho\xe0ng Sa \u1edf \u0111\xecnh An V\u0129nh\n\nC\xf3 n\u0103m ng\xe0y l\u1ec5 thay \u0111\u1ed5i, n\xean h\u1ecfi tr\u01b0\u1edbc khi \u0111\u1eb7t v\xe9.",null,null,"/handbook",B.a7z,B.aQ1,D.p,D.p,"","",null,B.aB,null,null,!1)
+B.a9t=A.a(w(["c\xe2u chuy\u1ec7n","c\xe2u chuy\u1ec7n c\u1ee7a \u0111\u1ea3o","k\u1ec3 chuy\u1ec7n","l\u1ecbch s\u1eed \u0111\u1ea3o"]),x.s)
+B.ari=A.a(w(["H\u1ea3i \u0111\u1ed9i Ho\xe0ng Sa","\u0110\u1ec9nh Th\u1edbi L\u1edbi"]),x.s)
+B.a9u=A.a(w(["Ho\xe0ng Sa fleet","Th\u1edbi L\u1edbi Peak"]),x.s)
+B.acc=A.a(w(["story","stories","island stories","history","history of the island"]),x.s)
+B.aPq=new A.dO("The app has three stories to hear or read: the volcanoes of L\xfd S\u01a1n, growing shallots and garlic, and the sailors of Ho\xe0ng Sa.",B.a9u,B.acc)
+B.a6n=new C.dK(B.a9t,"App c\xf3 ba c\xe2u chuy\u1ec7n \u0111\u1ec3 nghe ho\u1eb7c \u0111\u1ecdc: n\xfai l\u1eeda L\xfd S\u01a1n, ngh\u1ec1 tr\u1ed3ng h\xe0nh t\u1ecfi v\xe0 nh\u1eefng ng\u01b0\u1eddi l\xednh Ho\xe0ng Sa.",null,null,"/listen",B.ari,B.aPq,D.p,D.p,"","",null,B.aB,null,null,!1)
+B.aah=A.a(w(["T\xf2 V\xf2","c\u1ed5ng T\xf2 V\xf2","ho\xe0ng h\xf4n"]),x.s)
+B.aj2=A.a(w(["\u0110i \u0111\xe2u tr\xean \u0111\u1ea3o?"]),x.s)
+B.aph=A.a(w(["What should I see on the island?"]),x.s)
+B.aqL=A.a(w(["to vo","to vo gate","rock arch","sunset"]),x.s)
+B.aQc=new A.dO("",B.aph,B.aqL)
+B.a6c=new C.dK(B.aah,"",B.er,"sight_tovo","/sight/sight_tovo",B.aj2,B.aQc,D.p,D.p,"","",null,B.aB,null,null,!1)
+B.api=A.a(w(["Hang C\xe2u"]),x.s)
+B.aab=A.a(w(["hang cau","hang cau cave"]),x.s)
+B.aPK=new A.dO("",B.u_,B.aab)
+B.a6m=new C.dK(B.api,"",B.er,"sight_hangcau","/sight/sight_hangcau",B.u_,B.aPK,D.p,D.p,"","",null,B.aB,null,null,!1)
+B.aeg=A.a(w(["\u0110\u1ea3o B\xe9","An B\xecnh"]),x.s)
+B.aqS=A.a(w(["Tour \u0110\u1ea3o B\xe9","L\u1ecbch t\xe0u h\xf4m nay"]),x.s)
+B.a8k=A.a(w(["\u0110\u1ea3o B\xe9 tour","Ferry times today"]),x.s)
+B.acY=A.a(w(["dao be","small island","an binh"]),x.s)
+B.aQ_=new A.dO("",B.a8k,B.acY)
+B.a6w=new C.dK(B.aeg,"",B.er,"sight_daobe","/sight/sight_daobe",B.aqS,B.aQ_,D.p,D.p,"","",null,B.aB,null,null,!1)
+B.aqE=A.a(w(["tour","tour \u0110\u1ea3o B\xe9","\u0111\u1eb7t tour","l\u1eb7n","san h\xf4","cano","ca n\xf4","thuy\u1ec1n th\xfang","c\xe2u c\xe1"]),x.s)
+B.ot=new C.no(3,"tour")
+B.agh=A.a(w(["\u0110\u1ea3o B\xe9","M\xf9a n\xe0o \u0111\u1eb9p nh\u1ea5t?"]),x.s)
+B.aoG=A.a(w(["\u0110\u1ea3o B\xe9","When is the best season?"]),x.s)
+B.akA=A.a(w(["tour","tours","dao be tour","book a tour","snorkel","snorkeling","snorkelling","diving","dive","scuba","coral","basket boat","fishing"]),x.s)
+B.aQ3=new A.dO("",B.aoG,B.akA)
+B.a6l=new C.dK(B.aqE,"",B.ot,null,"/booking?seg=tour",B.agh,B.aQ3,D.p,D.p,"","",null,B.aB,null,null,!1)
+B.akh=A.a(w(["\u0103n","\u0103n g\xec","\u0111\xf3i","\u0111\xf3i b\u1ee5ng","th\xe8m","kh\xe1t","kh\xe1t n\u01b0\u1edbc","tr\xe0 s\u1eefa","u\u1ed1ng n\u01b0\u1edbc","gi\u1ea3i kh\xe1t","\u0103n \u1edf","\u0103n s\xe1ng","\u0103n tr\u01b0a","\u0103n t\u1ed1i","\u0103n u\u1ed1ng","qu\xe1n nh\u1eadu","c\xe0 ph\xea","b\xfan","ph\u1edf","ch\xe1o","l\u1ea9u","b\xe1nh x\xe8o","cua hu\u1ef3nh \u0111\u1ebf","qu\xe1n","qu\xe1n \u0103n","qu\xe1n n\xe0o","h\u1ea3i s\u1ea3n","nh\xe0 h\xe0ng","g\u1ecfi t\u1ecfi","m\xf3n ngon"]),x.s)
+B.kV=new C.no(2,"eat")
+B.aqw=A.a(w(["\u0110\u1eb7c s\u1ea3n n\xe0o n\xean mua?","Thu\xea xe m\xe1y \u1edf \u0111\xe2u?"]),x.s)
+B.anp=A.a(w(["What should I buy to take home?","Where can I rent a motorbike?"]),x.s)
+B.aoy=A.a(w(["eat","food","eating","restaurant","restaurants","places to eat","seafood","garlic salad","lunch","dinner","breakfast","hungry","thirsty","cafe","coffee","bubble tea","milk tea","smoothie","drinks","juice"]),x.s)
+B.aPr=new A.dO("",B.anp,B.aoy)
+B.a6r=new C.dK(B.akh,"",B.kV,null,"/booking?seg=eat",B.aqw,B.aPr,D.p,D.p,"","",null,B.aB,null,null,!1)
+B.aqz=A.a(w(["homestay","ph\xf2ng","\u0111\u1eb7t ph\xf2ng","gi\xe1 ph\xf2ng","ngh\u1ec9","kh\xe1ch s\u1ea1n","l\u01b0u tr\xfa","ch\u1ed7 \u1edf","n\u01a1i \u1edf","ch\u1ed7 n\xe0o \u1edf","nh\xe0 ngh\u1ec9","nh\xe0 tr\u1ecd","n\u1ea5u \u0103n","t\u1ef1 n\u1ea5u","gi\u1eb7t \u0111\u1ed3","ng\u1ee7","\u1edf l\u1ea1i"]),x.s)
+B.kU=new C.no(1,"stay")
+B.adq=A.a(w(["Thu\xea xe m\xe1y \u1edf \u0111\xe2u?","L\u1ea7n \u0111\u1ea7u \u0111\u1ebfn L\xfd S\u01a1n"]),x.s)
+B.ani=A.a(w(["Where can I rent a motorbike?","First time on L\xfd S\u01a1n"]),x.s)
+B.abm=A.a(w(["homestay","homestays","hotel","hotels","room","rooms","place to stay","places to stay","where to stay","stays","accommodation","sleep","book a room","stay overnight"]),x.s)
+B.aPG=new A.dO("",B.ani,B.abm)
+B.a6p=new C.dK(B.aqz,"",B.kU,null,"/booking?seg=stay",B.adq,B.aPG,D.p,D.p,"","",null,B.aB,null,null,!1)
+B.afL=A.a(w(["xe m\xe1y","thu\xea xe","thu\xea xe m\xe1y","xe \u0111i\u1ec7n","di chuy\u1ec3n","\u0111i l\u1ea1i"]),x.s)
+B.ou=new C.no(4,"bike")
+B.abr=A.a(w(["\u0110\u1ec9nh Th\u1edbi L\u1edbi","\u0110\u1ed5 x\u0103ng \u1edf \u0111\xe2u?"]),x.s)
+B.arj=A.a(w(["Th\u1edbi L\u1edbi Peak","Where can I get gas?"]),x.s)
+B.acu=A.a(w(["motorbike","motorbikes","scooter","scooters","bike","bikes","rent a motorbike","rent a bike","rental","electric cart","electric carts","electric car","getting around","get around","transport"]),x.s)
+B.aQb=new A.dO("",B.arj,B.acu)
+B.a6g=new C.dK(B.afL,"",B.ou,null,"/booking?seg=bike",B.abr,B.aQb,D.p,D.p,"","",null,B.aB,null,null,!1)
+B.ac6=A.a(w(["t\u1ecfi","\u0111\u1eb7c s\u1ea3n","qu\xe0","mua qu\xe0","h\xe0nh t\xedm","mang v\u1ec1"]),x.s)
+B.a7E=A.a(w(["Qu\xe1n \u0103n tr\xean \u0111\u1ea3o","\u0110i \u0111\xe2u tr\xean \u0111\u1ea3o?"]),x.s)
+B.ap4=A.a(w(["Places to eat","What should I see on the island?"]),x.s)
+B.adF=A.a(w(["garlic","specialty","specialties","souvenir","souvenirs","gift","gifts","what to buy","should i buy","shallot","shallots","take home","seaweed"]),x.s)
+B.aPz=new A.dO("Garlic is the best-known product of the island. Lonely garlic is a bulb with only one clove.\n\nThere are also shallots, ramie leaf cakes, seaweed, dried seafood and fish sauce.\n\nWhen you buy:\n\u2022 Ask for the price per kilo first\n\u2022 Ask where it was grown, because L\xfd S\u01a1n garlic has a protected geographical indication",B.ap4,B.adF)
+B.a6z=new C.dK(B.ac6,"T\u1ecfi l\xe0 \u0111\u1eb7c s\u1ea3n n\u1ed5i ti\u1ebfng nh\u1ea5t c\u1ee7a \u0111\u1ea3o. T\u1ecfi c\xf4 \u0111\u01a1n l\xe0 lo\u1ea1i c\u1ee7 ch\u1ec9 c\xf3 m\u1ed9t t\xe9p.\n\nNgo\xe0i ra c\xf3 h\xe0nh t\xedm, b\xe1nh \xedt l\xe1 gai, rong bi\u1ec3n, h\u1ea3i s\u1ea3n kh\xf4 v\xe0 n\u01b0\u1edbc m\u1eafm.\n\nKhi mua:\n\u2022 H\u1ecfi r\xf5 gi\xe1 theo kg tr\u01b0\u1edbc\n\u2022 H\u1ecfi ngu\u1ed3n g\u1ed1c, v\xec t\u1ecfi L\xfd S\u01a1n \u0111\xe3 \u0111\u01b0\u1ee3c b\u1ea3o h\u1ed9 ch\u1ec9 d\u1eabn \u0111\u1ecba l\xfd",null,null,"/specialties",B.a7E,B.aPz,D.p,D.p,"","",null,B.aB,null,null,!1)
+B.ako=A.a(w(["chia ti\u1ec1n","t\xednh ti\u1ec1n nh\xf3m","chi ti\xeau nh\xf3m","ai tr\u1ea3 ti\u1ec1n"]),x.s)
+B.arE=A.a(w(["L\u1eadp l\u1ecbch tr\xecnh 2 ng\xe0y","Mua \u0111\u1eb7c s\u1ea3n g\xec?"]),x.s)
+B.ace=A.a(w(["Plan 2 days","What should I buy to take home?"]),x.s)
+B.arC=A.a(w(["split","split the bill","split money","split costs","shared expenses","group expenses","who pays"]),x.s)
+B.aQ8=new A.dO("The app has a page for shared expenses. Write down who paid for what, and the app works out who pays whom.",B.ace,B.arC)
+B.a6t=new C.dK(B.ako,"App c\xf3 s\u1ed5 chia ti\u1ec1n. B\u1ea1n ghi ai tr\u1ea3 kho\u1ea3n n\xe0o, app t\xednh ai chuy\u1ec3n cho ai.",null,null,"/trip/money",B.arE,B.aQ8,D.p,D.p,"","",null,B.aB,null,null,!1)
+B.abQ=A.a(w(["m\u01b0a","th\u1eddi ti\u1ebft","n\u1eafng","gi\xf3","m\xf9a n\xe0o","m\xf9a \u0111\u1eb9p","th\xe1ng m\u1ea5y","khi n\xe0o \u0111i"]),x.s)
+B.aqa=A.a(w(["L\u1ecbch t\xe0u h\xf4m nay","Tr\u1eddi m\u01b0a \u0111i \u0111\xe2u?"]),x.s)
+B.ae3=A.a(w(["Ferry times today","What to do when it rains?"]),x.s)
+B.abA=A.a(w(["weather","rain","raining","sunny","wind","windy","season","best season","best time","best month","which month","when to go"]),x.s)
+B.aPO=new A.dO("The dry season is from March to August, and the sea is usually calmer then. At the end and the start of the year it is often rough, and ferries may stop for many days.\n\nThe current weather (temperature, wind, waves) is at the top of Home.",B.ae3,B.abA)
+B.a6d=new C.dK(B.abQ,"M\xf9a kh\xf4 t\u1eeb th\xe1ng 3 \u0111\u1ebfn th\xe1ng 8, bi\u1ec3n th\u01b0\u1eddng \xeam h\u01a1n. Cu\u1ed1i n\u0103m v\xe0 \u0111\u1ea7u n\u0103m hay c\xf3 bi\u1ec3n \u0111\u1ed9ng, t\xe0u c\xf3 th\u1ec3 d\u1eebng nhi\u1ec1u ng\xe0y.\n\nTh\u1eddi ti\u1ebft hi\u1ec7n t\u1ea1i (nhi\u1ec7t \u0111\u1ed9, gi\xf3, s\xf3ng) c\xf3 \u1edf \u0111\u1ea7u Trang ch\u1ee7.",null,null,"/home",B.aqa,B.aPO,D.p,D.p,"","",null,B.aB,null,null,!1)
+B.akj=A.a(w(["tr\u1eddi m\u01b0a","ng\xe0y m\u01b0a ch\u01a1i g\xec","m\u01b0a ch\u01a1i g\xec","m\u01b0a l\xe0m g\xec","m\u01b0a th\xec l\xe0m g\xec","m\u01b0a th\xec \u0111i \u0111\xe2u","g\u1eb7p m\u01b0a","ng\xe0y m\u01b0a","chi\u1ec1u m\u01b0a","m\u01b0a \u0111i \u0111\xe2u","tr\u1eddi m\u01b0a \u0111i \u0111\xe2u","chi\u1ec1u m\u01b0a \u0111i \u0111\xe2u"]),x.s)
+B.ala=A.a(w(["Ch\xf9a Hang","Qu\xe1n \u0103n tr\xean \u0111\u1ea3o"]),x.s)
+B.ad8=A.a(w(["Ch\xf9a Hang","Places to eat"]),x.s)
+B.anN=A.a(w(["when it rains","rainy day","rainy","if it rains","in the rain"]),x.s)
+B.aPT=new A.dO("When it rains, you can:\n\n\u2022 Visit Ch\xf9a Hang, where the shrine is inside a cave\n\u2022 Sit in a restaurant or a drinks shop\n\nWet roads and rocks are very slippery: ride slowly and keep away from the rocks by the sea.",B.ad8,B.anN)
+B.a6u=new C.dK(B.akj,"Khi tr\u1eddi m\u01b0a, b\u1ea1n c\xf3 th\u1ec3:\n\n\u2022 Gh\xe9 Ch\xf9a Hang, ph\u1ea7n th\u1edd n\u1eb1m trong hang \u0111\xe1\n\u2022 Ng\u1ed3i qu\xe1n \u0103n ho\u1eb7c qu\xe1n n\u01b0\u1edbc\n\n\u0110\u01b0\u1eddng v\xe0 \u0111\xe1 \u01b0\u1edbt r\u1ea5t tr\u01a1n: \u0111i xe ch\u1eadm, tr\xe1nh gh\u1ec1nh \u0111\xe1 s\xe1t bi\u1ec3n.",null,null,null,B.ala,B.aPT,D.p,D.p,"","",null,B.aB,null,null,!1)
+B.ao4=A.a(w(["m\u1eb9o","mu\u1ed1n \u0111i l\xfd s\u01a1n","\u0111\u1ecbnh \u0111i l\xfd s\u01a1n","s\u1eafp \u0111i l\xfd s\u01a1n","t\u01b0 v\u1ea5n","gi\xfap t\xf4i v\u1edbi","gi\xfap m\xecnh v\u1edbi","b\u1eaft \u0111\u1ea7u t\u1eeb \u0111\xe2u","c\u1ea7n bi\u1ebft g\xec","l\u1ea7n \u0111\u1ea7u","l\u1ea7n \u0111\u1ea7u \u0111\u1ebfn L\xfd S\u01a1n","chu\u1ea9n b\u1ecb","mang g\xec","mang theo","mang theo g\xec","\u0111em g\xec","\u0111em theo","\u0111\u1ed3 d\xf9ng","l\u01b0u \xfd","kinh nghi\u1ec7m","c\u1ea9m nang"]),x.s)
+B.a8g=A.a(w(["L\u1ecbch t\xe0u h\xf4m nay","\u0110i m\u1ea5y ng\xe0y l\xe0 \u0111\u1ee7?"]),x.s)
+B.acw=A.a(w(["Ferry times today","How many days do I need?"]),x.s)
+B.ajs=A.a(w(["tips","tip","first time","first time on ly son","prepare","pack","packing","what to bring","bring","advice","handbook","id card"]),x.s)
+B.aQq=new A.dO("For your first time on L\xfd S\u01a1n:\n\n\u2022 Check the ferry times right before you go, ferries stop in rough sea\n\u2022 Bring your passport or ID card to buy ferry tickets\n\u2022 Bring enough cash\n\u2022 Bring sunscreen, a hat and shoes with a good grip\n\u2022 If you get seasick, bring medicine\n\nThe handbook in the app has more details.",B.acw,B.ajs)
+B.a6v=new C.dK(B.ao4,"Cho ng\u01b0\u1eddi l\u1ea7n \u0111\u1ea7u \u0111\u1ebfn L\xfd S\u01a1n:\n\n\u2022 Ki\u1ec3m tra l\u1ecbch t\xe0u ngay tr\u01b0\u1edbc ng\xe0y \u0111i, bi\u1ec3n \u0111\u1ed9ng l\xe0 t\xe0u d\u1eebng\n\u2022 Mang gi\u1ea5y t\u1edd t\xf9y th\xe2n \u0111\u1ec3 mua v\xe9 t\xe0u\n\u2022 Mang \u0111\u1ee7 ti\u1ec1n m\u1eb7t\n\u2022 Mang kem ch\u1ed1ng n\u1eafng, m\u0169, gi\xe0y b\xe1m t\u1ed1t\n\u2022 Ng\u01b0\u1eddi d\u1ec5 say s\xf3ng n\xean chu\u1ea9n b\u1ecb thu\u1ed1c\n\nC\u1ea9m nang trong app c\xf3 h\u01b0\u1edbng d\u1eabn chi ti\u1ebft h\u01a1n.",null,null,"/handbook",B.a8g,B.aQq,D.p,D.p,"","",null,B.aB,null,null,!1)
+B.aa8=A.a(w(["bao l\xe2u","m\u1ea5y ng\xe0y","\u0111i m\u1ea5y ng\xe0y","l\u1ecbch tr\xecnh","k\u1ebf ho\u1ea1ch","2 ng\xe0y 1 \u0111\xeam","3 ng\xe0y"]),x.s)
+B.aU=A.a(w(["L\u1ecbch t\xe0u h\xf4m nay","\u0110i \u0111\xe2u tr\xean \u0111\u1ea3o?"]),x.s)
+B.aO=A.a(w(["Ferry times today","What should I see on the island?"]),x.s)
+B.ajR=A.a(w(["how long","how many days","itinerary","itineraries","2 days 1 night","1 day","2 days","plan","3 days","sample plan"]),x.s)
+B.aQ2=new A.dO("The app has sample itineraries for 1 day, 2 days and 3 days. You can also plan your own trip by date, number of people and interests.\n\nTimes in the itineraries are only a guide. For the real ferry times, see Ferries.",B.aO,B.ajR)
+B.a6y=new C.dK(B.aa8,"App c\xf3 l\u1ecbch tr\xecnh m\u1eabu 1 ng\xe0y, 2 ng\xe0y 1 \u0111\xeam v\xe0 3 ng\xe0y 2 \u0111\xeam. B\u1ea1n c\u0169ng c\xf3 th\u1ec3 l\u1eadp chuy\u1ebfn \u0111i ri\xeang theo ng\xe0y \u0111i, s\u1ed1 ng\u01b0\u1eddi v\xe0 s\u1edf th\xedch.\n\nGi\u1edd trong l\u1ecbch tr\xecnh ch\u1ec9 \u0111\u1ec3 tham kh\u1ea3o. Gi\u1edd t\xe0u th\u1eadt xem \u1edf m\u1ee5c L\u1ecbch t\xe0u.",null,null,"/itinerary",B.aU,B.aQ2,D.p,D.p,"","",null,B.aB,null,null,!0)
+B.apy=A.a(w(["gi\xe1","bao nhi\xeau ti\u1ec1n","chi ph\xed","ng\xe2n s\xe1ch","t\u1ed1n bao nhi\xeau"]),x.s)
+B.ajh=A.a(w(["Gi\xe1 ph\xf2ng","Thu\xea xe m\xe1y","Tour \u0110\u1ea3o B\xe9","Gi\xe1 v\xe9 t\xe0u"]),x.s)
+B.afD=A.a(w(["Room prices","Motorbike rental","\u0110\u1ea3o B\xe9 tour","Ferry price"]),x.s)
+B.all=A.a(w(["price","prices","how much","cost","costs","budget","expensive","cheap"]),x.s)
+B.aPZ=new A.dO("Which prices would you like to know? I have guide prices for some stays, places to eat, tours and rentals. Prices can change, so please ask again before you book.",B.afD,B.all)
+B.a6h=new C.dK(B.apy,"B\u1ea1n mu\u1ed1n h\u1ecfi gi\xe1 m\u1ee5c n\xe0o? M\xecnh c\xf3 gi\xe1 tham kh\u1ea3o c\u1ee7a m\u1ed9t s\u1ed1 n\u01a1i \u1edf, qu\xe1n \u0103n, tour v\xe0 xe. Gi\xe1 c\xf3 th\u1ec3 thay \u0111\u1ed5i, n\xean h\u1ecfi l\u1ea1i tr\u01b0\u1edbc khi \u0111\u1eb7t.",null,null,null,B.ajh,B.aPZ,D.p,D.p,"","",null,B.aB,null,null,!0)
+B.al_=A.a(w(["L\xfd S\u01a1n \u1edf \u0111\xe2u","gi\u1edbi thi\u1ec7u","m\u1ea5y h\xf2n","m\u1ea5y \u0111\u1ea3o","m\u1ea5y h\xf2n \u0111\u1ea3o","bao nhi\xeau \u0111\u1ea3o","g\u1ed3m nh\u1eefng \u0111\u1ea3o n\xe0o","bao xa","d\xe2n s\u1ed1","thu\u1ed9c t\u1ec9nh n\xe0o"]),x.s)
+B.ajE=A.a(w(["L\u1ecbch t\xe0u h\xf4m nay","L\u1ea7n \u0111\u1ea7u \u0111\u1ebfn L\xfd S\u01a1n"]),x.s)
+B.a7W=A.a(w(["Ferry times today","First time on L\xfd S\u01a1n"]),x.s)
+B.afk=A.a(w(["where is ly son","about ly son","how far","population","which province","quang ngai"]),x.s)
+B.aPo=new A.dO("L\xfd S\u01a1n is a special zone of Qu\u1ea3ng Ng\xe3i province, made up of the main island and \u0110\u1ea3o B\xe9, about 10.4 km\xb2 in all. Volcanoes built it about 1 million years ago, and it is known for its shallots and garlic. Its old name is C\xf9 Lao R\xe9.\n\nIt is about 15 nautical miles, almost 28 km, from Sa K\u1ef3 port, where the speedboats leave.",B.a7W,B.afk)
+B.a6B=new C.dK(B.al_,"L\xfd S\u01a1n l\xe0 \u0111\u1eb7c khu thu\u1ed9c t\u1ec9nh Qu\u1ea3ng Ng\xe3i, g\u1ed3m \u0110\u1ea3o L\u1edbn v\xe0 \u0110\u1ea3o B\xe9, r\u1ed9ng kho\u1ea3ng 10,4 km\xb2. \u0110\u1ea3o do n\xfai l\u1eeda t\u1ea1o n\xean kho\u1ea3ng 1 tri\u1ec7u n\u0103m tr\u01b0\u1edbc, n\u1ed5i ti\u1ebfng v\u1edbi c\xe2y h\xe0nh, c\xe2y t\u1ecfi. T\xean c\u0169 c\u1ee7a \u0111\u1ea3o l\xe0 C\xf9 Lao R\xe9.\n\n\u0110\u1ea3o c\xe1ch c\u1ea3ng Sa K\u1ef3 kho\u1ea3ng 15 h\u1ea3i l\xfd, g\u1ea7n 28 km. T\u1eeb \u0111\u1ea5t li\u1ec1n, kh\xe1ch \u0111i t\xe0u cao t\u1ed1c t\u1ea1i c\u1ea3ng n\xe0y.",null,null,"/home",B.ajE,B.aPo,D.p,D.p,"","",null,B.aB,null,null,!1)
+B.a8Q=A.a(w(["SOS","c\u1ea5p c\u1ee9u","b\u1ec7nh vi\u1ec7n","tr\u1ea1m y t\u1ebf","c\xf4ng an","kh\u1ea9n c\u1ea5p","s\u1ed1 kh\u1ea9n c\u1ea5p","c\u1ee9u","tai n\u1ea1n","\u0111u\u1ed1i n\u01b0\u1edbc","ch\u1ebft \u0111u\u1ed1i","h\u1ecfa ho\u1ea1n","b\u1ecb ch\xe1y","ch\xe1y nh\xe0","ch\xe1y r\u1eebng","m\u1ea5t t\xedch","c\u1ee9u n\u1ea1n","c\u1ee9u h\u1ed9","ng\u1ea5t","b\u1ea5t t\u1ec9nh","x\u1ec9u","kh\xf3 th\u1edf","ch\u1ea3y m\xe1u","co gi\u1eadt","ng\u1ed9 \u0111\u1ed9c","\u0111\u1ed9t qu\u1ef5","g\xe3y tay","g\xe3y ch\xe2n","g\xe3y x\u01b0\u01a1ng","\u0111au tim","\u0111au d\u1eef d\u1ed9i","\u0111au b\u1ee5ng d\u1eef d\u1ed9i","\u0111au qu\xe1","s\u1ed1t cao","r\u1eafn c\u1eafn","s\u1ee9a c\u1eafn","b\u1ecb s\u1ee9a","b\u1ecb \u0111\u1ed1t","c\u1ea7u gai","nhum \u0111\xe2m","\u0111i\u1ec7n gi\u1eadt","say n\u1eafng","b\u1ecb b\u1ecfng","t\xe9 xe","ng\xe3 xe","\u0111\u1ee5ng xe","t\xf4ng xe","b\xe1c s\u0129","bi\xean ph\xf2ng","g\u1eb7p n\u1ea1n","b\u1ecb tr\xf4i","tr\xf4i d\u1ea1t","ch\xecm t\xe0u","t\xe0u ch\xecm","b\u1ecb c\u01b0\u1edbp","b\u1ecb tr\u1ed9m","b\u1ecb \u0111\xe1nh","b\u1ecb h\xe0nh hung","b\u1ecb \u0111e d\u1ecda"]),x.s)
+B.ov=new C.no(5,"emergency")
+B.amO=A.a(w(["sos","emergency","emergencies","emergency numbers","ambulance","hospital","doctor","police","accident","drowning","fire","missing person","rescue","fainted","unconscious","bleeding","cannot breathe","can t breathe","seizure","heart attack","stroke","snake bite","jellyfish","stung","broken leg","broken arm","heat stroke","food poisoning","crashed","robbed","attacked","sinking","border guard","coast guard"]),x.s)
+B.aQ7=new A.dO("",D.p,B.amO)
+B.a6x=new C.dK(B.a8Q,"",B.ov,null,"/account",D.p,B.aQ7,D.p,D.p,"","",null,B.aB,null,null,!1)
+B.ake=A.a(w(["quy\u1ec1n ri\xeang t\u01b0","ri\xeang t\u01b0","d\u1eef li\u1ec7u c\xe1 nh\xe2n","d\u1eef li\u1ec7u c\u1ee7a t\xf4i","\u0111i\u1ec1u kho\u1ea3n","b\u1ea3o m\u1eadt","xo\xe1 d\u1eef li\u1ec7u","x\xf3a d\u1eef li\u1ec7u"]),x.s)
+B.ara=A.a(w(["C\xe1ch d\xf9ng app"]),x.s)
+B.afa=A.a(w(["How to use the app"]),x.s)
+B.ap0=A.a(w(["privacy","personal data","my data","terms","delete my data","delete data"]),x.s)
+B.aPS=new A.dO("You can use the app without an account. Your location is only used on your phone. It is not saved or sent. The app has no ads and does not sell data.\n\nThe Privacy and terms page shows what the app keeps and where, and has a button to delete the data on this phone.",B.afa,B.ap0)
+B.a6k=new C.dK(B.ake,"D\xf9ng app kh\xf4ng c\u1ea7n t\xe0i kho\u1ea3n. V\u1ecb tr\xed ch\u1ec9 d\xf9ng tr\xean m\xe1y b\u1ea1n, kh\xf4ng l\u01b0u v\xe0 kh\xf4ng g\u1eedi \u0111i. App kh\xf4ng qu\u1ea3ng c\xe1o v\xe0 kh\xf4ng b\xe1n d\u1eef li\u1ec7u.\n\nTrang Quy\u1ec1n ri\xeang t\u01b0 v\xe0 \u0111i\u1ec1u kho\u1ea3n ghi r\xf5 app gi\u1eef g\xec, \u1edf \u0111\xe2u, v\xe0 c\xf3 n\xfat \u0111\u1ec3 b\u1ea1n xo\xe1 d\u1eef li\u1ec7u tr\xean m\xe1y n\xe0y.",null,null,"/privacy",B.ara,B.aPS,D.p,D.p,"","",null,B.aB,null,null,!1)
+B.ap8=A.a(w(["c\xe1ch d\xf9ng","c\xe1ch d\xf9ng app","h\u01b0\u1edbng d\u1eabn","tr\u1ee3 gi\xfap","s\u1eed d\u1ee5ng app","d\xf9ng app"]),x.s)
+B.aqg=A.a(w(["\u0110\u1eb7t chu\xf4ng nh\u1eafc","D\xf9ng app khi m\u1ea5t m\u1ea1ng","M\u1ea5t \u0111\u1ed3 th\xec sao?"]),x.s)
+B.aoh=A.a(w(["Set a reminder","Use the app offline","I lost something"]),x.s)
+B.aiL=A.a(w(["how to use","how to use the app","use the app","using the app","help","guide to the app"]),x.s)
+B.aQm=new A.dO("The Help page shows how to use each feature, with a button that opens it: setting a reminder for the port, using the app offline, directions, splitting costs and the audio guides.\n\nIt also explains what to do if you lose something, your rental breaks down or the ferries stop.",B.aoh,B.aiL)
+B.a6D=new C.dK(B.ap8,"Trang Tr\u1ee3 gi\xfap ch\u1ec9 c\xe1ch d\xf9ng t\u1eebng ch\u1ee9c n\u0103ng, k\xe8m n\xfat m\u1edf th\u1eb3ng: \u0111\u1eb7t chu\xf4ng nh\u1eafc gi\u1edd ra c\u1ea3ng, d\xf9ng khi m\u1ea5t m\u1ea1ng, ch\u1ec9 \u0111\u01b0\u1eddng, chia ti\u1ec1n, nghe thuy\u1ebft minh.\n\n\u1ede \u0111\xf3 c\u0169ng c\xf3 c\xe1ch x\u1eed l\xfd khi m\u1ea5t \u0111\u1ed3, h\u1ecfng xe ho\u1eb7c t\xe0u ng\u1eebng.",null,null,"/help",B.aqg,B.aQm,D.p,D.p,"","",null,B.aB,null,null,!1)
+B.afK=A.a(w(["x\u0103ng","\u0111\u1ed5 x\u0103ng","c\xe2y x\u0103ng"]),x.s)
+B.abD=A.a(w(["Thu\xea xe m\xe1y \u1edf \u0111\xe2u?"]),x.s)
+B.a9K=A.a(w(["Where can I rent a motorbike?"]),x.s)
+B.arl=A.a(w(["gas","petrol","fuel","gas station","petrol station"]),x.s)
+B.aQr=new A.dO("",B.a9K,B.arl)
+B.a6f=new C.dK(B.afK,"",null,null,"/map?point=util_fuel",B.abD,B.aQr,D.p,D.p,"","",C.bQH(),B.aB,null,null,!1)
+B.akK=A.a(w(["ATM","r\xfat ti\u1ec1n","ng\xe2n h\xe0ng","ti\u1ec1n m\u1eb7t","qu\u1eb9t th\u1ebb","th\u1ebb t\xedn d\u1ee5ng","\u0111\u1ed5i ti\u1ec1n","chuy\u1ec3n kho\u1ea3n"]),x.s)
+B.ag9=A.a(w(["atm","atms","withdraw","bank","banks","cash","money exchange","exchange money","credit card","cards"]),x.s)
+B.aPN=new A.dO("Agribank has a branch and an ATM on the main island. The ATM sometimes runs out of money, mostly on weekends and holidays.\n\nBring enough cash for the whole trip, especially if you go to \u0110\u1ea3o B\xe9. Some places only take cash.",B.C1,B.ag9)
+B.a6q=new C.dK(B.akK,"Agribank c\xf3 chi nh\xe1nh v\xe0 c\xe2y ATM tr\xean \u0110\u1ea3o L\u1edbn. M\xe1y c\xf3 l\xfac h\u1ebft ti\u1ec1n, nh\u1ea5t l\xe0 cu\u1ed1i tu\u1ea7n v\xe0 d\u1ecbp l\u1ec5.\n\nN\xean mang \u0111\u1ee7 ti\u1ec1n m\u1eb7t cho c\u1ea3 chuy\u1ebfn, nh\u1ea5t l\xe0 khi sang \u0110\u1ea3o B\xe9. C\xf3 n\u01a1i ch\u1ec9 nh\u1eadn ti\u1ec1n m\u1eb7t.",null,null,"/handbook",B.Cc,B.aPN,D.p,D.p,"","",null,B.aB,null,null,!1)
+B.Cd=A.a(w([B.a6i,B.a6s,B.a6A,B.a6C,B.a6o,B.a6e,B.a6j,B.a6n,B.a6c,B.a6m,B.a6w,B.a6l,B.a6r,B.a6p,B.a6g,B.a6z,B.a6t,B.a6d,B.a6u,B.a6v,B.a6y,B.a6h,B.a6B,B.a6x,B.a6k,B.a6D,B.a6f,B.a6q]),x.b)
+B.amo=A.a(w(["Where is the hospital?","What if I am stuck on the island?"]),x.s)
+B.ams=A.a(w(["L\u1ecbch t\xe0u h\xf4m nay","Mua v\xe9 t\xe0u \u1edf \u0111\xe2u?"]),x.s)
+B.amu=A.a(w(["M\xf9a t\u1ecfi khi n\xe0o?","Ru\u1ed9ng t\u1ecfi"]),x.s)
+B.amx=A.a(w(["\u0110\u1ec9nh Th\u1edbi L\u1edbi","Gi\u1ebfng Ti\u1ec1n"]),x.s)
+B.amz=A.a(w(["B\u1ec7nh vi\u1ec7n \u1edf \u0111\xe2u?","K\u1eb9t l\u1ea1i \u0111\u1ea3o th\xec sao?"]),x.s)
+B.amC=A.a(w(["Ch\xf9a n\xe0o n\xean \u0111i?","M\u1eb7c g\xec khi v\xe0o ch\xf9a?"]),x.s)
+B.amM=A.a(w(["Is it crowded?","When is the best season?"]),x.s)
+B.amQ=A.a(w(["B\u1ec7nh vi\u1ec7n \u1edf \u0111\xe2u?","C\xe1ch d\xf9ng app"]),x.s)
+B.amT=A.a(w(["S\u1eafp t\u1edbi c\xf3 l\u1ec5 h\u1ed9i g\xec?","L\u0103ng T\xe2n"]),x.s)
+B.amV=A.a(w(["Emergency numbers","Is it safe to travel alone?"]),x.s)
+B.amW=A.a(w(["/home"]),x.s)
+B.amX=A.a(w(["Thu\xea xe m\xe1y \u1edf \u0111\xe2u?","C\xf3 xe \u0111i\u1ec7n kh\xf4ng?","\u0110\u1ed5 x\u0103ng \u1edf \u0111\xe2u?"]),x.s)
+B.amY=A.a(w(["What should I pack?","Use the app offline"]),x.s)
+B.an_=A.a(w(["/booking?seg=tau"]),x.s)
+B.ana=A.a(w(["Where can I rent a motorbike?","Electric cart","Where can I get gas?"]),x.s)
+B.anc=A.a(w(["M\u1eb7c g\xec khi v\xe0o ch\xf9a?","C\u1ea7n mang theo g\xec?"]),x.s)
+B.and=A.a(w(["Emergency numbers","Ferry times today"]),x.s)
+B.Ch=A.a(w(["B\u1ec7nh vi\u1ec7n \u1edf \u0111\xe2u?","C\u1ea7n mang theo g\xec?"]),x.s)
+B.anq=A.a(w(["Weather today","\u0110\u1ea3o B\xe9 tour"]),x.s)
+B.anw=A.a(w(["C\u1ea7n mang theo g\xec?","Ch\u1ee3 \u1edf \u0111\xe2u?"]),x.s)
+B.anH=A.a(w(["How do I get to \u0110\u1ea3o B\xe9?","H\xf2n M\xf9 Cu"]),x.s)
+B.anM=A.a(w(["Ferry times today","Places to stay","How much will it cost in total?"]),x.s)
+B.Ck=A.a(w(["Ch\u1ed7 \u1edf tr\xean \u0111\u1ea3o","Thu\xea xe m\xe1y \u1edf \u0111\xe2u?"]),x.s)
+B.anO=A.a(w(["Qu\xe1n h\u1ea3i s\u1ea3n","\u0110\u1eb7c s\u1ea3n n\xe0o n\xean mua?"]),x.s)
+B.anP=A.a(w(["\u0110i \u0110\u1ea3o B\xe9 b\u1eb1ng g\xec?","\u0110\u1ea3o B\xe9 c\xf3 g\xec ch\u01a1i?"]),x.s)
+B.anQ=A.a(w(["Ferry times today","Can I change my ticket?"]),x.s)
+B.Cm=A.a(w(["Emergency numbers","What should I pack?"]),x.s)
+B.Cn=A.a(w(["L\u1ecbch t\xe0u h\xf4m nay","M\xf9a n\xe0o \u0111\u1eb9p nh\u1ea5t?"]),x.s)
+B.anY=A.a(w(["How do I get to \u0110\u1ea3o B\xe9?","What is there to do on \u0110\u1ea3o B\xe9?"]),x.s)
+B.anZ=A.a(w(["\u0110i \u0110\u1ea3o B\xe9 b\u1eb1ng g\xec?","Qu\xe1n h\u1ea3i s\u1ea3n"]),x.s)
+B.ao1=A.a(w(["Weather today","How do I get to \u0110\u1ea3o B\xe9?"]),x.s)
+B.ao2=A.a(w(["Ferry times today","How do I buy a ferry ticket?"]),x.s)
+B.ao6=A.a(w(["Mua g\xec l\xe0m qu\xe0?","L\u1eb7n ng\u1eafm san h\xf4"]),x.s)
+B.aoc=A.a(w(["C\xe1ch d\xf9ng app","App n\xe0y c\u1ee7a ai?"]),x.s)
+B.aoe=A.a(w(["Ferry times today","Plan 1 day"]),x.s)
+B.aof=A.a(w(["Gi\u1ebfng X\xf3 La","Hang C\xe2u"]),x.s)
+B.aop=A.a(w(["\u0110i \u0110\u1ea3o B\xe9 b\u1eb1ng g\xec?","Th\u1eddi ti\u1ebft h\xf4m nay"]),x.s)
+B.aos=A.a(w(["\u0110i v\xf2ng \u0111\u1ea3o bao xa?","Thu\xea xe m\xe1y \u1edf \u0111\xe2u?"]),x.s)
+B.aoz=A.a(w(["Ho\xe0ng Sa fleet","How was the island formed?"]),x.s)
+B.aoA=A.a(w(["Ferry times today","Any news?","How to use the app"]),x.s)
+B.aoB=A.a(w(["L\u0103ng T\xe2n","Ferry times today"]),x.s)
+B.aoL=A.a(w(["How long is the ferry ride?","Ferry times today"]),x.s)
+B.aoR=A.a(w(["What time is sunset?","What dishes should I try?"]),x.s)
+B.aoY=A.a(w(["Xo\xe1 t\xe0i kho\u1ea3n","C\xe1ch d\xf9ng app"]),x.s)
+B.aoZ=A.a(w(["\u0110\u1ed9i Ho\xe0ng Sa l\xe0 g\xec?","\u0110\u1ea3o h\xecnh th\xe0nh th\u1ebf n\xe0o?"]),x.s)
+B.ap1=A.a(w(["L\u1ecbch t\xe0u h\xf4m nay","L\u1eadp l\u1ecbch 1 ng\xe0y"]),x.s)
+B.Cq=A.a(w(["S\u1ed1 kh\u1ea9n c\u1ea5p","C\u1ea7n mang theo g\xec?"]),x.s)
+B.ap9=A.a(w(["What is there to do on \u0110\u1ea3o B\xe9?","How do I get to \u0110\u1ea3o B\xe9?"]),x.s)
+B.Cr=A.a(w(["Does the app track me?","How to use the app"]),x.s)
+B.Cs=A.a(w(["Ferry times today","What if I am stuck on the island?"]),x.s)
+B.ue=A.a(w(["Where can I buy garlic?","How do I know real L\xfd S\u01a1n garlic?"]),x.s)
+B.apm=A.a(w(["Ru\u1ed9ng t\u1ecfi","M\xf9a t\u1ecfi khi n\xe0o?"]),x.s)
+B.apo=A.a(w(["Ch\u1ee3 \u1edf \u0111\xe2u?","Mang h\u1ea3i s\u1ea3n kh\xf4 l\xean m\xe1y bay \u0111\u01b0\u1ee3c kh\xf4ng?"]),x.s)
+B.uf=A.a(w(["C\xf3 xe \u0111i\u1ec7n kh\xf4ng?","Thu\xea xe m\xe1y \u1edf \u0111\xe2u?"]),x.s)
+B.app=A.a(w(["L\u1ecbch t\xe0u h\xf4m nay"]),x.s)
+B.fr=A.a(w(["L\u1ec5 h\u1ed9i tr\xean \u0111\u1ea3o","L\u1ecbch t\xe0u h\xf4m nay"]),x.s)
+B.apv=A.a(w(["What should I pack?","Where is the market?"]),x.s)
+B.apw=A.a(w(["L\u1eb7n ng\u1eafm san h\xf4","Th\u1eddi ti\u1ebft h\xf4m nay"]),x.s)
+B.apx=A.a(w(["What if I am stuck on the island?","Ferry times today"]),x.s)
+B.aRu=new A.vG(["Gi\u1ed7 T\u1ed5 H\xf9ng V\u01b0\u01a1ng","H\xf9ng Kings Day","gi\u1ed7 t\u1ed5|h\xf9ng v\u01b0\u01a1ng","hung kings|hung king",10,3])
+B.aRx=new A.vG(["T\u1ebft \u0110oan Ng\u1ecd","\u0110oan Ng\u1ecd festival","\u0111oan ng\u1ecd|gi\u1ebft s\xe2u b\u1ecd","doan ngo",5,5])
+B.aRw=new A.vG(["L\u1ec5 Vu Lan","Vu Lan","vu lan|x\xe1 t\u1ed9i vong nh\xe2n","vu lan",15,7])
+B.aRv=new A.vG(["Trung thu","Mid-Autumn Festival","trung thu","mid autumn|moon festival",15,8])
+B.aRt=new A.vG(["\xd4ng C\xf4ng \xf4ng T\xe1o","Kitchen Gods Day","\xf4ng t\xe1o|\xf4ng c\xf4ng|\u0111\u01b0a \xf4ng t\xe1o","kitchen gods|kitchen god",23,12])
+B.apz=A.a(w([B.aRu,B.aRx,B.aRw,B.aRv,B.aRt]),A.a5("q<+(h,h,h,h,k,k)>"))
+B.apF=A.a(w(["S\u1ed1 kh\u1ea9n c\u1ea5p","L\u1ecbch t\xe0u h\xf4m nay"]),x.s)
+B.apJ=A.a(w(["Snorkeling","How do I get to \u0110\u1ea3o B\xe9?"]),x.s)
+B.apN=A.a(w(["Ch\u1ed7 \u1edf tr\xean \u0110\u1ea3o B\xe9","Ph\xf2ng r\u1ebb nh\u1ea5t","Thu\xea xe m\xe1y \u1edf \u0111\xe2u?"]),x.s)
+B.apO=A.a(w(["What should I pack?","Is there electricity?"]),x.s)
+B.apQ=A.a(w(["\u0110\u1ea3o B\xe9 tour","Places to stay on \u0110\u1ea3o B\xe9","Weather today"]),x.s)
+B.apR=A.a(w(["L\u1eb7n ng\u1eafm san h\xf4","Mua g\xec l\xe0m qu\xe0?"]),x.s)
+B.apZ=A.a(w(["How do I get to \u0110\u1ea3o B\xe9?","Plan a two-day trip with one overnight stay","Find stays on \u0110\u1ea3o L\u1edbn"]),x.s)
+B.Cu=A.a(w(["Ferry times today","When is the best season?"]),x.s)
+B.aq1=A.a(w(["Mua t\u1ecfi \u1edf \u0111\xe2u?","T\u1ecfi c\xf4 \u0111\u01a1n l\xe0 g\xec?"]),x.s)
+B.aq6=A.a(w(["\u0110\u1ed5 x\u0103ng \u1edf \u0111\xe2u?","\u0110i v\xf2ng \u0111\u1ea3o bao xa?","C\xf3 c\u1ea7n b\u1eb1ng l\xe1i kh\xf4ng?"]),x.s)
+B.aqb=A.a(w(["Places to stay","Seafood restaurants"]),x.s)
+B.aqf=A.a(w(["How far around the island?","Where can I rent a motorbike?"]),x.s)
+B.aqn=A.a(w(["K\u1eb9t l\u1ea1i \u0111\u1ea3o th\xec sao?","L\u1ecbch t\xe0u h\xf4m nay"]),x.s)
+B.aqr=A.a(w(["An H\u1ea3i Communal House","Old name of the island"]),x.s)
+B.aqx=A.a(w(["How to use the app","Are you a real person?"]),x.s)
+B.ui=A.a(w(["Mua t\u1ecfi \u1edf \u0111\xe2u?","Mua g\xec l\xe0m qu\xe0?"]),x.s)
+B.aqB=A.a(w(["Places to eat on the main island","What dishes should I try?"]),x.s)
+B.aqJ=A.a(w(["Gi\xe1p","\u1ea4t","B\xednh","\u0110inh","M\u1eadu","K\u1ef7","Canh","T\xe2n","Nh\xe2m","Qu\xfd"]),x.s)
+B.aqK=A.a(w(["Electric cart","Emergency numbers"]),x.s)
+B.aqN=A.a(w(["How much is the ferry ticket?","Luggage on the ferry","What if I am stuck on the island?"]),x.s)
+B.aqQ=A.a(w(["Th\u1edbi L\u1edbi Peak","Gi\u1ebfng Ti\u1ec1n"]),x.s)
+B.aqT=A.a(w(["Ch\u1ee3 \u1edf \u0111\xe2u?","L\xe0m sao bi\u1ebft t\u1ecfi L\xfd S\u01a1n th\u1eadt?"]),x.s)
+B.aqU=A.a(w(["What should I buy to take home?","Snorkeling"]),x.s)
+B.aqV=A.a(w(["How do I get to \u0110\u1ea3o B\xe9?","When is the best season?"]),x.s)
+B.aqX=A.a(w(["L\u1ecbch t\xe0u h\xf4m nay","\u0110\u1ed5i v\xe9 th\u1ebf n\xe0o?"]),x.s)
+B.aqW=A.a(w(["Weather today","Snorkeling"]),x.s)
+B.ar0=A.a(w(["L\u1ecbch t\xe0u h\xf4m nay","Mua v\xe9 t\xe0u \u1edf \u0111\xe2u?","H\xe0nh l\xfd l\xean t\xe0u"]),x.s)
+B.ar1=A.a(w(["Old name of the island","Who first settled the island?"]),x.s)
+B.ar9=A.a(w(["What dishes should I try?","What should I buy to take home?","Where can I rent a motorbike?"]),x.s)
+B.arh=A.a(w(["Where can I buy garlic?","What is lonely garlic?"]),x.s)
+B.arp=A.a(w(["\u0110i \u0110\u1ea3o B\xe9 b\u1eb1ng g\xec?"]),x.s)
+B.arq=A.a(w(["Th\u1eddi ti\u1ebft h\xf4m nay","S\u1ed1 kh\u1ea9n c\u1ea5p"]),x.s)
+B.arv=A.a(w(["Seafood restaurants","What should I buy to take home?"]),x.s)
+B.arx=A.a(w(["Ferry times today","Plan 2 days","What should I see on the island?"]),x.s)
+B.Cw=A.a(w(["Ch\xf9a Hang","Ch\xf9a \u0110\u1ee5c"]),x.s)
+B.ary=A.a(w(["L\u1eb7n ng\u1eafm san h\xf4","\u0110i \u0110\u1ea3o B\xe9 b\u1eb1ng g\xec?"]),x.s)
+B.aQe=new A.bb(B.kU,"homestay|kh\xe1ch s\u1ea1n|nh\xe0 ngh\u1ec9|t\u1ef1 n\u1ea5u|n\u1ea5u \u0103n|ph\xf2ng|ch\u1ed7 \u1edf|n\u01a1i \u1edf|ch\u1ed7 n\xe0o \u1edf|l\u01b0u tr\xfa|ch\u1ed7 ng\u1ee7|ng\u1ee7|ngh\u1ec9 \u0111\xeam|resort|nh\xe0 tr\u1ecd","homestay|homestays|hotel|hotels|room|rooms|places to stay|accommodation|hostel|resort")
+B.aQn=new A.bb(B.kV,"qu\xe1n|qu\xe1n \u0103n|nh\xe0 h\xe0ng|\u0103n g\xec|\u0103n \u1edf|\u0103n u\u1ed1ng|h\u1ea3i s\u1ea3n|\u0103n s\xe1ng|\u0103n tr\u01b0a|\u0103n t\u1ed1i|qu\xe1n n\u01b0\u1edbc|c\xe0 ph\xea|cafe|b\xfan|ph\u1edf|ch\xe1o|l\u1ea9u|b\xe1nh x\xe8o|cua hu\u1ef3nh \u0111\u1ebf|qu\xe1n nh\u1eadu|tr\xe0 s\u1eefa|sinh t\u1ed1|\u0111\xf3i|\u0111\xf3i b\u1ee5ng|th\xe8m|kh\xe1t|kh\xe1t n\u01b0\u1edbc|u\u1ed1ng n\u01b0\u1edbc","restaurant|restaurants|eat|food|cafe|coffee|lunch|dinner|seafood|bubble tea|milk tea|smoothie|drinks|hungry|thirsty")
+B.aPu=new A.bb(B.ot,"tour|l\u1eb7n|san h\xf4|c\xe2u c\xe1|c\xe2u m\u1ef1c","tour|tours|snorkel|snorkeling|diving|fishing")
+B.aQ5=new A.bb(B.ou,"thu\xea xe|xe m\xe1y|xe \u0111i\u1ec7n|thu\xea xe m\xe1y","motorbike|scooter|rent a bike|electric cart|rental")
+B.arA=A.a(w([B.aQe,B.aQn,B.aPu,B.aQ5]),A.a5("q<+(no,h,h)>"))
+B.arD=A.a(w(["Ch\u1ed7 \u1edf tr\xean \u0111\u1ea3o","Qu\xe1n h\u1ea3i s\u1ea3n"]),x.s)
+B.Cx=new C.no(7,"weather")
+B.aw4={"Tour \u0110\u1ea3o B\xe9":0,"\u0110\u1ea3o B\xe9 tour":1,"\u0110i \u0110\u1ea3o B\xe9 b\u1eb1ng g\xec?":2,"How do I get to \u0110\u1ea3o B\xe9?":3,"Th\u1eddi ti\u1ebft h\xf4m nay":4,"Weather today":5,"Gi\xe1 v\xe9 t\xe0u":6,"Ferry price":7}
+B.bV=new C.f7(1,"boat")
+B.cu=new C.f7(0,"ferry")
+B.au4=new A.bs(B.aw4,[B.j2,B.j2,B.bV,B.bV,B.j3,B.j3,B.cu,B.cu],A.a5("bs<h,f7>"))
+B.awq={mot:0,hai:1,ba:2,bon:3,nam:4,one:5,two:6,three:7,four:8,five:9}
+B.auh=new A.bs(B.awq,["1","2","3","4","5","1","2","3","4","5"],x.w)
+B.awB={sight_tovo:0,sight_thoiloi:1,sight_daobe:2,sight_chuahang:3,sight_hangcau:4,sight_toi:5,sight_giengtien:6,sight_amlinhtu:7,sight_nhatrungbay:8}
+B.auj=new A.bs(B.awB,["t\xf2 v\xf2|to vo|to vo gate","th\u1edbi l\u1edbi|\u0111\u1ec9nh th\u1edbi l\u1edbi|n\xfai th\u1edbi l\u1edbi|\u0111\u1ec9nh n\xfai l\u1eeda|l\xean n\xfai l\u1eeda|thoi loi|thoi loi peak|to the volcano|the volcano","\u0111\u1ea3o b\xe9|\u0111\u1ea3o nh\u1ecf|dao be|small island","ch\xf9a hang|chua hang|cave pagoda","hang c\xe2u|hang cau","ru\u1ed9ng t\u1ecfi|\u0111\u1ed3ng t\u1ecfi|c\xe1nh \u0111\u1ed3ng t\u1ecfi|v\u01b0\u1eddn t\u1ecfi|garlic fields|garlic field","gi\u1ebfng ti\u1ec1n|gieng tien","\xe2m linh t\u1ef1|am linh tu","nh\xe0 tr\u01b0ng b\xe0y|b\u1ea3o t\xe0ng|museum"],x.w)
+B.aw3={"gi\xeang":0,"ch\u1ea1p":1,gieng:2,chap:3,"t\u01b0":4}
+B.Hz=new A.bs(B.aw3,[1,12,1,12,4],x.I)
+B.awJ={k:0,ko:1,kh:2,hok:3,hong:4,"h\xf4ng":5,hem:6,khum:7,dc:8,"\u0111c":9,"\u0111k":10,dk:11,"\u0111\u01b0\u01a1c":12,bn:13,bnh:14,bnhiu:15,nhiu:16,"nhi\xeau":17,"nhi\xeao":18,j:19,r:20,mik:21,mk:22,mjk:23,vs:24,cx:25,ng:26,nc:27,ntn:28,tn:29,bh:30,trc:31,lm:32,hnay:33,hn:34,"\u0111t":35,dt:36,"s\u0111t":37,sdt:38,phone:39,ks:40,hsty:41,ls:42,"can\xf4":43,cano:44,"m\u01b0\u1edbn":45,"b\u1ef1":46,"z\u1eady":47}
+B.aus=new A.bs(B.awJ,["kh\xf4ng","kh\xf4ng","kh\xf4ng","kh\xf4ng","kh\xf4ng","kh\xf4ng","kh\xf4ng","kh\xf4ng","\u0111\u01b0\u1ee3c","\u0111\u01b0\u1ee3c","\u0111\u01b0\u1ee3c","\u0111\u01b0\u1ee3c","\u0111\u01b0\u1ee3c","bao nhi\xeau","bao nhi\xeau","bao nhi\xeau","bao nhi\xeau","bao nhi\xeau","bao nhi\xeau","g\xec","r\u1ed3i","m\xecnh","m\xecnh","m\xecnh","v\u1edbi","c\u0169ng","ng\u01b0\u1eddi","n\u01b0\u1edbc","nh\u01b0 th\u1ebf n\xe0o","th\u1ebf n\xe0o","bao gi\u1edd","tr\u01b0\u1edbc","l\xe0m","h\xf4m nay","h\xf4m nay","\u0111i\u1ec7n tho\u1ea1i","\u0111i\u1ec7n tho\u1ea1i","s\u1ed1 \u0111i\u1ec7n tho\u1ea1i","s\u1ed1 \u0111i\u1ec7n tho\u1ea1i","\u0111i\u1ec7n tho\u1ea1i","kh\xe1ch s\u1ea1n","homestay","l\xfd s\u01a1n","ca n\xf4","ca n\xf4","thu\xea","to","v\u1eady"],x.w)
+B.awj={stay:0,eat:1,bike:2,tour:3}
+B.aR8=new A.ex(["pool|swimming pool","c\xf3 b\u1ec3 b\u01a1i","with a pool","b\u1ec3 b\u01a1i","h\u1ed3 b\u01a1i|b\u1ec3 b\u01a1i"])
+B.aR5=new A.ex(["breakfast","c\xf3 b\u1eefa s\xe1ng","with breakfast","b\u1eefa s\xe1ng","b\u1eefa s\xe1ng|\u0103n s\xe1ng"])
+B.aRh=new A.ex(["sea view|ocean view|beachfront|by the sea|near the beach|by the beach","nh\xecn ra bi\u1ec3n ho\u1eb7c s\xe1t bi\u1ec3n","with a sea view or by the sea","view bi\u1ec3n|h\u01b0\u1edbng bi\u1ec3n|s\xe1t bi\u1ec3n","view bi\u1ec3n|s\xe1t bi\u1ec3n|g\u1ea7n bi\u1ec3n|nh\xecn ra bi\u1ec3n|h\u01b0\u1edbng bi\u1ec3n|ng\u1eafm bi\u1ec3n|view \u0111\u1eb9p"])
+B.aRk=new A.ex(["near the port|near port|close to the port","g\u1ea7n c\u1ea3ng","near the port","g\u1ea7n c\u1ea3ng","g\u1ea7n c\u1ea3ng|c\u1ea1nh c\u1ea3ng|g\u1ea7n b\u1ebfn"])
+B.aR7=new A.ex(["near the market","g\u1ea7n ch\u1ee3","near the market","ch\u1ee3","g\u1ea7n ch\u1ee3"])
+B.aR6=new A.ex(["pick up|pickup","c\xf3 \u0111\xf3n \u1edf c\u1ea3ng","with port pick-up","\u0111\xf3n c\u1ea3ng","\u0111\xf3n c\u1ea3ng|\u0111\u01b0a \u0111\xf3n|\u0111\xf3n kh\xe1ch"])
+B.aRr=new A.ex(["quiet","y\xean t\u0129nh","in a quiet spot","y\xean t\u0129nh","y\xean t\u0129nh"])
+B.aRs=new A.ex(["air con|air conditioning|aircon","c\xf3 \u0111i\u1ec1u h\xf2a","with air conditioning","\u0111i\u1ec1u h\xf2a","m\xe1y l\u1ea1nh|\u0111i\u1ec1u h\xf2a"])
+B.aR3=new A.ex(["bungalow|bungalows","ki\u1ec3u bungalow","with bungalows","bungalow","bungalow"])
+B.aRj=new A.ex(["kitchen|laundry|washing machine","c\xf3 b\u1ebfp ho\u1eb7c m\xe1y gi\u1eb7t","with a kitchen or laundry","b\u1ebfp|m\xe1y gi\u1eb7t","gi\u1eb7t \u0111\u1ed3|m\xe1y gi\u1eb7t|b\u1ebfp|n\u1ea5u \u0103n|t\u1ef1 n\u1ea5u"])
+B.aRd=new A.ex(["family","h\u1ee3p v\u1edbi gia \u0111\xecnh","good for families","gia \u0111\xecnh","gia \u0111\xecnh|\u0111\xf4ng ng\u01b0\u1eddi"])
+B.ac9=A.a(w([B.aR8,B.aR5,B.aRh,B.aRk,B.aR7,B.aR6,B.aRr,B.aRs,B.aR3,B.aRj,B.aRd]),x.d)
+B.aRq=new A.ex(["snails|snail|shellfish","c\xf3 m\xf3n \u1ed1c","with sea snails","\u1ed1c","qu\xe1n \u1ed1c|\u0103n \u1ed1c|\u1ed1c"])
+B.aRo=new A.ex(["rice","b\xe1n c\u01a1m","with rice meals","c\u01a1m","c\u01a1m|qu\xe1n c\u01a1m|c\u01a1m tr\u01b0a"])
+B.aR9=new A.ex(["coffee|cafe|cafes|bubble tea|milk tea|smoothie|smoothies|juice|drinks","b\xe1n n\u01b0\u1edbc u\u1ed1ng","with drinks","tr\xe0 s\u1eefa|sinh t\u1ed1|c\xe0 ph\xea","c\xe0 ph\xea|cafe|caf\xea|coffee|tr\xe0 s\u1eefa|sinh t\u1ed1|n\u01b0\u1edbc \xe9p|qu\xe1n n\u01b0\u1edbc|u\u1ed1ng g\xec|\u0111\u1ed3 u\u1ed1ng|gi\u1ea3i kh\xe1t"])
+B.aRe=new A.ex(["garlic salad","c\xf3 g\u1ecfi t\u1ecfi","with garlic salad","g\u1ecfi t\u1ecfi","g\u1ecfi t\u1ecfi"])
+B.aRb=new A.ex(["noodles|noodle|pho|hotpot|chicken|beef|ice cream|pizza|burger","c\xf3 m\xf3n n\xe0y","with this dish","b\xfan|ph\u1edf|b\xe1nh x\xe8o|l\u1ea9u","b\xfan|ph\u1edf|m\xec qu\u1ea3ng|h\u1ee7 ti\u1ebfu|b\xe1nh m\xec|b\xe1nh x\xe8o|b\xe1nh canh|l\u1ea9u|g\xe0|v\u1ecbt|b\xf2|ch\xe8|kem|hu\u1ef3nh \u0111\u1ebf"])
+B.aRg=new A.ex(["porridge|congee","c\xf3 ch\xe1o","with rice porridge","ch\xe1o","ch\xe1o"])
+B.aRi=new A.ex(["seaweed","c\xf3 rong bi\u1ec3n","with seaweed dishes","rong bi\u1ec3n|rau c\xe2u","rong bi\u1ec3n|g\u1ecfi rong|rau c\xe2u"])
+B.aRc=new A.ex(["seafood|fish|squid|shrimp|lobster","c\xf3 h\u1ea3i s\u1ea3n","with seafood","h\u1ea3i s\u1ea3n","h\u1ea3i s\u1ea3n|\u0111\u1ed3 bi\u1ec3n|t\xf4m|m\u1ef1c|cua|c\xe1|gh\u1eb9|nhum|s\xf2|s\xf2 \u0111i\u1ec7p|qu\xe1n nh\u1eadu|nh\u1eadu"])
+B.aRf=new A.ex(["sea view|view|ocean view","nh\xecn ra bi\u1ec3n","with a sea view","view bi\u1ec3n","view bi\u1ec3n|view \u0111\u1eb9p|view|nh\xecn ra bi\u1ec3n|s\xe1t bi\u1ec3n|g\u1ea7n bi\u1ec3n"])
+B.aR1=new A.ex(["near the market","g\u1ea7n ch\u1ee3","near the market","g\u1ea7n ch\u1ee3","g\u1ea7n ch\u1ee3"])
+B.ar_=A.a(w([B.aRq,B.aRo,B.aR9,B.aRe,B.aRb,B.aRg,B.aRi,B.aRc,B.aRf,B.aR1]),x.d)
+B.aRl=new A.ex(["deliver|delivery|bring it to the port","giao xe t\u1eadn c\u1ea3ng","that deliver to the port","giao t\u1eadn c\u1ea3ng|giao xe","giao xe|giao t\u1eadn|t\u1eadn c\u1ea3ng|t\u1eadn n\u01a1i|giao t\u1edbi"])
+B.aR2=new A.ex(["electric|electric cart|electric car|driver|cannot ride|can t ride|golf cart","c\xf3 t\xe0i x\u1ebf ch\u1edf","with a driver","xe \u0111i\u1ec7n","xe \u0111i\u1ec7n|kh\xf4ng bi\u1ebft ch\u1ea1y|kh\xf4ng bi\u1ebft l\xe1i|kh\xf4ng ch\u1ea1y \u0111\u01b0\u1ee3c|t\xe0i x\u1ebf|c\xf3 ng\u01b0\u1eddi l\xe1i|kh\xf4ng bi\u1ebft \u0111i xe"])
+B.aR4=new A.ex(["motorbike|motorbikes|scooter|scooters","c\xf3 xe m\xe1y","with motorbikes","xe m\xe1y","xe m\xe1y|xe honda|xe ga|xe s\u1ed1|xe tay ga|honda"])
+B.a9I=A.a(w([B.aRl,B.aR2,B.aR4]),x.d)
+B.aRn=new A.ex(["snorkel|snorkeling|snorkelling|dive|diving|scuba|coral","c\xf3 l\u1eb7n ng\u1eafm san h\xf4","with snorkelling or diving","l\u1eb7n|san h\xf4","l\u1eb7n|san h\xf4|b\xecnh h\u01a1i"])
+B.aRm=new A.ex(["fishing","c\xf3 c\xe2u c\xe1","with fishing","c\xe2u c\xe1","c\xe2u c\xe1|c\xe2u m\u1ef1c"])
+B.aRa=new A.ex(["around the island","\u0111i quanh \u0111\u1ea3o","around the island","v\xf2ng quanh","v\xf2ng quanh|quanh \u0111\u1ea3o|v\xf2ng \u0111\u1ea3o"])
+B.aRp=new A.ex(["basket boat","c\xf3 thuy\u1ec1n th\xfang","with basket boats","thuy\u1ec1n th\xfang","thuy\u1ec1n th\xfang|th\xfang"])
+B.acD=A.a(w([B.aRn,B.aRm,B.aRa,B.aRp]),x.d)
+B.uF=new A.bs(B.awj,[B.ac9,B.ar_,B.a9I,B.acD],A.a5("bs<h,L<+en,label,labelEn,text,vi(h,h,h,h,h)>>"))
+B.awb={shop_market:0,util_post:1,util_fuel:2,health_center:3,util_police:4,util_parking_thoiloi:5,port_daobe:6,sight_cang:7}
+B.aKz=new A.c("ch\u1ee3|ch\u1ee3 huy\u1ec7n|ch\u1ee3 l\xfd s\u01a1n","market")
+B.aEn=new A.c("b\u01b0u \u0111i\u1ec7n|vnpost","post office")
+B.aME=new A.c("c\xe2y x\u0103ng|tr\u1ea1m x\u0103ng|c\u1eeda h\xe0ng x\u0103ng","gas station|petrol station")
+B.aDb=new A.c("b\u1ec7nh vi\u1ec7n|trung t\xe2m y t\u1ebf|tr\u1ea1m y t\u1ebf|tr\u1ea1m x\xe1|qu\xe2n d\xe2n y|ph\xf2ng kh\xe1m","hospital|medical center|clinic")
+B.aHN=new A.c("\u0111\u1ed3n c\xf4ng an|tr\u1ee5 s\u1edf c\xf4ng an|c\xf4ng an","police station|police")
+B.aGH=new A.c("b\xe3i \u0111\u1ed7 xe th\u1edbi l\u1edbi|b\xe3i xe th\u1edbi l\u1edbi|\u0111\u1eadu xe th\u1edbi l\u1edbi","thoi loi parking")
+B.aCS=new A.c("c\u1ea7u t\xe0u \u0111\u1ea3o b\xe9|b\u1ebfn \u0111\u1ea3o b\xe9|c\u1ea3ng \u0111\u1ea3o b\xe9","dao be pier")
+B.aAY=new A.c("c\u1ea3ng b\u1ebfn \u0111\xecnh|b\u1ebfn \u0111\xecnh|c\u1ea3ng l\xfd s\u01a1n|c\u1ea3ng|b\u1ebfn c\u1ea3ng|b\u1ebfn t\xe0u","ben dinh|ben dinh port|port|harbor|harbour|pier")
+B.HG=new A.bs(B.awb,[B.aKz,B.aEn,B.aME,B.aDb,B.aHN,B.aGH,B.aCS,B.aAY],A.a5("bs<h,+(h,h)>"))
+B.aw6={"\u0302":0,"\u0306":1,"\u031b":2}
+B.awa={a:0,e:1,o:2}
+B.aun=new A.bs(B.awa,["\xe2","\xea","\xf4"],x.w)
+B.awm={a:0}
+B.aul=new A.bs(B.awm,["\u0103"],x.w)
+B.awE={o:0,u:1}
+B.avu=new A.bs(B.awE,["\u01a1","\u01b0"],x.w)
+B.avr=new A.bs(B.aw6,[B.aun,B.aul,B.avu],A.a5("bs<h,aH<h,h>>"))
+B.awo={mot:0,hai:1,ba:2,bon:3,nam:4,sau:5,bay:6,tam:7,chin:8,muoi:9,one:10,a:11,two:12,three:13,four:14,five:15,six:16,seven:17,eight:18,nine:19,ten:20}
+B.oN=new A.bs(B.awo,[1,2,3,4,5,6,7,8,9,10,1,1,2,3,4,5,6,7,8,9,10],x.I)
+B.aQX=new A.j4(["cao bao nhi\xeau","how high","how tall|how high|how big|how deep|how long|how wide|height|size|tall|high","cao|r\u1ed9ng|d\xe0i|s\xe2u|bao nhi\xeau m\xe9t|m\u1ea5y m\xe9t|di\u1ec7n t\xedch|bao l\u1edbn|to c\u1ee1 n\xe0o|l\u1edbn c\u1ee1 n\xe0o"])
+B.aQI=new A.j4(["l\u1ecbch s\u1eed","history","history|how old|when was|who built|built|century|who is|who was|worship","l\u1ecbch s\u1eed|n\u0103m n\xe0o|x\xe2y|x\xe2y d\u1ef1ng|khi n\xe0o x\xe2y|bao nhi\xeau tu\u1ed5i|bao nhi\xeau n\u0103m|ai x\xe2y|c\xf3 t\u1eeb|t\u1eeb bao gi\u1edd|ngu\u1ed3n g\u1ed1c|th\u1ebf k\u1ef7|th\u1edd ai|th\u1edd g\xec|l\xe0 ai|tr\xf4ng coi"])
+B.aQF=new A.j4(["truy\u1ec1n thuy\u1ebft","legend","legend|legends|story|myth|culture|folk","s\u1ef1 t\xedch|truy\u1ec1n thuy\u1ebft|huy\u1ec1n tho\u1ea1i|chuy\u1ec7n|c\xe2u chuy\u1ec7n|v\u0103n h\xf3a|linh thi\xeang|c\xfang|l\u1ec5"])
+B.aQH=new A.j4(["h\xecnh th\xe0nh th\u1ebf n\xe0o","how was it formed","how was it formed|formed|geology|why","h\xecnh th\xe0nh|v\xec sao|t\u1ea1i sao|do \u0111\xe2u|t\u1ea1o n\xean|t\u1ea1o th\xe0nh|\u0111\u1ecba ch\u1ea5t|\u0111\xe1 g\xec"])
+B.aR0=new A.j4(["c\xf3 g\xec","what to see","what to see|what is there|what can i see|what to do|special|worth","c\xf3 g\xec|ch\u01a1i g\xec|xem g\xec|\u0111\u1eb7c bi\u1ec7t|c\xf3 \u0111\u1eb9p|\u0111\u1eb9p kh\xf4ng|l\xe0m g\xec|n\u1ed5i b\u1eadt|th\xfa v\u1ecb"])
+B.aQU=new A.j4(["n\xean \u0111i l\xfac n\xe0o","best time","best time|when should|when to|what time should","khi n\xe0o|l\xfac n\xe0o|th\u1eddi \u0111i\u1ec3m|bu\u1ed5i n\xe0o|m\u1ea5y gi\u1edd \u0111\u1eb9p|m\xf9a n\xe0o|gi\u1edd n\xe0o"])
+B.aQu=new A.j4(["m\u1edf c\u1eeda m\u1ea5y gi\u1edd","opening hours","open|opening hours|close|closed|hours","m\u1edf c\u1eeda|\u0111\xf3ng c\u1eeda|gi\u1edd m\u1edf|gi\u1edd \u0111\xf3ng|m\u1ea5y gi\u1edd"])
+B.aQx=new A.j4(["gi\xe1 v\xe9 v\xe0o","entrance fee","fee|entrance fee|ticket|tickets|free|how much|cost|price","v\xe9|gi\xe1 v\xe9|m\u1ea5t ti\u1ec1n|t\u1ed1n ti\u1ec1n|thu ph\xed|mi\u1ec5n ph\xed|bao nhi\xeau ti\u1ec1n|ph\xed|gi\xe1"])
+B.aQy=new A.j4(["leo l\xean \u0111\u01b0\u1ee3c kh\xf4ng","can I climb","climb|go up|walk up|dangerous|safe|hike|allowed","leo|leo l\xean|tr\xe8o|l\xean \u0111\u01b0\u1ee3c|\u0111\u01b0\u1ee3c l\xean|l\xean \u0111\u1ec9nh|l\xean mi\u1ec7ng|l\xean tr\xean|c\u1ea5m|nguy hi\u1ec3m|an to\xe0n|c\u1ea5m leo|c\u1ea5m l\xean|sao c\u1ea5m|t\u1ea1i sao c\u1ea5m|v\xec sao c\u1ea5m|\u0111\xf3ng c\u1eeda r\u1ed3i|t\u1ea1m \u0111\xf3ng"])
+B.aQO=new A.j4(["\u1edf \u0111\xe2u","where is","where|where is|location|address","\u1edf \u0111\xe2u|ch\u1ed7 n\xe0o|v\u1ecb tr\xed|n\u1eb1m \u1edf|khu n\xe0o|th\xf4n n\xe0o|l\xe0ng n\xe0o|\u0111\u1ecba ch\u1ec9"])
+B.aQB=new A.j4(["\u0111\u01b0\u1eddng \u0111i th\u1ebf n\xe0o","how do I get to","how do i get to|how to get to|how can i get to|directions|way to|get there|navigate to","\u0111\u01b0\u1eddng \u0111\u1ebfn|\u0111\u01b0\u1eddng t\u1edbi|\u0111\u01b0\u1eddng \u0111i|\u0111\u01b0\u1eddng ra|\u0111\u01b0\u1eddng l\xean|ch\u1ec9 \u0111\u01b0\u1eddng|d\u1eabn \u0111\u01b0\u1eddng|\u0111i th\u1ebf n\xe0o|\u0111i nh\u01b0 th\u1ebf n\xe0o|\u0111i sao|\u0111i ki\u1ec3u g\xec|\u0111i b\u1eb1ng g\xec|ki\u1ec3u g\xec|c\xe1ch n\xe0o|b\u1eb1ng c\xe1ch n\xe0o|b\u1eb1ng g\xec|l\xe0m sao t\u1edbi|l\xe0m sao \u0111\u1ebfn|l\xe0m sao \u0111\u1ec3 t\u1edbi|l\xe0m sao \u0111\u1ec3 \u0111\u1ebfn|l\xe0m sao ra|t\u1edbi b\u1eb1ng c\xe1ch n\xe0o|\u0111i \u0111\u01b0\u1eddng n\xe0o"])
+B.aQG=new A.j4(["bao xa","how far","how far|distance|far from","bao xa|c\xe1ch|c\xe1ch bao xa|m\u1ea5y km|bao nhi\xeau km|m\u1ea5y c\xe2y|m\u1ea5y c\xe2y s\u1ed1|xa kh\xf4ng|kho\u1ea3ng c\xe1ch|g\u1ea7n kh\xf4ng"])
+B.aQs=new A.j4(["\u0111\u01b0\u1eddng c\xf3 kh\xf3 \u0111i kh\xf4ng","is the road steep","steep|road|by motorbike|ride up|drive up|walk to|on foot","d\u1ed1c|d\u1ed1c kh\xf4ng|c\xf3 d\u1ed1c|kh\xf3 \u0111i|d\u1ec5 \u0111i|\u0111i xe m\xe1y|b\u1eb1ng xe m\xe1y|ch\u1ea1y xe|xe m\xe1y l\xean|ch\u1ea1y l\xean|\u0111i b\u1ed9 l\xean|\u0111i b\u1ed9"])
+B.aQw=new A.j4(["t\u1eafm \u0111\u01b0\u1ee3c kh\xf4ng","can I swim","swim|swimming","t\u1eafm|b\u01a1i|t\u1eafm bi\u1ec3n"])
+B.uH=new A.aZ([B.xa,B.aQX,B.xb,B.aQI,B.xc,B.aQF,B.xd,B.aQH,B.qo,B.aR0,B.xe,B.aQU,B.qp,B.aQu,B.mm,B.aQx,B.qq,B.aQy,B.qr,B.aQO,B.ml,B.aQB,B.i9,B.aQG,B.qn,B.aQs,B.qm,B.aQw],A.a5("aZ<ib,+ask,askEn,en,vi(h,h,h,h)>"))
+B.eY=new C.f7(9,"total")
+B.ay4=new A.P(D.dX,B.xg,null)
+B.aA6=new A.c("Kh\xf4ng t\u1eafm khi s\xf3ng cao tr\xean 1,5 m ho\u1eb7c c\xf3 c\u1edd \u0111\u1ecf.","Do not swim when waves are over 1.5 m or a red flag is up.")
+B.aA8=new A.c("N\u01b0\u1edbc trong nh\u1ea5t l\xe0 quanh \u0110\u1ea3o B\xe9, v\xe0o m\xf9a bi\u1ec3n \xeam t\u1eeb th\xe1ng 3 \u0111\u1ebfn th\xe1ng 8. Sau m\u01b0a l\u1edbn ho\u1eb7c bi\u1ec3n \u0111\u1ed9ng th\xec n\u01b0\u1edbc \u0111\u1ee5c, c\xf3 khi r\xe1c tr\xf4i v\xe0o b\u1edd.\n\nM\xecnh ch\u01b0a c\xf3 s\u1ed1 \u0111o ch\u1ea5t l\u01b0\u1ee3ng n\u01b0\u1edbc.","The water is clearest around \u0110\u1ea3o B\xe9 in the calm season, March to August. After heavy rain or rough sea it turns cloudy, and some trash may wash ashore.\n\nI have no water quality figures.")
+B.aA7=new A.c("gi\u1ea5y ph\xe9p cho kh\xe1ch n\u01b0\u1edbc ngo\xe0i","permits for foreign visitors")
+B.aAf=new A.c("N\u0103m 2020, L\xfd S\u01a1n c\xf3 kho\u1ea3ng 18.900 ng\u01b0\u1eddi. H\u1ed3 s\u01a1 \u0111\xf4 th\u1ecb n\u0103m 2025 ghi h\u01a1n 25.800, t\xednh c\u1ea3 ng\u01b0\u1eddi \u0111\u1ebfn \u1edf t\u1ea1m. \u0110\u1ea3o B\xe9 c\xf3 kho\u1ea3ng 500 ng\u01b0\u1eddi.","In 2020 about 18,900 people lived on L\xfd S\u01a1n. A 2025 urban report counts over 25,800, including people who stay for a while. About 500 people live on \u0110\u1ea3o B\xe9.")
+B.aAx=new A.c("H\u1ecfi gi\xe1 tr\u01b0\u1edbc khi l\xean xe.","Agree on the price before you get on.")
+B.aAA=new A.c("\u1ede \u0110\u1ea3o B\xe9 c\xf3 n\u01a1i cho thu\xea \u0111\u1ed3 l\u1eb7n k\xe8m t\u1eafm n\u01b0\u1edbc ng\u1ecdt, kho\u1ea3ng 110.000\u0111 m\u1ed9t ng\u01b0\u1eddi. H\u1ecfi tr\u01b0\u1edbc c\xf3 ch\u1ed7 thay \u0111\u1ed3 kh\xf4ng.\n\nTr\xean \u0110\u1ea3o L\u1edbn m\xecnh ch\u01b0a c\xf3 \u0111\u1ecba ch\u1ec9 t\u1eafm n\u01b0\u1edbc ng\u1ecdt c\xf4ng c\u1ed9ng, b\u1ea1n h\u1ecfi qu\xe1n g\u1ea7n b\xe3i. N\u01b0\u1edbc ng\u1ecdt tr\xean \u0111\u1ea3o hi\u1ebfm, d\xf9ng ti\u1ebft ki\u1ec7m nh\xe9.","On \u0110\u1ea3o B\xe9 you can rent snorkeling gear with a fresh water shower, about 110,000 VND per person. Ask first if there is a place to change.\n\nI have no public shower listed on the main island, so ask a shop near the beach. Fresh water is scarce here, please use little.")
+B.aAB=new A.c("M\u1ed7i qu\xe1n l\xe0m m\u1ed9t ki\u1ec3u. D\u1ecb \u1ee9ng \u0111\u1eadu ph\u1ed9ng th\xec h\u1ecfi tr\u01b0\u1edbc.","Every kitchen has its own way. Ask first if you are allergic to peanuts.")
+B.aAE=new A.c("v\xe9 t\xe0u gi\u1ea3m gi\xe1","discounted ferry tickets")
+B.Md=new A.c("B\u1ea1n h\u1ecfi n\u01a1i \u0111ang \u1edf, ng\u01b0\u1eddi tr\xean \u0111\u1ea3o s\u1ebd ch\u1ec9 nhanh nh\u1ea5t.","Ask the place where you stay. People on the island know best.")
+B.aAJ=new A.c("H\u1ecfi r\xf5 ti\u1ec1n c\u1ecdc v\xe0 c\xe1ch hu\u1ef7 tr\u01b0\u1edbc khi chuy\u1ec3n ti\u1ec1n.","Ask about the deposit and cancellation before you pay.")
+B.aAO=new A.c("N\xean \u0111\u1eb7t tr\u01b0\u1edbc, nh\u1ea5t l\xe0 cu\u1ed1i tu\u1ea7n, d\u1ecbp l\u1ec5 v\xe0 c\xe1c th\xe1ng 4 \u0111\u1ebfn 8. Ng\xe0y th\u01b0\u1eddng ngo\xe0i m\xf9a th\xec g\u1ecdi tr\u01b0\u1edbc m\u1ed9t hai h\xf4m l\xe0 \u0111\u01b0\u1ee3c.\n\nKhi g\u1ecdi, h\u1ecfi lu\xf4n: t\xe0u ngh\u1ec9 th\xec c\xf3 \u0111\u1ed5i ng\xe0y hay tr\u1ea3 c\u1ecdc kh\xf4ng.","Yes, mostly for weekends, holidays and April to August. On other weekdays a call one or two days ahead is enough.\n\nAsk on the phone if you can move the date or get the deposit back when the ferries stop.")
+B.aAT=new A.c("Cua hu\u1ef3nh \u0111\u1ebf l\xe0 lo\u1ea1i cua bi\u1ec3n mai \u0111\u1ecf h\u1ed3ng, s\u1ed1ng \u1edf v\xf9ng n\u01b0\u1edbc s\xe2u, th\u1ecbt ch\u1eafc v\xe0 ng\u1ecdt. Ng\u01b0 d\xe2n L\xfd S\u01a1n th\u01b0\u1eddng \u0111\xe1nh b\u1eaft \u0111\u01b0\u1ee3c nhi\u1ec1u t\u1eeb sau T\u1ebft \u0111\u1ebfn kho\u1ea3ng th\xe1ng 3 \xe2m l\u1ecbch.\n\nGi\xe1 cao v\xe0 \u0111\u1ed5i theo ng\xe0y. H\u1ecfi gi\xe1 m\u1ed9t kg tr\u01b0\u1edbc khi g\u1ecdi, v\xe0 c\xe2n tr\u01b0\u1edbc m\u1eb7t.","Hu\u1ef3nh \u0111\u1ebf crab is a reddish-pink crab from deep water with firm, sweet meat. Fishermen here catch most of it from after T\u1ebft to about the 3rd lunar month.\n\nIt is expensive and the price changes daily. Ask the price per kilo first and have it weighed in front of you.")
+B.aAU=new A.c("\u0110\u1ec3 t\u1ecfi, h\xe0nh kh\xf4 \u1edf n\u01a1i tho\xe1ng, m\xe1t, tr\xe1nh n\u1eafng. Cho v\xe0o t\xfai l\u01b0\u1edbi ho\u1eb7c r\u1ed5, kh\xf4ng bu\u1ed9c k\xedn trong t\xfai ni l\xf4ng v\xe0 kh\xf4ng \u0111\u1ec3 ch\u1ed7 \u1ea9m.\n\nL\u1ea5y ra c\u1ee7 m\u1ed1c, c\u1ee7 m\u1ec1m \u0111\u1ec3 kh\u1ecfi l\xe2y. T\u1ecfi \u0111en, r\u01b0\u1ee3u t\u1ecfi th\xec xem c\xe1ch gi\u1eef ghi tr\xean bao b\xec.","Keep garlic and shallots dry, cool and out of the sun, in a net bag or a basket. Do not seal them in plastic or leave them in a damp place.\n\nTake out soft or mouldy bulbs. For black garlic and garlic wine, follow the label.")
+B.aAV=new A.c("Tr\xean \u0111\u1ea3o kh\xe1ch th\u01b0\u1eddng \u0111i xe m\xe1y, ho\u1eb7c xe \u0111i\u1ec7n c\xf3 t\xe0i x\u1ebf n\u1ebfu \u0111i \u0111\xf4ng ng\u01b0\u1eddi.","Most visitors ride motorbikes, or take the electric cart with a driver if they are a group.")
+B.aAW=new A.c("Nhi\u1ec1u ng\u01b0\u1eddi mua h\u1ea3i s\u1ea3n mang v\u1ec1. Nh\u1edd n\u01a1i b\xe1n \u0111\xf3ng th\xf9ng x\u1ed1p k\xedn v\u1edbi \u0111\xe1, d\xe1n b\u0103ng keo k\u1ef9 \u0111\u1ec3 kh\xf4ng ch\u1ea3y n\u01b0\u1edbc.\n\nM\xecnh ch\u01b0a c\xf3 quy \u0111\u1ecbnh ri\xeang c\u1ee7a t\xe0u cho h\xe0ng t\u01b0\u01a1i. B\u1ea1n h\u1ecfi c\u1ea3ng v\u1ec1 th\xf9ng h\xe0ng v\xe0 ph\xed tr\u01b0\u1edbc khi mua nhi\u1ec1u.","Many people take seafood home. Ask the seller to pack it in a sealed foam box with ice, taped well so that it does not leak.\n\nI do not have the ferry rule for fresh goods. Ask the port about boxes and fees before you buy a lot.")
+B.aAZ=new A.c("N\u01b0\u1edbc m\u1eafm, r\u01b0\u1ee3u, \u0111\u1ed3 n\u1eb7ng m\xf9i: h\u1ecfi h\xe3ng bay tr\u01b0\u1edbc khi mang, nhi\u1ec1u h\xe3ng kh\xf4ng cho \u0111\u1ec3 trong h\xe0nh l\xfd x\xe1ch tay. Tr\xean t\xe0u cao t\u1ed1c, c\u1ea3ng kh\xf4ng cho mang \u0111\u1ed3 \u0103n n\u1eb7ng m\xf9i, v\xe0 m\u1ed7i kh\xe1ch \u0111\u01b0\u1ee3c 20 kg h\xe0nh l\xfd.\n\nT\u1ecfi kh\xf4, h\xe0nh kh\xf4, h\u1ea3i s\u1ea3n kh\xf4: g\xf3i k\xedn nhi\u1ec1u l\u1edbp.","For fish sauce, wine and anything with a strong smell, ask the airline first. Many do not allow it in hand luggage. The ferry does not allow strong-smelling food, and each passenger may bring 20 kg.\n\nWrap dried garlic, shallots and seafood in several layers.")
+B.aB1=new A.c("Bu\u1ed5i chi\u1ec1u t\u1ed1i c\xf3 th\u1ec3 c\xf3 mu\u1ed7i, nh\u1ea5t l\xe0 sau m\u01b0a. Mang kem ch\u1ed1ng mu\u1ed7i v\xe0 \xe1o d\xe0i tay, h\u1ecfi n\u01a1i \u1edf c\xf3 m\xe0n kh\xf4ng.\n\n\u0110i b\u1ee5i r\u1eadm, khe \u0111\xe1 th\xec mang gi\xe0y k\xedn, nh\xecn ch\u1ed7 \u0111\u1eb7t tay.","There can be mosquitoes at dusk, mostly after rain. Bring repellent and long sleeves, and ask if the room has a net.\n\nWear closed shoes near bushes and rocks, and look where you put your hands.")
+B.aB4=new A.c("Ch\u01b0a c\xf3 ch\u1ee3 \u0111\xeam hay ph\u1ed1 \u0111i b\u1ed9 c\u1ed1 \u0111\u1ecbnh. \u0110\u1eb7c khu d\u1ef1 \u0111\u1ecbnh l\xe0m khu n\xe0y g\u1ea7n b\u1ebfn c\u1ea3ng, ph\u01b0\u01a1ng \xe1n t\xednh trong n\u0103m 2027.\n\nBu\u1ed5i t\u1ed1i b\u1ea1n c\xf3 th\u1ec3 \u0103n h\u1ea3i s\u1ea3n, d\u1ea1o b\u1edd k\xe8. Ban ng\xe0y c\xf3 ch\u1ee3 An V\u0129nh, g\u1ea7n b\u01b0u \u0111i\u1ec7n.","There is no regular night market or walking street yet. The authorities plan one near the port and expect to draw it up in 2027.\n\nIn the evening you can eat seafood and walk along the sea wall. By day there is the market in An V\u0129nh, near the post office.")
+B.aB9=new A.c("N\xean mang theo:\n\n\u2022 Gi\u1ea5y t\u1edd: c\u0103n c\u01b0\u1edbc ho\u1eb7c h\u1ed9 chi\u1ebfu, c\u1ea7n khi mua v\xe9 t\xe0u\n\u2022 Ti\u1ec1n m\u1eb7t \u0111\u1ee7 cho c\u1ea3 chuy\u1ebfn\n\u2022 Kem ch\u1ed1ng n\u1eafng, m\u0169, \xe1o d\xe0i tay\n\u2022 Gi\xe0y ho\u1eb7c d\xe9p b\xe1m t\u1ed1t\n\u2022 Thu\u1ed1c c\xe1 nh\xe2n v\xe0 thu\u1ed1c ch\u1ed1ng say s\xf3ng\n\u2022 S\u1ea1c d\u1ef1 ph\xf2ng, t\xfai ch\u1ed1ng n\u01b0\u1edbc cho \u0111i\u1ec7n tho\u1ea1i","Bring:\n\n\u2022 Passport or ID card, needed to buy ferry tickets\n\u2022 Enough cash for the whole trip\n\u2022 Sunscreen, a hat and long sleeves\n\u2022 Shoes with a good grip\n\u2022 Your own medicine and something for seasickness\n\u2022 A power bank and a waterproof bag for your phone")
+B.aBf=new A.c("Ch\u01b0a. T\u1ec9nh l\u1eadp C\xf4ng vi\xean \u0111\u1ecba ch\u1ea5t L\xfd S\u01a1n \u2013 Sa Hu\u1ef3nh n\u0103m 2015, r\u1ed3i d\u1eebng vi\u1ec7c \u0111\u1ec1 ngh\u1ecb UNESCO c\xf4ng nh\u1eadn. L\xfd S\u01a1n v\u1eabn c\xf3 nhi\u1ec1u di t\xedch qu\u1ed1c gia v\xe0 c\u1ea3nh n\xfai l\u1eeda r\u1ea5t \u0111\u1eb7c bi\u1ec7t.","No. The province set up the L\xfd S\u01a1n \u2013 Sa Hu\u1ef3nh Geopark in 2015, then stopped its request for UNESCO recognition. The island still has national heritage sites and striking volcanic scenery.")
+B.aBk=new A.c("H\u1ecfi b\xe1c s\u0129 tr\u01b0\u1edbc chuy\u1ebfn \u0111i. Mang \u0111\u1ee7 thu\u1ed1c cho c\u1ea3 chuy\u1ebfn v\xe0 th\xeam v\xe0i ng\xe0y, ph\xf2ng khi t\xe0u ngh\u1ec9. \u0110\u1ec3 thu\u1ed1c trong t\xfai x\xe1ch tay, k\xe8m \u0111\u01a1n thu\u1ed1c.\n\nN\xf3i tr\u01b0\u1edbc v\u1edbi n\u01a1i \u1edf v\xe0 qu\xe1n v\u1ec1 m\xf3n ph\u1ea3i ki\xeang. Tr\xean \u0111\u1ea3o c\xf3 Trung t\xe2m Y t\u1ebf, g\u1ea7n c\u1ea3ng B\u1ebfn \u0110\xecnh.","Ask your doctor before the trip. Bring enough medicine for the whole trip and a few extra days in case the ferries stop, and keep it in your hand bag with the prescription.\n\nTell your stay and the restaurants what you cannot eat. The island has a Medical Center near B\u1ebfn \u0110\xecnh port.")
+B.aBj=new A.c("M\xecnh ch\u01b0a c\xf3 tin v\u1ec1 d\u1ecbch b\u1ec7nh tr\xean \u0111\u1ea3o. Ch\u1ed1ng mu\u1ed7i b\u1eb1ng kem v\xe0 \xe1o d\xe0i tay, v\xe0 h\u1ecfi b\xe1c s\u0129 tr\u01b0\u1edbc chuy\u1ebfn \u0111i n\u1ebfu b\u1ea1n lo v\u1ec1 ti\xeam ph\xf2ng.","I do not have information about diseases on the island. Protect yourself from mosquitoes with repellent and long sleeves, and ask your doctor about vaccines before the trip.")
+B.aBq=new A.c("Tr\xean \u0111\u1ea3o c\xf3 b\u1ed1n t\xf4n gi\xe1o: Ph\u1eadt gi\xe1o \u0111\xf4ng t\xedn \u0111\u1ed3 nh\u1ea5t, r\u1ed3i \u0111\u1ebfn Cao \u0110\xe0i, C\xf4ng gi\xe1o v\xe0 Tin L\xe0nh. Nhi\u1ec1u nh\xe0 c\xf2n th\u1edd t\u1ed5 ti\xean, c\xe1 \xd4ng v\xe0 c\xe1c v\u1ecb ti\u1ec1n hi\u1ec1n.\n\n\u0110\u1ea3o c\xf3 6 ng\xf4i ch\xf9a. Nh\xe0 th\u1edd C\xf4ng gi\xe1o duy nh\u1ea5t \u1edf th\xf4n \u0110\xf4ng An H\u1ea3i, xong n\u0103m 1966. App ch\u01b0a c\xf3 gi\u1edd l\u1ec5.","The island has four religions: Buddhism has the most followers, then Cao \u0110\xe0i, Catholicism and Protestantism. Many families also worship their ancestors, the whale god and the village founders.\n\nThere are 6 pagodas. The only Catholic church is in \u0110\xf4ng An H\u1ea3i hamlet, finished in 1966. The app does not have the times of mass.")
+B.aBu=new A.c("Theo s\xe1ch \u0110\u1ecba ch\xed huy\u1ec7n L\xfd S\u01a1n, 2024, v\xe0 \u0111\u1ec1 \xe1n \u0111\xf4 th\u1ecb lo\u1ea1i III.","From the book \u0110\u1ecba ch\xed huy\u1ec7n L\xfd S\u01a1n, 2024, and the class III urban plan.")
+B.aBA=new A.c("M\xecnh \u0111\u01b0\u1ee3c ng\u01b0\u1eddi l\xe0m app d\u1ea1y t\u1eebng b\xe0i, l\u1ea5y t\u1eeb s\xe1ch \u0110\u1ecba ch\xed huy\u1ec7n L\xfd S\u01a1n, trang c\u1ee7a \u0111\u1eb7c khu, trang c\u1ee7a c\u1ea3ng v\xe0 b\xe1o ch\xed.\n\nM\u1ed7i s\xe1ng m\xe1y ch\u1ee7 t\xecm tin m\u1edbi v\u1ec1 L\xfd S\u01a1n cho m\xecnh: ch\u1ec9 t\xean b\xe0i, ng\xe0y v\xe0 \u0111\u01b0\u1eddng d\u1eabn. L\u1ecbch t\xe0u th\xec c\u1eadp nh\u1eadt nhi\u1ec1u l\u1ea7n trong ng\xe0y.","The people who make the app teach me, using the book \u0110\u1ecba ch\xed huy\u1ec7n L\xfd S\u01a1n, the official L\xfd S\u01a1n and port websites, and newspapers.\n\nEvery morning a server looks for news about L\xfd S\u01a1n for me: only titles, dates and links. Ferry times update many times a day.")
+B.aBE=new A.c("N\xean c\xf3, nh\u1ea5t l\xe0 khi \u0111i bi\u1ec3n, l\u1eb7n ho\u1eb7c \u0111i v\xe0o m\xf9a s\xf3ng. Xem h\u1ee3p \u0111\u1ed3ng c\xf3 tr\u1ea3 cho: tai n\u1ea1n, l\u1eb7n bi\u1ec3n, \u0111\u01b0a ng\u01b0\u1eddi b\u1ec7nh v\xe0o \u0111\u1ea5t li\u1ec1n, v\xe0 tr\u1ec5 chuy\u1ebfn v\xec th\u1eddi ti\u1ebft.\n\nApp kh\xf4ng b\xe1n b\u1ea3o hi\u1ec3m v\xe0 ch\u01b0a c\xf3 th\xf4ng tin v\u1ec1 b\u1ea3o hi\u1ec3m trong v\xe9 t\xe0u, b\u1ea1n h\u1ecfi c\u1ea3ng.","It is a good idea, mostly for sea trips, diving or the rough season. Check that it covers accidents, diving, transport to a hospital on the mainland and delays from weather.\n\nThe app does not sell insurance.")
+B.aBG=new A.c("L\xfd S\u01a1n r\u1ed9ng kho\u1ea3ng 10,4 km\xb2, g\u1ed3m \u0110\u1ea3o L\u1edbn v\xe0 \u0110\u1ea3o B\xe9. Ri\xeang \u0110\u1ea3o B\xe9 kho\u1ea3ng 0,67 km\xb2.","L\xfd S\u01a1n covers about 10.4 km\xb2, the main island and \u0110\u1ea3o B\xe9 together. \u0110\u1ea3o B\xe9 alone is about 0.67 km\xb2.")
+B.aBI=new A.c("C\xf3 b\u1ec7nh n\u1ec1n ho\u1eb7c \u0111ang mang thai th\xec h\u1ecfi b\xe1c s\u0129, d\u01b0\u1ee3c s\u0129 tr\u01b0\u1edbc khi u\u1ed1ng thu\u1ed1c.","If you have a health condition or are pregnant, ask a doctor or pharmacist before taking medicine.")
+B.aBS=new A.c("B\u1ea1n nh\u1edd ng\u01b0\u1eddi b\xe1n g\u1eedi, nhi\u1ec1u n\u01a1i nh\u1eadn chuy\u1ec3n h\xe0ng v\xe0o \u0111\u1ea5t li\u1ec1n, ho\u1eb7c t\u1ef1 g\u1eedi \u1edf b\u01b0u \u0111i\u1ec7n tr\xean \u0111\u01b0\u1eddng ch\xednh An V\u0129nh, g\u1ea7n ch\u1ee3.\n\nH\u1ecfi ph\xed v\xe0 s\u1ed1 ng\xe0y tr\u01b0\u1edbc khi g\u1eedi. Bi\u1ec3n \u0111\u1ed9ng th\xec h\xe0ng \u0111i ch\u1eadm.","Ask the seller to send it, as many ship to the mainland, or send it yourself at the post office on the main road in An V\u0129nh, near the market.\n\nAsk about the fee and the number of days. Parcels are slow when the sea is rough.")
+B.aBV=new A.c("L\u1eb7n ng\u1eafm san h\xf4 b\u1eb1ng k\xednh v\xe0 \u1ed1ng th\u1edf th\xec kh\xf4ng c\u1ea7n ch\u1ee9ng ch\u1ec9. L\u1eb7n b\xecnh h\u01a1i m\xe0 ch\u01b0a c\xf3 ch\u1ee9ng ch\u1ec9 th\xec ph\u1ea3i c\xf3 hu\u1ea5n luy\u1ec7n vi\xean k\xe8m su\u1ed1t bu\u1ed5i.\n\nH\u1ecfi n\u01a1i t\u1ed5 ch\u1ee9c: ng\u01b0\u1eddi k\xe8m c\xf3 ch\u1ee9ng ch\u1ec9 kh\xf4ng, c\xf3 gi\u1ea5y ph\xe9p kh\xf4ng, c\xf3 b\u1ea3o hi\u1ec3m kh\xf4ng. B\u1ec7nh tim, huy\u1ebft \xe1p, vi\xeam tai th\xec h\u1ecfi b\xe1c s\u0129 tr\u01b0\u1edbc.","You do not need a certificate to snorkel. To scuba dive without one, an instructor must stay with you the whole time.\n\nAsk the operator about the instructor's certificate, the licence and insurance. If you have heart, blood pressure or ear problems, ask a doctor first.")
+B.aBZ=new A.c("Theo k\u1ebf ho\u1ea1ch c\u1ee7a UBND \u0111\u1eb7c khu, th\xe1ng 7/2026.","From a plan of the L\xfd S\u01a1n authorities, July 2026.")
+B.aC3=new A.c("\u0110i trong 1 ng\xe0y \u0111\u01b0\u1ee3c, n\u1ebfu ra chuy\u1ebfn s\xe1ng s\u1edbm v\xe0 v\u1ec1 chuy\u1ebfn chi\u1ec1u. Th\u1eddi gian \u0111\xf3 \u0111\u1ee7 \u0111\u1ec3 \u0111i m\u1ed9t v\xf2ng \u0110\u1ea3o L\u1edbn. Mu\u1ed1n sang \u0110\u1ea3o B\xe9 th\xec n\xean \u1edf l\u1ea1i \xedt nh\u1ea5t m\u1ed9t \u0111\xeam.","You can do it in 1 day if you take an early ferry out and an afternoon ferry back. That is enough for a loop of the main island. For \u0110\u1ea3o B\xe9, stay at least one night.")
+B.aC5=new A.c("Ng\u01b0\u1eddi Vi\u1ec7t ra khai ph\xe1 L\xfd S\u01a1n t\u1eeb \u0111\u1ea7u th\u1ebf k\u1ef7 17: c\xf2n gi\u1eef \u0111\u01b0\u1ee3c v\u0103n b\u1ea3n n\u0103m 1604 cho ng\u01b0\u1eddi h\u1ecd B\xf9i \u1edf x\xe3 T\u01b0 Cung ra \u0111\u1ea3o.\n\nD\xe2n \u0111\u1ea3o nh\u1edb \u01a1n 15 v\u1ecb ti\u1ec1n hi\u1ec1n, t\u1ee9c nh\u1eefng ng\u01b0\u1eddi \u0111i tr\u01b0\u1edbc:\n\n\u2022 8 v\u1ecb t\u1eeb l\xe0ng An H\u1ea3i, g\u1ecdi l\xe0 b\xe1t hi\u1ec1n\n\u2022 7 v\u1ecb t\u1eeb l\xe0ng An V\u0129nh, g\u1ecdi l\xe0 th\u1ea5t t\u1ed9c\n\nNg\xe0y nay \u0111\u1ea3o th\u1edd ti\u1ec1n hi\u1ec1n c\u1ee7a 13 d\xf2ng h\u1ecd.","Vietnamese settlers came in the early 17th century. A document from 1604 allowed people of the B\xf9i family to open up the island.\n\nIslanders honour 15 founders:\n\n\u2022 8 from An H\u1ea3i village\n\u2022 7 from An V\u0129nh village\n\nFounders of 13 families are worshipped today.")
+B.aCi=new A.c("Ch\u1ed7 t\u1eafm \u0111\u01b0\u1ee3c nhi\u1ec1u ng\u01b0\u1eddi ch\u1ecdn l\xe0 B\xe3i Hang v\xe0 B\xe3i Sau tr\xean \u0110\u1ea3o B\xe9, v\xe0o ng\xe0y bi\u1ec3n \xeam.\n\n\u2022 Ch\u1ec9 t\u1eafm \u1edf b\xe3i c\xf3 ng\u01b0\u1eddi, h\u1ecfi ng\u01b0\u1eddi d\xe2n ch\u1ed7 n\xe0o t\u1eafm \u0111\u01b0\u1ee3c h\xf4m \u0111\xf3\n\u2022 Tr\xe1nh \u0111\xe1 ng\u1ea7m v\xe0 d\xf2ng ch\u1ea3y xi\u1ebft\n\u2022 Mang gi\xe0y \u0111i bi\u1ec3n, \u0111\xe1 \u1edf \u0111\xe2y s\u1eafc","Most people swim at B\xe3i Hang and B\xe3i Sau beaches on \u0110\u1ea3o B\xe9, on calm days.\n\n\u2022 Only swim where other people are, and ask local people where it is safe that day\n\u2022 Keep away from rocks under the water and strong currents\n\u2022 Wear water shoes, the rocks are sharp")
+B.aCl=new A.c("C\xf3 n\u01a1i ch\u1ec9 nh\u1eadn ti\u1ec1n m\u1eb7t, n\xean b\u1ea1n h\u1ecfi tr\u01b0\u1edbc khi d\xf9ng d\u1ecbch v\u1ee5. N\xean mang \u0111\u1ee7 ti\u1ec1n m\u1eb7t cho c\u1ea3 chuy\u1ebfn, nh\u1ea5t l\xe0 khi sang \u0110\u1ea3o B\xe9.\n\nAgribank c\xf3 chi nh\xe1nh v\xe0 c\xe2y ATM tr\xean \u0110\u1ea3o L\u1edbn, nh\u01b0ng m\xe1y c\xf3 l\xfac h\u1ebft ti\u1ec1n.","Some places only take cash, so ask before you order. Bring enough cash for the whole trip, especially if you go to \u0110\u1ea3o B\xe9.\n\nAgribank has a branch and an ATM on the main island, but it sometimes runs out of money.")
+B.aCp=new A.c("T\u1ecfi c\xf4 \u0111\u01a1n, c\xf2n g\u1ecdi l\xe0 t\u1ecfi m\u1ed9t, l\xe0 c\u1ee7 t\u1ecfi ch\u1ec9 c\xf3 m\u1ed9t t\xe9p. Lo\u1ea1i n\xe0y \xedt n\xean th\u01b0\u1eddng \u0111\u1eaft h\u01a1n t\u1ecfi nhi\u1ec1u t\xe9p.","Lonely garlic is a bulb with only one clove. It is rare, so it usually costs more than normal garlic.")
+B.aCH=new A.c("Mang c\u0103n c\u01b0\u1edbc ho\u1eb7c h\u1ed9 chi\u1ebfu, c\u1ea7n khi mua v\xe9 v\xe0 khi l\xean t\xe0u. N\xean ch\u1ee5p \u1ea3nh gi\u1ea5y t\u1edd l\u01b0u trong \u0111i\u1ec7n tho\u1ea1i ph\xf2ng khi m\u1ea5t.","Bring your ID card or passport. You need it to buy a ticket and to board. Keep a photo of it on your phone in case you lose it.")
+B.aD1=new A.c("C\u1ea3ng v\u1ee5 v\xe0 c\u1ea3ng Sa K\u1ef3 quy\u1ebft \u0111\u1ecbnh, kh\xf4ng c\xf3 m\u1ed9t con s\u1ed1 c\u1ed1 \u0111\u1ecbnh cho kh\xe1ch.\n\nTheo d\xf5i c\u1ee7a app trong th\xe1ng 12/2026: nh\u1eefng ng\xe0y c\u1ea3ng cho t\xe0u ngh\u1ec9, s\xf3ng d\u1ef1 b\xe1o \u0111\u1ec1u t\u1eeb 2,3 m tr\u1edf l\xean. Nh\u1eefng ng\xe0y t\xe0u ch\u1ea1y, s\xf3ng t\u1eeb 2 m tr\u1edf xu\u1ed1ng.","The port authorities decide, and there is no single number published for passengers.\n\nWhat the app saw in December 2026: on days without ferries the forecast waves were 2.3 m or more, and on days with ferries they were 2 m or less.")
+B.aD5=new A.c("B\u1ea1n h\u1ecfi ph\xf2ng v\xe9 v\u1ec1 gi\xe1 cho ng\u01b0\u1eddi l\u1edbn tu\u1ed5i, tr\u1ebb em, h\u1ecdc sinh ho\u1eb7c \u0111o\xe0n \u0111\xf4ng: 0255 3626 431.","Ask the ticket office about fares for older people, children, students or groups: 0255 3626 431.")
+B.aD9=new A.c("C\xf3 ng\u01b0 d\xe2n nh\u1eadn kh\xe1ch theo nh\xf3m nh\u1ecf: b\u1eaft cua \u0111\xeam, c\xe2u \u0111\xeam, \u0111\xe1nh l\u01b0\u1edbi, g\u1ee1 c\xe1. Th\u01b0\u1eddng m\u1ed7i nh\xf3m 3\u20135 ho\u1eb7c 7\u201310 ng\u01b0\u1eddi.\n\nApp ch\u01b0a c\xf3 s\u1ed1 li\xean h\u1ec7 ri\xeang cho lo\u1ea1i tour n\xe0y. B\u1ea1n h\u1ecfi n\u01a1i \u1edf, ho\u1eb7c xem c\xe1c tour \u0111ang c\xf3 trong app. Ch\u1ec9 \u0111i khi bi\u1ec3n \xeam v\xe0 c\xf3 \xe1o phao.","Some fishermen take small groups for night crab hunting, night fishing and net fishing, usually 3 to 5 or 7 to 10 people.\n\nThe app has no contact for these trips yet. Ask the place where you stay, or see the tours in the app. Only go on a calm sea, with a life jacket.")
+B.aDd=new A.c("N\xfai l\u1eeda t\u1ea1o n\xean \u0111\u1ea3o kho\u1ea3ng 1 tri\u1ec7u n\u0103m tr\u01b0\u1edbc. Kho\u1ea3ng 2.500 n\u0103m tr\u01b0\u1edbc \u0111\xe3 c\xf3 ng\u01b0\u1eddi Sa Hu\u1ef3nh s\u1ed1ng \u1edf X\xf3m \u1ed0c v\xe0 Su\u1ed1i Ch\xecnh, sau \u0111\xf3 l\xe0 ng\u01b0\u1eddi Ch\u0103m. Ng\u01b0\u1eddi Vi\u1ec7t ra khai ph\xe1 t\u1eeb \u0111\u1ea7u th\u1ebf k\u1ef7 17.","Volcanoes built the island about a million years ago. People of the Sa Hu\u1ef3nh culture lived at X\xf3m \u1ed0c and Su\u1ed1i Ch\xecnh about 2,500 years ago, and the Cham came after them. Vietnamese settlers arrived in the early 17th century.")
+B.aDf=new A.c("V\xe0o \u0111\xecnh, ch\xf9a, l\u0103ng: m\u1eb7c k\xedn \u0111\xe1o, che vai v\xe0 g\u1ed1i, gi\u1eef y\xean l\u1eb7ng.\n\n\u0110i ch\u01a1i ngo\xe0i tr\u1eddi: \xe1o d\xe0i tay ch\u1ed1ng n\u1eafng, m\u0169, gi\xe0y ho\u1eb7c d\xe9p b\xe1m t\u1ed1t. Bu\u1ed5i t\u1ed1i g\u1ea7n bi\u1ec3n c\xf3 gi\xf3, n\xean mang \xe1o kho\xe1c m\u1ecfng.","In temples and pagodas, dress modestly, cover your shoulders and knees, and keep quiet.\n\nOutdoors, wear long sleeves for the sun, a hat and shoes with a good grip. It is windy by the sea in the evening, so bring a light jacket.")
+B.aDm=new A.c("Chuy\u1ebfn \u0111i kho\u1ea3ng 35 ph\xfat, n\xean \u0111i v\u1ec7 sinh \u1edf c\u1ea3ng tr\u01b0\u1edbc khi l\xean t\xe0u v\xe0 mang theo n\u01b0\u1edbc. Mu\u1ed1n ch\u1eafc th\xec h\u1ecfi c\u1ea3ng.","The trip takes about 35 minutes, so use the toilet at the port first and bring water. Ask the port to be sure.")
+B.aDw=new A.c(y.O,"Yes. To ride a motorbike you need a licence that is valid in Vietnam for that kind of bike, and a helmet. Do not ride after drinking.\n\nWithout a licence, take the electric cart with a driver or a motorbike taxi from the port gate.")
+B.aDx=new A.c("Tr\u1ebb em ch\u01b0a c\xf3 c\u0103n c\u01b0\u1edbc th\xec h\u1ecfi c\u1ea3ng c\u1ea7n gi\u1ea5y t\u1edd g\xec: 0255 3626 431.","Ask the port which papers children need: 0255 3626 431.")
+B.aDG=new A.c("N\xean th\u1eed c\xe1c m\xf3n n\xe0y, theo gi\u1edbi thi\u1ec7u c\u1ee7a qu\xe1n trong app:\n\n\u2022 G\u1ecfi t\u1ecfi: qu\xe1n Xu\xe2n Truy\u1ec1n, nh\xe0 h\xe0ng Long Hi\u1ec1n\n\u2022 Ch\xe1o nhum, s\xf2 \u0111i\u1ec7p n\u01b0\u1edbng m\u1ee1 h\xe0nh: nh\xe0 h\xe0ng Long Hi\u1ec1n\n\u2022 G\u1ecfi rong bi\u1ec3n, ch\u1ea3 cu\u1ed1n rau c\xe2u: qu\xe1n Xu\xe2n Truy\u1ec1n\n\u2022 \u1ed0c h\u01b0\u01a1ng n\u01b0\u1edbng: qu\xe1n \u1ed1c Ch\u1ecb T\u01b0\n\u2022 B\xe1nh \xedt l\xe1 gai: h\u1ecfi mua \u1edf ch\u1ee3","Try these, from the restaurants in the app:\n\n\u2022 Garlic shoot salad: Xu\xe2n Truy\u1ec1n, Long Hi\u1ec1n\n\u2022 Sea urchin porridge, grilled scallops: Long Hi\u1ec1n\n\u2022 Seaweed salad, agar rolls: Xu\xe2n Truy\u1ec1n\n\u2022 Grilled sea snails: Ch\u1ecb T\u01b0\n\u2022 Ramie leaf cakes: ask at the market")
+B.aDN=new A.c("mang xe l\xean t\xe0u","taking a motorbike or car on the ferry")
+B.aDS=new A.c("n\u01a1i b\xe1n SIM","where to buy a SIM card")
+B.aDT=new A.c("quy \u0111\u1ecbnh bay flycam","the rules for flying a drone")
+B.aDW=new A.Sl(B.qn,2)
+B.aE2=new A.c("B\u1ea1n h\u1ecfi n\u01a1i \u0111ang \u1edf ho\u1eb7c C\xf4ng an L\xfd S\u01a1n 0255 3867 231 tr\u01b0\u1edbc, v\xec ven bi\u1ec3n c\xf3 gi\xf3 m\u1ea1nh v\xe0 c\xf3 ch\u1ed7 kh\xf4ng cho \u1edf l\u1ea1i \u0111\xeam.","Ask the place where you are staying or L\xfd S\u01a1n police at 0255 3867 231 first. The coast is windy and some places do not allow overnight stays.")
+B.aE3=new A.c("\u0110\u1ec3 kh\u1ecfi b\u1ea5t ng\u1edd khi t\xednh ti\u1ec1n:\n\n\u2022 Xem b\u1ea3ng gi\xe1 tr\u01b0\u1edbc, h\u1ecfi gi\xe1 theo kg v\u1edbi h\u1ea3i s\u1ea3n\n\u2022 C\xe2n tr\u01b0\u1edbc m\u1eb7t, ch\u1ed1t gi\xe1 r\u1ed3i m\u1edbi cho n\u1ea5u\n\u2022 H\u1ecfi c\xf3 t\xednh th\xeam ti\u1ec1n ch\u1ebf bi\u1ebfn, kh\u0103n, n\u01b0\u1edbc kh\xf4ng\n\u2022 Gi\u1eef h\xf3a \u0111\u01a1n\n\nN\xf3i chuy\u1ec7n kh\xf4ng xong th\xec g\u1ecdi 1800 6838, t\u1ed5ng \u0111\xe0i h\u1ed7 tr\u1ee3 ng\u01b0\u1eddi ti\xeau d\xf9ng, ho\u1eb7c C\xf4ng an L\xfd S\u01a1n.","To avoid surprises on the bill:\n\n\u2022 Look at the price list, and ask the price per kilo for seafood\n\u2022 Have it weighed in front of you and agree on the price before cooking\n\u2022 Ask about extra charges for cooking, towels and drinks\n\u2022 Keep the receipt\n\nIf you cannot settle it, call 1800 6838, the consumer hotline, or L\xfd S\u01a1n police.")
+B.aEa=new A.c("l\u1ecbch c\xfap n\u01b0\u1edbc","water cuts")
+B.aEf=new A.c("B\xe0 con tr\u1ea3i \u0111\u1ea5t bazan, r\u1ed3i ph\u1ee7 m\u1ed9t l\u1edbp c\xe1t tr\u1eafng l\xean tr\xean, v\xe0 c\u1eafm t\u1eebng t\xe9p t\u1ecfi xu\u1ed1ng. C\xe1t gi\u1eef \u1ea9m v\xe0 cho c\u1ee7 tr\u1eafng, th\u01a1m. Ru\u1ed9ng c\xf3 b\u1edd \u0111\xe1 ch\u1eafn gi\xf3 bi\u1ec3n.\n\nT\u1ecfi xu\u1ed1ng gi\u1ed1ng kho\u1ea3ng th\xe1ng 9 \xe2m l\u1ecbch, thu ho\u1ea1ch kho\u1ea3ng th\xe1ng Gi\xeang.","Farmers spread basalt soil, cover it with white sand and push in each clove by hand. The sand keeps the moisture and gives white, fragrant bulbs. Stone walls keep off the sea wind.\n\nPlanting is around the 9th lunar month and harvest around the 1st.")
+B.aEg=new A.c('B\u1ea1n m\u1edf tab C\xe1 nh\xe2n, b\u1ea5m "D\xe0nh cho c\u01a1 s\u1edf d\u1ecbch v\u1ee5", \u0111\u0103ng nh\u1eadp r\u1ed3i g\u1eedi y\xeau c\u1ea7u. Ng\u01b0\u1eddi qu\u1ea3n tr\u1ecb duy\u1ec7t xong th\xec b\u1ea1n t\u1ef1 s\u1eeda \u0111\u01b0\u1ee3c gi\xe1, gi\u1edd m\u1edf c\u1eeda v\xe0 t\xecnh tr\u1ea1ng c\xf2n ph\xf2ng.','Open the Profile tab, tap "For local businesses", sign in and send a request. Once it is approved, you can update your own prices, hours and availability.')
+B.aEm=new A.c("App ch\u01b0a c\xf3 \u0111\u1ecba ch\u1ec9 si\xeau th\u1ecb hay t\u1ea1p h\xf3a n\xe0o \u0111\xe3 x\xe1c minh. B\u1ea1n t\u1edbi khu ch\u1ee3 An V\u0129nh, g\u1ea7n b\u01b0u \u0111i\u1ec7n, quanh \u0111\xf3 c\xf3 nhi\u1ec1u ti\u1ec7m nh\u1ecf b\xe1n \u0111\u1ed3 d\xf9ng h\u1eb1ng ng\xe0y.\n\n\u0110\u1ed3 ri\xeang nh\u01b0 kem ch\u1ed1ng n\u1eafng, \xe1o m\u01b0a, s\u1eefa, t\xe3 cho b\xe9 n\xean mang s\u1eb5n, tr\xean \u0111\u1ea3o \xedt l\u1ef1a ch\u1ecdn.","The app has no verified supermarket or shop yet. Go to the market area in An V\u0129nh, near the post office, where small shops sell daily goods.\n\nBring special items such as sunscreen, a raincoat, baby milk or diapers, as the choice here is small.")
+B.aEu=new A.c("Nh\xe0 d\xe2n c\xf3 nu\xf4i ch\xf3, m\xecnh ch\u01b0a c\xf3 tin b\xe1o ch\xf3 d\u1eef. G\u1eb7p ch\xf3 l\u1ea1 th\xec \u0111i ch\u1eadm, \u0111\u1eebng ch\u1ea1y, \u0111\u1eebng tr\xeau.\n\nB\u1ecb c\u1eafn: r\u1eeda v\u1ebft c\u1eafn b\u1eb1ng x\xe0 ph\xf2ng d\u01b0\u1edbi v\xf2i n\u01b0\u1edbc 15 ph\xfat, r\u1ed3i t\u1edbi Trung t\xe2m Y t\u1ebf ngay \u0111\u1ec3 \u0111\u01b0\u1ee3c t\u01b0 v\u1ea5n ti\xeam d\u1ea1i, d\xf9 v\u1ebft nh\u1ecf.","Families keep dogs, and I have no reports of dangerous ones. Walk slowly past a strange dog, do not run or tease it.\n\nIf you are bitten, wash the wound with soap under running water for 15 minutes and go to the Medical Center at once to ask about a rabies shot, even for a small bite.")
+B.aEv=new A.c("L\xfd S\u01a1n c\xf3 ch\xe8o SUP v\xe0 kayak, ch\u1ee7 y\u1ebfu quanh Hang C\xe2u v\xe0 v\xf9ng bi\u1ec3n \xeam. C\xe1c n\u01a1i cho thu\xea c\xf2n nh\u1ecf l\u1ebb, app ch\u01b0a c\xf3 s\u1ed1 c\u1ee7a n\u01a1i n\xe0o.\n\nB\u1ea1n nh\u1edd n\u01a1i \u1edf gi\u1edbi thi\u1ec7u, v\xe0 ch\u1ec9 ch\xe8o khi:\n\n\u2022 Bi\u1ec3n \xeam, c\xf3 ng\u01b0\u1eddi h\u01b0\u1edbng d\u1eabn\n\u2022 \u0110\u01b0\u1ee3c m\u1eb7c \xe1o phao \u0111\xfang c\u1ee1\n\u2022 N\u01a1i cho thu\xea c\xf3 gi\u1ea5y ph\xe9p","You can paddle a SUP or kayak on L\xfd S\u01a1n, mostly around Hang C\xe2u in calm water. The operators are small and the app has no number yet.\n\nAsk the place where you stay, and only go when:\n\n\u2022 The sea is calm and a guide is with you\n\u2022 You have a life jacket that fits\n\u2022 The operator has a licence")
+B.aEy=new A.c("App ch\u1ec9 c\xf3 \u0111\u01b0\u1eddng ra \u0111\u1ea3o b\u1eb1ng t\xe0u cao t\u1ed1c t\u1eeb c\u1ea3ng Sa K\u1ef3. M\xecnh ch\u01b0a c\xf3 th\xf4ng tin v\u1ec1 chuy\u1ebfn bay n\xe0o ra L\xfd S\u01a1n.","The app only knows the speedboat from Sa K\u1ef3 port. I do not have information about any flight to L\xfd S\u01a1n.")
+B.aEz=new A.c("L\xfd S\u01a1n c\xf3 hai \u0111\u1ea3o c\xf3 ng\u01b0\u1eddi \u1edf l\xe0 \u0110\u1ea3o L\u1edbn v\xe0 \u0110\u1ea3o B\xe9. \u0110\u1ea3o B\xe9 n\u1eb1m ph\xeda t\xe2y b\u1eafc, c\xe1ch kho\u1ea3ng 5 km. S\xe1t \u0110\u1ea3o L\u1edbn c\xf2n c\xf3 H\xf2n M\xf9 Cu, ch\u1ec9 l\xe0 m\u1ed9t m\u1ecfm \u0111\xe1 nh\u1ecf.","L\xfd S\u01a1n has two islands where people live: the main island and \u0110\u1ea3o B\xe9, about 5 km to the north-west. Close to the main island there is also H\xf2n M\xf9 Cu, a small rocky islet.")
+B.aEB=new A.c("Kh\xf4ng thu\xea t\xe0u c\xe1 ho\u1eb7c ca n\xf4 nh\u1ecf \u0111\u1ec3 v\u01b0\u1ee3t bi\u1ec3n, r\u1ea5t nguy hi\u1ec3m. Ch\u1ec9 \u0111i t\xe0u kh\xe1ch \u1edf c\u1ea3ng Sa K\u1ef3 v\xe0 c\u1ea3ng B\u1ebfn \u0110\xecnh. T\xe0u kh\xe1ch ng\u1eebng th\xec \u0111\xf3 l\xe0 l\xfac bi\u1ec3n \u0111ang \u0111\u1ed9ng.","Do not hire a fishing boat or a small speedboat to cross the sea, it is very dangerous. Only take the passenger ferries at Sa K\u1ef3 and B\u1ebfn \u0110\xecnh ports. When they stop, the sea is rough.")
+B.aEH=new A.c("Bi\u1ec3n \u0111\u1ed9ng c\xf3 th\u1ec3 k\u1eb9t l\u1ea1i \u0111\u1ea3o. C\u1ea7n ki\u1ec3m tra l\u1ea1i v\u1edbi c\u1ea3ng Sa K\u1ef3 tr\u01b0\u1edbc khi \u0111i.","Rough sea can leave you stuck on the island. Please check with Sa K\u1ef3 port before you travel.")
+B.aEL=new A.c("N\xean mua SIM \u1edf \u0111\u1ea5t li\u1ec1n tr\u01b0\u1edbc khi ra \u0111\u1ea3o. Tr\xean \u0111\u1ea3o th\xec h\u1ecfi b\u01b0u \u0111i\u1ec7n \u1edf An V\u0129nh.","Buy one on the mainland before you come. On the island, ask at the post office in An V\u0129nh.")
+B.aEO=new A.c("L\xfd S\u01a1n ch\u01b0a ph\u1ea3i th\xe0nh ph\u1ed1. Th\xe1ng 12/2026, \u0111\u1eb7c khu \u0111\u01b0\u1ee3c c\xf4ng nh\u1eadn \u0111\u1ea1t \u0111\xf4 th\u1ecb lo\u1ea1i III, t\u1ee9c l\xe0 m\u1ed9t m\u1ee9c x\u1ebfp h\u1ea1ng v\u1ec1 d\xe2n s\u1ed1, \u0111\u01b0\u1eddng s\xe1, \u0111i\u1ec7n n\u01b0\u1edbc. T\xean g\u1ecdi v\u1eabn l\xe0 \u0111\u1eb7c khu L\xfd S\u01a1n.","L\xfd S\u01a1n is not a city. In December 2026 it was recognised as a class III urban area, which is a rating of population and services. Its name is still L\xfd S\u01a1n special zone.")
+B.aEP=new A.c("Ng\u01b0\u1eddi \u0111\u1ea3o n\xf3i ti\u1ebfng Vi\u1ec7t, gi\u1ecdng mi\u1ec1n Trung. Nghe ch\u01b0a k\u1ecbp th\xec nh\u1edd b\xe0 con n\xf3i ch\u1eadm l\u1ea1i.\n\nKh\xe1ch n\u01b0\u1edbc ngo\xe0i: \xedt n\u01a1i n\xf3i ti\u1ebfng Anh, n\xean l\u01b0u s\u1eb5n t\xean v\xe0 \u0111\u1ecba ch\u1ec9 b\u1eb1ng ti\u1ebfng Vi\u1ec7t. App c\xf3 ti\u1ebfng Anh v\xe0 d\xf9ng \u0111\u01b0\u1ee3c khi m\u1ea5t m\u1ea1ng.","People speak Vietnamese with a central accent. Not many people speak English, so keep names and addresses in Vietnamese on your phone.\n\nA translation app helps. This app has English and Vietnamese, and place names stay in Vietnamese so that you can show them.")
+B.v2=new A.c("Gi\xe1 v\xe0 gi\u1edd theo VnExpress, th\xe1ng 7/2026. N\xean h\u1ecfi l\u1ea1i tr\u01b0\u1edbc khi \u0111i.","Prices and times from VnExpress, July 2026. Please check again before you go.")
+B.aF8=new A.c("Theo B\xe1o Vi\u1ec7t Nam News v\xe0 VietnamPlus.","Reported by Vi\u1ec7t Nam News and VietnamPlus.")
+B.aFc=new A.c("App ch\u01b0a c\xf3 kh\xf3a ri\xeang. B\u1ea1n \u0111\u1eb7t m\u1eadt kh\u1ea9u ho\u1eb7c v\xe2n tay cho \u0111i\u1ec7n tho\u1ea1i, v\xe0 \u0111\u0103ng xu\u1ea5t \u1edf tab C\xe1 nh\xe2n khi d\xf9ng m\xe1y c\u1ee7a ng\u01b0\u1eddi kh\xe1c.","The app has no lock of its own. Set a passcode on your phone, and sign out on the Profile tab when you use somebody else's phone.")
+B.aFn=new A.c("th\u1ef1c \u0111\u01a1n ti\u1ebfng Anh c\u1ee7a t\u1eebng qu\xe1n","which restaurants have an English menu")
+B.aFp=new A.c("ti\u1ec7m gi\u1eb7t \u1ee7i","laundry services")
+B.aFr=new A.c("\u0110i m\u1ed9t m\xecnh \u0111\u01b0\u1ee3c, ch\u1ec9 c\u1ea7n th\xeam v\xe0i th\xf3i quen:\n\n\u2022 B\xe1o n\u01a1i \u1edf bi\u1ebft b\u1ea1n \u0111\u1ecbnh \u0111i \u0111\xe2u, m\u1ea5y gi\u1edd v\u1ec1\n\u2022 Kh\xf4ng t\u1eafm bi\u1ec3n, kh\xf4ng leo n\xfai m\u1ed9t m\xecnh\n\u2022 Ch\u1ea1y xe ch\u1eadm, v\u1ec1 tr\u01b0\u1edbc khi tr\u1eddi t\u1ed1i\n\u2022 L\u01b0u s\u1ed1 n\u01a1i \u1edf v\xe0 s\u1ed1 kh\u1ea9n c\u1ea5p trong \u0111i\u1ec7n tho\u1ea1i","You can travel alone. A few habits help:\n\n\u2022 Tell the place where you stay where you are going and when you will be back\n\u2022 Do not swim or climb alone\n\u2022 Ride slowly and be back before dark\n\u2022 Keep the number of your stay and the emergency numbers in your phone")
+B.aFs=new A.c("L\xfd S\u01a1n c\xf3 36 s\u1ea3n ph\u1ea9m OCOP: 1 s\u1ea3n ph\u1ea9m 5 sao, 5 s\u1ea3n ph\u1ea9m 4 sao v\xe0 30 s\u1ea3n ph\u1ea9m 3 sao. OCOP l\xe0 ch\u01b0\u01a1ng tr\xecnh x\u1ebfp sao cho \u0111\u1eb7c s\u1ea3n \u0111\u1ecba ph\u01b0\u01a1ng, s\u1ed1 sao in tr\xean bao b\xec.","L\xfd S\u01a1n has 36 OCOP products: one with 5 stars, five with 4 stars and thirty with 3 stars. OCOP rates local products, and the stars are printed on the pack.")
+B.aFu=new A.c("C\xf3. N\u0103m 2020, \u0111\u1ea3o c\xf3 1 tr\u01b0\u1eddng trung h\u1ecdc ph\u1ed5 th\xf4ng, 2 tr\u01b0\u1eddng trung h\u1ecdc c\u01a1 s\u1edf, 3 tr\u01b0\u1eddng ti\u1ec3u h\u1ecdc v\xe0 3 tr\u01b0\u1eddng m\u1ea7m non.","Yes. In 2020 the island had one high school, two lower secondary schools, three primary schools and three kindergartens.")
+B.aFy=new A.c("M\xecnh kh\xf4ng l\u01b0u v\xe0 kh\xf4ng g\u1eedi c\xe2u h\u1ecfi c\u1ee7a b\u1ea1n \u0111i \u0111\xe2u.","I do not save your questions or send them anywhere.")
+B.aFA=new A.c("\u0110\u1ea3o do \u1ee6y ban nh\xe2n d\xe2n \u0111\u1eb7c khu L\xfd S\u01a1n qu\u1ea3n l\xfd, thu\u1ed9c t\u1ec9nh Qu\u1ea3ng Ng\xe3i. T\xean ng\u01b0\u1eddi \u0111\u1ee9ng \u0111\u1ea7u c\xf3 th\u1ec3 thay \u0111\u1ed5i, b\u1ea1n xem tr\xean trang c\u1ee7a \u0111\u1eb7c khu.","The People's Committee of L\xfd S\u01a1n special zone runs the island, under Qu\u1ea3ng Ng\xe3i province. The names of its leaders can change, so see the official website.")
+B.aFE=new A.c("N\u1eafng g\u1eaft th\xec chia ng\xe0y l\xe0m hai:\n\n\u2022 S\xe1ng s\u1edbm v\xe0 sau 15 gi\u1edd 30: \u0111i Th\u1edbi L\u1edbi, Hang C\xe2u, C\u1ed5ng T\xf2 V\xf2\n\u2022 Tr\u01b0a: v\xe0o Ch\xf9a Hang n\u1eb1m trong hang \u0111\xe1, Nh\xe0 tr\u01b0ng b\xe0y Ho\xe0ng Sa, ho\u1eb7c ng\u1ed3i qu\xe1n n\u01b0\u1edbc\n\nMang n\u01b0\u1edbc, m\u0169 v\xe0 \xe1o d\xe0i tay.","On a hot day, split your plan:\n\n\u2022 Early morning and after 3:30 pm: Th\u1edbi L\u1edbi, Hang C\xe2u, T\xf2 V\xf2 Gate\n\u2022 Midday: Ch\xf9a Hang inside its cave, the Ho\xe0ng Sa museum, or a drinks shop\n\nBring water, a hat and long sleeves.")
+B.aFG=new A.c("N\xean mang m\u1ed9t \xe1o kho\xe1c m\u1ecfng ch\u1eafn gi\xf3. \u0110\u1ea3o kh\xf4ng r\xe9t s\xe2u, nh\u01b0ng t\u1eeb th\xe1ng 12 \u0111\u1ebfn th\xe1ng 2 c\xf3 gi\xf3 m\u1ea1nh, ng\u1ed3i t\xe0u v\xe0 ch\u1ea1y xe bu\u1ed5i t\u1ed1i s\u1ebd l\u1ea1nh.\n\nM\xf9a h\xe8 ch\u1ec9 c\u1ea7n \xe1o d\xe0i tay ch\u1ed1ng n\u1eafng.","Bring a light windproof jacket. It never gets very cold, but from December to February the wind is strong, and the ferry and evening rides feel chilly.\n\nIn summer a long-sleeved sun shirt is enough.")
+B.aFT=new A.c("C\u1ea7u T\xecnh Y\xeau \u1edf \u0110\u1ea3o B\xe9 l\xe0 ch\u1ed7 nhi\u1ec1u ng\u01b0\u1eddi ch\u1ee5p \u1ea3nh, c\xf3 thu kho\u1ea3ng 5.000\u0111 m\u1ed9t ng\u01b0\u1eddi.","The Love Bridge on \u0110\u1ea3o B\xe9 is a popular photo spot. It costs about 5,000 VND per person.")
+B.f0=new A.c("Theo s\xe1ch \u0110\u1ecba ch\xed huy\u1ec7n L\xfd S\u01a1n, 2024.","From the book \u0110\u1ecba ch\xed huy\u1ec7n L\xfd S\u01a1n, 2024.")
+B.aG4=new A.c("Ng\u01b0\u1eddi l\u1edbn tu\u1ed5i \u0111i \u0111\u01b0\u1ee3c, n\xean ch\u1ecdn n\u01a1i \xedt b\u1eadc v\xe0 \xedt d\u1ed1c:\n\n\u2022 \u0110i quanh \u0111\u1ea3o b\u1eb1ng xe \u0111i\u1ec7n c\xf3 t\xe0i x\u1ebf\n\u2022 Ng\u1eafm ru\u1ed9ng t\u1ecfi, Nh\xe0 tr\u01b0ng b\xe0y H\u1ea3i \u0111\u1ed9i Ho\xe0ng Sa, \u0111\xecnh An V\u0129nh\n\u2022 Ng\u1eafm C\u1ed5ng T\xf2 V\xf2 t\u1eeb tr\xean b\u1edd, kh\xf4ng xu\u1ed1ng gh\u1ec1nh \u0111\xe1\n\nNg\u1ed3i gi\u1eefa t\xe0u cho \u0111\u1ee1 l\u1eafc.","Older visitors can enjoy the island. Choose places with few steps:\n\n\u2022 Go around the island by electric cart with a driver\n\u2022 See the garlic fields, the Ho\xe0ng Sa Fleet Museum and An V\u0129nh Communal House\n\u2022 Look at T\xf2 V\xf2 Gate from the shore, not from the rocks\n\nSit in the middle of the ferry, where it moves least.")
+B.aG9=new A.c("App ch\u1ec9 d\xf9ng v\u1ecb tr\xed khi b\u1ea1n cho ph\xe9p, \u0111\u1ec3 ch\u1ec9 \u0111\u01b0\u1eddng, t\xednh kho\u1ea3ng c\xe1ch, \u0111\xf3ng d\u1ea5u v\xe0 b\xe1o khi g\u1ea7n \u0111i\u1ec3m tham quan. V\u1ecb tr\xed kh\xf4ng l\u01b0u l\u1ea1i v\xe0 kh\xf4ng g\u1eedi \u0111i.\n\nC\xe2u b\u1ea1n h\u1ecfi m\xecnh c\u0169ng ch\u1ec9 n\u1eb1m tr\xean m\xe1y n\xe0y, \u0111\xf3ng app l\xe0 m\u1ea5t.","The app uses your location only if you allow it: for directions, distances, stamps and the note when a sight is near. It is not stored or sent.\n\nWhat you ask me also stays on this phone and is gone when you close the app.")
+B.aGc=new A.c("Ch\xf9a Hang ph\u1ea3i b\u01b0\u1edbc xu\u1ed1ng nhi\u1ec1u b\u1eadc \u0111\xe1. \u0110\u01b0\u1eddng l\xean Th\u1edbi L\u1edbi d\u1ed1c.","Ch\xf9a Hang has many stone steps going down. The road up Th\u1edbi L\u1edbi is steep.")
+B.aGj=new A.c("\u0110\xe2y l\xe0 c\xe1c m\xf3n b\xe1o gi\u1edbi thi\u1ec7u khi t\u1edbi L\xfd S\u01a1n: \u1ed1c c\u1eeb, \u1ed1c t\u01b0\u1ee3ng, c\xe1 t\xe0 ma, ch\u1ea3 c\xe1, g\u1ecfi t\u1ecfi, cua hu\u1ef3nh \u0111\u1ebf, b\xe1nh \xedt l\xe1 gai v\xe0 d\u01b0a h\u1ea5u h\u1eafc m\u1ef9 nh\xe2n.\n\nM\xf3n c\xf3 theo m\xf9a v\xe0 theo ng\xe0y. App ch\u01b0a bi\u1ebft qu\xe1n n\xe0o \u0111ang b\xe1n, b\u1ea1n g\u1ecdi h\u1ecfi qu\xe1n tr\u01b0\u1edbc.","Newspapers suggest these on L\xfd S\u01a1n: sea snails, t\xe0 ma fish, fish cakes, garlic salad, hu\u1ef3nh \u0111\u1ebf crab, ramie leaf cakes and local black watermelon.\n\nThey depend on the season and the day. The app does not know who has them now, so call a restaurant first.")
+B.aGk=new A.c("L\xean t\xe0u, ca n\xf4 th\xec m\u1eb7c \xe1o phao, ng\u1ed3i y\xean v\xe0 \u0111\u1ec3 tr\u1ebb ng\u1ed3i c\u1ea1nh ng\u01b0\u1eddi l\u1edbn.\n\nApp ch\u01b0a c\xf3 th\xf4ng tin c\u1ee7a t\u1eebng ca n\xf4. Tr\u01b0\u1edbc khi l\xean, b\u1ea1n h\u1ecfi ng\u01b0\u1eddi ch\u1ea1y ca n\xf4 c\xf3 \u0111\u1ee7 \xe1o phao kh\xf4ng, c\xf3 c\u1ee1 cho tr\u1ebb em kh\xf4ng.","On the ferry or boat, wear a life jacket, stay seated and keep children next to an adult.\n\nThe app has no details about each boat. Before you get on, ask the boat owner if there are enough life jackets, including child sizes.")
+B.aGm=new A.c("Hang C\xe2u","Hang C\xe2u")
+B.aGp=new A.c("G\u1ecfi t\u1ecfi l\xe0m t\u1eeb ng\u1ecdn v\xe0 c\xe2y t\u1ecfi non, tr\u1ee5ng nhanh r\u1ed3i tr\u1ed9n v\u1edbi \u0111\u1eadu ph\u1ed9ng v\xe0 n\u01b0\u1edbc m\u1eafm chua ng\u1ecdt. V\u1ecb th\u01a1m m\xf9i t\u1ecfi nh\u01b0ng kh\xf4ng cay g\u1eaft. G\u1ecfi rong bi\u1ec3n tr\u1ed9n rong t\u01b0\u01a1i theo c\xe1ch g\u1ea7n gi\u1ed1ng.","Garlic salad uses young garlic shoots, blanched and mixed with peanuts and a sweet and sour fish sauce. It smells of garlic but is not hot. Seaweed salad is made much the same way with fresh seaweed.")
+B.aGq=new A.c("C\u1ed5ng c\u1ea3ng B\u1ebfn \u0110\xecnh c\xf3 nhi\u1ec1u xe \xf4m. M\xecnh ch\u01b0a c\xf3 s\u1ed1 c\u1ee7a h\xe3ng taxi n\xe0o tr\xean \u0111\u1ea3o.\n\nXe \u0111i\u1ec7n c\xf3 t\xe0i x\u1ebf ch\u1edf quanh \u0111\u1ea3o th\xec c\xf3 s\u1ed1 trong app.","There are many motorbike taxis at the gate of B\u1ebfn \u0110\xecnh port. I do not have a number for a car taxi on the island.\n\nThe app has the number of an electric cart with a driver that goes around the island.")
+B.aGs=new A.c("C\u1ea3ng Sa K\u1ef3 c\xe1ch s\xe2n bay Chu Lai kho\u1ea3ng 42 km. N\xean ch\u1ecdn chuy\u1ebfn bay mu\u1ed9n h\u01a1n gi\u1edd t\xe0u c\u1eadp c\u1ea3ng v\xe0i ti\u1ebfng.\n\nT\u1eeb th\xe1ng 9 \u0111\u1ebfn th\xe1ng 2 t\xe0u hay d\u1eebng v\xec s\xf3ng. M\xf9a n\xe0y n\xean v\u1ec1 \u0111\u1ea5t li\u1ec1n tr\u01b0\u1edbc ng\xe0y bay m\u1ed9t h\xf4m.","Sa K\u1ef3 port is about 42 km from Chu Lai airport. Choose a flight several hours after your ferry arrives.\n\nFrom September to February ferries often stop because of waves. In that season, return to the mainland the day before you fly.")
+B.aGt=new A.c("T\u1ecfi tr\u1ed3ng t\u1eeb kho\u1ea3ng th\xe1ng 9 \xe2m l\u1ecbch v\xe0 thu ho\u1ea1ch kho\u1ea3ng th\xe1ng Gi\xeang \xe2m l\u1ecbch, t\u1ee9c ch\u1eebng th\xe1ng 2 \u0111\u1ebfn th\xe1ng 3 d\u01b0\u01a1ng l\u1ecbch. L\xfac \u0111\xf3 kh\u1eafp \u0111\u1ed3ng ph\u01a1i t\u1ecfi, ch\u1ee5p \u1ea3nh r\u1ea5t \u0111\u1eb9p.","Garlic is planted around the 9th lunar month and harvested around the 1st, which is about February to March. The fields are full of drying garlic then and make great photos.")
+B.aGv=new A.c("B\u1ea1n h\u1ecfi n\u01a1i \u0111ang \u1edf, nhi\u1ec1u nh\xe0 c\xf3 xe cho kh\xe1ch m\u01b0\u1ee3n. \u0110\u01b0\u1eddng ven bi\u1ec3n \xedt d\u1ed1c, c\xf2n \u0111\u01b0\u1eddng l\xean Th\u1edbi L\u1edbi r\u1ea5t d\u1ed1c.","Ask the place where you are staying. The coast road is mostly flat, but the road up Th\u1edbi L\u1edbi is very steep.")
+B.aGy=new A.c("V\u1ecb tr\xed ch\u1ec9 d\xf9ng tr\xean m\xe1y b\u1ea1n, kh\xf4ng l\u01b0u v\xe0 kh\xf4ng g\u1eedi \u0111i.","Your location is only used on your phone. It is not saved or sent.")
+B.aGz=new A.c("B\u1ea1n g\u1ecdi c\xe1c homestay h\u1ecfi, c\xf3 nh\xe0 nh\u1eadn kh\xe1ch \u0111i l\u1ebb ho\u1eb7c nh\xf3m ng\u1ee7 chung.","Call the homestays and ask, some take single travellers or groups in a shared room.")
+B.aGA=new A.c("M\xecnh ch\u01b0a c\xf3 th\xf4ng tin n\xe0o v\u1ec1 c\xe1 m\u1eadp \u1edf b\xe3i t\u1eafm L\xfd S\u01a1n. \u0110i\u1ec1u n\xean \u0111\u1ec3 \xfd h\u01a1n l\xe0 s\xf3ng, d\xf2ng ch\u1ea3y, \u0111\xe1 s\u1eafc, c\u1ea7u gai v\xe0 s\u1ee9a.\n\nCh\u1ec9 t\u1eafm \u1edf b\xe3i c\xf3 ng\u01b0\u1eddi, v\xe0 h\u1ecfi ng\u01b0\u1eddi d\xe2n tr\u01b0\u1edbc khi xu\u1ed1ng n\u01b0\u1edbc.","I have no reports of sharks at the beaches here. Waves, currents, sharp rocks, sea urchins and jellyfish matter more.\n\nOnly swim where other people do, and ask local people first.")
+B.aGE=new A.c("U\u1ed1ng thu\u1ed1c ch\u1ed1ng say 30 ph\xfat tr\u01b0\u1edbc khi l\xean t\xe0u v\xe0 ng\u1ed3i gi\u1eefa t\xe0u, ch\u1ed7 \u0111\xf3 \xedt l\u1eafc nh\u1ea5t. Nh\xecn ra \u0111\u01b0\u1eddng ch\xe2n tr\u1eddi, \u0111\u1eebng nh\xecn \u0111i\u1ec7n tho\u1ea1i.","Take seasickness medicine 30 minutes before boarding and sit in the middle of the boat, where it moves least. Look at the horizon, not at your phone.")
+B.aGV=new A.c("C\xe1c \u0111i\u1ec3m ngo\xe0i tr\u1eddi v\xe0 \u0111\xecnh, ch\xf9a trong app kh\xf4ng ghi v\xe9 v\xe0o c\u1eeda. \u1ede n\u01a1i th\u1edd t\u1ef1 c\xf3 th\xf9ng c\xf4ng \u0111\u1ee9c, t\xf9y b\u1ea1n.\n\nV\xe0i ch\u1ed7 t\u01b0 nh\xe2n d\u1ef1ng \u0111\u1ec3 ch\u1ee5p \u1ea3nh c\xf3 thu v\xe0i ngh\xecn \u0111\u1ed3ng, nh\u01b0 c\u1ea7u T\xecnh Y\xeau \u1edf \u0110\u1ea3o B\xe9. Th\u1ea5y b\u1ea3ng gi\xe1 th\xec h\u1ecfi tr\u01b0\u1edbc khi v\xe0o.","The outdoor sights and temples in the app list no entrance fee. Temples have a donation box, it is up to you.\n\nA few private photo spots charge a small fee, such as the Love Bridge on \u0110\u1ea3o B\xe9. Ask first if you see a price board.")
+B.aH2=new A.c("R\u1eddi kh\u1ecfi ch\u1ed7 \u0111\xf3, gi\u1eef y\xean v\u1ebft \u0111au v\xe0 t\u1edbi Trung t\xe2m Y t\u1ebf g\u1ea7n c\u1ea3ng B\u1ebfn \u0110\xecnh \u0111\u1ec3 \u0111\u01b0\u1ee3c x\u1eed l\xfd. \u0110\u1eebng t\u1ef1 r\u1ea1ch hay ch\xe0 m\u1ea1nh l\xean v\u1ebft th\u01b0\u01a1ng.\n\nKh\xf3 th\u1edf, s\u01b0ng m\u1eb7t, cho\xe1ng ho\u1eb7c n\u1ed5i m\u1ec1 \u0111ay kh\u1eafp ng\u01b0\u1eddi: g\u1ecdi 115 ngay.","Move away, keep the sore spot still and go to the Medical Center near B\u1ebfn \u0110\xecnh port. Do not cut or rub the wound.\n\nTrouble breathing, a swollen face, dizziness or a rash all over: call 115 now.")
+B.aH5=new A.c("\u0110\u1ea3o d\xf9ng \u0111i\u1ec7n 220V nh\u01b0 \u0111\u1ea5t li\u1ec1n, \u1ed5 c\u1eafm hai ch\xe2n. M\xe1y s\u1ea5y, s\u1ea1c \u0111i\u1ec7n tho\u1ea1i d\xf9ng b\xecnh th\u01b0\u1eddng. N\xean mang th\xeam s\u1ea1c d\u1ef1 ph\xf2ng, ph\xf2ng khi c\xfap \u0111i\u1ec7n.\n\nC\u1ea7n m\xe1y s\u1ea5y t\xf3c th\xec h\u1ecfi tr\u01b0\u1edbc n\u01a1i \u1edf c\xf3 s\u1eb5n kh\xf4ng.","The power is 220 V, 50 Hz, the same as the rest of Vietnam. Sockets take two-pin plugs (types A and C), so bring an adapter for other plugs. A power bank helps in a power cut.\n\nAsk your stay if it has a hair dryer.")
+B.aH6=new A.c("T\xe0u cao t\u1ed1c ch\u1ea1y t\u1eeb c\u1ea3ng Sa K\u1ef3 (\u0111\u1ea5t li\u1ec1n) v\xe0 c\u1eadp c\u1ea3ng B\u1ebfn \u0110\xecnh tr\xean \u0110\u1ea3o L\u1edbn. C\u1ed5ng c\u1ea3ng c\xf3 xe \xf4m v\xe0 ch\u1ed7 cho thu\xea xe m\xe1y.","Speedboats leave from Sa K\u1ef3 port on the mainland and arrive at B\u1ebfn \u0110\xecnh port on the main island. There are motorbike taxis and rentals at the gate.")
+B.aHl=new A.c("gi\xe1 cua hu\u1ef3nh \u0111\u1ebf v\xe0 t\xf4m h\xf9m h\xf4m nay","today's prices of hu\u1ef3nh \u0111\u1ebf crab and lobster")
+B.aHt=new A.c("ch\u1ed7 c\u1eafm tr\u1ea1i","camping places")
+B.aHB=new A.c("C\xf3. H\u1ea3i s\u1ea3n kh\xf4 b\xe1n \u1edf ch\u1ee3 An V\u0129nh, g\u1ea7n b\u01b0u \u0111i\u1ec7n, v\xe0 \u1edf c\xe1c c\u1eeda h\xe0ng \u0111\u1eb7c s\u1ea3n. Ch\u1ecdn h\xe0ng c\xf3 nh\xe3n ghi n\u01a1i s\u1ea3n xu\u1ea5t v\xe0 h\u1ea1n d\xf9ng, h\u1ecfi gi\xe1 theo kg.","Yes. Dried seafood is sold at the market in An V\u0129nh, near the post office, and in local product shops. Choose packs with the producer and use-by date, and ask the price per kilo.")
+B.aHC=new A.c("\u0110\xf4ng nh\u1ea5t l\xe0 d\u1ecbp 30/4\u20131/5 v\xe0 th\xe1ng 6\u20137. L\xfac \u0111\xf3 n\xean \u0111\u1eb7t ph\xf2ng v\xe0 v\xe9 t\xe0u tr\u01b0\u1edbc 2\u20134 tu\u1ea7n.\n\nTh\xe1ng 9 \u0111\u1ebfn th\xe1ng 11 v\u1eafng kh\xe1ch v\xe0 gi\xe1 ph\xf2ng th\u1ea5p h\u01a1n, nh\u01b0ng s\xf3ng l\u1edbn.","The busiest times are 30 April to 1 May and June to July. Book rooms and ferry tickets 2 to 4 weeks ahead.\n\nSeptember to November is quiet and rooms cost less, but the sea is rougher.")
+B.aHG=new A.c("ch\u1ed7 thu\xea \xf4 t\xf4","car rental")
+B.aHI=new A.c("\u0110\u1ea3o B\xe9 c\xf3 xe \u0111i\u1ec7n, xe tuk tuk v\xe0 xe \xf4m ch\u1edd \u1edf b\u1ebfn, kho\u1ea3ng 50.000\u0111 m\u1ed9t l\u01b0\u1ee3t. \u0110\u1ea3o nh\u1ecf n\xean \u0111i b\u1ed9 c\u0169ng \u0111\u01b0\u1ee3c, nh\u1edb mang n\u01b0\u1edbc v\xe0 m\u0169.","\u0110\u1ea3o B\xe9 has electric carts, tuk tuks and motorbike taxis at the pier, about 50,000 VND a ride. It is small enough to walk too, with water and a hat.")
+B.aHJ=new A.c("\u0110i b\u1ed9 \u0111\u01b0\u1ee3c, nh\u01b0ng h\u1ebft m\u1ed9t v\xf2ng \u0110\u1ea3o L\u1edbn th\xec d\xe0i v\xe0 n\u1eafng. N\xean \u0111i t\u1eebng \u0111o\u1ea1n ven bi\u1ec3n, s\xe1ng s\u1edbm ho\u1eb7c chi\u1ec1u m\xe1t, r\u1ed3i \u0111i xe cho c\xe1c n\u01a1i xa.\n\n\u0110\u01b0\u1eddng ven bi\u1ec3n kh\xf4ng c\xf3 v\u1ec9a h\xe8 \u1edf m\u1ecdi ch\u1ed7: \u0111i s\xe1t l\u1ec1, mang n\u01b0\u1edbc v\xe0 m\u0169.","You can walk, but the whole loop of the main island is long and sunny. Walk parts of the coast early or late in the day and ride to the far places.\n\nThe coast road does not have a pavement everywhere, so keep to the side and bring water and a hat.")
+B.aHL=new A.c("App ch\u01b0a c\xf3 qu\xe1n \u0103n n\xe0o tr\xean \u0110\u1ea3o B\xe9. Tr\xean \u0111\u1ea3o c\xf3 nh\xe0 d\xe2n n\u1ea5u c\u01a1m, h\u1ea3i s\u1ea3n cho kh\xe1ch, n\xean nh\u1edd ng\u01b0\u1eddi ch\u1ea1y ca n\xf4 ho\u1eb7c n\u01a1i \u1edf \u0111\u1eb7t tr\u01b0\u1edbc khi sang.\n\nH\u1ecfi gi\xe1 tr\u01b0\u1edbc khi g\u1ecdi m\xf3n, v\xe0 mang theo n\u01b0\u1edbc u\u1ed1ng, ti\u1ec1n m\u1eb7t.","The app has no places to eat on \u0110\u1ea3o B\xe9 yet. Families there cook rice and seafood for visitors, so ask the boat owner or your stay to order before you cross.\n\nAsk the price first, and bring water and cash.")
+B.aHQ=new A.c("Ng\u01b0ng \u0103n, b\xecnh t\u0129nh. \u0110\u1eebng nu\u1ed1t c\u01a1m, \u0111\u1eebng m\xf3c h\u1ecdng, v\xec x\u01b0\u01a1ng c\xf3 th\u1ec3 c\u1eafm s\xe2u h\u01a1n. T\u1edbi Trung t\xe2m Y t\u1ebf Qu\xe2n d\xe2n y \u0111\u1ec3 b\xe1c s\u0129 g\u1eafp ra.\n\nKh\xf3 th\u1edf, t\xedm t\xe1i, kh\xf4ng n\xf3i \u0111\u01b0\u1ee3c: g\u1ecdi 115 ngay v\xe0 nh\u1edd ng\u01b0\u1eddi b\xean c\u1ea1nh v\u1ed7 l\u01b0ng, \xe9p b\u1ee5ng n\u1ebfu h\u1ecd bi\u1ebft c\xe1ch.","Stop eating and stay calm. Do not swallow rice or reach into your throat, as the bone can go deeper. Go to the Medical Center so that a doctor can remove it.\n\nIf you cannot breathe or speak, call 115 now and ask somebody who knows first aid for back blows and abdominal thrusts.")
+B.aHU=new A.c("nh\xe0 c\u1ed5","old houses")
+B.aHV=new A.c("M\xecnh ch\u01b0a c\xf3 s\u1ed1 li\u1ec7u v\u1ec1 tr\u1ed9m c\u1eafp tr\xean \u0111\u1ea3o. C\u1ee9 gi\u1eef \u0111\u1ed3 nh\u01b0 \u1edf n\u01a1i kh\xe1c: kh\xf3a xe, r\xfat ch\xeca, kh\xf4ng \u0111\u1ec3 v\xed v\xe0 \u0111i\u1ec7n tho\u1ea1i tr\xean xe hay tr\xean b\xe3i.\n\n\u0110i\u1ec1u d\u1ec5 g\u1eb7p nguy h\u01a1n l\xe0 \u0111\u01b0\u1eddng d\u1ed1c, \u0111\xe1 tr\u01a1n, s\xf3ng v\xe0 leo tr\xe8o \u1edf m\xe9p v\xe1ch. C\u1ea7n gi\xfap th\xec g\u1ecdi c\xf4ng an 113.","I have no crime figures for the island. Look after your things as anywhere else: lock the bike, take the key, and leave no wallet or phone on the bike or the beach.\n\nThe bigger dangers are steep roads, slippery rocks, waves and cliff edges. Ride slowly and call the police at 113 if you need help.")
+B.aHZ=new A.c("B\u1ea1n g\u1ecdi qu\xe1n h\u1ecfi tr\u01b0\u1edbc xem c\xf3 m\xf3n rau, \u0111\u1eadu h\u0169 n\u1ea5u ri\xeang kh\xf4ng. D\u1ecbp r\u1eb1m, h\u1ecfi th\xeam \u1edf c\xe1c ch\xf9a.","Call a restaurant first and ask for vegetable or tofu dishes.")
+B.aI0=new A.c("Gi\xe1 \u0111\u1ed5i theo m\xf9a v\xe0 lo\u1ea1i c\u1ee7, t\u1ecfi c\xf4 \u0111\u01a1n \u0111\u1eaft h\u01a1n t\u1ecfi th\u01b0\u1eddng. B\u1ea1n h\u1ecfi v\xe0i n\u01a1i \u1edf ch\u1ee3 r\u1ed3i h\xe3y mua, v\xe0 h\u1ecfi gi\xe1 theo kg.","The price changes with the season and type, and lonely garlic costs more. Compare a few sellers at the market and ask per kilo.")
+B.aI9=new A.c("Quay l\u1ea1i ngay n\u01a1i v\u1eeba \u0111i qua, v\xe0 g\u1ecdi ch\u1ed7 \u1edf, qu\xe1n, ch\u1ee7 xe ho\u1eb7c c\u1ea3ng \u0111\u1ec3 h\u1ecfi. Kh\xf4ng th\u1ea5y th\xec b\xe1o C\xf4ng an L\xfd S\u01a1n.\n\nM\u1ea5t th\u1ebb ng\xe2n h\xe0ng: g\u1ecdi ng\xe2n h\xe0ng kh\xf3a th\u1ebb tr\u01b0\u1edbc. M\u1ea5t gi\u1ea5y t\u1edd: xin c\xf4ng an x\xe1c nh\u1eadn \u0111\u1ec3 c\xf2n mua v\xe9 t\xe0u v\u1ec1.","Go back to where you last were, and call your stay, the restaurant, the bike owner or the port. If it is not found, tell L\xfd S\u01a1n police.\n\nLost bank card: call the bank to block it first. Lost passport: get a police report and call your embassy. You need papers to buy the ferry ticket back.")
+B.aIa=new A.c("\u0111\u01b0\u1eddng c\u1ea5m xe tr\xean \u0111\u1ea3o","roads closed to vehicles")
+B.aIv=new A.c("Ng\u01b0\u1eddi Vi\u1ec7t \u0111i du l\u1ecbch L\xfd S\u01a1n kh\xf4ng ph\u1ea3i xin gi\u1ea5y ph\xe9p. B\u1ea1n mang c\u0103n c\u01b0\u1edbc \u0111\u1ec3 mua v\xe9 v\xe0 l\xean t\xe0u.\n\nKh\xe1ch n\u01b0\u1edbc ngo\xe0i n\xean g\u1ecdi h\u1ecfi \u0110\u1ed3n Bi\xean ph\xf2ng tr\u01b0\u1edbc khi \u0111i.","Vietnamese visitors do not need a permit, only an ID card for the ferry.\n\nForeign visitors should bring a passport with a valid visa and ask the border guard before the trip.")
+B.aIC=new A.c('App ch\u1ea1y ngay trong tr\xecnh duy\u1ec7t c\u1ee7a iPhone, Android v\xe0 m\xe1y t\xednh, kh\xf4ng c\u1ea7n t\u1ea3i t\u1eeb c\u1eeda h\xe0ng \u1ee9ng d\u1ee5ng.\n\n\u2022 iPhone: m\u1edf b\u1eb1ng Safari, b\u1ea5m Chia s\u1ebb, ch\u1ecdn "Th\xeam v\xe0o MH ch\xednh"\n\u2022 Android: m\u1edf b\u1eb1ng Chrome, b\u1ea5m d\u1ea5u ba ch\u1ea5m, ch\u1ecdn "Th\xeam v\xe0o m\xe0n h\xecnh ch\xednh"','The app runs in the browser of an iPhone, Android phone or computer. There is nothing to download from an app store.\n\n\u2022 iPhone: open it in Safari, tap Share, then "Add to Home Screen"\n\u2022 Android: open it in Chrome, tap the three dots, then "Add to Home screen"')
+B.aIH=new A.c("\u0110\u1ec3 \xfd bi\u1ec3n b\xe1o, nh\u1ea5t l\xe0 \u1edf d\u1ed1c Th\u1edbi L\u1edbi, khu qu\xe2n s\u1ef1 v\xe0 l\u1ed1i v\xe0o ru\u1ed9ng. Th\u1ea5y bi\u1ec3n c\u1ea5m th\xec \u0111\u1ec3 xe b\xean ngo\xe0i r\u1ed3i \u0111i b\u1ed9.","Watch for signs, mostly on the Th\u1edbi L\u1edbi road, near military areas and on field paths. Where vehicles are banned, park outside and walk.")
+B.aIP=new A.c("B\u1ea1n xem tr\u1eddi v\xe0 s\xf3ng tr\u01b0\u1edbc, r\u1ed3i ch\u1ecdn:\n\n\u2022 Tr\u1eddi \u0111\u1eb9p, bi\u1ec3n \xeam: sang \u0110\u1ea3o B\xe9 t\u1eafm bi\u1ec3n\n\u2022 Tr\u1eddi \u0111\u1eb9p, c\xf3 s\xf3ng: v\xf2ng \u0110\u1ea3o L\u1edbn, l\xean Th\u1edbi L\u1edbi, chi\u1ec1u ra C\u1ed5ng T\xf2 V\xf2\n\u2022 M\u01b0a: Ch\xf9a Hang, Nh\xe0 tr\u01b0ng b\xe0y Ho\xe0ng Sa, qu\xe1n n\u01b0\u1edbc","Check the sky and the waves first, then choose:\n\n\u2022 Fine day, calm sea: cross to \u0110\u1ea3o B\xe9 for a swim\n\u2022 Fine day, some waves: ride around the main island, go up Th\u1edbi L\u1edbi, and see the sunset at T\xf2 V\xf2 Gate\n\u2022 Rain: Ch\xf9a Hang, the Ho\xe0ng Sa museum, a drinks shop")
+B.aIX=new A.c("B\u1ea1n s\u1ea1c \u1edf n\u01a1i \u0111ang \u1edf, ho\u1eb7c xin s\u1ea1c nh\u1edd khi ng\u1ed3i qu\xe1n. \u0110i c\u1ea3 ng\xe0y th\xec mang s\u1ea1c d\u1ef1 ph\xf2ng, \u0111\u1eebng \u0111\u1ec3 \u0111\xe8n m\xe0n h\xecnh s\xe1ng qu\xe1.\n\nApp c\xf3 b\u1ea3n \u0111\u1ed3 v\xe0 thuy\u1ebft minh d\xf9ng khi m\u1ea5t m\u1ea1ng, nh\u01b0ng m\xe1y v\u1eabn c\u1ea7n pin.","Charge at your stay, or ask at a caf\xe9 while you sit there. For a full day out, carry a power bank and turn the screen brightness down.\n\nThe map and audio guides work offline, but the phone still needs battery.")
+B.aJ6=new A.c("App mi\u1ec5n ph\xed, kh\xf4ng thu ti\u1ec1n v\xe0 kh\xf4ng b\xe1n v\xe9. App c\u0169ng kh\xf4ng c\xf3 qu\u1ea3ng c\xe1o.","The app is free. It does not take payments, sell tickets or show ads.")
+B.aJ7=new A.c("B\u1ea1n h\u1ecfi n\u01a1i \u0111ang \u1edf, nhi\u1ec1u nh\xe0 nh\u1eadn gi\u1eb7t ho\u1eb7c cho m\u01b0\u1ee3n m\xe1y gi\u1eb7t. N\u01b0\u1edbc ng\u1ecdt tr\xean \u0111\u1ea3o hi\u1ebfm n\xean c\xf3 th\u1ec3 t\xednh ph\xed.","Ask the place where you stay. Many wash clothes or lend a machine. Fresh water is scarce, so they may charge for it.")
+B.aJh=new A.c("C\xf3 n\u01a1i ch\u1ec9 nh\u1eadn ti\u1ec1n m\u1eb7t, n\xean mang theo \u0111\u1ee7.","Some places only take cash, so bring enough.")
+B.aJp=new A.c("Gi\u1edd t\xe0u c\u1ea7n ki\u1ec3m tra l\u1ea1i v\u1edbi c\u1ea3ng Sa K\u1ef3.","Please check with Sa K\u1ef3 port for ferry times.")
+B.aJr=new A.c("M\xecnh ch\u01b0a c\xf3 gi\u1ea3i ngh\u0129a ch\u1eafc ch\u1eafn cho t\xean L\xfd S\u01a1n. T\xean x\u01b0a d\xe2n gian quen g\u1ecdi l\xe0 C\xf9 Lao R\xe9, t\u1ee9c h\xf2n \u0111\u1ea3o c\xf3 nhi\u1ec1u c\xe2y r\xe9.","I do not have a sure meaning for the name L\xfd S\u01a1n. The old folk name is C\xf9 Lao R\xe9, the island of r\xe9 plants.")
+B.Me=new A.c("C\u1ea7n ki\u1ec3m tra l\u1ea1i v\u1edbi c\u1ea3ng Sa K\u1ef3.","Please check with Sa K\u1ef3 port.")
+B.aJz=new A.c("\u0110\u1eebng b\u1ebb hay mang san h\xf4 v\u1ec1: ph\xe1p lu\u1eadt b\u1ea3o v\u1ec7 san h\xf4, v\xe0 san h\xf4 m\u1ecdc l\u1ea1i r\u1ea5t ch\u1eadm. \u0110\xe1 n\xfai l\u1eeda v\xe0 c\xe1t c\u0169ng n\xean \u0111\u1ec3 l\u1ea1i cho \u0111\u1ea3o.\n\nMu\u1ed1n c\xf3 qu\xe0, b\u1ea1n mua t\u1ecfi, h\xe0nh, rong bi\u1ec3n ho\u1eb7c b\xe1nh \xedt l\xe1 gai.","Do not break or take coral home. It is protected by law and grows back very slowly. Please leave the volcanic rock and sand on the island too.\n\nFor a souvenir, buy garlic, shallots, seaweed or ramie leaf cakes.")
+B.aJB=new A.c("M\xecnh l\xe0 tr\u1ee3 l\xfd t\u1ef1 \u0111\u1ed9ng c\u1ee7a app L\xfd S\u01a1n Go, kh\xf4ng ph\u1ea3i ng\u01b0\u1eddi th\u1eadt. M\xecnh tr\u1ea3 l\u1eddi t\u1eeb d\u1eef li\u1ec7u trong app: l\u1ecbch t\xe0u c\u1ee7a c\u1ea3ng, \u0111i\u1ec3m \u0111\u1ebfn, n\u01a1i \u1edf, qu\xe1n \u0103n, b\u1ea3n \u0111\u1ed3, c\u1ea9m nang, ng\xe0y \xe2m l\u1ecbch, l\u1ec5 h\u1ed9i v\xe0 tin m\u1edbi m\u1ed7i ng\xe0y. C\xe2u n\xe0o app ch\u01b0a c\xf3 th\xec m\xecnh n\xf3i l\xe0 ch\u01b0a c\xf3.","I am the automatic assistant of the L\xfd S\u01a1n Go app, not a real person. I answer from the data in the app: the port schedule, sights, stays, food, the map, the guidebook, festivals and daily news. When the app does not know something, I say so.")
+B.aJO=new A.c("App c\u1ea7n quy\u1ec1n d\xf9ng v\u1ecb tr\xed:\n\n\u2022 M\u1edf B\u1ea3n \u0111\u1ed3, b\u1ea5m n\xfat v\u1ecb tr\xed r\u1ed3i ch\u1ecdn Cho ph\xe9p\n\u2022 \u0110\xe3 l\u1ee1 ch\u1ecdn Kh\xf4ng: v\xe0o c\xe0i \u0111\u1eb7t c\u1ee7a tr\xecnh duy\u1ec7t, t\xecm quy\u1ec1n V\u1ecb tr\xed c\u1ee7a trang n\xe0y v\xe0 b\u1eadt l\u1ea1i\n\u2022 Ra ch\u1ed7 tho\xe1ng v\xe0 ch\u1edd m\u1ed9t l\xe1t, trong nh\xe0 hay hang \u0111\xe1 th\xec \u0111\u1ecbnh v\u1ecb k\xe9m","The app needs permission to use your location:\n\n\u2022 Open the Map, tap the location button and choose Allow\n\u2022 If you chose Block before, open your browser settings, find Location for this site and turn it on\n\u2022 Go outside and wait a moment, GPS is weak indoors and in caves")
+B.aJP=new A.c("ch\u1ed7 thu\xea xe \u0111\u1ea1p","bicycle rental")
+B.aJS=new A.c('T\xean c\u0169 c\u1ee7a L\xfd S\u01a1n l\xe0 C\xf9 Lao R\xe9. "C\xf9 lao" l\xe0 h\xf2n \u0111\u1ea3o. C\xe2y r\xe9 t\u1eebng m\u1ecdc d\xe0y tr\xean \u0111\u1ea3o, v\xe0 c\xf3 m\u1eb7t trong chuy\u1ec7n k\u1ec3 v\u1ec1 nh\u1eefng ng\u01b0\u1eddi Vi\u1ec7t \u0111\u1ea7u ti\xean ra \u0111\xe2y l\u1eadp l\xe0ng.','The old name of L\xfd S\u01a1n is C\xf9 Lao R\xe9. "C\xf9 lao" means island. R\xe9, a plant of the ginger family, once grew thickly here, and it appears in the story of the first Vietnamese settlers.')
+B.aJV=new A.c("\u0110\u1ea3o B\xe9 \u0111ang th\u1eed h\u1ea1n ch\u1ebf t\xfai ni l\xf4ng. B\u1ea1n mang b\xecnh n\u01b0\u1edbc v\xe0 t\xfai v\u1ea3i, r\u1ed3i \u0111em r\xe1c v\u1ec1 \u0110\u1ea3o L\u1edbn b\u1ecf \u0111\xfang ch\u1ed7.","\u0110\u1ea3o B\xe9 is trying to cut down on plastic bags. Bring a water bottle and a cloth bag, and take your trash back to the main island.")
+B.aJZ=new A.c("M\u1ed9t ng\xe0y cho hai ng\u01b0\u1eddi:\n\n\u2022 \u0110\xf3n b\xecnh minh \u1edf H\xf2n M\xf9 Cu\n\u2022 Ch\u1ea1y xe v\xf2ng \u0111\u1ea3o, d\u1eebng \u1edf Hang C\xe2u v\xe0 ru\u1ed9ng t\u1ecfi\n\u2022 Ng\u1eafm ho\xe0ng h\xf4n \u1edf C\u1ed5ng T\xf2 V\xf2, r\u1ed3i \u0103n h\u1ea3i s\u1ea3n\n\nC\xf3 th\xeam m\u1ed9t ng\xe0y th\xec sang \u0110\u1ea3o B\xe9 t\u1eafm bi\u1ec3n, ng\u1ee7 l\u1ea1i m\u1ed9t \u0111\xeam cho y\xean t\u0129nh.","A day for two:\n\n\u2022 Sunrise at H\xf2n M\xf9 Cu\n\u2022 A ride around the island with stops at Hang C\xe2u and the garlic fields\n\u2022 Sunset at T\xf2 V\xf2 Gate, then seafood\n\nWith one more day, cross to \u0110\u1ea3o B\xe9 for a swim and a quiet night.")
+B.aK_=new A.c("ru\u1ed9ng t\u1ecfi","garlic fields")
+B.aKi=new A.c("ti\u1ec1n hi\u1ec1n","founders")
+B.aKk=new A.c("Trang L\u1ecbch t\xe0u c\xf3 ghi s\u1ed1 gh\u1ebf c\xf2n khi c\u1ea3ng \u0111\u01b0a l\xean. Mu\u1ed1n ch\u1eafc th\xec g\u1ecdi c\u1ea3ng.","The ferry page shows the seats left when the port lists them. Call the port to be sure.")
+B.aKl=new A.c("V\xe0o ch\u1ed7 m\xe1t, l\xe0m d\u1ecbu da b\u1eb1ng n\u01b0\u1edbc m\xe1t ho\u1eb7c kh\u0103n \u01b0\u1edbt, u\u1ed1ng nhi\u1ec1u n\u01b0\u1edbc. B\xf4i kem d\u01b0\u1ee1ng \u1ea9m ho\u1eb7c nha \u0111am, \u0111\u1eebng b\xf4i kem \u0111\xe1nh r\u0103ng v\xe0 \u0111\u1eebng l\xe0m v\u1ee1 ch\u1ed7 ph\u1ed3ng.\n\nPh\u1ed3ng nhi\u1ec1u, s\u1ed1t, ch\xf3ng m\u1eb7t th\xec t\u1edbi Trung t\xe2m Y t\u1ebf.","Get into the shade, cool the skin with water or a wet towel, and drink plenty. Use a moisturiser or aloe, and do not break the blisters.\n\nIf you have many blisters, a fever or feel dizzy, go to the Medical Center.")
+B.aKs=new A.c("\u0111\u1eb7c khu L\xfd S\u01a1n","L\xfd S\u01a1n special zone")
+B.aKx=new A.c("\u0110\u01b0\u1ee3c, nh\u01b0ng \u0111\u1ee9ng tr\xean \u0111\u01b0\u1eddng ho\u1eb7c b\u1edd ru\u1ed9ng. \u0110\u1eebng gi\u1eabm l\xean lu\u1ed1ng t\u1ecfi, \u0111\u1eebng nh\u1ed5 t\u1ecfi. Mu\u1ed1n v\xe0o ru\u1ed9ng th\xec xin ph\xe9p ng\u01b0\u1eddi \u0111ang l\xe0m.","Yes, from the road or the edge of the field. Do not step on the rows or pull up garlic. Ask the farmer before you walk in.")
+B.aKA=new A.c("gi\xe1 t\u1ecfi, h\xe0nh v\xe0 \u0111\u1eb7c s\u1ea3n h\xf4m nay","today's prices of garlic and other local products")
+B.aKE=new A.c("Hang C\xf2 \u1edf b\u1edd nam \u0110\u1ea3o L\u1edbn, th\xf4n T\xe2y An H\u1ea3i, g\u1ea7n \u0111\xe1 B\xe0n Th\u1ea1ch.\n\nChuy\u1ec7n k\u1ec3 ng\xe0y x\u01b0a hai l\xe0ng An V\u0129nh v\xe0 An H\u1ea3i \u0111ua ghe \u0111\u1ec3 chia ranh. M\u1ed9t b\xean \u0111i t\u1eeb Hang C\xf2, m\u1ed9t b\xean \u0111i t\u1eeb gi\u1ebfng X\xf3 La, g\u1eb7p nhau \u1edf \u0111\xe2u th\xec l\u1ea5y \u0111\xf3 l\xe0m ranh.","Hang C\xf2 is a cave on the south shore of the main island, in T\xe2y An H\u1ea3i hamlet.\n\nIn a local story, the two villages set their border with a boat race. One side left from Hang C\xf2, the other from X\xf3 La well, and the border was where they met.")
+B.aKH=new A.c("M\xf9a r\xeau xanh t\u1eeb kho\u1ea3ng cu\u1ed1i th\xe1ng 12 \u0111\u1ebfn th\xe1ng 4. \u0110\u1eb9p nh\u1ea5t l\xe0 \u1edf Hang C\xe2u, l\xfac n\u01b0\u1edbc r\xfat v\xe0 n\u1eafng s\u1edbm.\n\nR\xeau r\u1ea5t tr\u01a1n: mang gi\xe0y b\xe1m t\u1ed1t, \u0111i s\xe1t b\u1edd, \u0111\u1eebng quay l\u01b0ng ra bi\u1ec3n khi ch\u1ee5p \u1ea3nh.","The green moss season runs from about late December to April. Hang C\xe2u is the best place, at low tide in the early sun.\n\nMoss is very slippery. Wear shoes with a good grip, stay close to the shore and never turn your back to the sea for a photo.")
+B.aKO=new A.c("L\xfd S\u01a1n c\xe1ch c\u1ea3ng Sa K\u1ef3 kho\u1ea3ng 15 h\u1ea3i l\xfd, g\u1ea7n 28 km. Kh\xe1ch \u0111i t\xe0u cao t\u1ed1c t\u1eeb c\u1ea3ng n\xe0y ra \u0111\u1ea3o.","L\xfd S\u01a1n is about 15 nautical miles, almost 28 km, from Sa K\u1ef3 port. Visitors take the speedboat from there.")
+B.aKP=new A.c("M\xecnh ch\u1ea1y ngay tr\xean m\xe1y b\u1ea1n, c\xe2u h\u1ecfi kh\xf4ng g\u1eedi \u0111i \u0111\xe2u.","I run on your phone. Your questions are not sent anywhere.")
+B.aKU=new A.c('M\u1edf tab C\xe1 nh\xe2n, b\u1ea5m v\xe0o t\xean c\u1ee7a b\u1ea1n, r\u1ed3i b\u1ea5m "Xo\xe1 t\xe0i kho\u1ea3n". B\u1ea3n sao tr\xean m\xe1y ch\u1ee7 b\u1ecb xo\xe1, d\u1eef li\u1ec7u tr\xean m\xe1y n\xe0y v\u1eabn c\xf2n.','Open the Profile tab, tap your name, then tap "Delete account". The copy on the server is removed, and the data on this phone stays.')
+B.aKT=new A.c("qu\xe1n chay","vegetarian restaurants")
+B.aL6=new A.c("Ch\xf9a Hang l\xe0 ng\xf4i ch\xf9a n\u1ed5i ti\u1ebfng nh\u1ea5t \u0111\u1ea3o, ph\u1ea7n th\u1edd n\u1eb1m trong hang \u0111\xe1, tr\u01b0\u1edbc m\u1eb7t l\xe0 bi\u1ec3n. Ch\xf9a \u0110\u1ee5c n\u1eb1m l\u01b0ng ch\u1eebng v\xe1ch n\xfai Gi\u1ebfng Ti\u1ec1n, nh\xecn th\u1eb3ng ra bi\u1ec3n.\n\nM\u1eb7c k\xedn \u0111\xe1o v\xe0 gi\u1eef y\xean l\u1eb7ng khi v\xe0o.","Ch\xf9a Hang is the best known, with its shrine inside a cave facing the sea. Ch\xf9a \u0110\u1ee5c sits halfway up the cliff of Gi\u1ebfng Ti\u1ec1n and looks straight out to sea.\n\nDress modestly and keep quiet inside.")
+B.aL5=new A.c("Xem nh\xe3n tr\u01b0\u1edbc: t\u1ecfi L\xfd S\u01a1n c\xf3 nh\xe3n hi\u1ec7u t\u1eadp th\u1ec3 (2009) v\xe0 ch\u1ec9 d\u1eabn \u0111\u1ecba l\xfd (2020). Ch\u1ecdn h\xe0ng ghi r\xf5 t\xean, \u0111\u1ecba ch\u1ec9 n\u01a1i b\xe1n v\xe0 c\xf3 m\xe3 tra ngu\u1ed3n g\u1ed1c.\n\nT\u1ecfi L\xfd S\u01a1n c\u1ee7 nh\u1ecf v\u1eeba, v\u1ecf m\u1ecfng v\xe0 tr\u1eafng, cay d\u1ecbu, th\u01a1m nh\u1eb9. Nh\xecn b\u1eb1ng m\u1eaft th\xec kh\xf3 ch\u1eafc ch\u1eafn, n\xean h\u1ecfi ng\u01b0\u1eddi b\xe1n t\u1ecfi tr\u1ed3ng \u1edf \u0111\xe2u.","Check the label first. L\xfd S\u01a1n garlic has a protected trademark (2009) and geographical indication (2020). Choose packs with the name and address of the seller and a code to check the origin.\n\nL\xfd S\u01a1n garlic has small to medium bulbs, thin white skin and a mild taste. It is hard to be sure by looking, so ask where it was grown.")
+B.aLd=new A.c("App ch\u01b0a c\xf3 thanh to\xe1n. B\u1ea1n tr\u1ea3 ti\u1ec1n th\u1eb3ng cho c\u01a1 s\u1edf, v\xe0 mua v\xe9 t\xe0u \u1edf ph\xf2ng v\xe9 ho\u1eb7c cangsaky.com.vn.","The app does not take payments yet. Pay the business directly, and buy ferry tickets at the ticket office or on cangsaky.com.vn.")
+B.aLf=new A.c("M\xf3n thay \u0111\u1ed5i theo m\xf9a, n\xean g\u1ecdi h\u1ecfi tr\u01b0\u1edbc.","Dishes change with the season, so call first.")
+B.aLm=new A.c("Tr\xean \u0111\u1ea3o tr\u1ea3 b\u1eb1ng ti\u1ec1n Vi\u1ec7t. M\xecnh ch\u01b0a c\xf3 \u0111\u1ecba ch\u1ec9 \u0111\u1ed5i ngo\u1ea1i t\u1ec7 n\xe0o \u1edf \u0111\u1ea3o, n\xean \u0111\u1ed5i \u1edf ng\xe2n h\xe0ng trong \u0111\u1ea5t li\u1ec1n tr\u01b0\u1edbc khi ra.","You pay in Vietnamese \u0111\u1ed3ng here. I have no money exchange listed on the island, so change money at a bank on the mainland first. Bring enough cash in small notes.")
+B.aLq=new A.c("C\xe1c tri\u1ec1n \u0111\u1ed3i \u1edf L\xfd S\u01a1n c\xf3 ru\u1ed9ng b\u1eadc thang, b\u1edd x\u1ebfp b\u1eb1ng \u0111\xe1 n\xfai l\u1eeda. C\xf3 \u0111o\u1ea1n cao h\u01a1n 1,5 m v\xe0 d\xe0i h\xe0ng tr\u0103m m\xe9t. B\u1edd \u0111\xe1 gi\u1eef \u0111\u1ea5t khi m\u01b0a l\u1edbn v\xe0 ch\u1eafn gi\xf3 cho h\xe0nh, t\u1ecfi.\n\nB\u1ea1n \u0111\u1ee9ng ng\u1eafm t\u1eeb \u0111\u01b0\u1eddng, \u0111\u1eebng tr\xe8o l\xean b\u1edd \u0111\xe1 k\u1ebbo \u0111\xe1 l\u1edf.","The slopes of L\xfd S\u01a1n have terraced fields with walls of stacked volcanic rock. Some are over 1.5 m high and run for hundreds of metres. They hold the soil in heavy rain and shelter the garlic from the wind.\n\nEnjoy them from the road. Do not climb on the walls, the stones are loose.")
+B.aLr=new A.c("C\xe1c qu\xe1n h\u1ea3i s\u1ea3n th\u01b0\u1eddng c\xf3 bia. App ch\u01b0a c\xf3 gi\xe1, b\u1ea1n xem b\u1ea3ng gi\xe1 \u1edf qu\xe1n.\n\n\u0110\xe3 u\u1ed1ng th\xec \u0111\u1eebng ch\u1ea1y xe v\xe0 \u0111\u1eebng xu\u1ed1ng bi\u1ec3n. \u0110\u01b0\u1eddng \u0111\u1ea3o t\u1ed1i v\xe0 h\u1eb9p, nh\u1edd xe \xf4m ch\u1edf v\u1ec1.","Seafood restaurants usually have beer. The app has no prices, so look at the price list.\n\nDo not ride or swim after drinking. The roads are dark and narrow, so take a motorbike taxi back.")
+B.v3=new A.c("\u0110\u1ea3o B\xe9","\u0110\u1ea3o B\xe9")
+B.aLu=new A.c("B\u1ea1n h\u1ecfi b\xe1c s\u0129 tr\u01b0\u1edbc khi \u0111i, v\xec t\xe0u cao t\u1ed1c l\u1eafc khi c\xf3 s\xf3ng.\n\n\u2022 Ch\u1ecdn ng\xe0y bi\u1ec3n \xeam, ng\u1ed3i gi\u1eefa t\xe0u\n\u2022 B\xe1o nh\xe2n vi\xean tr\xean t\xe0u \u0111\u1ec3 \u0111\u01b0\u1ee3c gi\xfap khi l\xean xu\u1ed1ng\n\u2022 Kh\xf4ng t\u1ef1 u\u1ed1ng thu\u1ed1c ch\u1ed1ng say khi ch\u01b0a h\u1ecfi b\xe1c s\u0129, d\u01b0\u1ee3c s\u0129\n\nM\xecnh ch\u01b0a c\xf3 quy \u0111\u1ecbnh ri\xeang c\u1ee7a t\xe0u cho tr\u01b0\u1eddng h\u1ee3p n\xe0y, b\u1ea1n g\u1ecdi c\u1ea3ng h\u1ecfi th\xeam.","Ask your doctor before you travel, because the speedboat rocks in the waves.\n\n\u2022 Choose a calm day and sit in the middle\n\u2022 Tell the crew so they can help you on and off\n\u2022 Do not take seasickness medicine without asking a doctor or pharmacist\n\nI do not have the boat rules for this case, so call the port to ask.")
+B.aLw=new A.c("M\xf9a cua theo b\xe1o VnEconomy, m\u1ed7i n\u0103m c\xf3 th\u1ec3 kh\xe1c.","The season is from VnEconomy and can change each year.")
+B.aLz=new A.c("C\xf3 l\u1ea7n. M\u01b0a l\u1edbn t\u1eeb chi\u1ec1u 25 \u0111\u1ebfn s\xe1ng 26/11/2026 l\xe0m nhi\u1ec1u khu tr\xean \u0111\u1ea3o ng\u1eadp, c\xf3 n\u01a1i 0,7 \u0111\u1ebfn 1,5 m, nh\u1ea5t l\xe0 \u1edf An H\u1ea3i. N\u01b0\u1edbc l\xean r\u1ea5t nhanh.\n\nG\u1eb7p m\u01b0a l\u1edbn: \u1edf trong nh\xe0, kh\xf4ng ch\u1ea1y xe qua ch\u1ed7 n\u01b0\u1edbc ch\u1ea3y xi\u1ebft, v\xe0 tr\xe1nh xa v\xe1ch n\xfai.","It has happened. Heavy rain on 25 and 26 November 2026 flooded parts of the island, 0.7 to 1.5 m deep in places, mostly in An H\u1ea3i. The water rose fast.\n\nIn heavy rain, stay inside, do not ride through fast water, and keep away from cliffs.")
+B.aLA=new A.c("L\xfd S\u01a1n c\xf2n 24 nh\xe0 c\u1ed5, tu\u1ed5i t\u1eeb 150 \u0111\u1ebfn 200 n\u0103m, khung b\u1eb1ng g\u1ed7.\n\n\u0110\xe2y l\xe0 nh\xe0 ng\u01b0\u1eddi d\xe2n \u0111ang \u1edf. M\xecnh ch\u01b0a bi\u1ebft nh\xe0 n\xe0o m\u1edf c\u1eeda \u0111\xf3n kh\xe1ch, n\xean b\u1ea1n nh\u1edd n\u01a1i \u0111ang \u1edf h\u1ecfi gi\xfap tr\u01b0\u1edbc khi v\xe0o.","L\xfd S\u01a1n still has 24 old wooden houses, 150 to 200 years old.\n\nFamilies live in them. I do not know which ones welcome visitors, so ask the place where you stay to check first.")
+B.aLJ=new A.c("C\xf3. L\xfd S\u01a1n n\u1eb1m gi\u1eefa bi\u1ec3n mi\u1ec1n Trung n\xean c\xf3 n\u0103m b\u1ecb b\xe3o, th\u01b0\u1eddng v\xe0o c\xe1c th\xe1ng cu\u1ed1i n\u0103m. Khi c\xf3 tin b\xe3o th\xec t\xe0u ngh\u1ec9 t\u1eeb tr\u01b0\u1edbc.\n\n\u0110\u1eebng ra \u0111\u1ea3o khi \u0111\xe3 c\xf3 tin b\xe3o. N\u1ebfu \u0111ang \u1edf \u0111\u1ea3o, h\xe3y v\u1ec1 s\u1edbm ho\u1eb7c \u1edf l\u1ea1i n\u01a1i ch\u1eafc ch\u1eafn v\xe0 l\xe0m theo h\u01b0\u1edbng d\u1eabn c\u1ee7a \u0111\u1ecba ph\u01b0\u01a1ng.","Yes. L\xfd S\u01a1n is off central Vietnam, so some years bring typhoons, mostly late in the year. Ferries stop before one arrives.\n\nDo not travel here when a typhoon is forecast. If you are already on the island, leave early, or stay in a solid building and follow local instructions.")
+B.aLK=new A.c(y.O,"Yes. You need a licence that is valid in Vietnam for that kind of bike, and a helmet.")
+B.aLN=new A.c("V\xe0i \u0111i\u1ec1u n\xean tr\xe1nh tr\xean \u0111\u1ea3o:\n\n\u2022 Leo l\xean C\u1ed5ng T\xf2 V\xf2, \u0111\xe3 c\u1ea5m t\u1eeb 15/4/2026\n\u2022 Gi\u1eabm v\xe0o ru\u1ed9ng t\u1ecfi, tr\xe8o l\xean b\u1edd \u0111\xe1\n\u2022 B\u1ebb san h\xf4, x\u1ea3 r\xe1c, x\u1ea3 n\u01b0\u1edbc ng\u1ecdt ph\xed\n\u2022 N\xf3i to, m\u1eb7c h\u1edf trong \u0111\xecnh ch\xf9a\n\u2022 T\u1eafm \u1edf ch\u1ed7 v\u1eafng, \u0111\u1ee9ng s\xe1t m\xe9p \u0111\xe1 khi c\xf3 s\xf3ng\n\u2022 Bay flycam khi ch\u01b0a h\u1ecfi Bi\xean ph\xf2ng","A few things to avoid:\n\n\u2022 Climbing T\xf2 V\xf2 Gate, banned since 15 April 2026\n\u2022 Stepping into garlic fields or climbing on stone walls\n\u2022 Breaking coral, littering or wasting fresh water\n\u2022 Loud voices or revealing clothes in temples\n\u2022 Swimming where nobody else does, or standing at the rock edge in waves\n\u2022 Flying a drone before you ask the border guard")
+B.aLO=new A.c("M\u1ed7i n\u01a1i m\u1ed9t gi\u1edd. Nhi\u1ec1u ch\u1ed7 \u1edf Vi\u1ec7t Nam nh\u1eadn ph\xf2ng t\u1eeb 14 gi\u1edd v\xe0 tr\u1ea3 tr\u01b0\u1edbc 12 gi\u1edd, n\xean b\u1ea1n g\u1ecdi h\u1ecfi n\u01a1i m\xecnh \u0111\u1eb7t.\n\nT\u1edbi s\u1edbm ho\u1eb7c v\u1ec1 chuy\u1ebfn chi\u1ec1u th\xec h\u1ecfi g\u1eedi h\xe0nh l\xfd. Nh\xe0 \xedt kh\xe1ch th\u01b0\u1eddng cho nh\u1eadn ph\xf2ng s\u1edbm.","Every place is different. Many stays in Vietnam check in from 2 pm and check out by noon, so call the one you booked.\n\nIf you arrive early or take an afternoon ferry, ask to leave your bags. Small homestays are often flexible.")
+B.aLY=new A.c("Ch\u1ec9 v\xe0o m\xf3n kh\xe1ch kh\xe1c \u0111ang \u0103n, ho\u1eb7c d\xf9ng \u1ee9ng d\u1ee5ng d\u1ecbch \u0111\u1ec3 ch\u1ee5p th\u1ef1c \u0111\u01a1n.","Use a translation app to take a photo of the menu, or point at a dish. Ask the price before you order.")
+B.aM6=new A.c("N\u0103m 2025, L\xfd S\u01a1n \u0111\xf3n h\u01a1n 171.000 l\u01b0\u1ee3t kh\xe1ch. B\u1ea3y th\xe1ng \u0111\u1ea7u n\u0103m 2026 \u0111\xf3n kho\u1ea3ng 131.000 l\u01b0\u1ee3t.","L\xfd S\u01a1n had over 171,000 visitors in 2025, and about 131,000 in the first seven months of 2026.")
+B.aM7=new A.c("\u1ede L\u0103ng Ch\xe1nh, ng\u01b0 d\xe2n l\xe0m l\u1ec5 xu\u1ed1ng ngh\u1ec1 \u0111\u1ea7u m\xf9a bi\u1ec3n v\xe0 l\u1ec5 t\u1ea1 \u01a1n cu\u1ed1i m\xf9a, c\u1ea7u cho chuy\u1ebfn \u0111i b\xecnh an. Ng\xe0y l\u1ec5 do v\u1ea1n ch\xe0i ch\u1ecdn m\u1ed7i n\u0103m.\n\nM\xecnh ch\u01b0a c\xf3 ng\xe0y c\u1ee5 th\u1ec3. Mu\u1ed1n d\u1ef1, b\u1ea1n h\u1ecfi n\u01a1i \u0111ang \u1edf ho\u1eb7c ng\u01b0\u1eddi tr\xf4ng l\u0103ng.","At L\u0103ng Ch\xe1nh, fishermen hold a ceremony when the season opens and another to give thanks when it ends. They choose the days each year.\n\nI do not have the exact dates yet. Ask the place where you stay or the keeper of the temple.")
+B.aM9=new A.c("Th\u1ec9nh tho\u1ea3ng th\u1ea5y. S\xe1ng 17/8/2026 c\xf3 \u0111\xe0n c\xe1 heo h\u01a1n 10 con b\u01a1i g\u1ea7n c\u1ea3ng B\u1ebfn \u0110\xecnh, kh\xe1ch tr\xean t\xe0u cao t\u1ed1c nh\xecn th\u1ea5y. Kh\xf4ng c\xf3 tour xem c\xe1 heo, g\u1eb7p \u0111\u01b0\u1ee3c l\xe0 may m\u1eafn.\n\nMu\u1ed1n xem b\u1ed9 x\u01b0\u01a1ng c\xe1 voi th\u1eadt th\xec t\u1edbi L\u0103ng T\xe2n.","Sometimes. On 17 August 2026 more than ten dolphins swam near B\u1ebfn \u0110\xecnh port, and ferry passengers saw them. There is no dolphin tour, it is a matter of luck.\n\nTo see real whale skeletons, visit L\u0103ng T\xe2n.")
+B.aMf=new A.c("L\xfd S\u01a1n l\xe0 \u0111\u1ea3o ti\u1ec1n ti\xeau, n\xean \u0111\u1eebng bay khi ch\u01b0a h\u1ecfi. B\u1ea1n g\u1ecdi \u0110\u1ed3n Bi\xean ph\xf2ng 0255 3867 233.","L\xfd S\u01a1n is an outpost island, so do not fly before you ask. Call the border guard at 0255 3867 233.")
+B.aMk=new A.c("Kh\xf4ng u\u1ed1ng th\u1eb3ng n\u01b0\u1edbc m\xe1y hay n\u01b0\u1edbc gi\u1ebfng. D\xf9ng n\u01b0\u1edbc \u0111\xf3ng chai ho\u1eb7c n\u01b0\u1edbc \u0111un s\xf4i. Nhi\u1ec1u n\u01a1i \u1edf c\xf3 b\xecnh n\u01b0\u1edbc cho kh\xe1ch, b\u1ea1n h\u1ecfi \u0111\u1ec3 \u0111\u1ee1 d\xf9ng chai nh\u1ef1a.","Do not drink water from the tap or a well. Use bottled or boiled water. Many stays have a water dispenser, so ask and save a plastic bottle.")
+B.aMl=new A.c("Bi\u1ec3n \u0111\u1ed9ng th\xec t\xe0u v\xe0 ca n\xf4 ngh\u1ec9. Th\u1ea5y s\xf3ng l\u1edbn th\xec \u0111\u1eebng c\u1ed1 \u0111i.","Ferries and boats stop when the sea is rough. Do not push to go if the waves are big.")
+B.aMq=new A.c("tr\xean t\xe0u c\xf3 nh\xe0 v\u1ec7 sinh, Wi-Fi, \u0111\u1ed3 \u0103n hay kh\xf4ng","toilets, Wi-Fi or food on the ferry")
+B.aMs=new A.c("Hang C\xf2","Hang C\xf2")
+B.aMw=new A.c("Hai \u0111\u1ea3o h\u1ee3p hai ki\u1ec3u \u0111i:\n\n\u2022 \u0110\u1ea3o L\u1edbn: n\xfai l\u1eeda, C\u1ed5ng T\xf2 V\xf2, ch\xf9a, \u0111\xecnh, ru\u1ed9ng t\u1ecfi, nhi\u1ec1u ch\u1ed7 \u0103n \u1edf\n\u2022 \u0110\u1ea3o B\xe9: bi\u1ec3n trong, t\u1eafm v\xe0 l\u1eb7n ng\u1eafm san h\xf4, y\xean t\u0129nh, \xedt d\u1ecbch v\u1ee5\n\nC\xf3 m\u1ed9t ng\xe0y th\xec \u1edf \u0110\u1ea3o L\u1edbn. C\xf3 t\u1eeb hai ng\xe0y v\xe0 bi\u1ec3n \xeam th\xec th\xeam \u0110\u1ea3o B\xe9.","The two islands suit different trips:\n\n\u2022 Main island: volcanoes, T\xf2 V\xf2 Gate, temples, garlic fields, most places to eat and stay\n\u2022 \u0110\u1ea3o B\xe9: clear water, swimming and snorkeling, quiet, few services\n\nWith one day, stay on the main island. With two days or more and a calm sea, add \u0110\u1ea3o B\xe9.")
+B.aMA=new A.c("C\u1ea3ng cho t\xe0u ngh\u1ec9 th\xec b\u1ea1n g\u1ecdi ho\u1eb7c t\u1edbi ph\xf2ng v\xe9 h\u1ecfi c\xe1ch tr\u1ea3 v\xe9, \u0111\u1ed5i chuy\u1ebfn. Gi\u1eef v\xe9 v\xe0 gi\u1ea5y t\u1edd \u0111\xe3 d\xf9ng khi mua.\n\nM\xecnh ch\u01b0a c\xf3 quy \u0111\u1ecbnh ho\xe0n ti\u1ec1n ri\xeang cho l\xfac t\xe0u ngh\u1ec9. B\xe1o lu\xf4n cho n\u01a1i \u1edf \u0111\u1ec3 \u0111\u1ed5i ng\xe0y ho\u1eb7c \u1edf th\xeam.","If the port stops the ferries, call or go to the ticket office and ask about a refund or another sailing. Keep the ticket and the ID you used.\n\nI do not have the exact refund rule for that case. Tell your stay as well, so that you can move the date or stay longer.")
+B.aMM=new A.c("App gi\xfap b\u1ea1n t\xecm v\xe0 g\u1ecdi th\u1eb3ng cho c\u01a1 s\u1edf, ch\u01b0a gi\u1eef ch\u1ed7 h\u1ed9.\n\n\u2022 M\u1edf m\u1ee5c Ch\u1ed7 \u1edf, \u0102n u\u1ed1ng, Tour ho\u1eb7c Di chuy\u1ec3n, ch\u1ecdn m\u1ed9t n\u01a1i\n\u2022 B\u1ea5m G\u1ecdi \u0111i\u1ec7n ho\u1eb7c Nh\u1eafn Zalo \u0111\u1ec3 h\u1ecfi gi\xe1 v\xe0 gi\u1eef ch\u1ed7","The app helps you find a place and contact it directly. It does not book for you yet.\n\n\u2022 Open Stays, Dining, Tours or Transport and choose a place\n\u2022 Tap Call or Chat on Zalo to ask the price and book")
+B.aMS=new A.c("N\u1eeda ng\xe0y l\xe0 \u0111\u1ee7 \u0111\u1ec3 \u0111i B\xe3i Hang, B\xe3i Sau v\xe0 t\u1eafm bi\u1ec3n tr\xean \u0110\u1ea3o B\xe9. N\xean \u0111i bu\u1ed5i s\xe1ng, s\xf3ng th\u01b0\u1eddng \xeam h\u01a1n. Mu\u1ed1n y\xean t\u0129nh th\xec ng\u1ee7 l\u1ea1i m\u1ed9t \u0111\xeam.","Half a day is enough for B\xe3i Hang, B\xe3i Sau and a swim on \u0110\u1ea3o B\xe9. Go in the morning, when the sea is usually calmer. For peace and quiet, stay one night.")
+B.aMU=new A.c("ph\xf2ng ng\u1ee7 t\u1eadp th\u1ec3","dorm beds")
+B.Mf=new A.c("t\u1ecfi","garlic")
+B.aNc=new A.c("Ch\u1ec9 \u0111\u1ec3 tham kh\u1ea3o. C\u1ea7n ki\u1ec3m tra l\u1ea1i v\u1edbi c\u1ea3ng Sa K\u1ef3.","Only a guide. Please check with Sa K\u1ef3 port.")
+B.aNd=new A.c("N\xfai l\u1eeda t\u1ea1o n\xean c\u1ea3 h\xf2n \u0111\u1ea3o, kho\u1ea3ng 1 tri\u1ec7u n\u0103m tr\u01b0\u1edbc. Tr\xean \u0110\u1ea3o L\u1edbn c\xf3 n\u0103m n\xfai l\u1eeda: Th\u1edbi L\u1edbi (169 m, cao nh\u1ea5t), H\xf2n S\u1ecfi, H\xf2n Tai, Gi\u1ebfng Ti\u1ec1n v\xe0 H\xf2n Vung. \u0110\u1ea3o B\xe9 c\xf3 th\xeam ba mi\u1ec7ng n\xfai l\u1eeda.","Volcanoes built the whole island about 1 million years ago. The main island has five: Th\u1edbi L\u1edbi (169 m, the highest), H\xf2n S\u1ecfi, H\xf2n Tai, Gi\u1ebfng Ti\u1ec1n and H\xf2n Vung. \u0110\u1ea3o B\xe9 has three more craters.")
+B.aNf=new A.c("B\xe0 con s\u1ed1ng ch\u1ee7 y\u1ebfu b\u1eb1ng ngh\u1ec1 bi\u1ec3n v\xe0 tr\u1ed3ng h\xe0nh, t\u1ecfi. \u1ede L\u0103ng Ch\xe1nh, ng\u01b0 d\xe2n v\u1eabn l\xe0m l\u1ec5 xu\u1ed1ng ngh\u1ec1 \u0111\u1ea7u m\xf9a v\xe0 l\u1ec5 t\u1ea1 \u01a1n cu\u1ed1i m\xf9a.","People on the island mostly fish and grow shallots and garlic. At L\u0103ng Ch\xe1nh, fishermen still hold a ceremony when the season opens and another to give thanks when it ends.")
+B.aNh=new A.c("gi\xe1 h\u1ea3i s\u1ea3n theo kg","seafood prices per kilo")
+B.aNk=new A.c("T\u1eeb ng\xe0y 1/7/2025, L\xfd S\u01a1n l\xe0 \u0111\u1eb7c khu c\u1ee7a t\u1ec9nh Qu\u1ea3ng Ng\xe3i. Kh\xf4ng c\xf2n huy\u1ec7n L\xfd S\u01a1n. C\xe1c x\xe3 An V\u0129nh, An H\u1ea3i, An B\xecnh \u0111\xe3 gi\u1ea3i th\u1ec3 t\u1eeb n\u0103m 2020.\n\nNg\u01b0\u1eddi d\xe2n v\u1eabn quen g\u1ecdi An V\u0129nh, An H\u1ea3i, \u0110\u1ea3o B\xe9, n\xean h\u1ecfi \u0111\u01b0\u1eddng b\u1eb1ng c\xe1c t\xean n\xe0y l\xe0 \u0111\u01b0\u1ee3c.","Since 1 July 2025 L\xfd S\u01a1n is a special zone of Qu\u1ea3ng Ng\xe3i province. It is no longer a district. The communes An V\u0129nh, An H\u1ea3i and An B\xecnh were dissolved in 2020.\n\nPeople still use those names, so you can use them to ask the way.")
+B.aNn=new A.c("Gi\xe1 \u0111\u1ed5i theo ng\xe0y v\xe0 theo m\xf9a. H\xe3y h\u1ecfi gi\xe1 tr\u01b0\u1edbc khi g\u1ecdi m\xf3n, nh\u1ea5t l\xe0 t\xf4m h\xf9m, m\u1ef1c, \u1ed1c b\xe1n theo kg, v\xe0 c\xe2n tr\u01b0\u1edbc m\u1eb7t.","Prices change with the day and season. Ask the price before you order, above all for lobster, squid and sea snails sold by the kilo, and have it weighed in front of you.")
+B.aNs=new A.c("M\u1ed9 gi\xf3 l\xe0 ng\xf4i m\u1ed9 kh\xf4ng c\xf3 thi h\xe0i. Khi ng\u01b0\u1eddi l\xednh \u0111i Ho\xe0ng Sa m\u1ea5t ngo\xe0i bi\u1ec3n, gia \u0111\xecnh n\u1eb7n h\xecnh nh\xe2n b\u1eb1ng \u0111\u1ea5t s\xe9t \u0111\u1ec3 g\u1ecdi h\u1ed3n v\u1ec1, r\u1ed3i ch\xf4n thay cho ng\u01b0\u1eddi \u0111\xe3 khu\u1ea5t. \u1ede \xc2m Linh T\u1ef1 c\xf3 m\u1ed9 l\xednh Ho\xe0ng Sa.","A wind tomb is a grave without a body. When a Ho\xe0ng Sa sailor was lost at sea, the family made a clay figure to call the soul home and buried it instead. There are graves of Ho\xe0ng Sa sailors at \xc2m Linh T\u1ef1.")
+B.aNF=new A.c("T\u1ecfi v\xe0 \u0111\u1eb7c s\u1ea3n c\xf3 b\xe1n \u1edf ch\u1ee3 An V\u0129nh, g\u1ea7n b\u01b0u \u0111i\u1ec7n, v\xe0 \u1edf nhi\u1ec1u nh\xe0 d\xe2n tr\u1ed3ng t\u1ecfi. App ch\u01b0a c\xf3 c\u1eeda h\xe0ng n\xe0o \u0111\xe3 x\xe1c minh.\n\n\u2022 Ch\u1ecdn h\xe0ng ghi r\xf5 t\xean, \u0111\u1ecba ch\u1ec9 n\u01a1i b\xe1n v\xe0 c\xf3 m\xe3 tra ngu\u1ed3n g\u1ed1c\n\u2022 H\u1ecfi gi\xe1 theo kg v\xe0 c\xe2n tr\u01b0\u1edbc m\u1eb7t","You can buy garlic and local products at the market in An V\u0129nh, near the post office, and from many garlic growers. The app has no verified shop yet.\n\n\u2022 Choose packs with the name and address of the seller and a code to check where it comes from\n\u2022 Ask the price per kilo and have it weighed in front of you")
+B.aNI=new A.c("Ph\xed c\xf3 th\u1ec3 thay \u0111\u1ed5i, h\u1ecfi l\u1ea1i khi t\u1edbi n\u01a1i.","Fees can change, so ask when you arrive.")
+B.aNR=new A.c("C\u1ea3 \u0111\u1eb7c khu c\xf3 kho\u1ea3ng:\n\n\u2022 120 c\u01a1 s\u1edf l\u01b0u tr\xfa\n\u2022 H\u01a1n 20 nh\xe0 h\xe0ng, qu\xe1n \u0103n\n\u2022 7 t\xe0u cao t\u1ed1c v\xe0 11 ca n\xf4\n\u2022 G\u1ea7n 100 xe ch\u1edf kh\xe1ch\n\nApp m\u1edbi c\xf3 m\u1ed9t ph\u1ea7n trong s\u1ed1 n\xe0y.","The whole island has about:\n\n\u2022 120 places to stay\n\u2022 Over 20 restaurants\n\u2022 7 speedboat ferries and 11 small speedboats\n\u2022 Nearly 100 passenger vehicles\n\nThe app lists only some of them so far.")
+B.aNZ=new A.c("tour","tour")
+B.aO5=new A.c("Gi\xe1 b\xe1n theo kg v\xe0 \u0111\u1ed5i t\u1eebng ng\xe0y. B\u1ea1n h\u1ecfi gi\xe1 tr\u01b0\u1edbc khi g\u1ecdi m\xf3n, v\xe0 c\xe2n tr\u01b0\u1edbc m\u1eb7t.","They are sold by the kilo and change every day. Ask before you order and have it weighed in front of you.")
+B.aOa=new A.c("T\xe0u cao t\u1ed1c ch\u1ec9 ghi quy \u0111\u1ecbnh cho kh\xe1ch v\xe0 h\xe0nh l\xfd. B\u1ea1n g\u1ecdi c\u1ea3ng Sa K\u1ef3 0255 3626 431, ho\u1eb7c g\u1eedi xe \u1edf c\u1ea3ng r\u1ed3i thu\xea xe tr\xean \u0111\u1ea3o.","The port only lists rules for passengers and luggage. Call Sa K\u1ef3 port at 0255 3626 431, or park at the port and rent a motorbike on the island.")
+B.aOd=new A.c("N\u01a1i b\u1ea1n \u1edf s\u1ebd khai b\xe1o l\u01b0u tr\xfa v\u1edbi c\xf4ng an. B\u1ea1n ch\u1ec9 c\u1ea7n \u0111\u01b0a c\u0103n c\u01b0\u1edbc ho\u1eb7c h\u1ed9 chi\u1ebfu khi nh\u1eadn ph\xf2ng.\n\n\u1ede nh\xe0 ng\u01b0\u1eddi quen th\xec nh\u1edd ch\u1ee7 nh\xe0 khai b\xe1o, ho\u1eb7c h\u1ecfi C\xf4ng an L\xfd S\u01a1n.","The place where you stay reports your stay to the police. You only need to show your passport or ID when you check in.\n\nIf you stay with friends, ask the owner of the house to report it, or ask L\xfd S\u01a1n police.")
+B.aOe=new A.c("App ch\u01b0a \u0111\u1ebfm kh\xe1ch \u1edf t\u1eebng n\u01a1i. Mu\u1ed1n v\u1eafng th\xec \u0111i s\u1edbm tr\u01b0\u1edbc 7 gi\u1edd ho\u1eb7c ng\xe0y th\u01b0\u1eddng, v\xe0 ch\u1ecdn n\u01a1i \xedt t\xean tu\u1ed5i h\u01a1n nh\u01b0 Gi\u1ebfng X\xf3 La, khu di t\xedch Su\u1ed1i Ch\xecnh, B\xe3i Sau tr\xean \u0110\u1ea3o B\xe9.\n\nCh\u1ed7 v\u1eafng th\xec \u0111\u1eebng xu\u1ed1ng t\u1eafm m\u1ed9t m\xecnh.","The app does not count visitors. For quiet, go before 7 am or on weekdays, and choose lesser-known places such as X\xf3 La Well, the Su\u1ed1i Ch\xecnh site, or B\xe3i Sau beach on \u0110\u1ea3o B\xe9.\n\nDo not swim alone at an empty beach.")
+B.aOi=new A.c("M\xecnh ch\u01b0a c\xf3 \u0111\u1ecba ch\u1ec9 tr\u1ea1m s\u1ea1c xe \u0111i\u1ec7n n\xe0o tr\xean \u0111\u1ea3o. Xe thu\xea th\xec h\u1ecfi ch\u1ee7 xe s\u1ea1c \u1edf \u0111\xe2u, ch\u1ea1y \u0111\u01b0\u1ee3c bao nhi\xeau km m\u1ed9t l\u1ea7n s\u1ea1c.","I do not have a charging station on the island. For a rented electric bike, ask the owner where to charge it and how far it goes.")
+B.aOm=new A.c("s\u1ed1 ch\u1ed7 c\u1ee7a t\u1eebng t\xe0u","the number of seats on each ferry")
+B.aOE=new A.c("\u0110\u1ea3o thi\u1ebfu n\u01b0\u1edbc ng\u1ecdt, nh\u1ea5t l\xe0 m\xf9a kh\xf4. H\u1ecfi n\u01a1i \u1edf c\xf3 b\u1ed3n ch\u1ee9a kh\xf4ng, v\xe0 t\u1eafm nhanh \u0111\u1ec3 d\xe0nh n\u01b0\u1edbc.","Fresh water is scarce, mostly in the dry season. Ask if your stay has a water tank, and take short showers.")
+B.aOF=new A.c("T\u1ecfi L\xfd S\u01a1n c\u1ee7 nh\u1ecf v\u1eeba, v\u1ecf m\u1ecfng tr\u1eafng, cay d\u1ecbu v\xe0 th\u01a1m ri\xeang. C\xf3 \u0111\u01b0\u1ee3c v\u1ecb \u0111\xf3 l\xe0 nh\u1edd \u0111\u1ea5t n\xfai l\u1eeda tr\u1ed9n c\xe1t, kh\xed h\u1eadu bi\u1ec3n v\xe0 c\xe1ch tr\u1ed3ng l\xe2u \u0111\u1eddi c\u1ee7a b\xe0 con.\n\nNh\xe3n hi\u1ec7u t\u1ecfi L\xfd S\u01a1n \u0111\u01b0\u1ee3c b\u1ea3o h\u1ed9 t\u1eeb n\u0103m 2009.","L\xfd S\u01a1n garlic has small to medium bulbs, thin white skin, a mild heat and its own smell. It comes from the volcanic soil and sand, the sea climate, and the way farmers have long grown it.\n\nThe name has been a protected trademark since 2009.")
+B.pb=new A.c("S\u1ed1 li\u1ec7u c\u1ee7a UBND \u0111\u1eb7c khu L\xfd S\u01a1n, th\xe1ng 8/2026.","Figures from the L\xfd S\u01a1n authorities, August 2026.")
+B.aOX=new A.c("Kh\xf4ng mua, kh\xf4ng l\u1ea5y v\xe0 kh\xf4ng ch\u1ea1m v\xe0o san h\xf4, d\xf9 c\xf2n s\u1ed1ng hay \u0111\xe3 ch\u1ebft. San h\xf4 l\xe0 sinh v\u1eadt s\u1ed1ng, l\u1edbn r\u1ea5t ch\u1eadm, v\xe0 t\u1ef1 l\u1ea5y san h\xf4 c\xf3 th\u1ec3 b\u1ecb ph\u1ea1t.\n\nKhi l\u1eb7n, \u0111\u1eebng \u0111\u1ee9ng l\xean san h\xf4. D\xf9ng kem ch\u1ed1ng n\u1eafng kho\xe1ng ch\u1ea5t ho\u1eb7c m\u1eb7c \xe1o ch\u1ed1ng n\u1eafng.","Do not buy, take or touch coral, living or dead. Coral is alive and grows very slowly, and you can be fined for taking it.\n\nWhen you snorkel, do not stand on it. Use mineral sunscreen or wear a sun shirt.")
+B.aP4=new A.c("T\u1ecfi l\xe0 th\u1ef1c ph\u1ea9m v\xe0 gia v\u1ecb, kh\xf4ng thay thu\u1ed1c ch\u1eefa b\u1ec7nh. \u0110ang u\u1ed1ng thu\u1ed1c ho\u1eb7c c\xf3 b\u1ec7nh th\xec h\u1ecfi b\xe1c s\u0129 tr\u01b0\u1edbc khi d\xf9ng nhi\u1ec1u.","Garlic is a food and a spice. It does not replace medicine. If you are ill or take medicine, ask a doctor before eating a lot of it.")
+B.aPd=new A.c("T\u1edbi ph\xf2ng v\xe9 ngay, \u0111\u01b0a gi\u1ea5y t\u1edd \u0111\xe3 d\xf9ng khi mua \u0111\u1ec3 nh\xe2n vi\xean t\xecm l\u1ea1i. M\xecnh ch\u01b0a c\xf3 quy \u0111\u1ecbnh c\u1ea5p l\u1ea1i v\xe9, n\xean \u0111i s\u1edbm v\xe0 g\u1ecdi c\u1ea3ng tr\u01b0\u1edbc.","Go to the ticket office at once with the ID you used, so that the staff can look you up. I do not have the rule for a new ticket, so come early and call the port first.")
+B.aPe=new A.c("H\xe3y mang h\u1ed9 chi\u1ebfu v\xe0 th\u1ecb th\u1ef1c c\xf2n h\u1ea1n, r\u1ed3i g\u1ecdi h\u1ecfi tr\u01b0\u1edbc \u0110\u1ed3n Bi\xean ph\xf2ng 0255 3867 233 ho\u1eb7c n\u01a1i b\u1ea1n s\u1ebd \u1edf.","Bring your passport and a valid visa, and ask the border guard at 0255 3867 233 or the place where you will stay before you come.")
+B.aPm=new A.c("\u0110\xeam tr\u1eddi quang, \xedt tr\u0103ng th\xec \u1edf \u0111\u1ea3o th\u1ea5y sao r\u1ea5t r\xf5. Ch\u1ecdn ch\u1ed7 xa \u0111\xe8n \u0111\u01b0\u1eddng, g\u1ea7n n\u01a1i \u1edf, nh\u01b0 b\u1edd bi\u1ec3n ho\u1eb7c \u0111\u1ed3ng t\u1ecfi.\n\n\u0110\u1eebng ch\u1ea1y l\xean Th\u1edbi L\u1edbi hay ra gh\u1ec1nh \u0111\xe1 ban \u0111\xeam: \u0111\u01b0\u1eddng d\u1ed1c, t\u1ed1i v\xe0 tr\u01a1n. Mang \u0111\xe8n pin v\xe0 \xe1o kho\xe1c.","On a clear night with little moon you can see the stars very well. Pick a dark spot close to where you stay, by the shore or the garlic fields.\n\nDo not ride up Th\u1edbi L\u1edbi or walk on the rocks at night. It is steep, dark and slippery. Bring a torch and a jacket.")
+B.aPx=new A.bb("toiden","t\u1ecfi \u0111en|r\u01b0\u1ee3u t\u1ecfi|kem t\u1ecfi|cao t\u1ecfi|t\u1ecfi ng\xe2m|tinh d\u1ea7u t\u1ecfi|n\u01b0\u1edbc \xe9p t\u1ecfi|t\u1ecfi l\xean men","black garlic|garlic wine|garlic cream|garlic ice cream|pickled garlic")
+B.aPy=new A.bb("banhit","b\xe1nh \xedt l\xe1 gai|b\xe1nh \xedt","ramie cake|ramie leaf cake|ramie leaf cakes")
+B.aFQ=new A.c("ch\u1ed7 xem b\xf3ng \u0111\xe1","places to watch football")
+B.aPB=new A.bb(B.aFQ,"b\xf3ng \u0111\xe1|xem \u0111\xe1 banh|\u0111\xe1 b\xf3ng|\u0111\xe1 banh|s\xe2n b\xf3ng","football|soccer|sports bar")
+B.aNT=new A.c("ti\u1ec7m c\u1eaft t\xf3c, l\xe0m \u0111\u1eb9p","hairdressers or beauty salons")
+B.aPL=new A.bb(B.aNT,"c\u1eaft t\xf3c|g\u1ed9i \u0111\u1ea7u|l\xe0m t\xf3c|ti\u1ec7m t\xf3c|l\xe0m nail|spa|massage|m\xe1t xa|x\xf4ng h\u01a1i","haircut|hairdresser|barber|spa|massage|salon")
+B.aPM=new A.bb("H\u1ed9i d\u1ed3i b\xf2ng An H\u1ea3i","d\u1ed3i b\xf2ng","pomelo game|pomelo")
+B.aPP=new A.bb("rongbien","rong bi\u1ec3n","seaweed")
+B.aPU=new A.bb("hanh","h\xe0nh t\xedm|h\xe0nh l\xfd s\u01a1n|c\u1ee7 h\xe0nh","shallot|shallots|purple onion|red onion")
+B.aBU=new A.c("ph\xf2ng gym","gyms")
+B.aPW=new A.bb(B.aBU,"ph\xf2ng gym|t\u1eadp gym|gym|ph\xf2ng t\u1eadp|yoga","gym|gyms|fitness|yoga")
+B.aDJ=new A.c("ch\u1ed7 h\xe1t karaoke, qu\xe1n bar","karaoke or bars")
+B.aPX=new A.bb(B.aDJ,"karaoke|qu\xe1n bar|bar|pub|v\u0169 tr\u01b0\u1eddng|h\xe1t","karaoke|bar|bars|pub|nightclub|nightlife")
+B.aP0=new A.c("r\u1ea1p phim","cinemas")
+B.aQ6=new A.bb(B.aP0,"r\u1ea1p phim|xem phim|r\u1ea1p chi\u1ebfu","cinema|movie theater|movies")
+B.aQ9=new A.bb("L\u1ec5 Khao l\u1ec1 th\u1ebf l\xednh Ho\xe0ng Sa","khao l\u1ec1|khao l\u1ec1 th\u1ebf l\xednh|l\u1ec5 khao l\u1ec1","khao le|hoang sa ceremony")
+B.aHu=new A.c("h\u1ed3 b\u01a1i c\xf4ng c\u1ed9ng","public swimming pools")
+B.aQf=new A.bb(B.aHu,"h\u1ed3 b\u01a1i|b\u1ec3 b\u01a1i","swimming pool|pool")
+B.aQo=new A.bb("L\u1ec5 h\u1ed9i \u0111ua thuy\u1ec1n T\u1ee9 linh","\u0111ua thuy\u1ec1n|t\u1ee9 linh","boat race|boat racing|dragon boat")
+B.aLg=new A.c("d\u1ecbch v\u1ee5 t\u1ed5 ch\u1ee9c ti\u1ec7c, \u0111\u1ed1t l\u1eeda tr\u1ea1i","party or campfire services")
+B.aQt=new A.h6([B.aLg,"\u0111\u1ed1t l\u1eeda tr\u1ea1i|l\u1eeda tr\u1ea1i|team building|teambuilding|ti\u1ec7c n\u01b0\u1edbng|bbq|thu\xea loa|t\u1ed5 ch\u1ee9c sinh nh\u1eadt|c\u1ea7u h\xf4n","campfire|bonfire|bbq|barbecue|party|proposal","/booking?seg=stay"])
+B.aNy=new A.c("h\u01b0\u1edbng d\u1eabn vi\xean","tour guides")
+B.aQz=new A.h6([B.aNy,"h\u01b0\u1edbng d\u1eabn vi\xean|ng\u01b0\u1eddi d\u1eabn \u0111\u01b0\u1eddng|thu\xea ng\u01b0\u1eddi d\u1eabn|ng\u01b0\u1eddi d\u1eabn \u0111o\xe0n","tour guide|local guide|private guide","/booking?seg=tour"])
+B.aDi=new A.c("th\u1ee3 ch\u1ee5p \u1ea3nh v\xe0 ch\u1ed7 thu\xea \xe1o d\xe0i, trang ph\u1ee5c","photographers or costume rental")
+B.aQM=new A.h6([B.aDi,"th\u1ee3 ch\u1ee5p|thu\xea th\u1ee3 \u1ea3nh|ch\u1ee5p thu\xea|thu\xea \xe1o d\xe0i|thu\xea trang ph\u1ee5c|thu\xea v\xe1y|ch\u1ee5p \u1ea3nh c\u01b0\u1edbi|quay phim c\u01b0\u1edbi|ch\u1ee5p h\xecnh c\u01b0\u1edbi","photographer|wedding photos|rent a dress","/sights"])
+B.aBa=new A.c("b\u1ea3ng gi\u1edd th\u1ee7y tri\u1ec1u","tide times")
+B.aQP=new A.h6([B.aBa,"th\u1ee7y tri\u1ec1u|tri\u1ec1u c\u01b0\u1eddng|n\u01b0\u1edbc l\u1edbn|n\u01b0\u1edbc r\xf2ng|gi\u1edd n\u01b0\u1edbc|con n\u01b0\u1edbc","tide|tides|low tide|high tide","/home"])
+B.aH0=new A.c("thuy\u1ec1n th\xfang cho kh\xe1ch","basket boat rides")
+B.aQS=new A.h6([B.aH0,"thuy\u1ec1n th\xfang|th\xfang chai|\u0111i th\xfang|ch\xe8o th\xfang","basket boat|coracle","/booking?seg=tour"])
+B.aKu=new A.c("D\u1ea5u t\xedch Ho\xe0ng Sa tr\xean \u0111\u1ea3o","Ho\xe0ng Sa sites on the island")
+B.aQT=new A.h6(["di t\xedch ho\xe0ng sa|d\u1ea5u t\xedch ho\xe0ng sa|di t\xedch","hoang sa sites|heritage sites|historic sites|historical places",D.fE,B.aKu])
+B.aPh=new A.c("\u0110\xecnh, ch\xf9a, l\u0103ng tr\xean \u0111\u1ea3o","Temples and shrines on the island")
+B.aQV=new A.h6(["ch\xf9a|\u0111\xecnh|\u0111\u1ec1n|l\u0103ng|mi\u1ebfu|dinh|ch\xf9a chi\u1ec1n|\u0111\xecnh ch\xf9a","temple|temples|pagoda|pagodas|shrine|shrines",D.bH,B.aPh])
+B.awu={what:0,where:1,when:2,how:3,which:4,is:5,are:6,the:7,can:8,i:9,much:10,many:11,does:12,from:13,want:14,there:15,please:16,should:17,price:18,ferry:19,boat:20,hotel:21,restaurant:22,weather:23,tomorrow:24,today:25,rent:26,stay:27,night:28,people:29}
+B.aSK=new A.ey(B.awu,30,x.M)
+B.awz={"b\xecnh minh":0,"m\u1eb7t tr\u1eddi m\u1ecdc":1,sunrise:2,"b\xe3i t\u1eafm":3,"l\u1eb7n bi\u1ec3n":4,diving:5,"kh\u1ea3o c\u1ed5":6,"Dinh B\xe0":7}
+B.aSL=new A.ey(B.awz,8,x.M)
+B.awd={SOS:0,"c\u1ea5p c\u1ee9u":1,"b\u1ec7nh vi\u1ec7n":2,"tr\u1ea1m y t\u1ebf":3,"c\xf4ng an":4,"kh\u1ea9n c\u1ea5p":5,"s\u1ed1 kh\u1ea9n c\u1ea5p":6,"bi\xean ph\xf2ng":7,"b\xe1c s\u0129":8,sos:9,emergency:10,emergencies:11,"emergency numbers":12,ambulance:13,hospital:14,doctor:15,police:16,"border guard":17,"coast guard":18}
+B.aSM=new A.ey(B.awd,19,x.M)
+B.awI={"112":0,"113":1,"114":2,"115":3}
+B.N9=new A.ey(B.awI,4,x.M)
+B.awl={the:0,a:1,an:2,is:3,are:4,was:5,were:6,do:7,does:8,did:9,can:10,i:11,you:12,we:13,it:14,they:15,there:16,to:17,of:18,in:19,on:20,at:21,for:22,with:23,and:24,or:25,what:26,where:27,when:28,who:29,why:30,how:31,which:32,any:33,some:34,my:35,me:36,your:37,have:38,has:39,be:40,about:41,tell:42,please:43,much:44,many:45,ly:46,son:47,island:48,this:49,that:50,from:51,get:52,go:53,will:54,should:55,would:56,could:57,if:58,not:59,no:60,so:61,as:62,by:63,up:64,out:65,very:66,good:67,place:68,near:69}
+B.Nb=new A.ey(B.awl,70,x.M)
+B.aT_=new A.b1([B.cu,B.eX,B.eY,B.fu],x.q)
+B.aTe=new A.b1([B.fu,B.bV,B.eX,B.eY,B.lg,B.cu],x.q)
+B.aTT=new A.b1([B.qr,B.mm,B.qp,B.qo],A.a5("b1<ib>"))
+B.awe={"lyson.quangngai.gov.vn":0,"baovanhoa.vn":1,"vnexpress.net":2}
+B.aTU=new A.ey(B.awe,3,x.M)
+B.awn={"t\u1ecfi":0,"m\u01b0a":1,"gi\xf3":2,"gi\xe1":3,"qu\xe0":4,"\u0103n":5,"ch\u1ee3":6,"l\u1ec5":7,"h\u1ed9i":8,"t\u1ebft":9,mai:10,"v\u1ec1":11,"ch\xf9a":12,"l\u0103ng":13,"\u0111\u1ec1n":14,"ng\u1ee7":15,"r\u1ebb":16,"\u1ed1c":17,"c\u01a1m":18,"b\xe9":19,"m\u1eb9o":20,"c\u1ee9u":21,"qu\xe1n":22,"ph\xf2ng":23,"b\u01a1i":24,"s\xe9t":25,"\u0111\xf3i":26,"ch\xf3":27,"m\xe8o":28,"c\u0169":29,leo:30,"n\xf3":31,"\u0111\xf3":32}
+B.aTV=new A.ey(B.awn,33,x.M)
+B.b1t=new A.p(!0,D.x,null,null,null,null,13.5,null,null,null,null,null,1.45,null,null,null,null,null,null,null,null,null,null,null,null,null)
+B.b3o=new A.p(!0,D.j,null,null,null,null,15,null,null,null,null,null,1.4,null,null,null,null,null,null,null,null,null,null,null,null,null)
+B.wi=new A.p(!0,D.aA,null,null,null,null,14.5,null,null,null,null,null,1.5,null,null,null,null,null,null,null,null,null,null,null,null,null)
+B.P3=new C.mF(null,null,null,!1,!1,null,null,null)
+B.bdF=new C.Uf(null)})();(function staticFields(){$.bjF=null
+$.bqE=null
+$.bjE=null
+$.biB=null
+$.biA=null
+$.bow=0
+$.bwp=null
+$.bve=null
+$.boH=null
+$.boG=null
+$.akK=null
+$.bvX=A.F(x.N,A.a5("L<+length,plain,words(k,L<h>,L<h>)>"))})();(function lazyInitializers(){var w=a.lazyFinal
+w($,"c_R","bBH",()=>A.an(["/chat",new C.bfb()],x.N,A.a5("e(aB)")))
+w($,"bZ4","bi5",()=>D.c.kN(C.dY("l\xe0 g\xec c\xf3 kh\xf4ng \u1edf \u0111\xe2u bao nhi\xeau th\u1ebf n\xe0o cho t\xf4i m\xecnh h\u1ecfi \u0111\u01b0\u1ee3c v\xe0 hay v\u1edbi c\u1ee7a c\xe1c nh\u1eefng m\u1ed9t c\xe1i n\xe0y kia \u0111\xf3 th\xec m\xe0 n\xe0o sao v\u1eady \u1ea1 nh\xe9 nha b\u1ea1n em anh ch\u1ecb \u01a1i mu\u1ed1n c\u1ea7n xin bi\u1ebft n\xean h\xf4m nay b\xe2y gi\u1edd khi l\xfac \u0111i \u0111\u1ebfn t\u1edbi ra v\xe0o l\xean tr\xean trong t\u1eeb v\u1ec1 ng\u01b0\u1eddi ta \u0111ang s\u1ebd \u0111\xe3 r\u1ed3i c\xf2n n\u1eefa nh\u1ea5t r\u1ea5t qu\xe1 l\u1eafm l\xfd s\u01a1n \u0111\u1ea3o ch\u1ed7 n\u01a1i \u0111i\u1ec3m gi\xf9m gi\xfap h\u1ea3 \xe0 \u1eeb v\xec t\u1ea1i do nh\u01b0 l\xe0m").b))
+w($,"bZ6","bnm",()=>{var v,u=A.aA(x.N)
+for(v=$.bi5().gV(0);v.q();)u.H(0,A.fg(v.gE()))
 return u})
-w($,"bZf","bAB",()=>{var v,u,t,s,r,q,p,o,n,m=null,l=A.a([],x.b)
-for(v=A.W(E.B1,!0,A.a5("fQ")),D.c.u(v,E.B7),u=v.length,t=x.N,s=0;s<v.length;v.length===u||(0,A.z)(v),++s){r=v[s]
+w($,"c_w","bBC",()=>{var v,u,t,s,r,q,p,o,n,m=null,l=A.a([],x.b)
+for(v=A.W(E.Bo,!0,A.a5("fR")),D.c.u(v,E.Bw),u=v.length,t=x.N,s=0;s<v.length;v.length===u||(0,A.z)(v),++s){r=v[s]
 q=r.b
 p=r.c
-o=D.c.fQ(p,new B.bdr(),t).P(0,"\n")
-n=r.gml()
+o=D.c.fR(p,new C.bee(),t).L(0,"\n")
+n=r.gmm()
 if(n==null)n="/help"
-l.push(B.K0(q+":\n\n"+o,m,new A.dN(A.j(D.ai.h(0,q))+":\n\n"+D.c.fQ(p,new B.bds(),t).P(0,"\n"),C.ahr,r.f),D.p,"",C.acQ,r.e,m,D.p,"",m,C.aB,m,n,m))}return l})
-w($,"bY2","bzZ",()=>{var v,u,t,s=A.aA(x.N)
+l.push(C.K9(q+":\n\n"+o,m,new A.dO(A.j(D.ah.h(0,q))+":\n\n"+D.c.fR(p,new C.bef(),t).L(0,"\n"),B.aiO,r.f),D.p,"",B.adU,r.e,m,D.p,"",m,B.aB,m,n,m))}return l})
+w($,"bZ5","bAS",()=>{var v=x.s,u=A.dv(A.a("tin t\u1ee9c m\u1edbi nh\u1ea5t c\xf3 g\xec kh\xf4ng b\xe1o n\xf3i vi\u1ebft \u0111\u01b0a ch\xed b\xe0i v\u1ec1 \u1edf tr\xean c\u1ee7a v\xe0 l\xe0 \u0111\u01b0\u1ee3c cho th\xec n\xe0o sao th\u1ebf bao gi\u1edd khi h\xf4m nay v\u1eeba r\u1ed3i d\u1ea1o n\xe0y g\u1ea7n \u0111\xe2y l\xfd s\u01a1n \u0111\u1ea3o c\xe1i ch\u01b0a r\u1ed3i \u0111\xe3 \u0111ang s\u1ebd b\u1ecb v\u1edbi nh\u1eefng c\xe1c m\u1ed9t m\xecnh b\u1ea1n t\xf4i em \u01a1i \u1ea1 nh\xe9 \xe0 h\u1ea3 v\u1eady \u0111i ra v\xe0o l\xean xu\u1ed1ng \u0111\xe2u ch\u1ed7 ai m\u1ea5y bao nhi\xeau hay nh\u01b0 \u0111\u1ec3 t\u1eeb n\xe0y kia \u0111\xf3 ng\u01b0\u1eddi mu\u1ed1n bi\u1ebft h\u1ecfi xem \u0111\u1ecdc hot th\u1eddi s\u1ef1 n\xf3ng c\u1eadp nh\u1eadt l\u1ea1i c\xf2n n\u1eefa qu\u1ea3ng ng\xe3i n\u0103m th\xe1ng ng\xe0y gi\u1edd l\xe0m vi\u1ec7c \u0111\u1ebfn t\u1edbi t\u1ea1i theo trong ngo\xe0i c\xf9ng ph\u1ea3i c\u1ea7n n\xean r\u1ea5t qu\xe1 l\u1eafm th\u1eadt s\u1ef1 kh\xe1ch du l\u1ecbch".split(" "),v),x.N)
+u.u(0,A.a("from any ve the a an is are of on in to for and what when where who how any news latest new about island ly son there do does did can i you it this that updates headlines today recently quang ngai tell me show".split(" "),v))
+return u})
+w($,"bZj","bB_",()=>{var v,u,t,s=A.aA(x.N)
 for(v="homestay hotel kh\xe1ch s\u1ea1n nh\xe0 h\xe0ng qu\xe1n \u1ed1c c\u01a1m tr\xe0 s\u1eefa sinh t\u1ed1 cho thu\xea xe \u0111i\u1ec7n m\xe1y tham quan \u0111\u1ea3o b\xe9 l\u1edbn l\xfd s\u01a1n tour n\u1eeda c\xe2y x\u0103ng tr\u1ea1m d\u1ea7u ti\u1ec7m hi\u1ec7u qu\u1ea7y thu\u1ed1c t\xe2y c\u1eeda gas station pharmacy drugstore ng\xe0y l\u1eb7n b\xecnh h\u01a1i ng\u1eafm san h\xf4 v\xf2ng quanh c\xe2u c\xe1 ho\xe0ng h\xf4n hostel bungalow ly son ngh\u1ec9 ph\xf2ng c\xf4 ch\u1ecb b\xe0 anh \xf4ng".split(" "),u=v.length,t=0;t<u;++t)s.H(0,v[t])
 return s})
-w($,"bTK","bxB",()=>A.a7("(?<![a-z\xe0-\u1ef9\u0111])(?:\u1edf \u0111\xf3|t\u1edbi \u0111\xf3|\u0111\u1ebfn \u0111\xf3|ra \u0111\xf3|qua \u0111\xf3|sang \u0111\xf3|ch\u1ed7 \u0111\xf3|n\u01a1i \u0111\xf3|b\xean \u0111\xf3|ngo\xe0i \u0111\xf3|over there|there)(?![a-z\xe0-\u1ef9\u0111])",!0,!1,!1))
-w($,"bTG","bxz",()=>A.a7("over there|(?<!is |are )(?<![a-z])there(?! is| are)(?![a-z])",!0,!1,!1))
-w($,"bTH","bxA",()=>A.a7("\\s+(?:v\xe0|va|v\u1edbi l\u1ea1i|v\u1edbi|r\u1ed3i|and|also)\\s+|[,;?]\\s*",!1,!1,!1))
-w($,"bTI","bm7",()=>A.a7("^(?:th\u1ebf c\xf2n|v\u1eady c\xf2n|c\xf2n|th\u1ebf|v\u1eady|and what about|what about|how about|and)\\s+",!0,!1,!1))
-w($,"bTF","bm6",()=>A.a7("\\s+(?:th\xec sao|th\xec th\u1ebf n\xe0o|th\u1ebf n\xe0o|sao|th\xec)$",!0,!1,!1))
-w($,"bTJ","bm8",()=>A.a7("(?<![a-z\xe0-\u1ef9\u0111])(?:\u1edf \u0111\xf3|t\u1edbi \u0111\xf3|\u0111\u1ebfn \u0111\xf3|ra \u0111\xf3|qua \u0111\xf3|sang \u0111\xf3|v\xe0o \u0111\xf3|v\xf4 \u0111\xf3|l\xean \u0111\xf3|xu\u1ed1ng \u0111\xf3|v\u1ec1 \u0111\xf3|ch\u1ed7 \u0111\xf3|n\u01a1i \u0111\xf3|ch\u1ed7 n\xe0y|n\u01a1i n\xe0y|ch\u1ed7 \u1ea5y|n\u01a1i \u1ea5y|\u1edf \u0111\u1ea5y|qu\xe1n \u0111\xf3|ch\xf9a \u0111\xf3|hang \u0111\xf3|n\xf3|over there|there|that place|this place|it)(?![a-z\xe0-\u1ef9\u0111])",!0,!1,!1))
-w($,"bZR","bAN",()=>{var v,u,t,s,r,q,p,o,n,m,l=A.a([],x.b)
-for(v=x.s,u=x.N,t=0;t<49;++t){s=D.bD[t]
-if(D.c.co(C.Bk,new B.bg9(s))){r=s.b
+w($,"bV_","byB",()=>A.a7("(?<![a-z\xe0-\u1ef9\u0111])(?:\u1edf \u0111\xf3|t\u1edbi \u0111\xf3|\u0111\u1ebfn \u0111\xf3|ra \u0111\xf3|qua \u0111\xf3|sang \u0111\xf3|ch\u1ed7 \u0111\xf3|n\u01a1i \u0111\xf3|b\xean \u0111\xf3|ngo\xe0i \u0111\xf3|over there|there)(?![a-z\xe0-\u1ef9\u0111])",!0,!1,!1))
+w($,"bUW","byz",()=>A.a7("over there|(?<!is |are )(?<![a-z])there(?! is| are)(?![a-z])",!0,!1,!1))
+w($,"bUX","byA",()=>A.a7("\\s+(?:v\xe0|va|v\u1edbi l\u1ea1i|v\u1edbi|r\u1ed3i|and|also)\\s+|[,;?]\\s*",!1,!1,!1))
+w($,"bUY","bmY",()=>A.a7("^(?:th\u1ebf c\xf2n|v\u1eady c\xf2n|c\xf2n|th\u1ebf|v\u1eady|and what about|what about|how about|and)\\s+",!0,!1,!1))
+w($,"bUV","bmX",()=>A.a7("\\s+(?:th\xec sao|th\xec th\u1ebf n\xe0o|th\u1ebf n\xe0o|sao|th\xec)$",!0,!1,!1))
+w($,"bUZ","bmZ",()=>A.a7("(?<![a-z\xe0-\u1ef9\u0111])(?:\u1edf \u0111\xf3|t\u1edbi \u0111\xf3|\u0111\u1ebfn \u0111\xf3|ra \u0111\xf3|qua \u0111\xf3|sang \u0111\xf3|v\xe0o \u0111\xf3|v\xf4 \u0111\xf3|l\xean \u0111\xf3|xu\u1ed1ng \u0111\xf3|v\u1ec1 \u0111\xf3|ch\u1ed7 \u0111\xf3|n\u01a1i \u0111\xf3|ch\u1ed7 n\xe0y|n\u01a1i n\xe0y|ch\u1ed7 \u1ea5y|n\u01a1i \u1ea5y|\u1edf \u0111\u1ea5y|qu\xe1n \u0111\xf3|ch\xf9a \u0111\xf3|hang \u0111\xf3|n\xf3|over there|there|that place|this place|it)(?![a-z\xe0-\u1ef9\u0111])",!0,!1,!1))
+w($,"c07","bBO",()=>{var v,u,t,s,r,q,p,o,n,m,l=A.a([],x.b)
+for(v=x.s,u=x.N,t=0;t<49;++t){s=D.bF[t]
+if(D.c.co(B.Cd,new C.bh_(s))){r=s.b
 q=A.a([r],v)
 p=s.ch
 D.c.u(q,p)
 o=s.a
 n=A.aA(u)
-for(r=A.a([r,D.c.gN(s.CW.a.split(" ("))],v),D.c.u(r,p),p=r.length,m=0;m<r.length;r.length===p||(0,A.z)(r),++m)n.H(0,A.ft(r[m]))
-l.push(B.K0("",null,new A.dN("",C.AX,n.cV(0)),D.p,"",C.B3,q,C.eq,D.p,"",null,C.aB,null,"/sight/"+o,o))}}return l})
-w($,"bWv","Wa",()=>{var v=C.oH.gcB()
-return"(\\d{1,2}|"+v.P(v,"|")+")"})
-w($,"bWy","byW",()=>A.a7(" (\\d) ?n ?(\\d) ?d ",!0,!1,!1))
-w($,"bWw","byU",()=>A.a7(" "+$.Wa()+" (?:dem|nights?) ",!0,!1,!1))
-w($,"bWt","byS",()=>A.a7(" "+$.Wa()+" (?:ngay|days?) (?!nua |sau |truoc |ago |later )",!0,!1,!1))
-w($,"bWx","byV",()=>A.a7(" "+$.Wa()+" (?:nguoi lon|nguoi|khach|adults|people|persons|guests|pax|of us) ",!0,!1,!1))
-w($,"bWu","byT",()=>A.a7(" (?:family|group|party) of "+$.Wa()+" ",!0,!1,!1))
-w($,"bWs","byR",()=>A.a7(" "+$.Wa()+" (?:tre em|tre nho|tre|em be|be|dua nho|dua be|kids?|child|children) ",!0,!1,!1))
-w($,"bWz","byX",()=>A.a7("(?:gia|tien|nhieu|phong|moi|xe|may|dien|price|cost|much|per|a|is) $",!0,!1,!1))
-w($,"bYE","Wg",()=>A.a7(" bao nhieu (?:nguoi|km|met|phong|tieng|kg|phut|lau|chuyen|ngay|tuoi|nam|cay|dem|gio|noi|quan|cho|ghe) | how much (?:time|luggage) ",!0,!1,!1))
-w($,"bY5","bA_",()=>A.a7("\\s+(?:v\xe0|va|v\u1edbi l\u1ea1i|v\u1edbi|r\u1ed3i|nh\u01b0ng|xong|sau \u0111\xf3|th\xec|and|also|then|but)\\s+|[;?!\\n]+\\s*|,(?!\\d)\\s*|\\.(?=\\s|$)\\s*",!1,!1,!1))
-w($,"bXZ","bzW",()=>A.a7(" (?:khong|bao nhieu|tu dau|o dau|dau|may gio|the nao|ra sao|bao lau|bao xa|bang gi|cach nao|kieu gi|gi|(?:\\d+|mot|hai|ba) dem|(?:\\d+|one|two|three) nights?) ",!0,!1,!1))
-w($,"bYX","bAx",()=>A.a7("[0-9]+(?:[.,][0-9]+)*[a-z\xe0-\u1ef9\u0111]*|[a-z\xe0-\u1ef9\u0111]+",!0,!1,!1))
-w($,"bXR","bzS",()=>A.a7("^(h\xe0nh (l\xfd|l\xed|tr\xecnh|kh\xe1ch|ch\xednh)|ph\xf2ng (v\xe9|kh\xe1m|ch\u1ed1ng))$",!0,!1,!1))
-w($,"bXS","bzT",()=>A.a7("^(kh\u1edfi h\xe0nh|\u0111\u1ed3ng h\xe0nh|bi\xean ph\xf2ng|\u0111\u1ec1 ph\xf2ng|v\u1ecf \u1ed1c|n\u1ea5u \u0103n|stock market)$",!0,!1,!1))})()};
+for(r=A.a([r,D.c.gN(s.CW.a.split(" ("))],v),D.c.u(r,p),p=r.length,m=0;m<r.length;r.length===p||(0,A.z)(r),++m)n.H(0,A.fg(r[m]))
+l.push(C.K9("",null,new A.dO("",B.Bh,n.cq(0)),D.p,"",B.Bq,q,B.er,D.p,"",null,B.aB,null,"/sight/"+o,o))}}return l})
+w($,"bXL","Wl",()=>{var v=B.oN.gcD()
+return"(\\d{1,2}|"+v.L(v,"|")+")"})
+w($,"bXO","bzW",()=>A.a7(" (\\d) ?n ?(\\d) ?d ",!0,!1,!1))
+w($,"bXM","bzU",()=>A.a7(" "+$.Wl()+" (?:dem|nights?) ",!0,!1,!1))
+w($,"bXJ","bzS",()=>A.a7(" "+$.Wl()+" (?:ngay|days?) (?!nua |sau |truoc |ago |later )",!0,!1,!1))
+w($,"bXN","bzV",()=>A.a7(" "+$.Wl()+" (?:nguoi lon|nguoi|khach|adults|people|persons|guests|pax|of us) ",!0,!1,!1))
+w($,"bXK","bzT",()=>A.a7(" (?:family|group|party) of "+$.Wl()+" ",!0,!1,!1))
+w($,"bXI","bzR",()=>A.a7(" "+$.Wl()+" (?:tre em|tre nho|tre|em be|be|dua nho|dua be|kids?|child|children) ",!0,!1,!1))
+w($,"bXP","bzX",()=>A.a7("(?:gia|tien|nhieu|phong|moi|xe|may|dien|price|cost|much|per|a|is) $",!0,!1,!1))
+w($,"bZV","Wr",()=>A.a7(" bao nhieu (?:nguoi|km|met|phong|tieng|kg|phut|lau|chuyen|ngay|tuoi|nam|cay|dem|gio|noi|quan|cho|ghe) | how much (?:time|luggage) ",!0,!1,!1))
+w($,"bZm","bB0",()=>A.a7("\\s+(?:v\xe0|va|v\u1edbi l\u1ea1i|v\u1edbi|r\u1ed3i|nh\u01b0ng|xong|sau \u0111\xf3|th\xec|and|also|then|but)\\s+|[;?!\\n]+\\s*|,(?!\\d)\\s*|\\.(?=\\s|$)\\s*",!1,!1,!1))
+w($,"bZf","bAX",()=>A.a7(" (?:khong|bao nhieu|tu dau|o dau|dau|may gio|the nao|ra sao|bao lau|bao xa|bang gi|cach nao|kieu gi|gi|(?:\\d+|mot|hai|ba) dem|(?:\\d+|one|two|three) nights?) ",!0,!1,!1))
+w($,"c_d","bBy",()=>A.a7("[0-9]+(?:[.,][0-9]+)*[a-z\xe0-\u1ef9\u0111]*|[a-z\xe0-\u1ef9\u0111]+",!0,!1,!1))
+w($,"bZ7","bAT",()=>A.a7("^(h\xe0nh (l\xfd|l\xed|tr\xecnh|kh\xe1ch|ch\xednh)|ph\xf2ng (v\xe9|kh\xe1m|ch\u1ed1ng))$",!0,!1,!1))
+w($,"bZ8","bAU",()=>A.a7("^(kh\u1edfi h\xe0nh|\u0111\u1ed3ng h\xe0nh|bi\xean ph\xf2ng|\u0111\u1ec1 ph\xf2ng|v\u1ecf \u1ed1c|n\u1ea5u \u0103n|stock market)$",!0,!1,!1))})()};
 ((a,b)=>{a[b]=a.current
-a.eventLog.push({p:"main.dart.js_19",e:"endPart",h:b})})($__dart_deferred_initializers__,"veEOP8J4C6slrQlHuprQxEb1kLY=");
+a.eventLog.push({p:"main.dart.js_19",e:"endPart",h:b})})($__dart_deferred_initializers__,"NCK7kyju8gV57kJ2iENRWWc/C94=");
