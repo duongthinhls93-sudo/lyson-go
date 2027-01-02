@@ -1,7 +1,7 @@
 ((a,b,c)=>{a[b]=a[b]||{}
 a[b][c]=a[b][c]||[]
 a[b][c].push({p:"main.dart.js_16",e:"beginPart"})})(self,"$__dart_deferred_initializers__","eventLog")
-$__dart_deferred_initializers__.current=function(a,b,c,$){var J,A,C,F,B={wD:function wD(d,e,f,g,h,i,j,k,l,m,n){var _=this
+$__dart_deferred_initializers__.current=function(a,b,c,$){var J,A,C,F,B={wC:function wC(d,e,f,g,h,i,j,k,l,m,n){var _=this
 _.at=d
 _.d=e
 _.e=f
@@ -209,12 +209,12 @@ acH:function acH(){},
 ber:function ber(){},
 bes:function bes(){},
 bet:function bet(){},
-bKr(d,e){return new A.P(D.yX,A.a3(A.a([A.aN(d,C.m,null,20),C.at,A.au(new A.dm(e,!1,null),1)],x.p),C.n,C.f,C.i,0),null)},
+bKr(d,e){return new A.P(D.yW,A.a3(A.a([A.aN(d,C.m,null,20),C.at,A.au(new A.dm(e,!1,null),1)],x.p),C.n,C.f,C.i,0),null)},
 bte(d){var w,v,u,t=A.a([],x.D)
 for(w=0;w<49;++w){v=C.bD[w]
 if(v.Q===d){u=A.k4(v.a)
 if(u!=null)t.push(new A.d(v,u))}}return t},
-xP:function xP(d){this.a=d},
+xO:function xO(d){this.a=d},
 a9p:function a9p(){this.c=this.a=this.d=null},
 aVN:function aVN(d){this.a=d},
 aVJ:function aVJ(){},
@@ -244,9 +244,9 @@ default:w=null}return $.c().a===C.b?w:v},
 btn(d,e){var w,v,u=null,t=d<0
 if(t)w=$.c().a===C.b?"Back 10 seconds":"L\xf9i 10 gi\xe2y"
 else w=$.c().a===C.b?"Forward 10 seconds":"T\u1edbi 10 gi\xe2y"
-v=A.qr(u,u,u,u,u,u,D.aVg,u,u,u,u,u,u,u,u,u)
-return A.e5(u,u,u,A.dX(C.E,A.a([A.aN(t?D.A7:D.a2y,C.j,u,32),D.avG],x.p),C.r,C.bc,u),u,u,e,u,u,v,w)},
-bto(d,e,f,g,h,i,j,k){var w=null,v=x.p,u=A.a([A.aN(e,C.mG,w,20),C.aK,new A.ed(1,C.bf,A.f(f,w,w,w,w,D.aZv,w,w,w),w)],v)
+v=A.qr(u,u,u,u,u,u,D.aVe,u,u,u,u,u,u,u,u,u)
+return A.e5(u,u,u,A.dX(C.E,A.a([A.aN(t?D.A6:D.a2y,C.j,u,32),D.avF],x.p),C.r,C.bc,u),u,u,e,u,u,v,w)},
+bto(d,e,f,g,h,i,j,k){var w=null,v=x.p,u=A.a([A.aN(e,C.mG,w,20),C.aK,new A.ed(1,C.bf,A.f(f,w,w,w,w,D.aZt,w,w,w),w)],v)
 if(d)C.c.u(u,A.a([C.aK,D.a4p],v))
 return A.bju(A.a8(w,A.a3(u,C.n,C.f,C.a_,0),C.l,w,C.ia,w,w,w,w,w,D.ZV,w,w,w),!0,j,new B.b01(h,j,k),g,w,i,k)},
 Cy:function Cy(d,e,f,g){var _=this
@@ -309,7 +309,7 @@ this.b=e},
 b01:function b01(d,e,f){this.a=d
 this.b=e
 this.c=f},
-yV:function yV(d){this.a=d},
+yU:function yU(d){this.a=d},
 SW:function SW(){var _=this
 _.e=_.d=$
 _.f=null
@@ -333,7 +333,7 @@ this.d=e
 this.a=f},
 tV:function tV(d,e){this.a=d
 this.b=e},
-xg:function xg(d,e,f){this.a=d
+xf:function xf(d,e,f){this.a=d
 this.b=e
 this.c=f},
 Zi:function Zi(){},
@@ -357,7 +357,7 @@ b8c:function b8c(){},
 b8d:function b8d(d){this.a=d},
 b8b:function b8b(d){this.a=d},
 brM(d){return C.e.cd(Math.min(Math.min(d.a-64,d.b-48),300),120,300)},
-yU:function yU(d,e){this.c=d
+yT:function yT(d,e){this.c=d
 this.a=e},
 acR:function acR(d,e){var _=this
 _.d=$
@@ -445,7 +445,7 @@ F=c[15]
 B=a.updateHolder(c[6],B)
 D=c[17]
 E=c[16]
-B.wD.prototype={
+B.wC.prototype={
 gb0(){return this.Q},
 M(){return new B.F6(null,null,this.$ti.i("F6<1>"))}}
 B.F6.prototype={
@@ -517,7 +517,7 @@ w=v.f
 v.a.toString
 w.sm(1)
 v.r.sm(v.a0n(v.a.c))
-v.y=A.am([D.b6j,new A.di(v.gaor(),new A.bA(A.a([],x.f),x.j),x.d)],x.B,x.V)
+v.y=A.am([D.b6h,new A.di(v.gaor(),new A.bA(A.a([],x.f),x.j),x.d)],x.B,x.V)
 v.a.toString
 if(v.at==null)v.at=A.jz(!0,u,!0,!0,u,u,!1)},
 l(){var w=this,v=w.w
@@ -632,15 +632,15 @@ if(a0==null)a0=w.gCf()
 a1=new B.b4p(b4,b2,u,w).$0()
 a2=b4.a
 a3=a2.db
-if(a3==null)a3=D.U5
+if(a3==null)a3=D.U4
 a4=a2.cx
-if(a4==null)a4=D.U4
+if(a4==null)a4=D.U3
 a5=a2.cy
-if(a5==null)a5=D.U3
+if(a5==null)a5=D.U2
 a6=a2.CW
-if(a6==null)a6=D.U2
+if(a6==null)a6=D.U1
 a2=a2.go
-if(a2==null)a2=D.aPi
+if(a2==null)a2=D.aPg
 q=o==null?q:o
 o=a1==null?r.ax:a1
 b4.a=A.bjO(h,n,r.k4,f,k,e,j,i,a0,g,m,r.k1,r.k3,r.as,o,a6,r.fr,r.dy,r.fx,r.fy,l,a2,d,r.k2,a5,a4,q,a3,s,t,r.ch,p)
@@ -674,7 +674,7 @@ m=new B.b4q(b8).$0()
 l=b2.a
 k=l.x
 k=k>0?b2.gaIY():b3
-u=A.YV(r,!1,new A.wJ(b2.ch,new B.adu(o,b3,b3,b3,n,b0*b1.a/b0,m,k,b2.gRj(),b2.gRh(),l.CW,b2,b2.ax,b2.ay,D.aVJ,b2.x),b3),!0,q,a7,b3,b2.gaJ1(),b2.gaJ3(),u)
+u=A.YV(r,!1,new A.wI(b2.ch,new B.adu(o,b3,b3,b3,n,b0*b1.a/b0,m,k,b2.gRj(),b2.gRh(),l.CW,b2,b2.ax,b2.ay,D.aVH,b2.x),b3),!0,q,a7,b3,b2.gaJ1(),b2.gaJ3(),u)
 return new A.aL(A.b0(b3,b3,b3,b3,b3,b3,b3,b3,b3,b3,b3,b3,b3,b3,b3,b3,b3,b3,b3,b3,b3,b3,b3,b3,b3,b3,b3,b3,b3,b3,b3,b3,b3,b3,b3,b3,a8,b3,b3,b3,b3,b3,b3,b3,b3,b3,b3,b3,b3,b3,b3,b3,b3,b3,b3,!0,b3,b3,b3,b3,b3,b3,b3),!0,!1,!1,!1,u,b3)},
 EQ(){var w,v,u=this
 if(u.CW==null){u.CW=A.uo(new B.b4t(u),!1,!1)
@@ -943,7 +943,7 @@ Rk(d){this.a6J(d.b)},
 aJ0(d){var w,v,u,t=this
 if(t.B.c==null)return
 w=t.aM
-if(!w&&t.hq===D.aVK){w=t.aM=!0
+if(!w&&t.hq===D.aVI){w=t.aM=!0
 t.b9=t.aY}switch(t.hq.a){case 0:case 2:case 3:if(w&&t.cO!=null){w=d.c
 w.toString
 v=t.gRx()
@@ -1056,11 +1056,11 @@ d.e=!0
 if(u.cO!=null){d.sKB(u.gaSr())
 d.sKw(u.gaPp())}w=u.B
 v=u.dh.$1(w.zZ(u.aY))
-d.to=new A.en(v,C.bT)
+d.to=new A.en(v,C.bS)
 d.e=!0
-d.x1=new A.en(u.dh.$1(w.zZ(A.L(u.aY+u.gHs(),0,1))),C.bT)
+d.x1=new A.en(u.dh.$1(w.zZ(A.L(u.aY+u.gHs(),0,1))),C.bS)
 d.e=!0
-d.x2=new A.en(u.dh.$1(w.zZ(A.L(u.aY-u.gHs(),0,1))),C.bT)
+d.x2=new A.en(u.dh.$1(w.zZ(A.L(u.aY-u.gHs(),0,1))),C.bS)
 d.e=!0},
 gHs(){var w=this.gaoN()
 return w},
@@ -1150,7 +1150,7 @@ gdT(){return A.Ao(new B.b4n(this))},
 gEf(){var w=A.X(this.ok).p2.at
 w.toString
 return w.bN(this.gi4().c)},
-gEe(){return D.Tw}}
+gEe(){return D.Tv}}
 B.Va.prototype={
 aB(d){this.ed(d)
 $.je.oi$.a.H(0,this.gpH())},
@@ -1270,7 +1270,7 @@ w.hp(e,v,u)}}
 B.aBk.prototype={}
 B.an0.prototype={}
 B.acH.prototype={}
-B.xP.prototype={
+B.xO.prototype={
 M(){return new B.a9p()}}
 B.a9p.prototype={
 t(d){return new A.c6(new B.aVN(this),null,new A.dY(A.a([$.c(),$.fu()],x.U)),null)},
@@ -1287,7 +1287,7 @@ t=x.p
 u=A.cG(C.a9,A.a([new A.ec("Ti\u1ebfng Vi\u1ec7t",!u,new B.aVJ(),i),new A.ec("English",u,new B.aVK(),i)],t),C.aj,8,8)
 h=h.a===C.b
 s=A.f(h?"Every sight on the island has an audio guide of about a minute and a half. Pick one below. If you see a L\xfd S\u01a1n Go sign at the sight, scan its code to listen at once.":"M\u1ed7i \u0111i\u1ec3m \u0111\u1ebfn tr\xean \u0111\u1ea3o c\xf3 m\u1ed9t b\xe0i nghe kho\u1ea3ng m\u1ed9t ph\xfat. B\u1ea1n ch\u1ecdn b\xe0i b\xean d\u01b0\u1edbi. N\u1ebfu t\u1ea1i \u0111i\u1ec3m c\xf3 b\u1ea3ng L\xfd S\u01a1n Go, b\u1ea1n qu\xe9t m\xe3 tr\xean b\u1ea3ng \u0111\u1ec3 nghe ngay.",i,i,i,i,C.dp,i,i,i)
-u=A.Z(A.a([u,C.aV,s,C.aw,A.kk(D.AD,A.f(h?"Scan QR code":"Qu\xe9t m\xe3 QR",i,i,i,i,i,i,i,i),new B.aVL(d),i),C.Hp,C.aW],t),C.G,C.f,C.i,0)
+u=A.Z(A.a([u,C.aV,s,C.aw,A.kk(D.AC,A.f(h?"Scan QR code":"Qu\xe9t m\xe3 QR",i,i,i,i,i,i,i,i),new B.aVL(d),i),C.Ho,C.aW],t),C.G,C.f,C.i,0)
 s=A.a([],t)
 for(h=e.length,w=0;w<e.length;e.length===h||(0,A.z)(e),++w){r={}
 q=e[w]
@@ -1301,7 +1301,7 @@ if(e==null||J.i(e,v)){e=v.e
 u=v.c
 s=v.d
 if($.c().a===C.b)u=s
-u=A.a([new A.P(D.yX,A.a3(A.a([A.aN(e,C.m,i,20),C.at,new A.cX(1,C.aq,new A.dm(u,!1,i),i)],t),C.n,C.f,C.i,0),i)],t)
+u=A.a([new A.P(D.yW,A.a3(A.a([A.aN(e,C.m,i,20),C.at,new A.cX(1,C.aq,new A.dm(u,!1,i),i)],t),C.n,C.f,C.i,0),i)],t)
 for(s=B.bte(v),r=s.length,o=0;o<s.length;s.length===r||(0,A.z)(s),++o){q=s[o]
 n=q.a
 m=n.w.length!==0||$.bB().hP(n.a)!=null?new A.nE(n,!1,i,i):i
@@ -1310,7 +1310,7 @@ if(e==null||J.i(e,"stories")){e=B.bKr(C.iC,f)
 e=A.a([e,A.f($.c().a===C.b?"Listen anywhere, for example on the ferry or in the evening.":"Nghe \u1edf \u0111\xe2u c\u0169ng \u0111\u01b0\u1ee3c, h\u1ee3p l\xfac ng\u1ed3i t\xe0u ho\u1eb7c bu\u1ed5i t\u1ed1i.",i,i,i,i,C.bH,i,i,i),C.H],t)
 for(w=0;w<3;++w){l=C.kO[w]
 k=A.k4(l.a)
-if(k!=null)e.push(new B.Qx(k,l.b,l.c,l.d,i,i))}h.push(new A.P(D.n8,A.Z(e,C.G,C.f,C.i,0),i))}return A.cy(g,i,A.d3(h,i,i,C.yZ,i,!1),i,!1,i,i,i)}}
+if(k!=null)e.push(new B.Qx(k,l.b,l.c,l.d,i,i))}h.push(new A.P(D.n8,A.Z(e,C.G,C.f,C.i,0),i))}return A.cy(g,i,A.d3(h,i,i,C.yY,i,!1),i,!1,i,i,i)}}
 B.Qx.prototype={
 t(d){var w,v,u,t,s,r,q,p=this,o=null,n=x.p,m=A.a([],n),l=p.r
 if(l!=null)m.push(A.iA(A.aQ(14),A.a3i(l,64),C.aD))
@@ -1349,7 +1349,7 @@ else v=$.c().a===C.b?m.CW.w:m.ay
 n=C.c.gX(D.u0)
 u=C.c.gN(D.u0)
 t=$.c()
-s=A.f(t.a===C.b?"Audio guide":"Thuy\u1ebft minh",o,o,o,o,D.aZu,o,o,o)
+s=A.f(t.a===C.b?"Audio guide":"Thuy\u1ebft minh",o,o,o,o,D.aZs,o,o,o)
 r=A.ab(d).c
 r===$&&A.b()
 if(r.eE())r=t.a===C.b?"Back":"Quay l\u1ea1i"
@@ -1361,9 +1361,9 @@ p=A.ab(d).c
 p===$&&A.b()
 r=A.e5(o,o,o,A.aN(q,o,o,p.eE()?28:24),o,o,new B.atM(d),o,o,o,r)
 t=t.a===C.b?"All audio guides":"Danh s\xe1ch b\xe0i nghe"
-return A.cy(A.d1(A.a([A.e5(o,o,o,D.a4w,o,o,new B.atN(d),o,o,o,t),C.c5],x.p),o,!0,u,o,1,!0,o,o,!1,o,!1,C.j,o,r,o,!0,o,o,o,o,C.Nx,s,o,o,o,1,o),n,new A.dE(new B.atO(this,m,k,w,l,v),o),o,!1,o,o,o)},
+return A.cy(A.d1(A.a([A.e5(o,o,o,D.a4w,o,o,new B.atN(d),o,o,o,t),C.c5],x.p),o,!0,u,o,1,!0,o,o,!1,o,!1,C.j,o,r,o,!0,o,o,o,o,C.Nw,s,o,o,o,1,o),n,new A.dE(new B.atO(this,m,k,w,l,v),o),o,!1,o,o,o)},
 aCJ(){var w=null
-return new A.b9(new B.atL(this),A.a8(w,A.a3(A.a([D.a3T,C.at,new A.ed(1,C.bf,A.f($.c().a===C.b?"Current notice":"C\u1ea7n bi\u1ebft tr\u01b0\u1edbc khi \u0111\u1ebfn",w,w,w,w,D.b1_,w,w,w),w),C.c5,D.a3f],x.p),C.n,C.f,C.i,0),C.l,w,C.du,w,w,w,w,w,w,w,w,w),w,w,w)},
+return new A.b9(new B.atL(this),A.a8(w,A.a3(A.a([D.a3T,C.at,new A.ed(1,C.bf,A.f($.c().a===C.b?"Current notice":"C\u1ea7n bi\u1ebft tr\u01b0\u1edbc khi \u0111\u1ebfn",w,w,w,w,D.b0Y,w,w,w),w),C.c5,D.a3f],x.p),C.n,C.f,C.i,0),C.l,w,C.du,w,w,w,w,w,w,w,w,w),w,w,w)},
 asi(d,e,f,g,h){var w,v,u,t,s,r,q,p,o=null,n=g.d,m=C.e.cd(Math.min(Math.min(g.b,480)-76,n*0.42),170,360),l=A.bv(d,C.a4)
 l=l==null?o:l.gbd()
 w=(l==null?C.M:l).a
@@ -1380,7 +1380,7 @@ l=A.dz(l.a).w[l.b]
 r=l.a}l=v?o:e.Q.e
 if(l==null)n=n?o:f.d
 else n=l
-q=A.dX(C.bi,A.a([C.yp,C.OC,A.cP(A.aN(n,C.r1,o,64),o,o)],x.p),C.r,C.lF,o)
+q=A.dX(C.bi,A.a([C.yp,C.OB,A.cP(A.aN(n,C.r1,o,64),o,o)],x.p),C.r,C.lF,o)
 n=!v
 if(n)p=e.w.length!==0||$.bB().hP(e.a)!=null
 else p=r!=null
@@ -1414,7 +1414,7 @@ m=g.a
 m=u.a===C.b?E.oG.h(0,m).b:E.oG.h(0,m).a
 v=m.length
 s=0
-for(;s<v;++s)n.push(new A.P(C.ei,A.f(m[s],q,q,q,q,D.b0u,q,q,q),q))
+for(;s<v;++s)n.push(new A.P(C.ei,A.f(m[s],q,q,q,q,D.b0s,q,q,q),q))
 n.push(C.bn)
 if(o)n.push(A.hP(!1,A.f($.c().a===C.b?"Photos, tips and sources":"Xem \u1ea3nh, l\u01b0u \xfd v\xe0 ngu\u1ed3n th\xf4ng tin",q,q,q,q,q,q,q,q),q,q,C.u,q,q,q,q,new B.atP(r,d),q,q))
 else C.c.u(n,r.aoo(d,f))
@@ -1422,10 +1422,10 @@ n.push(C.z)
 o=$.c()
 n.push(A.bh(!1,A.f(o.a===C.b?"More guides":"Nghe b\xe0i kh\xe1c",q,q,q,q,q,q,q,q),q,q,C.u,q,q,q,q,new B.atQ(d),q,q))
 n.push(C.H)
-n.push(A.f(o.a===C.b?"This is a computer voice, not a real person. The text is translated from Vietnamese and may be out of date.":"Gi\u1ecdng \u0111\u1ecdc do m\xe1y t\u1ea1o, kh\xf4ng ph\u1ea3i ng\u01b0\u1eddi th\u1eadt. N\u1ed9i dung c\xf3 th\u1ec3 ch\u01b0a c\u1eadp nh\u1eadt.",q,q,q,q,D.aYv,q,q,q))
+n.push(A.f(o.a===C.b?"This is a computer voice, not a real person. The text is translated from Vietnamese and may be out of date.":"Gi\u1ecdng \u0111\u1ecdc do m\xe1y t\u1ea1o, kh\xf4ng ph\u1ea3i ng\u01b0\u1eddi th\u1eadt. N\u1ed9i dung c\xf3 th\u1ec3 ch\u01b0a c\u1eadp nh\u1eadt.",q,q,q,q,D.aYt,q,q,q))
 m=A.dn(q,q,q,q,q,q,q,q,q,C.aS,q,q,C.vv,q,C.J,q,q,q,q,q,q)
 n.push(new A.db(C.bl,q,q,A.bh(!1,A.f(o.a===C.b?"Photo and information sources":"Ngu\u1ed3n \u1ea3nh v\xe0 th\xf4ng tin",q,q,q,q,C.lN,q,q,q),q,q,C.u,q,q,q,q,new B.atR(r,d),q,m),q))
-return A.a8(q,A.cP(new A.ds(D.xb,A.Z(n,C.G,C.f,C.i,0),q),q,q),C.l,q,q,D.Sw,q,q,q,q,D.ZA,q,q,q)},
+return A.a8(q,A.cP(new A.ds(D.xb,A.Z(n,C.G,C.f,C.i,0),q),q,q),C.l,q,q,D.Sv,q,q,q,q,D.ZA,q,q,q)},
 aoo(d,e){var w,v,u,t,s,r,q,p,o=null,n=A.a([],x.p)
 for(w=e.f,v=w.length,u=0;u<v;++u){t=w[u]
 s=A.dz(t)
@@ -1440,13 +1440,13 @@ p=r.b
 r=r.CW.a
 r=q.a===C.b?r:p}n.push(new A.P(C.de,A.cU(D.a3L,A.f(q.a===C.b?r:s,o,o,o,o,o,o,o,o),new B.atH(d,t),o),o))}return n},
 aAF(d){var w=null,v=x.p,u=A.a([C.H],v),t=$.c()
-if(t.a!==C.b)C.c.u(u,A.a([D.b3X,C.z],v))
-u.push(D.b4n)
+if(t.a!==C.b)C.c.u(u,A.a([D.b3V,C.z],v))
+u.push(D.b4l)
 u.push(C.b6)
-v=A.x_(w,w,C.fT,w,w,w,w,w,w,C.dR,C.dR,w,w,w,w,w,w,w,w,w)
-u.push(A.kk(D.AD,A.f(t.a===C.b?"Scan to listen":"Qu\xe9t m\xe3 \u0111\u1ec3 nghe (Scan)",w,w,w,w,w,w,w,w),new B.atJ(d),v))
+v=A.wZ(w,w,C.fT,w,w,w,w,w,w,C.dR,C.dR,w,w,w,w,w,w,w,w,w)
+u.push(A.kk(D.AC,A.f(t.a===C.b?"Scan to listen":"Qu\xe9t m\xe3 \u0111\u1ec3 nghe (Scan)",w,w,w,w,w,w,w,w),new B.atJ(d),v))
 u.push(C.z)
-v=A.fH(w,w,w,w,w,w,w,w,w,C.j,w,w,w,w,w,w,D.RS,w,w,w,w)
+v=A.fH(w,w,w,w,w,w,w,w,w,C.j,w,w,w,w,w,w,D.RR,w,w,w,w)
 if(A.dz(this.c)==null)t=t.a===C.b?"See all audio guides":"Xem danh s\xe1ch b\xe0i nghe"
 else t=t.a===C.b?"See photos and details":"Xem \u1ea3nh v\xe0 th\xf4ng tin"
 u.push(A.hP(!1,A.f(t,w,w,w,w,w,w,w,w),w,w,C.u,w,w,w,w,new B.atK(this,d),w,v))
@@ -1493,12 +1493,12 @@ l(){if($.RZ===this.gjv())$.RZ=null
 this.gjv().l()
 this.a9()},
 t(d){return new A.eh(this.gjv().a,new B.b0c(this),null,null,x.E)}}
-B.yV.prototype={
+B.yU.prototype={
 M(){return new B.SW()}}
 B.SW.prototype={
 a_(){var w,v=this
 v.ad()
-$.w_().XX(A.Oz().a3("zxing/zxing.min.js").k(0))
+$.vZ().XX(A.Oz().a3("zxing/zxing.min.js").k(0))
 w=B.bGd(!1,D.ab6)
 v.d!==$&&A.cl()
 v.d=w
@@ -1630,15 +1630,15 @@ return}}if(t===0)return
 if(!h.w)h.A(new B.b31(h))
 w=h.f
 if(w!=null)w.ao()
-h.f=A.cV(C.XQ,new B.b32(h))},
+h.f=A.cV(C.XP,new B.b32(h))},
 t(d){var w,v,u,t,s,r=this,q=null,p=$.c(),o=A.f(p.a===C.b?"Scan QR code":"Qu\xe9t m\xe3 QR",q,q,q,q,q,q,q,q),n=A.ab(d).c
 n===$&&A.b()
 if(n.eE())n=p.a===C.b?"Back":"Quay l\u1ea1i"
 else n=p.a===C.b?"Go to Home":"V\u1ec1 Trang ch\u1ee7"
 w=A.ab(d).c
 w===$&&A.b()
-o=A.d1(q,q,!0,D.mz,q,1,q,q,q,!1,q,!1,C.j,q,A.e5(q,q,q,A.aN(w.eE()?C.kq:C.iE,q,q,q),q,q,new B.b34(d),q,q,q,n),q,!0,q,q,q,q,q,o,q,D.b_r,q,1,q)
-if(r.x)n=new B.pj(D.Ak,p.a===C.b?y.c:y.a,q)
+o=A.d1(q,q,!0,D.mz,q,1,q,q,q,!1,q,!1,C.j,q,A.e5(q,q,q,A.aN(w.eE()?C.kq:C.iE,q,q,q),q,q,new B.b34(d),q,q,q,n),q,!0,q,q,q,q,q,o,q,D.b_p,q,1,q)
+if(r.x)n=new B.pj(D.Aj,p.a===C.b?y.c:y.a,q)
 else{n=r.d
 n===$&&A.b()
 n=new B.KE(n,new B.b35(),new B.b36(r),new B.b37(),q)}n=A.au(n,1)
@@ -1649,17 +1649,17 @@ if(v)u=p.a===C.b?"This is not a L\xfd S\u01a1n Go code. Look for a sign with the
 else u=p.a===C.b?"Point the camera at the QR code. The audio guide or review page opens by itself.":"\u0110\u01b0a m\xe3 QR v\xe0o trong khung. App t\u1ef1 m\u1edf b\xe0i nghe, trang \u0111\xe1nh gi\xe1 ho\u1eb7c l\u1ecbch b\u1ea1n b\xe8 g\u1eedi."
 u=A.f(u,q,q,q,q,A.aK(q,q,v?C.fU:C.j,q,q,q,q,q,q,q,q,15,q,q,C.as,q,1.45,!0,q,q,q,q,q,q,q,q),C.aL,q,q)
 v=A.b0(q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,!0,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q)
-t=A.fH(q,q,q,q,q,q,q,q,q,C.j,q,q,q,q,q,q,D.RT,q,q,q,q)
+t=A.fH(q,q,q,q,q,q,q,q,q,C.j,q,q,q,q,q,q,D.RS,q,q,q,q)
 s=x.p
-return A.cy(o,D.mz,A.Z(A.a([n,A.dL(!0,new A.P(C.zb,A.Z(A.a([new A.eh(w,new B.b38(r),new A.P(C.df,new A.aL(v,!1,!1,!1,!1,u,q),q),q,x.n),A.hP(!1,A.f(p.a===C.b?"Pick from the list":"Ch\u1ecdn trong danh s\xe1ch",q,q,q,q,q,q,q,q),q,q,C.u,q,q,q,q,new B.b39(d),q,t)],s),C.G,C.f,C.i,0),q),C.J,!1)],s),C.n,C.f,C.i,0),q,!1,q,q,q)}}
+return A.cy(o,D.mz,A.Z(A.a([n,A.dL(!0,new A.P(C.za,A.Z(A.a([new A.eh(w,new B.b38(r),new A.P(C.df,new A.aL(v,!1,!1,!1,!1,u,q),q),q,x.n),A.hP(!1,A.f(p.a===C.b?"Pick from the list":"Ch\u1ecdn trong danh s\xe1ch",q,q,q,q,q,q,q,q),q,q,C.u,q,q,q,q,new B.b39(d),q,t)],s),C.G,C.f,C.i,0),q),C.J,!1)],s),C.n,C.f,C.i,0),q,!1,q,q,q)}}
 B.pj.prototype={
 t(d){var w=null
-return new A.h9(D.mz,A.cP(A.eN(A.Z(A.a([A.aN(this.c,C.j,w,40),C.aV,A.f(this.d,w,w,w,w,D.b00,C.aL,w,w)],x.p),C.n,C.f,C.a_,0),C.r,w,D.ZL,C.ad),w,w),w)}}
+return new A.h9(D.mz,A.cP(A.eN(A.Z(A.a([A.aN(this.c,C.j,w,40),C.aV,A.f(this.d,w,w,w,w,D.b_Z,C.aL,w,w)],x.p),C.n,C.f,C.a_,0),C.r,w,D.ZL,C.ad),w,w),w)}}
 B.tV.prototype={
 K(){return"GuideStatus."+this.b}}
-B.xg.prototype={
+B.xf.prototype={
 T9(d,e,f){var w=f==null?this.a:f,v=e==null?this.b:e
-return new B.xg(w,v,d==null?this.c:d)},
+return new B.xf(w,v,d==null?this.c:d)},
 aOu(d){return this.T9(null,null,d)},
 aOI(d,e){return this.T9(d,e,null)},
 aOR(d,e){return this.T9(null,d,e)}}
@@ -1720,7 +1720,7 @@ w.pause()
 w.removeAttribute("src")
 w.load()
 v.ajC()}}
-B.yU.prototype={
+B.yT.prototype={
 M(){return new B.acR(null,null)}}
 B.acR.prototype={
 gAD(){var w,v=this,u=v.d
@@ -1786,7 +1786,7 @@ this.cD()
 this.i8()}}
 B.a54.prototype={
 t(d){var w=this,v=null,u=B.bJM(w.c),t=$.byN()
-u=A.bjO(v,C.mx,v,v,v,v,v,v,v,v,C.mG,v,v,v,v,$.byM(),v,v,v,v,v,D.aPj,v,v,t,v,52,new B.b8_(u),v,v,v,v)
+u=A.bjO(v,C.mx,v,v,v,v,v,v,v,v,C.mG,v,v,v,v,$.byM(),v,v,v,v,v,D.aPh,v,v,t,v,52,new B.b8_(u),v,v,v,v)
 return B.bs0(A.cd(new B.No(w.d,w.r,w.w,w.e,w.f,v),52,v),u)}}
 B.b8_.prototype={
 Mh(d,e,f,g){var w=f.gv(),v=e.a,u=e.b
@@ -1867,9 +1867,9 @@ break}}}
 B.afK.prototype={}
 B.KH.prototype={
 aIo(){var w=this
-w.CW=$.w_().ga9C().Vq(new B.axs(w),!1,new B.axt(w))
-w.cx=$.w_().gafH().hM(new B.axu(w))
-w.cy=$.w_().gagg().hM(new B.axv(w))},
+w.CW=$.vZ().ga9C().Vq(new B.axs(w),!1,new B.axt(w))
+w.cx=$.vZ().gafH().hM(new B.axu(w))
+w.cy=$.vZ().gagg().hM(new B.axv(w))},
 aCg(){var w=this,v=w.a
 if(!v.d||!v.e||w.db)return!1
 v=w.CW
@@ -1880,18 +1880,18 @@ v=w.cy
 if(v!=null)v.ao()
 w.cy=w.cx=w.CW=null
 v=w.a
-w.sm(v.aOL(!1,v.r===C.fC?C.fC:C.Om))
+w.sm(v.aOL(!1,v.r===C.fC?C.fC:C.Ol))
 return!0},
 h3(){var w=0,v=A.w(x.H),u,t=2,s,r=this,q,p,o,n,m,l,k
 var $async$h3=A.x(function(d,e){if(d===1){s=e
-w=t}while(true)switch(w){case 0:if(r.db)throw A.m(A.uf(C.Hh,A.ue(null,null,C.Hh.gmb())))
+w=t}while(true)switch(w){case 0:if(r.db)throw A.m(A.uf(C.Hg,A.ue(null,null,C.Hg.gmb())))
 if(r.a.e){w=1
 break}q=C.qP
-p=new B.aH8(q,null,D.Xc,r.z,r.as,!1,!1,!1)
+p=new B.aH8(q,null,D.Xb,r.z,r.as,!1,!1,!1)
 t=4
 r.aIo()
 w=7
-return A.k($.w_().iw(p),$async$h3)
+return A.k($.vZ().iw(p),$async$h3)
 case 7:o=e
 if(!r.db)r.sm(r.a.aP0(o.b,q,!0,!0,o.c,o.a))
 t=2
@@ -1914,7 +1914,7 @@ var $async$cl=A.x(function(d,e){if(d===1)return A.t(e,v)
 while(true)switch(w){case 0:w=u.aCg()?2:3
 break
 case 2:w=4
-return A.k($.w_().cl(),$async$cl)
+return A.k($.vZ().cl(),$async$cl)
 case 4:case 3:return A.u(null,v)}})
 return A.v($async$cl,v)},
 l(){var w=0,v=A.w(x.H),u,t=this
@@ -1924,7 +1924,7 @@ break}t.db=!0
 t.ch.b3()
 t.cX()
 w=3
-return A.k($.w_().l(),$async$l)
+return A.k($.vZ().l(),$async$l)
 case 3:case 1:return A.u(u,v)}})
 return A.v($async$l,v)}}
 B.ug.prototype={
@@ -1939,8 +1939,8 @@ return this.BR(w,w,w,w,w,w,d,w)},
 aOL(d,e){var w=null
 return this.BR(w,w,w,w,d,w,e,w)}}
 B.a2v.prototype={
-t(d){var w=null,v=A.a([D.avt],x.p)
-v.push(A.f(C.eV.gmb(),w,w,w,w,C.NU,w,w,w))
+t(d){var w=null,v=A.a([D.avs],x.p)
+v.push(A.f(C.eV.gmb(),w,w,w,w,C.NT,w,w,w))
 return new A.h9(C.A,A.cP(A.Z(v,C.n,C.f,C.a_,0),w,w),w)}}
 B.aH8.prototype={
 LF(){var w,v,u=A.F(x.N,x.X)
@@ -1953,7 +1953,7 @@ u.p(0,"timeout",this.d)
 u.p(0,"torch",!1)
 u.p(0,"useNewCameraSelector",!1)
 return u}}
-var z=a.updateTypes(["~()","H(H)","~(H)","~(o)","e(A,ug,e?)","~(nS)","~(ld)","~(le)","~(ic)","~(lB)","~(mt)","xP(aB)","Cy(aB)","yV(aB)","~(fP)","lP(A,xg,e?)","~(iy)","yU(A,ad)","pj(A,e?)","pj(A,m3,e?)","ah<~>()","~(E,cM)"])
+var z=a.updateTypes(["~()","H(H)","~(H)","~(o)","e(A,ug,e?)","~(nS)","~(ld)","~(le)","~(ic)","~(lB)","~(mt)","xO(aB)","Cy(aB)","yU(aB)","~(fP)","lP(A,xf,e?)","~(iy)","yT(A,ad)","pj(A,e?)","pj(A,m3,e?)","ah<~>()","~(E,cM)"])
 B.aPX.prototype={
 $0(){return this.a.A(new B.aPW())},
 $S:0}
@@ -2027,7 +2027,7 @@ w.toString
 return new B.Cy(w,J.i(d.w,"app"),new A.bd(null,x.z),new A.bR(w,x.O))},
 $S:z+12}
 B.bet.prototype={
-$1(d){return D.aNi},
+$1(d){return D.aNh},
 $S:z+13}
 B.aVN.prototype={
 $2(d,e){return this.a.aBf(d)},
@@ -2090,7 +2090,7 @@ n=o.c
 o=o.d
 l=r.a
 o=l===C.b?o:n
-n=l}o=A.f("L\xdd S\u01a0N   /   "+o.toUpperCase(),i,i,i,i,D.b15,i,i,i)
+n=l}o=A.f("L\xdd S\u01a0N   /   "+o.toUpperCase(),i,i,i,i,D.b13,i,i,i)
 s=n===C.b?s:u
 n=s.length
 if(n<=16)n=32
@@ -2107,7 +2107,7 @@ if(q!=null)if(g)r.push(h.aCJ())
 else C.c.u(r,A.a([C.C,new A.E1(q,i)],s))
 if(g)C.c.u(r,A.a([C.aV,new B.RX(t,u,new A.bR(h.c,x.O))],s))
 else C.c.u(r,h.aAF(d))
-f=A.a([A.a8(i,A.cP(new A.ds(D.xb,A.Z(r,C.G,C.f,C.i,0),i),i,i),C.l,i,new A.ad(0,1/0,f,1/0),D.SA,i,i,i,i,D.ZJ,i,i,i)],s)
+f=A.a([A.a8(i,A.cP(new A.ds(D.xb,A.Z(r,C.G,C.f,C.i,0),i),i,i),C.l,i,new A.ad(0,1/0,f,1/0),D.Sz,i,i,i,i,D.ZJ,i,i,i)],s)
 if(g)f.push(h.aLV(d,w,v,t))
 return A.eN(A.Z(f,C.G,C.f,C.i,0),C.r,i,i,C.ad)},
 $S:201}
@@ -2175,7 +2175,7 @@ q=new B.b0d(w,a4,a2)
 p=w.a.c
 o=w.d
 n=x.p
-m=A.a3(A.a([A.f(A.ta(A.dd(0,0,C.e.aA(t),0,0)),a1,a1,a1,a1,D.O6.bN(C.j),a1,a1,a1),A.f(A.ta(a2),a1,a1,a1,a1,D.O6,a1,a1,a1)],n),C.n,C.iR,C.i,0)
+m=A.a3(A.a([A.f(A.ta(A.dd(0,0,C.e.aA(t),0,0)),a1,a1,a1,a1,D.O5.bN(C.j),a1,a1,a1),A.f(A.ta(a2),a1,a1,a1,a1,D.O5,a1,a1,a1)],n),C.n,C.iR,C.i,0)
 l=B.btn(-10,new B.b06(q))
 if(r){k=$.c()
 j=k.a===C.b?"Pause":"T\u1ea1m d\u1eebng"
@@ -2185,22 +2185,22 @@ k=i}else{k=$.c()
 j=k.a===C.b?"Play":"Nghe"
 i=j
 j=k
-k=i}h=A.qr(a1,C.fT,a1,a1,a1,a1,D.aVi,a1,C.dR,a1,a1,a1,a1,a1,a1,a1)
+k=i}h=A.qr(a1,C.fT,a1,a1,a1,a1,D.aVg,a1,C.dR,a1,a1,a1,a1,a1,a1,a1)
 g=r?w.gjv().gaVd():w.gaFz()
-if(s)f=D.aVv
-else{$label0$0:{if(D.np===u){f=C.Ab
-break $label0$0}if(D.nq===u){f=D.A7
-break $label0$0}f=C.Ae
-break $label0$0}f=A.aN(f,a1,a1,a1)}h=A.a([new B.a54("assets/audio/"+p.a+"_"+o.b+".mp3",t,v,new B.b07(a2),new B.b08(w),new B.b09(w),a1),C.C,m,C.H,A.a3(A.a([l,new A.xn(32,a1,a1,f,a1,g,k,a1,a1,h,C.b7Z,a1),B.btn(10,new B.b0a(q))],n),C.n,C.uh,C.i,0)],n)
-if(u===D.nr)C.c.u(h,A.a([C.H,A.f(j.a===C.b?"This audio could not be played. Check your connection and try again, or read the text below. Next time, download the guides first on the Audio guide page.":"Ch\u01b0a ph\xe1t \u0111\u01b0\u1ee3c b\xe0i n\xe0y. B\u1ea1n ki\u1ec3m tra m\u1ea1ng r\u1ed3i b\u1ea5m nghe l\u1ea1i, ho\u1eb7c \u0111\u1ecdc l\u1eddi b\xean d\u01b0\u1edbi. L\u1ea7n sau, b\u1ea1n t\u1ea3i s\u1eb5n b\xe0i v\u1ec1 m\xe1y \u1edf trang Nghe thuy\u1ebft minh.",a1,a1,a1,a1,D.aYI,C.aL,a1,a1)],n))
+if(s)f=D.aVt
+else{$label0$0:{if(D.np===u){f=C.Aa
+break $label0$0}if(D.nq===u){f=D.A6
+break $label0$0}f=C.Ad
+break $label0$0}f=A.aN(f,a1,a1,a1)}h=A.a([new B.a54("assets/audio/"+p.a+"_"+o.b+".mp3",t,v,new B.b07(a2),new B.b08(w),new B.b09(w),a1),C.C,m,C.H,A.a3(A.a([l,new A.xm(32,a1,a1,f,a1,g,k,a1,a1,h,C.b7X,a1),B.btn(10,new B.b0a(q))],n),C.n,C.uh,C.i,0)],n)
+if(u===D.nr)C.c.u(h,A.a([C.H,A.f(j.a===C.b?"This audio could not be played. Check your connection and try again, or read the text below. Next time, download the guides first on the Audio guide page.":"Ch\u01b0a ph\xe1t \u0111\u01b0\u1ee3c b\xe0i n\xe0y. B\u1ea1n ki\u1ec3m tra m\u1ea1ng r\u1ed3i b\u1ea5m nghe l\u1ea1i, ho\u1eb7c \u0111\u1ecdc l\u1eddi b\xean d\u01b0\u1edbi. L\u1ea7n sau, b\u1ea1n t\u1ea3i s\u1eb5n b\xe0i v\u1ec1 m\xe1y \u1edf trang Nghe thuy\u1ebft minh.",a1,a1,a1,a1,D.aYG,C.aL,a1,a1)],n))
 h.push(C.aW)
-h.push(D.Xt)
+h.push(D.Xs)
 h.push(C.au)
 u=w.d
 p=B.btp(u)
 o=j.a===C.b?"Change the voice":"\u0110\u1ed5i gi\u1ecdng \u0111\u1ecdc"
 m=A.a([],x.g)
-for(e=0;e<3;++e){d=C.BQ[e]
+for(e=0;e<3;++e){d=C.BP[e]
 m.push(new A.d(d,B.btp(d)))}u=B.bto(!0,D.a2x,p,w.gaqT(),m,o,u,x.R)
 p=C.e.k(w.f)
 o=$.c()
@@ -2261,9 +2261,9 @@ $0(){return this.a.f=this.b},
 $S:0}
 B.b01.prototype={
 $1(d){var w,v,u,t,s,r,q=null,p=this.c,o=A.a([],p.i("r<nt<0>>"))
-for(w=this.a,v=w.length,u=this.b,p=p.i("wD<0>"),t=0;t<w.length;w.length===v||(0,A.z)(w),++t){s=w[t]
+for(w=this.a,v=w.length,u=this.b,p=p.i("wC<0>"),t=0;t<w.length;w.length===v||(0,A.z)(w),++t){s=w[t]
 r=s.a
-o.push(new B.wD(J.i(r,u),r,q,!0,48,q,q,q,A.f(s.b,q,q,q,q,F.e4,q,q,q),q,p))}return o},
+o.push(new B.wC(J.i(r,u),r,q,!0,48,q,q,q,A.f(s.b,q,q,q,q,F.e4,q,q,q),q,p))}return o},
 $S(){return this.c.i("N<nt<0>>(A)")}}
 B.b3a.prototype={
 $1(d){},
@@ -2294,7 +2294,7 @@ w=null}else w=A.ab(w).dM("/home",null)
 return w},
 $S:0}
 B.b36.prototype={
-$2(d,e){return new B.yU(this.a.w,null)},
+$2(d,e){return new B.yT(this.a.w,null)},
 $S:z+17}
 B.b37.prototype={
 $2(d,e){return new B.pj(C.nD,$.c().a===C.b?"Opening the camera. If your phone asks, tap Allow.":"\u0110ang m\u1edf m\xe1y \u1ea3nh. N\u1ebfu \u0111i\u1ec7n tho\u1ea1i h\u1ecfi, b\u1ea1n ch\u1ecdn Cho ph\xe9p.",null)},
@@ -2303,7 +2303,7 @@ B.b35.prototype={
 $3(d,e,f){var w
 if(e.a===C.lb)w=$.c().a===C.b?"The app may not use the camera. Allow it in your settings, or pick a guide from the list.":"App ch\u01b0a \u0111\u01b0\u1ee3c d\xf9ng m\xe1y \u1ea3nh. B\u1ea1n cho ph\xe9p m\xe1y \u1ea3nh trong c\xe0i \u0111\u1eb7t, ho\u1eb7c ch\u1ecdn b\xe0i nghe trong danh s\xe1ch."
 else w=$.c().a===C.b?y.c:y.a
-return new B.pj(D.Ak,w,null)},
+return new B.pj(D.Aj,w,null)},
 $S:z+19}
 B.b38.prototype={
 $3(d,e,f){var w
@@ -2329,7 +2329,7 @@ $0(){return this.a.mA(D.nq)},
 $S:0}
 B.b8a.prototype={
 $0(){var w=this.a
-if(w.a.a.a!==D.zU)w.mA(D.nr)},
+if(w.a.a.a!==D.zT)w.mA(D.nr)},
 $S:0}
 B.b85.prototype={
 $1(d){return this.a.$0()},
@@ -2347,7 +2347,7 @@ $S:855}
 B.aYy.prototype={
 $3(d,e,f){var w,v,u
 if(!e.d){w=this.a.a.x.$2(d,f)
-return w==null?D.WC:w}v=e.c
+return w==null?D.WB:w}v=e.c
 if(v!=null){u=new B.a2v(null)
 w=this.a.a.f.$3(d,v,f)
 return w==null?u:w}return new A.dE(new B.aYx(this.a,e),null)},
@@ -2360,7 +2360,7 @@ v=r.f
 r=A.L(1/0,e.a,e.b)
 u=A.L(1/0,e.c,e.d)
 s.a.toString
-t=A.pX(A.Nl(A.lW(C.E,A.cd($.w_().a9F(),v.b,v.a),C.cQ),new A.J(r,u)),C.r,null)
+t=A.pX(A.Nl(A.lW(C.E,A.cd($.vZ().a9F(),v.b,v.a),C.cQ),new A.J(r,u)),C.r,null)
 if(w==null)return t
 return A.dX(C.E,A.a([t,w],x.p),C.r,C.bc,null)},
 $S:79}
@@ -2427,12 +2427,12 @@ w(t=B.afo.prototype,"gaJF","aJG",0)
 w(t,"gaVd","nj",0)
 u(B,"bZv","bGg",21)
 w(B.KH.prototype,"gcL","l",20)})();(function inheritance(){var w=a.mixinHard,v=a.mixin,u=a.inherit,t=a.inheritMany
-u(B.wD,A.qW)
+u(B.wC,A.qW)
 u(B.Gz,A.qX)
 u(B.F6,B.Gz)
 t(A.lM,[B.aPX,B.aPW,B.b4r,B.b4s,B.b4p,B.b4q,B.b4o,B.b2_,B.aVJ,B.aVK,B.aVL,B.aVM,B.aVI,B.aTP,B.atM,B.atN,B.atL,B.atP,B.atQ,B.atR,B.atH,B.atJ,B.atK,B.b02,B.b0_,B.b00,B.b_Y,B.b05,B.b04,B.b06,B.b0a,B.b03,B.b33,B.b30,B.b31,B.b32,B.b3_,B.b34,B.b39,B.b86,B.b87,B.b88,B.b89,B.b8a])
 t(A.pm,[B.b4u,B.a3n,B.Gh,B.a38,B.tV,B.amd])
-t(A.Q,[B.No,B.xP,B.RX,B.yV,B.yU,B.KE])
+t(A.Q,[B.No,B.xO,B.RX,B.yU,B.yT,B.KE])
 t(A.V,[B.Vh,B.a9p,B.RY,B.SW,B.Vd,B.afK])
 u(B.Tk,B.Vh)
 t(A.iB,[B.b4t,B.b20,B.b1Z,B.b1Y,B.b4n,B.ber,B.bes,B.bet,B.atS,B.atI,B.b_Z,B.b0c,B.b0d,B.b07,B.b08,B.b09,B.b0b,B.b01,B.b3a,B.b35,B.b38,B.b85,B.b8c,B.b8d,B.aYy,B.axs,B.axt,B.axu,B.axv,B.aH9])
@@ -2443,7 +2443,7 @@ u(B.nS,A.bt)
 u(B.acn,B.Vc)
 u(B.b4m,A.E4)
 u(B.Np,A.e6)
-t(A.E,[B.aGt,B.aGu,B.aGv,B.aja,B.xg,B.Zi,B.ug,B.aH8])
+t(A.E,[B.aGt,B.aGu,B.aGv,B.aja,B.xf,B.Zi,B.ug,B.aH8])
 t(B.aGv,[B.acH,B.b8_])
 u(B.aD6,B.acH)
 u(B.aD5,B.aGu)
@@ -2462,49 +2462,49 @@ w(B.Vh,A.eF)
 v(B.acH,B.aja)
 w(B.Vd,A.hW)
 v(B.afK,A.e9)})()
-A.rX(b.typeUniverse,JSON.parse('{"wD":{"qW":["1"],"nt":["1"],"Q":[],"e":[]},"F6":{"qX":["1","wD<1>"],"V":["wD<1>"]},"No":{"Q":[],"e":[]},"nS":{"bt":[]},"Tk":{"V":["No"]},"adu":{"aF":[],"e":[]},"G4":{"O":[],"G":[],"aC":[]},"afh":{"aF":[],"e":[]},"acn":{"O":[],"G":[],"aC":[]},"Np":{"e6":[],"bu":[],"bg":[],"e":[]},"xP":{"Q":[],"e":[]},"a9p":{"V":["xP"]},"Qx":{"U":[],"e":[]},"Cy":{"U":[],"e":[]},"RX":{"Q":[],"e":[]},"RY":{"V":["RX"]},"yV":{"Q":[],"e":[]},"pj":{"U":[],"e":[]},"SW":{"V":["yV"]},"yU":{"Q":[],"e":[]},"acR":{"V":["yU"]},"a8t":{"ai":[]},"a54":{"U":[],"e":[]},"KE":{"Q":[],"e":[]},"a9I":{"V":["KE"],"e9":[]},"KH":{"cj":["ug"],"ai":[]},"a2v":{"U":[],"e":[]}}'))
+A.rX(b.typeUniverse,JSON.parse('{"wC":{"qW":["1"],"nt":["1"],"Q":[],"e":[]},"F6":{"qX":["1","wC<1>"],"V":["wC<1>"]},"No":{"Q":[],"e":[]},"nS":{"bt":[]},"Tk":{"V":["No"]},"adu":{"aF":[],"e":[]},"G4":{"O":[],"G":[],"aC":[]},"afh":{"aF":[],"e":[]},"acn":{"O":[],"G":[],"aC":[]},"Np":{"e6":[],"bu":[],"bg":[],"e":[]},"xO":{"Q":[],"e":[]},"a9p":{"V":["xO"]},"Qx":{"U":[],"e":[]},"Cy":{"U":[],"e":[]},"RX":{"Q":[],"e":[]},"RY":{"V":["RX"]},"yU":{"Q":[],"e":[]},"pj":{"U":[],"e":[]},"SW":{"V":["yU"]},"yT":{"Q":[],"e":[]},"acR":{"V":["yT"]},"a8t":{"ai":[]},"a54":{"U":[],"e":[]},"KE":{"Q":[],"e":[]},"a9I":{"V":["KE"],"e9":[]},"KH":{"cj":["ug"],"ai":[]},"a2v":{"U":[],"e":[]}}'))
 A.af9(b.typeUniverse,JSON.parse('{"Gz":1}'))
 var y={a:"Kh\xf4ng m\u1edf \u0111\u01b0\u1ee3c m\xe1y \u1ea3nh tr\xean m\xe1y n\xe0y. B\u1ea1n c\xf3 th\u1ec3 ch\u1ecdn b\xe0i nghe trong danh s\xe1ch.",c:"The camera could not be opened. You can pick a guide from the list."}
 var x=(function rtii(){var w=A.a5
-return{V:w("bX<bt>"),d:w("di<nS>"),I:w("j7"),x:w("ah<~>"),r:w("aZ<rb,bt>"),R:w("fP"),b:w("oz"),k:w("r<h8>"),g:w("r<+(fP,h)>"),D:w("r<+(bp,cf)>"),e:w("r<+(H,h)>"),u:w("r<+(E?,h)>"),T:w("r<J>"),s:w("r<h>"),p:w("r<e>"),A:w("r<H>"),U:w("r<ai?>"),f:w("r<~(bX<bt>)>"),M:w("iL"),z:w("bd<V<Q>>"),w:w("ii"),P:w("bi"),j:w("bA<~(bX<bt>)>"),c:w("yg"),Z:w("m9"),S:w("Np"),N:w("h"),t:w("aP<H>"),B:w("i_"),O:w("bR<h>"),E:w("eh<xg>"),F:w("eh<fP>"),n:w("eh<ug>"),C:w("d8"),J:w("ir<iy>"),W:w("b5<E?>"),y:w("rD"),v:w("at<E?>"),Q:w("G4"),q:w("mI"),i:w("H"),G:w("l"),_:w("B?"),L:w("oz?"),h:w("er?"),X:w("E?"),H:w("~")}})();(function constants(){var w=a.makeConstList
-D.RS=new A.by(C.mG,1,C.V,-1)
-D.RT=new A.by(C.aT,1,C.V,-1)
+return{V:w("bX<bt>"),d:w("di<nS>"),I:w("j7"),x:w("ah<~>"),r:w("aZ<rb,bt>"),R:w("fP"),b:w("oz"),k:w("r<h8>"),g:w("r<+(fP,h)>"),D:w("r<+(bp,cf)>"),e:w("r<+(H,h)>"),u:w("r<+(E?,h)>"),T:w("r<J>"),s:w("r<h>"),p:w("r<e>"),A:w("r<H>"),U:w("r<ai?>"),f:w("r<~(bX<bt>)>"),M:w("iL"),z:w("bd<V<Q>>"),w:w("ii"),P:w("bi"),j:w("bA<~(bX<bt>)>"),c:w("yf"),Z:w("m9"),S:w("Np"),N:w("h"),t:w("aP<H>"),B:w("i_"),O:w("bR<h>"),E:w("eh<xf>"),F:w("eh<fP>"),n:w("eh<ug>"),C:w("d8"),J:w("ir<iy>"),W:w("b5<E?>"),y:w("rD"),v:w("at<E?>"),Q:w("G4"),q:w("mI"),i:w("H"),G:w("l"),_:w("B?"),L:w("oz?"),h:w("er?"),X:w("E?"),H:w("~")}})();(function constants(){var w=a.makeConstList
+D.RR=new A.by(C.mG,1,C.V,-1)
+D.RS=new A.by(C.aT,1,C.V,-1)
 D.xb=new A.ad(0,480,0,1/0)
 D.uJ=new A.b2(24,24)
-D.RJ=new A.cT(D.uJ,D.uJ,C.a1,C.a1)
-D.Sw=new A.ar(C.c9,null,null,D.RJ,null,null,C.v)
-D.Vy=new A.B(1,0.07450980392156863,0.23529411764705882,0.25098039215686274,C.k)
-D.Vq=new A.B(1,0.050980392156862744,0.21176470588235294,0.22745098039215686,C.k)
-D.VH=new A.B(1,0.027450980392156862,0.1843137254901961,0.19215686274509805,C.k)
-D.u0=A.a(w([D.Vy,D.Vq,D.VH]),A.a5("r<B>"))
+D.RI=new A.cT(D.uJ,D.uJ,C.a1,C.a1)
+D.Sv=new A.ar(C.c9,null,null,D.RI,null,null,C.v)
+D.Vx=new A.B(1,0.07450980392156863,0.23529411764705882,0.25098039215686274,C.k)
+D.Vp=new A.B(1,0.050980392156862744,0.21176470588235294,0.22745098039215686,C.k)
+D.VG=new A.B(1,0.027450980392156862,0.1843137254901961,0.19215686274509805,C.k)
+D.u0=A.a(w([D.Vx,D.Vp,D.VG]),A.a5("r<B>"))
 D.a6H=new A.nh(C.eA,C.e9,C.dr,D.u0,null,null)
-D.SA=new A.ar(null,null,null,null,null,D.a6H,C.v)
-D.Tw=new B.an0()
-D.U2=new B.aD3()
-D.U3=new B.aD4()
-D.U4=new B.aD5()
-D.U5=new B.aD6()
+D.Sz=new A.ar(null,null,null,null,null,D.a6H,C.v)
+D.Tv=new B.an0()
+D.U1=new B.aD3()
+D.U2=new B.aD4()
+D.U3=new B.aD5()
+D.U4=new B.aD6()
 D.mz=new A.B(1,0.08627450980392157,0.10588235294117647,0.09803921568627451,C.k)
-D.WC=new A.h9(C.A,null,null)
-D.Xc=new B.amd(1,"normal")
-D.Vl=new A.B(1,0.16470588235294117,0.30196078431372547,0.30980392156862746,C.k)
-D.Xt=new A.iE(1,null,null,D.Vl,null)
-D.yX=new A.M(0,22,0,12)
+D.WB=new A.h9(C.A,null,null)
+D.Xb=new B.amd(1,"normal")
+D.Vk=new A.B(1,0.16470588235294117,0.30196078431372547,0.30980392156862746,C.k)
+D.Xs=new A.iE(1,null,null,D.Vk,null)
+D.yW=new A.M(0,22,0,12)
 D.n8=new A.M(20,0,20,0)
 D.ZA=new A.M(20,18,20,32)
 D.ZJ=new A.M(28,10,28,20)
 D.ZL=new A.M(32,32,32,32)
 D.ZV=new A.M(4,10,4,10)
-D.zU=new B.tV(0,"idle")
-D.a0O=new B.xg(D.zU,C.W,null)
+D.zT=new B.tV(0,"idle")
+D.a0O=new B.xf(D.zT,C.W,null)
 D.kk=new B.tV(1,"loading")
 D.np=new B.tV(2,"playing")
 D.kl=new B.tV(3,"paused")
 D.nq=new B.tV(4,"ended")
 D.nr=new B.tV(5,"error")
 D.a1R=new A.a6(57846,"MaterialIcons",null,!1)
-D.A7=new A.a6(57672,"Lucide","lucide_icons_flutter",!1)
-D.Ak=new A.a6(57445,"Lucide","lucide_icons_flutter",!1)
+D.A6=new A.a6(57672,"Lucide","lucide_icons_flutter",!1)
+D.Aj=new A.a6(57445,"Lucide","lucide_icons_flutter",!1)
 D.a2s=new A.a6(57791,"Lucide","lucide_icons_flutter",!1)
 D.a2x=new A.a6(58714,"Lucide","lucide_icons_flutter",!1)
 D.a2y=new A.a6(57673,"Lucide","lucide_icons_flutter",!1)
@@ -2513,59 +2513,59 @@ D.a2j=new A.a6(57472,"Lucide","lucide_icons_flutter",!1)
 D.a3D=new A.aq(D.a2j,30,C.m,null,null)
 D.a3L=new A.aq(C.bY,18,null,null,null)
 D.a3T=new A.aq(C.bI,18,C.fU,null,null)
-D.AD=new A.aq(C.ta,20,null,null,null)
+D.AC=new A.aq(C.ta,20,null,null,null)
 D.a4p=new A.aq(C.h7,18,C.ih,null,null)
 D.a29=new A.a6(58080,"Lucide","lucide_icons_flutter",!1)
 D.a4w=new A.aq(D.a29,null,null,null,null)
 D.ab6=A.a(w([C.ml]),x.k)
 D.af2=A.a(w(["https://lyson-go.web.app/","https://duongthinhls93-sudo.github.io/lyson-go/"]),x.s)
-D.b9m=A.a(w([]),x.k)
-D.apw=new B.xP(null)
-D.b8N=new B.Gh(2,"up")
-D.b7r=new B.nS(D.b8N)
-D.b8O=new B.Gh(3,"down")
-D.b7s=new B.nS(D.b8O)
-D.b8M=new B.Gh(1,"left")
-D.OI=new B.nS(D.b8M)
-D.b8L=new B.Gh(0,"right")
-D.OH=new B.nS(D.b8L)
-D.arQ=new A.aZ([C.hH,D.b7r,C.hI,D.b7s,C.hJ,D.OI,C.hK,D.OH],x.r)
-D.arT=new A.aZ([C.hJ,D.OI,C.hK,D.OH],x.r)
+D.b9k=A.a(w([]),x.k)
+D.apw=new B.xO(null)
+D.b8L=new B.Gh(2,"up")
+D.b7p=new B.nS(D.b8L)
+D.b8M=new B.Gh(3,"down")
+D.b7q=new B.nS(D.b8M)
+D.b8K=new B.Gh(1,"left")
+D.OH=new B.nS(D.b8K)
+D.b8J=new B.Gh(0,"right")
+D.OG=new B.nS(D.b8J)
+D.arQ=new A.aZ([C.hH,D.b7p,C.hI,D.b7q,C.hJ,D.OH,C.hK,D.OG],x.r)
+D.arT=new A.aZ([C.hJ,D.OH,C.hK,D.OG],x.r)
 D.au2={sight_amhon_english:0,sight_amhon_female:1,sight_amhon_male:2,sight_amlinhtu_english:3,sight_amlinhtu_female:4,sight_amlinhtu_male:5,sight_baihang_english:6,sight_baihang_female:7,sight_baihang_male:8,sight_baisau_english:9,sight_baisau_female:10,sight_baisau_male:11,sight_baroi_english:12,sight_baroi_female:13,sight_baroi_male:14,sight_bichhoa_english:15,sight_bichhoa_female:16,sight_bichhoa_male:17,sight_cangca_english:18,sight_cangca_female:19,sight_cangca_male:20,sight_chuaduc_english:21,sight_chuaduc_female:22,sight_chuaduc_male:23,sight_chuahang_english:24,sight_chuahang_female:25,sight_chuahang_male:26,sight_chuayang_english:27,sight_chuayang_female:28,sight_chuayang_male:29,sight_controng_english:30,sight_controng_female:31,sight_controng_male:32,sight_daobe_english:33,sight_daobe_female:34,sight_daobe_male:35,sight_dinhanhai_english:36,sight_dinhanhai_female:37,sight_dinhanhai_male:38,sight_dinhanvinh_english:39,sight_dinhanvinh_female:40,sight_dinhanvinh_male:41,sight_dinhdun_english:42,sight_dinhdun_female:43,sight_dinhdun_male:44,sight_dinhong_english:45,sight_dinhong_female:46,sight_dinhong_male:47,sight_giengtien_english:48,sight_giengtien_female:49,sight_giengtien_male:50,sight_haidang_english:51,sight_haidang_female:52,sight_haidang_male:53,sight_hangcau_english:54,sight_hangcau_female:55,sight_hangcau_male:56,sight_hondun_english:57,sight_hondun_female:58,sight_hondun_male:59,sight_honsoi_english:60,sight_honsoi_female:61,sight_honsoi_male:62,sight_hontai_english:63,sight_hontai_female:64,sight_hontai_male:65,sight_honvung_english:66,sight_honvung_female:67,sight_honvung_male:68,sight_khaocogt_english:69,sight_khaocogt_female:70,sight_khaocogt_male:71,sight_langchanh_english:72,sight_langchanh_female:73,sight_langchanh_male:74,sight_langcon_english:75,sight_langcon_female:76,sight_langcon_male:77,sight_langdonghai_english:78,sight_langdonghai_female:79,sight_langdonghai_male:80,sight_langtan_english:81,sight_langtan_female:82,sight_langtan_male:83,sight_langthu_english:84,sight_langthu_female:85,sight_langthu_male:86,sight_momtau_english:87,sight_momtau_female:88,sight_momtau_male:89,sight_mucu_english:90,sight_mucu_female:91,sight_mucu_male:92,sight_nhatrungbay_english:93,sight_nhatrungbay_female:94,sight_nhatrungbay_male:95,sight_phamquanganh_english:96,sight_phamquanganh_female:97,sight_phamquanganh_male:98,sight_suoichinh_english:99,sight_suoichinh_female:100,sight_suoichinh_male:101,sight_tamtoa_english:102,sight_tamtoa_female:103,sight_tamtoa_male:104,sight_tanthanh_english:105,sight_tanthanh_female:106,sight_tanthanh_male:107,sight_thannong_english:108,sight_thannong_female:109,sight_thannong_male:110,sight_thienyana_ah_english:111,sight_thienyana_ah_female:112,sight_thienyana_ah_male:113,sight_thienyana_av_english:114,sight_thienyana_av_female:115,sight_thienyana_av_male:116,sight_thoiloi_english:117,sight_thoiloi_female:118,sight_thoiloi_male:119,sight_thuylong_english:120,sight_thuylong_female:121,sight_thuylong_male:122,sight_tocvo_english:123,sight_tocvo_female:124,sight_tocvo_male:125,sight_toi_english:126,sight_toi_female:127,sight_toi_male:128,sight_tovo_english:129,sight_tovo_female:130,sight_tovo_male:131,sight_tovonuoc_english:132,sight_tovonuoc_female:133,sight_tovonuoc_male:134,sight_vinhhoa_english:135,sight_vinhhoa_female:136,sight_vinhhoa_male:137,sight_vinhloc_english:138,sight_vinhloc_female:139,sight_vinhloc_male:140,sight_vovankhiet_english:141,sight_vovankhiet_female:142,sight_vovankhiet_male:143,sight_xola_english:144,sight_xola_female:145,sight_xola_male:146,story_hanhtoi_english:147,story_hanhtoi_female:148,story_hanhtoi_male:149,story_hoangsa_english:150,story_hoangsa_female:151,story_hoangsa_male:152,story_nuilua_english:153,story_nuilua_female:154,story_nuilua_male:155}
 D.as4=new A.bs(D.au2,["c724c67bd90ca1a50a9d0608e9ef3f7093c30bc91e419be6068cf81eb152680a75fb90","fb60dcdff8ace9b5d099ebec1cfdcfd9090b9ba0bacfda0d7980feead0daa0f0a9aeb0","bf60e085db7309d06c0adca1e8cf047c0d3da7ce0ec3ffed5a90cfdc90ea90f0a4b760","90f79666cbb3d7f70fc74c8c09f086ee8053904cb0b8707e60a603c8b06a8e0c0ebfc0","ce0aeabb0adac0add7a38cac04b0afdbfea8c0ed3fd0d5e90accc0defff94ad0ac60a0","5f077a990b0cc0b7ce90bb07f546cca8adabb7fa2a4b870f3ca0c60c87760d80f5a190","df08ba0a8350bdf01de1d17d8c8d811db99db770fcd9e650f16aa0a9a0db60cc098e80","da0bf90c87911edeab80dbfdaedad0cb809fedd80cbadc02b72fcd790d780fa90b0ca0","bf08ad6a2de60fae402beeab69bb9d0abdd2fb3909dbdd50ff9d4b8b0fa808ba66b9a0","b928a1574d19570fa8980fd75ea404b8d8c40807a41d1d880faa2870fa07620f70aa40","fc80deb5ec070f09b0fab7f930cdbb87db1cbccd9e00f7c0dba70cfdd91a0e8fdd1cd0","fd90aa79fbf53d7a0086a0f760ecfea6694c9ba0f5b0a7d0e8880897fb880a7c574bd0","ca2a920d0faa170c7db822a84f380fc4c770c5fa940ba963b6b30e0ada73380562fa80","ebc0fa19ba9490d810e5efc6b988b80bded80c07cf0fdeb2d0ccc84ab87a50c0a138f0","efb0e6090e86a0da01db9ece9e024c0fa093ddced903fed8e9fc1b9f99b8b0f0a86470","fb70b6a0d70b2ab8319d380bc08ca507c3909f7a90f80cc73acab2fc88970ba8047970","ed90cdad01a0f9fb90cebf8c0fdc9a9bad88080cef990bcdfea8d4ea1dca80cd075870","be50a2ba4a70abeb608cbd650daaa09ee1ba1f1c8fb80c99e080af97d97b90fc8a5dc0","eca0f7ad099f078bb0ec6e707c6f5db21fcad80aa0d98019719a650dba71205e60abe0","fdb0387cda80f82a0859b0fd5bceb1fdbd0b50e8dd1a9078de9b9cbbe690d0dc0695f0","fe960fde5f5907d9b0896e6ed6ebf46b9acb203a088088089fce4b974d08031c998cd0","e1dfe0ca3b5a8870a096b60bf97b90dd90e2d985f1a70d5709d51d0d72c067dc092f80","ec00b0af80c97ab8f9ddf8bfdff9f6fa185aa80d88a19789a0bdd1bc0b98087bd286a0","8d0dbc9970bb6aa7cf9deb44aed91ba4389b8609aad599d6909dbf93fcd80dbabfaad0","908a6ea9bbab0606a6d80cba97df17e5f860bf8e4a6167709c5c6f8a9d0b4c808c80a0","ed1faeefbeecbd8ef8f90da1f0a59eb0af9adca0b9cd0c0eb9c0a9c8a8bcb980cdb1a0","96059f7faa8c0d9da9c80961c0d8cf80ad6dbbc0de0d08e18de0d99dcf9d79d0ddb990","f850cb40530c9b0b1c0cad936ba70e193f80d5438db1a40a74e9ca0f5a120b4f7bf7c0","ebc0cdb9cc48ebeb0ca708cfb7e96f0a980aac0ca8cacbae0ce9cfdd9c70a0f9fcdfa0","aca0aa1ae9dada8b087708178fd690f499dba0f8db87acb05b68cc96aa9190c9ecfd60","a970f9d70ada5b90cdb4f5960fc0fe965c9780b7e9d4cf9d130cfb0bca0c90c7887960","fc90ccc8c0fb5d60fb1078acef9a0ac9fcca8f7cca0be0e1ba8b8b0a99ab0bedcb09f0","fc50fbbdb1fd9c8199203ba2eb670ea09a0aeb89cc0dc0d1a19b740b7fa70bcead1880","a9027d9a0923ab1fba29a09710d6b76e984f5f770b90c8ee990988749b0bf906092950","cae9bcbb5acdf090dec0cfbc280dfd01d0c9bb0ac0e20de95c1819adc0bfc0df6b8ab0","988d7d0baf66f0d3f9e90cf5d70f9cbb90cdac1cd0dadd9db80bbd9e60b7a0a7db7a80","56f8dab26a561b9b0ab07fbf587a069ead1293c970f8c08995ffb270a5b0de8390adb0","b80b9a80cf0c08adef8b09079baebb0c9bfd0c91609d1dcdbfbbc0dced0fdbd2d0dc60","aa0cffac5ccb90c36c6050ebabbda0fca4780b7090d9acd880e5bf606f0eca8d5a5f70","5798a3ee1b960d6f1c0fe50973c0fb04ad56f60e1b79fe7080f288dd70faced09d90c0","b60b99fb9aa90e9ea0dbacbbb68bc7c0b18eb3f9e70cbe6b0c0aa90edaccbf50dfb080","a80e9a0bedfa9dad73ebbcd8d9ccf7f08b8388df8c0e09880d94aa09c15055a0c0ab60","b70579b7666950c71b9a96fda803701707971e87d8a0fc40ca60af1704a2480772fa80","fa10eefbafbc80f890baea08d50fb0daab0dc9d0b0698ba0ccdc1a1cb88d0edeab09e0","cf60ddba7a588c68b0ad984c70f88dc9a707db60f70ad8c59b6e5cbe8de20f9ac61a80","c8099070b931f9a9d50b619a70fbe9670680f80aa94b86ca751fa75562d990b0c5b8a0","fe06b990fdb0dbfae0c9edec0b94bb0dbb0adeeabca0bc0fae0dead1fcda0fecc80ad0","e8609b81fc60acfb90949ae93f99ea306a0fd8cac9d0dab3daace9cf0cc7b0f0958780","c1f63964889f420da36ab50a74fa380e70209170870f670c90b7cadd980d15c98dfd70","de0bebdc0f4f9a0a8e0f19b0eddeed99aecba0dab59efa80a97ffab0ac0b0cc0a8eba0","7f07ecb8f60e8bcaf0ccdb80e0bb07cba9ca50fe8c7e7fa0ce793fc70e2c9b9bf8fb90","e4a07e9bc1d0f70ab7b0aa1ed2b08a02960ad8791f87771f7b9c0fd50b946b50516fa0","ea939aceccbf8b07eaec0ec0dc080e0b70fc7fbabf98819dd1893e55cbde823d0e08a0","aebb0eba9b7f18ae6edc08c0cd190e69b50abc0e0b7fc80ebff9a970c5cea80e0d2b60","f70eae7b0a56e472c0aa0a8d90a90df860bcfca90f7ca3f709f9ac60b1b439c1b6dc70","da0a9abc98f0bbf19d760c6ef0fd0abf0a49fda0bb05be70d0a8ecf0cc7a0ba8bd0cd0","af0aaadea9d59a94b0a812edfa9cabfb09c9cf90b80bc38076390af0953807a3fcddf0","b4085b6a9a94825908db90ea0f97b209fa50f66a20f6629a4095daa0fc5406d50d4970","ea0093f8ccd5bbcaa0bdbc0ca2e99e830fd980f90ad0e95c886c60aa0bc900f90c0dd0","ff09a5e6aadcfecd80cdbe03de0a8fc80bbf817f7740cad94cf73b86ce890a87b81cc0","d408a4a0f734930ab7508d0d40a0fad0bc70dd6ca7f460970cd7f607380ea20969cb70","eda0acee6dbc40fbaa04d7bdaac50bce0c83cb0dfaefb990bb02dfdc0cd1bb09cfdbd0","df90cea0afca840cd890fbc1e8e80c89f6a2750bda99d9b09707b7e208a47c08bd79f0","d70cf9809a202b990ea40bc59970dfd69cca7390eb8f150e9b1c07d88086931272cf90","fca0af5aec60d8d90f5d0c3bef9dc0c90acbb5dfb0da1e9f0fdabcfcb0b9900cd0b8e0","eb80b9ff8cb4db7830eb00afb0dd2bca2ceeca9a0178733079ebd0779fd7b10ca0b2e0","a70fcab27e1ab5e7b90f990dd5a95f60eb1bb950dd8f290f2fc8e9c1c50e60dc80aa60","fce0dccbdb2cd19c900ae0fd8c9cce0b970ffdea00cc8a02cef8cb7a3f97bf0db98be0","d930eda50450fde66a07b0bfcaf09b0bb89aab9a30ca7c52fbe6ba874fc0cc0fd3d8e0","cbb908a7f7c8a5bfb0df3c1ed5dfb17ad50b8e69782160c38d4fea0ed9703cbb4e5680","fcb90dfacb9ab0ca0beab0ef5ba990eba708cccdbad8e0dd990e9ececc0fdb0abf49d0","fe9d0bf38bd494bb0bb9a0db8bc4c0c7740d8cc0f9b0d0f5ee3eaba8bb20aedf7f78b0","fb0ed7e3ed0c0fc80c85fcd0b9a0c20ced06e7bc508dcf2f80d0ea6c80c830b169e8b0","bb0a8990d0c0bf890faa8ecd7f70bcb0ac8a091ad09995cfc0acb8c0aedd60fddbed90","bd09ac6090c595bc03bc2b0c5cfecc0fc98ae776a0f9bb0b70c4abc0aac550f8dbcb60","ba70dd6383ab445f40c92f70accba4a30cdb27bc75a3bc50a7b6790db8a099087ffc50","fc003cdece69496d0abcfa60ee0eae90adda0d9fac364a000cb9d0ec0fec0f4fc939f0","d950fc998f081aa8074daba09a19da95072980c0ed807aa0c49c83cfaf170f9ecd0a90","e860f69bc0712cac73ab909609c560ec80ba0f8abd09cc0e776a3f0bfaf9092f6ae7b0","fca0d89d0caf1f9b9a07fc7a90dbb80e9b786fc99b50a8909e1ab05b92d30efcb808e0","ce80f6181fca0dcab807cff080ee9b1fa74a68bb8bd078b6ccaf50ef77981090264a90","90ba8360fa4ea43e0e99d8c80d7af77f996ab378797c7708bc09ca2e8bfa63bc050e90","f907d5bfbdcbd38e0e7e0ae092eccfcddabd9fbba0c7f8a0ca09b0d4c9b0bc9b2ac1a0","980c99acfada45870868079ce0bd9fcfef0d56bbd4bc5e979a68b8efb09f7b8b0bf270","b740cb770da70d90a9c0d5dc84d97a1373fbd70cb0faa090b960faec8d208a0a7ffb50","fbb0cdab0e90ade08ce0fccdb7cef9317cdd3ba509decbad0fbb179bd920fb0cbea6b0","9eb0cecba880ae90dbd0f83b8a0fde7bf9ecabacb0771bd9f5bda6acc8c028088fa460","970f9cb182dbc0cb15c0d7a0f31dab0589d27d260ef80cbb60b5a30d62b8f0faa5f960","fab0fadb91cac0800bda0ad080749b40f7be0daf9a9f8ab600dcda0fca8a800b7d0d80","dea09acd8dbefd90afeeeb0b1929930dcae0bc649a70bfa80cc1a90fa7bc800d7e1e90","b1f191c07806a770fa06c751ec8dab0b8e918480ba0f6a6080b860960e65f73da0b1b0","cc0faac14edceb0c90cdfe1eb60ec809cae90e17cffbe0bd0bfec0e85dacae0aebf8a0","c90aa90978fc6c07cba8aa0f6727c70ce41a6526ebf8706d39bf70ac0caa2b0cf547a0","98aaa0accb0fc0cc0e90bf1b6fac7ffdd37b509c7e5bac01db925ad7cd09fe6a1d80f0","bde0c7e880dd0be6ec0b99b0a9feb3a6faffba92e0aac0dadc60ffad8a0ad7b50a8fb0","ad8e95e9a3890ae9d8aeabd0fbe8c9b0aebab8aecffba799b4a09dca8c9add9a0fc0f0","f2609f37ab70e7f81f9ea98a1f280b28cb4b7193923ae5a70fa0ec7b6f321e90e103d0","ee90abd4f8e4a8fb70fdecbaa29cb0db8acb0f8b0ef9098da0bdcc1aa193a0f998ce80","cf90f87a6f0b84bd18a49dab8dd3a0cda7db0c70e5cc946dcc0b9a3ad6c0a0fcccfb40","ca0d9814863ec8a90977f50ad1e74db2575c780980ce1370a2f0daa39ab4f83ed81fa0","efa0c0acbc0efbba0efa126cc8b80dc0a2eac0efa0aeeaf0da5b8b80eb92c9ddf84cb0","8f40bc8b9bbacea7f68ada0478ccbd80c8fcc0cd706eead0d5d70af9fb90ac9cc09ab0","e70f9bfb590fe0b50e959509cd70ebfbb409cca50c7b0faa09c0fc2e90aa31909059d0","eb909cec6bcfdc6c879a0c90e00bceddc0fa0daff09a09cfdb388fdba0c8b0e0c9e9e0","dfa0d8be9793ce10a8790cbd60ba7a8de0ffac8a19a302ba69ed089ffc95a0f0a7a590","e70865774747a80f9e70f71d8f63908b5a0a70db10c1819bacfe4b0ffc28907197c8a0","ef0ca0cd0e9b92dcb090bc09fae4cbf0bafe17e0ceb8b8c0a0fdbc5dbefcc0e9ecdfa0","bf80a9c6078670c790ecd706beda3d0dcf05b60fdcc0790a8436ca0e43f670dbfcf970","aa177740e9a60d924f56825b60d7802737dad71f7f670c89b39880fb8a70890a6dfa50","f9b0e6ba0bc3ebca88a0ebac0cb0dfcc6ab0bacfcd90ab98d0f77ebeda80deb55cb6a0","d5e90f89a84a0bbe58bc08bcc8890ccc6a7bbbc5bbca0f616ddaa0947ba01f1fdc0a80","a2a086df5e88d1f1a07bc0e5a0966b71abcb0907c8cc808fd0d0c2ea704a890a0dbfb0","cdc709cb7e9c5af0b90a0fa1fb0c0bddc70a9dad0c7c450ba68cf9076cb80ed3cda0b0","dda70fe89bbb69908b060ea0fc070c97d70cecbdb9f6f80c1a78aa056debe9a09d93a0","ca5195e7dea0fb67aa0d41e0c0a17bf50f7ed64d750391fc0c4a70e6e87880d0d5c9b0","fbb970a8ccd0f8c890ceffb9ea66e9ca0fdd083d9b0d9417eea7d9ec9c27d0c0baed80","ccea50fbcde0cbe970ccfaa2cdd5bfdd0b542baf8abc990d6aaabc2909dab0f7ecfc50","80a9b0fcaeb80ad0b8aa50d74f02fa50a641869060aa4fb4b03af3823a0e1880ed0bd0","b70db50bcd0d90f80ca0deedcc0b7c90ebbef3150ccbb46bc0fde058790ecc0f13b7c0","6b0fcb6bdaec72ff9a607406afba0a4db5a7bca90efb7dfaa09388fb0da07b0c90e860","e92d9a4e6a3812aab5fc9a3a5b70ff683920b7c5046d19084dec05f7f7360ea0d004d0","dcb0ff5fbb8eacc2d8d80ab5cb65a8e0bd69fbca0acaab0fb96c69c9d0c0c0e0a1c6b0","de90fd7ef81f8debd8e70aa1bcf4db40fa3abcfabab6ba0da6dc1cbdd5c750d0999670","db60a880edd0f408c2db3606cdfa90c0730cd9ccd0db84a8a30f578d8db50d1e43f9b0","fb8b0da7aa80f5d740fc80a0ca660fe7a0fb8aa80c0ef950eed6c9aac070db087e87b0","becc0fa0fb8bbd9560dada0b9a8a650de89ffda82509b99b4c8ca9ad8fec0f5ccb0aa0","f90eb2c71c0cd9a91bc1ff6f3f6b0ec7b860b2e49750c98f6d7a3a5e1d89780db1a6f0","c42d817dcdb0460afdbdb9680a70dbb94bb908c8fab0ff596c080bac0b05c5590c70a0","c76ea1aebcc13606fe5efdde7a50e814af9a3ab4efd0bf940c040da82c08b8196a97a0","c1f47010180dfd60a495fc01c40cb6c839a0f707580880c760be097f95653f2fe4a060","c60ba80b78ff0d8013cae09ad0a0dbda709b8ac39b08ca0db9e0dfa92a0ba0c5bb1ff0","980b9916c76d0b9c909f8ec08d6ba21ee0bcfc0bcdbe9d1bbdff9fa80b0d75f09a0fe0","ef60e9c58afac94f770c9d0f176fcb042e76e8a50f90bcba41ebc980b0aa0e6a680bb0","d980fbcbfda19c0aa8f0de0bc0bc0fbe07a9ddcc0b9a0c0a9a1ac8af384101da9b08b0","9b50b278d3cdc45a0a70a50e77ab0cae08978160fb70decc8144f9286480f0977d0fa0","c809570c2bfa3e487650a7f42fab80c198979690995fa3f7ebb0ea84166e2e90d006c0","ee70e90cadeb0fabcae0ecdc8efdb0bfe0abce0a7ad5affa90fdbfac0ea8a0c0bb39b0","fe808c7bd90a0abbba80fb990fc8b0aea09cac80b9f4408e721b58ec4fe906a1a22790","6a90f9ea9a80dc8650c9da70f8be6dcf8073b70f9e9807bb6610bf2bb20a50a8569a50","fe900cc80b90979a08008a685a09ac6bba0ad09b0bf7c0abbed6d0facc0fa0da0bc990","fe900d19c8a079aa2c00ade8c0dc9c5f96a0bf1b96a8900b738f6c26d7b0f6526ee750","9c0d76b09fc51a96bc9f6b06bbf31dd490a757f398498a88d0696cb4f17c5a507d1c80","cded09cff0b50dcdabfcf190d2db5d8a8e0badc9b17910e0ac937a8f08deab90bdb090","b960bbffd8660e2895250d9df74b0d768d0810f95ccd0a9d47b9a86b06ddaa709a4180","b2fa0a1090f593b12f993c17d97c9db0740acb9cc40b0888a9a9ac0c488cc1e250cf90","c60d9cdf0d990b8b4c9ecb0fab4980ccc0cc3cbccdaa0d0baa0cae8ba099ffecb090a0","a50c7f8c09960cb70c87bab0df5d70a9aa06a93bd1aa0b9bd9345e90f1958ff78085a0","983e72a1db00a48c0f80a0ba90d1e02a1b66fac90ae8ce5c5c0dcfd1f947bea0b990b0","cec0b5da0fa0c09b86c7749a0980aaae9a91a0cca109fececca0e079cfbcf990bdd0c0","a9b0a5c7dd70ddfcb03a50ba4dafd40805f8c17b8b9cefc745cedc9c0ba9278e2cb9c0","77d1b71e1c080aa0d61f19e5cdabdc900a805f58b078ad7049bb00a7e7a6c8b9f0b2f1","ce0e9ab59d0cf7db041d6aedefa980fd9be7aaa0bf69fa0ebd700ddd9da98addec8bc0","de0cb6e88908fbbbcebe9be0f07be4458b0e99a0fbebf80ace010e02bd98adcbff9890","be4ce7a97cf0d90d0cc1dc7f37d80a9e2f645cd961c70aea40dc70a7ad7a41fc0b8760","ae709b5c0097cf260cec098cca06ab8b0efdedaacca5808d28a9a0f80ddf0b619f7d90","6cc0a5fe1cfa0a8c607ef1cb1abc0ca6c09be08d093a409b180c90f86acfc32fadef90"],A.a5("bs<h,h>"))
 D.a1S=new A.a6(57911,"MaterialIcons",null,!1)
 D.a34=new A.aq(D.a1S,null,C.j,null,null)
-D.avt=new A.P(C.n1,D.a34,null)
-D.aZC=new A.p(!0,C.j,null,null,null,null,10,C.y,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-D.b4Z=new A.af("10",null,D.aZC,null,null,null,null,C.M,null,null,null)
-D.avG=new A.P(C.kg,D.b4Z,null)
-D.aNi=new B.yV(null)
-D.aPi=new B.a38(0,"onlyForDiscrete")
-D.aPj=new B.a38(3,"never")
-D.aVg=new A.J(52,52)
-D.aVi=new A.J(68,68)
-D.UJ=new A.oh(3,null,null,C.dR,null,null,null,null)
-D.aVv=new A.bI(28,28,D.UJ,null)
-D.aVJ=new B.a3n(0,"tapAndSlide")
-D.aVK=new B.a3n(2,"slideOnly")
-D.aYv=new A.p(!0,C.x,null,null,null,null,12,null,null,null,null,null,1.5,null,null,null,null,null,null,null,null,null,null,null,null,null)
-D.aYI=new A.p(!0,C.fU,null,null,null,null,14,null,null,null,null,null,1.45,null,null,null,null,null,null,null,null,null,null,null,null,null)
-D.aZv=new A.p(!0,C.j,null,null,null,null,15,C.I,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-D.aZu=new A.p(!0,C.j,null,null,null,null,17,C.I,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-D.b_r=new A.p(!0,C.j,null,"BeVietnamPro",null,null,20,C.y,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-D.b00=new A.p(!0,C.j,null,null,null,null,15,null,null,null,null,null,1.5,null,null,null,null,null,null,null,null,null,null,null,null,null)
-D.b0u=new A.p(!0,null,null,null,null,null,15,null,null,null,null,null,1.6,null,null,null,null,null,null,null,null,null,null,null,null,null)
-D.b1_=new A.p(!0,C.fU,null,null,null,null,14,C.I,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-D.b15=new A.p(!0,C.r1,null,null,null,null,12,C.I,null,1.3,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-D.O6=new A.p(!0,C.ih,null,null,null,null,13,C.as,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-D.aZX=new A.p(!0,C.j,null,null,null,null,15,null,null,null,null,null,1.55,null,null,null,null,null,null,null,null,null,null,null,null,null)
-D.b3X=new A.af("B\xe0i thuy\u1ebft minh nghe trong app L\xfd S\u01a1n Go. B\u1ea1n b\u1ea5m n\xfat d\u01b0\u1edbi \u0111\xe2y, r\u1ed3i \u0111\u01b0a m\xe3 tr\xean b\u1ea3ng v\xe0o khung qu\xe9t.",null,D.aZX,null,null,null,null,null,null,null,null)
-D.aXF=new A.p(!0,C.ih,null,null,null,null,15,null,null,null,null,null,1.55,null,null,null,null,null,null,null,null,null,null,null,null,null)
-D.b4n=new A.af("English audio is available. Tap the button below and point your camera at the sign again.",null,D.aXF,null,null,null,null,null,null,null,null)
-D.b6j=A.bx("nS")
-D.b9z=new B.b4u(0,"material")})();(function staticFields(){$.RZ=null})();(function lazyInitializers(){var w=a.lazyFinal
+D.avs=new A.P(C.n1,D.a34,null)
+D.aZA=new A.p(!0,C.j,null,null,null,null,10,C.y,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
+D.b4X=new A.af("10",null,D.aZA,null,null,null,null,C.M,null,null,null)
+D.avF=new A.P(C.kg,D.b4X,null)
+D.aNh=new B.yU(null)
+D.aPg=new B.a38(0,"onlyForDiscrete")
+D.aPh=new B.a38(3,"never")
+D.aVe=new A.J(52,52)
+D.aVg=new A.J(68,68)
+D.UI=new A.oh(3,null,null,C.dR,null,null,null,null)
+D.aVt=new A.bI(28,28,D.UI,null)
+D.aVH=new B.a3n(0,"tapAndSlide")
+D.aVI=new B.a3n(2,"slideOnly")
+D.aYt=new A.p(!0,C.x,null,null,null,null,12,null,null,null,null,null,1.5,null,null,null,null,null,null,null,null,null,null,null,null,null)
+D.aYG=new A.p(!0,C.fU,null,null,null,null,14,null,null,null,null,null,1.45,null,null,null,null,null,null,null,null,null,null,null,null,null)
+D.aZt=new A.p(!0,C.j,null,null,null,null,15,C.I,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
+D.aZs=new A.p(!0,C.j,null,null,null,null,17,C.I,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
+D.b_p=new A.p(!0,C.j,null,"BeVietnamPro",null,null,20,C.y,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
+D.b_Z=new A.p(!0,C.j,null,null,null,null,15,null,null,null,null,null,1.5,null,null,null,null,null,null,null,null,null,null,null,null,null)
+D.b0s=new A.p(!0,null,null,null,null,null,15,null,null,null,null,null,1.6,null,null,null,null,null,null,null,null,null,null,null,null,null)
+D.b0Y=new A.p(!0,C.fU,null,null,null,null,14,C.I,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
+D.b13=new A.p(!0,C.r1,null,null,null,null,12,C.I,null,1.3,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
+D.O5=new A.p(!0,C.ih,null,null,null,null,13,C.as,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
+D.aZV=new A.p(!0,C.j,null,null,null,null,15,null,null,null,null,null,1.55,null,null,null,null,null,null,null,null,null,null,null,null,null)
+D.b3V=new A.af("B\xe0i thuy\u1ebft minh nghe trong app L\xfd S\u01a1n Go. B\u1ea1n b\u1ea5m n\xfat d\u01b0\u1edbi \u0111\xe2y, r\u1ed3i \u0111\u01b0a m\xe3 tr\xean b\u1ea3ng v\xe0o khung qu\xe9t.",null,D.aZV,null,null,null,null,null,null,null,null)
+D.aXD=new A.p(!0,C.ih,null,null,null,null,15,null,null,null,null,null,1.55,null,null,null,null,null,null,null,null,null,null,null,null,null)
+D.b4l=new A.af("English audio is available. Tap the button below and point your camera at the sign again.",null,D.aXD,null,null,null,null,null,null,null,null)
+D.b6h=A.bx("nS")
+D.b9x=new B.b4u(0,"material")})();(function staticFields(){$.RZ=null})();(function lazyInitializers(){var w=a.lazyFinal
 w($,"bWb","byN",()=>new B.a7Z())
 w($,"bWa","byM",()=>new B.a7Z())
 w($,"bZG","bAM",()=>A.am(["/listen",new B.ber(),"/listen/:id",new B.bes(),"/scan",new B.bet()],x.N,A.a5("e(aB)")))})()};
 ((a,b)=>{a[b]=a.current
-a.eventLog.push({p:"main.dart.js_16",e:"endPart",h:b})})($__dart_deferred_initializers__,"E5X3oEzv6q7NmASYyqR16lojDV8=");
+a.eventLog.push({p:"main.dart.js_16",e:"endPart",h:b})})($__dart_deferred_initializers__,"sl8cCPgESU9eRel4tdKO+kGWVKg=");
