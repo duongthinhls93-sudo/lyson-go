@@ -194,15 +194,13 @@ void main() {
     await tester.pumpWidget(_app(const HomeScreen(), scroll: false));
     await tester.pump(const Duration(seconds: 1));
     expect(find.text('Khám phá Lý Sơn'), findsOneWidget);
-    expect(find.text('Emergency numbers'), findsNothing);
     // Tên app, nút đổi thứ tiếng và thời tiết nằm chung một hàng, thời tiết sát phải.
     final lang = tester.getRect(find.byType(LanguageSwitch)), weather = tester.getRect(find.byType(WeatherChip));
     expect((weather.right, lang.right < weather.left, (lang.center.dy - weather.center.dy).abs() < 1), (370.0, true, true));
     await tester.tap(find.byType(LanguageSwitch));
     await tester.pump(const Duration(seconds: 1));
     expect(find.text('Explore Lý Sơn'), findsOneWidget);
-    expect(find.text('Emergency numbers'), findsOneWidget);
-    expect(find.text('Ambulance'), findsOneWidget);
+    expect(find.text('Emergency numbers'), findsNothing, reason: 'Trang chủ hai thứ tiếng phải giống nhau');
     expect(_leftover(tester), isEmpty);
     await tester.tap(find.byType(LanguageSwitch));
     await tester.pump(const Duration(seconds: 1));

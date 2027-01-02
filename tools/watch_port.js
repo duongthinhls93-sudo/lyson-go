@@ -28,6 +28,8 @@ const WATCH_FROM = 3 * 60;
 const WATCH_END = 8 * 60;
 /** Đọc lại cả lịch chuyến. */
 const FULL_EVERY = 10;
+/** Trang cảng đang đòi mã xác minh thì hỏi lịch thưa ra, để không làm phiền trang của cảng. */
+const FULL_WHEN_BLOCKED = 30;
 /** Chỉ xem cảng có đổi ảnh thông báo không: một lần tải trang, không mở trình duyệt. */
 const PROBE_EVERY = 2;
 /**
@@ -65,9 +67,9 @@ async function probe() {
   }
 }
 
-/** Đã tới lúc đọc lại cả trang chưa: cảng vừa đổi ảnh thông báo, hoặc đủ 10 phút. */
-const needsFull = (mark, seen, minutesSince) =>
-  minutesSince >= FULL_EVERY || (mark != null && mark !== seen);
+/** Đã tới lúc đọc lại cả trang chưa: cảng vừa đổi ảnh thông báo, hoặc đủ 10 phút (đang đòi mã thì 30 phút). */
+const needsFull = (mark, seen, minutesSince, blocked = false) =>
+  minutesSince >= (blocked ? FULL_WHEN_BLOCKED : FULL_EVERY) || (mark != null && mark !== seen);
 
 const readJson = () => JSON.parse(fs.readFileSync(FILE, 'utf8'));
 const writeJson = d => fs.writeFileSync(FILE, JSON.stringify(d, null, 2) + '\n', 'utf8');
@@ -174,7 +176,7 @@ async function main() {
       }
       await sleep(PROBE_EVERY * MIN);
       mark = await probe();
-    } while (!needsFull(mark, seen, (Date.now() - started) / MIN));
+    } while (!needsFull(mark, seen, (Date.now() - started) / MIN, !!readJson().unread_since));
   }
 }
 

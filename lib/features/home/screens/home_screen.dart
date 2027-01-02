@@ -3,7 +3,6 @@ import '../../../core/utils/bar_space.dart';
 import '../../../core/services/language.dart';
 import '../../../core/widgets/link_card.dart';
 import '../../sights/widgets/featured_sights.dart';
-import '../widgets/english_note.dart';
 import '../widgets/ferry_home_card.dart';
 import '../widgets/home_actions.dart';
 import '../widgets/home_hero.dart';
@@ -46,8 +45,6 @@ class HomeScreen extends StatelessWidget {
               const Padding(padding: side, child: DepartureCard(soonOnly: true, loadSchedule: true, gap: 12)),
               const Padding(padding: side, child: FerryHomeCard(slot: FerrySlot.normal, gap: 12)),
               const Padding(padding: side, child: TodayStrip()),
-              if (AppLanguage.english)
-                const Padding(padding: EdgeInsets.fromLTRB(18, 12, 18, 0), child: EnglishNote()),
               const SizedBox(height: 16),
               const FeaturedSights(),
               const SizedBox(height: 20),

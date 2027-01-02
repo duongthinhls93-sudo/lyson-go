@@ -212,6 +212,10 @@ test('canh sáng sớm: cảng đăng lúc nào từ 3 tới 8 giờ cũng thấ
   assert.equal(needsFull('a.png', 'a.png', FULL_EVERY), true);
   // Trang lỗi thì chờ tới lượt đọc đủ, không coi là cảng gỡ thông báo.
   assert.equal(needsFull(null, 'a.png', 2), false);
+  // Trang cảng đang đòi mã: hỏi lịch thưa ra, nhưng cảng đổi ảnh thông báo thì vẫn đọc ngay.
+  assert.equal(needsFull('a.png', 'a.png', FULL_EVERY, true), false);
+  assert.equal(needsFull('a.png', 'a.png', 30, true), true);
+  assert.equal(needsFull('b.png', 'a.png', 2, true), true);
   const yml = fs.readFileSync(path.join(__dirname, '../.github/workflows/update-ferries.yml'), 'utf8');
   assert.ok(WATCH_END - WATCH_FROM + 25 <= Number(yml.match(/timeout-minutes: (\d+)/)[1]));
   // Thiếu dòng này thì lượt xếp hàng chờ dùng dữ liệu cũ và gửi lặp tin đã gửi (sáng 28 và 29/12/2026).

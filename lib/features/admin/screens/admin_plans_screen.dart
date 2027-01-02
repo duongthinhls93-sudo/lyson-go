@@ -17,8 +17,6 @@ class AppPlan {
 }
 
 const appPlans = [
-  AppPlan('ferry_hand', 'Nhập lịch tàu bằng tay',
-      'Trang cảng hay hỏi mã xác minh nên máy chủ có lúc không đọc được. Khi đó bạn nhập giờ tàu ngay ở đây.'),
   AppPlan('share_page', 'Trang Lịch tàu hôm nay để gửi link',
       'Gửi vào Zalo, Facebook sẽ hiện kèm ảnh và giờ tàu. Khách mở nhanh, không cần tải cả app.'),
   AppPlan('pano_more', 'Ảnh 360° cho điểm khác', 'Hiện mới có núi Thới Lới.', needs: 'Bạn chụp ảnh toàn cảnh tại chỗ.'),
